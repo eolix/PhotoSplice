@@ -2009,6 +2009,42 @@ fn layer_effects_opacity_fill_blend_and_off_canvas() {
     fx_check(&mut g, &d, "master switch off");
 }
 
+/// Advanced Blending as Reference measures it (compose::effects): knocked-out drop shadows and
+/// outer glows deferred and added back outside the shape and the outside strokes, inside strokes
+/// through see-through pixels, and Blend Interior Effects as Group taking in only the overlays,
+/// satin and inner glows (inner shadow, strokes and bevel paint over the merged group).
+/// Transparency Shapes off is composited on the CPU.
+#[test]
+fn advanced_blending_on_the_gpu() {
+    let Some(mut g) = gpu() else { return };
+    let ds = Effect::DropShadow(shadow(BlendMode::Multiply, 0.75, 120.0, 5.0, 5.0, 0.0));
+    let og = Effect::OuterGlow(Glow { common: FxCommon::new(BlendMode::Screen, 0.8), ..glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.3)), GlowTechnique::Softer, 8.0, 0.0, GlowSource::Edge) });
+    let out = Effect::Stroke(stroke(3.0, StrokePosition::Outside, FxPaint::Color(Color::rgb(0.1, 0.1, 0.4))));
+    let inn = Effect::Stroke(stroke(3.0, StrokePosition::Inside, FxPaint::Color(Color::rgb(0.9, 0.2, 0.2))));
+    let overlay = Effect::ColorOverlay { common: FxCommon::new(BlendMode::Multiply, 0.7), color: Color::rgb(0.2, 0.4, 0.9) };
+    let ish = Effect::InnerShadow(shadow(BlendMode::Multiply, 0.75, 120.0, 4.0, 4.0, 0.0));
+    let bev = Effect::BevelEmboss(bevel(BevelStyle::InnerBevel, true, 5.0, 0.0));
+    // A half-transparent blob (the blob helper's bar is 70 %).
+    let cases: Vec<(&str, Vec<Effect>, f32, BlendMode, bool)> = vec![
+        ("shadow fill 40", vec![ds.clone()], 0.4, BlendMode::Normal, false),
+        ("shadow glow stroke fill 40", vec![ds.clone(), og.clone(), out.clone()], 0.4, BlendMode::Normal, false),
+        ("glow stroke multiply", vec![og.clone(), out.clone()], 1.0, BlendMode::Multiply, false),
+        ("inside stroke screen", vec![inn.clone()], 0.5, BlendMode::Screen, false),
+        ("group screen", vec![overlay.clone(), ish.clone(), bev.clone(), out.clone()], 1.0, BlendMode::Screen, true),
+        ("group multiply", vec![overlay, ish, bev, og, ds], 1.0, BlendMode::Multiply, true),
+    ];
+    for (name, fx, fill, blend, bi) in cases {
+        let mut d = fx_doc(96, 80, SampleType::U8);
+        let mut l = blob("fx", d.pixel_format(), 46.0, 40.0, 22.0, [0.85, 0.35, 0.15]);
+        l.effects.items = fx;
+        l.fill_opacity = fill;
+        l.blend = blend;
+        l.blend_interior = bi;
+        d.layers.push(l);
+        fx_check(&mut g, &d, name);
+    }
+}
+
 #[test]
 fn layer_effects_on_groups_clipping_and_fills() {
     let Some(mut g) = gpu() else { return };

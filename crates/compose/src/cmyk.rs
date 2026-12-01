@@ -709,8 +709,18 @@ fn plain(l: &Layer, clipped: &[Layer], backdrop: &mut CBuf, cx: &Ctx) {
                     clip_into(&clip, &mut group, &shape, 1.0, cx);
                     blend_into(backdrop, &group, l.blend, l.opacity);
                 } else {
-                    blend_into(backdrop, &src, l.blend, opacity);
-                    clip_into(&clip, backdrop, &shape, l.opacity, cx);
+                    // Blend Clipped Layers as Group off: the base at full strength inside its
+                    // shape, the clipped layers over it, all in by its alpha × opacity (as
+                    // `crate::composite_layer_plain`).
+                    let mut full = CBuf { rect, px: backdrop.px.clone() };
+                    let opaque = CBuf { rect, px: src.px.iter().map(|p| [p[0], p[1], p[2], p[3], if p[4] > 0.0 { 1.0 } else { 0.0 }]).collect() };
+                    blend_into(&mut full, &opaque, l.blend, l.fill_opacity);
+                    for c in &clip {
+                        layer(c, &[], &mut full, cx);
+                    }
+                    for ((b, f), s) in backdrop.px.iter_mut().zip(&full.px).zip(&shape) {
+                        *b = ko_mix(*b, *f, s * l.opacity);
+                    }
                 }
                 return;
             }

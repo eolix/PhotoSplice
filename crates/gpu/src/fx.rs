@@ -479,7 +479,7 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
                 b.stages.push(s);
             }
             if in_w > 0.0 {
-                let d = b.field(FieldKind::StrokeInside, in_w);
+                let d = b.field(FieldKind::StrokeBandInside, in_w);
                 let mut s = stage(Kernel::MStroke, Some(d), None, [in_w, 0.0, 0.0, 0.0], 0);
                 s.out = Some(1);
                 b.stages.push(s);
@@ -551,7 +551,7 @@ fn stroke_emboss_program(bv: &Bevel, strokes: &[&StrokeFx], light: &GlobalLight,
         }
         acc
     };
-    let inner = union(&mut b, FieldKind::StrokeInside, &mut widths.iter().map(|w| w.0));
+    let inner = union(&mut b, FieldKind::StrokeBandInside, &mut widths.iter().map(|w| w.0));
     let outer = if widths.iter().any(|w| w.1 > 0.0) { union(&mut b, FieldKind::StrokeOutside, &mut widths.iter().map(|w| w.1)) } else { None };
     let mut ring = stage(Kernel::MRing, inner, outer, [1.0, f32::from(u8::from(outer.is_some())), 0.0, 0.0], 0);
     ring.s = Some(In::Shape);
@@ -896,6 +896,7 @@ mod tests {
             FieldKind::ChokeInside,
             FieldKind::StrokeOutside,
             FieldKind::StrokeInside,
+            FieldKind::StrokeBandInside,
             FieldKind::StrokeOutsideVectorChamfer,
             FieldKind::ChiselSoftInside,
             FieldKind::ChiselSoftOutside,
@@ -937,7 +938,7 @@ mod tests {
             assert!(vector.fields.iter().any(|(k, _)| *k == FieldKind::StrokeOutsideVectorChamfer), "{size}: {:?}", vector.fields);
         }
         let inner = program(&stroke(40.0, StrokePosition::Inside), &light, false);
-        assert!(inner.fields.iter().any(|(k, _)| *k == FieldKind::StrokeInside), "{:?}", inner.fields);
+        assert!(inner.fields.iter().any(|(k, _)| *k == FieldKind::StrokeBandInside), "{:?}", inner.fields);
         // The shadow / softer-glow spread is unchanged: still the chamfer.
         let Effect::DropShadow(mut s) = Effect::default_drop_shadow() else { unreachable!() };
         s.spread = 0.5;

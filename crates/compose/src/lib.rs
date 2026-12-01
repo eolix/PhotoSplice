@@ -775,9 +775,10 @@ pub fn effects_unmasked(layer: &Layer) -> Option<Layer> {
 
 /// Whether Blending Options › Advanced Blending changes how `layer` (with its clipping group
 /// `clipped`) composites: a knockout, clipped layers blended one by one (Blend Clipped Layers as
-/// Group off), interior effects blended as a group, Transparency Shapes Layer off on a layer with
-/// effects or in one of the special eight blend modes ([`blend_layer_into`]), or masks that hide
-/// its effects. The GPU compositor sends such documents to this CPU compositor. Layers at the
+/// Group off), interior effects blended as a group below 100 % Fill (at 100 % the GPU merges the
+/// group in the layer's mode itself: `effects::merges_after_group`), Transparency Shapes Layer
+/// off on a layer with effects or in one of the special eight blend modes ([`blend_layer_into`]),
+/// or masks that hide its effects. The GPU compositor sends such documents to this CPU compositor. Layers at the
 /// defaults never are.
 pub fn advanced_active(layer: &Layer, clipped: &[Layer]) -> bool {
     let fx = effects::has_effects(layer);
@@ -785,7 +786,7 @@ pub fn advanced_active(layer: &Layer, clipped: &[Layer]) -> bool {
     let shapeless_blend = psblend::fill_is_special(layer.blend) && !matches!(layer.content, LayerContent::Adjustment(_));
     layer.knockout != photosplice_doc::Knockout::None
         || (!layer.blend_clipped && !matches!(layer.content, LayerContent::Adjustment(_)) && clipped.iter().any(|c| c.visible))
-        || (layer.blend_interior && fx)
+        || (layer.blend_interior && fx && layer.fill_opacity < 1.0)
         || (!layer.transparency_shapes && (fx || shapeless_blend))
         || effects_unmasked(layer).is_some()
 }
@@ -1971,8 +1972,20 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
             clip_into(&clip, &mut group, &shape, 1.0, cx);
             blend_into(backdrop, &group, layer.blend, layer.opacity);
         } else {
-            blend_into_g(backdrop, &content, layer.blend, opacity, text_gamma(layer));
-            clip_into(&clip, backdrop, &shape, layer.opacity, cx);
+            // Blend Clipped Layers as Group off: inside the shape the base blends at full
+            // strength (at its fill), each clipped layer over it in its own mode, and the result
+            // comes in by the base's alpha × opacity (Reference kit 31 clip-nogroup: an Overlay
+            // layer clipped to a 50 %-alpha Multiply base is (94, 114, 62); fading each layer by
+            // the alpha on its own gave (99, 133, 47)).
+            let mut full = backdrop.clone();
+            let opaque = Buffer { rect, px: content.px.iter().map(|p| [p[0], p[1], p[2], if p[3] > 0.0 { 1.0 } else { 0.0 }]).collect() };
+            blend_into_g(&mut full, &opaque, layer.blend, layer.fill_opacity, text_gamma(layer));
+            for c in &clip {
+                composite_layer(c, &[], &mut full, cx);
+            }
+            for ((b, f), s) in backdrop.px.iter_mut().zip(&full.px).zip(&shape) {
+                *b = knockout::mix(*b, *f, s * layer.opacity);
+            }
         }
         return;
     }
@@ -2518,6 +2531,8 @@ fn blend_into_g(backdrop: &mut Buffer, src: &Buffer, mode: BlendMode, opacity: f
     }
 }
 
+#[cfg(test)]
+mod advanced_tests;
 #[cfg(test)]
 mod blending_tests;
 #[cfg(test)]

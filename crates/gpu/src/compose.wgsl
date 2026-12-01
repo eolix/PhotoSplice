@@ -38,7 +38,6 @@ const F_MASK_TEX: u32 = 2u;      // mask pixels live in `mask_tex`
 const F_TEX: u32 = 4u;           // layer pixels live in `layer_tex`
 const F_GRADIENT: u32 = 8u;      // gradient fill (stops in `lut_tex`)
 const F_KNOCKOUT: u32 = 16u;     // effect paint: the layer knocks out the coverage (drop shadow)
-const F_STROKE_KNOCK: u32 = 1048576u; // effect paint: outside the shape, also 1 - C.a (outside strokes)
 const F_NO_LAYER: u32 = 32u;    // effect merge: A already holds the layer (only the opacity mix)
 const F_OUTLINE: u32 = 131072u;      // outside strokes: filled shape outline (effects::outline_share)
 const F_VECTOR: u32 = 64u;       // effect paint: shape layer (outside stroke never inside)
@@ -1335,6 +1334,22 @@ fn fs_fxinit(in: VOut) -> @location(0) vec4<f32> {
         }
         case 6: { return vec4(0.0, c.a, 0.0, 0.0); }
         case 7: { return vec4(c.rgb, max(c.a, map_value(doc_px(p), 0.0))); }
+        case 8: {
+            // effects.rs, the deferred exterior effects' share (r: knocked-out drop shadows,
+            // g: outer glows): 1 − the shape, and beneath an outside stroke what it leaves. A is
+            // the effect shape, B the strokes' bands joined (alpha, `p4.x` set), C their
+            // coverage so far (`.r`, `p4.y` set).
+            let a = c.a;
+            var band = 0.0;
+            if (op.p4.x > 0.5) { band = clamp(textureLoad(tex_b, p, 0).a, 0.0, 1.0); }
+            if (a > INSIDE_EPS) {
+                let k = (1.0 - min(a, 1.0)) * (1.0 - band);
+                return vec4(k, k, 0.0, 1.0);
+            }
+            var cover = 0.0;
+            if (op.p4.y > 0.5) { cover = min(textureLoad(tex_c, p, 0).r, 1.0); }
+            return vec4(1.0 - band, 1.0 - cover, 0.0, 1.0);
+        }
         default: { return vec4(c.rgb, c.a * op.opacity); }
     }
 }
@@ -1366,7 +1381,6 @@ fn fs_fxpaint(in: VOut) -> @location(0) vec4<f32> {
     // A gradient glow keeps its place along the gradient where the layer knocks it out.
     let raw = m;
     if ((op.flags & F_KNOCKOUT) != 0u) { m = m * (1.0 - a * op.p4.w); }
-    if ((op.flags & F_STROKE_KNOCK) != 0u && !inside_shape) { m = m * (1.0 - clamp(textureLoad(tex_c, p, 0).a, 0.0, 1.0)); }
     if ((op.flags & F_GATE) != 0u && !inside_shape) { m = 0.0; }
     if ((op.flags & F_REL) != 0u) {
         if (inside_shape) { m = min(m / a, 1.0); } else { m = 0.0; }
@@ -1486,6 +1500,37 @@ fn fs_fxstrokeend_body(in: VOut) -> vec4<f32> {
     let alpha = w.a * k + acc.a;
     if (alpha <= 0.0) { return w; }
     return vec4((w.rgb * w.a * k + acc.rgb) / alpha, min(alpha, 1.0));
+}
+
+// effects.rs, deferred exterior effects: A (the result over the backdrop without them) plus
+// their change B − C (premultiplied, in the text blending space when `p4.w` ≠ 1) by the share in
+// D (`layer_tex`, channel `p4.x`: 0 shadows, 1 glows).
+@fragment
+fn fs_fxaddback(in: VOut) -> @location(0) vec4<f32> {
+    let p = local(in.pos);
+    let w = textureLoad(tex_a, p, 0);
+    let kk = textureLoad(layer_tex, p, 0);
+    let keep = select(kk.r, kk.g, op.p4.x > 0.5);
+    if (keep <= 0.0) { return w; }
+    let after = textureLoad(tex_b, p, 0);
+    let before = textureLoad(tex_c, p, 0);
+    let g = op.p4.w;
+    let gamma = g != 1.0;
+    var ea = after.rgb;
+    var eb = before.rgb;
+    var ew = w.rgb;
+    if (gamma) {
+        ea = text_enc(ea, g);
+        eb = text_enc(eb, g);
+        ew = text_enc(ew, g);
+    }
+    let d = vec4(ea * after.a - eb * before.a, after.a - before.a);
+    if (all(d == vec4(0.0))) { return w; }
+    let alpha = clamp(w.a + d.a * keep, 0.0, 1.0);
+    if (alpha <= 0.0) { return vec4(0.0); }
+    var rgb = clamp((ew * w.a + d.rgb * keep) / alpha, vec3(0.0), vec3(1.0));
+    if (gamma) { rgb = text_dec(rgb, g); }
+    return vec4(rgb, alpha);
 }
 
 fn mix_premul(a: vec4<f32>, b: vec4<f32>, k: f32) -> vec4<f32> {
