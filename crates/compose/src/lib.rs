@@ -1017,11 +1017,14 @@ pub fn effect_outline(layer: &Layer) -> Option<&photosplice_doc::vector::Path> {
 }
 
 /// The shape a layer's effects are built from over `rect` (row-major): its content's alpha
-/// (masks applied), completed for shapes with an [`effect_outline`] by the outline's coverage
-/// where the fill is see-through. With `l` the alpha and `f` the fill's own opacity (the largest
-/// alpha around), the shape is `l + (1 - f) × coverage`: Photoshop's own rasterization where the
-/// fill is opaque (it can differ from ours by a fraction of a pixel: psd-tools shape-fx2), the
-/// path where the fill fades out (psd-tools stroke-effects).
+/// (masks applied); for shapes with an [`effect_outline`], the outline's coverage. Reference
+/// builds a filled shape's effects from its path whatever the fill's opacity: an Outside 3 px
+/// stroke reaches past an Angle gradient's faded edge, and 1 px strokes follow the outline where
+/// the fill fades out (psd-tools stroke-effects, pixels off 2.69 → 1.50 %). Where the fill is
+/// opaque all around, the alpha is Reference's own rasterization of that path, so it stands in
+/// wherever it agrees with ours to a fraction of a pixel (psd-tools shape-fx2, whose Align Edges
+/// pentagon our coverage puts up to 7/255 off; with the alpha 1/255). The path is the one drawn,
+/// snapped to the grid under Align Edges.
 fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     let n = rect.width() as usize * rect.height() as usize;
     // Transparency Shapes Layer off: the effects take the whole layer as their shape (its masks
@@ -1034,24 +1037,45 @@ fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     };
     // Unmasked: the masks scale the shape, they aren't the fill's transparency.
     let a: Vec<f32> = layer.surface().map(|s| surface_to_buffer(s, rect).px.iter().map(|p| p[3]).collect()).unwrap_or_else(|| vec![0.0; n]);
-    let cov = photosplice_vector::path_coverage(path, rect);
+    // The fill's own paint, for its opacity (pattern fills: none, see below).
+    let (cov, fill) = match &layer.content {
+        LayerContent::Shape(sh) => {
+            let cb = (f64::from(cx.canvas.x0), f64::from(cx.canvas.y0), f64::from(cx.canvas.x1), f64::from(cx.canvas.y1));
+            let drawn = photosplice_vector::fill_path(sh);
+            let pb = drawn.control_bounds().unwrap_or(cb);
+            let fill = sh.fill.as_ref().filter(|f| !matches!(f, photosplice_doc::Fill::Pattern { .. })).map(|f| photosplice_vector::Paint::from_fill(f, pb, cb));
+            (photosplice_vector::path_coverage(&drawn, rect), fill)
+        }
+        _ => (photosplice_vector::path_coverage(path, rect), None),
+    };
     let mv = mask_vals(layer, rect, cx);
     let (w, h) = (rect.width() as usize, rect.height() as usize);
     let mut out = vec![0.0; n];
     for y in 0..h {
         for x in 0..w {
             let i = y * w + x;
-            // A pixel the outline covers is inside, whatever the fill's opacity.
-            let v = if cov[i] >= 1.0 - 1e-3 {
+            let (l, c) = (a[i], cov[i]);
+            let v = if c >= 1.0 - 1e-3 {
+                // A pixel the outline covers is inside, whatever the fill's opacity.
                 1.0
+            } else if l <= 0.0 && c <= 0.0 {
+                0.0
+            } else if let Some(p) = &fill {
+                // Reference's alpha where the fill is opaque around the pixel (not beside an
+                // Angle gradient's seam, say) and it agrees with the path; else the path.
+                let (px, py) = (f64::from(rect.x0) + x as f64 + 0.5, f64::from(rect.y0) + y as f64 + 0.5);
+                let opaque = (0..9).all(|k| p.at(px + f64::from(k % 3 - 1), py + f64::from(k / 3 - 1))[3] > 0.99);
+                if opaque && (l - c).abs() < 0.35 { l } else { c }
             } else {
+                // A pattern's opacity isn't at hand: the alpha, completed by the path as far as
+                // the fill (the largest alpha around) is see-through.
                 let mut f = 0.0f32;
                 for yy in y.saturating_sub(1)..(y + 2).min(h) {
                     for xx in x.saturating_sub(1)..(x + 2).min(w) {
-                        f = f.max(a[yy * w + xx]);
+                        f = f.max(a.get(yy * w + xx).copied().unwrap_or(0.0));
                     }
                 }
-                (a[i] + (1.0 - f.min(1.0)) * cov[i]).clamp(0.0, 1.0)
+                (l + (1.0 - f.min(1.0)) * c).clamp(0.0, 1.0)
             };
             out[i] = v * mask_k(&mv, i);
         }

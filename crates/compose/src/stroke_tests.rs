@@ -413,3 +413,38 @@ fn thin_center_strokes_lie_over_soft_edge_pixels() {
     let p = render_edge(0.15, StrokePosition::Outside);
     assert!(close4(p, [38.0 / 255.0, 217.0 / 255.0, 0.0, 1.0]), "{p:?}");
 }
+
+/// A filled shape's effects take its path, whatever the fill's opacity; where the fill is opaque
+/// the layer's own pixels (Reference's rasterization of that path, a fraction of a pixel from
+/// ours) stand in for it, and under Align Edges the path is the one drawn (psd-tools
+/// stroke-effects and shape-fx2).
+#[test]
+fn effect_shape_follows_the_path_and_an_opaque_fills_own_pixels() {
+    let d = doc(40, 40);
+    let raster_of = |sh: &ShapeLayer, x1: f64| {
+        let mut r = sh.clone();
+        r.path = Path::new(vec![Subpath::polygon(&[(10.0, 10.0), (x1, 10.0), (x1, 30.0), (10.0, 30.0)])]);
+        photosplice_vector::render_shape(&r, PixelFormat::RGBA8, Rect::new(0, 0, 40, 40))
+    };
+    let at = |l: &Layer, x: i32| crate::layer_shape(&d, l, Rect::from_xywh(x, 20, 1, 1))[0];
+    // The path ends half-way across column 30; the stored pixels a fifth of the way.
+    let mut half_red = Color::rgb(1.0, 0.0, 0.0);
+    half_red.alpha = 0.5;
+    for (fill, want) in [(Fill::Solid(Color::rgb(1.0, 0.0, 0.0)), 0.3), (Fill::Solid(half_red), 0.5)] {
+        let l = shape(10.0, 30.5, fill, None);
+        let LayerContent::Shape(mut sh) = l.content.clone() else { panic!("a shape") };
+        sh.cache = Some(raster_of(&sh, 30.3));
+        let l = Layer::new("shape", LayerContent::Shape(sh));
+        assert!((at(&l, 30) - want).abs() < 0.01, "{}: {}", want, at(&l, 30));
+        assert!((at(&l, 20) - 1.0).abs() < 1e-6);
+    }
+    // Align Edges: the drawn path's coverage, not the stored one's.
+    let l = shape(10.3, 30.3, Fill::Solid(half_red), None);
+    let LayerContent::Shape(mut sh) = l.content.clone() else { panic!("a shape") };
+    sh.align_edges = true;
+    let drawn = photosplice_vector::path_coverage(&photosplice_vector::fill_path(&sh), Rect::from_xywh(10, 20, 1, 1))[0];
+    let raw = photosplice_vector::path_coverage(&sh.path, Rect::from_xywh(10, 20, 1, 1))[0];
+    assert!((drawn - raw).abs() > 0.1, "drawn {drawn} raw {raw}");
+    let l = Layer::new("shape", LayerContent::Shape(sh));
+    assert!((at(&l, 10) - drawn).abs() < 1e-4, "{} want {drawn}", at(&l, 10));
+}

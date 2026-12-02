@@ -763,11 +763,14 @@ pub(crate) fn shape_key(layer: &Layer, canvas: Rect) -> u64 {
             let fr = photosplice_compose::fill_frame(layer, canvas);
             (fr.x0, fr.y0, fr.x1, fr.y1, content.is_some()).hash(&mut h);
         }
-        // A filled shape's effect shape follows its outline too.
+        // A filled shape's effect shape follows its outline (as drawn, under Align Edges) too,
+        // and the fill's opacity says where its alpha stands in for it.
         LayerContent::Shape(sh) => {
             std::mem::discriminant(&layer.content).hash(&mut h);
             if photosplice_compose::effect_outline(layer).is_some() {
-                format!("{:?}", sh.path).hash(&mut h);
+                format!("{:?}{:?}", sh.path, sh.fill).hash(&mut h);
+                sh.align_edges.hash(&mut h);
+                (canvas.x0, canvas.y0, canvas.x1, canvas.y1).hash(&mut h);
             }
         }
         other => std::mem::discriminant(other).hash(&mut h),
