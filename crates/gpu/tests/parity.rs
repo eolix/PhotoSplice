@@ -3411,3 +3411,28 @@ fn rough_noise_gradients_match_cpu_per_location() {
     d.layers.push(Layer::new("dense", LayerContent::Fill(Fill::gradient(shifted, 0.0, 1.0, GradientStyle::Linear, false))));
     assert!(photosplice_gpu::plan(&d).is_err() || g.comp.supports(&d).is_ok());
 }
+
+/// Thin strokes over soft edges: a rectangle whose edge column fades 5 → 95 % stroked 1 or 2 px
+/// Inside, Center and Outside (`effects::stroke_band`: a Center band lies over an edge pixel as
+/// a whole).
+#[test]
+fn thin_strokes_over_soft_edges() {
+    let Some(mut g) = gpu() else { return };
+    for depth in [SampleType::U8, SampleType::F32] {
+        for position in [StrokePosition::Inside, StrokePosition::Center, StrokePosition::Outside] {
+            for size in [1.0, 2.0] {
+                let mut d = Document::new("t", Size::new(64, 40), ColorMode::Rgb, depth);
+                d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 40), 1, 0.3));
+                let mut l = Layer::raster("soft", d.pixel_format());
+                let s = l.surface_mut().unwrap();
+                s.fill_rect(Rect::new(20, 10, 44, 30), &[0.9, 0.1, 0.1, 1.0]);
+                for y in 10..30 {
+                    s.fill_rect(Rect::new(19, y, 20, y + 1), &[0.9, 0.1, 0.1, (y - 9) as f32 / 21.0]);
+                }
+                l.effects.items = vec![Effect::Stroke(stroke(size, position, FxPaint::Color(Color::rgb(0.1, 0.8, 0.2))))];
+                d.layers.push(l);
+                check(&mut g, &d, &format!("{depth:?} {position:?} {size} px stroke over a soft edge"));
+            }
+        }
+    }
+}

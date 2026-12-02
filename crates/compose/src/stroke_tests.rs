@@ -386,3 +386,30 @@ fn gradient_stroke_frames_follow_the_half_covered_edge() {
         assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "ring {ring} spike {spike}");
     }
 }
+
+/// On a partly covered edge pixel a Center stroke is one band laid over the pixel: a 1 px one
+/// covers `1 − |a − ½|` of it and the layer shows through the rest, where an Inside or Outside
+/// stroke fills its side of the edge (Reference kit soft-strokes: red over blue, green strokes).
+#[test]
+fn thin_center_strokes_lie_over_soft_edge_pixels() {
+    let render_edge = |a: f32, position: StrokePosition| {
+        let mut d = Document::with_background("t", Size::new(40, 30), ColorMode::Rgb, SampleType::U8, Color::rgb(0.0, 0.0, 1.0));
+        let mut l = Layer::raster("soft", PixelFormat::RGBA8);
+        let s = l.surface_mut().unwrap();
+        s.fill_rect(Rect::new(10, 5, 30, 25), &[1.0, 0.0, 0.0, 1.0]);
+        s.fill_rect(Rect::new(9, 5, 10, 25), &[1.0, 0.0, 0.0, a]);
+        l.effects.items = vec![stroke(1.0, position, FxPaint::Color(Color::rgb(0.0, 1.0, 0.0)))];
+        d.layers.push(l);
+        px(&d, 9, 15)
+    };
+    for (a, want) in [(0.15, [13.0, 166.0, 76.0]), (0.35, [13.0, 217.0, 25.0]), (0.55, [7.0, 243.0, 5.0]), (0.85, [76.0, 166.0, 13.0])] {
+        let p = render_edge(a, StrokePosition::Center);
+        let want = [want[0] / 255.0, want[1] / 255.0, want[2] / 255.0, 1.0];
+        assert!(close4(p, want), "alpha {a}: {p:?} want {want:?}");
+    }
+    // Inside: the stroke over the layer's share; Outside: beneath it, filling the rest.
+    let p = render_edge(0.15, StrokePosition::Inside);
+    assert!(close4(p, [0.0, 38.0 / 255.0, 217.0 / 255.0, 1.0]), "{p:?}");
+    let p = render_edge(0.15, StrokePosition::Outside);
+    assert!(close4(p, [38.0 / 255.0, 217.0 / 255.0, 0.0, 1.0]), "{p:?}");
+}

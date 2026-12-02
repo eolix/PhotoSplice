@@ -468,19 +468,22 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
             out
         }
         Effect::Stroke(st) => {
-            // composite_with_effects' stroke bands (maps 0 outside, 1 inside)
+            // composite_with_effects' stroke bands (maps 0 outside, 1 inside), held back on the
+            // shape's partly covered edge pixels (`fs_mstroke`).
             let (in_w, out_w) = stroke_widths(st);
             if out_w > 0.0 {
                 // The chamfer at every width, as the CPU (compose::effects::build_maps).
                 let kind = if vector_shape { FieldKind::StrokeOutsideVectorChamfer } else { FieldKind::StrokeOutside };
                 let d = b.field(kind, out_w);
-                let mut s = stage(Kernel::MStroke, Some(d), None, [out_w, 0.0, 0.0, 0.0], 0);
+                let mut s = stage(Kernel::MStroke, Some(d), None, [out_w, 0.0, in_w, 0.0], 0);
+                s.s = Some(In::Shape);
                 s.out = Some(0);
                 b.stages.push(s);
             }
             if in_w > 0.0 {
                 let d = b.field(FieldKind::StrokeBandInside, in_w);
-                let mut s = stage(Kernel::MStroke, Some(d), None, [in_w, 0.0, 0.0, 0.0], 0);
+                let mut s = stage(Kernel::MStroke, Some(d), None, [in_w, 1.0, out_w, 0.0], 0);
+                s.s = Some(In::Shape);
                 s.out = Some(1);
                 b.stages.push(s);
             }
@@ -538,7 +541,7 @@ fn stroke_emboss_program(bv: &Bevel, strokes: &[&StrokeFx], light: &GlobalLight,
     let widths: Vec<(f32, f32)> = strokes.iter().map(|st| stroke_widths(st)).collect();
     let band = |b: &mut B, kind: FieldKind, w: f32| {
         let f = b.field(kind, w);
-        b.push(stage(Kernel::MStroke, Some(f), None, [w, 0.0, 0.0, 0.0], 0))
+        b.push(stage(Kernel::MStroke, Some(f), None, [w, -1.0, 0.0, 0.0], 0))
     };
     let union = |b: &mut B, kind: FieldKind, ws: &mut dyn Iterator<Item = f32>| {
         let mut acc: Option<In> = None;

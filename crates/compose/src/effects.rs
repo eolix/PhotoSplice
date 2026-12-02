@@ -2481,7 +2481,7 @@ pub(crate) fn composite_with_effects_prepared(
         }
         let mut m = Map::new(w, h, 0.0);
         for ((mv, a), dv) in m.v.iter_mut().zip(&shape.v).zip(&din) {
-            *mv = if inside(*a) { (in_w + 0.5 - dv).clamp(0.0, 1.0) } else { 0.0 };
+            *mv = if inside(*a) { stroke_band(widths(st), *dv, *a, true) } else { 0.0 };
         }
         // Stroke Emboss shades the inside part of a centre stroke, or of an inside stroke beside
         // outside ones, in its own colour; strokes wholly inside shade with the layer instead.
@@ -2561,7 +2561,7 @@ pub(crate) fn composite_with_effects_prepared(
             let d = stroke_field;
             let mut share = vec![0.0f32; w * h];
             for (i, sh) in share.iter_mut().enumerate() {
-                let band = (out_w + 0.5 - d[i]).clamp(0.0, 1.0);
+                let band = stroke_band(widths(st), d[i], shape.v[i], false);
                 // The stroke lies outside the layer's pixels. Beneath the layer it may show only
                 // through the part of the pixel the shape doesn't cover (`outline_share`): none
                 // beneath a fully covered pixel, whatever the layer's fill and blend mode (a
@@ -2752,6 +2752,29 @@ pub fn outline_share(cov: f32, l: f32) -> f32 {
     }
     let rest = 1.0 - l.clamp(0.0, 1.0);
     if rest <= 1e-6 { 1.0 } else { (outside / rest).min(1.0) }
+}
+
+/// Coverage of the inside (`inside_part`) or outside part of a stroke `widths` (inside, outside)
+/// at distance `d` from the shape's edge, on a pixel the shape covers `a` of: the part's
+/// `width + ½ − d`. On a partly covered edge pixel a stroke with both parts (Center) is one band
+/// across the edge, laid over the pixel as a whole: both parts take the share of the pixel it
+/// covers, `min(a, inside) + min(1 − a, outside)`; a single part takes at most its width of the
+/// part of the pixel on its side. A Center 1 px stroke over a 15 % edge pixel covers 65 % of it
+/// and leaves 5 % of the layer showing; the whole inside part painted over the layer left none
+/// and covered all of it (Reference kit soft-strokes: alpha 5 to 95 % edges, Inside, Center and
+/// Outside 1 to 4 px, every pixel within 1/255).
+fn stroke_band(widths: (f32, f32), d: f32, a: f32, inside_part: bool) -> f32 {
+    let (in_w, out_w) = widths;
+    let width = if inside_part { in_w } else { out_w };
+    let band = (width + 0.5 - d).clamp(0.0, 1.0);
+    if a <= INSIDE_EPS || a >= 1.0 - INSIDE_EPS {
+        return band;
+    }
+    if in_w > 0.0 && out_w > 0.0 {
+        return (a.min(in_w) + (1.0 - a).min(out_w)).clamp(0.0, 1.0);
+    }
+    let part = if inside_part { a } else { 1.0 - a };
+    band.min(width / part)
 }
 
 /// (inside width, outside width) of a stroke.

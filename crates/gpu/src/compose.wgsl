@@ -1763,11 +1763,25 @@ fn fs_mbeveltex(in: VOut) -> @location(0) vec4<f32> {
     return mout(textureLoad(tex_a, p, 0).r + op.p0.x * l);
 }
 
-// Stroke band from a distance map: clamp(width + 0.5 - d), p0.x = width.
+// Stroke band from a distance map (`effects::stroke_band`): clamp(width + 0.5 - d), p0.x = width,
+// p0.y = 1 for the inside part, 0 the outside one, −1 the plain band (Stroke Emboss's ring), p0.z
+// the other part's width. On a partly covered edge pixel of the shape S (`layer_tex`): with both
+// parts, the share of the pixel the band across the edge covers; one part, at most its width of
+// the part of the pixel on its side.
 @fragment
 fn fs_mstroke(in: VOut) -> @location(0) vec4<f32> {
-    let d = textureLoad(tex_a, local(in.pos), 0).r;
-    return mout(clamp(op.p0.x + 0.5 - d, 0.0, 1.0));
+    let p = local(in.pos);
+    let d = textureLoad(tex_a, p, 0).r;
+    let band = clamp(op.p0.x + 0.5 - d, 0.0, 1.0);
+    if (op.p0.y < -0.5) { return mout(band); }
+    let a = textureLoad(layer_tex, p, 0).r;
+    if (a <= INSIDE_EPS || a >= 1.0 - INSIDE_EPS) { return mout(band); }
+    let inside = op.p0.y > 0.5;
+    let in_w = select(op.p0.z, op.p0.x, inside);
+    let out_w = select(op.p0.x, op.p0.z, inside);
+    if (in_w > 0.0 && out_w > 0.0) { return mout(clamp(min(a, in_w) + min(1.0 - a, out_w), 0.0, 1.0)); }
+    let part = select(1.0 - a, a, inside);
+    return mout(min(band, op.p0.x / part));
 }
 
 // Stroke Emboss's strokes (`effects::build_maps`): p0.x = 0: max(A, B), their union; 1: A inside
