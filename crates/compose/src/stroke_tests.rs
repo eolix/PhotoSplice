@@ -314,3 +314,44 @@ fn outside_stroke_on_partial_fill_raster_layer_keeps_interior_free_of_stroke() {
     let stroke_pixel = px(&d, 13, 20);
     assert!(close4(stroke_pixel, [0.0, 0.0, 1.0, 1.0]), "outside stroke must be blue: {stroke_pixel:?}");
 }
+
+/// A gradient stroke's frame grows past the layer by the stroke's outside width less a pixel for
+/// a Linear gradient (psd-tools stroke-effects), by the whole width, or a pixel for an Inside
+/// stroke, for a Radial one, and a Radial stroke not aligned with the layer grows the canvas
+/// alike (Reference kit radial-strokes: a 40 × 19 rectangle's 12 px Outside stroke spans 64 px,
+/// its 9 px Inside stroke 42; on a 160 × 120 canvas 184 and 162).
+#[test]
+fn gradient_stroke_frames_grow_by_style() {
+    let mut d = Document::with_background("s", Size::new(160, 120), ColorMode::Rgb, SampleType::U8, Color::WHITE);
+    let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+    l.surface_mut().unwrap().fill_rect(Rect::new(60, 50, 100, 69), &[0.5, 0.5, 0.5, 1.0]);
+    let gradient = |style, align| Gradient {
+        stops: vec![(0.0, Color::BLACK), (1.0, Color::WHITE)],
+        opacity_stops: vec![],
+        style,
+        angle: 0.0,
+        scale: 1.0,
+        reverse: false,
+        align,
+        offset: (0.0, 0.0),
+        color_stops: 0,
+        source: None,
+    };
+    let stroke = |style, align, position, size| StrokeFx {
+        common: FxCommon::new(BlendMode::Normal, 1.0),
+        size,
+        position,
+        paint: FxPaint::Gradient(gradient(style, align)),
+    };
+    for (st, want) in [
+        (stroke(GradientStyle::Radial, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
+        (stroke(GradientStyle::Radial, true, StrokePosition::Inside, 9.0), Rect::new(59, 49, 101, 70)),
+        (stroke(GradientStyle::Linear, true, StrokePosition::Outside, 12.0), Rect::new(49, 39, 111, 80)),
+        (stroke(GradientStyle::Radial, false, StrokePosition::Outside, 12.0), Rect::new(-12, -12, 172, 132)),
+        (stroke(GradientStyle::Linear, false, StrokePosition::Outside, 12.0), Rect::new(0, 0, 160, 120)),
+    ] {
+        l.effects.items = vec![Effect::Stroke(st.clone())];
+        d.layers = vec![l.clone()];
+        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "{st:?}");
+    }
+}

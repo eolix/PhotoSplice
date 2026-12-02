@@ -1973,13 +1973,14 @@ pub struct FxMaps {
     /// `shape` joins the alpha with a filled shape's outline (`crate::effect_outline`).
     outline: bool,
     /// Frames of gradient strokes by outside width (bits): see [`stroke_frame`].
-    frames: Vec<(u32, Rect)>,
+    frames: Vec<(i32, Rect)>,
 }
 
 impl FxMaps {
     /// The frame of a gradient stroke `st` of this layer (see [`stroke_frame`]), if built.
-    pub fn stroke_frame(&self, st: &photosplice_doc::StrokeFx) -> Option<Rect> {
-        self.frames.iter().find(|f| f.0 == stroke_widths(st).1.to_bits()).map(|f| f.1)
+    pub fn stroke_frame(&self, st: &photosplice_doc::StrokeFx, canvas: Rect) -> Option<Rect> {
+        let grow = stroke_frame_growth(st);
+        stroke_gradient_frame(st, self.frames.iter().find(|f| f.0 == grow).map(|f| f.1), canvas)
     }
 }
 
@@ -2167,14 +2168,14 @@ pub(crate) fn build_maps_prepared(
     // Without an outline (unfilled shapes), estimate the vector outline from local coverage.
     let outline = crate::effect_outline(layer).is_some();
     let vdout = (out_stroke && vector_shape && !outline).then(|| dist_outside_by(&local_coverage(&shape), Metric::Chamfer));
-    let mut frames: Vec<(u32, Rect)> = Vec::new();
+    let mut frames: Vec<(i32, Rect)> = Vec::new();
     for e in &items {
         if let Effect::Stroke(st) = e
             && matches!(st.paint, FxPaint::Gradient(_))
         {
-            let out_w = stroke_widths(st).1;
-            if !frames.iter().any(|f| f.0 == out_w.to_bits()) {
-                frames.push((out_w.to_bits(), stroke_frame(&shape, out_w, rect)));
+            let grow = stroke_frame_growth(st);
+            if !frames.iter().any(|f| f.0 == grow) {
+                frames.push((grow, stroke_frame(&shape, grow, rect)));
             }
         }
     }
@@ -2471,7 +2472,8 @@ pub(crate) fn composite_with_effects_prepared(
     // are slid beneath it, so the first listed (top) instance is processed first.
     let widths = stroke_widths;
     // A gradient stroke aligned with the layer spans the stroke's own extent.
-    let frame = |st: &photosplice_doc::StrokeFx| maps.stroke_frame(st).unwrap_or(sb);
+    // A stroke's gradient frame is resolved here, aligned or not: it is passed as both frames.
+    let frame = |st: &photosplice_doc::StrokeFx| maps.stroke_frame(st, canvas).unwrap_or(sb);
     for st in strokes.iter().rev().copied() {
         let (in_w, _) = widths(st);
         if in_w <= 0.0 {
@@ -2489,13 +2491,13 @@ pub(crate) fn composite_with_effects_prepared(
             Vec::new()
         };
         if embossed.is_empty() {
-            paint_fx(&mut lay, &m, &st.paint, frame(st), canvas, anchor, big, st.common.blend, st.common.opacity, patterns);
+            paint_fx(&mut lay, &m, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, st.common.opacity, patterns);
         } else {
             // Stroke Emboss: the stroke's inside part shaded in its own colour too, then laid over
             // the layer by its coverage.
             let mut stroked = lay.clone();
             let ones = Map { w, h, v: m.v.iter().map(|&v| if v > 0.0 { 1.0 } else { 0.0 }).collect() };
-            paint_fx(&mut stroked, &ones, &st.paint, frame(st), canvas, anchor, big, st.common.blend, 1.0, patterns);
+            paint_fx(&mut stroked, &ones, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, 1.0, patterns);
             for i in embossed {
                 if let Some(Effect::BevelEmboss(b)) = items.get(i) {
                     paint_color(&mut stroked, &rel(fx(i, 0)), rgb(&b.highlight_color), b.highlight.blend, b.highlight.opacity);
@@ -2588,7 +2590,7 @@ pub(crate) fn composite_with_effects_prepared(
             let mut blended = base.clone();
             let ones = Map { w, h, v: share.iter().map(|&s| if s > 0.0 { 1.0 } else { 0.0 }).collect() };
             let paint_blend = if st.common.blend == BlendMode::Dissolve { BlendMode::Normal } else { st.common.blend };
-            paint_fx(&mut blended, &ones, &st.paint, frame(st), canvas, anchor, big, paint_blend, 1.0, patterns);
+            paint_fx(&mut blended, &ones, &st.paint, frame(st), frame(st), anchor, big, paint_blend, 1.0, patterns);
             // Stroke Emboss shades the stroke itself, so a partly covered edge pixel keeps its
             // backdrop share unshaded (Reference corpus bevel-stroke-smooth: edge pixels nearly
             // white where shading the composite made them up to 125/255 dark).
@@ -2761,12 +2763,44 @@ pub fn stroke_widths(st: &photosplice_doc::StrokeFx) -> (f32, f32) {
     }
 }
 
-/// The frame a gradient stroke aligned with the layer is laid out in: the pixel bounds of the
-/// effect shape (over `rect`) grown by the stroke's outside width less one pixel. Photoshop
-/// spans the gradient over the stroke's extent, not the layer's: a 4 px outside stroke around a
-/// 22 px square runs its 90° gradient over 28 px (psd-tools stroke-effects), a 3 px one around
-/// 36 px of type over 40 px (psd-tools effect-stroke-gradient).
-fn stroke_frame(shape: &Map, out_w: f32, rect: Rect) -> Rect {
+/// How far the frame a gradient stroke is laid out in grows past the layer's pixel bounds. A
+/// Linear (or Reflected, Angle, Diamond) gradient spans the stroke's outside width less one pixel:
+/// a 4 px outside stroke around a 22 px square runs its 90° gradient over 28 px (psd-tools
+/// stroke-effects), a 3 px one around 36 px of type over 40 px (psd-tools
+/// effect-stroke-gradient). A Radial one spans the whole width, and an Inside stroke's a pixel:
+/// a 40 × 19 rectangle's 12 px Outside stroke has radius 32 at 100 %, its 9 px Inside stroke 21
+/// (Reference kit radial-strokes, layer and canvas frames: all within 1/255; out_w − 1 gave 31
+/// and 20).
+pub fn stroke_frame_growth(st: &photosplice_doc::StrokeFx) -> i32 {
+    let out_w = stroke_widths(st).1;
+    if !out_w.is_finite() {
+        return 0;
+    }
+    let w = out_w.clamp(0.0, MAX_REACH).ceil() as i32;
+    if stroke_is_radial(st) { w.max(1) } else { (w - 1).max(0) }
+}
+
+fn stroke_is_radial(st: &photosplice_doc::StrokeFx) -> bool {
+    matches!(&st.paint, FxPaint::Gradient(g) if g.style == photosplice_doc::GradientStyle::Radial)
+}
+
+/// The frame a gradient stroke is laid out in: aligned with the layer, the pixel bounds of the
+/// effect shape grown by [`stroke_frame_growth`] (`aligned`, from [`FxMaps::stroke_frame`]); off,
+/// the canvas, grown alike for a Radial gradient (Reference kit radial-strokes: a 160 px canvas's
+/// 12 px Outside stroke has radius 92). `None` for other paints.
+pub fn stroke_gradient_frame(st: &photosplice_doc::StrokeFx, aligned: Option<Rect>, canvas: Rect) -> Option<Rect> {
+    let FxPaint::Gradient(g) = &st.paint else { return None };
+    if g.align {
+        aligned
+    } else if stroke_is_radial(st) {
+        Some(canvas.inflate(stroke_frame_growth(st)))
+    } else {
+        Some(canvas)
+    }
+}
+
+/// The pixel bounds of the effect shape (over `rect`) grown by `grow` pixels.
+fn stroke_frame(shape: &Map, grow: i32, rect: Rect) -> Rect {
     let (mut x0, mut y0, mut x1, mut y1) = (usize::MAX, usize::MAX, 0usize, 0usize);
     for y in 0..shape.h {
         for x in 0..shape.w {
@@ -2778,7 +2812,6 @@ fn stroke_frame(shape: &Map, out_w: f32, rect: Rect) -> Rect {
     if x0 == usize::MAX {
         return rect;
     }
-    let grow = if out_w.is_finite() { (out_w.min(MAX_REACH).ceil() as i32 - 1).max(0) } else { 0 };
     Rect::new(rect.x0 + x0 as i32, rect.y0 + y0 as i32, rect.x0 + x1 as i32, rect.y0 + y1 as i32).inflate(grow)
 }
 

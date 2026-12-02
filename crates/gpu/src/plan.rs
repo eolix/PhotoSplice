@@ -1435,7 +1435,7 @@ impl<'a> Planner<'a> {
                 if in_w > 0.0 && !embossed.is_empty() {
                     // Stroke Emboss: the stroke at full strength over a copy of the layer, shaded,
                     // then laid over the layer by the stroke's band × opacity.
-                    let paint = self.fx_paint(&st.paint, anchor);
+                    let paint = self.stroke_paint(layer, st, anchor);
                     let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
                     let base = self.retain(l);
                     let stroked = self.paint(base, content, Cov::One, &paint, st.common.blend, 1.0, F_GATE, clip, frame);
@@ -1449,7 +1449,7 @@ impl<'a> Planner<'a> {
                     p.clip = Some(clip);
                     l = self.emit(p);
                 } else if in_w > 0.0 {
-                    let paint = self.fx_paint(&st.paint, anchor);
+                    let paint = self.stroke_paint(layer, st, anchor);
                     l = self.paint(
                         l,
                         content,
@@ -1525,7 +1525,7 @@ impl<'a> Planner<'a> {
                 cover = Some(init(self, ll, None, INIT_COVER, 1.0));
             }
             for (n, &(i, st)) in outs.iter().enumerate() {
-                let paint = self.fx_paint(&st.paint, anchor);
+                let paint = self.stroke_paint(layer, st, anchor);
                 let flags = F_STROKE_OUT | if vector_shape { F_VECTOR } else { 0 } | if outline { F_OUTLINE } else { 0 } | if n == 0 { F_FIRST } else { 0 };
                 let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
                 // Stroke Emboss: the stroke over the result at full strength, shaded by the
@@ -1701,6 +1701,14 @@ impl<'a> Planner<'a> {
         }
     }
 
+    /// A stroke's paint, a gradient laid out in the stroke's own frame (`compose::stroke_frame`).
+    fn stroke_paint(&self, layer: &'a Layer, st: &'a photosplice_doc::StrokeFx, anchor: (f64, f64)) -> Paint<'a> {
+        match (&st.paint, photosplice_compose::stroke_frame(self.cx.doc, layer, st)) {
+            (FxPaint::Gradient(g), Some(frame)) => Paint::GradientIn(g, frame),
+            _ => self.fx_paint(&st.paint, anchor),
+        }
+    }
+
     fn glow_paint(&self, g: &'a Glow, anchor: (f64, f64)) -> Paint<'a> {
         match &g.paint {
             FxPaint::Gradient(gradient) => Paint::GlowGradient(photosplice_compose::effects::glow_gradient(g, gradient), photosplice_compose::effects::glow_gradient_gain(g)),
@@ -1738,10 +1746,14 @@ impl<'a> Planner<'a> {
         match paint {
             Paint::None => {}
             Paint::Color(c) => p.color = [c[0], c[1], c[2], 1.0],
-            Paint::Gradient(g) => {
+            Paint::Gradient(g) | Paint::GradientIn(g, _) => {
                 // effects::paint_fx: whole-pixel end points (fill_layout::gradient_layout), over
-                // the canvas when not aligned with the layer.
-                let sb = if g.align { sb } else { self.cx.canvas };
+                // the canvas when not aligned with the layer (a stroke's frame comes resolved).
+                let sb = match paint {
+                    Paint::GradientIn(_, frame) => *frame,
+                    _ if g.align => sb,
+                    _ => self.cx.canvas,
+                };
                 let (angle, scale, offset) = photosplice_compose::fill_layout::gradient_layout(g.style, g.angle, g.scale, g.offset, sb);
                 p.params[0] = [angle, scale, if g.reverse { 1.0 } else { 0.0 }, style_index(g.style)];
                 p.params[1] = [sb.x0 as f32, sb.y0 as f32, sb.width() as f32, sb.height() as f32];
@@ -1811,6 +1823,9 @@ enum Paint<'a> {
     None,
     Color([f32; 3]),
     Gradient(&'a Gradient),
+    /// A gradient laid out in a frame resolved beforehand, aligned with the layer or not (a
+    /// stroke's: `compose::stroke_frame`).
+    GradientIn(&'a Gradient, Rect),
     /// A glow's gradient (`effects::glow_gradient`) with its opacity gain (`effects::paint_glow`).
     GlowGradient(std::borrow::Cow<'a, Gradient>, f32),
     Pattern(&'a Pattern, Placement),

@@ -93,9 +93,40 @@ mod tests {
         assert!((a0 - a1).abs() < 1e-4 && (s0 - s1).abs() < 1e-4, "{a0} {a1} {s0} {s1}");
         assert!((o1.0 - o0.0 - 0.25).abs() < 1e-4 && (o1.1 - o0.1 + 0.1).abs() < 1e-4, "{o0:?} {o1:?}");
         // Non-snapping styles and bad offsets pass through.
-        assert_eq!(gradient_layout(GradientStyle::Radial, 30.0, 1.0, (0.2, 0.1), big), (30.0, 1.0, (0.2, 0.1)));
+        assert_eq!(gradient_layout(GradientStyle::Angle, 30.0, 1.0, (0.2, 0.1), big), (30.0, 1.0, (0.2, 0.1)));
         let (_, _, o) = gradient_layout(GradientStyle::Linear, 30.0, 1.0, (f32::NAN, 0.0), big);
         assert!(o.0.is_nan());
+    }
+
+    /// Radial gradients sit on the pixel holding the frame's centre with a whole-pixel radius
+    /// vector (photosplice_vector::gradient::radial_layout). Reference kits radial-layout (layer
+    /// effect overlays) and radial-fills (fill layers): (frame, angle, scale) → (centre, radius).
+    #[test]
+    fn radial_layout_matches_reference() {
+        // (frame, angle, scale, centre, radius)
+        type Case = (Rect, f32, f32, (f32, f32), f32);
+        let cases: [Case; 9] = [
+            (Rect::new(20, 20, 60, 39), 90.0, 1.12, (40.5, 29.5), 10.0),
+            (Rect::new(20, 20, 59, 39), 0.0, 1.0, (39.5, 29.5), 20.0),
+            (Rect::new(20, 20, 59, 39), 45.0, 1.0, (39.5, 29.5), 10f32.hypot(9.0)),
+            (Rect::new(20, 20, 60, 39), 45.0, 1.0, (40.5, 29.5), 9.0 * std::f32::consts::SQRT_2),
+            (Rect::new(20, 20, 61, 41), 0.0, 1.5, (40.5, 30.5), 30.0),
+            (Rect::new(0, 0, 160, 120), 30.0, 1.0, (80.5, 60.5), 80f32.hypot(47.0)),
+            (Rect::new(0, 0, 160, 120), 30.0, 1.12, (80.5, 60.5), 89f32.hypot(51.0)),
+            (Rect::new(0, 0, 161, 121), 0.0, 1.0, (80.5, 60.5), 81.0),
+            (Rect::new(0, 0, 161, 121), 45.0, 1.0, (80.5, 60.5), 61f32.hypot(60.0)),
+        ];
+        for (f, angle, scale, centre, radius) in cases {
+            let (a, s, o) = gradient_layout(GradientStyle::Radial, angle, scale, (0.0, 0.0), f);
+            let (w, h) = (f.width() as f32, f.height() as f32);
+            let c = (f.x0 as f32 + w / 2.0 + o.0 * w, f.y0 as f32 + h / 2.0 + o.1 * h);
+            let r = s * photosplice_vector::gradient::gradient_units(a, w, h).1 / 2.0;
+            assert!((c.0 - centre.0).abs() < 1e-3 && (c.1 - centre.1).abs() < 1e-3, "{f:?} {angle} {scale}: centre {c:?}");
+            assert!((r - radius).abs() < 1e-3, "{f:?} {angle} {scale}: radius {r} vs Reference {radius}");
+            // The pixel holding the centre starts the gradient.
+            let t = crate::effects::gradient_t(GradientStyle::Radial, a, s, false, o, f, centre.0, centre.1);
+            assert!(t < 1e-4, "{t}");
+        }
     }
 
     #[test]
@@ -107,6 +138,11 @@ mod tests {
             let t = fill_gradient_t(GradientStyle::Linear, ang, sc, false, Rect::new(0, 0, 4, 4), 1.5, 1.5);
             assert!(t.is_nan() || (0.0..=1.0).contains(&t));
         }
-        assert_eq!(fill_gradient_layout(GradientStyle::Radial, 30.0, 1.0, f), (30.0, 1.0, (0.0, 0.0)));
+        assert_eq!(fill_gradient_layout(GradientStyle::Diamond, 30.0, 1.0, f), (30.0, 1.0, (0.0, 0.0)));
+        for (ang, sc) in [(f32::NAN, 1.0), (30.0, f32::INFINITY), (30.0, 0.0), (1e30, 1.0)] {
+            let (a, s, o) = fill_gradient_layout(GradientStyle::Radial, ang, sc, Rect::new(0, 0, 4, 4));
+            let t = crate::effects::gradient_t(GradientStyle::Radial, a, s, false, o, Rect::new(0, 0, 4, 4), 1.5, 1.5);
+            assert!(t.is_nan() || (0.0..=1.0).contains(&t));
+        }
     }
 }

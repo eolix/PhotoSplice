@@ -1235,16 +1235,16 @@ pub fn layer_shape(doc: &Document, layer: &Layer, rect: Rect) -> Vec<f32> {
     effect_shape(layer, rect, &cx)
 }
 
-/// The frame a gradient stroke `st` of `layer` is laid out in (`effects::FxMaps::stroke_frame`),
-/// from the layer's cached effect maps; `None` when `st` isn't a gradient stroke of the layer.
-/// For the GPU compositor.
+/// The frame a gradient stroke `st` of `layer` is laid out in (`effects::FxMaps::stroke_frame`:
+/// aligned with the layer or not, resolved), from the layer's cached effect maps; `None` when
+/// `st` isn't a gradient stroke of the layer. For the GPU compositor.
 pub fn stroke_frame(doc: &Document, layer: &Layer, st: &photosplice_doc::StrokeFx) -> Option<Rect> {
     if !matches!(st.paint, photosplice_doc::FxPaint::Gradient(_)) || !effects::has_effects(layer) {
         return None;
     }
     let patterns = pattern::PreparedPatterns::new(&doc.patterns, pattern::PREPARED_PATTERN_BYTES).in_mode(doc.pixel_format().mode);
     let cx = Ctx::for_doc(doc, &patterns);
-    effect_maps_in(layer, doc.bounds(), &cx).stroke_frame(st)
+    effect_maps_in(layer, doc.bounds(), &cx).stroke_frame(st, doc.bounds())
 }
 
 pub fn surface_to_buffer(s: &Surface, rect: Rect) -> Buffer {
