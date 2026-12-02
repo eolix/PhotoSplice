@@ -2763,56 +2763,61 @@ pub fn stroke_widths(st: &photosplice_doc::StrokeFx) -> (f32, f32) {
     }
 }
 
-/// How far the frame a gradient stroke is laid out in grows past the layer's pixel bounds. A
-/// Linear (or Reflected, Angle, Diamond) gradient spans the stroke's outside width less one pixel:
-/// a 4 px outside stroke around a 22 px square runs its 90° gradient over 28 px (psd-tools
-/// stroke-effects), a 3 px one around 36 px of type over 40 px (psd-tools
-/// effect-stroke-gradient). A Radial one spans the whole width, and an Inside stroke's a pixel:
-/// a 40 × 19 rectangle's 12 px Outside stroke has radius 32 at 100 %, its 9 px Inside stroke 21
-/// (Reference kit radial-strokes, layer and canvas frames: all within 1/255; out_w − 1 gave 31
-/// and 20).
+/// How far the frame a gradient stroke is laid out in reaches past the effect shape: the stroke's
+/// outside width, at least a pixel (an Inside stroke's), whatever the gradient's style. A
+/// 40 × 19 rectangle's Outside 4 / Outside 3 / Center 4 / Inside 4 strokes run a 0° Linear
+/// gradient over 48 / 46 / 44 / 42 px and a 90° one over 27 / 25 / 23 / 21 px (Reference kit
+/// stroke-frames); its 12 px Outside stroke has a Radial radius of 32 at 100 %, its 9 px Inside
+/// stroke 21 (Reference kit radial-strokes). See [`stroke_frame`] for the shape's partly covered
+/// edge.
 pub fn stroke_frame_growth(st: &photosplice_doc::StrokeFx) -> i32 {
     let out_w = stroke_widths(st).1;
     if !out_w.is_finite() {
         return 0;
     }
     let w = out_w.clamp(0.0, MAX_REACH).ceil() as i32;
-    if stroke_is_radial(st) { w.max(1) } else { (w - 1).max(0) }
+    w.max(1)
 }
 
-fn stroke_is_radial(st: &photosplice_doc::StrokeFx) -> bool {
-    matches!(&st.paint, FxPaint::Gradient(g) if g.style == photosplice_doc::GradientStyle::Radial)
-}
-
-/// The frame a gradient stroke is laid out in: aligned with the layer, the pixel bounds of the
-/// effect shape grown by [`stroke_frame_growth`] (`aligned`, from [`FxMaps::stroke_frame`]); off,
-/// the canvas, grown alike for a Radial gradient (Reference kit radial-strokes: a 160 px canvas's
-/// 12 px Outside stroke has radius 92). `None` for other paints.
+/// The frame a gradient stroke is laid out in: aligned with the layer, the effect shape's frame
+/// ([`stroke_frame`], `aligned`, from [`FxMaps::stroke_frame`]); off, the canvas, grown alike by
+/// [`stroke_frame_growth`] (Reference kits radial-strokes and stroke-frames: a 160 px canvas's
+/// 12 px Outside stroke has radius 92; a 160 × 120 canvas's Outside 4 stroke runs a 0° Linear
+/// gradient over 168 px, its Inside 4 stroke over 162, every pixel exact). `None` for other paints.
 pub fn stroke_gradient_frame(st: &photosplice_doc::StrokeFx, aligned: Option<Rect>, canvas: Rect) -> Option<Rect> {
     let FxPaint::Gradient(g) = &st.paint else { return None };
-    if g.align {
-        aligned
-    } else if stroke_is_radial(st) {
-        Some(canvas.inflate(stroke_frame_growth(st)))
-    } else {
-        Some(canvas)
-    }
+    if g.align { aligned } else { Some(canvas.inflate(stroke_frame_growth(st))) }
 }
 
-/// The pixel bounds of the effect shape (over `rect`) grown by `grow` pixels.
+/// The frame of a gradient stroke reaching `grow` pixels past the effect shape (over `rect`): the
+/// pixels the shape grown by `grow` covers by more than half. A pixel the shape covers by more
+/// than half takes `grow` pixels around it, one it covers by less `grow − 1`, as its edge lies
+/// short of the pixel's centre (Reference kit stroke-frames: a 1 px ring of 20 or 45 % alpha
+/// around a rectangle leaves an Outside 4 stroke's frame as it is, one of 55 or 80 % grows it a
+/// pixel; a 30 % spike above it doesn't move it, an opaque one moves it 4 px out). So type, its
+/// edge rows mostly below half, runs a 3 px stroke's gradient over 40 px where its 36 px of pixels
+/// grown 3 px span 42 (psd-tools effect-stroke-gradient).
 fn stroke_frame(shape: &Map, grow: i32, rect: Rect) -> Rect {
-    let (mut x0, mut y0, mut x1, mut y1) = (usize::MAX, usize::MAX, 0usize, 0usize);
-    for y in 0..shape.h {
-        for x in 0..shape.w {
-            if shape.v[y * shape.w + x] > INSIDE_EPS {
-                (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x + 1), y1.max(y + 1));
-            }
+    // (x0, y0, x1, y1) of the pixels covered at all and of those covered by more than half.
+    let empty = (usize::MAX, usize::MAX, 0usize, 0usize);
+    let (mut any, mut half) = (empty, empty);
+    let add = |b: &mut (usize, usize, usize, usize), x: usize, y: usize| *b = (b.0.min(x), b.1.min(y), b.2.max(x + 1), b.3.max(y + 1));
+    for (i, &a) in shape.v.iter().enumerate() {
+        let (x, y) = (i % shape.w.max(1), i / shape.w.max(1));
+        if a > INSIDE_EPS {
+            add(&mut any, x, y);
+        }
+        if a > 0.5 {
+            add(&mut half, x, y);
         }
     }
-    if x0 == usize::MAX {
+    if any.0 == usize::MAX {
         return rect;
     }
-    Rect::new(rect.x0 + x0 as i32, rect.y0 + y0 as i32, rect.x0 + x1 as i32, rect.y0 + y1 as i32).inflate(grow)
+    let to_rect =
+        |b: (usize, usize, usize, usize), g: i32| Rect::new(rect.x0 + b.0 as i32, rect.y0 + b.1 as i32, rect.x0 + b.2 as i32, rect.y0 + b.3 as i32).inflate(g);
+    let frame = to_rect(any, grow.saturating_sub(1).max(0));
+    if half.0 == usize::MAX { frame } else { frame.union(&to_rect(half, grow)) }
 }
 
 /// A stroked shape's vector stroke, composited apart from its fill (which the compositor then

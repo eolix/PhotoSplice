@@ -190,14 +190,14 @@ fn gradient_stroke_spans_the_strokes_extent() {
     let g = Gradient { stops: vec![(0.0, Color::BLACK), (1.0, Color::WHITE)], angle: 90.0, ..Gradient::default() };
     l.effects.items = vec![stroke(4.0, StrokePosition::Outside, FxPaint::Gradient(g))];
     d.layers.push(l);
-    // The frame is the square grown by 3 px (7..33), laid out like every linear gradient
+    // The frame is the square grown by the stroke's 4 px (6..34), laid out like every linear gradient
     // (fill_layout::gradient_layout); the layer's own bounds would give other values.
     let t_in = |frame: Rect, x: i32, y: i32| {
         let (a, s, o) = crate::fill_layout::gradient_layout(GradientStyle::Linear, 90.0, 1.0, (0.0, 0.0), frame);
         effects::gradient_t(GradientStyle::Linear, a, s, false, o, frame, x as f32 + 0.5, y as f32 + 0.5)
     };
-    let (stroke_frame, layer_frame) = (Rect::new(7, 7, 33, 33), Rect::new(10, 10, 30, 30));
-    for y in [7, 9, 31, 32] {
+    let (stroke_frame, layer_frame) = (Rect::new(6, 6, 34, 34), Rect::new(10, 10, 30, 30));
+    for y in [6, 9, 31, 33] {
         let p = px(&d, 20, y);
         assert!((p[0] - t_in(stroke_frame, 20, y)).abs() <= 0.01, "row {y}: {p:?}");
     }
@@ -315,17 +315,34 @@ fn outside_stroke_on_partial_fill_raster_layer_keeps_interior_free_of_stroke() {
     assert!(close4(stroke_pixel, [0.0, 0.0, 1.0, 1.0]), "outside stroke must be blue: {stroke_pixel:?}");
 }
 
-/// A gradient stroke's frame grows past the layer by the stroke's outside width less a pixel for
-/// a Linear gradient (psd-tools stroke-effects), by the whole width, or a pixel for an Inside
-/// stroke, for a Radial one, and a Radial stroke not aligned with the layer grows the canvas
-/// alike (Reference kit radial-strokes: a 40 × 19 rectangle's 12 px Outside stroke spans 64 px,
-/// its 9 px Inside stroke 42; on a 160 × 120 canvas 184 and 162).
+/// A gradient stroke's frame grows past the layer by the stroke's outside width (rounded up), at
+/// least a pixel, whatever the gradient's style, and a stroke not aligned with the layer grows the
+/// canvas alike (Reference kits radial-strokes and stroke-frames: a 40 × 19 rectangle's 12 px
+/// Outside stroke spans 64 px, its 9 px Inside stroke 42, a Center 3 one 44; on a 160 × 120
+/// canvas 184 and 162).
 #[test]
-fn gradient_stroke_frames_grow_by_style() {
+fn gradient_stroke_frames_grow_by_the_outside_width() {
     let mut d = Document::with_background("s", Size::new(160, 120), ColorMode::Rgb, SampleType::U8, Color::WHITE);
     let mut l = Layer::raster("rect", PixelFormat::RGBA8);
     l.surface_mut().unwrap().fill_rect(Rect::new(60, 50, 100, 69), &[0.5, 0.5, 0.5, 1.0]);
-    let gradient = |style, align| Gradient {
+    for (st, want) in [
+        (gradient_stroke(GradientStyle::Radial, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
+        (gradient_stroke(GradientStyle::Radial, true, StrokePosition::Inside, 9.0), Rect::new(59, 49, 101, 70)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Inside, 4.0), Rect::new(59, 49, 101, 70)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Center, 3.0), Rect::new(58, 48, 102, 71)),
+        (gradient_stroke(GradientStyle::Radial, false, StrokePosition::Outside, 12.0), Rect::new(-12, -12, 172, 132)),
+        (gradient_stroke(GradientStyle::Linear, false, StrokePosition::Outside, 4.0), Rect::new(-4, -4, 164, 124)),
+    ] {
+        l.effects.items = vec![Effect::Stroke(st.clone())];
+        d.layers = vec![l.clone()];
+        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "{st:?}");
+    }
+}
+
+/// A black → white stroke `style` gradient at 0°, `align`ed with the layer or not.
+fn gradient_stroke(style: GradientStyle, align: bool, position: StrokePosition, size: f32) -> StrokeFx {
+    let gradient = Gradient {
         stops: vec![(0.0, Color::BLACK), (1.0, Color::WHITE)],
         opacity_stops: vec![],
         style,
@@ -337,21 +354,35 @@ fn gradient_stroke_frames_grow_by_style() {
         color_stops: 0,
         source: None,
     };
-    let stroke = |style, align, position, size| StrokeFx {
-        common: FxCommon::new(BlendMode::Normal, 1.0),
-        size,
-        position,
-        paint: FxPaint::Gradient(gradient(style, align)),
-    };
-    for (st, want) in [
-        (stroke(GradientStyle::Radial, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
-        (stroke(GradientStyle::Radial, true, StrokePosition::Inside, 9.0), Rect::new(59, 49, 101, 70)),
-        (stroke(GradientStyle::Linear, true, StrokePosition::Outside, 12.0), Rect::new(49, 39, 111, 80)),
-        (stroke(GradientStyle::Radial, false, StrokePosition::Outside, 12.0), Rect::new(-12, -12, 172, 132)),
-        (stroke(GradientStyle::Linear, false, StrokePosition::Outside, 12.0), Rect::new(0, 0, 160, 120)),
+    StrokeFx { common: FxCommon::new(BlendMode::Normal, 1.0), size, position, paint: FxPaint::Gradient(gradient) }
+}
+
+/// A gradient stroke's frame counts the shape's edge pixels covered by more than half as the
+/// shape, those covered by less a pixel short of it (Reference kit stroke-frames: around a
+/// 40 × 19 rectangle a 1 px ring of 45 % alpha leaves an Outside 4 stroke's frame 48 px wide, one
+/// of 55 % widens it to 50; a 30 % spike above the rectangle leaves its top where it was, an
+/// opaque one raises it a pixel).
+#[test]
+fn gradient_stroke_frames_follow_the_half_covered_edge() {
+    let mut d = Document::with_background("s", Size::new(160, 120), ColorMode::Rgb, SampleType::U8, Color::WHITE);
+    let st = gradient_stroke(GradientStyle::Linear, true, StrokePosition::Outside, 4.0);
+    for (ring, spike, want) in [
+        (0.45, 0.0, Rect::new(56, 46, 104, 73)),
+        (0.55, 0.0, Rect::new(55, 45, 105, 74)),
+        (0.0, 0.3, Rect::new(56, 46, 104, 73)),
+        (0.0, 1.0, Rect::new(56, 45, 104, 73)),
     ] {
+        let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+        let s = l.surface_mut().unwrap();
+        if ring > 0.0 {
+            s.fill_rect(Rect::new(59, 49, 101, 70), &[0.5, 0.5, 0.5, ring]);
+        }
+        s.fill_rect(Rect::new(60, 50, 100, 69), &[0.5, 0.5, 0.5, 1.0]);
+        if spike > 0.0 {
+            s.fill_rect(Rect::new(80, 49, 81, 50), &[0.5, 0.5, 0.5, spike]);
+        }
         l.effects.items = vec![Effect::Stroke(st.clone())];
-        d.layers = vec![l.clone()];
-        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "{st:?}");
+        d.layers = vec![l];
+        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "ring {ring} spike {spike}");
     }
 }
