@@ -3436,3 +3436,58 @@ fn thin_strokes_over_soft_edges() {
         }
     }
 }
+
+/// Inside and centre strokes below 100 % or in other modes blend onto what lies beneath the layer
+/// and take their band of it (`effects::composite_with_effects`): with a fill below 100 %, a
+/// colour overlay, an inner bevel, a Stroke Emboss and a second stroke beneath.
+#[test]
+fn blended_inside_strokes_take_the_layers_place() {
+    let Some(mut g) = gpu() else { return };
+    let green = || FxPaint::Color(Color::rgb(0.1, 0.8, 0.2));
+    let grey = || FxPaint::Color(Color::rgb(0.5, 0.5, 0.5));
+    let blended = |size: f32, position, paint, blend, opacity| {
+        let mut s = stroke(size, position, paint);
+        s.common = FxCommon::new(blend, opacity);
+        Effect::Stroke(s)
+    };
+    let cases: Vec<(&str, f32, Vec<Effect>)> = vec![
+        ("normal 60", 1.0, vec![blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6)]),
+        ("multiply centre", 1.0, vec![blended(4.0, StrokePosition::Center, grey(), BlendMode::Multiply, 0.6)]),
+        ("screen fill 50", 0.5, vec![blended(3.0, StrokePosition::Inside, grey(), BlendMode::Screen, 1.0)]),
+        (
+            "overlay, two strokes",
+            1.0,
+            vec![
+                Effect::ColorOverlay { common: FxCommon::new(BlendMode::Normal, 1.0), color: Color::rgb(1.0, 1.0, 0.0) },
+                blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6),
+                blended(5.0, StrokePosition::Inside, FxPaint::Color(Color::rgb(1.0, 0.0, 1.0)), BlendMode::Normal, 1.0),
+            ],
+        ),
+        (
+            "inner bevel",
+            1.0,
+            vec![Effect::BevelEmboss(bevel(BevelStyle::InnerBevel, true, 5.0, 0.0)), blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6)],
+        ),
+        (
+            "stroke emboss",
+            1.0,
+            vec![Effect::BevelEmboss(bevel(BevelStyle::StrokeEmboss, true, 5.0, 0.0)), blended(4.0, StrokePosition::Center, green(), BlendMode::Multiply, 0.6)],
+        ),
+    ];
+    for depth in [SampleType::U8, SampleType::F32] {
+        for (name, fill, fx) in &cases {
+            let mut d = Document::new("t", Size::new(64, 40), ColorMode::Rgb, depth);
+            d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 40), 1, 0.3));
+            let mut l = Layer::raster("soft", d.pixel_format());
+            let s = l.surface_mut().unwrap();
+            s.fill_rect(Rect::new(20, 10, 44, 30), &[0.9, 0.5, 0.1, 1.0]);
+            for y in 10..30 {
+                s.fill_rect(Rect::new(19, y, 20, y + 1), &[0.9, 0.5, 0.1, (y - 9) as f32 / 21.0]);
+            }
+            l.fill_opacity = *fill;
+            l.effects.items = fx.clone();
+            d.layers.push(l);
+            check(&mut g, &d, &format!("{depth:?} {name}"));
+        }
+    }
+}

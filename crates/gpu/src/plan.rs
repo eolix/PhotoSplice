@@ -498,7 +498,8 @@ pub const F_COVER_MIX: u32 = 2097152;
 /// (compose::quantize_opaque): 8 bits, or 16 bits (32768 levels).
 pub const F_ROUND8: u32 = 4194304;
 pub const F_ROUND16: u32 = 8388608;
-/// Lerp: A towards B by the pass's effect map × opacity (Stroke Emboss's shaded inside strokes).
+/// Lerp: an inside stroke part B (blended over the result beneath the layer) over the layer A by its
+/// band, at the stroke's opacity, inside the shape C.
 pub const F_MAP_MIX: u32 = 16777216;
 
 /// A layer's Blend If ranges for `F_BLEND_IF`: Gray, then the colour channels, each as
@@ -1428,40 +1429,36 @@ impl<'a> Planner<'a> {
             }
             slot
         };
-        // Inside stroke parts are painted over the layer (bottom instance first).
+        // Inside stroke parts are laid over the layer (bottom instance first): each blended over
+        // the result beneath the layer at full strength (shaded by a Stroke Emboss), then taking
+        // its band of the layer at its opacity (compose::effects::composite_with_effects).
         for &(i, e) in &rev {
             if let Effect::Stroke(st) = e {
                 let (in_w, _) = stroke_widths(st);
-                if in_w > 0.0 && !embossed.is_empty() {
-                    // Stroke Emboss: the stroke at full strength over a copy of the layer, shaded,
-                    // then laid over the layer by the stroke's band × opacity.
-                    let paint = self.stroke_paint(layer, st, anchor);
-                    let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
-                    let base = self.retain(l);
-                    let stroked = self.paint(base, content, Cov::One, &paint, st.common.blend, 1.0, F_GATE, clip, frame);
-                    let stroked = shade(self, stroked, 0, F_REL);
-                    let mut p = Pass::new(Kernel::Lerp, 0);
-                    p.a = Some(l);
-                    p.b = Some(stroked);
-                    p.flags = F_MAP_MIX;
-                    p.opacity = st.common.opacity;
-                    p.map = Some(map(i, 1));
-                    p.clip = Some(clip);
-                    l = self.emit(p);
-                } else if in_w > 0.0 {
-                    let paint = self.stroke_paint(layer, st, anchor);
-                    l = self.paint(
-                        l,
-                        content,
-                        Cov::Map(map(i, 1), (in_w + 0.5).clamp(0.0, 1.0)),
-                        &paint,
-                        st.common.blend,
-                        st.common.opacity,
-                        F_GATE,
-                        clip,
-                        photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb),
-                    );
+                if in_w <= 0.0 {
+                    continue;
                 }
+                let paint = self.stroke_paint(layer, st, anchor);
+                let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
+                let deep = (in_w + 0.5).clamp(0.0, 1.0);
+                if st.common.blend == BlendMode::Dissolve {
+                    // All or nothing per pixel: painted over the layer as it is.
+                    l = self.paint(l, content, Cov::Map(map(i, 1), deep), &paint, st.common.blend, st.common.opacity, F_GATE, clip, frame);
+                    continue;
+                }
+                let base = self.retain(w);
+                let stroked = self.paint(base, content, Cov::One, &paint, st.common.blend, 1.0, F_GATE, clip, frame);
+                let stroked = if embossed.is_empty() { stroked } else { shade(self, stroked, 0, F_REL) };
+                let mut p = Pass::new(Kernel::Lerp, 0);
+                p.a = Some(l);
+                p.b = Some(stroked);
+                p.c = Some(self.retain(content));
+                p.flags = F_MAP_MIX;
+                p.opacity = st.common.opacity;
+                p.map = Some(map(i, 1));
+                p.params[2][3] = deep;
+                p.clip = Some(clip);
+                l = self.emit(p);
             }
         }
         let bevel_paint = |b: &photosplice_doc::Bevel| photosplice_compose::effects::bevel_geom(b).paint;

@@ -448,3 +448,38 @@ fn effect_shape_follows_the_path_and_an_opaque_fills_own_pixels() {
     let l = Layer::new("shape", LayerContent::Shape(sh));
     assert!((at(&l, 10) - drawn).abs() < 1e-4, "{} want {drawn}", at(&l, 10));
 }
+
+/// A stroke below 100 % or in another mode blends onto what lies beneath the layer, taking the
+/// layer's place where it lies, whatever the layer's fill, mode, overlay or lower strokes
+/// (Reference kit stroke-knockout: an orange layer on a (0.2, 0.6, 1) backdrop).
+#[test]
+fn inside_strokes_blend_onto_the_backdrop_not_the_layer() {
+    let render_with = |fill: f32, blend: BlendMode, fx: Vec<Effect>| {
+        let mut d = Document::with_background("t", Size::new(40, 40), ColorMode::Rgb, SampleType::U8, Color::rgb(0.2, 0.6, 1.0));
+        let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+        l.surface_mut().unwrap().fill_rect(Rect::new(10, 10, 30, 30), &[1.0, 0.5, 0.0, 1.0]);
+        l.fill_opacity = fill;
+        l.blend = blend;
+        l.effects.items = fx;
+        d.layers.push(l);
+        px(&d, 20, 10)
+    };
+    let st = |blend, opacity, size, color| {
+        Effect::Stroke(StrokeFx { common: FxCommon::new(blend, opacity), size, position: StrokePosition::Inside, paint: FxPaint::Color(color) })
+    };
+    let green60 = || st(BlendMode::Normal, 0.6, 2.0, Color::rgb(0.0, 1.0, 0.0));
+    let want = |v: [f32; 3]| [v[0] / 255.0, v[1] / 255.0, v[2] / 255.0, 1.0];
+    for (name, p, w) in [
+        ("plain", render_with(1.0, BlendMode::Normal, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("fill 50 %", render_with(0.5, BlendMode::Normal, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("multiply layer", render_with(1.0, BlendMode::Multiply, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("multiply stroke", render_with(1.0, BlendMode::Normal, vec![st(BlendMode::Multiply, 0.6, 2.0, Color::rgb(0.5, 0.5, 0.5))]), [36.0, 107.0, 179.0]),
+        (
+            "over a lower stroke",
+            render_with(1.0, BlendMode::Normal, vec![green60(), st(BlendMode::Normal, 1.0, 5.0, Color::rgb(1.0, 0.0, 1.0))]),
+            [20.0, 214.0, 102.0],
+        ),
+    ] {
+        assert!(close4(p, want(w)), "{name}: {p:?}");
+    }
+}

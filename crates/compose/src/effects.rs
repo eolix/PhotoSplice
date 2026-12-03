@@ -2468,8 +2468,13 @@ pub(crate) fn composite_with_effects_prepared(
             }
         }
     }
-    // Strokes. Inside parts are painted over the layer (bottom instance first); outside parts
-    // are slid beneath it, so the first listed (top) instance is processed first.
+    // Strokes. Inside parts are laid over the layer (bottom instance first); outside parts are
+    // slid beneath it, so the first listed (top) instance is processed first. A stroke blends onto
+    // what lies beneath the layer, not onto the layer: where it lies it takes the layer's place
+    // (and a lower stroke's), at its opacity over that backdrop (Reference kit stroke-knockout:
+    // a 60 % green Inside stroke over an orange layer on a blue backdrop is 60 % green, 40 %
+    // blue, whatever the layer's fill, colour overlay or other strokes; a Multiply or Screen one
+    // multiplies or screens the backdrop). At 100 % Normal that is painting over the layer.
     let widths = stroke_widths;
     // A gradient stroke aligned with the layer spans the stroke's own extent.
     // A stroke's gradient frame is resolved here, aligned or not: it is passed as both frames.
@@ -2483,35 +2488,35 @@ pub(crate) fn composite_with_effects_prepared(
         for ((mv, a), dv) in m.v.iter_mut().zip(&shape.v).zip(&din) {
             *mv = if inside(*a) { stroke_band(widths(st), *dv, *a, true) } else { 0.0 };
         }
+        if st.common.blend == BlendMode::Dissolve {
+            // A Dissolve stroke covers each pixel fully or not at all: painted as it is.
+            paint_fx(&mut lay, &m, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, st.common.opacity, patterns);
+            continue;
+        }
+        // The stroke blended over the backdrop at full strength, then (as it lies over the layer)
+        // at its opacity.
+        let mut stroked = work.clone();
+        let ones = Map { w, h, v: m.v.iter().map(|&v| if v > 0.0 { 1.0 } else { 0.0 }).collect() };
+        paint_fx(&mut stroked, &ones, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, 1.0, patterns);
         // Stroke Emboss shades the inside part of a centre stroke, or of an inside stroke beside
         // outside ones, in its own colour; strokes wholly inside shade with the layer instead.
-        let embossed: Vec<usize> = if st.position != StrokePosition::Outside {
-            rev().filter(|(i, e)| matches!(e, Effect::BevelEmboss(_)) && maps.bevel_paint[*i] == BevelPaint::Stroke && maps.per.get(*i).is_some_and(|m| m.len() == 4)).map(|(i, _)| i).collect()
-        } else {
-            Vec::new()
-        };
-        if embossed.is_empty() {
-            paint_fx(&mut lay, &m, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, st.common.opacity, patterns);
-        } else {
-            // Stroke Emboss: the stroke's inside part shaded in its own colour too, then laid over
-            // the layer by its coverage.
-            let mut stroked = lay.clone();
-            let ones = Map { w, h, v: m.v.iter().map(|&v| if v > 0.0 { 1.0 } else { 0.0 }).collect() };
-            paint_fx(&mut stroked, &ones, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, 1.0, patterns);
-            for i in embossed {
-                if let Some(Effect::BevelEmboss(b)) = items.get(i) {
+        if st.position != StrokePosition::Outside {
+            for (i, e) in rev() {
+                if let Effect::BevelEmboss(b) = e
+                    && maps.bevel_paint[i] == BevelPaint::Stroke
+                    && maps.per.get(i).is_some_and(|m| m.len() == 4)
+                {
                     paint_color(&mut stroked, &rel(fx(i, 0)), rgb(&b.highlight_color), b.highlight.blend, b.highlight.opacity);
                     paint_color(&mut stroked, &rel(fx(i, 1)), rgb(&b.shadow_color), b.shadow.blend, b.shadow.opacity);
                 }
             }
-            // Premultiplied: at Fill 0 % the layer pixel is clear and its colour must not leak
-            // into the stroke's (temp kit stroke-emboss fill0-two-out3-in6: Inside 6's inner edge
-            // pixels took the shape's blue, 20/255 off).
-            for ((p, q), k) in lay.px.iter_mut().zip(&stroked.px).zip(&m.v) {
-                let k = k * st.common.opacity;
-                if k > 0.0 {
-                    *p = mix_premul(*p, *q, k);
-                }
+        }
+        // Premultiplied: at Fill 0 % the layer pixel is clear and its colour must not leak into
+        // the stroke's (temp kit stroke-emboss fill0-two-out3-in6: Inside 6's inner edge pixels
+        // took the shape's blue, 20/255 off).
+        for ((p, q), k) in lay.px.iter_mut().zip(&stroked.px).zip(&m.v) {
+            if *k > 0.0 {
+                *p = mix_premul(*p, [q[0], q[1], q[2], q[3] * st.common.opacity], *k);
             }
         }
     }

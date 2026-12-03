@@ -56,7 +56,7 @@ const F_TEXT_GAMMA: u32 = 8192u; // blend / atop / fx merge: type layer, mix cov
 const F_COVER_MIX: u32 = 2097152u; // lerp: A towards B by C's alpha (emboss halves, effects::mix_premul)
 const F_ROUND8: u32 = 4194304u;  // layer result: opaque colour rounded to 8-bit levels (compose::quantize_opaque)
 const F_ROUND16: u32 = 8388608u; // layer result: opaque colour rounded to 16-bit (32768) levels
-const F_MAP_MIX: u32 = 16777216u; // lerp: A towards B by the effect map × opacity (Stroke Emboss)
+const F_MAP_MIX: u32 = 16777216u; // lerp: an inside stroke part B over the layer A by its band (C: the shape)
 
 @group(0) @binding(0) var<uniform> chunk: Chunk;
 @group(0) @binding(1) var<uniform> op: Op;
@@ -1102,11 +1102,13 @@ fn fs_lerp_body(in: VOut) -> vec4<f32> {
         return floor(a * op.p0.x + 0.5) / op.p0.x;
     }
     if ((op.flags & F_MAP_MIX) != 0u) {
-        // Stroke Emboss: the shaded inside stroke B over A by its band × opacity
-        // (effects::composite_with_effects, mix_premul).
-        let k = map_value(doc_px(p), 0.0) * op.opacity;
+        // An inside stroke part (effects::composite_with_effects): B, the stroke blended over the
+        // result beneath the layer, takes its band (the effect map; p2.w beyond it) of the layer
+        // A at the stroke's opacity, inside the layer's shape (C's alpha).
+        if (textureLoad(tex_c, p, 0).a <= INSIDE_EPS) { return a; }
+        let k = map_value(doc_px(p), op.p2.w);
         if (k <= 0.0) { return a; }
-        return mix_premul(a, b, k);
+        return mix_premul(a, vec4(b.rgb, b.a * op.opacity), k);
     }
     if ((op.flags & F_COVER_MIX) != 0u) {
         let k = min(textureLoad(tex_c, p, 0).a, 1.0);
