@@ -3491,3 +3491,25 @@ fn blended_inside_strokes_take_the_layers_place() {
         }
     }
 }
+
+/// Emboss styles and outer bevels shade the pixel past their height's reach only at an altitude of
+/// 30° (`effects::outer_reaches_past`), their own altitude or the global light's.
+#[test]
+fn bevels_reach_past_their_height_only_at_30_degrees() {
+    let Some(mut g) = gpu() else { return };
+    for style in [BevelStyle::PillowEmboss, BevelStyle::Emboss, BevelStyle::OuterBevel] {
+        for technique in [BevelTechnique::Smooth, BevelTechnique::ChiselHard] {
+            for (altitude, global) in [(30.0, false), (45.0, false), (45.0, true)] {
+                let mut d = Document::new("t", Size::new(64, 48), ColorMode::Rgb, SampleType::U8);
+                d.global_light.altitude = altitude;
+                d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 48), 1, 0.3));
+                let mut l = Layer::raster("rect", d.pixel_format());
+                l.surface_mut().unwrap().fill_rect(Rect::new(20, 14, 44, 34), &[0.1, 0.1, 0.1, 1.0]);
+                let b = Bevel { technique, altitude: if global { 30.0 } else { altitude }, use_global_light: global, ..bevel(style, true, 5.0, 0.0) };
+                l.effects.items = vec![Effect::BevelEmboss(b)];
+                d.layers.push(l);
+                check(&mut g, &d, &format!("{style:?} {technique:?} at {altitude}° (global {global})"));
+            }
+        }
+    }
+}

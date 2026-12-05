@@ -1656,10 +1656,14 @@ pub fn bevel_geom(b: &Bevel) -> BevelGeom {
     }
 }
 
-/// Whether a bevel also shades the pixels just past its height's reach (`bevel_maps`' region;
-/// the GPU's `fs_mbevelshade` reads the same 4-neighbours).
-pub fn outer_reaches_past(g: &BevelGeom) -> bool {
-    g.paint == BevelPaint::Both || g.paint == BevelPaint::Outer
+/// Whether a bevel lit from `altitude` (degrees, the effective one: global or its own) also
+/// shades the pixels just past its height's reach (`bevel_maps`' region; the GPU's
+/// `fs_mbevelshade` reads the same neighbours). Only emboss styles and outer bevels, and only at
+/// exactly 30°, the default: Reference kit bevel-reach (size 5, Emboss, Outer Bevel and Pillow,
+/// Smooth and Chisel Hard) shades that pixel at 30° and leaves it bare at 5, 10, 20, 25, 28, 31,
+/// 33, 35, 38, 40, 45, 60 and 75°, whether the altitude is the global light's or the bevel's.
+pub fn outer_reaches_past(g: &BevelGeom, altitude: f32) -> bool {
+    (g.paint == BevelPaint::Both || g.paint == BevelPaint::Outer) && (altitude - 30.0).abs() < 0.5
 }
 
 /// Chisel Soft's distances, `(inside, outside)`: chamfer distances to the binary edge, pixels
@@ -1859,15 +1863,16 @@ fn bevel_maps(shape: &Map, b: &Bevel, light: &GlobalLight, tex: &TextureCtx, pat
     let (se, ce) = altitude.to_radians().sin_cos();
     let light_v = [ca * ce, -sa * ce, se];
     // Region: 0 = inside (× the shape's alpha), 1 = under the layer's edge and outside.
-    // A pixel is on the bevel where its height is raised. Emboss styles and outer bevels also
-    // shade the last pixel past the height's reach (a raised neighbour: it still slopes;
+    // A pixel is on the bevel where its height is raised. Emboss styles and outer bevels lit
+    // from 30° ([`outer_reaches_past`]) also shade the last pixel past the height's reach (a
+    // raised neighbour: it still slopes;
     // psd-tools layer_effects' emboss shadow runs one row past it, Reference corpus
     // bevel-outer-smooth and -on-gradient-bg shade the row at the size, and a chisel's facet
     // fades out one pixel further along a slanted edge: kit hard-outer-* 104 → 31/255). The
     // 8-neighbours, as the 3 × 3 slope reads them: along a diagonal edge the pixel past the reach
     // touches the ramp only by its corner (Reference corpus bevel-emboss-chisel-hard 24/255 light
     // there, 0.15 → 0 % of pixels off; bevel-pillow-chisel-hard 0.09 → 0 %).
-    let reach_past = outer_reaches_past(&g);
+    let reach_past = outer_reaches_past(&g, altitude);
     let on_bevel = |x: i64, y: i64| {
         hmap.get(x, y) > BEVEL_H_EPS || (reach_past && (-1..=1).any(|dy| (-1..=1).any(|dx| hmap.get(x + dx, y + dy) > BEVEL_H_EPS)))
     };

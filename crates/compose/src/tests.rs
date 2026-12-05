@@ -1654,6 +1654,26 @@ fn pillow_edge_pixels_mix_the_shaded_halves() {
     assert!((edge - (inside + outside) / 2.0).abs() < 0.03, "edge {edge}, inside {inside}, outside {outside}");
 }
 
+/// Reference kit bevel-reach: a size-5 Smooth Pillow Emboss lit from 0° shades the pixel past its
+/// height's reach only at an altitude of 30°; at 45° that pixel stays the background.
+#[test]
+fn bevels_reach_past_their_height_only_at_30_degrees() {
+    for (altitude, want) in [(30.0, [84, 64, 26, 0]), (45.0, [94, 79, 0, 0])] {
+        let Effect::BevelEmboss(mut b) = bevel_fx(photosplice_doc::BevelStyle::PillowEmboss, 0.0) else { panic!("a bevel") };
+        (b.angle, b.altitude) = (0.0, altitude);
+        let mut d = doc_white(120, 100);
+        d.layers[0].surface_mut().unwrap().fill_rect(Rect::new(0, 0, 120, 100), &[0.5, 0.5, 0.5, 1.0]);
+        let mut l = solid_layer("rect", Rect::new(40, 35, 80, 65), [0.0, 0.0, 0.0, 1.0]);
+        l.effects.items = vec![Effect::BevelEmboss(b)];
+        d.layers.push(l);
+        // Left of the rectangle, outwards: levels above the grey (the lit outside of a pillow).
+        let got: Vec<i32> = (36..40).rev().map(|x| (px(&d, x, 50)[0] * 255.0).round() as i32 - 128).collect();
+        for (g, w) in got.iter().zip(want) {
+            assert!((g - w).abs() <= 1, "altitude {altitude}: {got:?} vs Reference {want:?}");
+        }
+    }
+}
+
 #[test]
 fn emboss_shades_the_composited_layer() {
     // Emboss styles paint over the layer as composited (for type: mixed at the text gamma), so a
