@@ -3709,6 +3709,33 @@ fn effect_frame_skips_faint_edge_rows() {
     assert_eq!(effect_frame(&faint, canvas), Rect::new(2, 2, 18, 18));
 }
 
+/// Reference kit shape-frames: a shape layer's effect gradients span its curves' extent, not its
+/// control points', truncated to whole pixels with or without Align Edges.
+#[test]
+fn shape_effect_frames_span_the_curves_truncated() {
+    use photosplice_doc::vector::{Knot, Path, ShapeLayer, Subpath};
+    use photosplice_geom::Point;
+    // A lens from x 20.6 to `x1` whose vertical handles reach y 22 and 38; the curves reach only
+    // 24 and 36.
+    let lens = |x1: f64, align_edges: bool| {
+        let p = |x, y| Point::new(x, y);
+        let knots = vec![Knot::smooth(p(20.6, 30.0), p(20.6, 38.0), p(20.6, 22.0)), Knot::smooth(p(x1, 30.0), p(x1, 22.0), p(x1, 38.0))];
+        let sh = ShapeLayer {
+            path: Path::new(vec![Subpath { closed: true, knots, ..Subpath::default() }]),
+            fill: Some(Fill::Solid(Color::rgb(0.5, 0.5, 0.5))),
+            align_edges,
+            ..ShapeLayer::default()
+        };
+        Layer::new("lens", LayerContent::Shape(sh))
+    };
+    let canvas = Rect::new(0, 0, 100, 100);
+    for align_edges in [false, true] {
+        assert_eq!(effect_frame(&lens(60.6, align_edges), canvas), Rect::new(20, 24, 60, 36), "align {align_edges}");
+    }
+    // A coordinate a hair under a whole pixel is that pixel in 16.16 fixed point.
+    assert_eq!(effect_frame(&lens(60.999_992_4, false), canvas), Rect::new(20, 24, 61, 36));
+}
+
 /// Reference kit 12: a glow samples a gradient of more than two stops at 2 · ⌊size · range⌋
 /// step centres, so red-yellow-blue at size 10 (K = 10) rounds its yellow peak over and holds
 /// its first sample where the glow saturates; two-stop gradients, baked or not, stay as they are.

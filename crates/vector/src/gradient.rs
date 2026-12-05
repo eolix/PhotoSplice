@@ -56,6 +56,9 @@ pub fn gradient_layout(style: GradientStyle, angle: f32, scale: f32, offset: (f3
     let half = chord_of(a) * scale64 / 2.0;
     let (s, c) = a.sin_cos();
     let (dx, dy) = (c * half, -s * half);
+    if (scale64 - 1.0).abs() >= 1e-6 {
+        return scaled_linear_layout((dx, dy), frame, (cx, cy)).unwrap_or(unchanged);
+    }
     // Truncate to the pixel grid (with a little slack for rounding error in exact cases).
     let snap = |v: f64| (v + 1e-4).floor();
     let end = (snap(cx + dx), snap(cy + dy));
@@ -77,6 +80,32 @@ pub fn gradient_layout(style: GradientStyle, angle: f32, scale: f32, offset: (f3
     let scale2 = span / chord_of(a2);
     let shift = (((mid.0 - cx) / w) as f32, ((mid.1 - cy) / h) as f32);
     (a2.to_degrees() as f32, scale2 as f32, (offset.0 + shift.0, offset.1 + shift.1))
+}
+
+/// [`gradient_layout`] for a Linear or Reflected gradient scaled off 100 %: Reference truncates
+/// each component of the half vector `(dx, dy)` (half the chord times the scale, along the angle)
+/// toward zero and centres the gradient on the middle of the pixel holding the frame's (offset)
+/// centre `c`, sampling pixel centres, which in the corners [`gradient_t`] samples is a centre at
+/// that pixel's corner. Measured on 108 overlays (Reference kit linear-snap: rectangles 33 × 45,
+/// 40 × 19 and 41 × 21, angles 20 to 160°, scales 50 to 130 %; lengths within 0.05 px): 40 × 19
+/// at 87° and 50 % has the half vector (0.25, −4.75), which runs as (0, −4), a vertical 8 px
+/// gradient. `None` when the vector truncates to nothing.
+fn scaled_linear_layout((dx, dy): (f64, f64), frame: Rect, c: (f64, f64)) -> Option<(f32, f32, (f32, f32))> {
+    let trunc = |v: f64| v.signum() * (v.abs() + 1e-4).floor();
+    let v = (trunc(dx), trunc(dy));
+    let len = v.0.hypot(v.1);
+    if len < 0.5 {
+        return None;
+    }
+    let (w, h) = (f64::from(frame.width().max(1)), f64::from(frame.height().max(1)));
+    let a2 = (-v.1).atan2(v.0);
+    let (s, co) = a2.sin_cos();
+    let chord = (w / co.abs().max(1e-6)).min(h / s.abs().max(1e-6)).max(1.0);
+    // Linear spans the whole vector, Reflected `len` either side of the centre: one scale.
+    let scale2 = 2.0 * len / chord;
+    let snap = |v: f64| (v + 1e-4).floor();
+    let off = ((snap(c.0) - f64::from(frame.x0) - w / 2.0) / w, (snap(c.1) - f64::from(frame.y0) - h / 2.0) / h);
+    Some((a2.to_degrees() as f32, scale2 as f32, (off.0 as f32, off.1 as f32)))
 }
 
 /// [`gradient_layout`] for a Radial gradient: Reference centres it on the pixel holding the

@@ -67,10 +67,13 @@ fn create_masks_the_layer_with_the_selection() {
     assert_eq!(flat.px[20 * 48 + 30], [1.0, 1.0, 1.0, 1.0]);
 }
 
-/// Pixel parity: a live gradient composites exactly like painting the same drag.
+/// Pixel parity: a live gradient composites exactly like painting the same drag. A fill layer
+/// scaled off 100 % runs between whole-pixel end points
+/// (photosplice_vector::gradient::gradient_layout), so the drags here have whole-pixel half
+/// vectors, which it keeps as they are.
 fn parity(depth: u32, background: &str, extra: Value, select: bool, tol: f32) {
     for style in STYLES {
-        for (from, to) in [([10.0, 9.0], [34.0, 22.0]), ([30.0, 16.0], [22.0, 3.0])] {
+        for (from, to) in [([10.0, 9.0], [34.0, 21.0]), ([30.0, 16.0], [22.0, 4.0])] {
             let mut p = json!({"from": from, "to": to, "style": style});
             for (k, v) in extra.as_object().unwrap() {
                 p[k] = v.clone();

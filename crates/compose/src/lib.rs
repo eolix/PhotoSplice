@@ -1083,13 +1083,13 @@ fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     out
 }
 
-/// The frame layer-effect gradients and linked patterns are laid out in: [`paint_bounds`], else
-/// the layer's bounds, a pixel layer's without the faint rows and columns at its anti-aliased
+/// The frame layer-effect gradients and linked patterns are laid out in: a shape layer's curves
+/// (`shape_effect_frame`), else the layer's bounds, a pixel layer's without the faint rows and columns at its anti-aliased
 /// edges ([`EFFECT_FRAME_ALPHA`]). Reference spans an aligned gradient over the pixels that are
 /// mostly covered (ag-psd gradient-mode: a 90° Perceptual overlay on a disc whose top and bottom
 /// rows are 17 % and 13 % covered runs between the rows inside them, 3.3/255 off → 1.0).
 pub fn effect_frame(layer: &Layer, canvas: Rect) -> Rect {
-    if let Some(p) = paint_bounds(layer) {
+    if let Some(p) = shape_effect_frame(layer) {
         return p;
     }
     let b = layer_bounds(layer, canvas);
@@ -1145,16 +1145,28 @@ fn trim_faint_edges(s: &Surface, b: Rect) -> Rect {
 /// pixel or two, and a faint layer then costs four short scans rather than a full one.
 const MAX_FAINT_TRIM: usize = 2;
 
-/// The frame layer-effect gradients and linked patterns are laid out in, when it isn't the
-/// layer's pixel bounds: a shape layer's path bounds, truncated to whole pixels. Its rendered
-/// pixels can extend past the path (transparent anti-aliasing margin), which Photoshop ignores:
-/// psd-tools shape-fx2's 45° overlay spans the 0.92–29.61 path as 0–29 (29 px, centred at 14.5),
-/// not the 32 px of pixels.
+/// A shape layer's path control bounds, truncated to whole pixels: where its effects reach
+/// beyond its pixels (an outline whose fill is transparent).
 pub fn paint_bounds(layer: &Layer) -> Option<Rect> {
     let LayerContent::Shape(sh) = &layer.content else { return None };
     let (x0, y0, x1, y1) = sh.path.control_bounds()?;
     let r = Rect::new(x0.floor() as i32, y0.floor() as i32, x1.floor() as i32, y1.floor() as i32);
     (!r.is_empty()).then_some(r)
+}
+
+/// The frame a shape layer's effect gradients and linked patterns are laid out in: the extent of
+/// its curves (not its control points: their handles can reach well past the curve), each edge
+/// truncated to whole pixels, whether or not Align Edges is on. Path coordinates are 16.16 fixed
+/// point in the file, so one stored as 82.9999924 is 83. Reference kit shape-frames: a
+/// curve's handles 1 px past it don't widen the frame; a rectangle at x 20.6–60.6 spans 20–60
+/// with or without Align Edges (whose aligned path is 21–61). psd-tools shape-fx2's −45°
+/// overlay spans the 0.92–29.61 path as 0–29, not the 1–30 of its pixels.
+fn shape_effect_frame(layer: &Layer) -> Option<Rect> {
+    let LayerContent::Shape(sh) = &layer.content else { return None };
+    let (x0, y0, x1, y1) = photosplice_vector::align::tight_bounds(&sh.path)?;
+    let px = |v: f64| ((v * 65536.0).round() / 65536.0).floor() as i32;
+    let r = Rect::new(px(x0), px(y0), px(x1), px(y1));
+    (!r.is_empty()).then_some(r).or_else(|| paint_bounds(layer))
 }
 
 /// The bounding box of a shape layer's vector content: its path control bounds plus stroke width

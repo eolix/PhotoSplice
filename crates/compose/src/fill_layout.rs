@@ -129,6 +129,45 @@ mod tests {
         }
     }
 
+    /// Off 100 %, Linear and Reflected gradients run along the half vector with each component
+    /// truncated, about the middle of the pixel holding the frame's centre. Reference kit
+    /// linear-snap (black→white overlays): (frame, angle, scale, pixel, Reference's level).
+    #[test]
+    fn scaled_linear_layout_matches_reference() {
+        type Case = (Rect, f32, f32, (i32, i32), f32);
+        let cases: [Case; 14] = [
+            // 40 × 19 at 87° and 50 %: (0.25, −4.75) runs as (0, −4), straight up.
+            (Rect::new(21, 20, 61, 39), 87.0, 0.5, (41, 25), 255.0),
+            (Rect::new(21, 20, 61, 39), 87.0, 0.5, (41, 27), 191.0),
+            (Rect::new(21, 20, 61, 39), 87.0, 0.5, (41, 29), 128.0),
+            (Rect::new(21, 20, 61, 39), 87.0, 0.5, (41, 31), 64.0),
+            (Rect::new(21, 20, 61, 39), 87.0, 0.5, (30, 33), 0.0),
+            (Rect::new(21, 20, 62, 41), 20.0, 0.5, (31, 30), 11.0),
+            (Rect::new(21, 20, 62, 41), 20.0, 0.5, (36, 30), 69.0),
+            (Rect::new(21, 20, 62, 41), 20.0, 0.5, (41, 30), 128.0),
+            (Rect::new(21, 20, 62, 41), 20.0, 0.5, (46, 30), 186.0),
+            (Rect::new(21, 20, 62, 41), 20.0, 0.5, (41, 25), 145.0),
+            (Rect::new(21, 20, 54, 65), -45.0, 1.3, (30, 35), 85.0),
+            (Rect::new(21, 20, 54, 65), -45.0, 1.3, (37, 42), 128.0),
+            (Rect::new(21, 20, 54, 65), -45.0, 1.3, (44, 49), 170.0),
+            (Rect::new(21, 20, 54, 65), -45.0, 1.3, (25, 30), 55.0),
+        ];
+        for (f, angle, scale, (x, y), want) in cases {
+            let (a, s, o) = gradient_layout(GradientStyle::Linear, angle, scale, (0.0, 0.0), f);
+            let t = crate::effects::gradient_t(GradientStyle::Linear, a, s, false, o, f, x as f32 + 0.5, y as f32 + 0.5);
+            assert!((t * 255.0 - want).abs() < 1.0, "{f:?} {angle}° {scale}: ({x}, {y}) {} vs Reference {want}", t * 255.0);
+        }
+        // Reflected runs the same vector either side of the centre.
+        let f = Rect::new(21, 20, 61, 39);
+        let (a, s, o) = gradient_layout(GradientStyle::Reflected, 87.0, 0.5, (0.0, 0.0), f);
+        for (y, want) in [(25, 1.0), (27, 0.5), (29, 0.0), (31, 0.5), (33, 1.0)] {
+            let t = crate::effects::gradient_t(GradientStyle::Reflected, a, s, false, o, f, 41.5, y as f32 + 0.5);
+            assert!((t - want).abs() < 1e-4, "{y}: {t}");
+        }
+        // A vector that truncates to nothing leaves the gradient as it was.
+        assert_eq!(gradient_layout(GradientStyle::Linear, 30.0, 0.02, (0.0, 0.0), f), (30.0, 0.02, (0.0, 0.0)));
+    }
+
     #[test]
     fn large_frames_barely_move_and_bad_input_is_harmless() {
         let f = Rect::new(0, 0, 3000, 2000);
