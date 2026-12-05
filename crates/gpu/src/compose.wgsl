@@ -298,6 +298,16 @@ fn preserve_luminosity_8bit(f: vec3<f32>, c: vec3<f32>) -> vec3<f32> {
     }
     return o / 255.0;
 }
+// Darker / Lighter Color's luminance (psblend::pick_lum): 8-bit levels by 15-bit weights, rounded
+// to a whole level, halves up. On-grid colours sum exactly (below 2^24 in f32); a colour between
+// levels keeps its fraction.
+fn pick_lum(c: vec3<f32>) -> f32 {
+    let l = clamp(c, vec3(0.0), vec3(1.0)) * 255.0;
+    let r = round(l);
+    let w = vec3(9830.0, 19334.0, 3604.0);
+    if (all(abs(l - r) < vec3(1e-3))) { return floor((dot(r, w) + 16384.0) / 32768.0); }
+    return floor(dot(l, w / 32768.0) + 0.5);
+}
 fn sat(c: vec3<f32>) -> f32 { return max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b); }
 fn set_sat(c: vec3<f32>, s: f32) -> vec3<f32> {
     let mx = max(max(c.r, c.g), c.b);
@@ -314,8 +324,14 @@ fn blend_rgb(mode: i32, cb: vec3<f32>, cs: vec3<f32>) -> vec3<f32> {
         case 25: { return set_lum(set_sat(cb, sat(cs)), lum(cb), top); } // Saturation
         case 26: { return set_lum(cs, lum(cb), top); }                  // Color
         case 27: { return set_lum(cb, lum(cs), top); }                  // Luminosity
-        case 7: { return select(cb, cs, lum(cs) < lum(cb)); }      // DarkerColor
-        case 12: { return select(cb, cs, lum(cs) > lum(cb)); }     // LighterColor
+        case 7: { // DarkerColor
+            if (top > 1.0) { return select(cb, cs, lum(cs) < lum(cb)); }
+            return select(cb, cs, pick_lum(cs) < pick_lum(cb));
+        }
+        case 12: { // LighterColor
+            if (top > 1.0) { return select(cb, cs, lum(cs) > lum(cb)); }
+            return select(cb, cs, pick_lum(cs) > pick_lum(cb));
+        }
         default: {
             return vec3(blend_channel(mode, cb.r, cs.r), blend_channel(mode, cb.g, cs.g), blend_channel(mode, cb.b, cs.b));
         }

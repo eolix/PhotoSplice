@@ -2403,6 +2403,36 @@ fn pass_through_group_with_blend_if_is_isolated() {
     }
 }
 
+/// Darker / Lighter Color compare whole 8-bit levels (psblend::pick_lum) on the GPU too: pairs
+/// whose order the float weights get wrong, a level apart and tied.
+#[test]
+fn colour_picks_compare_whole_8_bit_levels() {
+    let Some(mut g) = gpu() else { return };
+    let pairs: [([u8; 3], [u8; 3]); 8] = [
+        ([185, 54, 74], [93, 95, 102]),
+        ([30, 128, 118], [198, 48, 85]),
+        ([16, 133, 105], [37, 105, 195]),
+        ([255, 145, 145], [0, 254, 255]),
+        ([168, 100, 95], [182, 69, 229]),
+        ([45, 231, 129], [153, 182, 102]),
+        ([133, 6, 46], [13, 74, 12]),
+        ([127, 128, 108], [127, 143, 23]),
+    ];
+    for mode in [BlendMode::DarkerColor, BlendMode::LighterColor] {
+        let mut d = Document::new("picks", Size::new(pairs.len() as u32, 1), ColorMode::Rgb, SampleType::U8);
+        let (mut bottom, mut top) = (Layer::raster("bottom", PixelFormat::RGBA8), Layer::raster("top", PixelFormat::RGBA8));
+        for (x, (b, t)) in pairs.iter().enumerate() {
+            let r = Rect::new(x as i32, 0, x as i32 + 1, 1);
+            let f = |c: &[u8; 3]| [f32::from(c[0]) / 255.0, f32::from(c[1]) / 255.0, f32::from(c[2]) / 255.0, 1.0];
+            bottom.surface_mut().unwrap().fill_rect(r, &f(b));
+            top.surface_mut().unwrap().fill_rect(r, &f(t));
+        }
+        top.blend = mode;
+        d.layers.extend([bottom, top]);
+        diff_rect_within(&mut g, &d, d.bounds(), &format!("{mode:?} near ties"), 0.5 / 255.0).unwrap_or_else(|e| panic!("{e}"));
+    }
+}
+
 /// A pass-through group below 100% Fill of plain layers (compose::passthrough_fill_mixes): each
 /// child's blend mixed towards it laid Normal by the group's isolated alpha, the special eight
 /// alone, then the group's opacity × fill and mask; on a see-through backdrop too.
