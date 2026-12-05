@@ -84,10 +84,12 @@ fn parity(depth: u32, background: &str, extra: Value, select: bool, tol: f32) {
                     s.execute("select.rect", json!({"x": 6, "y": 3, "width": 30, "height": 22, "ellipse": true, "antiAlias": true})).unwrap();
                 }
                 // Linear and Reflected fill layers sample each pixel's top-left corner
-                // (compose::effects::gradient_t, fitted on Photoshop's fills); the painted
-                // gradient samples centres, so its drag is half a pixel further along.
+                // (compose::effects::gradient_t, fitted on Reference's fills); the painted
+                // gradient samples centres, so its drag is half a pixel further along. A Radial
+                // fill centres on the middle of the pixel its centre falls in
+                // (photosplice_vector::gradient::gradient_layout): the same half pixel.
                 let mut p = p.clone();
-                if !live && matches!(style, "linear" | "reflected") {
+                if !live && matches!(style, "linear" | "reflected" | "radial") {
                     p["from"] = json!([from[0] + 0.5, from[1] + 0.5]);
                     p["to"] = json!([to[0] + 0.5, to[1] + 0.5]);
                 }

@@ -176,14 +176,15 @@ fn centre(offset: (f32, f32), frame: Rect) -> [f32; 2] {
 }
 
 /// The gradient's reach from its centre at scale 1: the full chord for Linear, half the chord
-/// for Reflected, the radius for the others.
+/// for Reflected and Radial (Reference sizes a Radial's radius by the chord,
+/// `photosplice_vector::gradient::gradient_layout`), half the ellipse norm for the others.
 fn unit_reach(style: GradientStyle, angle: f32, frame: Rect) -> f32 {
     let (w, h) = frame_dims(frame);
     let (chord, len) = gradient_units(angle, w, h);
     match style {
         GradientStyle::Linear => chord,
-        GradientStyle::Reflected => chord / 2.0,
-        GradientStyle::Radial | GradientStyle::Angle | GradientStyle::Diamond => len / 2.0,
+        GradientStyle::Reflected | GradientStyle::Radial => chord / 2.0,
+        GradientStyle::Angle | GradientStyle::Diamond => len / 2.0,
     }
 }
 
