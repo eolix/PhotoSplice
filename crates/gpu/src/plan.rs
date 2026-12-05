@@ -501,6 +501,9 @@ pub const F_ROUND16: u32 = 8388608;
 /// Lerp: an inside stroke part B (blended over the result beneath the layer) over the layer A by its
 /// band, at the stroke's opacity, inside the shape C.
 pub const F_MAP_MIX: u32 = 16777216;
+/// Lerp: A towards B by `compose::passthrough_fill_share` of C's alpha, premultiplied (a child of
+/// a pass-through group below 100% Fill: its blend towards it laid Normal).
+pub const F_SHARE_MIX: u32 = 33554432;
 
 /// A layer's Blend If ranges for `F_BLEND_IF`: Gray, then the colour channels, each as
 /// [this layer, underlying layer]; every range as two floats, `black low × 256 + black high` and
@@ -807,6 +810,54 @@ impl<'a> Planner<'a> {
     fn layer_plain(&mut self, layer: &'a Layer, clipped: &'a [Layer], backdrop: Slot) -> Result<Slot, Unsupported> {
         let opacity = layer.opacity * layer.fill_opacity;
         let visible_clipped: Vec<&'a Layer> = clipped.iter().filter(|c| c.visible).collect();
+
+        // compose::passthrough_fill_mixes: a pass-through group below 100% Fill of plain layers.
+        // Each child's blend over the running result mixes towards the child laid Normal there by
+        // the share of the group's isolated alpha so far; opacity × fill lerps the result in.
+        if let LayerContent::Group(g) = &layer.content
+            && photosplice_compose::passthrough_fill_mixes(layer, clipped, self.cx.mode)
+        {
+            let before = self.retain(backdrop);
+            let mut m = backdrop;
+            let mut iso = self.clear();
+            for c in g.children.iter().filter(|c| c.visible) {
+                let content = self.content(c)?;
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(self.clear());
+                p.b = Some(content);
+                p.opacity = c.opacity * c.fill_opacity;
+                let alone = self.emit(p);
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(iso);
+                p.b = Some(self.retain(alone));
+                iso = self.emit(p);
+                let m_keep = self.retain(m);
+                let blended = self.layer(c, &[], m_keep)?;
+                if photosplice_compose::passthrough_fill_plain(c.blend) {
+                    self.release(m);
+                    self.release(alone);
+                    m = blended;
+                    continue;
+                }
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(m);
+                p.b = Some(alone);
+                let normal = self.emit(p);
+                let mut p = Pass::new(Kernel::Lerp, 0);
+                p.a = Some(blended);
+                p.b = Some(normal);
+                p.c = Some(self.retain(iso));
+                p.flags = F_SHARE_MIX;
+                m = self.emit(p);
+            }
+            self.release(iso);
+            let mut p = Pass::new(Kernel::Lerp, 0);
+            p.a = Some(before);
+            p.b = Some(m);
+            p.opacity = opacity;
+            p.mask = self.mask_use(layer);
+            return Ok(self.emit(p));
+        }
 
         // Below 100% fill a pass-through group renders isolated (as the CPU compositor does), and
         // so does one with Blend If.

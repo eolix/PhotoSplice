@@ -365,6 +365,57 @@ fn pass_through_group_below_full_fill_is_isolated() {
     assert!(close4(make(0.4), [1.0; 4]), "isolated: nothing beneath to invert");
 }
 
+/// Reference's pass-through groups below 100% Fill of plain layers (kits 61, 62): each child's
+/// blend mixed towards it laid Normal by (1 − a) / (2 − a) of the group's isolated alpha, the
+/// special eight by their blend alone, then lerped in at opacity × fill. Over white: a base at
+/// alpha y, the group, its children at their alphas. Reference's 8-bit results.
+#[test]
+fn pass_through_groups_below_full_fill_mix_blend_and_normal() {
+    let (red, cyan) = ([1.0, 0.0, 0.0], [0.0, 254.0 / 255.0, 1.0]);
+    let (blue, orange, green) = ([0.2, 0.4, 0.8], [1.0, 0.6, 0.2], [0.3, 0.8, 0.4]);
+    let lay = |c: [f32; 3], a: u8, mode: BlendMode| {
+        let mut l = solid_layer("c", Rect::new(0, 0, 1, 1), [c[0], c[1], c[2], f32::from(a) / 255.0]);
+        l.blend = mode;
+        l
+    };
+    type Child = ([f32; 3], u8, BlendMode);
+    type Case<'a> = ([f32; 3], u8, f32, &'a [Child], [u8; 3]);
+    let render = |base: [f32; 3], y: u8, fill: f32, children: &[Child]| {
+        let mut d = doc_white(1, 1);
+        d.layers.push(lay(base, y, BlendMode::Normal));
+        let mut g = Layer::group("g", children.iter().map(|&(c, a, m)| lay(c, a, m)).collect());
+        g.blend = BlendMode::PassThrough;
+        g.fill_opacity = fill;
+        d.layers.push(g);
+        px(&d, 0, 0)
+    };
+    let f47 = 120.0 / 255.0;
+    let cases: &[Case] = &[
+        (red, 255, 0.25, &[(cyan, 64, BlendMode::Multiply)], [239, 7, 7]),
+        (red, 255, 0.25, &[(cyan, 128, BlendMode::Multiply)], [223, 11, 11]),
+        (red, 64, 0.25, &[(cyan, 128, BlendMode::Multiply)], [223, 194, 194]),
+        (red, 160, 0.25, &[(cyan, 96, BlendMode::Multiply)], [231, 101, 101]),
+        // psd-tools passthrough_fill_blendmode: Lighter Color picking the lighter backdrop still
+        // lets some cyan in.
+        (red, 64, f47, &[(cyan, 128, BlendMode::LighterColor)], [235, 196, 196]),
+        (red, 255, f47, &[(cyan, 192, BlendMode::LighterColor)], [165, 90, 90]),
+        // A special-eight mode takes its blend alone.
+        (red, 255, 0.75, &[(cyan, 128, BlendMode::Difference)], [255, 96, 96]),
+        (red, 160, 0.75, &[(cyan, 96, BlendMode::Difference)], [255, 113, 113]),
+        (blue, 64, 0.75, &[(orange, 128, BlendMode::Screen)], [223, 215, 219]),
+        (blue, 160, 0.75, &[(orange, 96, BlendMode::Screen)], [163, 168, 205]),
+        // Two children, the lower at alpha x, the upper at alpha y over an opaque base.
+        (blue, 255, 0.25, &[(green, 128, BlendMode::Multiply), (orange, 128, BlendMode::Difference)], [70, 96, 183]),
+        (blue, 255, 0.25, &[(green, 192, BlendMode::Multiply), (orange, 64, BlendMode::Difference)], [58, 99, 179]),
+        (blue, 255, 0.25, &[(green, 128, BlendMode::Multiply), (orange, 128, BlendMode::Normal)], [76, 110, 178]),
+    ];
+    for (i, (base, y, fill, children, want)) in cases.iter().enumerate() {
+        let got = render(*base, *y, *fill, children);
+        let want = want.map(|v| f32::from(v) / 255.0);
+        assert!(close4(got, [want[0], want[1], want[2], 1.0]), "case {i}: {got:?} vs {want:?}");
+    }
+}
+
 /// psd-tools layer_mask_data.psd: a mask feather blurs the mask edge (CPU and the GPU's
 /// combined mask share `masks::combined_mask`).
 #[test]

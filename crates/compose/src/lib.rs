@@ -1730,6 +1730,42 @@ pub fn adjustment_fill(layer: &Layer) -> (f32, f32) {
     }
 }
 
+/// A pass-through group below 100% Fill holding only plain blended layers. Reference composites
+/// such a group neither isolated nor straight through: each child takes its blend over the
+/// running result, mixed with the child laid Normal there by [`passthrough_fill_share`], and the
+/// group's opacity × fill then lerps the result over the original backdrop (kits 61 and 62:
+/// single children exact in every mode, fill, child fill and group opacity; two children within
+/// 4 levels). Groups with adjustments, nested groups, clipping, effects or advanced blending
+/// inside or on the group keep the isolated rendering (psd-tools passthrough_fill_adjustment,
+/// knockout-deep-passthrough).
+pub fn passthrough_fill_mixes(layer: &Layer, clipped: &[Layer], mode: photosplice_color::ColorMode) -> bool {
+    let LayerContent::Group(g) = &layer.content else { return false };
+    layer.blend == BlendMode::PassThrough
+        && layer.fill_opacity < 1.0
+        && g.artboard.is_none()
+        && !effects::has_effects(layer)
+        && !blend_if_active(layer, mode)
+        && !advanced_active(layer, clipped)
+        && !clipped.iter().any(|c| c.visible)
+        && g.children.iter().filter(|c| c.visible).all(|c| {
+            !c.clipped && !advanced_active(c, &[]) && !effects::has_effects(c) && !matches!(c.content, LayerContent::Group(_) | LayerContent::Adjustment(_))
+        })
+}
+
+/// The modes whose child in a [`passthrough_fill_mixes`] group takes its blend alone: the
+/// special eight ([`psblend::fill_is_special`]) and Dissolve.
+pub fn passthrough_fill_plain(mode: BlendMode) -> bool {
+    psblend::fill_is_special(mode) || mode == BlendMode::Dissolve
+}
+
+/// How much of a child laid Normal joins its blend in a [`passthrough_fill_mixes`] group, given
+/// the group's isolated alpha with that child: (1 − a) / (2 − a), whatever the Fill (Reference: a
+/// lone Multiply child at alpha a gives this share at Fill 25, 47 and 75%).
+pub fn passthrough_fill_share(iso_alpha: f32) -> f32 {
+    let a = iso_alpha.clamp(0.0, 1.0);
+    (1.0 - a) / (2.0 - a)
+}
+
 /// Composite `layer` (plus its clipping group) onto `backdrop`, honouring its channel restrictions
 /// and Blend If.
 fn composite_layer(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer, cx: &Ctx) {
@@ -1793,9 +1829,55 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
     }
     let opacity = layer.opacity * layer.fill_opacity;
 
+    if let LayerContent::Group(g) = &layer.content
+        && passthrough_fill_mixes(layer, clipped, cx.mode)
+    {
+        let before = backdrop.clone();
+        let mut m = backdrop.clone();
+        let mut iso_a = vec![0.0f32; m.px.len()];
+        for c in g.children.iter().filter(|c| c.visible) {
+            let mut p = m.clone();
+            composite_layer(c, &[], &mut p, cx);
+            // The child alone: its content with its masks, at its opacity × fill.
+            let mut alone = render_content(c, rect, cx).unwrap_or_else(|| Buffer::transparent(rect));
+            for p in &mut alone.px {
+                p[3] *= c.opacity * c.fill_opacity;
+            }
+            let shares = !passthrough_fill_plain(c.blend);
+            for (((mp, pp), sp), ia) in m.px.iter_mut().zip(&p.px).zip(&alone.px).zip(iso_a.iter_mut()) {
+                *ia = *ia + sp[3] - *ia * sp[3];
+                let w = if shares { passthrough_fill_share(*ia) } else { 0.0 };
+                // The child laid Normal over the running result, premultiplied.
+                let n = [0, 1, 2].map(|k| sp[k] * sp[3] + mp[k] * mp[3] * (1.0 - sp[3]));
+                let na = sp[3] + mp[3] * (1.0 - sp[3]);
+                let a = pp[3] * (1.0 - w) + na * w;
+                *mp = if a > 0.0 {
+                    let c = |k: usize| (pp[k] * pp[3] * (1.0 - w) + n[k] * w) / a;
+                    [c(0), c(1), c(2), a]
+                } else {
+                    [0.0; 4]
+                };
+            }
+        }
+        let mv = mask_vals(layer, rect, cx);
+        for (i, (p, (a, b))) in backdrop.px.iter_mut().zip(before.px.iter().zip(&m.px)).enumerate() {
+            let k = opacity * mask_k(&mv, i);
+            let (wa, wb) = (a[3] * (1.0 - k), b[3] * k);
+            let alpha = wa + wb;
+            *p = if alpha > 0.0 {
+                let c = |c: usize| (a[c] * wa + b[c] * wb) / alpha;
+                [c(0), c(1), c(2), alpha]
+            } else {
+                [0.0; 4]
+            };
+        }
+        return;
+    }
+
     // Pass-through groups composite their children straight into the backdrop. Below 100% fill
-    // Photoshop renders the group isolated, like Normal (psd-tools passthrough_fill_*: an
-    // adjustment inside no longer reaches the layers beneath).
+    // one not mixed above (passthrough_fill_mixes) renders isolated, like Normal, as Reference
+    // does: an adjustment inside no longer reaches the layers beneath (psd-tools
+    // passthrough_fill_adjustment).
     // A group with Blend If renders isolated too: an adjustment inside it no longer changes the
     // layers beneath (Reference: (64, 128, 192) under such a group holding an Invert, with Red ›
     // Underlying Layer white at 110, stays (64, 128, 192)).

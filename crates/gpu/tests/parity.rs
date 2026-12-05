@@ -2403,6 +2403,40 @@ fn pass_through_group_with_blend_if_is_isolated() {
     }
 }
 
+/// A pass-through group below 100% Fill of plain layers (compose::passthrough_fill_mixes): each
+/// child's blend mixed towards it laid Normal by the group's isolated alpha, the special eight
+/// alone, then the group's opacity × fill and mask; on a see-through backdrop too.
+#[test]
+fn pass_through_groups_below_full_fill_mix_like_the_cpu() {
+    let Some(mut g) = gpu() else { return };
+    let modes = [BlendMode::Multiply, BlendMode::LighterColor, BlendMode::Difference, BlendMode::Screen, BlendMode::Hue];
+    for (i, mode) in modes.into_iter().enumerate() {
+        for two in [false, true] {
+            let (w, h) = (48u32, 32u32);
+            let mut d = base_doc(w, h);
+            let i = i as u32;
+            let mut top = noise_layer("top", PixelFormat::RGBA8, Rect::from_xywh(4, 2, 36, 26), 20 + i, 0.0);
+            top.blend = mode;
+            let mut children = vec![top];
+            if two {
+                let mut low = noise_layer("low", PixelFormat::RGBA8, Rect::from_xywh(10, 6, 30, 24), 40 + i, 0.2);
+                low.blend = modes[(i as usize + 1) % modes.len()];
+                low.fill_opacity = 0.6;
+                children.insert(0, low);
+            }
+            let mut grp = Layer::group("group", children);
+            grp.blend = BlendMode::PassThrough;
+            grp.fill_opacity = 0.3 + 0.1 * i as f32;
+            if two {
+                grp.opacity = 0.8;
+                grp.mask = Some(mask(Rect::from_xywh(0, 0, w, h), 60 + i, 1.0));
+            }
+            d.layers.push(grp);
+            check(&mut g, &d, &format!("pass-through fill, {mode:?}, two {two}"));
+        }
+    }
+}
+
 /// Blend If's Gray rounding (compose::blend_if_gray) on the GPU: 8-bit mixed colours around a hard
 /// Gray point. (Hard points at 16 bits aren't compared: a 16-bit layer can reach the GPU as half
 /// floats, off the 16-bit steps.)

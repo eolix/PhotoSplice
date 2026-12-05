@@ -57,6 +57,7 @@ const F_COVER_MIX: u32 = 2097152u; // lerp: A towards B by C's alpha (emboss hal
 const F_ROUND8: u32 = 4194304u;  // layer result: opaque colour rounded to 8-bit levels (compose::quantize_opaque)
 const F_ROUND16: u32 = 8388608u; // layer result: opaque colour rounded to 16-bit (32768) levels
 const F_MAP_MIX: u32 = 16777216u; // lerp: an inside stroke part B over the layer A by its band (C: the shape)
+const F_SHARE_MIX: u32 = 33554432u; // lerp: A towards B by (1 - c) / (2 - c), c = C's alpha (compose::passthrough_fill_share)
 
 @group(0) @binding(0) var<uniform> chunk: Chunk;
 @group(0) @binding(1) var<uniform> op: Op;
@@ -1109,6 +1110,12 @@ fn fs_lerp_body(in: VOut) -> vec4<f32> {
         let k = map_value(doc_px(p), op.p2.w);
         if (k <= 0.0) { return a; }
         return mix_premul(a, vec4(b.rgb, b.a * op.opacity), k);
+    }
+    if ((op.flags & F_SHARE_MIX) != 0u) {
+        // A pass-through group's child below 100% Fill: its blend (A) towards it laid Normal (B)
+        // by the share of the group's isolated alpha with it (C).
+        let c = clamp(textureLoad(tex_c, p, 0).a, 0.0, 1.0);
+        return mix_premul(a, b, (1.0 - c) / (2.0 - c));
     }
     if ((op.flags & F_COVER_MIX) != 0u) {
         let k = min(textureLoad(tex_c, p, 0).a, 1.0);
