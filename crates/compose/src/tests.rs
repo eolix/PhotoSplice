@@ -1672,6 +1672,20 @@ fn bevels_reach_past_their_height_only_at_30_degrees() {
             assert!((g - w).abs() <= 1, "altitude {altitude}: {got:?} vs Reference {want:?}");
         }
     }
+    // A chiselled Emboss at 45° ends its facet where its ramp does: the hair the ramp runs past
+    // it (for 30°) shades nothing.
+    let Effect::BevelEmboss(mut b) = bevel_fx(photosplice_doc::BevelStyle::Emboss, 0.0) else { panic!("a bevel") };
+    (b.angle, b.altitude, b.technique) = (0.0, 45.0, photosplice_doc::BevelTechnique::ChiselHard);
+    let mut d = doc_white(120, 100);
+    d.layers[0].surface_mut().unwrap().fill_rect(Rect::new(0, 0, 120, 100), &[0.5, 0.5, 0.5, 1.0]);
+    let mut l = solid_layer("rect", Rect::new(40, 35, 80, 65), [0.0, 0.0, 0.0, 1.0]);
+    l.effects.items = vec![Effect::BevelEmboss(b)];
+    d.layers.push(l);
+    let got: Vec<i32> = (34..40).rev().map(|x| (px(&d, x, 50)[0] * 255.0).round() as i32 - 128).collect();
+    let want = [-40, -40, -40, -40, 0, 0];
+    for (g, w) in got.iter().zip(want) {
+        assert!((g - w).abs() <= 1, "chisel emboss at 45°: {got:?} vs Reference {want:?}");
+    }
 }
 
 #[test]

@@ -1698,8 +1698,8 @@ fn fs_mbevelshade(in: VOut) -> @location(0) vec4<f32> {
     let s = textureLoad(layer_tex, p, 0).r;
     let mode = i32(op.p3.y + 0.5);
     if (mode == 1) { return mout(2.0 * bevel_gloss(p, op.p1.x) - 1.0); }
-    // effects::bevel_maps' on_bevel: the height above BEVEL_H_EPS, or (p3.x: emboss styles and
-    // outer bevels, effects::outer_reaches_past) an 8-neighbour's.
+    // effects::bevel_maps' on_bevel: the height above p3.z (effects::bevel_region_eps), or (p3.x:
+    // emboss styles and outer bevels, effects::outer_reaches_past) an 8-neighbour's.
     var hmax = ra(p);
     if (op.p3.x > 0.5) {
         for (var dy = -1; dy <= 1; dy++) {
@@ -1712,7 +1712,7 @@ fn fs_mbevelshade(in: VOut) -> @location(0) vec4<f32> {
     if (op.p1.y > 3.5) {
         region = select(0.0, 1.0, s > INSIDE_EPS);
     } else if (op.p1.y > 0.5) {
-        region = select(0.0, 1.0, s < 1.0 - INSIDE_EPS && hmax > 1e-5);
+        region = select(0.0, 1.0, s < 1.0 - INSIDE_EPS && hmax > op.p3.z);
     }
     if (mode == 2) {
         let d = textureLoad(tex_b, p, 0).r;

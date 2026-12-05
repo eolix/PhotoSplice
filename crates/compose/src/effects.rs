@@ -1666,6 +1666,20 @@ pub fn outer_reaches_past(g: &BevelGeom, altitude: f32) -> bool {
     (g.paint == BevelPaint::Both || g.paint == BevelPaint::Outer) && (altitude - 30.0).abs() < 0.5
 }
 
+/// The height above which a pixel is on a bevel (`bevel_maps`' region; the GPU's
+/// `fs_mbevelshade` takes it as a parameter). A chiselled ramp runs a hair past its last full
+/// pixel ([`BevelGeom::chisel`]) so that the pixel beyond keeps a height for
+/// [`outer_reaches_past`]; where the bevel doesn't reach past, that hair doesn't count (Reference
+/// kit bevel-reach at 45°: Emboss and Pillow Chisel Hard leave the pixel bare, 62 pixels each
+/// 38/255 off → 0).
+pub fn bevel_region_eps(technique: BevelTechnique, reach_past: bool) -> f32 {
+    if technique != BevelTechnique::Smooth && !reach_past { CHISEL_HAIR_EPS } else { BEVEL_H_EPS }
+}
+
+/// Above a chiselled ramp's hair (1e-3 px of ramp over at least a 1.5 px ramp: under 1e-3 high)
+/// and far below a facet's step between neighbouring pixels.
+const CHISEL_HAIR_EPS: f32 = 1e-3;
+
 /// Chisel Soft's distances, `(inside, outside)`: chamfer distances to the binary edge, pixels
 /// covered ½ and up counting as inside, from pixel centre to pixel centre less ½ inside and plus
 /// ½ outside (−½ on the other side). Its facets step with the pixels where Chisel Hard's follow
@@ -1873,9 +1887,8 @@ fn bevel_maps(shape: &Map, b: &Bevel, light: &GlobalLight, tex: &TextureCtx, pat
     // touches the ramp only by its corner (Reference corpus bevel-emboss-chisel-hard 24/255 light
     // there, 0.15 → 0 % of pixels off; bevel-pillow-chisel-hard 0.09 → 0 %).
     let reach_past = outer_reaches_past(&g, altitude);
-    let on_bevel = |x: i64, y: i64| {
-        hmap.get(x, y) > BEVEL_H_EPS || (reach_past && (-1..=1).any(|dy| (-1..=1).any(|dx| hmap.get(x + dx, y + dy) > BEVEL_H_EPS)))
-    };
+    let eps = bevel_region_eps(b.technique, reach_past);
+    let on_bevel = |x: i64, y: i64| hmap.get(x, y) > eps || (reach_past && (-1..=1).any(|dy| (-1..=1).any(|dx| hmap.get(x + dx, y + dy) > eps)));
     let gloss_lut = contour_lut(&b.gloss_contour);
     let through_gloss = |s: f32| gloss_lut.as_deref().map_or(s, |l| lut_at(l, s));
     // Anti-aliased contours sample each pixel on a 3 × 3 grid ([`BEVEL_AA_SUBSAMPLES`]): the

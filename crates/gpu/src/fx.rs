@@ -430,12 +430,14 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
                 BevelPaint::Both => vec![(g.depth, if g.pillow { 0.0 } else { 4.0 }), (if g.pillow { -g.depth } else { g.depth }, 1.0)],
             };
             let reach_past = photosplice_compose::effects::outer_reaches_past(&g, altitude);
+            let region_eps = photosplice_compose::effects::bevel_region_eps(bv.technique, reach_past);
             // One shading step (`fs_mbevelshade`; p3.x: an outer bevel reaching a pixel past its
-            // height, p3.y: its softened-bevel step, 0 = all in one).
+            // height, p3.y: its softened-bevel step, 0 = all in one, p3.z: the height that counts
+            // as on the bevel).
             let shade = |a: In, bb: Option<In>, depth: f32, region: f32, which: f32, mode: f32| {
                 let mut s = stage(Kernel::MBevelShade, Some(a), bb, [ca * ce, -sa * ce, se, se], 1);
                 s.p1 = [depth, region, which, f32::from(u8::from(lut.is_some()))];
-                s.p3 = [f32::from(u8::from(reach_past && region == 1.0)), mode, 0.0, 0.0];
+                s.p3 = [f32::from(u8::from(reach_past && region == 1.0)), mode, region_eps, 0.0];
                 s.lut = lut.clone();
                 s.s = Some(In::Shape);
                 s
