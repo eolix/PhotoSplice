@@ -3,9 +3,10 @@
 //! Two renderers draw gradients: shape layers through `photosplice_vector::Paint` (colour stops,
 //! laid out over the path's control bounds) and Gradient Fill layers through
 //! `photosplice_compose::gradient_fill` (colour and opacity stops with midpoints, laid out over the
-//! layer's frame, Linear and Reflected end points on whole pixels). The geometry is read back
-//! from the renderer itself (its gradient parameter at a few points) rather than re-derived, so
-//! the PDF follows whatever the renderer does. Both ramps are piecewise linear in the parameter,
+//! layer's frame, Linear and Reflected end points and Radial centres on whole pixels). The
+//! geometry comes from the renderer itself (its gradient parameter at a few points, or its own
+//! `gradient_layout` for Radial and Angle) rather than being re-derived, so the PDF follows
+//! whatever the renderer does. Both ramps are piecewise linear in the parameter,
 //! so sampling them at their breakpoints gives PDF stops that reproduce them exactly.
 //!
 //! Linear becomes an axial shading, Reflected an axial one twice as long with mirrored stops,
@@ -32,7 +33,7 @@ enum Layout {
 /// The krilla paint of a shape layer's fill or stroke `f` (a gradient), as
 /// `photosplice_vector::Paint::from_fill(f, bounds)` renders it.
 pub(super) fn shape_paint(f: &Fill, bounds: (f64, f64, f64, f64), ink: &super::ink::Ink) -> Option<Paint> {
-    let Fill::Gradient { stops, angle, style, reverse, opacity_stops, midpoints, .. } = f else { return None };
+    let Fill::Gradient { stops, style, reverse, opacity_stops, midpoints, .. } = f else { return None };
     let real = VPaint::from_fill(f, bounds, bounds);
     // The renderer's parameter: its own paint with a black → white ramp, read in the red channel.
     let probe = |probe_style: GradientStyle| {
@@ -53,13 +54,9 @@ pub(super) fn shape_paint(f: &Fill, bounds: (f64, f64, f64, f64), ink: &super::i
             axial(|x, y| f64::from(p.at(x, y)[0]), c)?
         }
         GradientStyle::Radial | GradientStyle::Angle => {
-            let p = probe(GradientStyle::Radial);
-            let t = |d: f64| f64::from(p.at(c[0] + d, c[1])[0]);
-            // t = distance / r: read once near the centre, then again inside the radius.
-            let r0 = 1.0 / t(1.0).max(1e-9);
-            let d = (r0 / 2.0).max(1e-3);
-            let r = d / t(d).max(1e-9);
-            Layout::Centred { c, r, angle: f64::from(*angle) }
+            // The renderer's own layout (a Radial centred on a pixel, its radius on the grid).
+            let VPaint::Gradient { angle, scale, offset, frame, .. } = &real else { return None };
+            centred(*angle, *scale, *offset, *frame)
         }
         GradientStyle::Diamond => return None,
     };
@@ -92,9 +89,8 @@ pub(super) fn fill_paint(f: &Fill, frame: Rect, ink: &super::ink::Ink) -> Option
             axial(t, if *style == GradientStyle::Reflected { [f64::from(h0[0]), f64::from(h0[1])] } else { mid })?
         }
         GradientStyle::Radial | GradientStyle::Angle => {
-            let (c, e) = gradient_fill::handles(*style, *angle, *scale, *offset, frame);
-            let r = f64::from(e[0] - c[0]).hypot(f64::from(e[1] - c[1]));
-            Layout::Centred { c: [f64::from(c[0]), f64::from(c[1])], r, angle: f64::from(*angle) }
+            let (a, s, o) = fill_layout::gradient_layout(*style, *angle, *scale, *offset, frame);
+            centred(a, s, o, frame)
         }
         GradientStyle::Diamond => return None,
     };
@@ -111,6 +107,17 @@ pub(super) fn fill_paint(f: &Fill, frame: Rect, ink: &super::ink::Ink) -> Option
     at.extend([0.0, 1.0]);
     let samples = sample(&at, |t| ramp.sample(t));
     paint(*style, *reverse, layout, samples, ink)
+}
+
+/// The centred layout `photosplice_vector::gradient::gradient_t` draws for a Radial or Angle
+/// gradient laid out (`gradient_layout`) as `angle`, `scale` and `offset` in `frame`: centred
+/// `offset` off the frame's centre, a Radial reaching t = 1 at half the frame's norm × scale.
+fn centred(angle: f32, scale: f32, offset: (f32, f32), frame: Rect) -> Layout {
+    let (w, h) = (f64::from(frame.width().max(1)), f64::from(frame.height().max(1)));
+    let c = [f64::from(frame.x0) + w / 2.0 + f64::from(offset.0) * w, f64::from(frame.y0) + h / 2.0 + f64::from(offset.1) * h];
+    let (_, len) = photosplice_vector::gradient::gradient_units(angle, w as f32, h as f32);
+    let r = f64::from(len) * f64::from(scale.max(1e-3)) / 2.0;
+    Layout::Centred { c, r, angle: f64::from(angle) }
 }
 
 /// The axial layout of an affine parameter `t` (clamped to 0…1 by the renderer), read at points
