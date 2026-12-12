@@ -2076,6 +2076,21 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
     if layer.knockout != photosplice_doc::Knockout::None
         && let Some(kb) = knockout::backdrop(layer.knockout, rect)
     {
+        if !separate {
+            // The content in full (its colour where it has any alpha) at its fill over what it
+            // knocks out to, coming in by its alpha × opacity once: Reference keeps an
+            // anti-aliased edge over a layer it knocks out opaque (psd-tools
+            // knockout-isolated-groups: a 55 % edge pixel of a grey ellipse over another stays
+            // grey; replacing by the alpha, then laying the content at that alpha again, let
+            // 30 % of the layer beneath the group through).
+            let full = Buffer { rect, px: content.px.iter().map(|p| [p[0], p[1], p[2], if p[3] > 0.0 { 1.0 } else { 0.0 }]).collect() };
+            let mut x = kb;
+            blend_into_fill(&mut x, &full, layer.blend, 1.0, layer.fill_opacity, text_gamma(layer));
+            for ((b, c), k) in backdrop.px.iter_mut().zip(&content.px).zip(&x.px) {
+                *b = knockout::mix(*b, *k, c[3] * layer.opacity);
+            }
+            return;
+        }
         for ((b, c), k) in backdrop.px.iter_mut().zip(&content.px).zip(&kb.px) {
             *b = knockout::mix(*b, *k, c[3] * layer.opacity);
         }
