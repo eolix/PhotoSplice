@@ -3849,3 +3849,26 @@ fn glows_sample_long_gradients_in_steps() {
         assert!(s.stops.len() >= 2 && s.stops.iter().all(|(t, c)| t.is_finite() && c.c.iter().all(|v| v.is_finite())), "{size} {range}");
     }
 }
+
+/// Type anti-aliased the Windows way (grey or LCD) mixes its edges plainly; the other modes use
+/// the text blending gamma (Reference kit aa-modes: Windows exact without it, 921 pixels off
+/// with it; psd-tools masks.psd's Windows LCD type likewise).
+#[test]
+fn windows_anti_aliased_type_mixes_without_the_text_gamma() {
+    use photosplice_doc::text::AntiAlias;
+    let edge = |aa: AntiAlias| {
+        let mut d = doc_white(4, 4);
+        let s = solid_layer("t", Rect::new(0, 0, 4, 4), [0.0, 0.2, 0.6, 0.5]);
+        let t = photosplice_doc::TextLayer { cache: s.surface().cloned(), antialias: aa, ..Default::default() };
+        d.layers.push(Layer::new("t", LayerContent::Text(t)));
+        px(&d, 1, 1)
+    };
+    // Plain: half blue over white.
+    for aa in [AntiAlias::Windows, AntiAlias::WindowsLcd] {
+        assert!(close4(edge(aa), [0.5, 0.6, 0.8, 1.0]), "{aa:?}: {:?}", edge(aa));
+    }
+    // The gamma lightens a dark edge.
+    for aa in [AntiAlias::None, AntiAlias::Sharp, AntiAlias::Crisp, AntiAlias::Strong, AntiAlias::Smooth] {
+        assert!(edge(aa)[0] > 0.55, "{aa:?}: {:?}", edge(aa));
+    }
+}

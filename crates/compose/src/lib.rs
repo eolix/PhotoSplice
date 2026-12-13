@@ -2139,9 +2139,18 @@ fn clip_into(clipped: &[&Layer], buf: &mut Buffer, shape: &[f32], k: f32, cx: &C
 }
 
 /// The coverage-mixing gamma of a layer: the text blending gamma
-/// ([`psblend::set_text_gamma`], Photoshop's default 1.45) for type layers, else 1.
+/// ([`psblend::set_text_gamma`], Reference's default 1.45) for type layers, else 1. Type
+/// anti-aliased the Windows way (grey or LCD) mixes plainly: Reference kit aa-modes (one type
+/// layer set to every mode by Reference itself) matches its own composite exactly with the gamma
+/// in the five other modes, and in Windows mode only without it (921 pixels off with it);
+/// Windows LCD's stored pixels composite plainly too where Reference can't draw the font again
+/// (psd-tools masks.psd: 30 pixels off against 2879 with the gamma).
 pub fn text_gamma(layer: &Layer) -> f32 {
-    if matches!(layer.content, LayerContent::Text(_)) { psblend::text_gamma() } else { 1.0 }
+    use photosplice_doc::text::AntiAlias;
+    match &layer.content {
+        LayerContent::Text(t) if !matches!(t.antialias, AntiAlias::Windows | AntiAlias::WindowsLcd) => psblend::text_gamma(),
+        _ => 1.0,
+    }
 }
 
 /// A stroked shape layer with visible clipped layers: Photoshop draws the shape's vector stroke

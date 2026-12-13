@@ -2571,6 +2571,16 @@ fn type_layers_blend_with_text_gamma() {
         }
         photosplice_compose::psblend::set_text_gamma(photosplice_compose::psblend::TEXT_GAMMA);
     }
+    // Windows (grey and LCD) anti-aliasing mixes plainly, the gamma left out.
+    for aa in [photosplice_doc::text::AntiAlias::Windows, photosplice_doc::text::AntiAlias::WindowsLcd] {
+        let mut d = base_doc(64, 48);
+        let mut l = as_text(noise_layer("text", PixelFormat::RGBA8, Rect::new(4, 3, 60, 45), 23, 0.0));
+        if let LayerContent::Text(t) = &mut l.content {
+            t.antialias = aa;
+        }
+        d.layers.push(l);
+        check(&mut g, &d, &format!("text {aa:?}"));
+    }
     // With effects (the merge of the layer onto its exterior effects).
     let mut d = fx_doc(96, 80, SampleType::U8);
     let mut l = as_text(blob("fx", d.pixel_format(), 46.0, 40.0, 22.0, [0.2, 0.1, 0.6]));
