@@ -26,11 +26,15 @@ pub fn gradient_units(angle: f32, w: f32, h: f32) -> (f32, f32) {
 /// Reference lays them out between whole-pixel end points, the chord through the (offset)
 /// centre along the angle ending at points truncated to the pixel grid. On large frames that is
 /// invisible, on small ones it changes the effective angle (psd-tools `colormodes`: a 30°
-/// Reflected fill on a 4 × 4 canvas renders as a 45° one). Fill layers, layer-effect gradients
-/// (`photosplice-compose` `fill_layout`, the GPU compositor) and shape layers (here) share it.
-/// Other styles and non-finite input pass through unchanged.
+/// Reflected fill on a 4 × 4 canvas renders as a 45° one). A Radial gradient is laid out on the
+/// grid too ([`radial_layout`]). Fill layers, layer-effect gradients (`photosplice-compose`
+/// `fill_layout`, the GPU compositor) and shape layers (here) share it. Other styles and
+/// non-finite input pass through unchanged.
 pub fn gradient_layout(style: GradientStyle, angle: f32, scale: f32, offset: (f32, f32), frame: Rect) -> (f32, f32, (f32, f32)) {
     let unchanged = (angle, scale, offset);
+    if style == GradientStyle::Radial && angle.is_finite() && scale.is_finite() && offset.0.is_finite() && offset.1.is_finite() {
+        return radial_layout(angle, scale, offset, frame);
+    }
     if !matches!(style, GradientStyle::Linear | GradientStyle::Reflected)
         || !angle.is_finite()
         || !scale.is_finite()
@@ -52,6 +56,9 @@ pub fn gradient_layout(style: GradientStyle, angle: f32, scale: f32, offset: (f3
     let half = chord_of(a) * scale64 / 2.0;
     let (s, c) = a.sin_cos();
     let (dx, dy) = (c * half, -s * half);
+    if (scale64 - 1.0).abs() >= 1e-6 {
+        return scaled_linear_layout((dx, dy), frame, (cx, cy)).unwrap_or(unchanged);
+    }
     // Truncate to the pixel grid (with a little slack for rounding error in exact cases).
     let snap = |v: f64| (v + 1e-4).floor();
     let end = (snap(cx + dx), snap(cy + dy));
@@ -73,6 +80,68 @@ pub fn gradient_layout(style: GradientStyle, angle: f32, scale: f32, offset: (f3
     let scale2 = span / chord_of(a2);
     let shift = (((mid.0 - cx) / w) as f32, ((mid.1 - cy) / h) as f32);
     (a2.to_degrees() as f32, scale2 as f32, (offset.0 + shift.0, offset.1 + shift.1))
+}
+
+/// [`gradient_layout`] for a Linear or Reflected gradient scaled off 100 %: Reference truncates
+/// each component of the half vector `(dx, dy)` (half the chord times the scale, along the angle)
+/// toward zero and centres the gradient on the middle of the pixel holding the frame's (offset)
+/// centre `c`, sampling pixel centres, which in the corners [`gradient_t`] samples is a centre at
+/// that pixel's corner. Measured on 108 overlays (Reference kit linear-snap: rectangles 33 × 45,
+/// 40 × 19 and 41 × 21, angles 20 to 160°, scales 50 to 130 %; lengths within 0.05 px): 40 × 19
+/// at 87° and 50 % has the half vector (0.25, −4.75), which runs as (0, −4), a vertical 8 px
+/// gradient. `None` when the vector truncates to nothing.
+fn scaled_linear_layout((dx, dy): (f64, f64), frame: Rect, c: (f64, f64)) -> Option<(f32, f32, (f32, f32))> {
+    let trunc = |v: f64| v.signum() * (v.abs() + 1e-4).floor();
+    let v = (trunc(dx), trunc(dy));
+    let len = v.0.hypot(v.1);
+    if len < 0.5 {
+        return None;
+    }
+    let (w, h) = (f64::from(frame.width().max(1)), f64::from(frame.height().max(1)));
+    let a2 = (-v.1).atan2(v.0);
+    let (s, co) = a2.sin_cos();
+    let chord = (w / co.abs().max(1e-6)).min(h / s.abs().max(1e-6)).max(1.0);
+    // Linear spans the whole vector, Reflected `len` either side of the centre: one scale.
+    let scale2 = 2.0 * len / chord;
+    let snap = |v: f64| (v + 1e-4).floor();
+    let off = ((snap(c.0) - f64::from(frame.x0) - w / 2.0) / w, (snap(c.1) - f64::from(frame.y0) - h / 2.0) / h);
+    Some((a2.to_degrees() as f32, scale2 as f32, (off.0 as f32, off.1 as f32)))
+}
+
+/// [`gradient_layout`] for a Radial gradient: Reference centres it on the pixel holding the
+/// frame's (offset) centre and gives it a whole-pixel radius vector, half the frame's chord along
+/// the angle times the scale, each component truncated toward the centre; at exactly 100 % the
+/// end point instead snaps from the unrounded centre, landing on the frame's edge. Measured on 67
+/// gradient overlays (Reference kit radial-layout: rectangles 21 to 61 px, odd and even, scales
+/// 50 to 150 %, angles 0, 45 and 90°, layer and canvas frames; every centre and radius within
+/// 0.05 px): a 40 × 19 frame at 90° and 112 % has radius 10 about the pixel (20, 9), where half
+/// the ellipse norm about the frame's centre gave 10.64 about (20.0, 9.5).
+fn radial_layout(angle: f32, scale: f32, offset: (f32, f32), frame: Rect) -> (f32, f32, (f32, f32)) {
+    let w = f64::from(frame.width().max(1));
+    let h = f64::from(frame.height().max(1));
+    let (cx, cy) = (f64::from(frame.x0) + w / 2.0 + f64::from(offset.0) * w, f64::from(frame.y0) + h / 2.0 + f64::from(offset.1) * h);
+    let a = f64::from(angle).to_radians();
+    let (s, c) = a.sin_cos();
+    let chord = (w / c.abs().max(1e-6)).min(h / s.abs().max(1e-6)).max(1.0);
+    let scale64 = f64::from(scale.max(0.0));
+    let half = chord * scale64 / 2.0;
+    let (dx, dy) = (c * half, -s * half);
+    let snap = |v: f64| (v + 1e-4).floor();
+    let r = if (scale64 - 1.0).abs() < 1e-6 {
+        (snap(cx + dx) - snap(cx), snap(cy + dy) - snap(cy))
+    } else {
+        // Toward the centre, with the same slack for exact cases.
+        let trunc = |v: f64| v.signum() * (v.abs() + 1e-4).floor();
+        (trunc(dx), trunc(dy))
+    };
+    let radius = r.0.hypot(r.1);
+    // `gradient_t` sizes a Radial by half the ellipse norm × scale, about the frame's centre
+    // plus the offset: express the pixel-centred layout in those terms.
+    let (_, norm) = gradient_units(angle, w as f32, h as f32);
+    let scale2 = (2.0 * radius / f64::from(norm)) as f32;
+    let centre = (snap(cx) + 0.5, snap(cy) + 0.5);
+    let off = (((centre.0 - f64::from(frame.x0) - w / 2.0) / w) as f32, ((centre.1 - f64::from(frame.y0) - h / 2.0) / h) as f32);
+    (angle, scale2, off)
 }
 
 /// Gradient parameter `t` in `0..=1` for pixel centre `(x, y)` inside `bounds`.

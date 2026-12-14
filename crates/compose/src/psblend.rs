@@ -115,7 +115,7 @@ pub fn with_hdr<R>(hdr: bool, f: impl FnOnce() -> R) -> R {
     f()
 }
 
-/// `B(Cb, Cs)` with Photoshop's variants.
+/// `B(Cb, Cs)` with Reference's variants.
 pub fn blend_rgb(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> [f32; 3] {
     match mode {
         BlendMode::VividLight => std::array::from_fn(|i| vivid_light_ps(cb[i], cs[i])),
@@ -123,11 +123,42 @@ pub fn blend_rgb(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> [f32; 3] {
         BlendMode::ColorBurn => std::array::from_fn(|i| color_burn(cb[i], cs[i])),
         BlendMode::ColorDodge => std::array::from_fn(|i| color_dodge(cb[i], cs[i])),
         m if HDR.with(|h| h.get()) => generic::blend_rgb_hdr(m, cb, cs),
+        BlendMode::DarkerColor => {
+            if pick_lum(cs) < pick_lum(cb) {
+                cs
+            } else {
+                cb
+            }
+        }
+        BlendMode::LighterColor => {
+            if pick_lum(cs) > pick_lum(cb) {
+                cs
+            } else {
+                cb
+            }
+        }
         m => generic::blend_rgb(m, cb, cs),
     }
 }
 
-/// One channel of a separable mode `B(cb, cs)` with Photoshop's variants (non-separable modes
+/// The luminance Darker Color and Lighter Color compare: 0.3 R + 0.59 G + 0.11 B in 8-bit
+/// levels, with weights of 15-bit sums (9830 + 19334 + 3604 = 32768), rounded to a whole level,
+/// halves up; equal levels keep the backdrop (Reference, kit 63: all of 16384 8-bit pairs whose
+/// order differs between weightings or that tie within 0.6 levels; the float weights miss about
+/// 650). A colour between 8-bit levels (a see-through mix) keeps its fraction until the final
+/// rounding (psd-tools lighter-color: three 50% ellipses). 16-bit documents take the same rule
+/// (not measured); 32-bit ones compare unrounded ([`generic::blend_rgb_hdr`]).
+pub fn pick_lum(c: [f32; 3]) -> f64 {
+    let lv = c.map(|v| f64::from(v.clamp(0.0, 1.0)) * 255.0);
+    if lv.iter().all(|l| (l - l.round()).abs() < 1e-3) {
+        let [r, g, b] = lv.map(f64::round);
+        ((9830.0 * r + 19334.0 * g + 3604.0 * b + 16384.0) / 32768.0).floor()
+    } else {
+        ((9830.0 * lv[0] + 19334.0 * lv[1] + 3604.0 * lv[2]) / 32768.0 + 0.5).floor()
+    }
+}
+
+/// One channel of a separable mode `B(cb, cs)` with Reference's variants (non-separable modes
 /// give `cs`; they need the whole colour, see [`blend_rgb`]).
 pub fn blend_channel(mode: BlendMode, cb: f32, cs: f32) -> f32 {
     match mode {
@@ -462,6 +493,26 @@ mod tests {
         });
         assert!(!HDR.get());
         assert!(bright(BlendMode::Color) <= 1.0);
+    }
+
+    /// Reference's Darker / Lighter Color picks on 8-bit pairs (kit 63) where the float weights
+    /// pick the other colour: (backdrop, source, Reference took the source).
+    #[test]
+    fn colour_picks_compare_whole_8_bit_levels() {
+        let cases: [(BlendMode, [u8; 3], [u8; 3], bool); 7] = [
+            (BlendMode::DarkerColor, [185, 54, 74], [93, 95, 102], false),
+            (BlendMode::DarkerColor, [30, 128, 118], [198, 48, 85], true),
+            (BlendMode::DarkerColor, [16, 133, 105], [37, 105, 195], true),
+            (BlendMode::DarkerColor, [255, 145, 145], [0, 254, 255], false),
+            (BlendMode::LighterColor, [168, 100, 95], [182, 69, 229], false),
+            (BlendMode::LighterColor, [45, 231, 129], [153, 182, 102], true),
+            (BlendMode::LighterColor, [133, 6, 46], [13, 74, 12], true),
+        ];
+        let f = |c: [u8; 3]| c.map(|v| f32::from(v) / 255.0);
+        for (m, cb, cs, source) in cases {
+            let want = if source { f(cs) } else { f(cb) };
+            assert_eq!(blend_rgb(m, f(cb), f(cs)), want, "{m:?} {cb:?} {cs:?}");
+        }
     }
 
     #[test]

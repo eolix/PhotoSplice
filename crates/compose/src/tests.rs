@@ -365,6 +365,57 @@ fn pass_through_group_below_full_fill_is_isolated() {
     assert!(close4(make(0.4), [1.0; 4]), "isolated: nothing beneath to invert");
 }
 
+/// Reference's pass-through groups below 100% Fill of plain layers (kits 61, 62): each child's
+/// blend mixed towards it laid Normal by (1 − a) / (2 − a) of the group's isolated alpha, the
+/// special eight by their blend alone, then lerped in at opacity × fill. Over white: a base at
+/// alpha y, the group, its children at their alphas. Reference's 8-bit results.
+#[test]
+fn pass_through_groups_below_full_fill_mix_blend_and_normal() {
+    let (red, cyan) = ([1.0, 0.0, 0.0], [0.0, 254.0 / 255.0, 1.0]);
+    let (blue, orange, green) = ([0.2, 0.4, 0.8], [1.0, 0.6, 0.2], [0.3, 0.8, 0.4]);
+    let lay = |c: [f32; 3], a: u8, mode: BlendMode| {
+        let mut l = solid_layer("c", Rect::new(0, 0, 1, 1), [c[0], c[1], c[2], f32::from(a) / 255.0]);
+        l.blend = mode;
+        l
+    };
+    type Child = ([f32; 3], u8, BlendMode);
+    type Case<'a> = ([f32; 3], u8, f32, &'a [Child], [u8; 3]);
+    let render = |base: [f32; 3], y: u8, fill: f32, children: &[Child]| {
+        let mut d = doc_white(1, 1);
+        d.layers.push(lay(base, y, BlendMode::Normal));
+        let mut g = Layer::group("g", children.iter().map(|&(c, a, m)| lay(c, a, m)).collect());
+        g.blend = BlendMode::PassThrough;
+        g.fill_opacity = fill;
+        d.layers.push(g);
+        px(&d, 0, 0)
+    };
+    let f47 = 120.0 / 255.0;
+    let cases: &[Case] = &[
+        (red, 255, 0.25, &[(cyan, 64, BlendMode::Multiply)], [239, 7, 7]),
+        (red, 255, 0.25, &[(cyan, 128, BlendMode::Multiply)], [223, 11, 11]),
+        (red, 64, 0.25, &[(cyan, 128, BlendMode::Multiply)], [223, 194, 194]),
+        (red, 160, 0.25, &[(cyan, 96, BlendMode::Multiply)], [231, 101, 101]),
+        // psd-tools passthrough_fill_blendmode: Lighter Color picking the lighter backdrop still
+        // lets some cyan in.
+        (red, 64, f47, &[(cyan, 128, BlendMode::LighterColor)], [235, 196, 196]),
+        (red, 255, f47, &[(cyan, 192, BlendMode::LighterColor)], [165, 90, 90]),
+        // A special-eight mode takes its blend alone.
+        (red, 255, 0.75, &[(cyan, 128, BlendMode::Difference)], [255, 96, 96]),
+        (red, 160, 0.75, &[(cyan, 96, BlendMode::Difference)], [255, 113, 113]),
+        (blue, 64, 0.75, &[(orange, 128, BlendMode::Screen)], [223, 215, 219]),
+        (blue, 160, 0.75, &[(orange, 96, BlendMode::Screen)], [163, 168, 205]),
+        // Two children, the lower at alpha x, the upper at alpha y over an opaque base.
+        (blue, 255, 0.25, &[(green, 128, BlendMode::Multiply), (orange, 128, BlendMode::Difference)], [70, 96, 183]),
+        (blue, 255, 0.25, &[(green, 192, BlendMode::Multiply), (orange, 64, BlendMode::Difference)], [58, 99, 179]),
+        (blue, 255, 0.25, &[(green, 128, BlendMode::Multiply), (orange, 128, BlendMode::Normal)], [76, 110, 178]),
+    ];
+    for (i, (base, y, fill, children, want)) in cases.iter().enumerate() {
+        let got = render(*base, *y, *fill, children);
+        let want = want.map(|v| f32::from(v) / 255.0);
+        assert!(close4(got, [want[0], want[1], want[2], 1.0]), "case {i}: {got:?} vs {want:?}");
+    }
+}
+
 /// psd-tools layer_mask_data.psd: a mask feather blurs the mask edge (CPU and the GPU's
 /// combined mask share `masks::combined_mask`).
 #[test]
@@ -1654,6 +1705,40 @@ fn pillow_edge_pixels_mix_the_shaded_halves() {
     assert!((edge - (inside + outside) / 2.0).abs() < 0.03, "edge {edge}, inside {inside}, outside {outside}");
 }
 
+/// Reference kit bevel-reach: a size-5 Smooth Pillow Emboss lit from 0° shades the pixel past its
+/// height's reach only at an altitude of 30°; at 45° that pixel stays the background.
+#[test]
+fn bevels_reach_past_their_height_only_at_30_degrees() {
+    for (altitude, want) in [(30.0, [84, 64, 26, 0]), (45.0, [94, 79, 0, 0])] {
+        let Effect::BevelEmboss(mut b) = bevel_fx(photosplice_doc::BevelStyle::PillowEmboss, 0.0) else { panic!("a bevel") };
+        (b.angle, b.altitude) = (0.0, altitude);
+        let mut d = doc_white(120, 100);
+        d.layers[0].surface_mut().unwrap().fill_rect(Rect::new(0, 0, 120, 100), &[0.5, 0.5, 0.5, 1.0]);
+        let mut l = solid_layer("rect", Rect::new(40, 35, 80, 65), [0.0, 0.0, 0.0, 1.0]);
+        l.effects.items = vec![Effect::BevelEmboss(b)];
+        d.layers.push(l);
+        // Left of the rectangle, outwards: levels above the grey (the lit outside of a pillow).
+        let got: Vec<i32> = (36..40).rev().map(|x| (px(&d, x, 50)[0] * 255.0).round() as i32 - 128).collect();
+        for (g, w) in got.iter().zip(want) {
+            assert!((g - w).abs() <= 1, "altitude {altitude}: {got:?} vs Reference {want:?}");
+        }
+    }
+    // A chiselled Emboss at 45° ends its facet where its ramp does: the hair the ramp runs past
+    // it (for 30°) shades nothing.
+    let Effect::BevelEmboss(mut b) = bevel_fx(photosplice_doc::BevelStyle::Emboss, 0.0) else { panic!("a bevel") };
+    (b.angle, b.altitude, b.technique) = (0.0, 45.0, photosplice_doc::BevelTechnique::ChiselHard);
+    let mut d = doc_white(120, 100);
+    d.layers[0].surface_mut().unwrap().fill_rect(Rect::new(0, 0, 120, 100), &[0.5, 0.5, 0.5, 1.0]);
+    let mut l = solid_layer("rect", Rect::new(40, 35, 80, 65), [0.0, 0.0, 0.0, 1.0]);
+    l.effects.items = vec![Effect::BevelEmboss(b)];
+    d.layers.push(l);
+    let got: Vec<i32> = (34..40).rev().map(|x| (px(&d, x, 50)[0] * 255.0).round() as i32 - 128).collect();
+    let want = [-40, -40, -40, -40, 0, 0];
+    for (g, w) in got.iter().zip(want) {
+        assert!((g - w).abs() <= 1, "chisel emboss at 45°: {got:?} vs Reference {want:?}");
+    }
+}
+
 #[test]
 fn emboss_shades_the_composited_layer() {
     // Emboss styles paint over the layer as composited (for type: mixed at the text gamma), so a
@@ -1877,8 +1962,9 @@ fn blend_if_hard_point_includes_its_own_level() {
 
 #[test]
 fn blend_if_split_point_fades_like_opacity() {
-    // A split black point (Alt-drag) at 50/150 shows a value-100 layer at half strength, which
-    // is exactly the layer at 50% opacity, also over a semi-transparent backdrop.
+    // A split black point (Alt-drag) at 51/150 (fading over 50..150 in 8 bits) shows a value-100
+    // layer at half strength, which is exactly the layer at 50% opacity, also over a
+    // semi-transparent backdrop.
     let v = 100.0 / 255.0;
     let mut d = doc_white(4, 4);
     d.layers[0].surface_mut().unwrap().fill_rect(Rect::new(0, 0, 4, 4), &[0.0, 0.2, 1.0, 0.5]);
@@ -1886,7 +1972,7 @@ fn blend_if_split_point_fades_like_opacity() {
     l.blend = BlendMode::Multiply;
     let mut half = l.clone();
     half.opacity = 0.5;
-    l.blend_if.set(0, [range([50, 150], [255, 255]), FULL]);
+    l.blend_if.set(0, [range([51, 150], [255, 255]), FULL]);
     let mut d2 = d.clone();
     d.layers.push(l);
     d2.layers.push(half);
@@ -1942,11 +2028,11 @@ fn blend_if_modes() {
     l.blend_if.set(1, [range([10, 10], [255, 255]), FULL]);
     d.layers.push(l);
     assert!(close4(px(&d, 1, 1), [1.0; 4]), "{:?}", px(&d, 1, 1));
-    // CMYK/Lab composite in display RGB: kept for round trip, not applied.
+    // Lab tests its stored channels on this compositor; CMYK on its inks (`cmyk`).
     assert!(blend_if_active(&d.layers[1], ColorMode::Rgb));
     assert!(blend_if_active(&d.layers[1], ColorMode::Grayscale));
+    assert!(blend_if_active(&d.layers[1], ColorMode::Lab));
     assert!(!blend_if_active(&d.layers[1], ColorMode::Cmyk));
-    assert!(!blend_if_active(&d.layers[1], ColorMode::Lab));
     assert!(!blend_if_active(&d.layers[0], ColorMode::Rgb));
 }
 
@@ -3708,6 +3794,33 @@ fn effect_frame_skips_faint_edge_rows() {
     assert_eq!(effect_frame(&faint, canvas), Rect::new(2, 2, 18, 18));
 }
 
+/// Reference kit shape-frames: a shape layer's effect gradients span its curves' extent, not its
+/// control points', truncated to whole pixels with or without Align Edges.
+#[test]
+fn shape_effect_frames_span_the_curves_truncated() {
+    use photosplice_doc::vector::{Knot, Path, ShapeLayer, Subpath};
+    use photosplice_geom::Point;
+    // A lens from x 20.6 to `x1` whose vertical handles reach y 22 and 38; the curves reach only
+    // 24 and 36.
+    let lens = |x1: f64, align_edges: bool| {
+        let p = |x, y| Point::new(x, y);
+        let knots = vec![Knot::smooth(p(20.6, 30.0), p(20.6, 38.0), p(20.6, 22.0)), Knot::smooth(p(x1, 30.0), p(x1, 22.0), p(x1, 38.0))];
+        let sh = ShapeLayer {
+            path: Path::new(vec![Subpath { closed: true, knots, ..Subpath::default() }]),
+            fill: Some(Fill::Solid(Color::rgb(0.5, 0.5, 0.5))),
+            align_edges,
+            ..ShapeLayer::default()
+        };
+        Layer::new("lens", LayerContent::Shape(sh))
+    };
+    let canvas = Rect::new(0, 0, 100, 100);
+    for align_edges in [false, true] {
+        assert_eq!(effect_frame(&lens(60.6, align_edges), canvas), Rect::new(20, 24, 60, 36), "align {align_edges}");
+    }
+    // A coordinate a hair under a whole pixel is that pixel in 16.16 fixed point.
+    assert_eq!(effect_frame(&lens(60.999_992_4, false), canvas), Rect::new(20, 24, 61, 36));
+}
+
 /// Reference kit 12: a glow samples a gradient of more than two stops at 2 · ⌊size · range⌋
 /// step centres, so red-yellow-blue at size 10 (K = 10) rounds its yellow peak over and holds
 /// its first sample where the glow saturates; two-stop gradients, baked or not, stay as they are.
@@ -3734,5 +3847,28 @@ fn glows_sample_long_gradients_in_steps() {
         let odd = Glow { size, range, ..g.clone() };
         let s = glow_gradient(&odd, &ryb);
         assert!(s.stops.len() >= 2 && s.stops.iter().all(|(t, c)| t.is_finite() && c.c.iter().all(|v| v.is_finite())), "{size} {range}");
+    }
+}
+
+/// Type anti-aliased the Windows way (grey or LCD) mixes its edges plainly; the other modes use
+/// the text blending gamma (Reference kit aa-modes: Windows exact without it, 921 pixels off
+/// with it; psd-tools masks.psd's Windows LCD type likewise).
+#[test]
+fn windows_anti_aliased_type_mixes_without_the_text_gamma() {
+    use photosplice_doc::text::AntiAlias;
+    let edge = |aa: AntiAlias| {
+        let mut d = doc_white(4, 4);
+        let s = solid_layer("t", Rect::new(0, 0, 4, 4), [0.0, 0.2, 0.6, 0.5]);
+        let t = photosplice_doc::TextLayer { cache: s.surface().cloned(), antialias: aa, ..Default::default() };
+        d.layers.push(Layer::new("t", LayerContent::Text(t)));
+        px(&d, 1, 1)
+    };
+    // Plain: half blue over white.
+    for aa in [AntiAlias::Windows, AntiAlias::WindowsLcd] {
+        assert!(close4(edge(aa), [0.5, 0.6, 0.8, 1.0]), "{aa:?}: {:?}", edge(aa));
+    }
+    // The gamma lightens a dark edge.
+    for aa in [AntiAlias::None, AntiAlias::Sharp, AntiAlias::Crisp, AntiAlias::Strong, AntiAlias::Smooth] {
+        assert!(edge(aa)[0] > 0.55, "{aa:?}: {:?}", edge(aa));
     }
 }

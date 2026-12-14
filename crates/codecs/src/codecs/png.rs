@@ -17,13 +17,17 @@ fn err(e: impl std::fmt::Display) -> CodecError {
     CodecError::malformed(F, e)
 }
 
-/// Pixels per inch for `pHYs` pixels per metre. A whole number of ppi is stored rounded to whole
-/// pixels per metre (300 ppi = 11811), so reading it back gives 299.9994: the whole number that
-/// rounds to the stored value is the resolution that was meant, as Photoshop reads it.
+/// Pixels per inch for `pHYs` pixels per metre. A whole number of ppi is stored as whole pixels
+/// per metre, rounded (300 ppi = 11811) or cut short (72 ppi = 2834.6, written 2834 by some
+/// tools), so reading it back gives 299.9994 or 71.9836: the whole number of ppi whose pixels per
+/// metre round or cut short to the stored value is the resolution that was meant, as Reference
+/// reads it (psd-tools blend-modes: a 2834-ppm PNG placed at 72 ppi; placedLayer: 5669 ppm at
+/// 144). Any other value stays as it is.
 pub(crate) fn dpi_of_ppm(ppm: u32) -> f32 {
     let dpi = f64::from(ppm) * f64::from(METERS_PER_INCH);
     let whole = dpi.round();
-    if (whole / f64::from(METERS_PER_INCH)).round() == f64::from(ppm) { whole as f32 } else { dpi as f32 }
+    let over = whole / f64::from(METERS_PER_INCH) - f64::from(ppm);
+    if over > -0.5 && over < 1.0 { whole as f32 } else { dpi as f32 }
 }
 
 pub(crate) fn decode(bytes: &[u8], limits: &Limits) -> Result<Image, CodecError> {
@@ -612,6 +616,17 @@ pub fn encode_indexed(
 #[cfg(test)]
 mod indexed_tests {
     use super::*;
+
+    /// Whole ppi stored rounded or cut short to whole pixels per metre read back whole; other
+    /// densities keep their fraction.
+    #[test]
+    fn pixels_per_metre_near_a_whole_ppi_read_as_it() {
+        for (ppm, dpi) in [(11811, 300.0), (2835, 72.0), (2834, 72.0), (5669, 144.0), (3937, 100.0), (11812, 300.0248), (1, 0.0254)] {
+            assert!((dpi_of_ppm(ppm) - dpi).abs() < 1e-4, "{ppm}: {}", dpi_of_ppm(ppm));
+        }
+        // 71.5 ppi (2815 ppm) is no whole number.
+        assert!((dpi_of_ppm(2815) - 71.501).abs() < 1e-3, "{}", dpi_of_ppm(2815));
+    }
 
     #[test]
     fn png8_roundtrips_through_the_decoder() {

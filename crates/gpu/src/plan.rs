@@ -49,6 +49,9 @@ pub enum Kernel {
     FxStroke,
     /// Outside strokes: resolve the accumulated strokes over the exterior result.
     FxStrokeEnd,
+    /// Deferred exterior effects (knocked-out drop shadows, outer glows): their change B − C
+    /// added to A by the share in D.
+    FxAddBack,
     /// Copy slot A into `dst` (an existing slot) over the pass clip (no draw).
     CopyRect,
     /// Copy all of slot A into the fresh slot `dst` (no draw).
@@ -83,6 +86,7 @@ impl Kernel {
             Kernel::FxMerge => "fs_fxmerge",
             Kernel::FxStroke => "fs_fxstroke",
             Kernel::FxStrokeEnd => "fs_fxstrokeend",
+            Kernel::FxAddBack => "fs_fxaddback",
             Kernel::MShift => "fs_mshift",
             Kernel::MDilate => "fs_mdilate",
             Kernel::MBlur => "fs_mblur",
@@ -114,7 +118,7 @@ impl Kernel {
     }
 
     /// Every kernel with a pipeline.
-    pub const DRAWN: [Kernel; 22] = [
+    pub const DRAWN: [Kernel; 23] = [
         Kernel::Content,
         Kernel::Mask,
         Kernel::Blend,
@@ -127,6 +131,7 @@ impl Kernel {
         Kernel::FxMerge,
         Kernel::FxStroke,
         Kernel::FxStrokeEnd,
+        Kernel::FxAddBack,
         Kernel::MShift,
         Kernel::MDilate,
         Kernel::MBlur,
@@ -357,6 +362,10 @@ pub fn plan(doc: &Document) -> Result<Plan<'_>, Unsupported> {
         if visible.len() > 1 || visible.iter().any(|(_, _, l)| photosplice_compose::effects::has_effects(l)) {
             return Err(Unsupported("CMYK blending (composited in CMYK on the CPU)".into()));
         }
+        // Blend If tests the stored inks (`photosplice_compose`'s CMYK compositor).
+        if visible.iter().any(|(_, _, l)| !l.blend_if.is_default()) {
+            return Err(Unsupported("CMYK Blend If (on the inks, on the CPU)".into()));
+        }
         // A gradient fill without a valid cache interpolates its stops' inks, which the RGB
         // shader can't (storytold/photocraft@5290930e).
         let uncached_gradient = |l: &Layer| match &l.content {
@@ -448,9 +457,6 @@ enum Cov {
 /// knockout `m × (1 − a × k)` (k in `p4.w`); gate `inside ? m : 0`; rel `inside ? min(m / a, 1) : 0`;
 /// stroke-out `inside ? (vector ? 0 : (1 − a) / (1 − layer alpha), 1 at an opaque layer) : m`.
 pub const F_KNOCKOUT: u32 = 16;
-/// Drop shadow knockout: also `m × (1 − C.a)` outside the shape, C = the outside strokes' bands
-/// joined (`effects::shadow_knocked_out_by_stroke`).
-pub const F_STROKE_KNOCK: u32 = 1048576;
 /// Effect merge: A already holds the layer; only mix with the backdrop by the layer's opacity.
 pub const F_NO_LAYER: u32 = 32;
 /// Outside strokes along a filled shape's outline (`effects::outline_share`; the coverage slot
@@ -479,8 +485,9 @@ pub const F_ADD_DIFF: u32 = 16384;
 /// `Lerp`: B mixed back towards A (the backdrop) by the layer's Blend If weight
 /// (`compose::apply_blend_if`), from C ("This Layer": an adjustment layer's unmixed result; B when
 /// `p4.y` is set)
-/// and A ("Underlying Layer"). The ranges are packed in `p0..p3` (`blend_if_params`); `p4.x` marks
-/// a one-channel document.
+/// and A ("Underlying Layer"). The ranges are packed in `p0..p3` (`blend_if_params`); `p4.x` is
+/// the document's channels (0 RGB, 1 one channel, 2 Lab), `p4.z` its value step
+/// (`compose::blend_if_step`).
 pub const F_BLEND_IF: u32 = 524288;
 /// Blend / Atop / FxMerge of a type layer: coverage mixed at `psblend::TEXT_GAMMA`.
 pub const F_TEXT_GAMMA: u32 = 8192;
@@ -491,8 +498,12 @@ pub const F_COVER_MIX: u32 = 2097152;
 /// (compose::quantize_opaque): 8 bits, or 16 bits (32768 levels).
 pub const F_ROUND8: u32 = 4194304;
 pub const F_ROUND16: u32 = 8388608;
-/// Lerp: A towards B by the pass's effect map × opacity (Stroke Emboss's shaded inside strokes).
+/// Lerp: an inside stroke part B (blended over the result beneath the layer) over the layer A by its
+/// band, at the stroke's opacity, inside the shape C.
 pub const F_MAP_MIX: u32 = 16777216;
+/// Lerp: A towards B by `compose::passthrough_fill_share` of C's alpha, premultiplied (a child of
+/// a pass-through group below 100% Fill: its blend towards it laid Normal).
+pub const F_SHARE_MIX: u32 = 33554432;
 
 /// A layer's Blend If ranges for `F_BLEND_IF`: Gray, then the colour channels, each as
 /// [this layer, underlying layer]; every range as two floats, `black low × 256 + black high` and
@@ -529,6 +540,9 @@ pub const INIT_RELATIVE: i32 = 5;
 pub const INIT_COVER: i32 = 6;
 /// A with its alpha joined with the effect shape (the map).
 pub const INIT_OUTLINE: i32 = 7;
+/// The deferred exterior effects' share: (shadows, glows) from the shape A, the outside strokes'
+/// joined bands B (`extra[0]`) and their coverage C (`extra[1]`).
+pub const INIT_KEEP: i32 = 8;
 
 /// `MapRef::item` of the layer's effect shape (`compose::layer_shape`) instead of an effect map.
 pub const SHAPE_MAP: usize = usize::MAX;
@@ -691,8 +705,13 @@ impl<'a> Planner<'a> {
         p.c = own;
         p.flags = F_BLEND_IF;
         p.params = blend_if_params(&layer.blend_if);
-        let one_channel = self.cx.mode != photosplice_color::ColorMode::Rgb;
-        p.extra = [f32::from(u8::from(one_channel)), f32::from(u8::from(own.is_none())), 0.0, 0.0];
+        // 0: R, G, B; 1: one channel; 2: Lab's stored L, a, b.
+        let kind = match self.cx.mode {
+            photosplice_color::ColorMode::Rgb => 0.0,
+            photosplice_color::ColorMode::Lab => 2.0,
+            _ => 1.0,
+        };
+        p.extra = [kind, f32::from(u8::from(own.is_none())), photosplice_compose::blend_if_step(self.cx.depth), 0.0];
         Ok(self.emit(p))
     }
 
@@ -791,6 +810,54 @@ impl<'a> Planner<'a> {
     fn layer_plain(&mut self, layer: &'a Layer, clipped: &'a [Layer], backdrop: Slot) -> Result<Slot, Unsupported> {
         let opacity = layer.opacity * layer.fill_opacity;
         let visible_clipped: Vec<&'a Layer> = clipped.iter().filter(|c| c.visible).collect();
+
+        // compose::passthrough_fill_mixes: a pass-through group below 100% Fill of plain layers.
+        // Each child's blend over the running result mixes towards the child laid Normal there by
+        // the share of the group's isolated alpha so far; opacity × fill lerps the result in.
+        if let LayerContent::Group(g) = &layer.content
+            && photosplice_compose::passthrough_fill_mixes(layer, clipped, self.cx.mode)
+        {
+            let before = self.retain(backdrop);
+            let mut m = backdrop;
+            let mut iso = self.clear();
+            for c in g.children.iter().filter(|c| c.visible) {
+                let content = self.content(c)?;
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(self.clear());
+                p.b = Some(content);
+                p.opacity = c.opacity * c.fill_opacity;
+                let alone = self.emit(p);
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(iso);
+                p.b = Some(self.retain(alone));
+                iso = self.emit(p);
+                let m_keep = self.retain(m);
+                let blended = self.layer(c, &[], m_keep)?;
+                if photosplice_compose::passthrough_fill_plain(c.blend) {
+                    self.release(m);
+                    self.release(alone);
+                    m = blended;
+                    continue;
+                }
+                let mut p = Pass::new(Kernel::Blend, 0);
+                p.a = Some(m);
+                p.b = Some(alone);
+                let normal = self.emit(p);
+                let mut p = Pass::new(Kernel::Lerp, 0);
+                p.a = Some(blended);
+                p.b = Some(normal);
+                p.c = Some(self.retain(iso));
+                p.flags = F_SHARE_MIX;
+                m = self.emit(p);
+            }
+            self.release(iso);
+            let mut p = Pass::new(Kernel::Lerp, 0);
+            p.a = Some(before);
+            p.b = Some(m);
+            p.opacity = opacity;
+            p.mask = self.mask_use(layer);
+            return Ok(self.emit(p));
+        }
 
         // Below 100% fill a pass-through group renders isolated (as the CPU compositor does), and
         // so does one with Blend If.
@@ -1275,58 +1342,43 @@ impl<'a> Planner<'a> {
         } else {
             self.retain(backdrop)
         };
-        // The outside strokes' bands joined: a knocked-out drop shadow stays out from under them
-        // too (`effects::shadow_knocked_out_by_stroke`).
-        let stroke_knock = if photosplice_compose::effects::shadow_knocked_out_by_stroke(&layer.effects.items) {
-            let c = self.retain(content);
-            let mut k = init(self, c, None, INIT_COVER, 1.0);
-            for (i, e) in items.iter().enumerate() {
-                if let Effect::Stroke(st) = e
-                    && stroke_widths(st).1 > 0.0
-                {
-                    let mut p = Pass::new(Kernel::FxInit, 0);
-                    p.a = Some(k);
-                    p.adjust_kind = INIT_OUTLINE;
-                    p.map = Some(map(i, 0));
-                    p.clip = Some(clip);
-                    k = self.emit(p);
-                }
-            }
-            Some(k)
-        } else {
-            None
-        };
+        // Knocked-out drop shadows and outer glows are deferred (`effects::composite_with_effects`):
+        // the layer composites over the backdrop without them and their change comes back at
+        // the end by the share the shape and the outside strokes leave (`FxAddBack`).
+        let knocked = items.iter().any(|e| matches!(e, Effect::DropShadow(s) if s.knocks_out));
+        let glows = items.iter().any(|e| matches!(e, Effect::OuterGlow(_)));
+        let mut bare = knocked.then(|| self.retain(w));
         for &(i, e) in &rev {
             if let Effect::DropShadow(s) = e {
-                // The layer hides the shadow beneath it where its fill is see-through, and wholly
-                // in a mode that blends with it (as the CPU renderer: `shadow_see_through`).
-                let flags = if s.knocks_out { F_KNOCKOUT } else { 0 };
-                let see_through = photosplice_compose::effects::shadow_see_through(layer);
                 let paint = Paint::Color(s.color.to_rgb_unclamped());
-                let mut p = self.fx_pass(w, content, &paint, s.common.blend, s.common.opacity, flags, clip, sb);
-                self.release(w);
-                p.adjust_kind = 0;
-                p.map = Some(map(i, 0));
-                p.params[2][3] = 0.0;
-                p.extra[3] = see_through;
-                if let Some(k) = stroke_knock.filter(|_| s.knocks_out) {
-                    p.c = Some(self.retain(k));
-                    p.flags |= F_STROKE_KNOCK;
+                w = self.paint_k(w, content, Cov::Map(map(i, 0), 0.0), &paint, s.common.blend, s.common.opacity, 0, clip, sb, 0.0);
+                if !s.knocks_out
+                    && let Some(b) = bare
+                {
+                    bare = Some(self.paint_k(b, content, Cov::Map(map(i, 0), 0.0), &paint, s.common.blend, s.common.opacity, 0, clip, sb, 0.0));
                 }
-                w = self.emit(p);
             }
         }
-        if let Some(k) = stroke_knock {
-            self.release(k);
+        // (after, before, share channel): 0 shadows, 1 glows.
+        let mut deferred: Vec<(Slot, Slot, f32)> = Vec::new();
+        if let Some(b) = bare {
+            deferred.push((self.retain(w), self.retain(b), 0.0));
         }
-        for &(i, e) in &rev {
-            if let Effect::OuterGlow(g) = e {
-                let paint = self.glow_paint(g, anchor);
-                // Match CPU exterior knockout: a see-through fill must not reveal the
-                // glow through its own shape. The shader applies m × (1 − alpha × k).
-                let see_through = 1.0 - layer.fill_opacity.clamp(0.0, 1.0);
-                w = self.paint_k(w, content, Cov::Map(map(i, 0), 0.0), &paint, g.common.blend, g.common.opacity, F_KNOCKOUT, clip, sb, see_through);
+        if glows {
+            // The glows paint over the shadows; their change is taken there.
+            let before = self.retain(w);
+            for &(i, e) in &rev {
+                if let Effect::OuterGlow(g) = e {
+                    let paint = self.glow_paint(g, anchor);
+                    w = self.paint_k(w, content, Cov::Map(map(i, 0), 0.0), &paint, g.common.blend, g.common.opacity, 0, clip, sb, 0.0);
+                }
             }
+            deferred.push((w, before, 1.0));
+            w = self.retain(before);
+        }
+        if let Some(b) = bare {
+            self.release(w);
+            w = b;
         }
 
         // The layer: its colour at fill opacity inside its shape; interior effects are painted
@@ -1379,6 +1431,19 @@ impl<'a> Planner<'a> {
                 l = self.paint(l, content, Cov::Map(map(i, 0), 0.0), &paint, g.common.blend, g.common.opacity, F_REL, clip, sb);
             }
         }
+        // As a group (at 100 % Fill here), the layer and those effects merge in its mode before
+        // Inner Shadow, the strokes and Bevel & Emboss paint (`effects::merges_after_group`).
+        let late_merge = photosplice_compose::effects::merges_after_group(layer);
+        if late_merge {
+            let mut p = Pass::new(Kernel::Blend, 0);
+            p.a = Some(self.retain(w));
+            p.b = Some(l);
+            p.mode = layer.blend;
+            p.flags = gamma_flag(layer);
+            p.extra[3] = photosplice_compose::text_gamma(layer);
+            p.clip = Some(clip);
+            l = self.emit(p);
+        }
         for &(i, e) in &rev {
             if let Effect::InnerShadow(s) = e {
                 l = self.paint(l, content, Cov::Map(map(i, 0), 0.0), &Paint::Color(s.color.to_rgb_unclamped()), s.common.blend, s.common.opacity, F_REL, clip, sb);
@@ -1415,40 +1480,36 @@ impl<'a> Planner<'a> {
             }
             slot
         };
-        // Inside stroke parts are painted over the layer (bottom instance first).
+        // Inside stroke parts are laid over the layer (bottom instance first): each blended over
+        // the result beneath the layer at full strength (shaded by a Stroke Emboss), then taking
+        // its band of the layer at its opacity (compose::effects::composite_with_effects).
         for &(i, e) in &rev {
             if let Effect::Stroke(st) = e {
                 let (in_w, _) = stroke_widths(st);
-                if in_w > 0.0 && !embossed.is_empty() {
-                    // Stroke Emboss: the stroke at full strength over a copy of the layer, shaded,
-                    // then laid over the layer by the stroke's band × opacity.
-                    let paint = self.fx_paint(&st.paint, anchor);
-                    let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
-                    let base = self.retain(l);
-                    let stroked = self.paint(base, content, Cov::One, &paint, st.common.blend, 1.0, F_GATE, clip, frame);
-                    let stroked = shade(self, stroked, 0, F_REL);
-                    let mut p = Pass::new(Kernel::Lerp, 0);
-                    p.a = Some(l);
-                    p.b = Some(stroked);
-                    p.flags = F_MAP_MIX;
-                    p.opacity = st.common.opacity;
-                    p.map = Some(map(i, 1));
-                    p.clip = Some(clip);
-                    l = self.emit(p);
-                } else if in_w > 0.0 {
-                    let paint = self.fx_paint(&st.paint, anchor);
-                    l = self.paint(
-                        l,
-                        content,
-                        Cov::Map(map(i, 1), (in_w + 0.5).clamp(0.0, 1.0)),
-                        &paint,
-                        st.common.blend,
-                        st.common.opacity,
-                        F_GATE,
-                        clip,
-                        photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb),
-                    );
+                if in_w <= 0.0 {
+                    continue;
                 }
+                let paint = self.stroke_paint(layer, st, anchor);
+                let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
+                let deep = (in_w + 0.5).clamp(0.0, 1.0);
+                if st.common.blend == BlendMode::Dissolve {
+                    // All or nothing per pixel: painted over the layer as it is.
+                    l = self.paint(l, content, Cov::Map(map(i, 1), deep), &paint, st.common.blend, st.common.opacity, F_GATE, clip, frame);
+                    continue;
+                }
+                let base = self.retain(w);
+                let stroked = self.paint(base, content, Cov::One, &paint, st.common.blend, 1.0, F_GATE, clip, frame);
+                let stroked = if embossed.is_empty() { stroked } else { shade(self, stroked, 0, F_REL) };
+                let mut p = Pass::new(Kernel::Lerp, 0);
+                p.a = Some(l);
+                p.b = Some(stroked);
+                p.c = Some(self.retain(content));
+                p.flags = F_MAP_MIX;
+                p.opacity = st.common.opacity;
+                p.map = Some(map(i, 1));
+                p.params[2][3] = deep;
+                p.clip = Some(clip);
+                l = self.emit(p);
             }
         }
         let bevel_paint = |b: &photosplice_doc::Bevel| photosplice_compose::effects::bevel_geom(b).paint;
@@ -1487,6 +1548,22 @@ impl<'a> Planner<'a> {
             .filter_map(|(i, e)| if let Effect::Stroke(st) = e { Some((i, st)) } else { None })
             .filter(|(_, st)| stroke_widths(st).1 > 0.0)
             .collect();
+        // The deferred effects' share: the outside strokes' bands joined, and (after them) their
+        // coverage.
+        let mut stroke_cover: Option<Slot> = None;
+        let bands = (!deferred.is_empty() && !outs.is_empty()).then(|| {
+            let c = self.retain(content);
+            let mut k = init(self, c, None, INIT_COVER, 1.0);
+            for &(i, _) in &outs {
+                let mut p = Pass::new(Kernel::FxInit, 0);
+                p.a = Some(k);
+                p.adjust_kind = INIT_OUTLINE;
+                p.map = Some(map(i, 0));
+                p.clip = Some(clip);
+                k = self.emit(p);
+            }
+            k
+        });
         if !outs.is_empty() {
             let (mut acc, mut cover): (Option<Slot>, Option<Slot>) = (None, None);
             if outline || !vector_shape {
@@ -1496,7 +1573,7 @@ impl<'a> Planner<'a> {
                 cover = Some(init(self, ll, None, INIT_COVER, 1.0));
             }
             for (n, &(i, st)) in outs.iter().enumerate() {
-                let paint = self.fx_paint(&st.paint, anchor);
+                let paint = self.stroke_paint(layer, st, anchor);
                 let flags = F_STROKE_OUT | if vector_shape { F_VECTOR } else { 0 } | if outline { F_OUTLINE } else { 0 } | if n == 0 { F_FIRST } else { 0 };
                 let frame = photosplice_compose::stroke_frame(self.cx.doc, layer, st).unwrap_or(sb);
                 // Stroke Emboss: the stroke over the result at full strength, shaded by the
@@ -1530,6 +1607,9 @@ impl<'a> Planner<'a> {
                 p.c = cover;
                 cover = Some(self.emit(p));
                 acc = Some(a);
+            }
+            if !deferred.is_empty() {
+                stroke_cover = cover.map(|c| self.retain(c));
             }
             let mut p = Pass::new(Kernel::FxStrokeEnd, 0);
             p.a = Some(w);
@@ -1572,13 +1652,13 @@ impl<'a> Planner<'a> {
             }
         }
 
-        let mode = if premerge || layer.blend == BlendMode::PassThrough { BlendMode::Normal } else { layer.blend };
+        let mode = if premerge || late_merge || layer.blend == BlendMode::PassThrough { BlendMode::Normal } else { layer.blend };
         let late: Vec<(usize, &'a photosplice_doc::Bevel)> = rev
             .iter()
             .filter_map(|&(i, e)| if let Effect::BevelEmboss(b) = e { Some((i, b)) } else { None })
             .filter(|(_, b)| bevel_paint(b) == photosplice_compose::effects::BevelPaint::Both && !pillow(b))
             .collect();
-        let merged = if late.is_empty() {
+        let merged = if late.is_empty() && deferred.is_empty() {
             let mut p = Pass::new(Kernel::FxMerge, 0);
             p.a = Some(w);
             p.b = Some(l);
@@ -1620,6 +1700,28 @@ impl<'a> Planner<'a> {
                 p.clip = Some(clip);
                 m = self.emit(p);
             }
+            // The deferred exterior effects, by the share the shape and the strokes leave.
+            if !deferred.is_empty() {
+                let mut p = Pass::new(Kernel::FxInit, 0);
+                p.a = Some(self.retain(content));
+                p.b = bands;
+                p.c = stroke_cover;
+                p.adjust_kind = INIT_KEEP;
+                p.extra = [f32::from(u8::from(bands.is_some())), f32::from(u8::from(stroke_cover.is_some())), 0.0, 0.0];
+                p.clip = Some(clip);
+                let keep = self.emit(p);
+                for (after, before, channel) in std::mem::take(&mut deferred) {
+                    let mut p = Pass::new(Kernel::FxAddBack, 0);
+                    p.a = Some(m);
+                    p.b = Some(after);
+                    p.c = Some(before);
+                    p.d = Some(self.retain(keep));
+                    p.extra = [channel, 0.0, 0.0, photosplice_compose::text_gamma(layer)];
+                    p.clip = Some(clip);
+                    m = self.emit(p);
+                }
+                self.release(keep);
+            }
             let mut p = Pass::new(Kernel::FxMerge, 0);
             p.b = Some(self.retain(m));
             p.a = Some(m);
@@ -1644,6 +1746,14 @@ impl<'a> Planner<'a> {
                 Some(pat) => Paint::Pattern(pat, placement(anchor, true, (0.0, 0.0), *scale, 0.0)),
                 None => Paint::None,
             },
+        }
+    }
+
+    /// A stroke's paint, a gradient laid out in the stroke's own frame (`compose::stroke_frame`).
+    fn stroke_paint(&self, layer: &'a Layer, st: &'a photosplice_doc::StrokeFx, anchor: (f64, f64)) -> Paint<'a> {
+        match (&st.paint, photosplice_compose::stroke_frame(self.cx.doc, layer, st)) {
+            (FxPaint::Gradient(g), Some(frame)) => Paint::GradientIn(g, frame),
+            _ => self.fx_paint(&st.paint, anchor),
         }
     }
 
@@ -1684,10 +1794,14 @@ impl<'a> Planner<'a> {
         match paint {
             Paint::None => {}
             Paint::Color(c) => p.color = [c[0], c[1], c[2], 1.0],
-            Paint::Gradient(g) => {
+            Paint::Gradient(g) | Paint::GradientIn(g, _) => {
                 // effects::paint_fx: whole-pixel end points (fill_layout::gradient_layout), over
-                // the canvas when not aligned with the layer.
-                let sb = if g.align { sb } else { self.cx.canvas };
+                // the canvas when not aligned with the layer (a stroke's frame comes resolved).
+                let sb = match paint {
+                    Paint::GradientIn(_, frame) => *frame,
+                    _ if g.align => sb,
+                    _ => self.cx.canvas,
+                };
                 let (angle, scale, offset) = photosplice_compose::fill_layout::gradient_layout(g.style, g.angle, g.scale, g.offset, sb);
                 p.params[0] = [angle, scale, if g.reverse { 1.0 } else { 0.0 }, style_index(g.style)];
                 p.params[1] = [sb.x0 as f32, sb.y0 as f32, sb.width() as f32, sb.height() as f32];
@@ -1757,6 +1871,9 @@ enum Paint<'a> {
     None,
     Color([f32; 3]),
     Gradient(&'a Gradient),
+    /// A gradient laid out in a frame resolved beforehand, aligned with the layer or not (a
+    /// stroke's: `compose::stroke_frame`).
+    GradientIn(&'a Gradient, Rect),
     /// A glow's gradient (`effects::glow_gradient`) with its opacity gain (`effects::paint_glow`).
     GlowGradient(std::borrow::Cow<'a, Gradient>, f32),
     Pattern(&'a Pattern, Placement),
@@ -2274,7 +2391,7 @@ mod tests {
         }
     }
     #[test]
-    fn outer_glow_plan_knocks_out_see_through_fill() {
+    fn outer_glow_plan_defers_the_glow_beneath_the_shape() {
         use photosplice_doc::{Contour, FxCommon, GlowSource, GlowTechnique};
 
         for fill in [0.0, 0.4, 1.0] {
@@ -2296,15 +2413,17 @@ mod tests {
                 source: GlowSource::Edge,
             }));
             d.layers.push(layer);
+            // Painted whole, its change added back by the share the shape leaves, at every Fill
+            // (effects::composite_with_effects).
             let planned = plan(&d).unwrap();
             let glow = planned
                 .passes
                 .iter()
-                .find(|pass| {
-                    pass.kernel == Kernel::FxPaint && pass.flags & F_KNOCKOUT != 0 && pass.color[0] > 0.9 && pass.color[1] > 0.9 && pass.color[2] < 0.1
-                })
+                .find(|pass| pass.kernel == Kernel::FxPaint && pass.color[0] > 0.9 && pass.color[1] > 0.9 && pass.color[2] < 0.1)
                 .expect("outer glow paint pass");
-            assert!((glow.extra[3] - (1.0 - fill)).abs() < 1e-6, "fill {fill}");
+            assert_eq!(glow.flags & F_KNOCKOUT, 0, "fill {fill}");
+            assert!(planned.passes.iter().any(|p| p.kernel == Kernel::FxAddBack && p.extra[0] == 1.0), "fill {fill}");
+            assert!(planned.passes.iter().any(|p| p.kernel == Kernel::FxInit && p.adjust_kind == INIT_KEEP), "fill {fill}");
         }
     }
 
@@ -2473,9 +2592,17 @@ mod tests {
         d.layers[1].blend_if = Default::default();
         d.layers.push(l);
         assert_eq!(blend_if(&d), 1);
-        // Outside RGB, Grayscale and Duotone the setting round-trips without applying.
+        // Lab tests its stored L, a, b in the same pass; CMYK tests its inks on the CPU.
         d.mode = ColorMode::Lab;
-        assert_eq!(blend_if(&d), 0);
+        assert_eq!(blend_if(&d), 1);
+        assert!(plan(&d).unwrap().passes.iter().any(|p| p.flags & F_BLEND_IF != 0 && p.extra[0] == 2.0));
+        let mut c = Document::new("c", Size::new(8, 8), ColorMode::Cmyk, SampleType::U8);
+        let mut one = Layer::raster("bi", c.pixel_format());
+        one.surface_mut().unwrap().fill_rect(photosplice_geom::Rect::new(0, 0, 4, 4), &[0.5, 0.0, 0.0, 0.0, 1.0]);
+        c.layers.push(one);
+        assert!(plan(&c).is_ok());
+        c.layers[0].blend_if = d.layers[2].blend_if.clone();
+        assert!(plan(&c).is_err());
     }
 
     #[test]

@@ -5,16 +5,18 @@
 //! fill opacity) with pattern/gradient/colour overlays, satin, inner glows,
 //! inner shadows, strokes and the inner bevel on top. Exterior effects blend
 //! straight into the backdrop with their own modes; the layer blends with its
-//! mode and the interior effects paint over the result, or blend with it as a
-//! group (Blend Interior Effects as Group, [`premerges_layer`]). Emboss and pillow emboss then
+//! mode and the interior effects paint over the result, or the overlays, satin and inner glows
+//! blend with it as a group (Blend Interior Effects as Group, [`premerges_layer`],
+//! [`merges_after_group`]). Emboss and pillow emboss then
 //! shade the composited result (inside and outside halves). Layer opacity
 //! applies to the whole stack; fill opacity only to the layer's own pixels.
 //!
 //! Interior effects are painted relative to the layer's shape and then take the shape's alpha
 //! (an overlay recolours a half-transparent edge without adding coverage). The outside parts
 //! of strokes blend onto the backdrop with their own modes, an upper stroke covering the
-//! lower ones. Drop shadows are knocked out through see-through fill, and beneath the whole shape
-//! when the layer's mode lets what's under it show through (see [`shadow_see_through`]).
+//! lower ones. Knocked-out drop shadows and outer glows show only outside the shape: the layer
+//! composites over the backdrop without them and their change is added back by 1 − the shape
+//! (and what the outside strokes leave), at any Fill and in any mode.
 //!
 //! Shapes come from the layer's alpha (after its mask). Strokes, precise glows, spread / choke and
 //! chiselled bevels measure with a 5 × 5 chamfer, whose polygonal level sets Reference's share.
@@ -639,6 +641,18 @@ fn dist_inside(s: &Map) -> Vec<f32> {
 }
 
 fn dist_inside_by(s: &Map, m: Metric) -> Vec<f32> {
+    dist_inside_seeded(s, m, false)
+}
+
+/// [`dist_inside_by`] for strokes: every pixel short of opaque is an edge, as Reference measures
+/// an Inside Stroke (kit 36: a flat 75 %-alpha region takes a 3 px inside stroke whole, the
+/// pixel is bg × ¼ + stroke × ¾; seeded only where the alpha dips below its neighbours', it lay
+/// deep inside and took none).
+fn dist_inside_stroke(s: &Map) -> Vec<f32> {
+    dist_inside_seeded(s, Metric::Chamfer, true)
+}
+
+fn dist_inside_seeded(s: &Map, m: Metric, translucent_edges: bool) -> Vec<f32> {
     if m == Metric::Chamfer {
         // Partly covered edge pixels (alpha below their neighbourhood's) are seeds starting at
         // their coverage, mirroring `dist_outside`: a 25 % edge column puts the edge 0.25 px in.
@@ -651,6 +665,8 @@ fn dist_inside_by(s: &Map, m: Metric) -> Vec<f32> {
                         0.0
                     } else if c < 1.0 - INSIDE_EPS {
                         c
+                    } else if translucent_edges && a < 1.0 - INSIDE_EPS {
+                        a
                     } else {
                         CHAMFER_INF
                     }
@@ -1640,11 +1656,29 @@ pub fn bevel_geom(b: &Bevel) -> BevelGeom {
     }
 }
 
-/// Whether a bevel also shades the pixels just past its height's reach (`bevel_maps`' region;
-/// the GPU's `fs_mbevelshade` reads the same 4-neighbours).
-pub fn outer_reaches_past(g: &BevelGeom) -> bool {
-    g.paint == BevelPaint::Both || g.paint == BevelPaint::Outer
+/// Whether a bevel lit from `altitude` (degrees, the effective one: global or its own) also
+/// shades the pixels just past its height's reach (`bevel_maps`' region; the GPU's
+/// `fs_mbevelshade` reads the same neighbours). Only emboss styles and outer bevels, and only at
+/// exactly 30°, the default: Reference kit bevel-reach (size 5, Emboss, Outer Bevel and Pillow,
+/// Smooth and Chisel Hard) shades that pixel at 30° and leaves it bare at 5, 10, 20, 25, 28, 31,
+/// 33, 35, 38, 40, 45, 60 and 75°, whether the altitude is the global light's or the bevel's.
+pub fn outer_reaches_past(g: &BevelGeom, altitude: f32) -> bool {
+    (g.paint == BevelPaint::Both || g.paint == BevelPaint::Outer) && (altitude - 30.0).abs() < 0.5
 }
+
+/// The height above which a pixel is on a bevel (`bevel_maps`' region; the GPU's
+/// `fs_mbevelshade` takes it as a parameter). A chiselled ramp runs a hair past its last full
+/// pixel ([`BevelGeom::chisel`]) so that the pixel beyond keeps a height for
+/// [`outer_reaches_past`]; where the bevel doesn't reach past, that hair doesn't count (Reference
+/// kit bevel-reach at 45°: Emboss and Pillow Chisel Hard leave the pixel bare, 62 pixels each
+/// 38/255 off → 0).
+pub fn bevel_region_eps(technique: BevelTechnique, reach_past: bool) -> f32 {
+    if technique != BevelTechnique::Smooth && !reach_past { CHISEL_HAIR_EPS } else { BEVEL_H_EPS }
+}
+
+/// Above a chiselled ramp's hair (1e-3 px of ramp over at least a 1.5 px ramp: under 1e-3 high)
+/// and far below a facet's step between neighbouring pixels.
+const CHISEL_HAIR_EPS: f32 = 1e-3;
 
 /// Chisel Soft's distances, `(inside, outside)`: chamfer distances to the binary edge, pixels
 /// covered ½ and up counting as inside, from pixel centre to pixel centre less ½ inside and plus
@@ -1843,18 +1877,18 @@ fn bevel_maps(shape: &Map, b: &Bevel, light: &GlobalLight, tex: &TextureCtx, pat
     let (se, ce) = altitude.to_radians().sin_cos();
     let light_v = [ca * ce, -sa * ce, se];
     // Region: 0 = inside (× the shape's alpha), 1 = under the layer's edge and outside.
-    // A pixel is on the bevel where its height is raised. Emboss styles and outer bevels also
-    // shade the last pixel past the height's reach (a raised neighbour: it still slopes;
+    // A pixel is on the bevel where its height is raised. Emboss styles and outer bevels lit
+    // from 30° ([`outer_reaches_past`]) also shade the last pixel past the height's reach (a
+    // raised neighbour: it still slopes;
     // psd-tools layer_effects' emboss shadow runs one row past it, Reference corpus
     // bevel-outer-smooth and -on-gradient-bg shade the row at the size, and a chisel's facet
     // fades out one pixel further along a slanted edge: kit hard-outer-* 104 → 31/255). The
     // 8-neighbours, as the 3 × 3 slope reads them: along a diagonal edge the pixel past the reach
     // touches the ramp only by its corner (Reference corpus bevel-emboss-chisel-hard 24/255 light
     // there, 0.15 → 0 % of pixels off; bevel-pillow-chisel-hard 0.09 → 0 %).
-    let reach_past = outer_reaches_past(&g);
-    let on_bevel = |x: i64, y: i64| {
-        hmap.get(x, y) > BEVEL_H_EPS || (reach_past && (-1..=1).any(|dy| (-1..=1).any(|dx| hmap.get(x + dx, y + dy) > BEVEL_H_EPS)))
-    };
+    let reach_past = outer_reaches_past(&g, altitude);
+    let eps = bevel_region_eps(b.technique, reach_past);
+    let on_bevel = |x: i64, y: i64| hmap.get(x, y) > eps || (reach_past && (-1..=1).any(|dy| (-1..=1).any(|dx| hmap.get(x + dx, y + dy) > eps)));
     let gloss_lut = contour_lut(&b.gloss_contour);
     let through_gloss = |s: f32| gloss_lut.as_deref().map_or(s, |l| lut_at(l, s));
     // Anti-aliased contours sample each pixel on a 3 × 3 grid ([`BEVEL_AA_SUBSAMPLES`]): the
@@ -1957,13 +1991,14 @@ pub struct FxMaps {
     /// `shape` joins the alpha with a filled shape's outline (`crate::effect_outline`).
     outline: bool,
     /// Frames of gradient strokes by outside width (bits): see [`stroke_frame`].
-    frames: Vec<(u32, Rect)>,
+    frames: Vec<(i32, Rect)>,
 }
 
 impl FxMaps {
     /// The frame of a gradient stroke `st` of this layer (see [`stroke_frame`]), if built.
-    pub fn stroke_frame(&self, st: &photosplice_doc::StrokeFx) -> Option<Rect> {
-        self.frames.iter().find(|f| f.0 == stroke_widths(st).1.to_bits()).map(|f| f.1)
+    pub fn stroke_frame(&self, st: &photosplice_doc::StrokeFx, canvas: Rect) -> Option<Rect> {
+        let grow = stroke_frame_growth(st);
+        stroke_gradient_frame(st, self.frames.iter().find(|f| f.0 == grow).map(|f| f.1), canvas)
     }
 }
 
@@ -2054,11 +2089,7 @@ pub(crate) fn build_maps_prepared(
     // within 4/255 at 40 px, 7/255 at 60; an exact Euclidean transform from 20 px on was up to
     // 252/255 off, and an ag-psd file's 27 and 38 px strokes 231/255).
     let out_stroke = items.iter().any(|e| matches!(e, Effect::Stroke(st) if stroke_widths(st).1 > 0.0));
-    let (din, dout) = if has_stroke {
-        (Some(dist_inside_by(&shape, Metric::Chamfer)), out_stroke.then(|| dist_outside_by(&shape, Metric::Chamfer)))
-    } else {
-        (None, None)
-    };
+    let (din, dout) = if has_stroke { (Some(dist_inside_stroke(&shape)), out_stroke.then(|| dist_outside_by(&shape, Metric::Chamfer))) } else { (None, None) };
     let strokes: Vec<&photosplice_doc::StrokeFx> = items.iter().filter_map(|e| if let Effect::Stroke(st) = e { Some(st) } else { None }).collect();
     let mut bevel_paint = vec![BevelPaint::Inner; items.len()];
     let per: Vec<Vec<Map>> = items
@@ -2155,14 +2186,14 @@ pub(crate) fn build_maps_prepared(
     // Without an outline (unfilled shapes), estimate the vector outline from local coverage.
     let outline = crate::effect_outline(layer).is_some();
     let vdout = (out_stroke && vector_shape && !outline).then(|| dist_outside_by(&local_coverage(&shape), Metric::Chamfer));
-    let mut frames: Vec<(u32, Rect)> = Vec::new();
+    let mut frames: Vec<(i32, Rect)> = Vec::new();
     for e in &items {
         if let Effect::Stroke(st) = e
             && matches!(st.paint, FxPaint::Gradient(_))
         {
-            let out_w = stroke_widths(st).1;
-            if !frames.iter().any(|f| f.0 == out_w.to_bits()) {
-                frames.push((out_w.to_bits(), stroke_frame(&shape, out_w, rect)));
+            let grow = stroke_frame_growth(st);
+            if !frames.iter().any(|f| f.0 == grow) {
+                frames.push((grow, stroke_frame(&shape, grow, rect)));
             }
         }
     }
@@ -2182,24 +2213,6 @@ fn knock_out_exterior(map: &mut Map, shape: &Map, fill_opacity: f32) {
     }
 }
 
-/// Whether a knocked-out drop shadow is also knocked out beneath an outside stroke (see
-/// `stroke_knock` in `composite_with_effects_prepared`): the GPU compositor leaves such layers
-/// to the CPU.
-pub fn shadow_knocked_out_by_stroke(e: &[Effect]) -> bool {
-    let on = || e.iter().filter(|e| e.enabled());
-    on().any(|e| matches!(e, Effect::DropShadow(s) if s.knocks_out)) && on().any(|e| matches!(e, Effect::Stroke(st) if stroke_widths(st).1 > 0.0))
-}
-
-/// How far the layer lets a knocked-out drop shadow show beneath its own shape (Layer Knocks Out
-/// Drop Shadow), 0 = covered, 1 = knocked out wholly. In a normal mode an opaque layer covers the
-/// shadow anyway, so only see-through fill knocks it out (and anti-aliased edges are not
-/// attenuated twice). In any other mode the layer blends with what's beneath it, shadow and all:
-/// an Exclusion or Difference layer would invert it, Multiply darken by it, Screen show it as
-/// grey. Photoshop keeps it out from under the shape, so here it's knocked out wholly.
-pub fn shadow_see_through(layer: &Layer) -> f32 {
-    if matches!(layer.blend, BlendMode::Normal | BlendMode::Dissolve | BlendMode::PassThrough) { 1.0 - layer.fill_opacity.clamp(0.0, 1.0) } else { 1.0 }
-}
-
 /// Blend Interior Effects as Group off (Reference's default): the layer's mode applies to its
 /// own pixels only, and the interior effects paint over the blended result. The layer is merged
 /// into the backdrop before they paint, so an Overlay colour overlay on a black Color-mode layer
@@ -2215,6 +2228,14 @@ pub fn premerges_layer(layer: &Layer) -> bool {
             BlendMode::Normal => blends_inside(layer),
             _ => true,
         }
+}
+
+/// Blend Interior Effects as Group takes in only the overlays, Satin and Inner Glow: Reference
+/// draws Inner Shadow, the strokes and Bevel & Emboss the same with or without it (kit 36:
+/// identical resaves on Screen and Multiply layers at 50 % Fill). In a mode other than Normal
+/// the group (layer and those effects, at Fill) merges into the backdrop before the others paint.
+pub fn merges_after_group(layer: &Layer) -> bool {
+    layer.blend_interior && !matches!(layer.blend, BlendMode::Normal | BlendMode::PassThrough | BlendMode::Dissolve)
 }
 
 /// `true` if there are strokes and none reaches outside the layer: Stroke Emboss then shades with
@@ -2331,37 +2352,49 @@ pub(crate) fn composite_with_effects_prepared(
         }
         k
     });
+    // Layer Knocks Out Drop Shadow: the layer composites over the backdrop without the shadow,
+    // and the shadow shows only outside its shape, by 1 − shape (beneath an outside stroke, by
+    // what the stroke leaves). Reference kit 32, a flat layer over a shadow it knocks out: in
+    // every mode and at every Fill the result is the layer over the bare backdrop plus the shadow's
+    // change × (1 − alpha × mask); a Normal layer at 50 % Fill and alpha 0.5 keeps 0.67 of the
+    // shadow beneath it, at 100 % Fill all of it, at 0 % half. Those shadows are kept apart as a
+    // premultiplied change and added back at the end.
+    let gamma = crate::text_gamma(layer);
+    let knocked = items.iter().any(|e| matches!(e, Effect::DropShadow(s) if s.knocks_out));
+    let mut bare = knocked.then(|| work.clone());
     for (i, e) in rev() {
         if let Effect::DropShadow(s) = e {
-            let mut m = fx(i, 0);
-            if s.knocks_out {
-                // The layer hides the shadow beneath it where its fill is see-through (at 100 %
-                // fill in a normal mode it covers it anyway; at 0 % the shape shows the bare
-                // backdrop), and wholly in a mode that blends with it ([`shadow_see_through`]).
-                knock_out_exterior(&mut m, &shape, 1.0 - shadow_see_through(layer));
-                if let Some(k) = &stroke_knock {
-                    m.v.iter_mut().zip(k).for_each(|(v, k)| *v *= 1.0 - k);
-                }
-            }
+            let m = fx(i, 0);
             paint_color(&mut work, &m, rgb(&s.color), s.common.blend, s.common.opacity);
+            if !s.knocks_out
+                && let Some(b) = &mut bare
+            {
+                paint_color(b, &m, rgb(&s.color), s.common.blend, s.common.opacity);
+            }
         }
     }
+    let shadow_change: Option<Vec<[f32; 4]>> = bare.as_ref().map(|b| premul_change(&work, b, gamma));
+    // Outer glows lie beneath the layer the same way, whatever its Fill (Reference kit 31: a
+    // 40 %-Fill opaque disc shows no glow beneath it; it was kept at 40 %); at 0 % Fill a
+    // gradient glow's edge pixel keeps (1 − alpha) of the glow after the gain (temp kit 9
+    // og-grad-*).
+    // The glows paint over the shadows (their change is taken there, exact outside the shape).
+    let glows = items.iter().any(|e| matches!(e, Effect::OuterGlow(_)));
+    let glow_bare = glows.then(|| work.clone());
     for (i, e) in rev() {
         if let Effect::OuterGlow(g) = e {
             let pos = fx(i, 0);
-            let mut m = pos.clone();
-            // The glow is behind the shape, not painted across its interior when Fill is 0 %.
-            // Preserve the existing anti-aliased edge when the fill is fully opaque. A gradient
-            // keeps its place along the glow there (temp kit 8 og-grad-*: a disc's edge pixels
-            // stay at the gradient's start, not its middle).
-            knock_out_exterior(&mut m, &shape, layer.fill_opacity);
-            // What the knock-out leaves of each pixel: a gradient glow takes it on its opacity,
-            // after the gain (temp kit 9 og-grad-*: a disc's 36 % edge pixel under Fill 0 % keeps
-            // 64 % of the glow; knocked out before the gain, the glow came back whole).
-            let mut keep = Map::new(m.w, m.h, 1.0);
-            knock_out_exterior(&mut keep, &shape, layer.fill_opacity);
-            paint_glow(&mut work, &m, &pos, &keep, g, sb, anchor, big, patterns);
+            let keep = Map::new(pos.w, pos.h, 1.0);
+            paint_glow(&mut work, &pos, &pos, &keep, g, sb, anchor, big, patterns);
         }
+    }
+    let glow_change: Option<Vec<[f32; 4]>> = glow_bare.map(|b| {
+        let change = premul_change(&work, &b, gamma);
+        work = b;
+        change
+    });
+    if let Some(b) = bare {
+        work = b;
     }
 
     // The layer: content at fill opacity, then interior effects. Interior effects are painted
@@ -2386,7 +2419,6 @@ pub(crate) fn composite_with_effects_prepared(
         }
     };
     let mut lay = Buffer { rect: big, px: content.px.iter().zip(&shape.v).enumerate().map(|(i, (p, a))| [p[0], p[1], p[2], lay_alpha(i, p, *a)]).collect() };
-    let gamma = crate::text_gamma(layer);
     let premerge = premerges_layer(layer);
     if premerge {
         for (lp, wp) in lay.px.iter_mut().zip(&work.px) {
@@ -2426,15 +2458,23 @@ pub(crate) fn composite_with_effects_prepared(
             paint_glow(&mut lay, &m, &m, &keep, g, sb, anchor, big, patterns);
         }
     }
+    if fill_after < 1.0 {
+        for p in &mut lay.px {
+            p[3] *= fill_after;
+        }
+    }
+    // As a group, the layer and those effects merge in its mode here; Inner Shadow, the strokes
+    // and Bevel & Emboss paint over the result as without the group ([`merges_after_group`]).
+    let late_merge = merges_after_group(layer);
+    if late_merge {
+        for (lp, wp) in lay.px.iter_mut().zip(&work.px) {
+            *lp = psblend::composite_gamma(layer.blend, *wp, *lp, 1.0, gamma);
+        }
+    }
     for (i, e) in rev() {
         if let Effect::InnerShadow(s) = e {
             let m = rel(fx(i, 0));
             paint_color(&mut lay, &m, rgb(&s.color), s.common.blend, s.common.opacity);
-        }
-    }
-    if fill_after < 1.0 {
-        for p in &mut lay.px {
-            p[3] *= fill_after;
         }
     }
     // A stroked shape's vector stroke: Photoshop draws it above the fill's clipped layers and
@@ -2446,11 +2486,17 @@ pub(crate) fn composite_with_effects_prepared(
             }
         }
     }
-    // Strokes. Inside parts are painted over the layer (bottom instance first); outside parts
-    // are slid beneath it, so the first listed (top) instance is processed first.
+    // Strokes. Inside parts are laid over the layer (bottom instance first); outside parts are
+    // slid beneath it, so the first listed (top) instance is processed first. A stroke blends onto
+    // what lies beneath the layer, not onto the layer: where it lies it takes the layer's place
+    // (and a lower stroke's), at its opacity over that backdrop (Reference kit stroke-knockout:
+    // a 60 % green Inside stroke over an orange layer on a blue backdrop is 60 % green, 40 %
+    // blue, whatever the layer's fill, colour overlay or other strokes; a Multiply or Screen one
+    // multiplies or screens the backdrop). At 100 % Normal that is painting over the layer.
     let widths = stroke_widths;
     // A gradient stroke aligned with the layer spans the stroke's own extent.
-    let frame = |st: &photosplice_doc::StrokeFx| maps.stroke_frame(st).unwrap_or(sb);
+    // A stroke's gradient frame is resolved here, aligned or not: it is passed as both frames.
+    let frame = |st: &photosplice_doc::StrokeFx| maps.stroke_frame(st, canvas).unwrap_or(sb);
     for st in strokes.iter().rev().copied() {
         let (in_w, _) = widths(st);
         if in_w <= 0.0 {
@@ -2458,37 +2504,37 @@ pub(crate) fn composite_with_effects_prepared(
         }
         let mut m = Map::new(w, h, 0.0);
         for ((mv, a), dv) in m.v.iter_mut().zip(&shape.v).zip(&din) {
-            *mv = if inside(*a) { (in_w + 0.5 - dv).clamp(0.0, 1.0) } else { 0.0 };
+            *mv = if inside(*a) { stroke_band(widths(st), *dv, *a, true) } else { 0.0 };
         }
+        if st.common.blend == BlendMode::Dissolve {
+            // A Dissolve stroke covers each pixel fully or not at all: painted as it is.
+            paint_fx(&mut lay, &m, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, st.common.opacity, patterns);
+            continue;
+        }
+        // The stroke blended over the backdrop at full strength, then (as it lies over the layer)
+        // at its opacity.
+        let mut stroked = work.clone();
+        let ones = Map { w, h, v: m.v.iter().map(|&v| if v > 0.0 { 1.0 } else { 0.0 }).collect() };
+        paint_fx(&mut stroked, &ones, &st.paint, frame(st), frame(st), anchor, big, st.common.blend, 1.0, patterns);
         // Stroke Emboss shades the inside part of a centre stroke, or of an inside stroke beside
         // outside ones, in its own colour; strokes wholly inside shade with the layer instead.
-        let embossed: Vec<usize> = if st.position != StrokePosition::Outside {
-            rev().filter(|(i, e)| matches!(e, Effect::BevelEmboss(_)) && maps.bevel_paint[*i] == BevelPaint::Stroke && maps.per.get(*i).is_some_and(|m| m.len() == 4)).map(|(i, _)| i).collect()
-        } else {
-            Vec::new()
-        };
-        if embossed.is_empty() {
-            paint_fx(&mut lay, &m, &st.paint, frame(st), canvas, anchor, big, st.common.blend, st.common.opacity, patterns);
-        } else {
-            // Stroke Emboss: the stroke's inside part shaded in its own colour too, then laid over
-            // the layer by its coverage.
-            let mut stroked = lay.clone();
-            let ones = Map { w, h, v: m.v.iter().map(|&v| if v > 0.0 { 1.0 } else { 0.0 }).collect() };
-            paint_fx(&mut stroked, &ones, &st.paint, frame(st), canvas, anchor, big, st.common.blend, 1.0, patterns);
-            for i in embossed {
-                if let Some(Effect::BevelEmboss(b)) = items.get(i) {
+        if st.position != StrokePosition::Outside {
+            for (i, e) in rev() {
+                if let Effect::BevelEmboss(b) = e
+                    && maps.bevel_paint[i] == BevelPaint::Stroke
+                    && maps.per.get(i).is_some_and(|m| m.len() == 4)
+                {
                     paint_color(&mut stroked, &rel(fx(i, 0)), rgb(&b.highlight_color), b.highlight.blend, b.highlight.opacity);
                     paint_color(&mut stroked, &rel(fx(i, 1)), rgb(&b.shadow_color), b.shadow.blend, b.shadow.opacity);
                 }
             }
-            // Premultiplied: at Fill 0 % the layer pixel is clear and its colour must not leak
-            // into the stroke's (temp kit stroke-emboss fill0-two-out3-in6: Inside 6's inner edge
-            // pixels took the shape's blue, 20/255 off).
-            for ((p, q), k) in lay.px.iter_mut().zip(&stroked.px).zip(&m.v) {
-                let k = k * st.common.opacity;
-                if k > 0.0 {
-                    *p = mix_premul(*p, *q, k);
-                }
+        }
+        // Premultiplied: at Fill 0 % the layer pixel is clear and its colour must not leak into
+        // the stroke's (temp kit stroke-emboss fill0-two-out3-in6: Inside 6's inner edge pixels
+        // took the shape's blue, 20/255 off).
+        for ((p, q), k) in lay.px.iter_mut().zip(&stroked.px).zip(&m.v) {
+            if *k > 0.0 {
+                *p = mix_premul(*p, [q[0], q[1], q[2], q[3] * st.common.opacity], *k);
             }
         }
     }
@@ -2513,6 +2559,9 @@ pub(crate) fn composite_with_effects_prepared(
     // Normal stroke multiplies the backdrop, not the lower stroke). Each stroke's share is its
     // coverage × opacity not yet taken by strokes above; for Normal strokes this equals stacking
     // them top over bottom.
+    // What the outside strokes cover of each pixel (coverage × opacity): the glows beneath them
+    // show through the rest.
+    let mut stroke_cover = Vec::new();
     if strokes.iter().any(|st| widths(st).1 > 0.0) {
         let base = work.clone();
         let mut acc = vec![[0.0f32; 4]; w * h]; // premultiplied Σ share·blended
@@ -2535,7 +2584,7 @@ pub(crate) fn composite_with_effects_prepared(
             let d = stroke_field;
             let mut share = vec![0.0f32; w * h];
             for (i, sh) in share.iter_mut().enumerate() {
-                let band = (out_w + 0.5 - d[i]).clamp(0.0, 1.0);
+                let band = stroke_band(widths(st), d[i], shape.v[i], false);
                 // The stroke lies outside the layer's pixels. Beneath the layer it may show only
                 // through the part of the pixel the shape doesn't cover (`outline_share`): none
                 // beneath a fully covered pixel, whatever the layer's fill and blend mode (a
@@ -2564,7 +2613,7 @@ pub(crate) fn composite_with_effects_prepared(
             let mut blended = base.clone();
             let ones = Map { w, h, v: share.iter().map(|&s| if s > 0.0 { 1.0 } else { 0.0 }).collect() };
             let paint_blend = if st.common.blend == BlendMode::Dissolve { BlendMode::Normal } else { st.common.blend };
-            paint_fx(&mut blended, &ones, &st.paint, frame(st), canvas, anchor, big, paint_blend, 1.0, patterns);
+            paint_fx(&mut blended, &ones, &st.paint, frame(st), frame(st), anchor, big, paint_blend, 1.0, patterns);
             // Stroke Emboss shades the stroke itself, so a partly covered edge pixel keeps its
             // backdrop share unshaded (Reference corpus bevel-stroke-smooth: edge pixels nearly
             // white where shading the composite made them up to 125/255 dark).
@@ -2598,6 +2647,7 @@ pub(crate) fn composite_with_effects_prepared(
                 *p = [(p[0] * p[3] * k + a[0]) / alpha, (p[1] * p[3] * k + a[1]) / alpha, (p[2] * p[3] * k + a[2]) / alpha, alpha.min(1.0)];
             }
         }
+        stroke_cover = cover;
     }
     for (i, e) in rev() {
         if let Effect::BevelEmboss(b) = e
@@ -2616,7 +2666,7 @@ pub(crate) fn composite_with_effects_prepared(
     }
 
     // Layer (with interior effects) onto the exterior result, in the layer's mode.
-    let mode = if premerge || layer.blend == BlendMode::PassThrough { BlendMode::Normal } else { layer.blend };
+    let mode = if premerge || late_merge || layer.blend == BlendMode::PassThrough { BlendMode::Normal } else { layer.blend };
     for (wp, lp) in work.px.iter_mut().zip(&lay.px) {
         if lp[3] > 0.0 {
             *wp = psblend::composite_gamma(mode, *wp, *lp, 1.0, gamma);
@@ -2648,6 +2698,39 @@ pub(crate) fn composite_with_effects_prepared(
             }
         }
     }
+    // The knocked-out shadows and the glows, outside the shape.
+    for (change, by_strokes) in [(&shadow_change, true), (&glow_change, false)] {
+        let Some(change) = change else { continue };
+        for (i, (p, d)) in work.px.iter_mut().zip(change).enumerate() {
+            // Beneath the shape, where an outside stroke shows through a see-through layer, none
+            // of the shadow or glow does (Reference kit 35: a 75 %-alpha layer at 50 % Fill with
+            // an outer glow and an outside stroke is the stroke alone; sharing the pixel left
+            // 26/255 of glow). Outside it, a knocked-out shadow is out from under the stroke's
+            // whole band, and a glow shows through what the stroke leaves.
+            let strokes = if inside(shape.v[i]) {
+                1.0 - strokes.iter().map(|st| (widths(st).1 + 0.5 - stroke_field.get(i).copied().unwrap_or(FAR)).clamp(0.0, 1.0)).fold(0.0, f32::max)
+            } else if by_strokes {
+                stroke_knock.as_ref().map_or(1.0, |k| 1.0 - k[i])
+            } else {
+                1.0 - stroke_cover.get(i).copied().unwrap_or(0.0).min(1.0)
+            };
+            let keep = (1.0 - shape.v[i].min(1.0)) * strokes;
+            if keep <= 0.0 || d.iter().all(|v| *v == 0.0) {
+                continue;
+            }
+            let alpha = (p[3] + d[3] * keep).clamp(0.0, 1.0);
+            *p = if alpha > 0.0 {
+                let (g, ginv) = (
+                    |v: f32| if gamma == 1.0 { v } else { psblend::text_encode(v, gamma) },
+                    |v: f32| if gamma == 1.0 { v } else { psblend::text_decode(v, gamma) },
+                );
+                let c = |c: usize| ginv(((g(p[c]) * p[3] + d[c] * keep) / alpha).clamp(0.0, 1.0));
+                [c(0), c(1), c(2), alpha]
+            } else {
+                [0.0; 4]
+            };
+        }
+    }
     // Layer opacity applies to the whole stack.
     let op = layer.opacity;
     for y in rect.y0..rect.y1 {
@@ -2666,6 +2749,19 @@ pub(crate) fn composite_with_effects_prepared(
     }
 }
 
+/// `after − before`, premultiplied, per pixel: an exterior effect's change to the backdrop, in
+/// the colour space the layer's coverage mixes in (`gamma`: a type layer's text gamma), where
+/// adding it back by the uncovered share is exact.
+fn premul_change(after: &Buffer, before: &Buffer, gamma: f32) -> Vec<[f32; 4]> {
+    let g = |v: f32| if gamma == 1.0 { v } else { psblend::text_encode(v, gamma) };
+    after
+        .px
+        .iter()
+        .zip(&before.px)
+        .map(|(s, b)| [g(s[0]) * s[3] - g(b[0]) * b[3], g(s[1]) * s[3] - g(b[1]) * b[3], g(s[2]) * s[3] - g(b[2]) * b[3], s[3] - b[3]])
+        .collect()
+}
+
 /// Coverage of an outside stroke beneath a filled shape's edge pixel, for a pixel the outline
 /// covers `cov` of and the layer (with its interior effects) ends at alpha `l`. Photoshop treats
 /// the stroke and the shape as disjoint areas: the stroke fills the part outside the path and
@@ -2681,6 +2777,29 @@ pub fn outline_share(cov: f32, l: f32) -> f32 {
     if rest <= 1e-6 { 1.0 } else { (outside / rest).min(1.0) }
 }
 
+/// Coverage of the inside (`inside_part`) or outside part of a stroke `widths` (inside, outside)
+/// at distance `d` from the shape's edge, on a pixel the shape covers `a` of: the part's
+/// `width + ½ − d`. On a partly covered edge pixel a stroke with both parts (Center) is one band
+/// across the edge, laid over the pixel as a whole: both parts take the share of the pixel it
+/// covers, `min(a, inside) + min(1 − a, outside)`; a single part takes at most its width of the
+/// part of the pixel on its side. A Center 1 px stroke over a 15 % edge pixel covers 65 % of it
+/// and leaves 5 % of the layer showing; the whole inside part painted over the layer left none
+/// and covered all of it (Reference kit soft-strokes: alpha 5 to 95 % edges, Inside, Center and
+/// Outside 1 to 4 px, every pixel within 1/255).
+fn stroke_band(widths: (f32, f32), d: f32, a: f32, inside_part: bool) -> f32 {
+    let (in_w, out_w) = widths;
+    let width = if inside_part { in_w } else { out_w };
+    let band = (width + 0.5 - d).clamp(0.0, 1.0);
+    if a <= INSIDE_EPS || a >= 1.0 - INSIDE_EPS {
+        return band;
+    }
+    if in_w > 0.0 && out_w > 0.0 {
+        return (a.min(in_w) + (1.0 - a).min(out_w)).clamp(0.0, 1.0);
+    }
+    let part = if inside_part { a } else { 1.0 - a };
+    band.min(width / part)
+}
+
 /// (inside width, outside width) of a stroke.
 pub fn stroke_widths(st: &photosplice_doc::StrokeFx) -> (f32, f32) {
     match st.position {
@@ -2690,25 +2809,61 @@ pub fn stroke_widths(st: &photosplice_doc::StrokeFx) -> (f32, f32) {
     }
 }
 
-/// The frame a gradient stroke aligned with the layer is laid out in: the pixel bounds of the
-/// effect shape (over `rect`) grown by the stroke's outside width less one pixel. Photoshop
-/// spans the gradient over the stroke's extent, not the layer's: a 4 px outside stroke around a
-/// 22 px square runs its 90° gradient over 28 px (psd-tools stroke-effects), a 3 px one around
-/// 36 px of type over 40 px (psd-tools effect-stroke-gradient).
-fn stroke_frame(shape: &Map, out_w: f32, rect: Rect) -> Rect {
-    let (mut x0, mut y0, mut x1, mut y1) = (usize::MAX, usize::MAX, 0usize, 0usize);
-    for y in 0..shape.h {
-        for x in 0..shape.w {
-            if shape.v[y * shape.w + x] > INSIDE_EPS {
-                (x0, y0, x1, y1) = (x0.min(x), y0.min(y), x1.max(x + 1), y1.max(y + 1));
-            }
+/// How far the frame a gradient stroke is laid out in reaches past the effect shape: the stroke's
+/// outside width, at least a pixel (an Inside stroke's), whatever the gradient's style. A
+/// 40 × 19 rectangle's Outside 4 / Outside 3 / Center 4 / Inside 4 strokes run a 0° Linear
+/// gradient over 48 / 46 / 44 / 42 px and a 90° one over 27 / 25 / 23 / 21 px (Reference kit
+/// stroke-frames); its 12 px Outside stroke has a Radial radius of 32 at 100 %, its 9 px Inside
+/// stroke 21 (Reference kit radial-strokes). See [`stroke_frame`] for the shape's partly covered
+/// edge.
+pub fn stroke_frame_growth(st: &photosplice_doc::StrokeFx) -> i32 {
+    let out_w = stroke_widths(st).1;
+    if !out_w.is_finite() {
+        return 0;
+    }
+    let w = out_w.clamp(0.0, MAX_REACH).ceil() as i32;
+    w.max(1)
+}
+
+/// The frame a gradient stroke is laid out in: aligned with the layer, the effect shape's frame
+/// ([`stroke_frame`], `aligned`, from [`FxMaps::stroke_frame`]); off, the canvas, grown alike by
+/// [`stroke_frame_growth`] (Reference kits radial-strokes and stroke-frames: a 160 px canvas's
+/// 12 px Outside stroke has radius 92; a 160 × 120 canvas's Outside 4 stroke runs a 0° Linear
+/// gradient over 168 px, its Inside 4 stroke over 162, every pixel exact). `None` for other paints.
+pub fn stroke_gradient_frame(st: &photosplice_doc::StrokeFx, aligned: Option<Rect>, canvas: Rect) -> Option<Rect> {
+    let FxPaint::Gradient(g) = &st.paint else { return None };
+    if g.align { aligned } else { Some(canvas.inflate(stroke_frame_growth(st))) }
+}
+
+/// The frame of a gradient stroke reaching `grow` pixels past the effect shape (over `rect`): the
+/// pixels the shape grown by `grow` covers by more than half. A pixel the shape covers by more
+/// than half takes `grow` pixels around it, one it covers by less `grow − 1`, as its edge lies
+/// short of the pixel's centre (Reference kit stroke-frames: a 1 px ring of 20 or 45 % alpha
+/// around a rectangle leaves an Outside 4 stroke's frame as it is, one of 55 or 80 % grows it a
+/// pixel; a 30 % spike above it doesn't move it, an opaque one moves it 4 px out). So type, its
+/// edge rows mostly below half, runs a 3 px stroke's gradient over 40 px where its 36 px of pixels
+/// grown 3 px span 42 (psd-tools effect-stroke-gradient).
+fn stroke_frame(shape: &Map, grow: i32, rect: Rect) -> Rect {
+    // (x0, y0, x1, y1) of the pixels covered at all and of those covered by more than half.
+    let empty = (usize::MAX, usize::MAX, 0usize, 0usize);
+    let (mut any, mut half) = (empty, empty);
+    let add = |b: &mut (usize, usize, usize, usize), x: usize, y: usize| *b = (b.0.min(x), b.1.min(y), b.2.max(x + 1), b.3.max(y + 1));
+    for (i, &a) in shape.v.iter().enumerate() {
+        let (x, y) = (i % shape.w.max(1), i / shape.w.max(1));
+        if a > INSIDE_EPS {
+            add(&mut any, x, y);
+        }
+        if a > 0.5 {
+            add(&mut half, x, y);
         }
     }
-    if x0 == usize::MAX {
+    if any.0 == usize::MAX {
         return rect;
     }
-    let grow = if out_w.is_finite() { (out_w.min(MAX_REACH).ceil() as i32 - 1).max(0) } else { 0 };
-    Rect::new(rect.x0 + x0 as i32, rect.y0 + y0 as i32, rect.x0 + x1 as i32, rect.y0 + y1 as i32).inflate(grow)
+    let to_rect =
+        |b: (usize, usize, usize, usize), g: i32| Rect::new(rect.x0 + b.0 as i32, rect.y0 + b.1 as i32, rect.x0 + b.2 as i32, rect.y0 + b.3 as i32).inflate(g);
+    let frame = to_rect(any, grow.saturating_sub(1).max(0));
+    if half.0 == usize::MAX { frame } else { frame.union(&to_rect(half, grow)) }
 }
 
 /// A stroked shape's vector stroke, composited apart from its fill (which the compositor then
@@ -2748,8 +2903,11 @@ pub enum FieldKind {
     StrokeOutside,
     /// Chamfer distance outside `1 - alpha`: the choke of inner shadows and softer inner glows.
     ChokeInside,
-    /// Stroke distance inside the shape: inside strokes, precise inner glows, chisel bevels.
+    /// Chamfer distance inside the shape: precise inner glows, chisel bevels.
     StrokeInside,
+    /// A stroke's distance inside the shape, every pixel short of opaque an edge
+    /// ([`dist_inside_stroke`]): inside strokes and Stroke Emboss's ring.
+    StrokeBandInside,
     /// Chamfer distance outside a shape layer's outline (from its local coverage): a vector
     /// stroke's outer edge.
     StrokeOutsideVectorChamfer,
@@ -2770,6 +2928,7 @@ pub fn distance_field(kind: FieldKind, alpha: Vec<f32>, w: usize, h: usize, _rea
         FieldKind::StrokeOutside => dist_outside_by(&s, Metric::Chamfer),
         FieldKind::ChokeInside => dist_outside_by(&s.map(|a| 1.0 - a), Metric::Chamfer),
         FieldKind::StrokeInside => dist_inside_by(&s, Metric::Chamfer),
+        FieldKind::StrokeBandInside => dist_inside_stroke(&s),
         FieldKind::StrokeOutsideVectorChamfer => dist_outside_by(&local_coverage(&s), Metric::Chamfer),
         FieldKind::ChiselSoftInside => chisel_soft_distances(&s).0,
         FieldKind::ChiselSoftOutside => chisel_soft_distances(&s).1,

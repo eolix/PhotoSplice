@@ -2009,6 +2009,42 @@ fn layer_effects_opacity_fill_blend_and_off_canvas() {
     fx_check(&mut g, &d, "master switch off");
 }
 
+/// Advanced Blending as Reference measures it (compose::effects): knocked-out drop shadows and
+/// outer glows deferred and added back outside the shape and the outside strokes, inside strokes
+/// through see-through pixels, and Blend Interior Effects as Group taking in only the overlays,
+/// satin and inner glows (inner shadow, strokes and bevel paint over the merged group).
+/// Transparency Shapes off is composited on the CPU.
+#[test]
+fn advanced_blending_on_the_gpu() {
+    let Some(mut g) = gpu() else { return };
+    let ds = Effect::DropShadow(shadow(BlendMode::Multiply, 0.75, 120.0, 5.0, 5.0, 0.0));
+    let og = Effect::OuterGlow(Glow { common: FxCommon::new(BlendMode::Screen, 0.8), ..glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.3)), GlowTechnique::Softer, 8.0, 0.0, GlowSource::Edge) });
+    let out = Effect::Stroke(stroke(3.0, StrokePosition::Outside, FxPaint::Color(Color::rgb(0.1, 0.1, 0.4))));
+    let inn = Effect::Stroke(stroke(3.0, StrokePosition::Inside, FxPaint::Color(Color::rgb(0.9, 0.2, 0.2))));
+    let overlay = Effect::ColorOverlay { common: FxCommon::new(BlendMode::Multiply, 0.7), color: Color::rgb(0.2, 0.4, 0.9) };
+    let ish = Effect::InnerShadow(shadow(BlendMode::Multiply, 0.75, 120.0, 4.0, 4.0, 0.0));
+    let bev = Effect::BevelEmboss(bevel(BevelStyle::InnerBevel, true, 5.0, 0.0));
+    // A half-transparent blob (the blob helper's bar is 70 %).
+    let cases: Vec<(&str, Vec<Effect>, f32, BlendMode, bool)> = vec![
+        ("shadow fill 40", vec![ds.clone()], 0.4, BlendMode::Normal, false),
+        ("shadow glow stroke fill 40", vec![ds.clone(), og.clone(), out.clone()], 0.4, BlendMode::Normal, false),
+        ("glow stroke multiply", vec![og.clone(), out.clone()], 1.0, BlendMode::Multiply, false),
+        ("inside stroke screen", vec![inn.clone()], 0.5, BlendMode::Screen, false),
+        ("group screen", vec![overlay.clone(), ish.clone(), bev.clone(), out.clone()], 1.0, BlendMode::Screen, true),
+        ("group multiply", vec![overlay, ish, bev, og, ds], 1.0, BlendMode::Multiply, true),
+    ];
+    for (name, fx, fill, blend, bi) in cases {
+        let mut d = fx_doc(96, 80, SampleType::U8);
+        let mut l = blob("fx", d.pixel_format(), 46.0, 40.0, 22.0, [0.85, 0.35, 0.15]);
+        l.effects.items = fx;
+        l.fill_opacity = fill;
+        l.blend = blend;
+        l.blend_interior = bi;
+        d.layers.push(l);
+        fx_check(&mut g, &d, name);
+    }
+}
+
 #[test]
 fn layer_effects_on_groups_clipping_and_fills() {
     let Some(mut g) = gpu() else { return };
@@ -2285,7 +2321,7 @@ fn blend_if() {
     let Some(mut g) = gpu() else { return };
     let r = |b0: u8, b1: u8, w0: u8, w1: u8| BlendRange { black: [b0, b1], white: [w0, w1] };
     // (name, entry, [this layer, underlying], has a hard point)
-    let cases: [(&str, usize, [BlendRange; 2], bool); 7] = [
+    let cases: [(&str, usize, [BlendRange; 2], bool); 8] = [
         ("gray this hard", 0, [r(90, 90, 255, 255), BlendRange::FULL], true),
         ("gray under split", 0, [BlendRange::FULL, r(30, 140, 150, 230)], false),
         ("red both", 1, [r(0, 60, 200, 200), r(20, 20, 180, 250)], true),
@@ -2293,6 +2329,7 @@ fn blend_if() {
         ("green white split", 2, [r(0, 0, 100, 220), BlendRange::FULL], false),
         ("blue under hard", 3, [BlendRange::FULL, r(128, 128, 255, 255)], true),
         ("everything hidden", 0, [r(255, 255, 0, 0), BlendRange::FULL], true),
+        ("gray split across the scale", 0, [r(0, 255, 0, 255), BlendRange::FULL], false),
     ];
     for depth in [SampleType::U8, SampleType::U16, SampleType::F32] {
         let fmt = PixelFormat { sample: depth, ..PixelFormat::RGBA8 };
@@ -2366,6 +2403,70 @@ fn pass_through_group_with_blend_if_is_isolated() {
     }
 }
 
+/// Darker / Lighter Color compare whole 8-bit levels (psblend::pick_lum) on the GPU too: pairs
+/// whose order the float weights get wrong, a level apart and tied.
+#[test]
+fn colour_picks_compare_whole_8_bit_levels() {
+    let Some(mut g) = gpu() else { return };
+    let pairs: [([u8; 3], [u8; 3]); 8] = [
+        ([185, 54, 74], [93, 95, 102]),
+        ([30, 128, 118], [198, 48, 85]),
+        ([16, 133, 105], [37, 105, 195]),
+        ([255, 145, 145], [0, 254, 255]),
+        ([168, 100, 95], [182, 69, 229]),
+        ([45, 231, 129], [153, 182, 102]),
+        ([133, 6, 46], [13, 74, 12]),
+        ([127, 128, 108], [127, 143, 23]),
+    ];
+    for mode in [BlendMode::DarkerColor, BlendMode::LighterColor] {
+        let mut d = Document::new("picks", Size::new(pairs.len() as u32, 1), ColorMode::Rgb, SampleType::U8);
+        let (mut bottom, mut top) = (Layer::raster("bottom", PixelFormat::RGBA8), Layer::raster("top", PixelFormat::RGBA8));
+        for (x, (b, t)) in pairs.iter().enumerate() {
+            let r = Rect::new(x as i32, 0, x as i32 + 1, 1);
+            let f = |c: &[u8; 3]| [f32::from(c[0]) / 255.0, f32::from(c[1]) / 255.0, f32::from(c[2]) / 255.0, 1.0];
+            bottom.surface_mut().unwrap().fill_rect(r, &f(b));
+            top.surface_mut().unwrap().fill_rect(r, &f(t));
+        }
+        top.blend = mode;
+        d.layers.extend([bottom, top]);
+        diff_rect_within(&mut g, &d, d.bounds(), &format!("{mode:?} near ties"), 0.5 / 255.0).unwrap_or_else(|e| panic!("{e}"));
+    }
+}
+
+/// A pass-through group below 100% Fill of plain layers (compose::passthrough_fill_mixes): each
+/// child's blend mixed towards it laid Normal by the group's isolated alpha, the special eight
+/// alone, then the group's opacity × fill and mask; on a see-through backdrop too.
+#[test]
+fn pass_through_groups_below_full_fill_mix_like_the_cpu() {
+    let Some(mut g) = gpu() else { return };
+    let modes = [BlendMode::Multiply, BlendMode::LighterColor, BlendMode::Difference, BlendMode::Screen, BlendMode::Hue];
+    for (i, mode) in modes.into_iter().enumerate() {
+        for two in [false, true] {
+            let (w, h) = (48u32, 32u32);
+            let mut d = base_doc(w, h);
+            let i = i as u32;
+            let mut top = noise_layer("top", PixelFormat::RGBA8, Rect::from_xywh(4, 2, 36, 26), 20 + i, 0.0);
+            top.blend = mode;
+            let mut children = vec![top];
+            if two {
+                let mut low = noise_layer("low", PixelFormat::RGBA8, Rect::from_xywh(10, 6, 30, 24), 40 + i, 0.2);
+                low.blend = modes[(i as usize + 1) % modes.len()];
+                low.fill_opacity = 0.6;
+                children.insert(0, low);
+            }
+            let mut grp = Layer::group("group", children);
+            grp.blend = BlendMode::PassThrough;
+            grp.fill_opacity = 0.3 + 0.1 * i as f32;
+            if two {
+                grp.opacity = 0.8;
+                grp.mask = Some(mask(Rect::from_xywh(0, 0, w, h), 60 + i, 1.0));
+            }
+            d.layers.push(grp);
+            check(&mut g, &d, &format!("pass-through fill, {mode:?}, two {two}"));
+        }
+    }
+}
+
 /// Blend If's Gray rounding (compose::blend_if_gray) on the GPU: 8-bit mixed colours around a hard
 /// Gray point. (Hard points at 16 bits aren't compared: a 16-bit layer can reach the GPU as half
 /// floats, off the 16-bit steps.)
@@ -2373,10 +2474,10 @@ fn pass_through_group_with_blend_if_is_isolated() {
 fn blend_if_gray_rounding() {
     let Some(mut g) = gpu() else { return };
     let r = |b: u8, w: u8| photosplice_doc::BlendRange { black: [b, b], white: [w, w] };
-    // RGB8: mixed colours around a hard Gray point at 128.
-    let colours: [[u8; 3]; 4] = [[123, 126, 151], [120, 129, 149], [121, 129, 149], [65, 0, 0]];
-    for (black, white) in [(128u8, 255u8), (0, 128), (20, 255)] {
-        let mut d = Document::new("bi8", Size::new(4, 1), ColorMode::Rgb, SampleType::U8);
+    // RGB8: mixed colours around hard Gray points, half-level ties among them (200.5, 64.5).
+    let colours: [[u8; 3]; 6] = [[123, 126, 151], [120, 129, 149], [121, 129, 149], [65, 0, 0], [216, 230, 0], [0, 100, 50]];
+    for (black, white) in [(128u8, 255u8), (0, 128), (20, 255), (201, 255), (0, 64)] {
+        let mut d = Document::new("bi8", Size::new(6, 1), ColorMode::Rgb, SampleType::U8);
         let mut under = Layer::raster("under", PixelFormat::RGBA8);
         for (x, c) in colours.iter().enumerate() {
             let c = c.map(|v| f32::from(v) / 255.0);
@@ -2384,7 +2485,7 @@ fn blend_if_gray_rounding() {
         }
         d.layers.push(under);
         let mut top = Layer::raster("top", PixelFormat::RGBA8);
-        top.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 4, 1), &[1.0, 1.0, 1.0, 1.0]);
+        top.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 6, 1), &[1.0, 1.0, 1.0, 1.0]);
         top.blend_if.set(0, [photosplice_doc::BlendRange::FULL, r(black, white)]);
         d.layers.push(top);
         check(&mut g, &d, &format!("gray point {black}..{white}"));
@@ -2469,6 +2570,16 @@ fn type_layers_blend_with_text_gamma() {
             check(&mut g, &d, &format!("text {mode:?} gamma {gamma}"));
         }
         photosplice_compose::psblend::set_text_gamma(photosplice_compose::psblend::TEXT_GAMMA);
+    }
+    // Windows (grey and LCD) anti-aliasing mixes plainly, the gamma left out.
+    for aa in [photosplice_doc::text::AntiAlias::Windows, photosplice_doc::text::AntiAlias::WindowsLcd] {
+        let mut d = base_doc(64, 48);
+        let mut l = as_text(noise_layer("text", PixelFormat::RGBA8, Rect::new(4, 3, 60, 45), 23, 0.0));
+        if let LayerContent::Text(t) = &mut l.content {
+            t.antialias = aa;
+        }
+        d.layers.push(l);
+        check(&mut g, &d, &format!("text {aa:?}"));
     }
     // With effects (the merge of the layer onto its exterior effects).
     let mut d = fx_doc(96, 80, SampleType::U8);
@@ -2976,6 +3087,32 @@ fn lab_documents_mix_in_lab() {
     assert!((p[0] - 0.5).abs() > 0.05 || (p[2] - 0.5).abs() > 0.05, "{p:?}");
 }
 
+/// Lab Blend If tests the stored L, a, b (Gray of the three, as R, G, B) and mixes in Lab, on the
+/// GPU as on the CPU (compose::blend_if_weight).
+#[test]
+fn lab_blend_if() {
+    let Some(mut g) = gpu() else { return };
+    let r = |b0: u8, b1: u8, w0: u8, w1: u8| photosplice_doc::BlendRange { black: [b0, b1], white: [w0, w1] };
+    let full = photosplice_doc::BlendRange::FULL;
+    for depth in [SampleType::U8, SampleType::U16] {
+        for (name, e, pair) in [
+            ("gray this", 0, [r(30, 110, 150, 230), full]),
+            ("lightness under", 1, [full, r(20, 120, 140, 240)]),
+            ("a this", 2, [r(60, 120, 130, 200), full]),
+            ("b both", 3, [r(40, 110, 255, 255), r(0, 0, 120, 220)]),
+        ] {
+            let mut d = Document::new("lab", Size::new(48, 40), ColorMode::Lab, depth);
+            let fmt = d.pixel_format();
+            d.layers.push(noise_layer("bg", fmt, Rect::new(0, 0, 48, 40), 91, 0.7));
+            let mut top = noise_layer("top", fmt, Rect::new(4, 4, 44, 36), 92, 0.0);
+            top.opacity = 0.8;
+            top.blend_if.set(e, pair);
+            d.layers.push(top);
+            check(&mut g, &d, &format!("lab {depth:?} {name}"));
+        }
+    }
+}
+
 #[test]
 fn rgba16f_fallback_path_renders() {
     // Issue #7 / #4: on adapters that can't render Rgba32Float the compositor falls back to
@@ -3347,4 +3484,106 @@ fn rough_noise_gradients_match_cpu_per_location() {
     let mut d = Document::new("dense", Size::new(64, 2), ColorMode::Rgb, SampleType::F32);
     d.layers.push(Layer::new("dense", LayerContent::Fill(Fill::gradient(shifted, 0.0, 1.0, GradientStyle::Linear, false))));
     assert!(photosplice_gpu::plan(&d).is_err() || g.comp.supports(&d).is_ok());
+}
+
+/// Thin strokes over soft edges: a rectangle whose edge column fades 5 → 95 % stroked 1 or 2 px
+/// Inside, Center and Outside (`effects::stroke_band`: a Center band lies over an edge pixel as
+/// a whole).
+#[test]
+fn thin_strokes_over_soft_edges() {
+    let Some(mut g) = gpu() else { return };
+    for depth in [SampleType::U8, SampleType::F32] {
+        for position in [StrokePosition::Inside, StrokePosition::Center, StrokePosition::Outside] {
+            for size in [1.0, 2.0] {
+                let mut d = Document::new("t", Size::new(64, 40), ColorMode::Rgb, depth);
+                d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 40), 1, 0.3));
+                let mut l = Layer::raster("soft", d.pixel_format());
+                let s = l.surface_mut().unwrap();
+                s.fill_rect(Rect::new(20, 10, 44, 30), &[0.9, 0.1, 0.1, 1.0]);
+                for y in 10..30 {
+                    s.fill_rect(Rect::new(19, y, 20, y + 1), &[0.9, 0.1, 0.1, (y - 9) as f32 / 21.0]);
+                }
+                l.effects.items = vec![Effect::Stroke(stroke(size, position, FxPaint::Color(Color::rgb(0.1, 0.8, 0.2))))];
+                d.layers.push(l);
+                check(&mut g, &d, &format!("{depth:?} {position:?} {size} px stroke over a soft edge"));
+            }
+        }
+    }
+}
+
+/// Inside and centre strokes below 100 % or in other modes blend onto what lies beneath the layer
+/// and take their band of it (`effects::composite_with_effects`): with a fill below 100 %, a
+/// colour overlay, an inner bevel, a Stroke Emboss and a second stroke beneath.
+#[test]
+fn blended_inside_strokes_take_the_layers_place() {
+    let Some(mut g) = gpu() else { return };
+    let green = || FxPaint::Color(Color::rgb(0.1, 0.8, 0.2));
+    let grey = || FxPaint::Color(Color::rgb(0.5, 0.5, 0.5));
+    let blended = |size: f32, position, paint, blend, opacity| {
+        let mut s = stroke(size, position, paint);
+        s.common = FxCommon::new(blend, opacity);
+        Effect::Stroke(s)
+    };
+    let cases: Vec<(&str, f32, Vec<Effect>)> = vec![
+        ("normal 60", 1.0, vec![blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6)]),
+        ("multiply centre", 1.0, vec![blended(4.0, StrokePosition::Center, grey(), BlendMode::Multiply, 0.6)]),
+        ("screen fill 50", 0.5, vec![blended(3.0, StrokePosition::Inside, grey(), BlendMode::Screen, 1.0)]),
+        (
+            "overlay, two strokes",
+            1.0,
+            vec![
+                Effect::ColorOverlay { common: FxCommon::new(BlendMode::Normal, 1.0), color: Color::rgb(1.0, 1.0, 0.0) },
+                blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6),
+                blended(5.0, StrokePosition::Inside, FxPaint::Color(Color::rgb(1.0, 0.0, 1.0)), BlendMode::Normal, 1.0),
+            ],
+        ),
+        (
+            "inner bevel",
+            1.0,
+            vec![Effect::BevelEmboss(bevel(BevelStyle::InnerBevel, true, 5.0, 0.0)), blended(2.0, StrokePosition::Inside, green(), BlendMode::Normal, 0.6)],
+        ),
+        (
+            "stroke emboss",
+            1.0,
+            vec![Effect::BevelEmboss(bevel(BevelStyle::StrokeEmboss, true, 5.0, 0.0)), blended(4.0, StrokePosition::Center, green(), BlendMode::Multiply, 0.6)],
+        ),
+    ];
+    for depth in [SampleType::U8, SampleType::F32] {
+        for (name, fill, fx) in &cases {
+            let mut d = Document::new("t", Size::new(64, 40), ColorMode::Rgb, depth);
+            d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 40), 1, 0.3));
+            let mut l = Layer::raster("soft", d.pixel_format());
+            let s = l.surface_mut().unwrap();
+            s.fill_rect(Rect::new(20, 10, 44, 30), &[0.9, 0.5, 0.1, 1.0]);
+            for y in 10..30 {
+                s.fill_rect(Rect::new(19, y, 20, y + 1), &[0.9, 0.5, 0.1, (y - 9) as f32 / 21.0]);
+            }
+            l.fill_opacity = *fill;
+            l.effects.items = fx.clone();
+            d.layers.push(l);
+            check(&mut g, &d, &format!("{depth:?} {name}"));
+        }
+    }
+}
+
+/// Emboss styles and outer bevels shade the pixel past their height's reach only at an altitude of
+/// 30° (`effects::outer_reaches_past`), their own altitude or the global light's.
+#[test]
+fn bevels_reach_past_their_height_only_at_30_degrees() {
+    let Some(mut g) = gpu() else { return };
+    for style in [BevelStyle::PillowEmboss, BevelStyle::Emboss, BevelStyle::OuterBevel] {
+        for technique in [BevelTechnique::Smooth, BevelTechnique::ChiselHard] {
+            for (altitude, global) in [(30.0, false), (45.0, false), (45.0, true)] {
+                let mut d = Document::new("t", Size::new(64, 48), ColorMode::Rgb, SampleType::U8);
+                d.global_light.altitude = altitude;
+                d.layers.push(noise_layer("bg", d.pixel_format(), Rect::from_xywh(0, 0, 64, 48), 1, 0.3));
+                let mut l = Layer::raster("rect", d.pixel_format());
+                l.surface_mut().unwrap().fill_rect(Rect::new(20, 14, 44, 34), &[0.1, 0.1, 0.1, 1.0]);
+                let b = Bevel { technique, altitude: if global { 30.0 } else { altitude }, use_global_light: global, ..bevel(style, true, 5.0, 0.0) };
+                l.effects.items = vec![Effect::BevelEmboss(b)];
+                d.layers.push(l);
+                check(&mut g, &d, &format!("{style:?} {technique:?} at {altitude}° (global {global})"));
+            }
+        }
+    }
 }

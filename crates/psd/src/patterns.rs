@@ -208,8 +208,11 @@ fn read_pattern(r: &mut Rd, budget: &mut PatternBudget) -> Result<PsdPattern> {
     // `budget` is shared by every pattern of the parse, so many patterns can't each pad up to the
     // per-parse cap.
     let mut channels = Vec::new();
+    // Where the first written mask array (user or sheet mask, after the `count` colour slots)
+    // landed in `channels`.
+    let mut mask_at: Option<usize> = None;
     let mut first_depth: Option<u16> = None;
-    for _ in 0..count + 2 {
+    for slot in 0..count + 2 {
         if v.p >= body.len() {
             break;
         }
@@ -278,10 +281,13 @@ fn read_pattern(r: &mut Rd, budget: &mut PatternBudget) -> Result<PsdPattern> {
             .map_err(|_| PsdError::invalid("negative pattern channel x offset"))?;
         let y = usize::try_from(ct.checked_sub(top).ok_or(PsdError::LimitExceeded("pattern channel y offset overflow"))?)
             .map_err(|_| PsdError::invalid("negative pattern channel y offset"))?;
+        if slot >= count && mask_at.is_none() {
+            mask_at = Some(channels.len());
+        }
         channels.push(PatternChannel { data, compression, source: channel_layout, destination: layout, x, y });
     }
     let nc = mode_channels(mode);
-    if channels.len() < nc {
+    if channels.len() < nc + usize::from(mask_at.is_some()) || mask_at.is_some_and(|m| m < nc) {
         return Err(PsdError::invalid("pattern has fewer channels than its colour mode"));
     }
     let mut planes = Vec::new();
@@ -289,7 +295,12 @@ fn read_pattern(r: &mut Rd, budget: &mut PatternBudget) -> Result<PsdPattern> {
         let plane = decode_planes(channel.compression, channel.data, &channel.source)?;
         planes.push(place_channel_plane(plane, &channel.source, channel.x, channel.y, &channel.destination)?);
     }
-    let alpha = (planes.len() > nc).then(|| planes.remove(nc));
+    // Transparency: a written mask array; without one, the array after the colour channels.
+    // A Multichannel pattern has as many colour arrays as inks (its mode implies one), so the
+    // second ink isn't its transparency (psd-tools multichannel-pattern-fill.psd: inks 32, 128
+    // and 192, its transparency in the sheet mask).
+    let alpha_at = mask_at.unwrap_or(nc);
+    let alpha = (planes.len() > alpha_at).then(|| planes.remove(alpha_at));
     planes.truncate(nc);
     let depth = first_depth.unwrap_or(8);
     Ok(PsdPattern { mode, width: w, height: h, name, id, palette, depth, channels: planes, alpha })
@@ -611,6 +622,24 @@ mod tests {
             }
         }
         (slots, end)
+    }
+
+    /// A Multichannel pattern writes one colour array per ink (its mode implies one channel):
+    /// its transparency is the sheet mask, not the second ink (psd-tools
+    /// multichannel-pattern-fill.psd: inks 32, 128 and 192 read back as grey 32 at 50 % alpha).
+    #[test]
+    fn multichannel_transparency_is_the_mask_not_the_second_ink() {
+        let inks = pat(8, true);
+        let mut p = PsdPattern { mode: 7, ..inks.clone() };
+        let block = write_pattern_block(std::slice::from_ref(&p)).unwrap();
+        let back = parse_pattern_block(&block).unwrap();
+        assert_eq!(back[0].alpha, inks.alpha);
+        assert_eq!(back[0].channels, vec![inks.channels[0].clone()]);
+        // Without a mask, the array after the colour channels is still the transparency.
+        p.alpha = None;
+        p.channels.truncate(2);
+        let back = parse_pattern_block(&write_pattern_block(std::slice::from_ref(&p)).unwrap()).unwrap();
+        assert_eq!((back[0].channels.clone(), back[0].alpha.clone()), (vec![inks.channels[0].clone()], Some(inks.channels[1].clone())));
     }
 
     #[test]

@@ -429,13 +429,15 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
                 // A pillow's inside is shaded × alpha like an inner bevel's (painted into the layer).
                 BevelPaint::Both => vec![(g.depth, if g.pillow { 0.0 } else { 4.0 }), (if g.pillow { -g.depth } else { g.depth }, 1.0)],
             };
-            let reach_past = photosplice_compose::effects::outer_reaches_past(&g);
+            let reach_past = photosplice_compose::effects::outer_reaches_past(&g, altitude);
+            let region_eps = photosplice_compose::effects::bevel_region_eps(bv.technique, reach_past);
             // One shading step (`fs_mbevelshade`; p3.x: an outer bevel reaching a pixel past its
-            // height, p3.y: its softened-bevel step, 0 = all in one).
+            // height, p3.y: its softened-bevel step, 0 = all in one, p3.z: the height that counts
+            // as on the bevel).
             let shade = |a: In, bb: Option<In>, depth: f32, region: f32, which: f32, mode: f32| {
                 let mut s = stage(Kernel::MBevelShade, Some(a), bb, [ca * ce, -sa * ce, se, se], 1);
                 s.p1 = [depth, region, which, f32::from(u8::from(lut.is_some()))];
-                s.p3 = [f32::from(u8::from(reach_past && region == 1.0)), mode, 0.0, 0.0];
+                s.p3 = [f32::from(u8::from(reach_past && region == 1.0)), mode, region_eps, 0.0];
                 s.lut = lut.clone();
                 s.s = Some(In::Shape);
                 s
@@ -468,19 +470,22 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
             out
         }
         Effect::Stroke(st) => {
-            // composite_with_effects' stroke bands (maps 0 outside, 1 inside)
+            // composite_with_effects' stroke bands (maps 0 outside, 1 inside), held back on the
+            // shape's partly covered edge pixels (`fs_mstroke`).
             let (in_w, out_w) = stroke_widths(st);
             if out_w > 0.0 {
                 // The chamfer at every width, as the CPU (compose::effects::build_maps).
                 let kind = if vector_shape { FieldKind::StrokeOutsideVectorChamfer } else { FieldKind::StrokeOutside };
                 let d = b.field(kind, out_w);
-                let mut s = stage(Kernel::MStroke, Some(d), None, [out_w, 0.0, 0.0, 0.0], 0);
+                let mut s = stage(Kernel::MStroke, Some(d), None, [out_w, 0.0, in_w, 0.0], 0);
+                s.s = Some(In::Shape);
                 s.out = Some(0);
                 b.stages.push(s);
             }
             if in_w > 0.0 {
-                let d = b.field(FieldKind::StrokeInside, in_w);
-                let mut s = stage(Kernel::MStroke, Some(d), None, [in_w, 0.0, 0.0, 0.0], 0);
+                let d = b.field(FieldKind::StrokeBandInside, in_w);
+                let mut s = stage(Kernel::MStroke, Some(d), None, [in_w, 1.0, out_w, 0.0], 0);
+                s.s = Some(In::Shape);
                 s.out = Some(1);
                 b.stages.push(s);
             }
@@ -538,7 +543,7 @@ fn stroke_emboss_program(bv: &Bevel, strokes: &[&StrokeFx], light: &GlobalLight,
     let widths: Vec<(f32, f32)> = strokes.iter().map(|st| stroke_widths(st)).collect();
     let band = |b: &mut B, kind: FieldKind, w: f32| {
         let f = b.field(kind, w);
-        b.push(stage(Kernel::MStroke, Some(f), None, [w, 0.0, 0.0, 0.0], 0))
+        b.push(stage(Kernel::MStroke, Some(f), None, [w, -1.0, 0.0, 0.0], 0))
     };
     let union = |b: &mut B, kind: FieldKind, ws: &mut dyn Iterator<Item = f32>| {
         let mut acc: Option<In> = None;
@@ -551,7 +556,7 @@ fn stroke_emboss_program(bv: &Bevel, strokes: &[&StrokeFx], light: &GlobalLight,
         }
         acc
     };
-    let inner = union(&mut b, FieldKind::StrokeInside, &mut widths.iter().map(|w| w.0));
+    let inner = union(&mut b, FieldKind::StrokeBandInside, &mut widths.iter().map(|w| w.0));
     let outer = if widths.iter().any(|w| w.1 > 0.0) { union(&mut b, FieldKind::StrokeOutside, &mut widths.iter().map(|w| w.1)) } else { None };
     let mut ring = stage(Kernel::MRing, inner, outer, [1.0, f32::from(u8::from(outer.is_some())), 0.0, 0.0], 0);
     ring.s = Some(In::Shape);
@@ -760,11 +765,14 @@ pub(crate) fn shape_key(layer: &Layer, canvas: Rect) -> u64 {
             let fr = photosplice_compose::fill_frame(layer, canvas);
             (fr.x0, fr.y0, fr.x1, fr.y1, content.is_some()).hash(&mut h);
         }
-        // A filled shape's effect shape follows its outline too.
+        // A filled shape's effect shape follows its outline (as drawn, under Align Edges) too,
+        // and the fill's opacity says where its alpha stands in for it.
         LayerContent::Shape(sh) => {
             std::mem::discriminant(&layer.content).hash(&mut h);
             if photosplice_compose::effect_outline(layer).is_some() {
-                format!("{:?}", sh.path).hash(&mut h);
+                format!("{:?}{:?}", sh.path, sh.fill).hash(&mut h);
+                sh.align_edges.hash(&mut h);
+                (canvas.x0, canvas.y0, canvas.x1, canvas.y1).hash(&mut h);
             }
         }
         other => std::mem::discriminant(other).hash(&mut h),
@@ -896,6 +904,7 @@ mod tests {
             FieldKind::ChokeInside,
             FieldKind::StrokeOutside,
             FieldKind::StrokeInside,
+            FieldKind::StrokeBandInside,
             FieldKind::StrokeOutsideVectorChamfer,
             FieldKind::ChiselSoftInside,
             FieldKind::ChiselSoftOutside,
@@ -937,7 +946,7 @@ mod tests {
             assert!(vector.fields.iter().any(|(k, _)| *k == FieldKind::StrokeOutsideVectorChamfer), "{size}: {:?}", vector.fields);
         }
         let inner = program(&stroke(40.0, StrokePosition::Inside), &light, false);
-        assert!(inner.fields.iter().any(|(k, _)| *k == FieldKind::StrokeInside), "{:?}", inner.fields);
+        assert!(inner.fields.iter().any(|(k, _)| *k == FieldKind::StrokeBandInside), "{:?}", inner.fields);
         // The shadow / softer-glow spread is unchanged: still the chamfer.
         let Effect::DropShadow(mut s) = Effect::default_drop_shadow() else { unreachable!() };
         s.spread = 0.5;

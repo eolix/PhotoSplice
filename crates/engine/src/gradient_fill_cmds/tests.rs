@@ -67,10 +67,13 @@ fn create_masks_the_layer_with_the_selection() {
     assert_eq!(flat.px[20 * 48 + 30], [1.0, 1.0, 1.0, 1.0]);
 }
 
-/// Pixel parity: a live gradient composites exactly like painting the same drag.
+/// Pixel parity: a live gradient composites exactly like painting the same drag. A fill layer
+/// scaled off 100 % runs between whole-pixel end points
+/// (photosplice_vector::gradient::gradient_layout), so the drags here have whole-pixel half
+/// vectors, which it keeps as they are.
 fn parity(depth: u32, background: &str, extra: Value, select: bool, tol: f32) {
     for style in STYLES {
-        for (from, to) in [([10.0, 9.0], [34.0, 22.0]), ([30.0, 16.0], [22.0, 3.0])] {
+        for (from, to) in [([10.0, 9.0], [34.0, 21.0]), ([30.0, 16.0], [22.0, 4.0])] {
             let mut p = json!({"from": from, "to": to, "style": style});
             for (k, v) in extra.as_object().unwrap() {
                 p[k] = v.clone();
@@ -84,10 +87,12 @@ fn parity(depth: u32, background: &str, extra: Value, select: bool, tol: f32) {
                     s.execute("select.rect", json!({"x": 6, "y": 3, "width": 30, "height": 22, "ellipse": true, "antiAlias": true})).unwrap();
                 }
                 // Linear and Reflected fill layers sample each pixel's top-left corner
-                // (compose::effects::gradient_t, fitted on Photoshop's fills); the painted
-                // gradient samples centres, so its drag is half a pixel further along.
+                // (compose::effects::gradient_t, fitted on Reference's fills); the painted
+                // gradient samples centres, so its drag is half a pixel further along. A Radial
+                // fill centres on the middle of the pixel its centre falls in
+                // (photosplice_vector::gradient::gradient_layout): the same half pixel.
                 let mut p = p.clone();
-                if !live && matches!(style, "linear" | "reflected") {
+                if !live && matches!(style, "linear" | "reflected" | "radial") {
                     p["from"] = json!([from[0] + 0.5, from[1] + 0.5]);
                     p["to"] = json!([to[0] + 0.5, to[1] + 0.5]);
                 }

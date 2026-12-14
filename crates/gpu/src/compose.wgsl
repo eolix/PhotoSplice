@@ -38,7 +38,6 @@ const F_MASK_TEX: u32 = 2u;      // mask pixels live in `mask_tex`
 const F_TEX: u32 = 4u;           // layer pixels live in `layer_tex`
 const F_GRADIENT: u32 = 8u;      // gradient fill (stops in `lut_tex`)
 const F_KNOCKOUT: u32 = 16u;     // effect paint: the layer knocks out the coverage (drop shadow)
-const F_STROKE_KNOCK: u32 = 1048576u; // effect paint: outside the shape, also 1 - C.a (outside strokes)
 const F_NO_LAYER: u32 = 32u;    // effect merge: A already holds the layer (only the opacity mix)
 const F_OUTLINE: u32 = 131072u;      // outside strokes: filled shape outline (effects::outline_share)
 const F_VECTOR: u32 = 64u;       // effect paint: shape layer (outside stroke never inside)
@@ -57,7 +56,8 @@ const F_TEXT_GAMMA: u32 = 8192u; // blend / atop / fx merge: type layer, mix cov
 const F_COVER_MIX: u32 = 2097152u; // lerp: A towards B by C's alpha (emboss halves, effects::mix_premul)
 const F_ROUND8: u32 = 4194304u;  // layer result: opaque colour rounded to 8-bit levels (compose::quantize_opaque)
 const F_ROUND16: u32 = 8388608u; // layer result: opaque colour rounded to 16-bit (32768) levels
-const F_MAP_MIX: u32 = 16777216u; // lerp: A towards B by the effect map × opacity (Stroke Emboss)
+const F_MAP_MIX: u32 = 16777216u; // lerp: an inside stroke part B over the layer A by its band (C: the shape)
+const F_SHARE_MIX: u32 = 33554432u; // lerp: A towards B by (1 - c) / (2 - c), c = C's alpha (compose::passthrough_fill_share)
 
 @group(0) @binding(0) var<uniform> chunk: Chunk;
 @group(0) @binding(1) var<uniform> op: Op;
@@ -298,6 +298,16 @@ fn preserve_luminosity_8bit(f: vec3<f32>, c: vec3<f32>) -> vec3<f32> {
     }
     return o / 255.0;
 }
+// Darker / Lighter Color's luminance (psblend::pick_lum): 8-bit levels by 15-bit weights, rounded
+// to a whole level, halves up. On-grid colours sum exactly (below 2^24 in f32); a colour between
+// levels keeps its fraction.
+fn pick_lum(c: vec3<f32>) -> f32 {
+    let l = clamp(c, vec3(0.0), vec3(1.0)) * 255.0;
+    let r = round(l);
+    let w = vec3(9830.0, 19334.0, 3604.0);
+    if (all(abs(l - r) < vec3(1e-3))) { return floor((dot(r, w) + 16384.0) / 32768.0); }
+    return floor(dot(l, w / 32768.0) + 0.5);
+}
 fn sat(c: vec3<f32>) -> f32 { return max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b); }
 fn set_sat(c: vec3<f32>, s: f32) -> vec3<f32> {
     let mx = max(max(c.r, c.g), c.b);
@@ -314,8 +324,14 @@ fn blend_rgb(mode: i32, cb: vec3<f32>, cs: vec3<f32>) -> vec3<f32> {
         case 25: { return set_lum(set_sat(cb, sat(cs)), lum(cb), top); } // Saturation
         case 26: { return set_lum(cs, lum(cb), top); }                  // Color
         case 27: { return set_lum(cb, lum(cs), top); }                  // Luminosity
-        case 7: { return select(cb, cs, lum(cs) < lum(cb)); }      // DarkerColor
-        case 12: { return select(cb, cs, lum(cs) > lum(cb)); }     // LighterColor
+        case 7: { // DarkerColor
+            if (top > 1.0) { return select(cb, cs, lum(cs) < lum(cb)); }
+            return select(cb, cs, pick_lum(cs) < pick_lum(cb));
+        }
+        case 12: { // LighterColor
+            if (top > 1.0) { return select(cb, cs, lum(cs) > lum(cb)); }
+            return select(cb, cs, pick_lum(cs) > pick_lum(cb));
+        }
         default: {
             return vec3(blend_channel(mode, cb.r, cs.r), blend_channel(mode, cb.g, cs.g), blend_channel(mode, cb.b, cs.b));
         }
@@ -1103,11 +1119,19 @@ fn fs_lerp_body(in: VOut) -> vec4<f32> {
         return floor(a * op.p0.x + 0.5) / op.p0.x;
     }
     if ((op.flags & F_MAP_MIX) != 0u) {
-        // Stroke Emboss: the shaded inside stroke B over A by its band × opacity
-        // (effects::composite_with_effects, mix_premul).
-        let k = map_value(doc_px(p), 0.0) * op.opacity;
+        // An inside stroke part (effects::composite_with_effects): B, the stroke blended over the
+        // result beneath the layer, takes its band (the effect map; p2.w beyond it) of the layer
+        // A at the stroke's opacity, inside the layer's shape (C's alpha).
+        if (textureLoad(tex_c, p, 0).a <= INSIDE_EPS) { return a; }
+        let k = map_value(doc_px(p), op.p2.w);
         if (k <= 0.0) { return a; }
-        return mix_premul(a, b, k);
+        return mix_premul(a, vec4(b.rgb, b.a * op.opacity), k);
+    }
+    if ((op.flags & F_SHARE_MIX) != 0u) {
+        // A pass-through group's child below 100% Fill: its blend (A) towards it laid Normal (B)
+        // by the share of the group's isolated alpha with it (C).
+        let c = clamp(textureLoad(tex_c, p, 0).a, 0.0, 1.0);
+        return mix_premul(a, b, (1.0 - c) / (2.0 - c));
     }
     if ((op.flags & F_COVER_MIX) != 0u) {
         let k = min(textureLoad(tex_c, p, 0).a, 1.0);
@@ -1140,6 +1164,11 @@ fn fs_lerp_body(in: VOut) -> vec4<f32> {
         }
         let alpha = a.a + (b.a - a.a) * k;
         if (alpha <= 0.0) { return vec4(0.0); }
+        if (op.p4.x > 1.5) {
+            // A Lab document mixes in CIELAB, unclipped (compose::apply_blend_if).
+            let m = srgb_to_lab(a.rgb) * (a.a * (1.0 - k) / alpha) + srgb_to_lab(b.rgb) * (b.a * k / alpha);
+            return vec4(lab_to_srgb(m), alpha);
+        }
         return vec4(clamp((a.rgb * a.a + (b.rgb * b.a - a.rgb * a.a) * k) / alpha, vec3(0.0), vec3(1.0)), alpha);
     }
     let k = op.opacity * mask_value(doc_px(p));
@@ -1171,11 +1200,16 @@ fn bi_weight(e: u32, s: u32, v: f32) -> f32 {
     let b_hi = black - b_lo * 256.0;
     let w_lo = floor(white / 256.0);
     let w_hi = white - w_lo * 256.0;
-    return bi_ramp(b_lo, b_hi, v) * bi_ramp(255.0 - w_hi, 255.0 - w_lo, 255.0 - v);
+    // BlendRange::weight_at: each ramp widened by the document's step (`p4.z`), meeting by their
+    // minimum.
+    let step = op.p4.z;
+    let lo = bi_ramp(min(max(b_lo - step, 0.0), b_lo), b_hi, v);
+    let hi = bi_ramp(255.0 - max(min(w_hi + step, 255.0), w_hi), 255.0 - w_lo, 255.0 - v);
+    return min(lo, hi);
 }
 
 // The product of every range over the layer's own colour and the colour beneath it (a side
-// without content, alpha 0, doesn't count). `p4.x` marks a one-channel document.
+// without content, alpha 0, doesn't count). `p4.x`: 0 RGB, 1 one channel, 2 Lab.
 fn blend_if_weight(this_px: vec4<f32>, under: vec4<f32>) -> f32 {
     var k = 1.0;
     for (var s = 0u; s < 2u; s = s + 1u) {
@@ -1189,13 +1223,22 @@ fn blend_if_weight(this_px: vec4<f32>, under: vec4<f32>) -> f32 {
         let x = clamp(px.rgb, vec3(0.0), vec3(1.0));
         let raw = x * 255.0;
         let level = round(raw);
-        let v = select(raw, level, round(x * 32768.0) == round(level * 32768.0 / 255.0));
-        if (op.p4.x > 0.5) {
+        var v = select(raw, level, round(x * 32768.0) == round(level * 32768.0 / 255.0));
+        if (op.p4.x > 1.5) {
+            // compose::blend_if_weight on Lab: the stored L, a, b, whole levels in 8 bits.
+            let lab = srgb_to_lab(px.rgb);
+            let n = clamp(vec3(lab.x / 100.0 * 255.0, lab.y + 128.0, lab.z + 128.0), vec3(0.0), vec3(255.0));
+            v = select(n, round(n), op.p4.z == 1.0);
+        }
+        if (op.p4.x > 0.5 && op.p4.x < 1.5) {
             k = k * bi_weight(0u, s, v.r) * bi_weight(1u, s, v.r);
         } else {
-            // compose::blend_if_gray: (30 R + 59 G + 11 B) / 100, rounded half down on whole levels.
-            let sum = 30.0 * v.r + 59.0 * v.g + 11.0 * v.b;
-            let gray = select(sum / 100.0, floor((sum + 49.0) / 100.0), all(v == round(v)));
+            // compose::blend_if_gray: 9830 R + 19334 G + 3604 B on the 16-bit scale, rounded to a
+            // whole level on whole levels.
+            let wsum = 9830.0 * v.r + 19334.0 * v.g + 3604.0 * v.b;
+            let ui = vec3<u32>(round(v));
+            let whole = f32((9830u * ui.r + 19334u * ui.g + 3604u * ui.b + 16384u) >> 15u);
+            let gray = select(wsum / 32768.0, whole, all(v == round(v)));
             k = k * bi_weight(0u, s, gray) * bi_weight(1u, s, v.r) * bi_weight(2u, s, v.g) * bi_weight(3u, s, v.b);
         }
         if (k <= 0.0) {
@@ -1316,6 +1359,22 @@ fn fs_fxinit(in: VOut) -> @location(0) vec4<f32> {
         }
         case 6: { return vec4(0.0, c.a, 0.0, 0.0); }
         case 7: { return vec4(c.rgb, max(c.a, map_value(doc_px(p), 0.0))); }
+        case 8: {
+            // effects.rs, the deferred exterior effects' share (r: knocked-out drop shadows,
+            // g: outer glows): 1 − the shape, and beneath an outside stroke what it leaves. A is
+            // the effect shape, B the strokes' bands joined (alpha, `p4.x` set), C their
+            // coverage so far (`.r`, `p4.y` set).
+            let a = c.a;
+            var band = 0.0;
+            if (op.p4.x > 0.5) { band = clamp(textureLoad(tex_b, p, 0).a, 0.0, 1.0); }
+            if (a > INSIDE_EPS) {
+                let k = (1.0 - min(a, 1.0)) * (1.0 - band);
+                return vec4(k, k, 0.0, 1.0);
+            }
+            var cover = 0.0;
+            if (op.p4.y > 0.5) { cover = min(textureLoad(tex_c, p, 0).r, 1.0); }
+            return vec4(1.0 - band, 1.0 - cover, 0.0, 1.0);
+        }
         default: { return vec4(c.rgb, c.a * op.opacity); }
     }
 }
@@ -1347,7 +1406,6 @@ fn fs_fxpaint(in: VOut) -> @location(0) vec4<f32> {
     // A gradient glow keeps its place along the gradient where the layer knocks it out.
     let raw = m;
     if ((op.flags & F_KNOCKOUT) != 0u) { m = m * (1.0 - a * op.p4.w); }
-    if ((op.flags & F_STROKE_KNOCK) != 0u && !inside_shape) { m = m * (1.0 - clamp(textureLoad(tex_c, p, 0).a, 0.0, 1.0)); }
     if ((op.flags & F_GATE) != 0u && !inside_shape) { m = 0.0; }
     if ((op.flags & F_REL) != 0u) {
         if (inside_shape) { m = min(m / a, 1.0); } else { m = 0.0; }
@@ -1467,6 +1525,37 @@ fn fs_fxstrokeend_body(in: VOut) -> vec4<f32> {
     let alpha = w.a * k + acc.a;
     if (alpha <= 0.0) { return w; }
     return vec4((w.rgb * w.a * k + acc.rgb) / alpha, min(alpha, 1.0));
+}
+
+// effects.rs, deferred exterior effects: A (the result over the backdrop without them) plus
+// their change B − C (premultiplied, in the text blending space when `p4.w` ≠ 1) by the share in
+// D (`layer_tex`, channel `p4.x`: 0 shadows, 1 glows).
+@fragment
+fn fs_fxaddback(in: VOut) -> @location(0) vec4<f32> {
+    let p = local(in.pos);
+    let w = textureLoad(tex_a, p, 0);
+    let kk = textureLoad(layer_tex, p, 0);
+    let keep = select(kk.r, kk.g, op.p4.x > 0.5);
+    if (keep <= 0.0) { return w; }
+    let after = textureLoad(tex_b, p, 0);
+    let before = textureLoad(tex_c, p, 0);
+    let g = op.p4.w;
+    let gamma = g != 1.0;
+    var ea = after.rgb;
+    var eb = before.rgb;
+    var ew = w.rgb;
+    if (gamma) {
+        ea = text_enc(ea, g);
+        eb = text_enc(eb, g);
+        ew = text_enc(ew, g);
+    }
+    let d = vec4(ea * after.a - eb * before.a, after.a - before.a);
+    if (all(d == vec4(0.0))) { return w; }
+    let alpha = clamp(w.a + d.a * keep, 0.0, 1.0);
+    if (alpha <= 0.0) { return vec4(0.0); }
+    var rgb = clamp((ew * w.a + d.rgb * keep) / alpha, vec3(0.0), vec3(1.0));
+    if (gamma) { rgb = text_dec(rgb, g); }
+    return vec4(rgb, alpha);
 }
 
 fn mix_premul(a: vec4<f32>, b: vec4<f32>, k: f32) -> vec4<f32> {
@@ -1632,8 +1721,8 @@ fn fs_mbevelshade(in: VOut) -> @location(0) vec4<f32> {
     let s = textureLoad(layer_tex, p, 0).r;
     let mode = i32(op.p3.y + 0.5);
     if (mode == 1) { return mout(2.0 * bevel_gloss(p, op.p1.x) - 1.0); }
-    // effects::bevel_maps' on_bevel: the height above BEVEL_H_EPS, or (p3.x: emboss styles and
-    // outer bevels, effects::outer_reaches_past) an 8-neighbour's.
+    // effects::bevel_maps' on_bevel: the height above p3.z (effects::bevel_region_eps), or (p3.x:
+    // emboss styles and outer bevels, effects::outer_reaches_past) an 8-neighbour's.
     var hmax = ra(p);
     if (op.p3.x > 0.5) {
         for (var dy = -1; dy <= 1; dy++) {
@@ -1646,7 +1735,7 @@ fn fs_mbevelshade(in: VOut) -> @location(0) vec4<f32> {
     if (op.p1.y > 3.5) {
         region = select(0.0, 1.0, s > INSIDE_EPS);
     } else if (op.p1.y > 0.5) {
-        region = select(0.0, 1.0, s < 1.0 - INSIDE_EPS && hmax > 1e-5);
+        region = select(0.0, 1.0, s < 1.0 - INSIDE_EPS && hmax > op.p3.z);
     }
     if (mode == 2) {
         let d = textureLoad(tex_b, p, 0).r;
@@ -1699,11 +1788,25 @@ fn fs_mbeveltex(in: VOut) -> @location(0) vec4<f32> {
     return mout(textureLoad(tex_a, p, 0).r + op.p0.x * l);
 }
 
-// Stroke band from a distance map: clamp(width + 0.5 - d), p0.x = width.
+// Stroke band from a distance map (`effects::stroke_band`): clamp(width + 0.5 - d), p0.x = width,
+// p0.y = 1 for the inside part, 0 the outside one, −1 the plain band (Stroke Emboss's ring), p0.z
+// the other part's width. On a partly covered edge pixel of the shape S (`layer_tex`): with both
+// parts, the share of the pixel the band across the edge covers; one part, at most its width of
+// the part of the pixel on its side.
 @fragment
 fn fs_mstroke(in: VOut) -> @location(0) vec4<f32> {
-    let d = textureLoad(tex_a, local(in.pos), 0).r;
-    return mout(clamp(op.p0.x + 0.5 - d, 0.0, 1.0));
+    let p = local(in.pos);
+    let d = textureLoad(tex_a, p, 0).r;
+    let band = clamp(op.p0.x + 0.5 - d, 0.0, 1.0);
+    if (op.p0.y < -0.5) { return mout(band); }
+    let a = textureLoad(layer_tex, p, 0).r;
+    if (a <= INSIDE_EPS || a >= 1.0 - INSIDE_EPS) { return mout(band); }
+    let inside = op.p0.y > 0.5;
+    let in_w = select(op.p0.z, op.p0.x, inside);
+    let out_w = select(op.p0.x, op.p0.z, inside);
+    if (in_w > 0.0 && out_w > 0.0) { return mout(clamp(min(a, in_w) + min(1.0 - a, out_w), 0.0, 1.0)); }
+    let part = select(1.0 - a, a, inside);
+    return mout(min(band, op.p0.x / part));
 }
 
 // Stroke Emboss's strokes (`effects::build_maps`): p0.x = 0: max(A, B), their union; 1: A inside

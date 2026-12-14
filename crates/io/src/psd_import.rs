@@ -276,6 +276,10 @@ impl Ctx<'_> {
         let m = rec.layer_mask()?;
         let (id, rect, default, flags) = match selected_real_mask(rec) {
             Some(real) => (CHANNEL_REAL_USER_MASK, real.rect, real.background, real.flags),
+            // Flag bit 3, white everywhere: a mask rendered from other data that hides nothing.
+            // Reference counts it as no user mask (psd-tools 2layer_8ele_tblocks: its
+            // adjustment layer has none, where writing it back gave it an empty white one).
+            _ if m.flags & 8 != 0 && m.rect.is_empty() && m.default_color == 255 => return None,
             _ => {
                 rec.channel(CHANNEL_USER_MASK)?;
                 (CHANNEL_USER_MASK, m.rect, m.default_color, m.flags)

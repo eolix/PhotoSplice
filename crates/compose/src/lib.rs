@@ -775,9 +775,10 @@ pub fn effects_unmasked(layer: &Layer) -> Option<Layer> {
 
 /// Whether Blending Options › Advanced Blending changes how `layer` (with its clipping group
 /// `clipped`) composites: a knockout, clipped layers blended one by one (Blend Clipped Layers as
-/// Group off), interior effects blended as a group, Transparency Shapes Layer off on a layer with
-/// effects or in one of the special eight blend modes ([`blend_layer_into`]), or masks that hide
-/// its effects. The GPU compositor sends such documents to this CPU compositor. Layers at the
+/// Group off), interior effects blended as a group below 100 % Fill (at 100 % the GPU merges the
+/// group in the layer's mode itself: `effects::merges_after_group`), Transparency Shapes Layer
+/// off on a layer with effects or in one of the special eight blend modes ([`blend_layer_into`]),
+/// or masks that hide its effects. The GPU compositor sends such documents to this CPU compositor. Layers at the
 /// defaults never are.
 pub fn advanced_active(layer: &Layer, clipped: &[Layer]) -> bool {
     let fx = effects::has_effects(layer);
@@ -785,7 +786,7 @@ pub fn advanced_active(layer: &Layer, clipped: &[Layer]) -> bool {
     let shapeless_blend = psblend::fill_is_special(layer.blend) && !matches!(layer.content, LayerContent::Adjustment(_));
     layer.knockout != photosplice_doc::Knockout::None
         || (!layer.blend_clipped && !matches!(layer.content, LayerContent::Adjustment(_)) && clipped.iter().any(|c| c.visible))
-        || (layer.blend_interior && fx)
+        || (layer.blend_interior && fx && layer.fill_opacity < 1.0)
         || (!layer.transparency_shapes && (fx || shapeless_blend))
         || effects_unmasked(layer).is_some()
 }
@@ -1016,11 +1017,14 @@ pub fn effect_outline(layer: &Layer) -> Option<&photosplice_doc::vector::Path> {
 }
 
 /// The shape a layer's effects are built from over `rect` (row-major): its content's alpha
-/// (masks applied), completed for shapes with an [`effect_outline`] by the outline's coverage
-/// where the fill is see-through. With `l` the alpha and `f` the fill's own opacity (the largest
-/// alpha around), the shape is `l + (1 - f) × coverage`: Photoshop's own rasterization where the
-/// fill is opaque (it can differ from ours by a fraction of a pixel: psd-tools shape-fx2), the
-/// path where the fill fades out (psd-tools stroke-effects).
+/// (masks applied); for shapes with an [`effect_outline`], the outline's coverage. Reference
+/// builds a filled shape's effects from its path whatever the fill's opacity: an Outside 3 px
+/// stroke reaches past an Angle gradient's faded edge, and 1 px strokes follow the outline where
+/// the fill fades out (psd-tools stroke-effects, pixels off 2.69 → 1.50 %). Where the fill is
+/// opaque all around, the alpha is Reference's own rasterization of that path, so it stands in
+/// wherever it agrees with ours to a fraction of a pixel (psd-tools shape-fx2, whose Align Edges
+/// pentagon our coverage puts up to 7/255 off; with the alpha 1/255). The path is the one drawn,
+/// snapped to the grid under Align Edges.
 fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     let n = rect.width() as usize * rect.height() as usize;
     // Transparency Shapes Layer off: the effects take the whole layer as their shape (its masks
@@ -1033,24 +1037,45 @@ fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     };
     // Unmasked: the masks scale the shape, they aren't the fill's transparency.
     let a: Vec<f32> = layer.surface().map(|s| surface_to_buffer(s, rect).px.iter().map(|p| p[3]).collect()).unwrap_or_else(|| vec![0.0; n]);
-    let cov = photosplice_vector::path_coverage(path, rect);
+    // The fill's own paint, for its opacity (pattern fills: none, see below).
+    let (cov, fill) = match &layer.content {
+        LayerContent::Shape(sh) => {
+            let cb = (f64::from(cx.canvas.x0), f64::from(cx.canvas.y0), f64::from(cx.canvas.x1), f64::from(cx.canvas.y1));
+            let drawn = photosplice_vector::fill_path(sh);
+            let pb = drawn.control_bounds().unwrap_or(cb);
+            let fill = sh.fill.as_ref().filter(|f| !matches!(f, photosplice_doc::Fill::Pattern { .. })).map(|f| photosplice_vector::Paint::from_fill(f, pb, cb));
+            (photosplice_vector::path_coverage(&drawn, rect), fill)
+        }
+        _ => (photosplice_vector::path_coverage(path, rect), None),
+    };
     let mv = mask_vals(layer, rect, cx);
     let (w, h) = (rect.width() as usize, rect.height() as usize);
     let mut out = vec![0.0; n];
     for y in 0..h {
         for x in 0..w {
             let i = y * w + x;
-            // A pixel the outline covers is inside, whatever the fill's opacity.
-            let v = if cov[i] >= 1.0 - 1e-3 {
+            let (l, c) = (a[i], cov[i]);
+            let v = if c >= 1.0 - 1e-3 {
+                // A pixel the outline covers is inside, whatever the fill's opacity.
                 1.0
+            } else if l <= 0.0 && c <= 0.0 {
+                0.0
+            } else if let Some(p) = &fill {
+                // Reference's alpha where the fill is opaque around the pixel (not beside an
+                // Angle gradient's seam, say) and it agrees with the path; else the path.
+                let (px, py) = (f64::from(rect.x0) + x as f64 + 0.5, f64::from(rect.y0) + y as f64 + 0.5);
+                let opaque = (0..9).all(|k| p.at(px + f64::from(k % 3 - 1), py + f64::from(k / 3 - 1))[3] > 0.99);
+                if opaque && (l - c).abs() < 0.35 { l } else { c }
             } else {
+                // A pattern's opacity isn't at hand: the alpha, completed by the path as far as
+                // the fill (the largest alpha around) is see-through.
                 let mut f = 0.0f32;
                 for yy in y.saturating_sub(1)..(y + 2).min(h) {
                     for xx in x.saturating_sub(1)..(x + 2).min(w) {
-                        f = f.max(a[yy * w + xx]);
+                        f = f.max(a.get(yy * w + xx).copied().unwrap_or(0.0));
                     }
                 }
-                (a[i] + (1.0 - f.min(1.0)) * cov[i]).clamp(0.0, 1.0)
+                (l + (1.0 - f.min(1.0)) * c).clamp(0.0, 1.0)
             };
             out[i] = v * mask_k(&mv, i);
         }
@@ -1058,13 +1083,13 @@ fn effect_shape(layer: &Layer, rect: Rect, cx: &Ctx) -> Vec<f32> {
     out
 }
 
-/// The frame layer-effect gradients and linked patterns are laid out in: [`paint_bounds`], else
-/// the layer's bounds, a pixel layer's without the faint rows and columns at its anti-aliased
+/// The frame layer-effect gradients and linked patterns are laid out in: a shape layer's curves
+/// (`shape_effect_frame`), else the layer's bounds, a pixel layer's without the faint rows and columns at its anti-aliased
 /// edges ([`EFFECT_FRAME_ALPHA`]). Reference spans an aligned gradient over the pixels that are
 /// mostly covered (ag-psd gradient-mode: a 90° Perceptual overlay on a disc whose top and bottom
 /// rows are 17 % and 13 % covered runs between the rows inside them, 3.3/255 off → 1.0).
 pub fn effect_frame(layer: &Layer, canvas: Rect) -> Rect {
-    if let Some(p) = paint_bounds(layer) {
+    if let Some(p) = shape_effect_frame(layer) {
         return p;
     }
     let b = layer_bounds(layer, canvas);
@@ -1120,16 +1145,28 @@ fn trim_faint_edges(s: &Surface, b: Rect) -> Rect {
 /// pixel or two, and a faint layer then costs four short scans rather than a full one.
 const MAX_FAINT_TRIM: usize = 2;
 
-/// The frame layer-effect gradients and linked patterns are laid out in, when it isn't the
-/// layer's pixel bounds: a shape layer's path bounds, truncated to whole pixels. Its rendered
-/// pixels can extend past the path (transparent anti-aliasing margin), which Photoshop ignores:
-/// psd-tools shape-fx2's 45° overlay spans the 0.92–29.61 path as 0–29 (29 px, centred at 14.5),
-/// not the 32 px of pixels.
+/// A shape layer's path control bounds, truncated to whole pixels: where its effects reach
+/// beyond its pixels (an outline whose fill is transparent).
 pub fn paint_bounds(layer: &Layer) -> Option<Rect> {
     let LayerContent::Shape(sh) = &layer.content else { return None };
     let (x0, y0, x1, y1) = sh.path.control_bounds()?;
     let r = Rect::new(x0.floor() as i32, y0.floor() as i32, x1.floor() as i32, y1.floor() as i32);
     (!r.is_empty()).then_some(r)
+}
+
+/// The frame a shape layer's effect gradients and linked patterns are laid out in: the extent of
+/// its curves (not its control points: their handles can reach well past the curve), each edge
+/// truncated to whole pixels, whether or not Align Edges is on. Path coordinates are 16.16 fixed
+/// point in the file, so one stored as 82.9999924 is 83. Reference kit shape-frames: a
+/// curve's handles 1 px past it don't widen the frame; a rectangle at x 20.6–60.6 spans 20–60
+/// with or without Align Edges (whose aligned path is 21–61). psd-tools shape-fx2's −45°
+/// overlay spans the 0.92–29.61 path as 0–29, not the 1–30 of its pixels.
+fn shape_effect_frame(layer: &Layer) -> Option<Rect> {
+    let LayerContent::Shape(sh) = &layer.content else { return None };
+    let (x0, y0, x1, y1) = photosplice_vector::align::tight_bounds(&sh.path)?;
+    let px = |v: f64| ((v * 65536.0).round() / 65536.0).floor() as i32;
+    let r = Rect::new(px(x0), px(y0), px(x1), px(y1));
+    (!r.is_empty()).then_some(r).or_else(|| paint_bounds(layer))
 }
 
 /// The bounding box of a shape layer's vector content: its path control bounds plus stroke width
@@ -1234,16 +1271,16 @@ pub fn layer_shape(doc: &Document, layer: &Layer, rect: Rect) -> Vec<f32> {
     effect_shape(layer, rect, &cx)
 }
 
-/// The frame a gradient stroke `st` of `layer` is laid out in (`effects::FxMaps::stroke_frame`),
-/// from the layer's cached effect maps; `None` when `st` isn't a gradient stroke of the layer.
-/// For the GPU compositor.
+/// The frame a gradient stroke `st` of `layer` is laid out in (`effects::FxMaps::stroke_frame`:
+/// aligned with the layer or not, resolved), from the layer's cached effect maps; `None` when
+/// `st` isn't a gradient stroke of the layer. For the GPU compositor.
 pub fn stroke_frame(doc: &Document, layer: &Layer, st: &photosplice_doc::StrokeFx) -> Option<Rect> {
     if !matches!(st.paint, photosplice_doc::FxPaint::Gradient(_)) || !effects::has_effects(layer) {
         return None;
     }
     let patterns = pattern::PreparedPatterns::new(&doc.patterns, pattern::PREPARED_PATTERN_BYTES).in_mode(doc.pixel_format().mode);
     let cx = Ctx::for_doc(doc, &patterns);
-    effect_maps_in(layer, doc.bounds(), &cx).stroke_frame(st)
+    effect_maps_in(layer, doc.bounds(), &cx).stroke_frame(st, doc.bounds())
 }
 
 pub fn surface_to_buffer(s: &Surface, rect: Rect) -> Buffer {
@@ -1523,43 +1560,81 @@ pub fn occludes_below(layer: &Layer, mode: photosplice_color::ColorMode) -> bool
         && !blend_if_active(layer, mode)
 }
 
-/// Whether Blending Options › Blend If changes how `layer` composites in a `mode` document.
-/// RGB documents test Gray and R, G, B; grayscale (and duotone) documents their one channel.
-/// Other modes composite in display RGB, where ranges over their own channels have no exact
-/// equivalent, so (like channel restrictions) the setting round-trips but isn't applied there.
+/// Whether Blending Options › Blend If changes how `layer` composites in a `mode` document on
+/// this (screen colour) compositor. RGB documents test Gray and R, G, B; Lab documents their
+/// stored L, a, b; grayscale (and duotone) documents their one channel. CMYK documents apply it
+/// on their inks (`cmyk`); other modes keep the setting without applying it.
 pub fn blend_if_active(layer: &Layer, mode: photosplice_color::ColorMode) -> bool {
     use photosplice_color::ColorMode as M;
-    matches!(mode, M::Rgb | M::Grayscale | M::Duotone) && !layer.blend_if.is_default()
+    matches!(mode, M::Rgb | M::Lab | M::Grayscale | M::Duotone) && !layer.blend_if.is_default()
 }
 
 /// How much of a pixel shows through `layer`'s Blend If ranges, given the layer's own colour
 /// (`this`, `None` where the layer has no content of its own there) and the colour beneath it
-/// (`under`, `None` where nothing is beneath). Every range multiplies in.
-fn blend_if_weight(layer: &Layer, mode: photosplice_color::ColorMode, this: Option<[f32; 4]>, under: Option<[f32; 4]>) -> f32 {
+/// (`under`, `None` where nothing is beneath), as screen colour ([`blend_if_weight_levels`]).
+fn blend_if_weight(layer: &Layer, cx: &Ctx, this: Option<[f32; 4]>, under: Option<[f32; 4]>) -> f32 {
+    let levels = |p: [f32; 4]| -> [f32; 4] {
+        if cx.mode == photosplice_color::ColorMode::Lab {
+            // The stored L, a, b; an 8-bit document holds whole levels.
+            let n = adjust::lab_norm([p[0], p[1], p[2]]);
+            let v = n.map(|x| (x * 255.0).clamp(0.0, 255.0));
+            let v = if cx.depth == photosplice_color::SampleType::U8 { v.map(f32::round) } else { v };
+            [v[0], v[1], v[2], 0.0]
+        } else {
+            [blend_if_level(p[0]), blend_if_level(p[1]), blend_if_level(p[2]), 0.0]
+        }
+    };
+    blend_if_weight_levels(&layer.blend_if, cx.mode, blend_if_step(cx.depth), this.map(levels), under.map(levels))
+}
+
+/// Blend If's weight from the channel levels (0..=255, as the document stores them) of the
+/// layer's own colour and of the colour beneath it. Every range multiplies in, each widened by
+/// the document's value `step` ([`blend_if_step`]). RGB and Lab test Gray ([`blend_if_gray`] of
+/// their three channels: Reference weighs L, a, b as R, G, B) and each channel; CMYK tests Gray
+/// ([`blend_if_cmyk_gray`]) and C, M, Y, K, all on stored values (255 = no ink); one-channel
+/// modes their channel.
+pub(crate) fn blend_if_weight_levels(bi: &photosplice_doc::BlendIf, mode: photosplice_color::ColorMode, step: f32, this: Option<[f32; 4]>, under: Option<[f32; 4]>) -> f32 {
     use photosplice_color::ColorMode as M;
-    let bi = &layer.blend_if;
     let mut k = 1.0;
     for (side, px) in [this, under].into_iter().enumerate() {
-        let Some(p) = px else { continue };
-        let v = |c: usize| blend_if_level(p[c]);
-        match mode {
-            // Gray, then R, G, B.
-            M::Rgb => {
-                let gray = blend_if_gray(v(0), v(1), v(2));
-                k *= bi.get(0)[side].weight(gray);
-                for c in 0..3 {
-                    k *= bi.get(c + 1)[side].weight(v(c));
-                }
+        let Some(v) = px else { continue };
+        let channels = match mode {
+            M::Rgb | M::Lab => {
+                k *= bi.get(0)[side].weight_at(blend_if_gray(v[0], v[1], v[2]), step);
+                3
+            }
+            M::Cmyk => {
+                k *= bi.get(0)[side].weight_at(blend_if_cmyk_gray(v), step);
+                4
             }
             // One channel: the PSD spec marks the composite-gray entry irrelevant here, so the
             // channel's own entry carries the setting; both are honoured.
-            _ => k *= bi.get(0)[side].weight(v(0)) * bi.get(1)[side].weight(v(0)),
+            _ => {
+                k *= bi.get(0)[side].weight_at(v[0], step);
+                1
+            }
+        };
+        for (c, x) in v.iter().take(channels).enumerate() {
+            k *= bi.get(c + 1)[side].weight_at(*x, step);
         }
         if k <= 0.0 {
             return 0.0;
         }
     }
     k
+}
+
+/// The document's smallest value step on Blend If's 0..=255 scale ([`BlendRange::weight_at`]):
+/// a level for 8-bit, Reference's 16-bit step (1/32768) for 16-bit, none for 32-bit.
+///
+/// [`BlendRange::weight_at`]: photosplice_doc::BlendRange::weight_at
+pub fn blend_if_step(depth: photosplice_color::SampleType) -> f32 {
+    use photosplice_color::SampleType as S;
+    match depth {
+        S::U8 => 1.0,
+        S::U16 => 255.0 / 32768.0,
+        _ => 0.0,
+    }
 }
 
 /// A channel value on Blend If's 0..=255 scale. Reference compares Blend If at its 16-bit
@@ -1569,21 +1644,34 @@ fn blend_if_weight(layer: &Layer, mode: photosplice_color::ColorMode, this: Opti
 /// 127.996 it didn't). Every 8-bit level is on its own step, which also absorbs compositing's few
 /// millionths of drift (a level-20 backdrop at partial alpha reads 19.999998). The GPU compositor
 /// (`compose.wgsl` `blend_if_weight`) snaps alike.
-fn blend_if_level(x: f32) -> f32 {
+pub(crate) fn blend_if_level(x: f32) -> f32 {
     let x = x.clamp(0.0, 1.0);
     let v = x * 255.0;
     let level = v.round();
     if (x * 32768.0).round() == (level * 32768.0 / 255.0).round() { level } else { v }
 }
 
-/// Blend If's Gray from channel levels: Reference's (30 R + 59 G + 11 B) / 100, rounded half down
-/// on 8-bit levels. Measured: pure red passes a black point at 20 from 66 (19.8) but not 65
-/// (19.5), pure blue at 28 from 251 (27.61) but not 250 (27.5); (123, 126, 151) is 128 (127.85)
-/// and (120, 129, 149) is 128 (128.5), where Rec. 601 luma gave 127.95 and 128.59. Levels between
-/// whole ones (deeper documents) keep the unrounded weighting.
+/// Blend If's Gray from channel levels: Reference's 30 % R + 59 % G + 11 % B on its 16-bit
+/// scale, weights 9830 + 19334 + 3604 = 32768, rounded to a whole level. Measured on 389 803
+/// colours against hard thresholds (no misses): ties at half a level go by the weights' rounding,
+/// up when 11 G > 5 R + 6 B ((216, 230, 0) is 201, (120, 129, 149) 128), and pure red passes a
+/// black point at 20 from 66, pure blue at 28 from 251. Levels between whole ones (deeper
+/// documents) keep the unrounded weighting.
 fn blend_if_gray(r: f32, g: f32, b: f32) -> f32 {
-    let sum = 30.0 * r + 59.0 * g + 11.0 * b;
-    if [r, g, b].iter().all(|c| c.fract() == 0.0) { ((sum + 49.0) / 100.0).floor() } else { sum / 100.0 }
+    if [r, g, b].iter().all(|c| c.fract() == 0.0) {
+        let sum = 9830 * r as u32 + 19334 * g as u32 + 3604 * b as u32;
+        ((sum + 16384) >> 15) as f32
+    } else {
+        (9830.0 * r + 19334.0 * g + 3604.0 * b) / 32768.0
+    }
+}
+
+/// Blend If's Gray in a CMYK document from stored levels (255 = no ink): the Gray of C, M, Y
+/// ([`blend_if_gray`]) scaled by K, rounded to a level. Measured on 327 680 colours against hard
+/// thresholds, no misses (K alone gives its stored value; cyan alone 255 − 0.3 C).
+fn blend_if_cmyk_gray(v: [f32; 4]) -> f32 {
+    let g = blend_if_gray(v[0], v[1], v[2]);
+    if v.iter().all(|c| c.fract() == 0.0) { ((g * v[3] + 127.0) / 255.0).floor() } else { g * v[3] / 255.0 }
 }
 
 /// Apply `layer`'s Blend If to a finished composite: `out` (the backdrop with the layer drawn)
@@ -1602,22 +1690,29 @@ fn apply_blend_if(layer: &Layer, before: &Buffer, out: &mut Buffer, cx: &Ctx) {
     } else {
         render_content(layer, out.rect, cx)
     };
+    let lab = cx.mode == photosplice_color::ColorMode::Lab;
     for (i, (p, b)) in out.px.iter_mut().zip(&before.px).enumerate() {
         let this = match &own {
             Some(o) => Some(o.px[i]).filter(|q| q[3] > 0.0),
             None => Some(*p),
         };
         let under = Some(*b).filter(|q| q[3] > 0.0);
-        let k = blend_if_weight(layer, cx.mode, this, under);
+        let k = blend_if_weight(layer, cx, this, under);
         if k >= 1.0 {
             continue;
         }
         let a = b[3] + (p[3] - b[3]) * k;
-        *p = if a > 0.0 {
+        *p = if a <= 0.0 {
+            [0.0; 4]
+        } else if lab {
+            // A Lab document mixes in CIELAB and keeps colours outside sRGB, as its Normal blending.
+            let (wa, wb) = (b[3] * (1.0 - k) / a, p[3] * k / a);
+            let (lb, lp) = (photosplice_color::convert::srgb_to_lab([b[0], b[1], b[2]]), photosplice_color::convert::srgb_to_lab([p[0], p[1], p[2]]));
+            let r = photosplice_color::convert::lab_to_srgb_unclamped(std::array::from_fn(|c| lb[c] * wa + lp[c] * wb));
+            [r[0], r[1], r[2], a]
+        } else {
             let c = |c: usize| ((b[c] * b[3] + (p[c] * p[3] - b[c] * b[3]) * k) / a).clamp(0.0, 1.0);
             [c(0), c(1), c(2), a]
-        } else {
-            [0.0; 4]
         };
     }
 }
@@ -1633,6 +1728,42 @@ pub fn adjustment_fill(layer: &Layer) -> (f32, f32) {
     } else {
         (layer.opacity * layer.fill_opacity, 1.0)
     }
+}
+
+/// A pass-through group below 100% Fill holding only plain blended layers. Reference composites
+/// such a group neither isolated nor straight through: each child takes its blend over the
+/// running result, mixed with the child laid Normal there by [`passthrough_fill_share`], and the
+/// group's opacity × fill then lerps the result over the original backdrop (kits 61 and 62:
+/// single children exact in every mode, fill, child fill and group opacity; two children within
+/// 4 levels). Groups with adjustments, nested groups, clipping, effects or advanced blending
+/// inside or on the group keep the isolated rendering (psd-tools passthrough_fill_adjustment,
+/// knockout-deep-passthrough).
+pub fn passthrough_fill_mixes(layer: &Layer, clipped: &[Layer], mode: photosplice_color::ColorMode) -> bool {
+    let LayerContent::Group(g) = &layer.content else { return false };
+    layer.blend == BlendMode::PassThrough
+        && layer.fill_opacity < 1.0
+        && g.artboard.is_none()
+        && !effects::has_effects(layer)
+        && !blend_if_active(layer, mode)
+        && !advanced_active(layer, clipped)
+        && !clipped.iter().any(|c| c.visible)
+        && g.children.iter().filter(|c| c.visible).all(|c| {
+            !c.clipped && !advanced_active(c, &[]) && !effects::has_effects(c) && !matches!(c.content, LayerContent::Group(_) | LayerContent::Adjustment(_))
+        })
+}
+
+/// The modes whose child in a [`passthrough_fill_mixes`] group takes its blend alone: the
+/// special eight ([`psblend::fill_is_special`]) and Dissolve.
+pub fn passthrough_fill_plain(mode: BlendMode) -> bool {
+    psblend::fill_is_special(mode) || mode == BlendMode::Dissolve
+}
+
+/// How much of a child laid Normal joins its blend in a [`passthrough_fill_mixes`] group, given
+/// the group's isolated alpha with that child: (1 − a) / (2 − a), whatever the Fill (Reference: a
+/// lone Multiply child at alpha a gives this share at Fill 25, 47 and 75%).
+pub fn passthrough_fill_share(iso_alpha: f32) -> f32 {
+    let a = iso_alpha.clamp(0.0, 1.0);
+    (1.0 - a) / (2.0 - a)
 }
 
 /// Composite `layer` (plus its clipping group) onto `backdrop`, honouring its channel restrictions
@@ -1698,9 +1829,55 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
     }
     let opacity = layer.opacity * layer.fill_opacity;
 
+    if let LayerContent::Group(g) = &layer.content
+        && passthrough_fill_mixes(layer, clipped, cx.mode)
+    {
+        let before = backdrop.clone();
+        let mut m = backdrop.clone();
+        let mut iso_a = vec![0.0f32; m.px.len()];
+        for c in g.children.iter().filter(|c| c.visible) {
+            let mut p = m.clone();
+            composite_layer(c, &[], &mut p, cx);
+            // The child alone: its content with its masks, at its opacity × fill.
+            let mut alone = render_content(c, rect, cx).unwrap_or_else(|| Buffer::transparent(rect));
+            for p in &mut alone.px {
+                p[3] *= c.opacity * c.fill_opacity;
+            }
+            let shares = !passthrough_fill_plain(c.blend);
+            for (((mp, pp), sp), ia) in m.px.iter_mut().zip(&p.px).zip(&alone.px).zip(iso_a.iter_mut()) {
+                *ia = *ia + sp[3] - *ia * sp[3];
+                let w = if shares { passthrough_fill_share(*ia) } else { 0.0 };
+                // The child laid Normal over the running result, premultiplied.
+                let n = [0, 1, 2].map(|k| sp[k] * sp[3] + mp[k] * mp[3] * (1.0 - sp[3]));
+                let na = sp[3] + mp[3] * (1.0 - sp[3]);
+                let a = pp[3] * (1.0 - w) + na * w;
+                *mp = if a > 0.0 {
+                    let c = |k: usize| (pp[k] * pp[3] * (1.0 - w) + n[k] * w) / a;
+                    [c(0), c(1), c(2), a]
+                } else {
+                    [0.0; 4]
+                };
+            }
+        }
+        let mv = mask_vals(layer, rect, cx);
+        for (i, (p, (a, b))) in backdrop.px.iter_mut().zip(before.px.iter().zip(&m.px)).enumerate() {
+            let k = opacity * mask_k(&mv, i);
+            let (wa, wb) = (a[3] * (1.0 - k), b[3] * k);
+            let alpha = wa + wb;
+            *p = if alpha > 0.0 {
+                let c = |c: usize| (a[c] * wa + b[c] * wb) / alpha;
+                [c(0), c(1), c(2), alpha]
+            } else {
+                [0.0; 4]
+            };
+        }
+        return;
+    }
+
     // Pass-through groups composite their children straight into the backdrop. Below 100% fill
-    // Photoshop renders the group isolated, like Normal (psd-tools passthrough_fill_*: an
-    // adjustment inside no longer reaches the layers beneath).
+    // one not mixed above (passthrough_fill_mixes) renders isolated, like Normal, as Reference
+    // does: an adjustment inside no longer reaches the layers beneath (psd-tools
+    // passthrough_fill_adjustment).
     // A group with Blend If renders isolated too: an adjustment inside it no longer changes the
     // layers beneath (Reference: (64, 128, 192) under such a group holding an Invert, with Red ›
     // Underlying Layer white at 110, stays (64, 128, 192)).
@@ -1899,6 +2076,21 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
     if layer.knockout != photosplice_doc::Knockout::None
         && let Some(kb) = knockout::backdrop(layer.knockout, rect)
     {
+        if !separate {
+            // The content in full (its colour where it has any alpha) at its fill over what it
+            // knocks out to, coming in by its alpha × opacity once: Reference keeps an
+            // anti-aliased edge over a layer it knocks out opaque (psd-tools
+            // knockout-isolated-groups: a 55 % edge pixel of a grey ellipse over another stays
+            // grey; replacing by the alpha, then laying the content at that alpha again, let
+            // 30 % of the layer beneath the group through).
+            let full = Buffer { rect, px: content.px.iter().map(|p| [p[0], p[1], p[2], if p[3] > 0.0 { 1.0 } else { 0.0 }]).collect() };
+            let mut x = kb;
+            blend_into_fill(&mut x, &full, layer.blend, 1.0, layer.fill_opacity, text_gamma(layer));
+            for ((b, c), k) in backdrop.px.iter_mut().zip(&content.px).zip(&x.px) {
+                *b = knockout::mix(*b, *k, c[3] * layer.opacity);
+            }
+            return;
+        }
         for ((b, c), k) in backdrop.px.iter_mut().zip(&content.px).zip(&kb.px) {
             *b = knockout::mix(*b, *k, c[3] * layer.opacity);
         }
@@ -1913,8 +2105,20 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
             clip_into(&clip, &mut group, &shape, 1.0, cx);
             blend_into(backdrop, &group, layer.blend, layer.opacity);
         } else {
-            blend_into_g(backdrop, &content, layer.blend, opacity, text_gamma(layer));
-            clip_into(&clip, backdrop, &shape, layer.opacity, cx);
+            // Blend Clipped Layers as Group off: inside the shape the base blends at full
+            // strength (at its fill), each clipped layer over it in its own mode, and the result
+            // comes in by the base's alpha × opacity (Reference kit 31 clip-nogroup: an Overlay
+            // layer clipped to a 50 %-alpha Multiply base is (94, 114, 62); fading each layer by
+            // the alpha on its own gave (99, 133, 47)).
+            let mut full = backdrop.clone();
+            let opaque = Buffer { rect, px: content.px.iter().map(|p| [p[0], p[1], p[2], if p[3] > 0.0 { 1.0 } else { 0.0 }]).collect() };
+            blend_into_g(&mut full, &opaque, layer.blend, layer.fill_opacity, text_gamma(layer));
+            for c in &clip {
+                composite_layer(c, &[], &mut full, cx);
+            }
+            for ((b, f), s) in backdrop.px.iter_mut().zip(&full.px).zip(&shape) {
+                *b = knockout::mix(*b, *f, s * layer.opacity);
+            }
         }
         return;
     }
@@ -1935,9 +2139,18 @@ fn clip_into(clipped: &[&Layer], buf: &mut Buffer, shape: &[f32], k: f32, cx: &C
 }
 
 /// The coverage-mixing gamma of a layer: the text blending gamma
-/// ([`psblend::set_text_gamma`], Photoshop's default 1.45) for type layers, else 1.
+/// ([`psblend::set_text_gamma`], Reference's default 1.45) for type layers, else 1. Type
+/// anti-aliased the Windows way (grey or LCD) mixes plainly: Reference kit aa-modes (one type
+/// layer set to every mode by Reference itself) matches its own composite exactly with the gamma
+/// in the five other modes, and in Windows mode only without it (921 pixels off with it);
+/// Windows LCD's stored pixels composite plainly too where Reference can't draw the font again
+/// (psd-tools masks.psd: 30 pixels off against 2879 with the gamma).
 pub fn text_gamma(layer: &Layer) -> f32 {
-    if matches!(layer.content, LayerContent::Text(_)) { psblend::text_gamma() } else { 1.0 }
+    use photosplice_doc::text::AntiAlias;
+    match &layer.content {
+        LayerContent::Text(t) if !matches!(t.antialias, AntiAlias::Windows | AntiAlias::WindowsLcd) => psblend::text_gamma(),
+        _ => 1.0,
+    }
 }
 
 /// A stroked shape layer with visible clipped layers: Photoshop draws the shape's vector stroke
@@ -2460,6 +2673,8 @@ fn blend_into_g(backdrop: &mut Buffer, src: &Buffer, mode: BlendMode, opacity: f
     }
 }
 
+#[cfg(test)]
+mod advanced_tests;
 #[cfg(test)]
 mod blending_tests;
 #[cfg(test)]

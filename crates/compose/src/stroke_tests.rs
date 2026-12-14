@@ -190,14 +190,14 @@ fn gradient_stroke_spans_the_strokes_extent() {
     let g = Gradient { stops: vec![(0.0, Color::BLACK), (1.0, Color::WHITE)], angle: 90.0, ..Gradient::default() };
     l.effects.items = vec![stroke(4.0, StrokePosition::Outside, FxPaint::Gradient(g))];
     d.layers.push(l);
-    // The frame is the square grown by 3 px (7..33), laid out like every linear gradient
+    // The frame is the square grown by the stroke's 4 px (6..34), laid out like every linear gradient
     // (fill_layout::gradient_layout); the layer's own bounds would give other values.
     let t_in = |frame: Rect, x: i32, y: i32| {
         let (a, s, o) = crate::fill_layout::gradient_layout(GradientStyle::Linear, 90.0, 1.0, (0.0, 0.0), frame);
         effects::gradient_t(GradientStyle::Linear, a, s, false, o, frame, x as f32 + 0.5, y as f32 + 0.5)
     };
-    let (stroke_frame, layer_frame) = (Rect::new(7, 7, 33, 33), Rect::new(10, 10, 30, 30));
-    for y in [7, 9, 31, 32] {
+    let (stroke_frame, layer_frame) = (Rect::new(6, 6, 34, 34), Rect::new(10, 10, 30, 30));
+    for y in [6, 9, 31, 33] {
         let p = px(&d, 20, y);
         assert!((p[0] - t_in(stroke_frame, 20, y)).abs() <= 0.01, "row {y}: {p:?}");
     }
@@ -313,4 +313,173 @@ fn outside_stroke_on_partial_fill_raster_layer_keeps_interior_free_of_stroke() {
     assert!(close4(center, [1.0, 0.0, 0.0, 0.5]), "interior must be 50% red: {center:?}");
     let stroke_pixel = px(&d, 13, 20);
     assert!(close4(stroke_pixel, [0.0, 0.0, 1.0, 1.0]), "outside stroke must be blue: {stroke_pixel:?}");
+}
+
+/// A gradient stroke's frame grows past the layer by the stroke's outside width (rounded up), at
+/// least a pixel, whatever the gradient's style, and a stroke not aligned with the layer grows the
+/// canvas alike (Reference kits radial-strokes and stroke-frames: a 40 × 19 rectangle's 12 px
+/// Outside stroke spans 64 px, its 9 px Inside stroke 42, a Center 3 one 44; on a 160 × 120
+/// canvas 184 and 162).
+#[test]
+fn gradient_stroke_frames_grow_by_the_outside_width() {
+    let mut d = Document::with_background("s", Size::new(160, 120), ColorMode::Rgb, SampleType::U8, Color::WHITE);
+    let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+    l.surface_mut().unwrap().fill_rect(Rect::new(60, 50, 100, 69), &[0.5, 0.5, 0.5, 1.0]);
+    for (st, want) in [
+        (gradient_stroke(GradientStyle::Radial, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
+        (gradient_stroke(GradientStyle::Radial, true, StrokePosition::Inside, 9.0), Rect::new(59, 49, 101, 70)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Outside, 12.0), Rect::new(48, 38, 112, 81)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Inside, 4.0), Rect::new(59, 49, 101, 70)),
+        (gradient_stroke(GradientStyle::Linear, true, StrokePosition::Center, 3.0), Rect::new(58, 48, 102, 71)),
+        (gradient_stroke(GradientStyle::Radial, false, StrokePosition::Outside, 12.0), Rect::new(-12, -12, 172, 132)),
+        (gradient_stroke(GradientStyle::Linear, false, StrokePosition::Outside, 4.0), Rect::new(-4, -4, 164, 124)),
+    ] {
+        l.effects.items = vec![Effect::Stroke(st.clone())];
+        d.layers = vec![l.clone()];
+        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "{st:?}");
+    }
+}
+
+/// A black → white stroke `style` gradient at 0°, `align`ed with the layer or not.
+fn gradient_stroke(style: GradientStyle, align: bool, position: StrokePosition, size: f32) -> StrokeFx {
+    let gradient = Gradient {
+        stops: vec![(0.0, Color::BLACK), (1.0, Color::WHITE)],
+        opacity_stops: vec![],
+        style,
+        angle: 0.0,
+        scale: 1.0,
+        reverse: false,
+        align,
+        offset: (0.0, 0.0),
+        color_stops: 0,
+        source: None,
+    };
+    StrokeFx { common: FxCommon::new(BlendMode::Normal, 1.0), size, position, paint: FxPaint::Gradient(gradient) }
+}
+
+/// A gradient stroke's frame counts the shape's edge pixels covered by more than half as the
+/// shape, those covered by less a pixel short of it (Reference kit stroke-frames: around a
+/// 40 × 19 rectangle a 1 px ring of 45 % alpha leaves an Outside 4 stroke's frame 48 px wide, one
+/// of 55 % widens it to 50; a 30 % spike above the rectangle leaves its top where it was, an
+/// opaque one raises it a pixel).
+#[test]
+fn gradient_stroke_frames_follow_the_half_covered_edge() {
+    let mut d = Document::with_background("s", Size::new(160, 120), ColorMode::Rgb, SampleType::U8, Color::WHITE);
+    let st = gradient_stroke(GradientStyle::Linear, true, StrokePosition::Outside, 4.0);
+    for (ring, spike, want) in [
+        (0.45, 0.0, Rect::new(56, 46, 104, 73)),
+        (0.55, 0.0, Rect::new(55, 45, 105, 74)),
+        (0.0, 0.3, Rect::new(56, 46, 104, 73)),
+        (0.0, 1.0, Rect::new(56, 45, 104, 73)),
+    ] {
+        let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+        let s = l.surface_mut().unwrap();
+        if ring > 0.0 {
+            s.fill_rect(Rect::new(59, 49, 101, 70), &[0.5, 0.5, 0.5, ring]);
+        }
+        s.fill_rect(Rect::new(60, 50, 100, 69), &[0.5, 0.5, 0.5, 1.0]);
+        if spike > 0.0 {
+            s.fill_rect(Rect::new(80, 49, 81, 50), &[0.5, 0.5, 0.5, spike]);
+        }
+        l.effects.items = vec![Effect::Stroke(st.clone())];
+        d.layers = vec![l];
+        assert_eq!(crate::stroke_frame(&d, &d.layers[0], &st), Some(want), "ring {ring} spike {spike}");
+    }
+}
+
+/// On a partly covered edge pixel a Center stroke is one band laid over the pixel: a 1 px one
+/// covers `1 − |a − ½|` of it and the layer shows through the rest, where an Inside or Outside
+/// stroke fills its side of the edge (Reference kit soft-strokes: red over blue, green strokes).
+#[test]
+fn thin_center_strokes_lie_over_soft_edge_pixels() {
+    let render_edge = |a: f32, position: StrokePosition| {
+        let mut d = Document::with_background("t", Size::new(40, 30), ColorMode::Rgb, SampleType::U8, Color::rgb(0.0, 0.0, 1.0));
+        let mut l = Layer::raster("soft", PixelFormat::RGBA8);
+        let s = l.surface_mut().unwrap();
+        s.fill_rect(Rect::new(10, 5, 30, 25), &[1.0, 0.0, 0.0, 1.0]);
+        s.fill_rect(Rect::new(9, 5, 10, 25), &[1.0, 0.0, 0.0, a]);
+        l.effects.items = vec![stroke(1.0, position, FxPaint::Color(Color::rgb(0.0, 1.0, 0.0)))];
+        d.layers.push(l);
+        px(&d, 9, 15)
+    };
+    for (a, want) in [(0.15, [13.0, 166.0, 76.0]), (0.35, [13.0, 217.0, 25.0]), (0.55, [7.0, 243.0, 5.0]), (0.85, [76.0, 166.0, 13.0])] {
+        let p = render_edge(a, StrokePosition::Center);
+        let want = [want[0] / 255.0, want[1] / 255.0, want[2] / 255.0, 1.0];
+        assert!(close4(p, want), "alpha {a}: {p:?} want {want:?}");
+    }
+    // Inside: the stroke over the layer's share; Outside: beneath it, filling the rest.
+    let p = render_edge(0.15, StrokePosition::Inside);
+    assert!(close4(p, [0.0, 38.0 / 255.0, 217.0 / 255.0, 1.0]), "{p:?}");
+    let p = render_edge(0.15, StrokePosition::Outside);
+    assert!(close4(p, [38.0 / 255.0, 217.0 / 255.0, 0.0, 1.0]), "{p:?}");
+}
+
+/// A filled shape's effects take its path, whatever the fill's opacity; where the fill is opaque
+/// the layer's own pixels (Reference's rasterization of that path, a fraction of a pixel from
+/// ours) stand in for it, and under Align Edges the path is the one drawn (psd-tools
+/// stroke-effects and shape-fx2).
+#[test]
+fn effect_shape_follows_the_path_and_an_opaque_fills_own_pixels() {
+    let d = doc(40, 40);
+    let raster_of = |sh: &ShapeLayer, x1: f64| {
+        let mut r = sh.clone();
+        r.path = Path::new(vec![Subpath::polygon(&[(10.0, 10.0), (x1, 10.0), (x1, 30.0), (10.0, 30.0)])]);
+        photosplice_vector::render_shape(&r, PixelFormat::RGBA8, Rect::new(0, 0, 40, 40))
+    };
+    let at = |l: &Layer, x: i32| crate::layer_shape(&d, l, Rect::from_xywh(x, 20, 1, 1))[0];
+    // The path ends half-way across column 30; the stored pixels a fifth of the way.
+    let mut half_red = Color::rgb(1.0, 0.0, 0.0);
+    half_red.alpha = 0.5;
+    for (fill, want) in [(Fill::Solid(Color::rgb(1.0, 0.0, 0.0)), 0.3), (Fill::Solid(half_red), 0.5)] {
+        let l = shape(10.0, 30.5, fill, None);
+        let LayerContent::Shape(mut sh) = l.content.clone() else { panic!("a shape") };
+        sh.cache = Some(raster_of(&sh, 30.3));
+        let l = Layer::new("shape", LayerContent::Shape(sh));
+        assert!((at(&l, 30) - want).abs() < 0.01, "{}: {}", want, at(&l, 30));
+        assert!((at(&l, 20) - 1.0).abs() < 1e-6);
+    }
+    // Align Edges: the drawn path's coverage, not the stored one's.
+    let l = shape(10.3, 30.3, Fill::Solid(half_red), None);
+    let LayerContent::Shape(mut sh) = l.content.clone() else { panic!("a shape") };
+    sh.align_edges = true;
+    let drawn = photosplice_vector::path_coverage(&photosplice_vector::fill_path(&sh), Rect::from_xywh(10, 20, 1, 1))[0];
+    let raw = photosplice_vector::path_coverage(&sh.path, Rect::from_xywh(10, 20, 1, 1))[0];
+    assert!((drawn - raw).abs() > 0.1, "drawn {drawn} raw {raw}");
+    let l = Layer::new("shape", LayerContent::Shape(sh));
+    assert!((at(&l, 10) - drawn).abs() < 1e-4, "{} want {drawn}", at(&l, 10));
+}
+
+/// A stroke below 100 % or in another mode blends onto what lies beneath the layer, taking the
+/// layer's place where it lies, whatever the layer's fill, mode, overlay or lower strokes
+/// (Reference kit stroke-knockout: an orange layer on a (0.2, 0.6, 1) backdrop).
+#[test]
+fn inside_strokes_blend_onto_the_backdrop_not_the_layer() {
+    let render_with = |fill: f32, blend: BlendMode, fx: Vec<Effect>| {
+        let mut d = Document::with_background("t", Size::new(40, 40), ColorMode::Rgb, SampleType::U8, Color::rgb(0.2, 0.6, 1.0));
+        let mut l = Layer::raster("rect", PixelFormat::RGBA8);
+        l.surface_mut().unwrap().fill_rect(Rect::new(10, 10, 30, 30), &[1.0, 0.5, 0.0, 1.0]);
+        l.fill_opacity = fill;
+        l.blend = blend;
+        l.effects.items = fx;
+        d.layers.push(l);
+        px(&d, 20, 10)
+    };
+    let st = |blend, opacity, size, color| {
+        Effect::Stroke(StrokeFx { common: FxCommon::new(blend, opacity), size, position: StrokePosition::Inside, paint: FxPaint::Color(color) })
+    };
+    let green60 = || st(BlendMode::Normal, 0.6, 2.0, Color::rgb(0.0, 1.0, 0.0));
+    let want = |v: [f32; 3]| [v[0] / 255.0, v[1] / 255.0, v[2] / 255.0, 1.0];
+    for (name, p, w) in [
+        ("plain", render_with(1.0, BlendMode::Normal, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("fill 50 %", render_with(0.5, BlendMode::Normal, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("multiply layer", render_with(1.0, BlendMode::Multiply, vec![green60()]), [20.0, 214.0, 102.0]),
+        ("multiply stroke", render_with(1.0, BlendMode::Normal, vec![st(BlendMode::Multiply, 0.6, 2.0, Color::rgb(0.5, 0.5, 0.5))]), [36.0, 107.0, 179.0]),
+        (
+            "over a lower stroke",
+            render_with(1.0, BlendMode::Normal, vec![green60(), st(BlendMode::Normal, 1.0, 5.0, Color::rgb(1.0, 0.0, 1.0))]),
+            [20.0, 214.0, 102.0],
+        ),
+    ] {
+        assert!(close4(p, want(w)), "{name}: {p:?}");
+    }
 }

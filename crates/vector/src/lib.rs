@@ -654,6 +654,12 @@ impl CompiledShape {
     }
 }
 
+/// The path a shape layer's fill covers: its path, under Align Edges snapped to the pixel grid
+/// as the shape is drawn.
+pub fn fill_path(shape: &ShapeLayer) -> Path {
+    if shape.align_edges { aligned_path(shape, DEFAULT_TOLERANCE) } else { shape.path.clone() }
+}
+
 /// A shape's path under Align Edges: what it draws (the path, or the outline of a centre or
 /// outside stroke, which reaches past it) snapped to the pixel grid, the path moved with it.
 fn aligned_path(shape: &ShapeLayer, tol: f64) -> Path {

@@ -7,7 +7,10 @@
 //! - inside an isolated (non pass-through) group both Shallow and Deep stop at the group's
 //!   start, which is transparent (shallow-nested, deep-nested: the green layer in the group is
 //!   gone, the red beneath the group stays);
-//! - Shallow reaches the start of its own group; Deep goes on out through pass-through groups.
+//! - Shallow reaches the start of its own group; Deep goes on out through pass-through groups;
+//! - the content lands in full over what it knocks out to, and that comes in by the layer's
+//!   alpha once (knockout-isolated-groups: an anti-aliased edge over a knocked-out layer stays
+//!   opaque).
 //!
 //! Compositing keeps a stack of "knockout frames" (one per group entered: its starting backdrop
 //! and whether it is isolated), on top of the document's own (the Background alone, or
@@ -170,6 +173,27 @@ mod tests {
         // inside the group, goes; the white beneath it stays.
         assert!(close(doc(Knockout::Deep, true, true), [0.5, 0.5, 1.0, 1.0]), "{:?}", doc(Knockout::Deep, true, true));
         assert!(close(doc(Knockout::Shallow, true, true), [0.5, 0.5, 1.0, 1.0]));
+    }
+
+    /// psd-tools knockout-isolated-groups in miniature: in an isolated group over red, two grey
+    /// Multiply layers knock out (Shallow), the top one at 55 % alpha (an anti-aliased edge).
+    /// The edge comes in once, by its alpha, as content in full over the knockout: the group
+    /// stays opaque grey, where replacing by the alpha and then laying the content at that alpha
+    /// again let the red through.
+    #[test]
+    fn a_knockout_edge_over_a_knocked_out_layer_stays_opaque() {
+        let mut d = Document::new("k", Size::new(2, 2), ColorMode::Rgb, SampleType::F32);
+        let red = solid("red", &d, [1.0, 0.0, 0.0, 1.0]);
+        let mut under = solid("under", &d, [0.8, 0.8, 0.8, 1.0]);
+        let mut edge = solid("edge", &d, [0.8, 0.8, 0.8, 0.55]);
+        for l in [&mut under, &mut edge] {
+            (l.knockout, l.blend) = (Knockout::Shallow, BlendMode::Multiply);
+        }
+        let mut group = Layer::group("g", vec![under, edge]);
+        group.blend = BlendMode::Normal;
+        d.layers = vec![red, group];
+        let px = crate::flatten(&d).px[0];
+        assert!(close(px, [0.8, 0.8, 0.8, 1.0]), "{px:?}");
     }
 }
 

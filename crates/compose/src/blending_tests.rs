@@ -372,9 +372,10 @@ fn blend_if_16_bit_cutoffs_follow_reference_steps() {
     assert!(shown(32895, 128, 255) && !shown(32894, 128, 255), "the RGB16 boundary at 128");
 }
 
-/// Blend If's Gray is Reference's (30 R + 59 G + 11 B) / 100 rounded half down, measured with a
-/// white layer over one 8-bit backdrop colour and a hard Gray point on Underlying Layer. Rec. 601
-/// luma hid both mixed colours below.
+/// Blend If's Gray is Reference's 30/59/11 weighting on its 16-bit scale (9830, 19334, 3604),
+/// rounded to a level, measured with a white layer over one 8-bit backdrop colour and a hard Gray
+/// point on Underlying Layer. Rec. 601 luma hid both mixed colours below; (30 R + 59 G + 11 B) /
+/// 100 rounded half down missed the half-level ties that round up (kit of 389 803 colours).
 #[test]
 fn blend_if_gray_follows_reference_weights_and_rounding() {
     let shown = |rgb: [u8; 3], black: u8, white: u8| {
@@ -403,6 +404,93 @@ fn blend_if_gray_follows_reference_weights_and_rounding() {
     assert!(shown([123, 126, 151], 128, 255), "127.85 is 128");
     assert!(shown([120, 129, 149], 0, 128), "128.5 is 128");
     assert!(!shown([121, 129, 149], 0, 128), "128.8 is 129");
+    // Half-level ties that round up: 11 G > 5 R + 6 B.
+    assert!(shown([216, 230, 0], 201, 255), "200.5 is 201");
+    assert!(shown([221, 180, 0], 173, 255), "172.5 is 173");
+    assert!(!shown([0, 100, 50], 0, 64), "64.5 is 65");
+}
+
+/// 8-bit split points fade one level wider than the sliders, and a range's black and white ramps
+/// meet by their minimum. Reference, grey over black with This Layer's Gray split: 32/96 shows 17
+/// of level 52 (21/65), 160/224 shows 30 of level 216 (9/65); split 0/255 on both points shows
+/// 64 of level 128 (the product of the ramps gave 32).
+#[test]
+fn blend_if_8_bit_split_ramps_follow_reference() {
+    let over_black = |v: u8, r: photosplice_doc::BlendRange| {
+        let mut d = Document::new("t", Size::new(1, 1), ColorMode::Rgb, SampleType::U8);
+        d.layers.push(opaque_px(Rect::new(0, 0, 1, 1), [0.0, 0.0, 0.0, 1.0]));
+        let c = f32::from(v) / 255.0;
+        let mut l = opaque_px(Rect::new(0, 0, 1, 1), [c, c, c, 1.0]);
+        l.blend_if.set(0, [r, FULL]);
+        d.layers.push(l);
+        levels(px(&d, 0, 0))[0]
+    };
+    let split = range([32, 96], [160, 224]);
+    assert_eq!(over_black(52, split), 17);
+    assert_eq!(over_black(216, split), 30);
+    assert_eq!(over_black(32, split), 0, "1/65 of level 32 rounds to 0");
+    assert_eq!(over_black(225, split), 0);
+    assert_eq!(over_black(128, range([0, 255], [0, 255])), 64);
+}
+
+/// One CMYK pixel's stored levels (255 = no ink) after `top` (inks) with Blend If entry `e` on
+/// This Layer goes over blank paper.
+fn cmyk_over_paper(top: [f32; 4], e: usize, r: photosplice_doc::BlendRange) -> [i32; 4] {
+    let mut d = Document::new("c", Size::new(1, 1), ColorMode::Cmyk, SampleType::U8);
+    let fmt = PixelFormat::new(ColorMode::Cmyk, SampleType::U8, true);
+    let mut paper = Layer::raster("paper", fmt);
+    paper.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 1, 1), &[0.0, 0.0, 0.0, 0.0, 1.0]);
+    let mut l = Layer::raster("top", fmt);
+    l.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 1, 1), &[top[0], top[1], top[2], top[3], 1.0]);
+    l.blend_if.set(e, [r, FULL]);
+    d.layers = vec![paper, l];
+    let mut out = Vec::new();
+    render_ink_bands::<()>(&d, d.bounds(), 64, |b| {
+        out.extend(b.px);
+        Ok(())
+    })
+    .unwrap();
+    [0, 1, 2, 3].map(|c| 255 - (out[0][c] * 255.0).round() as i32)
+}
+
+/// CMYK Blend If tests the stored values (255 = no ink) with the RGB ramps; Gray is the Gray of
+/// C, M, Y scaled by K. Reference kit 29: Magenta hard 64/192 shows stored 191 and 79, hides 207
+/// and 63; Gray split 32/96 160/224 shows cyan ink 128 as stored 239 and black ink 176 as 125.
+#[test]
+fn cmyk_blend_if_tests_stored_inks() {
+    let hard = range([64, 64], [192, 192]);
+    let split = range([32, 96], [160, 224]);
+    let m = |ink: f32| cmyk_over_paper([0.0, ink / 255.0, 0.0, 0.0], 2, hard)[1];
+    assert_eq!([m(64.0), m(176.0), m(48.0), m(192.0)], [191, 79, 255, 255]);
+    assert_eq!(cmyk_over_paper([128.0 / 255.0, 0.0, 0.0, 0.0], 0, split)[0], 239);
+    assert_eq!(cmyk_over_paper([0.0, 0.0, 0.0, 176.0 / 255.0], 0, split)[3], 125);
+    assert_eq!(cmyk_over_paper([0.0, 0.0, 0.0, 176.0 / 255.0], 4, split)[3], 125);
+}
+
+/// Lab Blend If tests the stored L, a, b; Gray weighs them as R, G, B. Reference kit 29, a layer
+/// over (L 50 %, a −128): a split 32/96 160/224 on This Layer's a shows a stored 176 as 133; the
+/// same split on Gray, over white, partly hides L 0 and 16 (Gray 90 and 94 with neutral a, b:
+/// stored 24 and 23).
+#[test]
+fn lab_blend_if_tests_stored_channels() {
+    let split = range([32, 96], [160, 224]);
+    let stored = |under: [f32; 3], top: [f32; 3], e: usize| {
+        let mut d = Document::new("l", Size::new(1, 1), ColorMode::Lab, SampleType::U8);
+        let fmt = PixelFormat::new(ColorMode::Lab, SampleType::U8, true);
+        let mut b = Layer::raster("b", fmt);
+        b.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 1, 1), &[under[0], under[1], under[2], 1.0]);
+        let mut l = Layer::raster("t", fmt);
+        l.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 1, 1), &[top[0], top[1], top[2], 1.0]);
+        l.blend_if.set(e, [split, FULL]);
+        d.layers = vec![b, l];
+        let p = px(&d, 0, 0);
+        let lab = photosplice_color::convert::srgb_to_lab([p[0], p[1], p[2]]);
+        [lab[0] / 100.0 * 255.0, lab[1] + 128.0, lab[2] + 128.0].map(|v| v.round() as i32)
+    };
+    let n = 128.0 / 255.0;
+    assert_eq!(stored([0.5, 0.0, n], [0.5, 176.0 / 255.0, n], 2)[1], 133);
+    assert_eq!(stored([1.0, n, n], [0.0, n, n], 0)[0], 24);
+    assert_eq!(stored([1.0, n, n], [16.0 / 255.0, n, n], 0)[0], 23);
 }
 
 /// An adjustment layer's "This Layer" range judges its result at full strength, before Opacity
