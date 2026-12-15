@@ -120,7 +120,6 @@ fn render_tiled_with(doc: &Document, rect: Rect, tile: i32, cx: &Ctx) -> Buffer 
     // Lab documents mix Normal blending in CIELAB, as Photoshop does (psblend::LAB_MIX); 32-bit
     // documents don't clip Add / Divide or Hue / Saturation / Color / Luminosity at 1 (psblend::HDR).
     let lab = doc.mode == photosplice_color::ColorMode::Lab;
-    let hdr = doc.depth == photosplice_color::SampleType::F32;
     // CMYK layers are read through the document's own CMYK profile (thread-local scope).
     let cmyk = cmyk_space(doc);
     let cmyk = cmyk.as_ref();
@@ -132,13 +131,13 @@ fn render_tiled_with(doc: &Document, rect: Rect, tile: i32, cx: &Ctx) -> Buffer 
         return Buffer::transparent(Rect::EMPTY);
     }
     cx.set_fx_clip(rect);
-    let run = |t: Rect| photosplice_color::convert::with_cmyk_space(cmyk, || in_blend_space(lab, hdr, || composite_doc(doc, t, cx)));
+    let run = |t: Rect| photosplice_color::convert::with_cmyk_space(cmyk, || in_blend_space(lab, doc.depth, || composite_doc(doc, t, cx)));
     if i64::from(rect.width()) <= i64::from(tile) && i64::from(rect.height()) <= i64::from(tile) {
         return run(rect);
     }
     // Effect maps are built once, here, before any tile needs them (#276).
     prepare_effects(&doc.layers, rect, cx, |f| {
-        photosplice_color::convert::with_cmyk_space(cmyk, || in_blend_space(lab, hdr, f));
+        photosplice_color::convert::with_cmyk_space(cmyk, || in_blend_space(lab, doc.depth, f));
     });
     Buffer { rect, px: tiled(rect, tile, [0.0; 4], |t| run(t).px) }
 }
@@ -264,11 +263,12 @@ fn composite_doc(doc: &Document, rect: Rect, cx: &Ctx) -> Buffer {
     b
 }
 
-/// Runs `f` with this thread's document blend flags set ([`psblend::LAB_MIX`], [`psblend::HDR`]),
+/// Runs `f` with this thread's document blend flags set ([`psblend::LAB_MIX`], [`psblend::HDR`],
+/// [`psblend::PICK_LEVELS`]),
 /// then restores the values they had (also on unwind): a nested rayon job can run another tile
 /// on this thread mid-composite, and clearing the flags there broke the outer tile (#1112).
-fn in_blend_space<R>(lab: bool, hdr: bool, f: impl FnOnce() -> R) -> R {
-    psblend::with_lab_mix(lab, || psblend::with_hdr(hdr, f))
+fn in_blend_space<R>(lab: bool, depth: photosplice_color::SampleType, f: impl FnOnce() -> R) -> R {
+    psblend::with_lab_mix(lab, || psblend::with_hdr(depth == photosplice_color::SampleType::F32, || psblend::with_pick_levels(depth, f)))
 }
 
 /// The document's own CMYK profile for reading its CMYK pixels, or the working CMYK when it has
@@ -434,11 +434,10 @@ pub fn render_layer_in(doc: &Document, layer: &Layer, rect: Rect) -> Buffer {
     // A lone layer, not one of the document's own (no per-document memo).
     let cx = Ctx { doc: None, ..Ctx::for_doc(doc, &patterns) };
     let lab = doc.mode == photosplice_color::ColorMode::Lab;
-    let hdr = doc.depth == photosplice_color::SampleType::F32;
     let cmyk = cmyk_space(doc);
     let layers = std::slice::from_ref(layer);
     photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || {
-        in_blend_space(lab, hdr, || {
+        in_blend_space(lab, doc.depth, || {
             // CMYK documents composite in CMYK, as the canvas does.
             if doc.mode == photosplice_color::ColorMode::Cmyk {
                 return cmyk::render(layers, rect, &cx);

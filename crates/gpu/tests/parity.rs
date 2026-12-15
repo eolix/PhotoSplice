@@ -2431,6 +2431,29 @@ fn colour_picks_compare_whole_8_bit_levels() {
         d.layers.extend([bottom, top]);
         diff_rect_within(&mut g, &d, d.bounds(), &format!("{mode:?} near ties"), 0.5 / 255.0).unwrap_or_else(|e| panic!("{e}"));
     }
+    // 16 bits: 32768 levels (Reference kit 70 pairs the 8-bit rounding got wrong, and a tie).
+    let deep: [([u16; 3], [u16; 3]); 6] = [
+        ([58257, 4395, 34774], [9912, 31396, 21309]),
+        ([50807, 10503, 50252], [10847, 33234, 36352]),
+        ([6127, 51300, 18873], [36418, 34252, 27002]),
+        ([5766, 51748, 49937], [32219, 44269, 18623]),
+        ([28312, 24222, 54314], [860, 47163, 6422]),
+        ([60745, 37520, 50577], [33041, 49109, 63963]),
+    ];
+    let fmt = PixelFormat::new(ColorMode::Rgb, SampleType::U16, true);
+    for mode in [BlendMode::DarkerColor, BlendMode::LighterColor] {
+        let mut d = Document::new("picks16", Size::new(deep.len() as u32, 1), ColorMode::Rgb, SampleType::U16);
+        let (mut bottom, mut top) = (Layer::raster("bottom", fmt), Layer::raster("top", fmt));
+        for (x, (b, t)) in deep.iter().enumerate() {
+            let r = Rect::new(x as i32, 0, x as i32 + 1, 1);
+            let f = |c: &[u16; 3]| [f32::from(c[0]) / 65535.0, f32::from(c[1]) / 65535.0, f32::from(c[2]) / 65535.0, 1.0];
+            bottom.surface_mut().unwrap().fill_rect(r, &f(b));
+            top.surface_mut().unwrap().fill_rect(r, &f(t));
+        }
+        top.blend = mode;
+        d.layers.extend([bottom, top]);
+        diff_rect_within(&mut g, &d, d.bounds(), &format!("{mode:?} 16-bit near ties"), 0.5 / 255.0).unwrap_or_else(|e| panic!("{e}"));
+    }
 }
 
 /// A pass-through group below 100% Fill of plain layers (compose::passthrough_fill_mixes): each

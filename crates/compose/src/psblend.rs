@@ -86,6 +86,23 @@ thread_local! {
     /// and Hue, Saturation, Color and Luminosity keep values above 1 ([`generic::blend_rgb_hdr`]),
     /// as in Photoshop's 32-bit mode; integer depths clip.
     pub static HDR: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// The levels of the document's samples Darker Color and Lighter Color compare in
+    /// ([`pick_lum`]): 255 for 8 bits, Reference's 32768 for 16 bits.
+    pub static PICK_LEVELS: std::cell::Cell<f64> = const { std::cell::Cell::new(255.0) };
+}
+
+/// Runs `f` with [`PICK_LEVELS`] set for `depth` (32-bit documents compare unrounded, see
+/// [`HDR`]), then restores the value it had (also on unwind), like [`with_lab_mix`].
+pub fn with_pick_levels<R>(depth: photosplice_color::SampleType, f: impl FnOnce() -> R) -> R {
+    struct Restore(f64);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            PICK_LEVELS.with(|l| l.set(self.0));
+        }
+    }
+    let levels = if depth == photosplice_color::SampleType::U16 { 32768.0 } else { 255.0 };
+    let _restore = Restore(PICK_LEVELS.with(|l| l.replace(levels)));
+    f()
 }
 
 /// Runs `f` with [`LAB_MIX`] set to `lab`, then restores the value it had (also on unwind). A
@@ -141,16 +158,20 @@ pub fn blend_rgb(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> [f32; 3] {
     }
 }
 
-/// The luminance Darker Color and Lighter Color compare: 0.3 R + 0.59 G + 0.11 B in 8-bit
-/// levels, with weights of 15-bit sums (9830 + 19334 + 3604 = 32768), rounded to a whole level,
-/// halves up; equal levels keep the backdrop (Reference, kit 63: all of 16384 8-bit pairs whose
-/// order differs between weightings or that tie within 0.6 levels; the float weights miss about
-/// 650). A colour between 8-bit levels (a see-through mix) keeps its fraction until the final
-/// rounding (psd-tools lighter-color: three 50% ellipses). 16-bit documents take the same rule
-/// (not measured); 32-bit ones compare unrounded ([`generic::blend_rgb_hdr`]).
+/// The luminance Darker Color and Lighter Color compare: 0.3 R + 0.59 G + 0.11 B in the
+/// document's levels ([`PICK_LEVELS`]), with weights of 15-bit sums (9830 + 19334 + 3604 =
+/// 32768), rounded to a whole level, halves up; equal levels keep the backdrop. 8 bits (Reference
+/// kit 63: all of 16384 pairs whose order differs between weightings or that tie within 0.6
+/// levels; the float weights miss about 650): 8-bit levels, a colour between them (a see-through
+/// mix) keeping its fraction until the final rounding (psd-tools lighter-color: three 50%
+/// ellipses). 16 bits (kit 70: 16384 pairs within one 8-bit level of each other): each channel
+/// rounded to Reference's 32768 levels first; rounding to 8-bit levels got 25% of them wrong,
+/// the 15-bit rule gets 4% of kit 63's wrong. 32-bit documents compare unrounded
+/// ([`generic::blend_rgb_hdr`]).
 pub fn pick_lum(c: [f32; 3]) -> f64 {
-    let lv = c.map(|v| f64::from(v.clamp(0.0, 1.0)) * 255.0);
-    if lv.iter().all(|l| (l - l.round()).abs() < 1e-3) {
+    let levels = PICK_LEVELS.with(|l| l.get());
+    let lv = c.map(|v| f64::from(v.clamp(0.0, 1.0)) * levels);
+    if levels > 255.0 || lv.iter().all(|l| (l - l.round()).abs() < 1e-3) {
         let [r, g, b] = lv.map(f64::round);
         ((9830.0 * r + 19334.0 * g + 3604.0 * b + 16384.0) / 32768.0).floor()
     } else {
@@ -513,6 +534,30 @@ mod tests {
             let want = if source { f(cs) } else { f(cb) };
             assert_eq!(blend_rgb(m, f(cb), f(cs)), want, "{m:?} {cb:?} {cs:?}");
         }
+    }
+
+    /// 16-bit documents compare in Reference's 32768 levels (kit 70: pairs the 8-bit
+    /// rounding got wrong, and a tie, which keeps the backdrop); 8-bit ones are unchanged.
+    #[test]
+    fn colour_picks_compare_15_bit_levels_in_16_bit_documents() {
+        let cases: [(BlendMode, [u16; 3], [u16; 3], bool); 7] = [
+            (BlendMode::DarkerColor, [58257, 4395, 34774], [9912, 31396, 21309], true),
+            (BlendMode::DarkerColor, [50807, 10503, 50252], [10847, 33234, 36352], true),
+            (BlendMode::DarkerColor, [6127, 51300, 18873], [36418, 34252, 27002], true),
+            (BlendMode::DarkerColor, [60745, 37520, 50577], [33041, 49109, 63963], false),
+            (BlendMode::LighterColor, [5766, 51748, 49937], [32219, 44269, 18623], true),
+            (BlendMode::LighterColor, [28312, 24222, 54314], [860, 47163, 6422], true),
+            (BlendMode::LighterColor, [60745, 37520, 50577], [33041, 49109, 63963], false),
+        ];
+        let f = |c: [u16; 3]| c.map(|v| f32::from(v) / 65535.0);
+        with_pick_levels(photosplice_color::SampleType::U16, || {
+            for (m, cb, cs, source) in cases {
+                let want = if source { f(cs) } else { f(cb) };
+                assert_eq!(blend_rgb(m, f(cb), f(cs)), want, "{m:?} {cb:?} {cs:?}");
+            }
+        });
+        assert_eq!(PICK_LEVELS.with(|l| l.get()), 255.0);
+        colour_picks_compare_whole_8_bit_levels();
     }
 
     #[test]
