@@ -19,7 +19,9 @@ use crate::engine_data::{self as ed, Value as E};
 use crate::fonts::guess_from_postscript;
 
 mod fresh;
+mod legacy_view;
 pub use fresh::{fill_txt2_fonts, new_txt2};
+pub use legacy_view::{convertible_legacy_objects, legacy_layout, legacy_object_layout};
 
 /// Parsed `TySh` contents.
 #[derive(Clone, Debug, PartialEq)]

@@ -181,6 +181,13 @@ impl TextSync {
             return Some(data.to_vec());
         }
         let pristine = photosplice_text::psd::parse_txt2(data)?;
+        // An older Reference's block (named keys only) is written again in the current form, its
+        // kept objects' layouts carried across ([`Self::fresh_txt2`]): Reference lays an edited
+        // older object out as it did then, lighter than its own edit of the same file, which
+        // converts the block (psd-tools pen-text.psd, Reference 2022).
+        if photosplice_text::psd::convertible_legacy_objects(&pristine).is_some() {
+            return None;
+        }
         let mut txt2 = pristine.clone();
         for e in &self.edits {
             let original = e.original.as_deref()?;
@@ -215,7 +222,10 @@ impl TextSync {
         if self.layers == 0 || self.written.is_empty() {
             return None;
         }
+        let previous = previous.and_then(photosplice_text::psd::parse_txt2);
         let mut renumbered: Vec<((usize, usize), &photosplice_doc::TextLayer, Vec<u8>)> = Vec::new();
+        // Per object: the layout of the older object it was read from, for a layer kept as it was.
+        let mut layouts: Vec<Option<photosplice_text::engine_data::Value>> = Vec::new();
         // Records come in the order the layers were written: the next one is tried first.
         let mut next = 0usize;
         for (ri, r) in records.iter().enumerate() {
@@ -224,16 +234,31 @@ impl TextSync {
                 let same = |w: &[u8]| b.data.get(..w.len()) == Some(w) && b.data.get(w.len()..).is_some_and(|pad| pad.len() < 4 && pad.iter().all(|x| *x == 0));
                 let at = (next..self.written.len()).chain(0..next).find(|i| self.written.get(*i).is_some_and(|(_, w)| same(w)))?;
                 next = at + 1;
-                let (layer, _) = self.written.get(at)?;
+                let (layer, w) = self.written.get(at)?;
                 let index = i64::try_from(renumbered.len()).ok()?;
                 let mut data = photosplice_text::psd::set_text_index(&b.data, index)?;
                 data.resize(data.len().next_multiple_of(4), 0);
+                // An older Reference's object keeps its layout for a layer neither edited nor
+                // added: Reference draws it from that as it did, where laying it out again
+                // darkens an old file's type (psd-tools text.psd: 561 pixels → 0).
+                let kept = !self.edits.iter().any(|e| e.written == *w) && !self.appends.iter().any(|a| a.written == *w);
+                let layout = previous.as_ref().filter(|_| kept).and_then(|p| {
+                    let i = usize::try_from(photosplice_text::psd::text_index(w)?).ok()?;
+                    photosplice_text::psd::legacy_object_layout(p, i, &layer.text)
+                });
+                layouts.push(layout);
                 renumbered.push(((ri, bi), layer, data));
             }
         }
         let objects: Vec<(&photosplice_doc::TextLayer, &[u8])> = renumbered.iter().map(|(_, l, w)| (*l, w.as_slice())).collect();
-        let previous = previous.and_then(photosplice_text::psd::parse_txt2);
-        let txt2 = photosplice_text::psd::new_txt2(&objects, previous.as_ref(), &mut font_details)?;
+        let mut txt2 = photosplice_text::psd::new_txt2(&objects, previous.as_ref(), &mut font_details)?;
+        if let Some(photosplice_text::engine_data::Value::Array(objs)) = txt2.get_mut("1").and_then(|d| d.get_mut("1")) {
+            for (o, layout) in objs.iter_mut().zip(layouts) {
+                if let Some(l) = layout {
+                    o.set("1", l);
+                }
+            }
+        }
         for ((ri, bi), _, w) in renumbered {
             if let Some(b) = records.get_mut(ri).and_then(|r| r.blocks.get_mut(bi)) {
                 b.data = w;
