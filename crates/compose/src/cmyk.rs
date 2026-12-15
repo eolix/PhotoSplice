@@ -1018,6 +1018,17 @@ pub(crate) fn blend(mode: BlendMode, b: &Px, s: &Px) -> [f32; 4] {
     if mode.is_separable() {
         return std::array::from_fn(|c| crate::psblend::blend_channel(mode, b[c], s[c]));
     }
+    // Darker / Lighter Color take one colour whole, by the luminance of its C, M and Y
+    // complements darkened by its K complement ([`crate::psblend::pick_lum`]); equal keeps the
+    // backdrop. Reference kit 72 (16384 random CMYK pairs): 0.13 % picked otherwise, all within a
+    // level and a quarter of a tie; picking C, M, Y and K apart mixed half of them, and the
+    // luminance of the profile's screen colour misses 8 %.
+    if matches!(mode, BlendMode::DarkerColor | BlendMode::LighterColor) {
+        let lum = |p: &Px| crate::psblend::pick_lum([p[0] * p[3], p[1] * p[3], p[2] * p[3]]);
+        let source = if mode == BlendMode::DarkerColor { lum(s) < lum(b) } else { lum(s) > lum(b) };
+        let p = if source { s } else { b };
+        return [p[0], p[1], p[2], p[3]];
+    }
     let cmy = crate::psblend::blend_rgb(mode, [b[0], b[1], b[2]], [s[0], s[1], s[2]]);
     let k = crate::psblend::blend_rgb(mode, [b[3]; 3], [s[3]; 3])[0];
     [cmy[0], cmy[1], cmy[2], k]
@@ -1558,5 +1569,34 @@ mod tests {
             composite_px(BlendMode::Normal, b, g, fill)
         };
         assert!(!close(inks_at(&d, 0), inks(&iso)));
+    }
+
+    /// Darker / Lighter Color take one colour whole, by the luminance of its C, M, Y
+    /// complements darkened by K's (Reference kit 72): picking K apart from C, M and Y mixed
+    /// the two colours.
+    #[test]
+    fn colour_picks_take_one_cmyk_colour_whole() {
+        let cases: [([u8; 4], [u8; 4], bool, bool); 3] = [
+            // (bottom, top, Darker Color takes the top, Lighter Color takes the top)
+            ([60, 175, 62, 214], [43, 196, 63, 147], false, true),
+            ([200, 25, 111, 145], [219, 52, 171, 19], false, true),
+            ([71, 157, 146, 129], [11, 27, 250, 229], true, false),
+        ];
+        let f = |c: [u8; 4]| c.map(|v| f32::from(v) / 255.0);
+        for (bottom, top, darker_top, lighter_top) in cases {
+            for (mode, takes_top) in [(BlendMode::DarkerColor, darker_top), (BlendMode::LighterColor, lighter_top)] {
+                let mut d = doc_at(f(bottom), SampleType::U8);
+                let mut t = Layer::raster("top", d.pixel_format());
+                if let Some(s) = t.surface_mut() {
+                    let i = f(top);
+                    s.fill_rect(Rect::new(0, 0, 4, 1), &[i[0], i[1], i[2], i[3], 1.0]);
+                }
+                t.blend = mode;
+                d.layers.push(t);
+                let want = if takes_top { f(top) } else { f(bottom) };
+                let got = inks_at(&d, 0);
+                assert!(got.iter().zip(want).all(|(a, b)| (a - b).abs() < 0.003), "{mode:?} {bottom:?} {top:?}: {got:?}");
+            }
+        }
     }
 }
