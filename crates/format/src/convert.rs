@@ -559,6 +559,9 @@ impl Loader<'_> {
             content,
             psd_blocks,
             psd_id: m.psd_id,
+            // PSD record rectangles: a PSD-only fidelity detail.
+            psd_rect: None,
+            psd_mask_rect: None,
             fill_cache,
             link_group: m.link_group,
             excluded_channels: m.excluded_channels,

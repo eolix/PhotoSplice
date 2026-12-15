@@ -633,7 +633,7 @@ impl Ex {
     /// Channel data of a layer's pixels. A `background` candidate whose pixels are opaque over
     /// exactly the canvas is written as Photoshop's Background, with no transparency channel.
     /// Conversion warnings are returned, not pushed.
-    fn pixel_channels(&self, s: &Surface, name: &str, background: bool) -> (PsdRect, Vec<ChannelData>, Vec<String>) {
+    fn pixel_channels(&self, s: &Surface, name: &str, background: bool, kept: Option<(photosplice_geom::Rect, photosplice_geom::Rect)>) -> (PsdRect, Vec<ChannelData>, Vec<String>) {
         let mut warnings = Vec::new();
         let s = if s.format() != self.fmt {
             warnings.push(format!("layer \"{name}\": pixels converted from {:?} to {:?}", s.format(), self.fmt));
@@ -645,6 +645,9 @@ impl Ex {
         if r.is_empty() {
             return (PsdRect::default(), self.empty_channels(), warnings);
         }
+        // The rectangle the layer was read with, while its pixels' bounds are still the ones it
+        // was read with (`Layer::psd_rect`).
+        let r = kept.filter(|(k, held)| *held == r && k.contains_rect(&r)).map_or(r, |(k, _)| k);
         // The interleaved gather is the sequential pass for full-canvas layers, so it runs
         // in row bands on all cores and the band results concatenate in order.
         let row_len = r.width() as usize;
@@ -681,10 +684,13 @@ impl Ex {
         (to_psd_rect(r), ch, warnings)
     }
 
-    fn mask(&self, m: &LayerMask, vector: Option<(f32, f32)>) -> (MaskData, Option<ChannelData>) {
+    fn mask(&self, m: &LayerMask, vector: Option<(f32, f32)>, kept: Option<(photosplice_geom::Rect, photosplice_geom::Rect)>) -> (MaskData, Option<ChannelData>) {
         let s = if m.surface.format() != self.mask_fmt { m.surface.convert(self.mask_fmt) } else { m.surface.clone() };
         let default = s.default_pixel().first().copied().unwrap_or(0.0);
         let r = s.content_bounds();
+        // The rectangle the mask was read with, while what it holds is still what it held
+        // (`Layer::psd_mask_rect`).
+        let r = kept.filter(|(k, held)| *held == r && (r.is_empty() || k.contains_rect(&r))).map_or(r, |(k, _)| k);
         let (w, h) = (r.width() as usize, r.height() as usize);
         let plane = if r.is_empty() { Vec::new() } else { deinterleave(&s.to_interleaved(r), 1, self.mask_fmt.sample, &[false]).remove(0) };
         let mut flags = 0u8;
@@ -731,7 +737,7 @@ impl Ex {
     fn record(&mut self, l: &Layer, extra: Vec<TaggedBlock>, pixels: Option<&Surface>) -> LayerRecord {
         let id = self.layer_id(l);
         let (rect, mut channels, warnings) = match pixels {
-            Some(s) => self.pixel_channels(s, &l.name, self.background == Some(l.id)),
+            Some(s) => self.pixel_channels(s, &l.name, self.background == Some(l.id), l.psd_rect),
             None => (PsdRect::default(), self.empty_channels(), Vec::new()),
         };
         self.warnings.extend(warnings);
@@ -743,7 +749,7 @@ impl Ex {
             _ => l.vector_mask.as_ref().map(|vm| (vm.density, vm.feather)),
         };
         if let Some(m) = &l.mask {
-            let (md, ch) = self.mask(m, vector);
+            let (md, ch) = self.mask(m, vector, l.psd_mask_rect);
             mask = md;
             channels.extend(ch);
         } else if let Some(parameters) = mask_parameters(None, vector) {

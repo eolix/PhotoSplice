@@ -747,6 +747,13 @@ pub struct Layer {
     /// PSD layer id (`lyid`), kept so ids stay stable across round trips.
     /// Cleared by [`Layer::duplicate`].
     pub psd_id: Option<u32>,
+    /// The PSD layer record's rectangle as read (document pixels), with the bounds its pixels had
+    /// then. Reference keeps a layer's rectangle where it was, transparent margin and all, so a
+    /// save writes it while the pixels' bounds are still those (a move, a resize or a crop
+    /// changes them: the pixels' own bounds are written). `None`: the pixels' bounds.
+    pub psd_rect: Option<(Rect, Rect)>,
+    /// The same for the user mask's rectangle (its default colour around what it holds).
+    pub psd_mask_rect: Option<(Rect, Rect)>,
     /// Photoshop-rendered pixels for fill layers (see [`FillCache`]).
     pub fill_cache: Option<FillCache>,
     /// Layer › Link Layers: layers sharing a link group move together. `None` = not linked.
@@ -834,6 +841,8 @@ impl Layer {
             content,
             psd_blocks: Vec::new(),
             psd_id: None,
+            psd_rect: None,
+            psd_mask_rect: None,
             fill_cache: None,
             link_group: None,
             excluded_channels: 0,
