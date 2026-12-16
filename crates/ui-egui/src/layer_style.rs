@@ -45,8 +45,10 @@ pub(crate) mod color_picker {
         fields.contains_key(TARGET)
     }
 
+    /// Whether `fields` are a picker or a Contour Editor ([`crate::contour_editor`]) of dialog
+    /// `parent`.
     pub(crate) fn child_of(fields: &Map<String, Value>, parent: u64) -> bool {
-        target(fields).is_some_and(|t| t.parent == parent)
+        target(fields).is_some_and(|t| t.parent == parent) || crate::contour_editor::child_of(fields, parent)
     }
 
     pub(crate) fn has_child(app: &PhotospliceApp, parent: u64) -> bool {
@@ -76,8 +78,10 @@ pub(crate) mod color_picker {
         Ok(app.ui.open_dialog(DialogKind::Command, fields))
     }
 
-    /// Opens the picker a swatch of dialog `parent` asked for, if any.
+    /// Opens the picker a swatch of dialog `parent` asked for, or the Contour Editor a contour
+    /// preview did, if any.
     pub(crate) fn take_request(app: &mut PhotospliceApp, parent: u64) -> Result<(), String> {
+        crate::contour_editor::take_request(app, parent)?;
         let Some(d) = app.ui.dialogs.iter_mut().find(|d| d.id == parent && d.kind == DialogKind::LayerStyle) else { return Ok(()) };
         let Some(request) = d.fields.remove(REQUEST) else { return Ok(()) };
         let (Some(effect), Some(field)) = (request.get("effect").and_then(Value::as_str), request.get("field").and_then(Value::as_str)) else {
@@ -95,14 +99,23 @@ pub(crate) mod color_picker {
     /// `fields` of Layer Style dialog `parent` with the colour its picker holds, for the canvas
     /// preview.
     pub(crate) fn preview_fields<'a>(app: &PhotospliceApp, parent: u64, fields: &'a Map<String, Value>) -> Cow<'a, Map<String, Value>> {
-        let Some((t, color)) = app.ui.dialogs.iter().rev().find(|d| child_of(&d.fields, parent)).and_then(|d| Some((target(&d.fields)?, chosen(&d.fields)?)))
-        else {
+        if !has_child(app, parent) {
             return Cow::Borrowed(fields);
-        };
+        }
         let mut shown = fields.clone();
-        if let Some(Value::Object(p)) = shown.get_mut(&format!("p:{}", t.effect)) {
+        let picked = app
+            .ui
+            .dialogs
+            .iter()
+            .rev()
+            .filter(|d| target(&d.fields).is_some_and(|t| t.parent == parent))
+            .find_map(|d| Some((target(&d.fields)?, chosen(&d.fields)?)));
+        if let Some((t, color)) = picked
+            && let Some(Value::Object(p)) = shown.get_mut(&format!("p:{}", t.effect))
+        {
             p.insert(t.field, json!(color));
         }
+        crate::contour_editor::preview_into(app, parent, &mut shown);
         Cow::Owned(shown)
     }
 
@@ -121,10 +134,11 @@ pub(crate) mod color_picker {
         }
     }
 
-    /// Pickers whose Layer Style dialog is gone close.
+    /// Pickers (and Contour Editors) whose Layer Style dialog is gone close.
     pub(crate) fn prune(app: &mut PhotospliceApp) {
         let open: Vec<u64> = app.ui.dialogs.iter().filter(|d| d.kind == DialogKind::LayerStyle).map(|d| d.id).collect();
         app.ui.dialogs.retain(|d| target(&d.fields).is_none_or(|t| open.contains(&t.parent)));
+        crate::contour_editor::prune(app);
     }
 }
 
@@ -377,6 +391,17 @@ fn spec(kind: &str) -> &'static [(&'static str, &'static str, P)] {
         ],
         _ => &[],
     }
+}
+
+/// Whether `field` is one of the contours of effect row `effect` (the Contour Editor's targets).
+pub(crate) fn is_contour(effect: &str, field: &str) -> bool {
+    spec(base_kind(effect)).iter().any(|(k, _, pk)| *k == field && matches!(pk, P::Contour))
+}
+
+/// An effect kind's factory params, as the dialog starts a new one.
+#[cfg(test)]
+pub(crate) fn defaults_of(kind: &str) -> Value {
+    defaults(kind)
 }
 
 fn defaults(kind: &str) -> Value {
@@ -1028,6 +1053,9 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>, patterns: &photosplic
                     if let Some(field) = p.as_object_mut().and_then(|o| o.remove(color_picker::REQUEST)) {
                         f.insert(color_picker::REQUEST.into(), json!({"effect": sel_row, "field": field}));
                     }
+                    if let Some(field) = p.as_object_mut().and_then(|o| o.remove(crate::contour_editor::REQUEST)) {
+                        f.insert(crate::contour_editor::REQUEST.into(), json!({"effect": sel_row, "field": field}));
+                    }
                     f.insert(pkey, p);
                     if let Some(key) = shared {
                         share_global_light(f, &selected, key);
@@ -1278,8 +1306,14 @@ impl Form<'_> {
                 if let Some(name) = &custom {
                     opts.push(("\u{0}custom".to_string(), name.as_str()));
                 }
+                // The curve's preview: a click opens the Contour Editor ([`crate::contour_editor`]).
+                let (rect, resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
+                contour_thumb(ui, rect, p.get(key), resp.hovered());
+                if resp.on_hover_text(tl!("Contour Editor")).clicked() {
+                    p[crate::contour_editor::REQUEST] = json!(key);
+                }
                 // Room for Anti-aliased beside it.
-                if widgets::dropdown(ui, &format!("fx-{selected}-{key}"), &mut cur, &opts, 130.0) && custom.as_ref().is_none_or(|_| cur != "\u{0}custom") {
+                if widgets::dropdown(ui, &format!("fx-{selected}-{key}"), &mut cur, &opts, 108.0) && custom.as_ref().is_none_or(|_| cur != "\u{0}custom") {
                     p[key] = json!(cur);
                 }
             }
@@ -1291,6 +1325,30 @@ impl Form<'_> {
             }
         }
     }
+}
+
+/// A contour's curve drawn small in `rect`, as Reference's contour previews.
+fn contour_thumb(ui: &egui::Ui, rect: egui::Rect, param: Option<&Value>, hovered: bool) {
+    let t = Tokens::get(ui.ctx());
+    let painter = ui.painter_at(rect);
+    painter.rect_filled(rect, t.radius_sm, t.field);
+    let lut = param
+        .and_then(photosplice_engine::layer_style::contour_from_param)
+        .map(|c| match c {
+            photosplice_doc::effects::Contour::Linear => vec![0.0, 1.0],
+            photosplice_doc::effects::Contour::Custom { points, corners, .. } => photosplice_compose::adjust::contour_curve_lut(&points, &corners),
+        })
+        .unwrap_or_else(|| vec![0.0, 1.0]);
+    let inner = rect.shrink(3.0);
+    let last = lut.len().saturating_sub(1).max(1) as f32;
+    let line: Vec<egui::Pos2> = lut
+        .iter()
+        .enumerate()
+        .map(|(i, v)| egui::pos2(inner.left() + i as f32 / last * inner.width(), inner.bottom() - v.clamp(0.0, 1.0) * inner.height()))
+        .collect();
+    painter.add(egui::Shape::line(line, Stroke::new(1.2, t.text)));
+    let border = if hovered { t.accent_border } else { t.field_border };
+    painter.rect_stroke(rect, t.radius_sm, Stroke::new(1.0, border), StrokeKind::Inside);
 }
 
 /// A list row's checkbox in `cb`, ticked or not.
