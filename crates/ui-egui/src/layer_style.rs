@@ -11,46 +11,121 @@ use serde_json::{Map, Value, json};
 use crate::theme::Tokens;
 use crate::{PhotospliceApp, widgets};
 
-/// The hand-off to the separate Color Picker dialog that the shared dialog plumbing (dialogs,
-/// canvas preview, control channel) knows about. This dialog edits its colours in place, so a
-/// picker is never bound to it: nothing owns a picker, nothing is previewed, and opening one is
-/// reported as unsupported.
+/// The hand-off to the separate Color Picker dialog, as Reference's Layer Style opens it from a
+/// colour swatch: the picker stacks on the dialog, the canvas previews the colour it holds, its
+/// eyedropper samples the image, and OK writes the colour into the effect (issue #28). The swatch
+/// leaves a request in the dialog's fields (`__pickColor`) that the dialog plumbing hands to
+/// [`take_request`] once the dialog is drawn; automation opens one with [`open`].
 pub(crate) mod color_picker {
     use std::borrow::Cow;
 
-    use serde_json::{Map, Value};
+    use serde::{Deserialize, Serialize};
+    use serde_json::{Map, Value, json};
 
-    use crate::PhotospliceApp;
+    use crate::state::DialogKind;
+    use crate::{PhotospliceApp, color_picker_ui};
 
-    pub(crate) fn owns(_fields: &Map<String, Value>) -> bool {
-        false
+    /// The picker's binding to its Layer Style dialog.
+    const TARGET: &str = "__layerStyleColor";
+    /// A swatch's request, in the Layer Style dialog's fields.
+    pub(crate) const REQUEST: &str = "__pickColor";
+
+    #[derive(Clone, Debug, Serialize, Deserialize)]
+    struct Target {
+        parent: u64,
+        effect: String,
+        field: String,
     }
 
-    pub(crate) fn child_of(_fields: &Map<String, Value>, _parent: u64) -> bool {
-        false
+    fn target(fields: &Map<String, Value>) -> Option<Target> {
+        serde_json::from_value(fields.get(TARGET)?.clone()).ok()
     }
 
-    pub(crate) fn has_child(_app: &PhotospliceApp, _parent: u64) -> bool {
-        false
+    pub(crate) fn owns(fields: &Map<String, Value>) -> bool {
+        fields.contains_key(TARGET)
     }
 
-    pub(crate) fn open(_app: &mut PhotospliceApp, _parent: u64, _effect: &str, _field: &str) -> Result<u64, String> {
-        Err("unsupported: Layer Style colours are edited in the dialog".into())
+    pub(crate) fn child_of(fields: &Map<String, Value>, parent: u64) -> bool {
+        target(fields).is_some_and(|t| t.parent == parent)
     }
 
-    pub(crate) fn take_request(_app: &mut PhotospliceApp, _parent: u64) -> Result<(), String> {
-        Ok(())
+    pub(crate) fn has_child(app: &PhotospliceApp, parent: u64) -> bool {
+        app.ui.dialogs.iter().any(|d| child_of(&d.fields, parent))
     }
 
-    pub(crate) fn preview_fields<'a>(_app: &PhotospliceApp, _parent: u64, fields: &'a Map<String, Value>) -> Cow<'a, Map<String, Value>> {
-        Cow::Borrowed(fields)
+    /// The colour `field` of effect row `effect` holds in Layer Style dialog `parent`, when it is
+    /// one of that effect's colours.
+    fn current(app: &PhotospliceApp, parent: u64, effect: &str, field: &str) -> Result<[f32; 3], String> {
+        let d = app.ui.dialogs.iter().find(|d| d.id == parent && d.kind == DialogKind::LayerStyle).ok_or("no such Layer Style dialog")?;
+        if !super::spec(super::base_kind(effect)).iter().any(|(k, _, pk)| *k == field && matches!(pk, super::P::Color)) {
+            return Err(format!("`{field}` is not a colour of the {effect} effect"));
+        }
+        let hex = d.fields.get(&format!("p:{effect}")).and_then(|p| p.get(field)).and_then(Value::as_str).unwrap_or("#000000");
+        color_picker_ui::parse_hex(hex).ok_or_else(|| format!("invalid colour {hex}"))
     }
 
-    pub(crate) fn confirm(_app: &mut PhotospliceApp, _fields: &Map<String, Value>) -> Result<Value, String> {
-        Err("unsupported: no Layer Style colour picker is open".into())
+    /// Opens the picker on colour `field` of effect row `effect` of Layer Style dialog `parent`.
+    pub(crate) fn open(app: &mut PhotospliceApp, parent: u64, effect: &str, field: &str) -> Result<u64, String> {
+        if app.ui.dialogs.last().map(|d| d.id) != Some(parent) {
+            return Err("the Layer Style dialog must be the top dialog".into());
+        }
+        let rgb = current(app, parent, effect, field)?;
+        let mut fields = color_picker_ui::initial_fields("dialog", "Color Picker", rgb);
+        let t = Target { parent, effect: effect.into(), field: field.into() };
+        fields.insert(TARGET.into(), serde_json::to_value(t).map_err(|e| e.to_string())?);
+        Ok(app.ui.open_dialog(DialogKind::Command, fields))
     }
 
-    pub(crate) fn prune(_app: &mut PhotospliceApp) {}
+    /// Opens the picker a swatch of dialog `parent` asked for, if any.
+    pub(crate) fn take_request(app: &mut PhotospliceApp, parent: u64) -> Result<(), String> {
+        let Some(d) = app.ui.dialogs.iter_mut().find(|d| d.id == parent && d.kind == DialogKind::LayerStyle) else { return Ok(()) };
+        let Some(request) = d.fields.remove(REQUEST) else { return Ok(()) };
+        let (Some(effect), Some(field)) = (request.get("effect").and_then(Value::as_str), request.get("field").and_then(Value::as_str)) else {
+            return Err("invalid Layer Style colour request".into());
+        };
+        let (effect, field) = (effect.to_string(), field.to_string());
+        open(app, parent, &effect, &field).map(|_| ())
+    }
+
+    /// The picker's colour, as a hex string.
+    fn chosen(fields: &Map<String, Value>) -> Option<String> {
+        fields.get("color").and_then(Value::as_str).and_then(color_picker_ui::parse_hex).map(color_picker_ui::hex)
+    }
+
+    /// `fields` of Layer Style dialog `parent` with the colour its picker holds, for the canvas
+    /// preview.
+    pub(crate) fn preview_fields<'a>(app: &PhotospliceApp, parent: u64, fields: &'a Map<String, Value>) -> Cow<'a, Map<String, Value>> {
+        let Some((t, color)) = app.ui.dialogs.iter().rev().find(|d| child_of(&d.fields, parent)).and_then(|d| Some((target(&d.fields)?, chosen(&d.fields)?)))
+        else {
+            return Cow::Borrowed(fields);
+        };
+        let mut shown = fields.clone();
+        if let Some(Value::Object(p)) = shown.get_mut(&format!("p:{}", t.effect)) {
+            p.insert(t.field, json!(color));
+        }
+        Cow::Owned(shown)
+    }
+
+    /// OK: the colour goes into the effect, in the Layer Style dialog (applied with it).
+    pub(crate) fn confirm(app: &mut PhotospliceApp, fields: &Map<String, Value>) -> Result<Value, String> {
+        let t = target(fields).ok_or("picker has no Layer Style target")?;
+        current(app, t.parent, &t.effect, &t.field)?;
+        let color = chosen(fields).ok_or("invalid picker colour")?;
+        let d = app.ui.dialogs.iter_mut().find(|d| d.id == t.parent).ok_or("no such Layer Style dialog")?;
+        match d.fields.get_mut(&format!("p:{}", t.effect)) {
+            Some(Value::Object(p)) => {
+                p.insert(t.field, json!(color));
+                Ok(Value::Null)
+            }
+            _ => Err(format!("the Layer Style dialog has no {} effect", t.effect)),
+        }
+    }
+
+    /// Pickers whose Layer Style dialog is gone close.
+    pub(crate) fn prune(app: &mut PhotospliceApp) {
+        let open: Vec<u64> = app.ui.dialogs.iter().filter(|d| d.kind == DialogKind::LayerStyle).map(|d| d.id).collect();
+        app.ui.dialogs.retain(|d| target(&d.fields).is_none_or(|t| open.contains(&t.parent)));
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -949,6 +1024,10 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>, patterns: &photosplic
                         advanced_blending(ui, f, &mut p);
                     }
                     let shared = ["angle", "useGlobalLight"].into_iter().find(|k| before.get(*k) != p.get(*k));
+                    // A swatch's click: the dialog plumbing opens the picker once it is drawn.
+                    if let Some(field) = p.as_object_mut().and_then(|o| o.remove(color_picker::REQUEST)) {
+                        f.insert(color_picker::REQUEST.into(), json!({"effect": sel_row, "field": field}));
+                    }
                     f.insert(pkey, p);
                     if let Some(key) = shared {
                         share_global_light(f, &selected, key);
@@ -1133,11 +1212,16 @@ impl Form<'_> {
                     p[key] = json!(v.round());
                 }
             }
+            // A swatch: clicking it opens the Color Picker over the dialog ([`color_picker`]).
             P::Color => {
                 let hexs = p.get(key).and_then(Value::as_str).unwrap_or("#000000").to_string();
-                let mut c = parse_hex(&hexs);
-                if ui.color_edit_button_srgba(&mut c).on_hover_text(tl!(label)).changed() {
-                    p[key] = json!(format!("#{:02x}{:02x}{:02x}", c.r(), c.g(), c.b()));
+                let c = parse_hex(&hexs);
+                let (rect, resp) = ui.allocate_exact_size(vec2(36.0, 18.0), Sense::click());
+                ui.painter().rect_filled(rect, t.radius_sm, c);
+                let border = if resp.hovered() { t.accent_border } else { t.field_border };
+                ui.painter().rect_stroke(rect, t.radius_sm, Stroke::new(1.0, border), StrokeKind::Inside);
+                if resp.on_hover_text(tl!(label)).clicked() {
+                    p[color_picker::REQUEST] = json!(key);
                 }
             }
             P::Blend => {
@@ -1999,6 +2083,49 @@ mod tests {
         assert_eq!(d.fields["layer"], json!(with_fx.0));
         assert!(d.fields["fx:dropShadow"].is_object(), "the existing drop shadow");
         assert!(!d.fields.contains_key("rows:dropShadow"), "not a second instance");
+    }
+
+    /// Issue #28: a colour swatch opens the Color Picker over the dialog; the canvas previews the
+    /// colour it holds, OK writes it into the effect, and the dialog's OK applies it. The dialog
+    /// can't be confirmed under its picker, and closing it closes the picker.
+    #[test]
+    fn a_colour_swatch_opens_the_color_picker_over_the_dialog() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        app.run("file.new", json!({"width": 32, "height": 32})).unwrap();
+        app.run("layer.new.layer", json!({})).unwrap();
+        let layer = app.session.active().unwrap().active_layer.unwrap();
+        app.run("layer.layerStyle.replace", json!({"layer": layer.0, "effects": [{"kind": "stroke", "params": defaults("stroke")}]})).unwrap();
+        let parent = open(&mut app, Some("stroke")).unwrap();
+        // The swatch's click, as the form leaves it.
+        let d = app.ui.dialogs.iter_mut().find(|d| d.id == parent).unwrap();
+        d.fields.insert(color_picker::REQUEST.into(), json!({"effect": "stroke", "field": "color"}));
+        color_picker::take_request(&mut app, parent).unwrap();
+        let picker = app.ui.dialogs.last().unwrap().id;
+        assert_ne!(picker, parent);
+        assert!(color_picker::owns(&app.ui.dialogs.last().unwrap().fields) && color_picker::has_child(&app, parent));
+        assert!(!app.ui.dialogs.iter().find(|d| d.id == parent).unwrap().fields.contains_key(color_picker::REQUEST));
+        // Not a colour, or not the top dialog: refused.
+        assert!(color_picker::open(&mut app, parent, "stroke", "size").is_err());
+        // The picker's colour shows in the preview, not yet in the dialog.
+        app.ui.dialogs.last_mut().unwrap().fields.insert("color".into(), json!("#0080ff"));
+        let fields = app.ui.dialogs.iter().find(|d| d.id == parent).unwrap().fields.clone();
+        assert_eq!(color_picker::preview_fields(&app, parent, &fields)["p:stroke"]["color"], json!("#0080ff"));
+        assert_ne!(fields["p:stroke"]["color"], json!("#0080ff"));
+        assert!(crate::dialogs::confirm(&mut app, parent).is_err(), "the picker first");
+        // OK on the picker: the colour goes into the dialog; OK on the dialog applies it.
+        crate::dialogs::confirm(&mut app, picker).unwrap();
+        assert!(!color_picker::has_child(&app, parent));
+        assert_eq!(app.ui.dialogs.iter().find(|d| d.id == parent).unwrap().fields["p:stroke"]["color"], json!("#0080ff"));
+        crate::dialogs::confirm(&mut app, parent).unwrap();
+        let st = app.session.active().unwrap();
+        let Some(Effect::Stroke(sf)) = st.doc.layer(layer).unwrap().effects.items.first() else { panic!("a stroke") };
+        let FxPaint::Color(c) = &sf.paint else { panic!("a colour stroke") };
+        assert_eq!(crate::color_picker_ui::hex(c.to_rgb()), "#0080ff");
+        // Cancelling the dialog closes its picker.
+        let parent = open(&mut app, Some("stroke")).unwrap();
+        color_picker::open(&mut app, parent, "stroke", "color").unwrap();
+        crate::dialogs::cancel(&mut app, parent).unwrap();
+        assert!(app.ui.dialogs.is_empty());
     }
 
     /// #2288: the selected effect row must dim again when its checkbox is cleared.
