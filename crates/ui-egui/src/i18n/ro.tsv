@@ -2064,3 +2064,2335 @@
 	Faster	Mai rapid
 	More Accurate	Mai precis
 	Reset	Resetare
+	Channel Color	Culoare canal
+	Color Indicates:	Culoarea indică:
+	Solidity:	Soliditate:
+	Ink Characteristics	Caracteristici cerneală
+	Paper Width	Lățime hârtie
+	Paper Height	Înălțime hârtie
+	Columns	Coloane
+	Rows	Rânduri
+	Number	Număr
+	Margin	Margine
+	Top:	Sus:
+	Left:	Stânga:
+	Bottom:	Jos:
+	Right:	Dreapta:
+	Target:	Destinație:
+	Selected Artboards	Planșe de lucru selectate
+	Center Columns	Centrează coloanele
+	Clear Existing Guides	Șterge ghidajele existente
+	Invalid guide layout	Aspect de ghidaje nevalid
+	Leave empty for automatic size	Lăsați gol pentru dimensiune automată
+	5 Columns, 3 Rows	5 coloane, 3 rânduri
+	8 Columns	8 coloane
+	12 Columns	12 coloane
+	Selected	Selectate
+	Scope	Domeniu de aplicare
+	Top Left	Stânga sus
+	Top Right	Dreapta sus
+	Bottom Left	Stânga jos
+	Bottom Right	Dreapta jos
+	Open EXR Parts…	Deschidere părți EXR…
+	Add beauty precomp from the AOVs	Adaugă precompoziția pasului de bază (beauty) din AOV-uri
+	Remove from Recent	Elimină din recente
+	Remove {name} from Recent	Elimină {name} din recente
+	Minimize	Minimizare
+	Maximize	Optimizare
+	Restore	Restaurare
+	{name} can't keep everything in this document	{name} nu poate păstra totul în acest document
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Alegeți un format care păstrează totul, cum ar fi Photoshop (PSD), sau salvați o copie.
+	Source Files	Fișiere sursă
+	Use:	Utilizare:
+	Files	Fișiere
+	Add Open Files	Adaugă fișiere deschise
+	Sort By Name	Sortează după nume
+	Attempt to Automatically Align Source Images	Încearcă alinierea automată a imaginilor sursă
+	Create Smart Object after Loading Layers	Creează obiect inteligent după încărcarea straturilor
+	Show in Explorer	Afișare în Explorer
+	Show in Folder	Afișare în dosar
+	Add to Dictionary	Adaugă în dicționar
+	No Spelling Suggestions	Nicio sugestie ortografică
+	Delete and Fill Selection	Șterge și umple selecția
+	Transform Again on a Copy	Transformă din nou pe o copie
+	Set horizontal skew	Setează înclinarea orizontală
+	Set vertical skew	Setează înclinarea verticală
+	Background from Layer	Fundal din strat
+	Background From Layer	Fundal din strat
+	Use Global Light	Utilizează lumină globală
+	Choose Stack Mode:	Alege modul de stivuire:
+	Merge Group	Unire grup
+	Select Layer Above	Selectare strat de deasupra
+	Select Layer Below	Selectare strat dedesubt
+	Select Top Layer	Selectare strat superior
+	Select Bottom Layer	Selectare strat inferior
+	Add Layer Above to Selection	Adaugă stratul de deasupra la selecție
+	Add Layer Below to Selection	Adaugă stratul dedesubt la selecție
+	Smart Radius	Rază inteligentă
+	Shift Edge	Deplasare margine
+	Decontaminate	Decontaminare
+	Output	Ieșire
+	Refine Edge	Rafinare margine
+	No pin selected	Niciun pin selectat
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Faceți clic pe imagine pentru a adăuga un pin; trageți un pin pentru al muta sau inelul său pentru a-i modifica neclaritatea. Ștergere elimină pinul selectat.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Trageți de mânerele de pe contur pentru a redimensiona și roti, de pătrat pentru a rotunji colțurile și de punctele din interior pentru a stabili unde începe neclaritatea.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Trageți pinul pentru a muta banda sau inelul său pentru a schimba neclaritatea. Trageți liniile continue pentru a lărgi banda clară, liniile întrerupte pentru a seta tranziția și punctele pentru a o roti.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Trageți de mânerele de pe contur pentru a redimensiona și roti; inelul setează unghiul de neclaritate.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Resetează instrumentul
+	Reset All Tools	Resetează toate instrumentele
+	Reset all tools to their default settings?	Resetați toate instrumentele la setările implicite?
+	Pro Light Gray Theme	Temă Pro gri deschis
+	Pro Light Theme	Temă Pro deschisă
+	Adwaita Light Theme	Temă Adwaita deschisă
+	Adwaita Dark Theme	Temă Adwaita întunecată
+	Solarized dark	Solarized întunecat
+	Solarized Dark Theme	Temă Solarized întunecată
+	Breeze dark	Breeze întunecat
+	Breeze Dark Theme	Temă Breeze întunecată
+	Breeze light	Breeze deschis
+	Breeze Light Theme	Temă Breeze deschisă
+	Soft dark	Moale întunecat
+	Soft light	Moale deschis
+	Soft Dark Theme	Temă moale întunecată
+	Soft Light Theme	Temă moale deschisă
+	PhotoSplice Website	Site web PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice pe GitHub
+	ArtCraft Website	Site web ArtCraft
+	Join the ArtCraft Discord…	Alăturați-vă pe Discord la ArtCraft…
+	Refine Strokes	Rafinare tușe
+	All shortcuts reset to PhotoSplice defaults.	Toate scurtăturile au fost resetate la valorile implicite PhotoSplice.
+	Add Mask to Selection	Adaugă mască la selecție
+	Subtract Mask from Selection	Scade masca din selecție
+	Intersect Mask with Selection	Intersectează masca cu selecția
+	Custom background color	Culoare de fundal personalizată
+	Save Settings…	Salvare setări…
+	Load Settings…	Încărcare setări…
+	Save these settings as a Camera Raw .xmp file	Salvați aceste setări ca fișier .xmp Camera Raw
+	Load settings from a Camera Raw .xmp file	Încărcați setările dintr-un fișier .xmp Camera Raw
+	Loaded Camera Raw settings from {file}	Setări Camera Raw încărcate din {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Setări Camera Raw încărcate din {file} ({n} neacceptate)
+	Automatic	Automat
+	Bicubic Smoother (enlargement)	Bicubic mai neted (mărire)
+	Bicubic Sharper (reduction)	Bicubic mai clar (reducere)
+	Manage submitted jobs in the system print queue	Gestionați lucrările trimise în coada de imprimare a sistemului
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Clic: colț · Tragere: neted · {alt}-tragere: rupe mânerul · Clic sau tragere pe primul punct: închidere · {key} finalizare · Esc anulare
+	Add Shortcut	Adaugă scurtătură
+	Delete layer ‘{name}’?	Ștergeți stratul „{name}”?
+	Delete {count} layers? {names}	Ștergeți {count} straturi? {names}
+	Delete layer?	Ștergeți stratul?
+	The document is closed	Documentul este închis
+	The document or selected layers changed. Please request deletion again.	Documentul sau straturile selectate s-au modificat. Solicitați din nou ștergerea.
+	Missing delete command	Lipsește comanda de ștergere
+	Invalid delete command	Comandă de ștergere nevalidă
+	Layer deleted, but confirmation preference could not be saved: {error}	Stratul a fost șters, dar preferința de confirmare nu a putut fi salvată: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Glisarea și plasarea nativă a fișierelor nu este disponibilă
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Glisarea și plasarea nativă a fișierelor nu este acceptată încă pe Wayland. Utilizați Fișier › Deschidere sau copiați imaginea în managerul de fișiere și inserați-o cu {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Pentru a plasa fișiere, porniți PhotoSplice sub XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Sau setați Preferințe › Performanță › Server afișaj Linux la X11: PhotoSplice va porni întotdeauna sub XWayland.
+	Edit › Paste	Editare › Inserare
+	Use File › Open, or paste a copied image with {paste}.	Utilizați Fișier › Deschidere sau inserați o imagine copiată cu {paste}.
+	Fill Screen	Umple ecranul
+	Gradient Preset Options	Opțiuni predefinite pentru degrade
+	Import .GRD	Importă .GRD
+	Choose a gradient file (.grd).	Alegeți un fișier de degrade (.grd).
+	Import brushes (.abr)	Importă pensule (.abr)
+	Join us on Discord	Alăturați-vă pe Discord
+	Refine	Rafinare
+	Remove Tool	Instrument Eliminare
+	Import Shortcuts…	Importă scurtături…
+	Load a keyboard shortcut set saved as .kys	Încărcați un set de scurtături de tastatură salvat ca .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	S-au importat {n} scurtături din {file}. Faceți clic pe OK pentru a le păstra.
+	{n} commands are not in PhotoSplice.	{n} comenzi nu există în PhotoSplice.
+	Keyboard shortcuts imported	Scurtături de tastatură importate
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Setul dvs. de scurtături de tastatură {set} este utilizat aici: {n} scurtături diferit de cele implicite. Editare › Scurtături de tastatură le afișează; Resetare totală la implicite anulează.
+	Import keyboard shortcuts?	Doriți să importați scurtăturile de tastatură?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice a găsit setul dvs. de scurtături de tastatură {set} dintr-un alt editor de imagini de pe acest computer: {n} dintre scurtăturile sale diferit de cele din PhotoSplice. Doriți să le importați?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Editare › Scurtături de tastatură › Resetare totală la implicite anulează o importare.
+	Don't Import	Nu importa
+	The keyboard shortcut set was not imported: {error}	Setul de scurtături de tastatură nu a fost importat: {error}
+	Symmetry Off	Simetrie dezactivată
+	Location	Locație
+	Location:	Locație:
+	Slant	Înclinare
+	New Document With Mask	Document nou cu mască
+	New Layer With Mask	Strat nou cu mască
+	New Layer	Strat nou
+	Save Preset…	Salvare presetare…
+	Preset Name	Nume presetare
+	No saved presets yet.	Nicio presetare salvată încă.
+	ArtCraft	ArtCraft
+	Block	Bloc
+	Default PhotoSplice Size	Dimensiune implicită PhotoSplice
+	Single Row Marquee Tool	Instrument Selecție rând unic
+	Single Column Marquee Tool	Instrument Selecție coloană unică
+	Horizontal Type Mask Tool	Instrument Mască text orizontal
+	Vertical Type Mask Tool	Instrument Mască text vertical
+	Could not use the move tool because the layer is locked.	Nu s-a putut utiliza instrumentul de mutare deoarece stratul este blocat.
+	Could not complete the Free Transform command because the layer is locked.	Nu s-a putut finaliza comanda Transformare liberă deoarece stratul este blocat.
+	Direct Selection Tool	Instrument Selecție directă
+	Add Anchor Point Tool	Instrument Adăugare punct de ancorare
+	Delete Anchor Point Tool	Instrument Ștergere punct de ancorare
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Faceți clic pe un segment pentru a adăuga un punct de ancorare · {alt}-clic pe un punct de ancorare pentru al șterge
+	Click an anchor point to delete it · {alt}-click a segment to add one	Faceți clic pe un punct de ancorare pentru al șterge · {alt}-clic pe un segment pentru a adăuga unul
+	Convert Point Tool	Instrument Conversie punct
+	Pro (Light)	Pro (deschis)
+	Pro (Light Gray)	Pro (gri deschis)
+	Rasterize Layers	Rasterizează straturile
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} x {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} strat|{n} straturi
+	Show canvas dots	Afișează punctele de pe panză
+	Clip thumbnails to layer bounds	Tăiere miniatură la limitele stratului
+	Lossless	Fără pierderi
+	Low resolution previews	Previzualizări de rezoluție joasă
+	Open in camera raw	Deschidere în camera raw
+	Pro light	Pro deschis
+	Pro light gray	Pro gri deschis
+	Enable animations	Activare animații
+	Show highlight on rollover	Afișează evidențierea la trecerea cursorului
+	System title bar	Bară de titlu a sistemului
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita întunecat
+	Update the current brush with these settings	Actualizați pensula curentă cu aceste setări
+	Import Brushes… (.abr or image)	Importă pensule… (.abr sau imagine)
+	Import Brush from Image…	Importă pensulă din imagine…
+	More documents	Mai multe documente
+	Rasterize Layer Style	Rasterizează stilul stratului
+	New Brush Preset…	Presetare pensulă nouă…
+	Capture Brush Size in Preset	Captură dimensiune pensulă în prepresetare
+	Include Tool Settings	Include setările instrumentului
+	Include Color	Include culoarea
+	Enter a name for the brush preset	Introduceți un nume pentru presetarea de pensulă
+	A brush preset with this name already exists	O presetare de pensulă cu acest nume există deja
+	Brush Preset Options	Opțiuni presetare pensulă
+	Brush Name	Nume pensulă
+	Brush Stroke	Tușă de pensulă
+	Brush Tip	Vârf de pensulă
+	Mixer Brush Tool	Instrument Pensulă amestec
+	Color Replacement Tool	Instrument Înlocuire culoare
+	Gradient Editor	Editor degrade
+	Gradient picker	Selector de degrade
+	Gradient stops	Puncte de degrade
+	Save As Preset	Salvare ca presetare
+	The gradient the Gradient tool paints with	Degradeul cu care pictează instrumentul Degrade
+	Adds the current gradient to the Gradients panel	Adaugă degradeul curent la panoul Degradeuri
+	Linux display server	Server de afișare Linux
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Documentul „{name}” nu are un profil {mode} încorporat.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Documentul „{name}” are un profil de culoare încorporat care nu se potrivește cu spațiul de lucru {mode} curent.
+	Working: {working}	De lucru: {working}
+	Developing {name}	Se dezvoltă {name}
+	Opened {name}	S-a deschis {name}
+	Saved {name}	S-a salvat {name}
+	Saving {name}	Se salvează {name}
+	Saving {percent}	Se salvează {percent}
+	A save to {name} is still running; try again when it finishes	O salvare în {name} este încă în curs; încercați din nou când se termină
+	{label} is writing the file and can no longer be cancelled	{label} scrie fișierul și nu mai poate fi anulat
+	Color Range	Gama de culori
+	Adaptive Wide Angle	Unghi larg adaptiv
+	Chalk & Charcoal	Cretă și cărbune
+	Charcoal	Cărbune
+	Chrome	Crom
+	Conté Crayon	Cretă Conté
+	Graphic Pen	Stilou grafic
+	Halftone Pattern	Model semitonuri
+	Note Paper	Hârtie de scris
+	Photocopy	Fotocopie
+	Plaster	Tencuială
+	Reticulation	Reticulație
+	Stamp	Timbru
+	Torn Edges	Margini rupte
+	Water Paper	Hârtie udă
+	Pencil	Creion
+	Clone Stamp	Timbru clonă
+	Dodge	Subexpunere
+	Burn	Supraexpunere
+	Quick Selection	Selecție rapidă
+	History Brush	Pensulă istoric
+	Color Replacement	Înlocuire culoare
+	New Group	Grup nou
+	Layer Comp	Compoziție de niveluri
+	Alpha	Alfa
+	Make	Producător
+	Model	Model
+	F	F
+	Artist	Artist
+	Spot Color	Culoare spot
+	Roman	Normal
+	Bold Italic	Aldin italic
+	Justification	Justificare
+	Symbols	Simboluri
+	Punctuation	Punctuație
+	Make Work Path	Creează contur de lucru
+	Make Selection	Creează selecție
+	Fill Path	Umple conturul
+	Stroke Path	 trasează conturul
+	Delete Path	Șterge conturul
+	W	l
+	H	Î
+	Ruler	Riglă
+	New Layer Comp	Compoziție de niveluri nouă
+	Duplicate Layer Comp	Duplică compoziția de niveluri
+	Rename Layer Comp	Redenumește compoziția de niveluri
+	Apply Layer Comp	Aplică compoziția de niveluri
+	Update Layer Comp	Actualizează compoziția de niveluri
+	Method	Metodă
+	Author	Autor
+	Software	Software
+	Pencil Tool	Instrument Creion
+	Pixel	Pixel
+	Adjustment	Corecție
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Trage (lasou) sau clic pe puncte (poligonal) · {add} adaugă · {sub} scade
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Trage un chenar de decupare · trage în interior pentru a muta · marginile redimensionează ({ratio} raport, {centre} centru) · Spațiu mută în timpul desenului · săgețile deplasează · X inversează orientarea · {commit} confirmă · Esc anulează
+	{mode} Color · {bits} bit	Culoare {mode} · {bits} biți
+	Scrubby Zoom	Zoom rapid
+	Auto Erase	Ștergere automată
+	Color Adaptation	Adaptare culoare
+	Preserve Transparency	Păstrează transparența
+	New Style…	Stil nou…
+	shortcut	comandă rapidă
+	Saved	Salvat
+	Arc	Arc
+	Arch	Arc inferior
+	Bulge	Umflătură
+	Shell Lower	Scoică inferioară
+	Shell Upper	Scoică superioară
+	Flag	Steag
+	Fish	Pește
+	Wave	Val
+	Rise	Creștere
+	Inflate	Umflare
+	Twist	Răsucire
+	Squeeze	Compresie
+	Mask	Mască
+	Channel	Canal
+	Rectangle	Dreptunghi
+	New Channel	Canal nou
+	Save Selection	Salvează selecția
+	Load Selection	Încarcă selecția
+	Shadow Clipping Warning (U)	Avertisment de tăiere a umbrelor (U)
+	Highlight Clipping Warning (O)	Avertisment de tăiere a luminilor (O)
+	Show Lab Color Readouts	Afișează citirile de culoare Lab
+	Show Vectorscope	Afișează vectorscopul
+	Show Red at 3 o'clock	Afișează roșul la ora 3
+	Show Skin Tone Indicator	Afișează indicatorul de nuanță a pielii
+	Tone Histogram	Histogramă de tonuri
+	Show Selected Region	Afișează regiunea selectată
+cameraRaw	Light	Lumină
+	Camera Raw Filter ({layer})	Filtru Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Toni luminoși
+cameraRaw	Darks	Toni întunecați
+cameraRaw	Red	Roșu
+cameraRaw	Orange	Portocaliu
+cameraRaw	Yellow	Galben
+cameraRaw	Green	Verde
+cameraRaw	Aqua	Acvatic
+cameraRaw	Blue	Albastru
+cameraRaw	Purple	Purpuriu
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Fuziune
+cameraRaw	Tint	Nuanță
+cameraRaw	Temperature	Temperatură culoare
+cameraRaw	Amount	Cantitate
+	Patch Tool	Instrument Plasture
+	Transform On Drop	Transformă la eliberare
+	Scale or rotate the moved area, then press {key}	Redimensionează sau rotește zona mutată, apoi apasă {key}
+	Now drag the selection onto another area	Acum trage selecția peste altă zonă
+	No patterns	Niciun model
+	Enable {name}	Activează {name}
+	Hold Alt while drawing for straight segments	Ține apăsat Alt în timp ce desenezi pentru segmente drepte
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Trage sau fă clic pe punctele poligonului · ține apăsat Alt în timpul selectării cu lasoul pentru segmente drepte · {add} adaugă · {sub} înainte de desenare scade
+	Targa Options	Opțiuni Targa
+	24 bits/pixel	24 biți/pixel
+	32 bits/pixel	32 biți/pixel
+	Style {name} saved	Stilul {name} a fost salvat
+	Make Default	Setează ca implicit
+	Reset to Default	Restabilește valorile implicite
+	Full-resolution preview unavailable	Previzualizarea la rezoluție maximă nu este disponibilă
+	Magnetic Lasso Tool	Instrument Lasou magnetic
+	Frequency	Frecvență
+	Use tablet pressure to change pen width	Folosește presiunea tabletei pentru a schimba lățimea stiloului
+	About	Despre
+	Contributors	Colaboratori
+	Models	Modele
+	Sort	Sortează
+	Username	Nume de utilizator
+	Display name	Nume afișat
+	Real name	Nume real
+	Reverse the order	Inversează ordinea
+	Grab bag	Colecție liberă
+	Table	Tabel
+	Name (A–Z)	Nume (A–Z)
+	Merged PRs	PR-uri fuzionate
+	Commits	Commit-uri
+	Lines added	Linii adăugate
+	Lines deleted	Linii șterse
+	Line delta	Diferență linii
+	Binary assets added	Resurse binar adăugate
+	Binary assets removed	Resurse binar eliminate
+	First commit	Primul commit
+	First	Primul
+	Last commit	Ultimul commit
+	Last	Ultimul
+	Contributors: {contributors} · Commits: {commits}	Colaboratori: {contributors} · Commit-uri: {commits}
+	No contributor data was built into this copy.	Nu s-au inclus date despre colaboratori în această copie.
+	No model credits were built into this copy.	Nu s-au inclus credite despre modele în această copie.
+	Company	Companie
+	Version	Versiune
+	% of all commits	% din toate commit-urile
+	Lines +/−	Linii +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR-uri, {commits} commit-uri, +{added} / −{deleted} linii (Δ {delta}), +{binAdded} / −{binDeleted} resurse binar, {first} – {last}
+	Blend If:	Îmbină dacă:
+	Channels:	Canale:
+	Knockout	Decupare
+	Create new swatch	Creează eșantion nou
+	New Swatch…	Eșantion nou…
+	New Swatch Group…	Grup de eșantioane nou…
+	Import Swatches…	Importă eșantioane…
+	Replace Swatches…	Înlocuiește eșantioanele…
+	Export Swatches…	Exportă eșantioanele…
+	Export Swatches for Exchange…	Exportă eșantioanele pentru schimb…
+	Reset Swatches	Resetează eșantioanele
+	Add to Swatches	Adaugă la eșantioane
+	Apply At Canvas Bounds	Aplică la marginile canvasului
+	Color Picker (Text Color)	Selector de culoare (Culoare text)
+	Color Picker ({name})	Selector de culoare ({name})
+	Color Picker (Fill Color)	Selector de culoare (Culoare de umplere)
+	Fill color	Culoare de umplere
+	Color Picker (Stroke Color)	Selector de culoare (Culoare contur)
+	Stroke color	Culoare contur
+	Pick screen color	Alege culoarea de pe ecran
+	Sample a pixel anywhere on the screen	Eșantionează un pixel oriunde pe ecran
+	Click to pick · Esc to cancel	Fă clic pentru a alege · Esc pentru a anula
+	Pick a screen pixel or press Esc to cancel	Alege un pixel de pe ecran sau apasă Esc pentru a anula
+	Scroll to zoom	Derulează pentru a mări
+	Drag to pan · Scroll to zoom · Double-click to fit	Trage pentru a muta · Derulează pentru a mări · Dublu clic pentru potrivire
+	Show/Hide All Panels	Afișează/ascunde toate panourile
+	Show/Hide Panels	Afișează/ascunde panourile
+	Could not open	Nu s-a putut deschide
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: calea nu este Unicode validă; redenumește fișierul și deschide-l din nou.
+	Contents:	Conținut:
+	Custom Pattern:	Model personalizat:
+	Foreground Color	Culoare prim-plan
+	Color…	Culoare…
+	50% Gray	Gri 50%
+	{size} (was {old})	{size} (a fost {old})
+	Cone	Con
+	Cone (Inverted)	Con (inversat)
+	Domed	Bombat
+	Domed (Inverted)	Bombat (inversat)
+	Diagonal (Descending)	Diagonal (descendent)
+	Contour Editor	Editor de contur
+	Anti-aliased	Cu anti-aliasing
+	Corner	Colț
+	Gloss Contour	Contur lucios
+	Contour	Contur
+	Cone - Inverted	Con - inversat
+	Cove - Deep	Scobitură - adâncă
+	Cove - Shallow	Scobitură - puțin adâncă
+	Half Round	Semicerc
+	Ring	Inel
+	Ring - Double	Inel - dublu
+	Rolling Slope - Descending	Pantă lină - descendentă
+	Rounded Steps	Pași rotunzi
+	Sawtooth 1	Dinte de ferăstrău 1
+	Red Eye Tool	Instrument Ochi roșii
+	Red Eye	Ochi roșii
+	Pupil Size	Dimensiune pupilă
+	Darken Amount	Grad de întunecare
+	Click a red pupil to neutralize it	Fă clic pe o pupilă roșie pentru a o neutraliza
+	open source	open source
+	…and {n} more	…și încă {n}
+	Eyedroppers:	Contagocare:
+	Set Black Point	Setează punctul negru
+	Set Neutral Gray Point	Setează punctul gri neutru
+	Set White Point	Setează punctul alb
+	Unavailable in this color mode	Indisponibil în acest mod de culoare
+	Selection Preview:	Previzualizare selecție:
+	Black Matte	Fundal negru
+	White Matte	Fundal alb
+	Seafoam	Spumă de mare
+	Indigo	Indigo
+	Fuchsia	Fucsia
+	Violet	Violet
+	Large document: redrawing on the CPU	Document mare: se redesenează pe CPU
+	Redrawing	Redesenare
+	This redraw took {seconds} s on the CPU.	Acest redesenat a durat {seconds} s pe CPU.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Modificările care afectează întregul document, cum ar fi modul de fuziune, opacitatea sau vizibilitatea unui strat, îl redesenează integral.
+	The GPU compositor wasn't used: {reason}	Compozitorul GPU nu a fost utilizat: {reason}
+fontWeight	Thin	Subțire
+fontWeight	ExtraLight	Extralegere
+fontWeight	Light	Ușor
+fontWeight	Regular	Normal
+fontWeight	Medium	Mediu
+fontWeight	SemiBold	Semialdin
+fontWeight	Bold	Aldin
+fontWeight	ExtraBold	Extraaldin
+fontWeight	Black	Negru
+fontWeight	Italic	Italic
+	Pattern Stamp Tool	Instrument Tampilă cu model
+	Pattern Stamp	Tampilă cu model
+	Impressionist	Impressionist
+	Rotate View	Rotește vizualizarea
+	Rotate View Tool	Instrument Rotește vizualizarea
+	Reset View	Resetare vizualizare
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Trage în jurul centrului pentru a roti vizualizarea  ·  Shift restrânge la 15°
+	Dual Axis	Axe duble
+	Diagonal	Diagonal
+	Transform Symmetry	Transformă simetria
+	Point Sample	Eșantion punctiform
+	3 by 3 Average	Media 3 × 3
+	5 by 5 Average	Media 5 × 5
+	11 by 11 Average	Media 11 × 11
+	31 by 31 Average	Media 31 × 31
+	51 by 51 Average	Media 51 × 51
+	101 by 101 Average	Media 101 × 101
+	Sample Size:	Dimensiune eșantion:
+	All Layers No Adjustments	Toate straturile fără ajustări
+	Current & Below No Adjustments	Stratul curent și inferioare fără ajustări
+	Show Sampling Ring	Afișează inelul de eșantionare
+	Out of gamut for printing: click for the nearest printable colour	În afara gamei de tipărire: faceți clic pentru cea mai apropiată culoare imprimabilă
+	Not a web colour: click for the nearest web colour	Nu este o culoare web: faceți clic pentru cea mai apropiată culoare web
+	Color to Alpha…	Culoare la alfa…
+	Transparency Threshold	Prag de transparență
+	Opacity Threshold	Prag de opacitate
+	PhotoSplice — Screen Color Picker	PhotoSplice — Selector de culoare de pe ecran
+	Rasterize svg groups deeper than	Rasterizează grupurile SVG mai adânci de
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 dezactivează acest prag; grupurile SVG imbricate la mai mult de 100 de niveluri sunt întotdeauna rasterizate.
+	Rule of Thirds	Regula treimilor
+	Triangle	Triunghi
+	Golden Ratio	Secțiunea de aur
+	Golden Spiral	Spirala de aur
+	Auto Show Overlay	Afișare automată a suprapunerii
+	Always Show Overlay	Afișare permanentă a suprapunerii
+	Never Show Overlay	Nu se afișează niciodată suprapunerea
+	Cycle Overlay	Comutare suprapunere
+	Cycle Orientation	Comutare orientare
+	Set the overlay options for the Crop tool	Setează opțiunile de suprapunere pentru unealta Decupare
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-clic a dus la desktop, care mută ferestrele cu Alt-glisare. Setează tasta de mutare a ferestrelor la Super sau blochează tasta Alt în Fereastră › Taste modificatoare.
+	Color Picker (Layer Style Color)	Selector de culori (Culoare stil nivel)
+	Auto Hide Notifications	Ascundere automată a notificărilor
+	Notification Duration (seconds)	Durata notificării (secunde)
+	Bundle Arrow-Key Nudges	Grupare deplasări cu tastele săgeată
+	Nudge Bundle Pause (ms)	Pauză grupare deplasări (ms)
+	Appearance Mode	Mod de afișare
+	Dark Theme	Temă întunecată
+	Light Theme	Temă deschisă
+	Pro Medium	Pro Mediu
+	Studio Light	Studio Light
+	Next Appearance Mode	Următorul mod de afișare
+	Sync with system	Sincronizare cu sistemul
+	Active	Activ
+	Color Picker (Solid Color)	Selector de culori (Culoare solidă)
+	Straighten the image by drawing a line on it	Îndreaptă imaginea desenând o linie pe aceasta
+	Set additional Crop options	Setează opțiuni suplimentare de decupare
+	Show Cropped Area	Afișare zonă decupată
+	Enable Crop Shield	Activare scut decupare
+	Match Canvas	Potrivire cu canvasul
+	Auto Adjust Opacity	Reglare automată a opacității
+	Crop Shield color	Culoare scut decupare
+	Color Picker (Crop Shield Color)	Selector de culori (Culoare scut decupare)
+	From Center	Din centru
+	Link radii	Corelare raze
+	Star Ratio:	Raport stea:
+	Create Rectangle	Creează dreptunghi
+	Create Ellipse	Creează elipsă
+	Create Triangle	Creează triunghi
+	Create Polygon	Creează poligon
+	Pressure curve	Curbă de presiune
+	Click to add a point, right-click to remove	Fă clic pentru a adăuga un punct, clic dreapta pentru a-l elimina
+	Some brush presets could not be loaded	Unele predefiniri de pensule nu au putut fi încărcate
+	Retry saving presets	Reîncearcă salvarea predefinirilor
+	Brush preset changes are not saved: {error}	Modificările aduse predefinirilor de pensule nu sunt salvate: {error}
+	Keep this tab open to retain your brushes.	Menține această filă deschisă pentru a păstra pensulele.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Stocarea în browser nu este disponibilă; pensulele sunt valabile doar pentru această sesiune. Menține această filă deschisă pentru a le păstra.
+	Saving brush presets… Keep this tab open until saving finishes.	Se salvează predefinirile de pensule… Menține această filă deschisă până la finalizarea salvării.
+	Reflect	Reflexie
+	Glow	Iluminare
+	Negation	Negație
+	XOR	XOR
+	Color Burn (Paint.NET)	Arderea culorii (Paint.NET)
+	Color Dodge (Paint.NET)	Subexpunere culoare (Paint.NET)
+	Stroke Options	Opțiuni contur
+	Solid	Continuu
+	Dashed	Punctuat
+	Dotted	Punctat
+	Alignment	Aliniere
+	Caps	Capete
+	Butt / Flat	Tăiat / Plat
+	Corners	Colțuri
+	Miter	Echer
+	Round	Rotunjit
+	Bevel	Cerșetor
+	Miter limit	Limită miter
+	Dashed line	Linie întreruptă
+	Dash	Trat
+	Gap	Spațiu
+	Dash / gap lengths × stroke width	Lungimi trat / spațiu × lățime contur
+	Add pair	Adaugă pereche
+	Remove pair	Elimină perechea
+	Dash offset	Decalaj trat
+	Open paths use centered strokes	Traseele deschise utilizează contururi centrate
+	Use finite lengths and a positive pattern total	Utilizează lungimi finite și un total pozitiv al modelului
+	No subject found — try Object Selection or the Lasso	Nu s-a găsit niciun subiect — încearcă Selecția obiectului sau Lasoul
+	Quick Selection found nothing there	Selecția rapidă nu a găsit nimic acolo
+	Object Selection found nothing there — try a tighter rectangle	Selecția obiectului nu a găsit nimic acolo — încearcă un dreptunghi mai strâns
+	No subject found — try a rectangle around the object	Nu s-a găsit niciun subiect — încearcă un dreptunghi în jurul obiectului
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Fă clic pe primul punct sau apasă {key} pentru a închide · {del} elimină un punct · Esc anulează
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Fă clic, apoi deplasează-te de-a lungul unei margini · fă clic pentru a fixa un punct · {alt}-clic pentru un segment drept · dublu-clic pentru a închide
+	Follows only edges this close to the pointer ([ and ] change it)	Urmărește doar marginile aflate atât de aproape de indicator ([ și ] modifică valoarea)
+	Higher values follow only edges that contrast sharply with their surroundings	Valorile mai mari urmăresc doar marginile puternic contrastante față de mediul înconjurător
+	How often fastening points are placed by themselves	Cât de des sunt amplasate automat punctele de fixare
+	Appearance Settings…	Setări de aspect…
+	Add to favorites	Adaugă la favorite
+	Remove from favorites	Elimină din favorite
+	Camera Data	Date cameră
+cameraData	Make	Marcă
+cameraData	Model	Model
+cameraData	Date Taken	Data fotografierii
+cameraData	Exposure	Timp de expunere
+cameraData	F-Stop	Diafragmă
+cameraData	ISO Speed	Sensibilitate ISO
+cameraData	Focal Length	Distanță focală
+cameraData	Focal Length (35 mm)	Distanță focală (35 mm)
+cameraData	Lens	Obiectiv
+	Activate Panel	Activează panoul
+	Change Panel Group	Schimbă grupul de panouri
+	Change Panel Layout	Schimbă dispunerea panourilor
+	Close Panel	Închide panoul
+	Dock Panel	Ancorează panoul
+	Float Panel	Panou flotant
+	Move Panel	Mută panoul
+	Group with	Grupează cu
+	Panel menu	Meniu panou
+	Resize panel window	Redimensionează fereastra panoului
+	Resize panels	Redimensionează panourile
+	Use Classic Mode	Utilizează modul clasic
+	Auto Center Preview	Centrează previzualizarea automat
+	Next Document	Documentul următor
+	Previous Document	Documentul precedent
+	W x H x Resolution	L x Î x Rezoluție
+	Front Image	Imagine din față
+	Frame Tool	Unealtă Cadru
+	Create a new rectangular frame	Creează un cadru dreptunghiular nou
+	Create a new elliptical frame	Creează un cadru eliptic nou
+	Include in playback	Include în redare
+	Perspective Crop Tool	Unealtă Decupare perspectivă
+	Show Grid	Afișare grilă
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Trascinați un cadru sau faceți clic pe patru colțuri · trageți colțurile pe marginile unei forme înclinate · {commit} confirmă · Esc anulează
+	Artboard Tool	Unealtă Planșă de lucru
+	Make Portrait	Fă portret
+	Make Landscape	Fă peisaj
+	Add New Artboard	Adaugă planșă de lucru nouă
+	Freeform Pen Tool	Unealtă Peniță mână liberă
+	Curvature Pen Tool	Unealtă Peniță curbură
+	Curve Fit:	Potrivire curbă:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Tragere: desenează mână liberă · {alt}-clic: segment drept · Eliberare pe punctul de start: închidere
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Clic: punct neted · Dublu-clic: colț · Tragere punct: mutare · Clic pe primul punct: închidere · {key} finalizare
+	New Crop Preset…	Predefinit de decupare nou…
+	Delete Crop Preset…	Șterge predefinitul de decupare…
+	Select the crop presets to delete:	Selectează predefinirile de decupare de șters:
+	Select the crop presets to delete	Selectează predefinirile de decupare de șters
+	Enter a name for the crop preset	Introdu un nume pentru predefinitul de decupare
+	There is no crop size or ratio to save	Nu există nicio dimensiune sau raport de decupare de salvat
+	Scale:	Scală:
+	Snap to Origin	Fixare la origine
+	Search settings…	Caută setări…
+	No matching settings	Nicio setare corespunzătoare
+	Loading fonts…	Se încarcă fonturile…
+	Response curve	Curbă de răspuns
+	Tool	Unealtă
+	Simulate Pressure	Simulare presiune
+	Stroke Path…	Conturare traseu…
+	Background Eraser	Gumă pentru fundal
+	Healing Brush	Pensulă de corecție
+	Spot Healing Brush	Pensulă de corecție rapidă
+	Smudge	Estompare
+	Sponge	Burete
+	Amount:	Cantitate:
+	Protect:	Protejează:
+	Protect skin tones	Protejează tonurile pielii
+	Edit points to modify the curve	Modifică punctele pentru a schimba curba
+	Draw to modify the curve	Desenează pentru a modifica curba
+curves	Smooth	Neted
+	Smooth the curve values	Netezește valorile curbei
+	Drag to draw the curve · {key}-click draws a straight line	Trage pentru a desena curba · {key}-clic desenează o linie dreaptă
+	Edit Plane	Modifică planul
+	Create Plane	Creează plan
+	Grid Size:	Dimensiune grilă:
+	Vanishing Point: click four corners to create a plane	Punct de fugă: fă clic pe patru colțuri pentru a crea un plan
+	Vanishing Point is not active	Punctul de fugă nu este activ
+	Apply Vanishing Point ({key})	Aplică punctul de fugă ({key})
+	Fix the red plane first: its corners must form a convex quad	Corectează mai întâi planul roșu: colțurile sale trebuie să formeze un patrulater convex
+	Onion Skin	Pernă de foi (Onion Skin)
+	Marching Ants	Furnici marșuluitoare
+	On Black	Pe negru
+	On White	Pe alb
+	On Layers	Pe niveluri
+	Show Edge	Afișare margini
+	Show Original	Afișare original
+	F cycles the views; hold X to see the image	F parcurge vizualizările; menține apăsat X pentru a vedea imaginea
+	Refine Edge Brush (R)	Pensulă rafinare margini (R)
+	Expand Detection Area	Extinde aria de detectare
+	Restore Original Edge	Restabilește marginea originală
+	Paint over hair or fur on the image; Alt paints the other mode	Pictează peste păr sau blană în imagine; Alt pictează în celălalt mod
+	Clear Brush Strokes	Șterge tușele de pensulă
+	Show rulers	Afișare rigle
+	Presentation	Prezentare
+	Click to place · Alt-click or drag off-canvas to remove	Fă clic pentru a plasa · Alt-clic sau trage în afara canvasului pentru a elimina
+	No document open	Niciun document deschis
+	{n} of {max} sample points	{n} din {max} puncte de eșantionare
+	Emulsion Down	Emulsie în jos
+	Functions	Funcții
+	Print Resolution:	Rezoluție de tipărire:
+	Use Previous Layer to Create Clipping Mask	Utilizează nivelul anterior pentru a crea o mască de decupare
+	Fill with {mode}-neutral color (white)	Umple cu culoarea neutra {mode} (alb)
+	Fill with {mode}-neutral color (black)	Umple cu culoarea neutra {mode} (negru)
+	Fill with {mode}-neutral color (50% gray)	Umple cu culoarea neutra {mode} (gri 50%)
+	(No neutral color exists for {mode} mode.)	(Nu există nicio culoare neutră pentru modul {mode}.)
+	Apply mask to layer before removing?	Aplicați masca la nivel înainte de eliminare?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Nivelul sau masca sa s-a modificat. Trageți din nou masca în Coșul de gunoi.
+	Delete the vector mask?	Doriți să ștergeți masca vectorială?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	S-a exportat {n} eșantion în {file}|S-au exportat {n} eșantioane în {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	S-a importat {n} pensulă din {group}|S-au importat {n} pensule din {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	S-a importat {n} eșantion din {file}|S-au importat {n} eșantioane din {file}
+@plural	Played {n} step|Played {n} steps	S-a redat {n} pas|S-au redat {n} pași
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	S-a actualizat {n} obiect inteligent legat modificat pe disc|S-au actualizat {n} obiecte inteligente legate modificate pe disc
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Salvat pentru web: {n} fișier|Salvat pentru web: {n} fișiere
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} nivel înregistrat de această compoziție a fost șters. Actualizați compoziția sau goliți avertismentul.|{n} niveluri înregistrate de această compoziție au fost șterse. Actualizați compoziția sau goliți avertismentul.
+@plural	{n} plane|{n} planes	{n} plan|{n} planuri
+@plural	{n} preset|{n} presets	{n} predefinit|{n} predefiniri
+@plural	{n} sample point removed|{n} sample points removed	{n} punct de eșantionare eliminat|{n} puncte de eșantionare eliminate
+@plural	{n} slice|{n} slices	{n} secțiune|{n} secțiuni
+@plural	{n} step|{n} steps	{n} pas|{n} pași
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} avertisment suplimentar privind predefinirile de pensule)|{warning} (+{n} avertismente suplimentare privind predefinirile de pensule)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} cu {n} avertisment|{what} cu {n} avertismente
+	Light Blue	Albastru deschis
+	Light Red	Roșu deschis
+	Medium Blue	Albastru mediu
+	Light Gray	Gri deschis
+	No	Nu
+	Yes	Da
+	Delete Smart Filters	Șterge filtrele inteligente
+	Enable Smart Filters	Activează filtrele inteligente
+	New Layer…	Nivel nou…
+	Delete Layer…	Șterge nivelul…
+	Select Similar Colors	Selectează culori similare
+	New Selection	Selecție nouă
+	Canvas rotation	Rotație canvas
+	Extensions	Extensii
+	Libraries	Librării
+	3D	3D
+	Toolbars	Bare de unelte
+	Wand	Baghetă
+	Healing	Corecție
+	Pen	Peniță
+	Hand	Mână
+	Sampler	Eșantionator
+	Note tool	Unealtă Notă
+	Magnetic Lasso	Lasou magnetic
+	Art History Brush	Pensulă de istorie artistică
+	Spot Healing	Corecție rapidă
+	Perspective Crop	Decupare perspectivă
+	Dodge/Burn	Expunere/Ardere
+	Dynamics	Dinamică
+	Tilt	Înclinare
+	Defaults restored.	Valori implicite restabilite.
+	Stop	Oprire
+	Create new set	Creează un set nou
+	Technology Previews	Previzualizări tehnologice
+	Create new layer	Creează un nivel nou
+	Group · {n} layer	Grup · {n} nivel
+	General Blend	Amestec general
+	Advanced Blending	Amestec avansat
+	RGB	RGB
+	Spot Channel	Canal spot
+	Working Gray Plate	Placă de gri de lucru
+	HSL/Grayscale	HSL/Tonuri de gri
+	Tone Curve	Curbă de tonuri
+	Split Toning	Tonfiere divizată
+	Lens Corrections	Corecturi obiective
+	Camera Calibration	Calibrare cameră
+	Snapshots	Instantanee
+	Recovery	Recuperare
+	Fill Light	Lumină de umplere
+	Convert to Grayscale	Convertește în tonuri de gri
+	Sharpness	Claritate
+	Color Noise Reduction	Reducerea zgomotului de culoare
+	Luminance Smoothness	Finețe luminanță
+	Lens	Obiectiv
+	ISO	ISO
+	Focal Length35mm	Distanță focală (35 mm)
+	Aspect Ratio	Raport de aspect
+	Time	Timp
+	Enter description…	Introduceți descrierea…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Standard industrial
+	Uncoated CMYK	CMYK necretat
+	Newspaper	Ziar
+	Working Spaces	Spații de lucru
+	Color Management Policies	Politici de gestionare a culorilor
+	Detect Faces	Detectare fețe
+	Localize Color Clusters	Localizare clustere de culori
+	Duplicated selection name	Nume selecție duplicată
+	Operation	Operațiune
+	New channel only	Numai canal nou
+	Masked Areas	Zone mascate
+	Selected Areas	Zone selectate
+	Color indicates	Culoarea indică
+	Create Snapshot	Creează instantaneu
+	Delete Snapshot	Șterge instantaneul
+	New Snapshot	Instantaneu nou
+	Snapshot 1	Instantaneu 1
+	Step Forward	Pas înainte
+	Step Backward	Pas înapoi
+	Nonlinear History	Istoric nelinear
+	Set New Snapshot as Default	Setează noul instantaneu ca implicit
+	Automatically Create First Snapshot	Creează automat primul instantaneu
+	Automatically Create New Snapshot When Saving	Creează automat un instantaneu nou la salvare
+	Show New Snapshot Dialog by Default	Afișează implicit dialogul de instantaneu nou
+	Clear History	Goleste istoricul
+	Panel Options…	Opțiuni panou…
+	View menu	Meniu Vizualizare
+	Keep view in sync	Menține vizualizarea sincronizată
+	{zoom}%	{zoom}%
+	Mouse Controls	Controale mouse
+	Initial Direction of Stroke	Direcția inițială a tușei
+	Direction of Stroke	Direcția tușei
+	Humidity	Umiditate
+	Auto Clean Brush	Curățare automată pensulă
+	Spacing:	Spațiere:
+	New Layer from Brush	Nivel nou din pensulă
+	New Brush	Pensulă nouă
+	New Tool Preset	Presetare unealtă nouă
+	Auto-Leading	Interlinie automată
+	Scale Horizontally	Scalare orizontală
+	Scale Vertically	Scalare verticală
+	Baseline Shift	Deplasare linie de bază
+	Mac LCD	LCD Mac
+	Mac Sharp	Mac ascuțit
+	Mac Crisp	Mac definit
+	Mac Strong	Mac puternic
+	Mac Smooth	Mac neted
+	Superscript	Apice
+	Subscript	Indice inferior
+	Ligature	Ligatură
+	Alternative	Alternativă
+	Ultra Light	Ultra-ușor
+	Extra Light	Extra-ușor
+	Semi Bold	Semi-aldin
+	Extra Bold	Extra-aldin
+	Ultra Bold	Ultra-aldin
+	Condensed	Condensat
+	First Line Indent	Indentare primul rând
+	Hanging Punctuation	Punctuație suspendată
+	Roman Hanging Punctuation	Punctuație latină suspendată
+	Avoid Widows/Orphans	Evită rândurile orfane/văduve
+	Compose	Compunere
+	Adobe Single-line Composer	Compozitor Adobe cu un singur rând
+	Adobe Every-line Composer	Compozitor Adobe pentru fiecare rând
+	Word Spacing	Spațiere cuvinte
+	Letter Spacing	Spațiere litere
+	Glyph Scaling	Scalare glife
+	Auto-leading %	Interlinie automată %
+	Single Word Justification	Justificare cuvânt unic
+	Justify	Justificare
+	Glyph	Glif
+	Alternates for Current Selection	Alternative pentru selecția curentă
+	Digits	Cifre
+	Path:	Traseu:
+	Path to Illustrator…	Traseu către Illustrator…
+	Clipping Path	Traseu de decupare
+	New Path	Traseu nou
+	Duplicate Path	Duplicare traseu
+	Auto-Hide	Ascundere automată
+	X	X
+	Y	Y
+	Frame Sync	Sincronizare cadre
+	Quick Sync	Sincronizare rapidă
+	Audio	Audio
+	Frame Duration	Durată cadru
+	Loop	Buclă
+	Split at Playhead	Împărțire la indicatorul de redare
+	Flatten Frames Into Clips	Comasare cadre în clipuri
+	Flatten Frames Into Layers	Comasare cadre în niveluri
+	Convert Frames > Video Layers	Convertește cadrele > Niveluri video
+	New Video Layer	Nivel video nou
+	New Video Group	Grup video nou
+	Limit Playback	Limitare redare
+	Enable Timeline Quick Config	Activează configurarea rapidă a cronologiei
+	Set Start Timecode…	Setează timecode-ul de start…
+	Timecode	Timecode
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Timp curent
+	Out	Sfârșit
+	In	Început
+	Duration	Durată
+	Repeat	Repetare
+	Play Once	Redare o singură dată
+	Info Options…	Opțiuni informații…
+	First Color Readout	Prima citire de culoare
+	Second Color Readout	A doua citire de culoare
+	Actual Color	Culoare efectivă
+	Grayscale Slider	Cursor tonuri de gri
+	Web Color	Culoare web
+	HSB Color	Culoare HSB
+	Total Ink	Cerneală totală
+	Opacity Mask	Mască de opacitate
+	Document Size	Dimensiune document
+	Timing	Cronometrare
+	Status Information	Informații de stare
+	Saved Multichannel	Multicanal salvat
+	Mouse Coordinates	Coordonate mouse
+	Ruler Units	Unități riglă
+	Hide	Ascunde
+	Restore last viewed comp	Restaurează ultima compoziție vizualizată
+	Select All Layers	Selectează toate nivelurile
+	Keep proportions	Păstrează proporțiile
+	Interpolation	Interpolare
+	Caption	Legendă
+	Caption Credits	Credite legendă
+	Keywords	Cuvinte cheie
+	Copyright Info URL	URL informații drepturi de autor
+	Copyright Status	Stare drepturi de autor
+	Copyrighted	Protejat prin drepturi de autor
+	Public Domain	Domeniu public
+	Unknown	Necunoscut
+	Credit	Credit
+	Transmission Reference	Referință transmisie
+	Urgency	Urgență
+	High	Ridicată
+	Low	Scăzută
+	Category	Categorie
+	Supplemental Categories	Categorii suplimentare
+	Object Name / Title	Nume obiect / Titlu
+	Date Created	Data creării
+	City	Oraș
+	Province / State	Județ / Stat
+	Country	Țară
+	Byline	Autor
+	Byline Title	Titlu autor
+	Phone	Telefon
+	Email	E-mail
+	URLs	URL-uri
+	Last Modified	Ultima modificare
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Model cameră
+	Camera Make	Marcă cameră
+	EXIF Version	Versiune EXIF
+	Exposure Program	Program de expunere
+	Aperture	Deschidere diafragmă
+	Shutter Speed	Timp de expunere
+	Metering Mode	Mod de măsurare
+	Light Source	Sursă de lumină
+	Flash	Bliț
+	Lens Info	Informații obiectiv
+	ISO Speed	Sensibilitate ISO
+	Subject Distance	Distanță față de subiect
+	DateTime Original	Data și ora originală
+	Create Date	Data creării
+	Modify Date	Data modificării
+	Raw Data	Date brute
+	Import…	Importă…
+	PDF Presentation…	Prezentare PDF…
+	Create Multiple Picture Packages	Creează pachete multiple de imagini
+	Picture Package…	Pachet de imagini…
+	Web Photo Gallery…	Galerie foto web…
+	Choose…	Alege…
+	Select Folder…	Selectează dosarul…
+	Override Action "Save" Commands	Suprascrie comenzile „Salvare” din acțiune
+	Compatibility	Compatibilitate
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Include profilul ICC
+	Error File	Fișier de erori
+	Stop For Errors	Oprește în caz de erori
+	Log Errors To File	Înregistrează erorile într-un fișier
+	Errors	Erori
+	Settings	Setări
+	Settings:	Setări:
+	Working Space	Spațiu de lucru
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Gri:
+	Spot:	Culoare spot:
+	Advanced Controls	Controale avansate
+	Desaturate Monitor Colors By	Desaturează culorile monitorului cu
+	Blend RGB Colors Using Gamma 1.0	Combină culorile RGB folosind Gamma 1.0
+	Profile Mismatches: Ask When Opening	Neconcordanțe de profil: Întreabă la deschidere
+	Ask When Pasting	Întreabă la lipire
+	Missing Profiles: Ask When Opening	Profile lipsă: Întreabă la deschidere
+	Embed profiles	Încorporează profile
+	Ask Before Saving Saved Embedded	Întreabă înainte de a salva profilul încorporat
+	Coerce to sRGB	Forțează la sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafică și web
+	Minimalistic	Minimalist
+	Expand All Groups	Extinde toate grupurile
+	Photo (2 × 3 in)	Foto (2 × 3 in)
+	Photo (4 × 6 in)	Foto (4 × 6 in)
+	Photo (5 × 7 in)	Foto (5 × 7 in)
+	Photo (8 × 10 in)	Foto (8 × 10 in)
+	Recent Items	Elemente recente
+	Delete Preset…	Șterge presetarea…
+	Preset Name:	Nume presetare:
+	Width and Height	Lățime și înălțime
+	Color Profile	Profil de culoare
+	Units	Unități
+	Create new count group	Creează un nou grup de contorizare
+	Adjustment Layer	Nivel de ajustare
+	Drag to move the layer	Trageți pentru a muta stratul
+	Go to Layer	Salt la strat
+	After (X)	După (X)
+	Current	Curent
+	Reference point location	Poziția punctului de referință
+	Toggle reference point	Comută punctul de referință
+	Add Pins	Adăugați pinioane
+	Delete Pins	Ștergeți pinioanele
+	Rotate Auto	Rotire automată
+	Rotate Fixed	Rotire fixă
+	Select Plane	Selectați planul
+	Measure	Măsurare
+	Heal	Corectare
+	Heal Off	Corectare dezactivată
+	Heal On	Corectare activată
+	Heal Auto	Corectare automată
+	Blend	Amestecare
+	Brush Size	Dimensiune pensulă
+	Heal Color	Culoare corectare
+	Result	Rezultat
+	Duplicate	Duplicare
+	Fast	Rapid
+	Accurate	Precis
+	Add to	Adăugați la
+	Subtract from	Scade din
+	Intersect with	Intersectează cu
+	Capture Comp	Capturați compoziția
+	No Layer Comps	Nicio compoziție de straturi
+	Adobe PDF Presets…	Presetări Adobe PDF…
+	3D…	3D…
+	Technology Previews…	Previzualizări tehnologice…
+	Add a mask  (from the selection; ⌥ inverts)	Adăugați o mască (din selecție; ⌥ inversează)
+	Add to selection  (⇧)	Adăugați la selecție (⇧)
+	Airbrush: keeps painting while the pointer rests.	Aerograf: continuă să picteze în timp ce indicatorul este oprit.
+	Click the first point or press ↵ to close · Esc cancels	Faceți clic pe primul punct sau apăsați ↵ pentru a închide · Esc anulează
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Faceți clic pentru a adăuga un punct · trageți în afară, ⌘/Ctrl-clic sau Delete pentru a elimina
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Faceți clic pentru a aplica, ⌥-clic pentru a șterge înlocuirile, dublu clic pentru Opțiuni stil
+	Click to zoom in  ·  ⌥-click to zoom out	Faceți clic pentru a mări · ⌥-clic pentru a micșora
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Clic: colț · Tragere: neted · Clic pe primul punct: închidere · ↩ finalizare · Esc anulare
+	Commit Perspective Warp (↩)	Confirmați deformarea perspectivelor (↩)
+	Commit Puppet Warp (↩)	Confirmați deformarea marionetei (↩)
+	Commit any current edits (⌘↩)	Confirmați orice editare curentă (⌘↩)
+	Commit current crop operation  (↵)	Confirmați operațiunea de decupare curentă (↵)
+	Commit transform (↩)	Confirmați transformarea (↩)
+	Commit warp (↩)	Confirmați deformarea (↩)
+	Create a new layer  (⇧⌘N)	Creați un strat nou (⇧⌘N)
+	Custom pattern	Model personalizat
+	General Brushes	Pensule generale
+	Grid  (⌘')	Grilă (⌘')
+	Intersect with selection  (⇧⌥)	Intersectează cu selecția (⇧⌥)
+	New document…     ⌘N	Document nou…     ⌘N
+	Open…     ⌘O	Deschidere…     ⌘O
+	Rulers  (⌘R)	Rigle (⌘R)
+	Search commands (⌘K)	Căutare comenzi (⌘K)
+	Show Guides  (⌘;)	Afișați ghidurile (⌘;)
+	Subtract from selection  (⌥)	Scade din selecție (⌥)
+	Uses the foreground and background colors.	Utilizează culorile de prim-plan și de fundal.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigare   ↵ rulare   esc închidere
+	Adds grain to the soft edges of the brush tip.	Adaugă granulație marginilor moi ale vârfului pensulei.
+	Keeps the current texture when switching presets.	Păstrează textura curentă când comutați presetările.
+	Watercolour look: lighter interior, darker rims.	Aspect de acuarelă: interior mai deschis, margini mai întunecate.
+	Collapse group  (⌥-click: all groups)	Restângeți grupul (⌥-clic: toate grupurile)
+	Expand group  (⌥-click: all groups)	Extindeți grupul (⌥-clic: toate grupurile)
+	Hide the layer's effects  (⌥-click: all layers)	Ascundeți efectele stratului (⌥-clic: toate straturile)
+	Show the layer's effects  (⌥-click: all layers)	Afișați efectele stratului (⌥-clic: toate straturile)
+cameraRaw	Blacks	Negri
+cameraRaw	Masking	Mascare
+cameraRaw	Luminance	Luminanță
+cameraRaw	Color	Culoare
+cameraRaw	Vibrance	Vivacitate
+cameraRaw	Color Grading	Gradare de culoare
+cameraRaw	Global	Global
+cameraRaw	Hue	Nuanță
+cameraRaw	Luminance Detail	Detaliu luminanță
+cameraRaw	Color Detail	Detaliu culoare
+cameraRaw	Roughness	Rugozitate
+cameraRaw	Whites	Albi
+	Content-Aware Move Tool	Instrumentul Deplasare în funcție de conținut
+layerLabel	No Color	Fără culoare
+	Preferences…	Preferințe…
+	Actual Pixels	Pixeli reali
+	Clipping Mask	Mască de tăiere
+	Tool Options	Opțiuni instrument
+	Color Picker	Selector de culori
+	Color Swatches	Mostre de culori
+	Linear Dodge	Dozaj liniar
+	Preview Image	Previzualizare imagine
+	Save As	Salvare ca
+	Remove All	Elimină tot
+	Unlock	Deblocare
+	Enable	Activare
+	Disable	Dezactivare
+	On	Pornit
+	Clear Selection	Ștergeți selecția
+	Invert Selection	Inversați selecția
+	Select Inverse	Selectați inversul
+	Contract	Contragere
+	Sample Size	Dimensiune eșantion
+	Strength	Forță
+	Gamma	Gamă
+	Input	Intrare
+	Input Levels	Niveluri de intrare
+	Output Levels	Niveluri de ieșire
+	Layer Styles	Stiluri de strat
+	Blending Mode	Mod de amestecare
+	Fill Color	Culoare de umplere
+	Stroke Color	Culoare contur
+	Stroke Width	Lățime contur
+	Shadow	Umbră
+	Adjustment Layers	Straturi de ajustare
+	Text Layer	Strat de text
+	Documents	Documente
+	File Name	Nume fișier
+	File Format	Format fișier
+	Compression	Compresie
+	Artboards	Planșe de lucru
+	Snap to Grid	Aliniere la grilă
+	Full Screen	Ecran complet
+	Fullscreen	Ecran complet
+	Workspaces	Spații de lucru
+	Show All	Afișați tot
+	Hidden	Ascuns
+	Duplicate Layer	Duplicare strat
+	Ungroup	Anulare grupare
+	Lock Transparent Pixels	Blochează pixelii transparenți
+	Lock Image Pixels	Blochează pixelii imaginii
+	Lock Position	Blochează poziția
+	Lock All	Blochează tot
+	Show Rulers	Afișați riglele
+	Guide Layout…	Layout ghid…
+	Page Setup…	Configurare pagină…
+	Reset Preferences	Resetați preferințele
+	Documentation	Documentație
+	Check for Updates	Verificați actualizările
+	Loading…	Se încarcă…
+	Processing…	Se procesează…
+	Saving…	Se salvează…
+	Exporting…	Se exportă…
+	Please wait…	Vă rugăm să așteptați…
+	No selection	Nicio selecție
+	No layers	Niciun strat
+	No recent files	Niciun fișier recent
+	Unsupported file format	Format de fișier neacceptat
+	Failed to open file	Nu s-a putut deschide fișierul
+	Failed to save file	Nu s-a putut salva fișierul
+	Operation canceled	Operațiune anulată
+	Changes have not been saved.	Modificările nu au fost salvate.
+	Are you sure?	Sigur?
+	Discard Changes	Ignoră modificările
+	Recent Files	Fișiere recente
+	Open File	Deschidere fișier
+	Save File	Salvare fișier
+	Save Changes	Salvare modificări
+	Rendering…	Se randează…
+	Importing…	Se importă…
+	Ready	Gata
+	Failed	Eșuat
+	Warning	Avertisment
+	Information	Informații
+	Retry	Încearcă din nou
+	Continue	Continuă
+	Skip	Omitere
+	Resume	Reia
+	Reset All	Resetați tot
+	Defaults	Valori implicite
+	Apply to All	Aplică pentru toate
+	Confirm	Confirmare
+	Finish	Terminare
+	Back	Înapoi
+	Next	Înainte
+	Previous	Precedent
+	More	Mai mult
+	Less	Mai puțin
+	Manual	Manual
+	Disabled	Dezactivat
+	Locked	Blocat
+	Unlocked	Deblocat
+	Delete…	Ștergere…
+	Create…	Creare…
+	Edit…	Editare…
+	Change…	Modificare…
+	Transformation	Transformare
+	Scaling	Redimensionare
+	Canvas Size	Dimensiunea cadranului
+	Percentage	Procent
+	Degrees	Grade
+	Middle	Mijloc
+	Diameter	Diametru
+	Intensity	Intensitate
+	Sensitivity	Sensibilitate
+	Softness	Catifelare
+	Feather Radius	Rază de estompare
+	Library	Bibliotecă
+	Layer Properties	Proprietăți strat
+	Groups	Grupuri
+	Masks	Măști
+	Add Mask	Adăugare mască
+	Delete Mask	Ștergere mască
+	Invert Mask	Inversare mască
+	Enable Mask	Activare mască
+	Disable Mask	Dezactivare mască
+	Apply Mask	Aplicare mască
+	Import Settings	Importă setările
+	Export Settings	Exportă setările
+	Shortcut	Comandă rapidă
+	Shortcuts	Comenzi rapide
+	Keyboard	Tastatură
+	Mouse	Mouse
+	Tablet	Tabletă grafică
+	Display	Afișaj
+	Panel	Panou
+	Hide Grid	Ascundeți grila
+	Fit to Window	Se potrivește în fereastră
+	Live Preview	Previzualizare în timp real
+	Before	Înainte
+	After	După
+	Compare	Comparare
+	File Size	Dimensiune fișier
+	Filename	Nume fișier
+	Folder	Dosar
+	Open Folder	Deschidere dosar
+	Choose Folder	Alegere dosar
+	Browse	Răsfoire
+	Find	Găsire
+	Replace	Înlocuire
+	Date	Dată
+	Learn More	Aflați mai multe
+	Report a Bug	Raportați o eroare
+	Updates	Actualizări
+	Update	Actualizare
+	Restart Required	Necesită repornire
+	Restart	Repornire
+	Quit	Închidere
+	Quit PhotoSplice	Închideți PhotoSplice
+	Close Window	Închidere fereastră
+	New Window	Fereastră nouă
+	Open Image	Deschidere imagine
+	Save Image	Salvare imagine
+	Export Image	Export imagine
+	Import Image	Import imagine
+	Export As	Exportă ca
+	Export to	Exportă în
+	Export Options	Opțiuni de export
+	Import Options	Opțiuni de import
+	No Selection	Nicio selecție
+	No Document	Niciun document
+	No Image	Nicio imagine
+	No Layers	Niciun strat
+	No Results	Niciun rezultat
+	No Results Found	Niciun rezultat găsit
+	Nothing to Undo	Nimic de anulat
+	Nothing to Redo	Nimic de refăcut
+	Changes Saved	Modificări salvate
+	Unsaved Changes	Modificări nesalvate
+	Save before closing?	Salvați înainte de închidere?
+	Are you sure you want to quit?	Sigur doriți să ieșiți?
+	The file could not be opened.	Fișierul nu a putut fi deschis.
+	The file could not be saved.	Fișierul nu a putut fi salvat.
+	Unsupported format	Format neacceptat
+	Out of memory	Memorie insuficientă
+	Permission denied	Permisiune refuzată
+	File not found	Fișierul nu a fost găsit
+	Operation failed	Operațiunea a eșuat
+	Operation completed	Operațiune finalizată
+	Operation cancelled	Operațiune anulată
+	Sharpen Amount	Grad de claritate
+	Sharpen Radius	Rază claritate
+	Sharpen Detail	Detaliu claritate
+	Sharpen Masking	Mascare claritate
+	Noise Luminance	Luminenanță zgomot
+	Noise Luminance Detail	Detaliu luminenanță zgomot
+	Noise Color	Culoare zgomot
+	Noise Color Detail	Detaliu culoare zgomot
+	Grain Amount	Grad granulație
+	Grain Size	Dimensiune granulație
+	Grain Roughness	Rugozitate granulație
+	Vignette Roundness	Rotunjime vignetetă
+	Vignette Feather	Estompare vignetetă
+	Vignette Highlights	Lumini vignetetă
+	Vignette Style	Stil vignetetă
+	Planes	Planuri
+	Plane	Plan
+	Shadow Amount	Grad umbre
+	Shadow Tone	Ton umbre
+	Shadow Radius	Rază umbre
+	Highlight Amount	Grad lumini
+	Highlight Tone	Ton lumini
+	Highlight Radius	Rază lumini
+	Midtone	Tonuri medii
+	Black Clip	Limită negru
+	White Clip	Limită alb
+	Fuzziness	Toleranță
+	Source Layer	Nivel sursă
+	Neutralize	Neutralizează
+	Use Selection In Source	Utilizează selecția în sursă
+	Use Selection In Target	Utilizează selecția în destinație
+	Flame Type	Tip flacără
+	Randomize Length	Lungime aleatorie
+	Interval	Interval
+	Adjust Interval For Loops	Ajustează intervalul pentru bucle
+	Use Custom Color	Utilizează culoare personalizată
+	Flame Lines	Linii flacără
+	Flame Bottom Alignment	Aliniere bază flacără
+	Flame Style	Stil flacără
+	Flame Shape	Formă flacără
+	Randomize Shapes	Forme aleatorii
+	Frame	Cadru
+	Arrangement	Aranjament
+	Thickness	Grosime
+	Vine Color	Culoare liană
+	Flower Color	Culoare flori
+	Leaf Color	Culoare frunze
+	Base Tree Type	Tip copac de bază
+	Light Direction	Direcție lumină
+	Leaves Amount	Cantitate frunze
+	Leaves Size	Dimensiune frunze
+	Branches Height	Înălțime ramuri
+	Branches Thickness	Grosime ramuri
+	Default Leaves	Frunze implicite
+	Leaves Color	Culoare frunze
+	Custom Branch Color	Culoare personalizată ramuri
+	Branches Color	Culoare ramuri
+	Flat Shading	Umbrire plată
+	Date and Time	Dată și oră
+	Scale Units	Unități de scală
+	Scale Factor	Factor de scară
+	Area	Arie
+	Perimeter	Perimetru
+	Circularity	Circularitate
+	Gray Value (Minimum)	Valoare de gri (minim)
+	Gray Value (Maximum)	Valoare de gri (maximum)
+	Gray Value (Mean)	Valoare de gri (medie)
+	Gray Value (Median)	Valoare de gri (mediană)
+	Integrated Density	Densitate integrată
+	Length	Lungime
+	In Black	Negru în intrare
+	In White	Alb în intrare
+	Out Black	Negru în ieșire
+	Out White	Alb în ieșire
+	Tint Color	Culoare nuanță
+	Stops	Puncte de oprire
+	Center X	Centru X
+	Center Y	Centru Y
+	Cell Size	Dimensiune celulă
+	Generators	Generatoare
+	Wavelength Min	Lungime de undă min.
+	Wavelength Max	Lungime de undă max.
+	Amplitude Min	Amplitudine min.
+	Amplitude Max	Amplitudine max.
+	Undefined Areas	Zone nedefinite
+	Preserve	Păstrează
+	Max Radius	Rază maximă
+	Depth Mode	Mod adâncime
+	Solid Front Faces	Fețe frontale pline
+	Mask Incomplete Blocks	Mască blocuri incomplete
+	Stylization	Stilizare
+	Cleanliness	Curățenie
+	Bristle Detail	Detaliu peri
+	Lighting	Iluminare
+	Shine	Strălucire
+	Max Offset	Deplasare maximă
+	Map Document	Document hartă
+	Map Path	Cale hartă
+	Map Layer	Nivel hartă
+	Ridges	Creste
+	Light Type	Tip lumină
+	Light X	Lumină X
+	Light Y	Lumină Y
+	Light Z	Lumină Z
+	Target X	Destinație X
+	Target Y	Destinație Y
+	Hotspot	Punct de intensitate maximă
+	Elevation	Elevație
+	Ambient	Lumină ambientală
+	Warmth	Căldură
+	Gloss	Luciu
+	Metallic	Metalic
+	Ambience	Ambianță
+	White Is High	Alb în relief
+	Reduce Color Noise	Reducere zgomot cromatic
+	Sharpen Details	Conturare detalii
+	Remove Jpeg Artifact	Eliminare artefact JPEG
+	Focal Distance	Distanță focală
+	Focus	Focalizare
+	Transition	Tranziție
+	Radius X	Rază X
+	Radius Y	Rază Y
+	Pins	Pini
+	Blur Angle	Unghi estompare
+	Speed	Viteză
+	Taper	Tăiere conică
+	Start X	Început X
+	Start Y	Început Y
+	End X	Sfârșit X
+	End Y	Sfârșit Y
+	Kernel	Nucleu
+	Input Mode	Mod intrare
+	Row Order	Ordine rânduri
+	Eliminate	Elimină
+	Create By	Creează prin
+	List	Listă
+	Pencil Width	Lățime creion
+	Stroke Pressure	Presiune traiect
+	Paper Brightness	Luminozitate hârtie
+	Number Of Levels	Număr de niveluri
+	Edge Simplicity	Simplitate margini
+	Edge Fidelity	Fidelitate margini
+	Brush Detail	Detaliu pensulă
+	Highlight Area	Zonă lumini
+	Glow Size	Dimensiune halou
+	Glow Brightness	Luminozitate halou
+	Brush Type	Tip pensulă
+	Stroke Size	Dimensiune traiect
+	Stroke Detail	Detaliu traiect
+	Highlight Strength	Intensitate lumini
+	Smoothness	Netezime
+	Edge Thickness	Grosime margini
+	Edge Intensity	Intensitate margini
+	Posterization	Posterizare
+	Stroke Length	Lungime traiect
+	Relief	Relief
+	Definition	Definiție
+	Texture Coverage	Acoperire textură
+	Shadow Intensity	Intensitate umbre
+	Edge Width	Lățime margini
+	Edge Brightness	Luminozitate margini
+	Direction Balance	Echilibru direcțional
+	Black Intensity	Intensitate negru
+	White Intensity	Intensitate alb
+	Dark Intensity	Intensitate tonuri închise
+	Custom Pixel Aspect Ratio	Raport de aspect pixel personalizat
+	32-bit Preview Options	Opțiuni previzualizare pe 32 de biți
+	New Guide	Ghidaj nou
+	Join the ArtCraft Discord	Alăturați-vă serverului Discord ArtCraft
+	Report an Issue	Raportați o problemă
+	Load Files into Stack	Încărcare fișiere în stivă
+	Statistics	Statistici
+	Duplicate Layers	Duplicare niveluri
+	Edit Toolbar	Modificare bară de unelte
+	Import Brushes	Import pensule
+	Load 3D LUT	Încărcare LUT 3D
+	New document	Document nou
+	Press keys	Apăsați tastele
+	Rename Group	Redenumire grup
+	Rename Tool Preset	Redenumire presetare instrument
+	Search commands, tools and panels	Căutare comenzi, instrumente și panouri
+	Slice Options	Opțiuni secțiune
+	Rename Brush	Redenumire pensulă
+	Opening	Se deschide
+	Reading	Se citește
+	Working	Se lucrează
+	Accented Edges	Margini accentuate
+	Angled Strokes	Trasee înclinate
+	Anisotropic	Anisotrop
+	Around Center	În jurul centrului
+	Artistic	Artistic
+	Bamboo	Bambus
+	Bas Relief	Bass-relief
+	Berries	Fructe de pădure
+	Blast	Explozie
+	Bleach Bypass	Bleach bypass
+	Blocks	Blocuri
+	Brick	Cărămidă
+	Brush Strokes	Pensuleări
+	Burlap	Pânză de iută
+	Candle Light	Lumina lumânării
+	Circle	Cerc
+	Clumped	Grupat
+	Coarse Dots	Puncte mari
+	Colored Pencil	Creion colorat
+	Contrasty	Contrastant
+	Cool	Rece
+	Craquelure	Craquelure
+	Cross	Cruce
+	Cross Process	Proces încrucișat
+	Crosshatch	Hatching încrucișat
+	Cutout	Decupaj
+	Daisies	Margarete
+	Dark Rough	Ruidos întunecat
+	Dark Strokes	Trasee întunecate
+	Darken Only	Întunecare doar
+	Day For Night	Noapte americană
+	Deep Blue	Albastru intens
+	Deep Emerald	Smarald intens
+	Deep Red	Roșu intens
+	Deep Yellow	Galben intens
+	Dot	Punct
+	Double Line	Linie dublă
+	Draft	Schiță
+	Dry Brush	Pensulă uscată
+	Duplication	Duplicare
+	Edge Extension	Extensie margini
+	Edge Only	Doar margini
+	Enlarged	Mărit
+	Even Fields	Câmpuri pare
+	Faded Film	Peliculă decolorată
+	Film Grain	Granulație peliculă
+	Fine	Fin
+	Fine Dots	Puncte fine
+	Flat	Plat
+	Fresco	Fresco
+	From Left	Din stânga
+	From Right	Din dreapta
+	Frosted	Mat Mediat
+	Generic	Generic
+	Glass	Sticlă
+	Glowing Edges	Margini luminoase
+	Grainy Dots	Puncte granulate
+	Hearts	Inimi
+	Heptagon	Heptagon
+	Hexagon	Hexagon
+	Horizontal Only	Doar orizontal
+	Infinite	Infinit
+	Ink Outlines	Contururi cu cerneală
+	Ivy	Iederă
+	Left Diagonal	Diagonală stânga
+	Level Based	Bazat pe nivel
+	Light Rough	Rugiust deschis
+	Lighten Only	Doar închidere la culoare
+	Long Lines	Linii lungi
+	Long Strokes	Trasee lungi
+	Lower	Inferior
+	Medium Dots	Puncte medii
+	Medium Lines	Linii medii
+	Medium Strokes	Trasee medii
+	Mono Contrast	Contrast mono
+	Mosaic Tiles	Plăci de mozaic
+	Multiple Flames Along Path	Flăcări multiple de-a lungul traseului
+	Multiple Flames One Direction	Flăcări multiple într-o direcție
+	Multiple Flames Path Directions	Flăcări multiple după direcțiile traseului
+	Multiple Flames Various Length	Flăcări multiple cu lungime variabilă
+	Octagon	Octagon
+	Odd Fields	Câmpuri impare
+	One Flame Along Path	O singură flacără de-a lungul traseului
+	Out From Center	Din centru în exterior
+	Oval	Oval
+	Overlay Edge	Suprapune marginile
+	Palette Knife	Spatulă
+	Parallel	Paralel
+	Patchwork	Mozaic (Patchwork)
+	Pentagon	Pentagon
+	Point	Punct
+	Pointed	Ascuțit
+	Pond Ripples	Riulet de apă
+	Pyramids	Piramide
+	Random	Aleatoriu
+	Right Diagonal	Diagonală dreapta
+	Rope	Coardă
+	Roses	Trandafiri
+	Sandstone	Gresie
+	Scallops	Scoici
+	Sepia	Sepia
+	Short Lines	Linii scurte
+	Short Strokes	Trasee scurte
+	Simple	Simplu
+	Light Intensity	Intensitatea luminii
+	Spray Radius	Raza de pulverizare
+	Stroke Direction	Direcția traseului
+	Graininess	Granulație
+	Glow Amount	Cantitate strălucire
+	Clear Amount	Cantitate curată
+	Distortion	Distorsiune
+	Ripple Size	Dimensiunea ondulării
+	Ripple Magnitude	Magnitudinea ondulării
+	Charcoal Area	Zonă cărbune
+	Chalk Area	Zonă cretă
+	Charcoal Thickness	Grosime cărbune
+	Light Dark Balance	Echilibru întunecat-luminos
+	Foreground Level	Nivel prim-plan
+	Background Level	Nivel fundal
+	Pattern Type	Tip model
+	Image Balance	Echilibru imagine
+	Darkness	Întunecime
+	Fiber Length	Lungimea fibrei
+	Crack Spacing	Spațierea crăpăturilor
+	Crack Depth	Adâncimea crăpăturilor
+	Crack Brightness	Luminozitatea crăpăturilor
+	Grain Type	Tip de granulație
+	Tile Size	Dimensiunea plăcilor
+	Grout Width	Lățimea rosturilor
+	Lighten Grout	Deschide rosturile
+	Square Size	Dimensiunea pătratului
+	Border Thickness	Grosimea marginii
+	Correct Distortion	Corectează distorsiunea
+	Correct Vignette	Corectează vignetarea
+	Correct C A	Corectează aberatia cromatică
+	Auto Scale	Scalare automată
+	Red Cyan	Roșu-cian
+	Blue Yellow	Albastru-galben
+	Vignette Amount	Cantitate vignetare
+	Vignette Midpoint	Punct mediu vignetare
+	Constraints	Constrângeri
+	Curve Highlights	Lumini curbă
+	Curve Lights	Tonuri deschise curbă
+	Curve Darks	Tonuri întunecate curbă
+	Curve Shadows	Umbre curbă
+	Curve Splits	Divizări curbă
+	Point Curve	Curbă punctuală
+	Point Curve Red	Curbă punctuală roșu
+	Point Curve Green	Curbă punctuală verde
+	Point Curve Blue	Curbă punctuală albastru
+	Hsl Hue	Nuanță HSL
+	Hsl Sat	Saturație HSL
+	Hsl Lum	Luminanță HSL
+	Grade Shadows	Gradare umbre
+	Grade Midtones	Gradare tonuri medii
+	Grade Highlights	Gradare lumini
+	Grade Global	Gradare globală
+	Grade Blending	Fuziune gradare
+	Grade Balance	Echilibru gradare
+	Sine	Sinusoidal
+	Sketch	Schiță
+	Snowflakes	Fulgi de nea
+	Sparkle	Strălucire
+	Spatter	Stropire
+	Speckle	Picățele
+	Spin	Rotire
+	Sprinkles	Granule presărate
+	Squareness	Formă pătrată
+	Stagger	Decalaj
+	Stained Glass	Vitraliu
+	Star	Stea
+	Stars	Stele
+	Stippled	Punctat
+	Stretch	Întindere
+	Teal Orange	Verde-albăstrui și portocaliu
+	Tiny Lens	Lentilă mică
+	To Center	Spre centru
+	Unaltered	Neschimbat
+	Underpainting	Pictură de fond
+	Underwater	Subacvatic
+	Upper	Superior
+	Vertical Only	Doar vertical
+	Vine With Flowers	Rampicant cu flori
+	Vine With Leaves	Rampicant cu frunze
+	Violent	Violent
+	Warm	Cald
+	Watercolor	Acuarelă
+	Waves	Valuri
+	Wide Blurry	Estompat larg
+	Wide Sharp	Clar larg
+	Wrap	Repetare ciclică
+	Zigzag	Zigzag
+	Wetness	Umiditate
+	AI Integrations	Integrări IA
+	Add Noise	Adaugă zgomot
+	Apply Data Set	Aplică set de date
+	Apply Image	Aplică imagine
+	Arbitrary	Arbitrar
+	Artboard from Group	Planșă din grup
+	Artboard from Layers	Planșă din niveluri
+	Artboards to Files	Planșe în fișiere
+	Artboards to PDF	Planșe în PDF
+	Assign Profile	Atribuie profil
+	At	La
+	Auto-Align Layers	Aliniați automat nivelurile
+	Auto-Blend Layers	Îmbinați automat nivelurile
+	Batch	Lot
+	Border	Margine
+	Box Blur	Estompat cutie
+	Calculations	Calcule
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Filtru Camera Raw
+	Channel1	Canalul 1
+	Channel2	Canalul 2
+	Channel3	Canalul 3
+	Channel4	Canalul 4
+	Clone	Clonează
+	Color Decontaminate	Decontaminează culoarea
+	Color Halftone	Semitonuri color
+	Color Lookup Tables	Tabele de căutare a culorilor
+	Color Settings	Setări de culoare
+	Color Table	Tabel de culori
+	Conditional Mode Change	Modificare condițională a modului
+	Content-Aware Fill	Umplere în funcție de conținut
+	Convert to Linked	Convertește în obiect legat
+	Convert to Profile	Convertește la profil
+	Crystallize	Cristalizează
+	Data	Date
+	Data Sets as Files	Seturi de date ca fișiere
+	De-Interlace	Deinterlaciază
+	Define Brush Preset	Definește presetarea pensulei
+	Define Custom Shape	Definește formă personalizată
+	Define Pattern	Definește modelul
+	Defringe	Elimină franjurile
+	Diffuse	Difuzează
+	Diffuse Glow	Strălucire difuză
+	Displace	Deplasează
+	Do you want to save you made to “{name}” before quitting?	Doriți să salvați modificările aduse la „{name}” înainte de ieșire?
+	Dust & Scratches	Praf și zgârieturi
+	Export Contents	Exportă conținutul
+	Export Preferences	Preferințe de export
+	Export/Import Presets	Exportă/Importă presetări
+	Extrude	Extrudează
+	Fibers	Fibre
+	Field Blur	Estompat câmp
+	File Info	Informații fișier
+	Filter Gallery	Galerie de filtre
+	Find and Replace Text	Găsește și înlocuiește textul
+	Fit Image	Se potrivește imaginea
+	Flame	Flacără
+	Focus Area	Zonă de focalizare
+	Gaussian Blur	Estompat Gaussian
+	Global Light	Lumină globală
+	Group from Layers	Grup din niveluri
+	HDR Toning	Tonifiere HDR
+	High Pass	Trecere sus
+	Highlight	Evidențiere
+	Image Processor	Procesor de imagini
+	Install Plug-in	Instalează modulul de extindere
+	Interpret Footage	Interpretează materialul video
+	Iris Blur	Estompat diafragmă
+	Jag	Dinte de ferăstrău
+	Label	Etichetă
+	Layer Comps to Files	Compoziții de niveluri în fișiere
+	Layer Content Options	Opțiuni de conținut nivel
+	Layer From Background	Nivel din fundal
+	Layer from Background	Nivel din fundal
+	Layers to Files	Niveluri în fișiere
+	Legacy	Moștenit
+	Lens Blur	Estompat lentilă
+	Lens Correction	Corectare lentilă
+	Lens Flare	Reflexie obiectiv
+	Lighting Effects	Efecte de iluminare
+	Liquify	Fluidifică
+	Lock Layers	Blochează nivelurile
+	Lum	Lum
+	Match Color	Potrivește culoarea
+	Merge to HDR Pro	Îmbinare în HDR Pro
+	Mezzotint	Mezzotint
+	Mosaic	Mozaic
+	Motion Blur	Estompat mișcare
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Tragerea și plasarea nativă a fișierelor nu este încă acceptată pe Wayland. Folosiți Fișier › Deschidere sau rulați PhotoSplice sub XWayland cu `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Strălucire neon
+	New Guide Layout	Layout de ghidaj nou
+	New Video Layer from File	Nivel video nou din fișier
+	Ocean Ripple	Increspatura oceanului
+	Oil Paint	Pictură în ulei
+	Open As	Deschidere ca
+	Package	Creează pachet
+	Paint Daubs	Pete de vopsea
+	Path Blur	Estompat traseu
+	Paths to Illustrator	Trasee în Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Ramă imagine
+	Pinch	Ciupire
+	Place Embedded	Plasează încorporat
+	Place Linked	Plasează legat
+	Place Scale Marker	Plasează indicator de scară
+	Plastic Wrap	Folio plastic
+	Pointillize	Pointillize
+	Polar Coordinates	Coordonate polare
+	Polar To Rectangular	Polar în dreptunghiular
+	Poster Edges	Margini poster
+	Preset Manager	Gestionar de predeterminări
+	Profile	Profil
+	Radial Blur	Estompare radială
+	Raw Defaults	Valori implicite Raw
+	Rectangular To Polar	Dreptunghiular în polar
+	Reduce Noise	Reducere zgomot
+	Relink to File	Reluare legătură la fișier
+	Render Video	Randare video
+	Replace Color	Înlocuire culoare
+	Replace Contents	Înlocuire conținut
+	Replace Footage	Înlocuire material video
+	Resolve Missing Fonts	Rezolvare fonturi lipsă
+	Ripple	Ondulație
+	Rough Pastels	Pasteluri aspre
+	Sat	Sat
+	Save a Copy	Salvare copie
+	Save for Web (Legacy)	Salvare pentru web (vechi)
+	Scale Effects	Scalare efecte
+	Script Events Manager	Gestionar de evenimente script
+	Search menus	Căutare în meniuri
+	Seed	Seed
+	Select and Mask	Selectare și mască
+	Set Measurement Scale	Setare scară de măsurare
+	Shadows/Highlights	Umbre/Luminiri
+	Shape Blur	Estompare formă
+	Shear	Forfecare
+	Smart Blur	Estompare inteligentă
+	Smart Sharpen	Claritate inteligentă
+	Smudge Stick	Baston de estompare
+	Solid Color	Culoare solidă
+	Spherize	Sferizare
+	Spin Blur	Estompare rotire
+	Spot	Punct
+	Sprayed Strokes	Trasee pulverizate
+	Strokes	Trasee
+	Sumi-e	Sumi-e
+	Surface Blur	Estompare de suprafață
+	Texturizer	Texturant
+	Tiles	Dale
+	Tilt-Shift	Înclinare-deplasare
+	Trace Contour	Urmărire contur
+	Trap	Capcană
+	Tree	Arbore
+	Trim	Tăiere
+	Turbulent	Turbulent
+	Twirl	Răsucire
+	Unsharp Mask	Mască de netezire
+	Use File › Open to open an image.	Utilizați File › Open pentru a deschide o imagine.
+	Vanishing Point	Punct de fugă
+	Variable Data Sets	Seturi de date variabile
+	Video Frames to Layers	Cadre video în straturi
+	WIA Support	Suport WIA
+	Warp Text	Deformare text
+	Wind	Vânt
+	ZigZag	Zigzag
+	Vertical Type Tool	Instrument Text vertical
+	About {app}	Despre {app}
+	Hide {app}	Ascunde {app}
+	Quit {app}	Închide {app}
+	Services	Servicii
+	Hide Others	Ascunde celelalte
+	Lut	LUT
+	Cooling L B B	Răcire LBB
+	Cooling80	Răcire 80
+	Cooling82	Răcire 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Film Principal
+	Prime105	Principal 105
+	Prime35	Principal 35
+	Rgb	RGB
+	Warming L B A	Încălzire LBA
+	Warming81	Încălzire 81
+	Warming85	Încălzire 85
+	Good	Bună
+	Best	Cea mai bună
+	Adjustment Properties	Proprietăți ajustare
+	Default Foreground and Background Colors	Culori implicite de prim-plan și fundal
+	Move Layer	Mutare strat
+	Rectangular Selection	Selecție dreptunghiulară
+	Reorder Layer	Reordonare strat
+	Select Layer	Selectare strat
+	Set Colors	Setare culori
+	Switch Foreground and Background Colors	Schimbare culori prim-plan și fundal
+	Target	Țintă
+	Make Work Path…	Creare traseu de lucru…
+	Create Vector Mask	Creare mască vectorială
+	Make Selection…	Creare selecție…
+	Fill Path…	Umplere traseu…
+	Clipping Path…	Traseu de decupare…
+	Free Transform Path	Transformare liberă traseu
+	Unite Shapes at Overlap	Unire forme la suprapunere
+	Subtract Shapes at Overlap	Scădere forme la suprapunere
+	Copy Fill	Copiere umplere
+	Copy Complete Stroke	Copiere contur complet
+	Paste Fill	Lipire umplere
+	Paste Complete Stroke	Lipire contur complet
+	Dark Gray	Gri închis
+	Medium Gray	Gri mediu
+	Select Custom Color…	Selectare culoare personalizată…
+	Color Picker (Custom Canvas Color)	Selector de culori (culoare personalizată a canvasului)
+	Duplicate Channel	Duplicare canal
+	Delete Channel	Ștergere canal
+	Rename Channel…	Redenumire canal…
+	Merge Spot Channel	Combinare canal spot
+	Convert to Alpha Channel	Conversie în canal alfa
+	Exit Quick Mask	Ieșire din Mască rapidă
+	New Channel…	Canal nou…
+	New Spot Channel…	Canal spot nou…
+	Split Channels	Divizare canale
+	Merge Channels…	Combinare canale…
+	Color Indicates Masked Areas	Culoarea indică zonele mascate
+	Color Indicates Selected Areas	Culoarea indică zonele selectate
+	✓ Color Indicates Masked Areas	✓ Culoarea indică zonele mascate
+	✓ Color Indicates Selected Areas	✓ Culoarea indică zonele selectate
+	Up	Sus
+	To	La
+	Shallow	De suprafață
+	Deep	Adânc
+	Blend Interior Effects as Group	Îmbinare efecte interioare ca grup
+	Blend Clipped Layers as Group	Îmbinare straturi tăiate ca grup
+	Transparency Shapes Layer	Forme de transparență ale stratului
+	Layer Mask Hides Effects	Masca de strat ascunde efectele
+	Vector Mask Hides Effects	Masca vectorială ascunde efectele
+	General Blending	Îmbinare generală
+	This Layer:	Acest strat:
+	Underlying Layer:	Stratul subiacent:
+	Nothing to paste: the clipboard holds no image	Nimic de lipit: clipboardul nu conține nicio imagine
+	Preferences saved	Preferințe salvate
+	Invalid panel layout; restored the default dock	Aspect de panou nevalid; s-a restabilit docul implicit
+	Preferences were reset: {error}	Preferințele au fost resetate: {error}
+	Recovered {name}	Recuperat: {name}
+	Couldn't save preferences: {error}. Retrying…	Nu s-au putut salva preferințele: {error}. Se încearcă din nou…
+	Autosave failed: {error}	Salvarea automată a eșuat: {error}
+	Exported presets to {path}	Predeterminări exportate în {path}
+	Ran script {name}	S-a executat scriptul {name}
+	Sent to the printer ({spooler})	Trimis la imprimantă ({spooler})
+	Printed to {path}	Imprimat în {path}
+	Exported {path} ({size})	Exportat {path} ({size})
+	Exported {path}	Exportat {path}
+	Added swatch {name}	Eșantion adăugat {name}
+	Step {step} ({id}) failed: {error}	Pasul {step} ({id}) a eșuat: {error}
+	Could not rename the action: {error}	Nu s-a putut redenumi acțiunea: {error}
+	Action playback failed: {error}	Redarea acțiunii a eșuat: {error}
+	Clone source set at {x}, {y}	Sursă clonă setată la {x}, {y}
+	Color management: {error}	Gestionarea culorilor: {error}
+	Opened {url}	S-a deschis {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Nicio formă personalizată „{name}”: alegeți una din bara de opțiuni sau din Fereastră › Forme
+	Saved a copy as {path}	S-a salvat o copie ca {path}
+	Exported contents to {path}	Conținut exportat în {path}
+	{label} is not available: {reason}	{label} nu este disponibil: {reason}
+	Saved {path}; image assets: {n} in {dir}	S-a salvat {path}; active imagini: {n} în {dir}
+	{message} (notes: {n}; {warning})	{message} (note: {n}; {warning})
+	Preferences can't be saved	Preferințele nu pot fi salvate
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice încearcă din nou; până când o salvare reușește, modificările preferințelor se pierd la închidere.
+	GPU retry scheduled	Reîncercare GPU programată
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Salvați-vă munca și reporniți PhotoSplice pentru a reîncerca accelerarea GPU. Randarea CPU rămâne activă pentru această sesiune.
+	GPU device was lost; using the CPU renderer.	Dispozitivul GPU s-a pierdut; se folosește randarea CPU.
+	GPU error; using the CPU renderer.	Eroare GPU; se folosește randarea CPU.
+	Couldn't open {name}: {error}	Nu s-a putut deschide {name}: {error}
+	Toggle the Brush Settings panel	Comută panoul Setări pensulă
+	New Brush Preset	Predeterminare pensulă nouă
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Anulare legătură
+	Link	Legătură
+	layer mask	mască de strat
+	vector mask	mască vectorială
+	Commit transform	Confirmare transformare
+	Cancel transform	Anulare transformare
+	Scroll menu up	Derulare meniu în sus
+	Scroll menu down	Derulare meniu în jos
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Acest strat de text trebuie rasterizat înainte de a continua. Textul nu va mai putea fi editat. Rasterizați textul?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Acest strat de formă trebuie rasterizat înainte de a continua. Nu va mai putea fi editat ca formă. Rasterizați forma?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Acest obiect inteligent trebuie rasterizat înainte de a continua. Conținutul său nu va mai putea fi editat. Rasterizați obiectul inteligent?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Acest strat de umplere trebuie rasterizat înainte de a continua. Conținutul de umplere nu va mai putea fi editat. Rasterizați stratul?
+	This layer must be rasterized before proceeding.	Acest strat trebuie rasterizat înainte de a continua.
+	Color Picker (Background Color)	Selector de culori (culoare de fundal)
+	Color Picker (Foreground Color)	Selector de culori (culoare de prim-plan)
+	Adwaita (Light)	Adwaita (luminos)
+	Adwaita (Dark)	Adwaita (întunecat)
+	Breeze Light	Breeze luminos
+	Breeze Dark	Breeze întunecat
+	Solarized Dark	Solarized întunecat
+	Open Recent is unavailable on the web	Deschidere recente nu este disponibil pe web
+	Graphics adapter: {adapter}	Adaptor grafic: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Driver: {driver}
+	GPU backend preference: {backend}	Preferință backend GPU: {backend}
+	Selected at launch: {backend}	Selectat la pornire: {backend}
+	Image compositor: {processor}	Compozitor de imagini: {processor}
+	Fallback: {reason}	Alternativă: {reason}
+	This session: {reason}	Această sesiune: {reason}
+	Window renderer: {renderer}	Renderer fereastră: {renderer}
+	Software adapter	Adaptor software
+	Graphics adapter	Adaptor grafic
+	unknown	necunoscut
+	unknown type	tip necunoscut
+	auto	automat
+	Platform: {os} {arch}	Platformă: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	s-a păstrat citirea anterioară; ultima relectură a eșuat: {reason}
+	Monitor profile: {profile}	Profil monitor: {profile}
+	Display profiles: {reason}	Profiluri de afișaj: {reason}
+	Monitor profile in use on {display}: {profile}	Profil monitor utilizat pe {display}: {profile}
+	Monitor profile in use: {profile}	Profil monitor utilizat: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Canvasul este afișat ca sRGB. Alegeți un profil de monitor în Edit › Color Settings.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Canvasul de pe {display} este afișat ca sRGB. Alegeți un profil de monitor în Edit › Color Settings.
+	Display profile not used	Profil de afișaj neutilizat
+	Monitor profile on {display} (main window): {profile}	Profil monitor pe {display} (fereastra principală): {profile}
+	Monitor profile on {display}: {profile}	Profil monitor pe {display}: {profile}
+	manual	manual
+	fallback	alternativă
+	Importing {what} from {file}…	Se importă {what} din {file}…
+	brushes	pensule
+	gradients	degradeuri
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	S-a importat {n} pensulă din {file}|S-au importat {n} pensule din {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	S-a importat {n} degrade din {file}|S-au importat {n} degradeuri din {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	S-a importat {n} model din {file}|S-au importat {n} modele din {file}
+	Data Set: {name}  ({index}/{total})	Set de date: {name}  ({index}/{total})
+	(none)	(niciunul)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Aplicare {option}: {state}
+	on	activat
+	off	dezactivat
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Această ajustare ({key}) este păstrată așa cum a fost importată și nu poate fi editată încă.
+	Join the ArtCraft Discord ({url})	Alăturați-vă serverului de Discord ArtCraft ({url})
+	{index} of {total}	{index} din {total}
+	{shortcut} assigned.	{shortcut} atribuită.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} este deja folosită de {commands} și va fi eliminată de acolo când faceți clic pe OK.
+	Object Finder	Găsire obiecte
+	No object found there — drag a rectangle around it	Nu s-a găsit niciun obiect acolo — trageți un dreptunghi în jurul acestuia
+	Remove after each stroke	Eliminare după fiecare trasare
+	Apply the removal ({key})	Aplicare eliminare ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Trasee de eliminat: {n} (Enter aplică, Esc anulează)
+	Show home recent files	Afișare fișiere recente în ecranul de start
+	Clear Brush Controls	Ștergere controale pensulă
+	Reset All Locked Settings	Resetare toate setările blocate
+	Copy Texture to Other Tools	Copiere textură către alte instrumente
+	Load Actions…	Încărcare acțiuni…
+	Save Actions…	Salvare acțiuni…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	S-a încărcat {n} acțiune din {file}|S-au încărcat {n} acțiuni din {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} pas nu are încă un echivalent în PhotoSplice|{n} pași nu au încă un echivalent în PhotoSplice
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	S-a salvat {n} acțiune în {file}|S-au salvat {n} acțiuni în {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	S-a omis {n} pas fără echivalent în Photoshop|S-au omis {n} pași fără echivalent în Photoshop
+	File Naming	Denumire fișiere
+	Starting serial	Pornire serie
+	Insert Stop…	Inserează oprire…
+	Save Set…	Salvează setul…
+	Message:	Mesaj:
+	Allow Continue	Permite continuarea
+	Show dialog during playback	Afișază fereastra de dialog în timpul redării
+	Select an action first	Selectează mai întâi o acțiune
+	Action playback stopped	Redarea acțiunii a fost oprită
+	Step {step} is waiting for its dialog	Pasul {step} așteaptă fereastra de dialog
+@plural	{n} action|{n} actions	{n} acțiune|{n} acțiuni
+	Background (Default)	Fundal (Implicit)
+	Include All Subfolders	Include toate subdosarele
+	Auto Add/Delete	Adăugare/Ștergere automată
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Nu bifa și Imagine oglindită în Setări imprimare…: cele două inversări se anulează reciproc.
+	Print Settings…	Setări imprimare…
+	Remember to turn off the printer's own colour management in Print Settings…	Nu uita să dezactivezi gestionarea culorilor proprie imprimantei în Setări imprimare…
+	Sent to {printer}	Trimis la {printer}
+	set in Print Settings…	setat în Setări imprimare…
+	ICO is limited to 256 × 256 pixels	ICO este limitat la 256 × 256 pixeli
+	Use the embedded profile ({profile})	Folosește profilul încorporat ({profile})
+	Convert to the working space ({profile})	Convertește în spațiul de lucru ({profile})
+	Remember this choice for future images	Reține această alegere pentru imaginile viitoare
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Reactivează solicitarea cu Întreabă în caz de neconcordanță din Editare › Setări culoare.
+	Button Mode	Mod Buton
+	Button Mode On	Mod Buton activat
+	Darken Interface	Întunecă interfața
+	Lighten Interface	Luminează interfața
+	Technique	Tehnică
+	Chisel Hard	Dăltuire dură
+	Chisel Soft	Dăltuire moale
+	Open color-less EXR as ACEScg	Deschide fișierele EXR fără culori ca ACEScg
+	Adobe-rgb-compat	Adobe RGB (compatibil)
+	Arc Lower	Arc inferior
+	Arc Upper	Arc superior
+	Arrows	Săgeți
+	Ask On Mismatch	Întreabă în caz de neconcordanță
+	Ask On Missing	Întreabă în caz de lipsă
+	Ask On Paste	Întreabă la lipire
+	Based On	Bazat pe
+	Basic Latin	Latin de bază
+	Bend	Curbură
+	Blend Text Gamma	Gamă pentru fuzionarea textului
+	Bloat	Umflare
+	Bpc	Compensare punct negru
+	Coated-cmyk	CMYK cretat
+	Convert	Convertește
+	Currency	Valute
+	Cyrillic	Chirilic
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Trage un dreptunghi de decupare · trage în interior pentru a muta · marginile redimensionează (raport {ratio}, centru {centre}) · Spațiu mută în timpul desenului · {commit} confirmă · Esc anulează
+	Drag: draw freehand · Release on the start point: close	Trage: desenează mână liberă · Eliberează pe punctul de pornire: închide
+	Forward Warp	Deformare înainte
+	Freeze Lasso	Lazo de congelare
+	Freeze Mask	Congelează masca
+	Gray-gamma-2.2	Gri gamă 2,2
+	Greek	Greacă
+	Horizontal Distortion	Distorsiune orizontală
+	Intent	Intent
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Metri, Optic sau o valoare în 1/1000 em (Alt+←/→ la cursor)
+	Latin 1	Latin 1
+	Latin Extended-A	Latin extins-A
+	Latin Extended-B	Latin extins-B
+	Linear-srgb	sRGB liniar
+	Mask Channel	Canal mască
+	Mask None	Fără mască
+	Math Symbols	Simboluri matematice
+	Monitor Profile	Profil monitor
+	Numbers	Numere
+	Pick Color From Image	Preia culoarea din imagine
+	Policy Cmyk	Politică CMYK
+	Policy Gray	Politică gri
+	Policy Rgb	Politică RGB
+	Prophoto-compat	ProPhoto RGB (compatibil)
+	Pucker	Pliere
+	Push Left	Împinge la stânga
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Reconstruiește tot
+	Save Path	Salvează calea
+	Sgray	sGray
+	Source Channel	Canal sursă
+	Source Invert	Inversează sursa
+	Source1 Channel	Canal sursă 1
+	Source1 Invert	Inversează sursa 1
+	Source2 Channel	Canal sursă 2
+	Source2 Invert	Inversează sursa 2
+	Temporary	Temporar
+	Thaw Mask	Decongelează masca
+	Twirl Clockwise	Vortex orar
+	Twirl Counterclockwise	Vortex antiorar
+	Vertical Distortion	Distorsiune verticală
+	Working Cmyk	CMYK de lucru
+	Working Gray	Gri de lucru
+	Working Rgb	RGB de lucru
+	blue	albastru
+	gray	gri
+	green	verde
+	none	niciunul
+	orange	portocaliu
+	red	roșu
+	violet	violet
+	yellow	galben
+	Export As: {name}	Exportă ca: {name}
+	Color Sampler Tool	Instrument eșantionator de culoare
+	Proof Setup…	Configurare probă…
+	Toggle Layer Mask Overlay	Comută suprapunerea măștii de nivel
+	Increase Type Size	Mărește dimensiunea textului
+	Decrease Type Size	Micșorează dimensiunea textului
+	Increase Type Size by 10	Mărește dimensiunea textului cu 10
+	Decrease Type Size by 10	Micșorează dimensiunea textului cu 10
+	Target Composite Channel	Canal compozit țintă
+	Target Channel 3	Canal țintă 3
+	Target Channel 4	Canal țintă 4
+	Target Channel 5	Canal țintă 5
+	Target Channel 6	Canal țintă 6
+	Target Channel 7	Canal țintă 7
+	Target Channel 8	Canal țintă 8
+	Target Channel 9	Canal țintă 9
+	Fill with Foreground Color	Umple cu culoarea de prim-plan
+	Fill with Background Color	Umple cu culoarea de fundal
+	Fill with Foreground Color, Preserve Transparency	Umple cu culoarea de prim-plan, păstrează transparența
+	Fill with Background Color, Preserve Transparency	Umple cu culoarea de fundal, păstrează transparența
+	Decrease Brush Size	Micșorează dimensiunea pensulei
+	Increase Brush Size	Mărește dimensiunea pensulei
+	Decrease Brush Hardness	Micșorează duritatea pensulei
+	Increase Brush Hardness	Mărește duritatea pensulei
+	Space	Spațiu
+	Hand Tool (hold)	Instrument Mână (ține apăsat)
+	Zoom In (hold, drag to scrub)	Mărește (ține apăsat, trage pentru zoom continuu)
+	Zoom Out (hold)	Micșorează (ține apăsat)
+	Erase with Brush or Pencil (hold)	Șterge cu pensula sau creionul (ține apăsat)
+	Author Title	Titlu autor
+	Copyright Url	URL drepturi de autor
+	Title	Titlu
+	Working-cmyk	CMYK de lucru
+	Simulate Paper	Simulare hârtie
+	Warming Filter (85)	Filtru cald (85)
+	Cw	Orar
+	Ccw	Antiorar
+	Nearest	Cel mai apropiat
+	R G B	RGB
+	W:	L:
+	A:	A:
+	Pattern Fill…	Umplere cu model…
+	Any	Oricare
+	Cmyk	CMYK
+	Dont Enlarge	Nu mări
+	Change Find	Schimbă și găsește
+	Case Sensitive	Sensibil la majuscule
+	Whole Word	Cuvânt întreg
+	Forward	Înainte
+	Checkerboard	Șah
+	The document does not have an embedded colour profile. Working space: {working}.	Documentul nu are un profil de culoare încorporat. Spațiu de lucru: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Documentul are un profil de culoare încorporat care nu corespunde spațiului de lucru.\\nÎncorporat: {embedded}\\nDe lucru: {working}
+cameraRaw	Balance	Echilibru
+cameraRaw	Clarity	Claritate
+cameraRaw	Color Mixer	Mixer de culori
+cameraRaw	Contrast	Contrast
+cameraRaw	Curve	Curbă
+cameraRaw	Dehaze	Eliminare ceață
+cameraRaw	Detail	Detaliu
+cameraRaw	Effects	Efecte
+cameraRaw	Exposure	Expunere
+cameraRaw	Feather	Estompare
+cameraRaw	Highlights	Luminile
+cameraRaw	Midpoint	Punct mediu
+cameraRaw	Midtones	Tonuri medii
+cameraRaw	Radius	Rază
+cameraRaw	Roundness	Rotunjime
+cameraRaw	Saturation	Saturație
+cameraRaw	Shadows	Umbre
+cameraRaw	Size	Dimensiune
+cameraRaw	Texture	Textură
+colorRange	Invert	Inversează
+document	Orientation	Orientare
+layerLabel	Magenta	Magenta
+layerLabel	Red	Roșu
+layers	Fill	Umplere
+layers	Fill:	Umplere:
+shape	Appearance	Aspect
+	Edit Selected Guides	Editează ghidajele selectate
+	Clear Selected Guides	Șterge ghidajele selectate
+	Delete this set	Șterge acest set
+	New Set…	Set nou…
+	PhotoSplice Defaults	Valori implicite PhotoSplice
+	Save a list of these shortcuts as a web page	Salvează o listă cu aceste comenzi rapide ca pagină web
+	Save the changes to this set	Salvează modificările aduse acestui set
+	Save these shortcuts as a .kys file	Salvează aceste comenzi rapide ca fișier .kys
+	Save these shortcuts as a new set	Salvează aceste comenzi rapide ca set nou
+	Set deleted.	Set șters.
+	Set saved.	Set salvat.
+	Set:	Set:
+	Summarize…	Rezumat…
+	There are too many sets: delete one first.	Prea multe seturi: ștergeți mai întâi unul.
+	set name	nume set
+	{set} (modified)	{set} (modificat)
+	Accept and Go to Conflict	Acceptă și mergi la conflict
+	Changes undone.	Modificări anulate.
+	Choose a new shortcut for this command, or leave it without one.	Alege o nouă comandă rapidă pentru această comandă sau lasă-o fără.
+	Put this command's shortcuts back as they were	Pune comenzile rapide ale acestei comenzi înapoi cum erau
+	Take the shortcut from the other command and select it	Preia comanda rapidă de la cealaltă comandă și selectează-o
+	Undo Changes	Anulează modificările
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} este rezervată de sistem și nu poate fi atribuită.
+	Low-Latency Drawing (vsync off, applies at next launch)	Desenare cu latență redusă (vsync oprit, se aplică la urmatoarea pornire)
+	Free Transform is still being applied; try again when it has finished.	Transformarea liberă este încă în curs de aplicare; încercați din nou când s-a terminat.
+	The transform couldn't be applied.	Transformarea nu a putut fi aplicată.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Nivelurile sale necesită {needed} memorie GPU; bugetul le lasă {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Setați Memoria GPU în Preferințe › Performanță la valoarea pe care o poate susține placa dvs. grafică, cel mult 3/8 din memoria acesteia. Modul automat urmează Utilizarea memoriei, în limita unui sfert din memoria acestui computer și 3/8 din cea a plăcii, și nu contorizează documentul pentru o placă a cărei memorie este cunoscută. Bara de stare afișează Memorie GPU plină cât timp acestea nu încap.
+	GPU Memory Full	Memorie GPU plină
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Nivelurile necesită {needed} memorie GPU și pot deține {budget}, astfel încât modificările care redesenează întregul document o fac pe CPU. Faceți clic pentru a seta Memoria GPU.
+	GPU memory budget: {budget}	Buget memorie GPU: {budget}
+	This document's layers: {needed} of {budget} for layers	Nivelurile acestui document: {needed} din {budget} pentru niveluri
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Nivelurile acestui document necesită {needed}, dar pot deține {budget}: redesenările întregului document utilizează CPU
+	GPU Memory (MB, 0 = Automatic)	Memorie GPU (MB, 0 = Automat)
+	2-Up	2 pagini sus
+	4-Up	4 pagini sus
+	Add another	Adaugă altul
+	Alt-drag a point to split it.	Alt-trage un punct pentru a-l împărți.
+	Art Box	Casetă artistică
+	Auto Correction	Corectare automată
+	Auto Scale Image	Scalare automată imagine
+	Bicubic Downsampling To	Subțiere bicubică la
+	Bit Depth:	Adâncime biți:
+	Black Color	Culoare neagră
+	Bleed Box	Casetă de sângerare
+	Blue Primary	Albastru primar
+	Bounding Box	Casetă de delimitare
+	Calibration	Calibrare
+	Changes Allowed:	Modificări permise:
+	Chromatic Aberration	Aberație cromatică
+	Click a point to delete it	Faceți clic pe un punct pentru a-l șterge
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Faceți clic pe un punct: colț · Trageți dintr-un punct: neted · Trageți un mâner: mutați-l singur
+	Click a segment to add a point · Drag to move it	Faceți clic pe un segment pentru a adăuga un punct · Trageți pentru a-l muta
+	Click to add a point, drag it off the graph or right-click to remove it	Faceți clic pentru a adăuga un punct, trageți-l în afara graficului sau faceți clic dreapta pentru a-l elimina
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Clic: colț · Tragere: neted ({alt}: cuspidă) · Clic pe primul punct: închide · {key} finalizare
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Clic: punct neted · {alt}-clic: colț · Trageți un punct pentru a-l muta · Clic pe primul punct: închide · {key} finalizare
+	Color Handling:	Gestionare culori:
+	Colors:	Culori:
+	Compatibility:	Compatibilitate:
+	Compression:	Compresie:
+	Computing…	Se calculează…
+	Copies:	Copii:
+	Create PDF Layers from Top-Level Layers	Creați niveluri PDF din nivelurile de nivel superior
+	Crop Box	Casetă de decupare
+	Crop To:	Decupează la:
+	Dither:	Distribuție:
+	Do Not Downsample	Nu micșora rezoluția
+	Document Open Password:	Parolă deschidere document:
+	Downsampling:	Micșorare rezoluție:
+	Drag in the image with the Sampling Area tool to set the area.	Trageți în imagine cu instrumentul Zonă eșantion pentru a seta zona.
+	Drag to draw a path · {key} finish	Trageți pentru a desena o cale · {key} finalizare
+	Each page opens as one pixel layer, as in Photoshop.	Fiecare pagină se deschide ca un strat de pixeli, ca în Photoshop.
+	Editable Layers	Straturi editabile
+	Enable copying of text, images and other content	Permiteți copierea textului, a imaginilor și a altor conținuturi
+	Enable plaintext metadata	Activați metadatele în text simplu
+	Enable text access of screen reader devices for the visually impaired	Permiteți accesul la text pentru cititoarele de ecran destinate persoanelor cu deficiențe de vedere
+	Enter a Document Open Password, or untick Require a password to open the document.	Introduceți o parolă de deschidere a documentului sau debifați „Solicită o parolă pentru deschiderea documentului”.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Introduceți o parolă de permisiuni sau debifați „Folosiți o parolă pentru a restricționa imprimarea, editarea și alte sarcini”.
+	Export As: {n} layers	Export ca: {n} straturi
+	Exported {n} files	S-au exportat {n} fișiere
+	Fix Blue/Yellow Fringe	Corectează franjurile albastre/galbene
+	Fix Green/Magenta Fringe	Corectează franjurile verzi/magenta
+	Fix Red/Cyan Fringe	Corectează franjurile roșii/cian
+	Geometric Distortion	Distorsionare geometrică
+	Geometry	Geometrie
+	Green Primary	Primar verde
+	H:	Î:
+	Horizontal Perspective	Perspectivă orizontală
+	Image Quality:	Calitatea imaginii:
+	Images	Imagini
+	Import PDF	Importă PDF
+	Import Styles… (.asl)	Importă stiluri… (.asl)
+	Indicates	Indică
+	Lens Model	Model de obiectiv
+	Lens profiles aren't available	Profilurile de obiectiv nu sunt disponibile
+	Matte:	Mată:
+	Media Box	Caseta Media
+	Metadata:	Metadate:
+	No lens profile selected	Niciun profil de obiectiv selectat
+	No styles (Window › Styles)	Niciun stil (Fereastră › Stiluri)
+	Notices	Notificări
+	Open As:	Deschidere ca:
+	Optics	Optică
+	Output To	Ieșire către
+	PDF/X files can't have passwords.	Fișierele PDF/X nu pot avea parole.
+	Page Options	Opțiuni pagină
+	Pages	Pagini
+	Paper:	Hârtie:
+	Password	Parolă
+	Percent:	Procent:
+	Permissions Password:	Parolă de permisiuni:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop și PhotoSplice redeschid PDF-ul cu straturile sale. Alte aplicații afișează pagina acestuia.
+	Position:	Poziție:
+	Preserve Photoshop Editing Capabilities	Păstrează capacitățile de editare Photoshop
+	Print Size:	Dimensiune de imprimare:
+	Printer Profile:	Profil imprimantă:
+	Printer:	Imprimantă:
+	Printing Allowed:	Imprimare permisă:
+	Quality:	Calitate:
+	Red Primary	Primar roșu
+	Remove Distortion	Elimină distorsionarea
+	Rendering Intent:	Mod de randare:
+	Require a password to open the document	Solicită o parolă pentru deschiderea documentului
+	Reset all settings	Resetați toate setările
+	Rust Crates	Componente Rust
+	Sampling Area Tool	Instrumentul Zonă de eșantionare
+	Search Criteria	Criterii de căutare
+	Security	Securitate
+	Show Sampling Area	Afișare zonă de eșantionare
+	Standard:	Standard:
+	Straighten Tool	Instrumentul Îndreptare
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Textul se deschide ca straturi de text, grafica vectorială ca straturi de formă, iar imaginile ca straturi de pixeli.
+	The Document Open Password and the Permissions Password can't be the same.	Parola de deschidere a documentului și parola de permisiuni nu pot fi identice.
+	Third-Party Notices…	Notificări terțe părți…
+	This PDF has no images.	Acest PDF nu conține imagini.
+	This PDF is password-protected. Enter its password to see its pages.	Acest PDF este protejat prin parolă. Introduceți parola pentru a-i vedea paginile.
+	Trim Box	Caseta de tăiere
+	Units:	Unități:
+	Use a password to restrict printing, editing and other tasks	Folosiți o parolă pentru a restricționa imprimarea, editarea și alte sarcini
+	Vertical Perspective	Perspectivă verticală
+	Vignette	Vignetă
+	Web Snap:	Aliniere web:
+	White Color	Culoare albă
+	fits what's on the page	se potrivește cu conținutul paginii
+	for images above	pentru imaginile de mai sus
+	per page	pe pagină
+	{n} colors	{n} culori
+	{n} of {count} images selected	{n} din {count} imagini selectate
+	{n} of {count} pages selected	{n} din {count} pagini selectate
+	{n} quality	calitate {n}
+	{n}% dither	tratare dither {n}%
+	{palette} palette	paletă {palette}

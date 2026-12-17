@@ -2064,3 +2064,2335 @@
 	Faster	Més ràpid
 	More Accurate	Més precís
 	Reset	Restableix
+	Channel Color	Color del canal
+	Color Indicates:	El color indica:
+	Solidity:	Sòlid:
+	Ink Characteristics	Característiques de la tinta
+	Paper Width	Amplada del paper
+	Paper Height	Alçada del paper
+	Columns	Columnes
+	Rows	Files
+	Number	Número
+	Margin	Marge
+	Top:	Superior:
+	Left:	Esquerra:
+	Bottom:	Inferior:
+	Right:	Dreta:
+	Target:	Destinació:
+	Selected Artboards	Taules de treball seleccionades
+	Center Columns	Centra les columnes
+	Clear Existing Guides	Esborra les guies existents
+	Invalid guide layout	Disseny de guies no vàlid
+	Leave empty for automatic size	Deixeu-ho en blanc per a la mida automàtica
+	5 Columns, 3 Rows	5 columnes, 3 files
+	8 Columns	8 columnes
+	12 Columns	12 columnes
+	Selected	Seleccionat
+	Scope	Àmbit
+	Top Left	Superior esquerra
+	Top Right	Superior dreta
+	Bottom Left	Inferior esquerra
+	Bottom Right	Inferior dreta
+	Open EXR Parts…	Obre les parts EXR…
+	Add beauty precomp from the AOVs	Afegeix la precomposició beauty dels AOV
+	Remove from Recent	Elimina dels recents
+	Remove {name} from Recent	Elimina {name} dels recents
+	Minimize	Minimitza
+	Maximize	Maximitza
+	Restore	Restaura
+	{name} can't keep everything in this document	{name} no pot conservar-ho tot en aquest document
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Trieu un format que ho conservi, com ara Photoshop (PSD), o deseu una còpia.
+	Source Files	Fitxers d'origen
+	Use:	Utilitza:
+	Files	Fitxers
+	Add Open Files	Afegeix els fitxers oberts
+	Sort By Name	Ordena per nom
+	Attempt to Automatically Align Source Images	Intenta alinear automàticament les imatges d'origen
+	Create Smart Object after Loading Layers	Crea un objecte intel·ligent després de carregar les capes
+	Show in Explorer	Mostra a l'Explorador
+	Show in Folder	Mostra a la carpeta
+	Add to Dictionary	Afegeix al diccionari
+	No Spelling Suggestions	Sense suggeriments d'ortografia
+	Delete and Fill Selection	Elimina i omple la selecció
+	Transform Again on a Copy	Torna a transformar en una còpia
+	Set horizontal skew	Estableix la inclinació horitzontal
+	Set vertical skew	Estableix la inclinació vertical
+	Background from Layer	Fons a partir de la capa
+	Background From Layer	Fons a partir de la capa
+	Use Global Light	Utilitza la llum global
+	Choose Stack Mode:	Trieu el mode de pila:
+	Merge Group	Combina el grup
+	Select Layer Above	Selecciona la capa superior
+	Select Layer Below	Selecciona la capa inferior
+	Select Top Layer	Selecciona la capa de més amunt
+	Select Bottom Layer	Selecciona la capa de més avall
+	Add Layer Above to Selection	Afegeix la capa superior a la selecció
+	Add Layer Below to Selection	Afegeix la capa inferior a la selecció
+	Smart Radius	Radi intel·ligent
+	Shift Edge	Desplaça la vora
+	Decontaminate	Decontamina
+	Output	Sortida
+	Refine Edge	Refina la vora
+	No pin selected	No hi ha cap pin seleccionat
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Feu clic a la imatge per afegir un pin; arrossegueu un pin per moure'l, o el seu anell per canviar-ne el difuminat. Supr elimina el pin seleccionat.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Arrossegueu les nanses del contorn per redimensionar-lo i girar-lo, el quadrat per arrodonir-ne les cantonades i els punts interiors per establir on comença el difuminat.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Arrossegueu el pin per moure la banda, o el seu anell per canviar-ne el difuminat. Arrossegueu les línies contínues per ampliar la banda nítida, les línies discontínues per establir la transició i els punts per girar-la.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Arrossegueu les nanses del contorn per redimensionar-lo i girar-lo; l'anell estableix l'angle de difuminat.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Restableix l'eina
+	Reset All Tools	Restableix totes les eines
+	Reset all tools to their default settings?	Voleu restablir totes les eines als paràmetres predeterminats?
+	Pro Light Gray Theme	Tema gris clar Pro
+	Pro Light Theme	Tema clar Pro
+	Adwaita Light Theme	Tema clar Adwaita
+	Adwaita Dark Theme	Tema fosc Adwaita
+	Solarized dark	Solaritzat fosc
+	Solarized Dark Theme	Tema fosc Solarized
+	Breeze dark	Breeze fosc
+	Breeze Dark Theme	Tema fosc Breeze
+	Breeze light	Breeze clar
+	Breeze Light Theme	Tema clar Breeze
+	Soft dark	Fosc suau
+	Soft light	Clar suau
+	Soft Dark Theme	Tema fosc suau
+	Soft Light Theme	Tema clar suau
+	PhotoSplice Website	Lloc web de PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice a GitHub
+	ArtCraft Website	Lloc web d'ArtCraft
+	Join the ArtCraft Discord…	Uniu-vos al Discord d'ArtCraft…
+	Refine Strokes	Refina els traços
+	All shortcuts reset to PhotoSplice defaults.	Totes les dreceres s'han restablert als valors predeterminats de PhotoSplice.
+	Add Mask to Selection	Afegeix una màscara a la selecció
+	Subtract Mask from Selection	Sostrau la màscara de la selecció
+	Intersect Mask with Selection	Interseca la màscara amb la selecció
+	Custom background color	Color de fons personalitzat
+	Save Settings…	Desa la configuració…
+	Load Settings…	Carrega la configuració…
+	Save these settings as a Camera Raw .xmp file	Desa aquesta configuració com a fitxer .xmp de Camera Raw
+	Load settings from a Camera Raw .xmp file	Carrega la configuració d'un fitxer .xmp de Camera Raw
+	Loaded Camera Raw settings from {file}	S'ha carregat la configuració de Camera Raw de {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	S'ha carregat la configuració de Camera Raw de {file} ({n} no compatible)
+	Automatic	Automàtic
+	Bicubic Smoother (enlargement)	Bicúbica més suau (ampliació)
+	Bicubic Sharper (reduction)	Bicúbica més nítida (reducció)
+	Manage submitted jobs in the system print queue	Gestiona els treballs enviats a la cua d'impressió del sistema
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Clic: vora · Arrossega: suau · {alt}-arrossega: trenca la nansa · Clic o arrossega el primer punt: tanca · {key} finalitza · Esc cancel·la
+	Add Shortcut	Afegeix drecera
+	Delete layer ‘{name}’?	Voleu suprimir la capa «{name}»?
+	Delete {count} layers? {names}	Voleu suprimir {count} capes? {names}
+	Delete layer?	Voleu suprimir la capa?
+	The document is closed	El document està tancat
+	The document or selected layers changed. Please request deletion again.	El document o les capes seleccionades han canviat. Torneu a demanar la supressió.
+	Missing delete command	Falta l'ordre de supressió
+	Invalid delete command	Ordre de supressió no vàlida
+	Layer deleted, but confirmation preference could not be saved: {error}	S'ha suprimit la capa, però no s'ha pogut desar la preferència de confirmació: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	L'arrossegar i deixar anar fitxers natius no està disponible
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	L'arrossegar i deixar anar fitxers natius encara no és compatible amb Wayland. Utilitzeu Fitxer › Obre, o copieu la imatge al gestor de fitxers i enganxeu-la amb {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Per deixar anar fitxers, inicieu PhotoSplice sota XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	O establiu Preferències › Rendiment › Servidor gràfic de Linux a X11: PhotoSplice s'iniciarà sempre sota XWayland.
+	Edit › Paste	Edita › Enganxa
+	Use File › Open, or paste a copied image with {paste}.	Utilitzeu Fitxer › Obre, o enganxeu una imatge copiada amb {paste}.
+	Fill Screen	Omple la pantalla
+	Gradient Preset Options	Opcions de degradats predeterminats
+	Import .GRD	Importa .GRD
+	Choose a gradient file (.grd).	Trieu un fitxer de degradat (.grd).
+	Import brushes (.abr)	Importa pinzells (.abr)
+	Join us on Discord	Uniu-vos al nostre Discord
+	Refine	Refina
+	Remove Tool	Eina Elimina
+	Import Shortcuts…	Importa dreceres…
+	Load a keyboard shortcut set saved as .kys	Carrega un conjunt de dreceres de teclat desat com a .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	S'han importat {n} dreceres de {file}. Feu clic a D'acord per conservar-les.
+	{n} commands are not in PhotoSplice.	{n} ordres no es troben a PhotoSplice.
+	Keyboard shortcuts imported	Dreceres de teclat importades
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	El vostre conjunt de dreceres de teclat {set} s'està utilitzant aquí: {n} dreceres difereixen dels valors predeterminats. Edita › Dreceres de teclat les mostra; Restableix-ho tot als predeterminats desfà aquesta acció.
+	Import keyboard shortcuts?	Voleu importar les dreceres de teclat?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice ha trobat el vostre conjunt de dreceres de teclat {set} d'un altre editor d'imatges en aquest ordinador: {n} de les seves dreceres difereixen de les de PhotoSplice. Voleu importar-lo?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Edita › Dreceres de teclat › Restableix-ho tot als predeterminats desfà una importació.
+	Don't Import	No ho importis
+	The keyboard shortcut set was not imported: {error}	El conjunt de dreceres de teclat no s'ha importat: {error}
+	Symmetry Off	Simetria desactivada
+	Location	Ubicació
+	Location:	Ubicació:
+	Slant	Inclinació
+	New Document With Mask	Document nou amb màscara
+	New Layer With Mask	Capa nova amb màscara
+	New Layer	Capa nova
+	Save Preset…	Desa el preajust…
+	Preset Name	Nom del preajust
+	No saved presets yet.	Encara no hi ha preajustos desats.
+	ArtCraft	ArtCraft
+	Block	Bloc
+	Default PhotoSplice Size	Mida predeterminada de PhotoSplice
+	Single Row Marquee Tool	Eina Marc d'una sola fila
+	Single Column Marquee Tool	Eina Marc d'una sola columna
+	Horizontal Type Mask Tool	Eina Màscara de text horitzontal
+	Vertical Type Mask Tool	Eina Màscara de text vertical
+	Could not use the move tool because the layer is locked.	No s'ha pogut utilitzar l'eina de desplaçament perquè la capa està blocada.
+	Could not complete the Free Transform command because the layer is locked.	No s'ha pogut completar l'ordre Transformació lliure perquè la capa està blocada.
+	Direct Selection Tool	Eina Selecció directa
+	Add Anchor Point Tool	Eina Afegeix un punt d'ancoratge
+	Delete Anchor Point Tool	Eina Suprimeix el punt d'ancoratge
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Feu clic a un segment per afegir un punt d'ancoratge · {alt}-clic en un ancoratge per suprimir-lo
+	Click an anchor point to delete it · {alt}-click a segment to add one	Feu clic a un punt d'ancoratge per suprimir-lo · {alt}-clic a un segment per afegir-ne un
+	Convert Point Tool	Eina Converteix el punt
+	Pro (Light)	Pro (clar)
+	Pro (Light Gray)	Pro (gris clar)
+	Rasterize Layers	Rasteritza les capes
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} capa|{n} capes
+	Show canvas dots	Mostra els punts del llenç
+	Clip thumbnails to layer bounds	Retalla les miniatures als límits de la capa
+	Lossless	Sense pèrdua
+	Low resolution previews	Vista prèvia de baixa resolució
+	Open in camera raw	Obre a Camera Raw
+	Pro light	Pro clar
+	Pro light gray	Pro gris clar
+	Enable animations	Habilita les animacions
+	Show highlight on rollover	Mostra el ressaltat en passar el cursor per damunt
+	System title bar	Barra de títol del sistema
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita fosc
+	Update the current brush with these settings	Actualitza el pinzell actual amb aquesta configuració
+	Import Brushes… (.abr or image)	Importa pinzells… (.abr o imatge)
+	Import Brush from Image…	Importa el pinzell d'una imatge…
+	More documents	Més documents
+	Rasterize Layer Style	Rasteritza l'estil de capa
+	New Brush Preset…	Nou preajust de pinzell…
+	Capture Brush Size in Preset	Captura la mida del pinzell al preajust
+	Include Tool Settings	Inclou la configuració de l'eina
+	Include Color	Inclou el color
+	Enter a name for the brush preset	Introduïu un nom per al preajust de pinzell
+	A brush preset with this name already exists	Ja existeix un preajust de pinzell amb aquest nom
+	Brush Preset Options	Opcions de preajustos de pinzell
+	Brush Name	Nom del pinzell
+	Brush Stroke	Traç de pinzell
+	Brush Tip	Punta de pinzell
+	Mixer Brush Tool	Eina Pinzell mesclador
+	Color Replacement Tool	Eina Substitució de color
+	Gradient Editor	Editor de degradats
+	Gradient picker	Selector de degradat
+	Gradient stops	Punts de degradat
+	Save As Preset	Desa com a preajust
+	The gradient the Gradient tool paints with	El degradat amb què pinta l'eina Degradat
+	Adds the current gradient to the Gradients panel	Afegeix el degradat actual al panell Degradats
+	Linux display server	Servidor gràfic de Linux
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	El document «{name}» no té cap perfil {mode} incrustat.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	El document «{name}» té un perfil de color incrustat que no coincideix amb l'espai de treball {mode} actual.
+	Working: {working}	Treballant: {working}
+	Developing {name}	S'està desenvolupant {name}
+	Opened {name}	S'ha obert {name}
+	Saved {name}	S'ha desat {name}
+	Saving {name}	S'està desant {name}
+	Saving {percent}	S'està desant {percent}
+	A save to {name} is still running; try again when it finishes	Encara s'està desant a {name}; torneu-ho a provar quan acabi
+	{label} is writing the file and can no longer be cancelled	{label} està escrivint el fitxer i ja no es pot cancel·lar
+	Color Range	Gamma de colors
+	Adaptive Wide Angle	Gran angular adaptatiu
+	Chalk & Charcoal	Guix i carbó
+	Charcoal	Carbó
+	Chrome	Crom
+	Conté Crayon	Crayó Conté
+	Graphic Pen	Llapis gràfic
+	Halftone Pattern	Patró de semitons
+	Note Paper	Paper de notes
+	Photocopy	Fotocòpia
+	Plaster	Estuc
+	Reticulation	Reticulació
+	Stamp	Segell
+	Torn Edges	Vores estripades
+	Water Paper	Paper mullat
+	Pencil	Llapis
+	Clone Stamp	Tampó de clonar
+	Dodge	Sobreexposició
+	Burn	Subexposició
+	Quick Selection	Selecció ràpida
+	History Brush	Pinzell d'historial
+	Color Replacement	Substitució de color
+	New Group	Nou grup
+	Layer Comp	Composició de capes
+	Alpha	Alfa
+	Make	Fabricant
+	Model	Model
+	F	F
+	Artist	Artista
+	Spot Color	Tinta plana
+	Roman	Normal
+	Bold Italic	Negreta cursiva
+	Justification	Justificació
+	Symbols	Símbols
+	Punctuation	Puntuació
+	Make Work Path	Crea un camí de treball
+	Make Selection	Crea una selecció
+	Fill Path	Omple el camí
+	Stroke Path	Voreja el camí
+	Delete Path	Elimina el camí
+	W	W
+	H	H
+	Ruler	Regle
+	New Layer Comp	Nova composició de capes
+	Duplicate Layer Comp	Duplica la composició de capes
+	Rename Layer Comp	Canvia el nom de la composició de capes
+	Apply Layer Comp	Aplica la composició de capes
+	Update Layer Comp	Actualitza la composició de capes
+	Method	Mètode
+	Author	Autor
+	Software	Programari
+	Pencil Tool	Eina Llapis
+	Pixel	Píxel
+	Adjustment	Ajust
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Arrossega (llaç) o fes clic en punts (poligonal) · {add} afegeix · {sub} suprimeix
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Arrossega un requadre de retall · arrossega a l'interior per moure'l · les vores redimensionen ({ratio} proporció, {centre} centre) · Espai mou mentre es dibuixa · les fletxes desplaces · X intercanvia l'orientació · {commit} confirma · Esc cancel·la
+	{mode} Color · {bits} bit	Color {mode} · {bits} bit
+	Scrubby Zoom	Zoom ràpid
+	Auto Erase	Esborrat automàtic
+	Color Adaptation	Adaptació del color
+	Preserve Transparency	Conserva la transparència
+	New Style…	Nou estil…
+	shortcut	drecera
+	Saved	Desat
+	Arc	Arc
+	Arch	Arc
+	Bulge	Bombeig
+	Shell Lower	Petxina inferior
+	Shell Upper	Petxina superior
+	Flag	Bandera
+	Fish	Peix
+	Wave	Ona
+	Rise	Ascens
+	Inflate	Infla
+	Twist	Gira
+	Squeeze	Estreny
+	Mask	Màscara
+	Channel	Canal
+	Rectangle	Rectangle
+	New Channel	Nou canal
+	Save Selection	Desa la selecció
+	Load Selection	Carrega la selecció
+	Shadow Clipping Warning (U)	Avís de retall d'ombres (U)
+	Highlight Clipping Warning (O)	Avís de retall de llums (O)
+	Show Lab Color Readouts	Mostra les lectures de color Lab
+	Show Vectorscope	Mostra el vectorscopi
+	Show Red at 3 o'clock	Mostra el vermell a les 3
+	Show Skin Tone Indicator	Mostra l'indicador de tonalitat de pell
+	Tone Histogram	Histograma tonal
+	Show Selected Region	Mostra la regió seleccionada
+cameraRaw	Light	Llum
+	Camera Raw Filter ({layer})	Filtre de Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Il·luminacions
+cameraRaw	Darks	Negres
+cameraRaw	Red	Vermell
+cameraRaw	Orange	Taronja
+cameraRaw	Yellow	Groc
+cameraRaw	Green	Verd
+cameraRaw	Aqua	Aigua
+cameraRaw	Blue	Blau
+cameraRaw	Purple	Lila
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Fusió
+cameraRaw	Tint	Tint
+cameraRaw	Temperature	Temperatura
+cameraRaw	Amount	Quantitat
+	Patch Tool	Eina Pedaç
+	Transform On Drop	Transforma en deixar anar
+	Scale or rotate the moved area, then press {key}	Redimensiona o gira l'àrea moguda, després prems {key}
+	Now drag the selection onto another area	Ara arrossega la selecció a una altra àrea
+	No patterns	Sense patrons
+	Enable {name}	Habilita {name}
+	Hold Alt while drawing for straight segments	Mantén premut Alt mentre dibuixes per a segments rectes
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Arrossega o fes clic als punts del polígon · mantén premut Alt durant el llaç per a segments rectes · {add} afegeix · {sub} abans de dibuixar resta
+	Targa Options	Opcions de Targa
+	24 bits/pixel	24 bits/píxel
+	32 bits/pixel	32 bits/píxel
+	Style {name} saved	Estil {name} desat
+	Make Default	Fes predeterminat
+	Reset to Default	Restableix als valors predeterminats
+	Full-resolution preview unavailable	Vista prèvia a resolució completa no disponible
+	Magnetic Lasso Tool	Eina Llaç magnètic
+	Frequency	Freqüència
+	Use tablet pressure to change pen width	Utilitza la pressió de la tauleta per canviar l'amplada del llapis
+	About	Quant a
+	Contributors	Col·laboradors
+	Models	Models
+	Sort	Ordena
+	Username	Nom d'usuari
+	Display name	Nom de visualització
+	Real name	Nom real
+	Reverse the order	Inverteix l'ordre
+	Grab bag	Diversos
+	Table	Taula
+	Name (A–Z)	Nom (A–Z)
+	Merged PRs	PR fusionades
+	Commits	Commits
+	Lines added	Línies afegides
+	Lines deleted	Línies suprimides
+	Line delta	Diferència de línies
+	Binary assets added	Actius binaris afegits
+	Binary assets removed	Actius binaris suprimits
+	First commit	Primer commit
+	First	Primer
+	Last commit	Últim commit
+	Last	Últim
+	Contributors: {contributors} · Commits: {commits}	Col·laboradors: {contributors} · Commits: {commits}
+	No contributor data was built into this copy.	Aquesta còpia no inclou dades de col·laboradors.
+	No model credits were built into this copy.	Aquesta còpia no inclou crèdits de models.
+	Company	Empresa
+	Version	Versió
+	% of all commits	% de tots els commits
+	Lines +/−	Línies +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} línies (Δ {delta}), +{binAdded} / −{binDeleted} actius binaris, {first} – {last}
+	Blend If:	Fusiona si:
+	Channels:	Canals:
+	Knockout	Calat
+	Create new swatch	Crea una nova mostra
+	New Swatch…	Nova mostra…
+	New Swatch Group…	Nou grup de mostres…
+	Import Swatches…	Importa mostres…
+	Replace Swatches…	Substitueix les mostres…
+	Export Swatches…	Exporta mostres…
+	Export Swatches for Exchange…	Exporta mostres per a intercanvi…
+	Reset Swatches	Restableix les mostres
+	Add to Swatches	Afegeix a les mostres
+	Apply At Canvas Bounds	Aplica als límits del llenç
+	Color Picker (Text Color)	Selector de color (Color del text)
+	Color Picker ({name})	Selector de color ({name})
+	Color Picker (Fill Color)	Selector de color (Color de farciment)
+	Fill color	Color de farciment
+	Color Picker (Stroke Color)	Selector de color (Color del traç)
+	Stroke color	Color del traç
+	Pick screen color	Tria el color de la pantalla
+	Sample a pixel anywhere on the screen	Mostreja un píxel a qualsevol lloc de la pantalla
+	Click to pick · Esc to cancel	Fes clic per triar · Esc per cancel·lar
+	Pick a screen pixel or press Esc to cancel	Tria un píxel de la pantalla o prem Esc per cancel·lar
+	Scroll to zoom	Desplaça't per fer zoom
+	Drag to pan · Scroll to zoom · Double-click to fit	Arrossega per desplaçar · Desplaça't per fer zoom · Doble clic per ajustar
+	Show/Hide All Panels	Mostra/Amaga tots els panells
+	Show/Hide Panels	Mostra/Amaga els panells
+	Could not open	No s'ha pogut obrir
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: el camí no és un Unicode vàlid; canvia el nom del fitxer i torna'l a obrir.
+	Contents:	Contingut:
+	Custom Pattern:	Patró personalitzat:
+	Foreground Color	Color de primer pla
+	Color…	Color…
+	50% Gray	Gris 50%
+	{size} (was {old})	{size} (abans {old})
+	Cone	Con
+	Cone (Inverted)	Con (invertit)
+	Domed	Bombat
+	Domed (Inverted)	Bombat (invertit)
+	Diagonal (Descending)	Diagonal (descendent)
+	Contour Editor	Editor de contorns
+	Anti-aliased	Amb antialiàsing
+	Corner	Cantó
+	Gloss Contour	Contorn de brillantor
+	Contour	Contorn
+	Cone - Inverted	Con - Invertit
+	Cove - Deep	Inseny - Profund
+	Cove - Shallow	Conca poc profunda
+	Half Round	Semicircular
+	Ring	Anell
+	Ring - Double	Anell - Doble
+	Rolling Slope - Descending	Pendent suau - Descendent
+	Rounded Steps	Esglaons arrodonits
+	Sawtooth 1	Dent de serra 1
+	Red Eye Tool	Eina Ulls vermells
+	Red Eye	Ulls vermells
+	Pupil Size	Mida de la pupil·la
+	Darken Amount	Quantitat d'enfosquiment
+	Click a red pupil to neutralize it	Fes clic en una pupil·la vermella per neutralitzar-la
+	open source	codi obert
+	…and {n} more	…i {n} més
+	Eyedroppers:	Comptagotes:
+	Set Black Point	Estableix el punt negre
+	Set Neutral Gray Point	Estableix el punt gris neutre
+	Set White Point	Estableix el punt blanc
+	Unavailable in this color mode	No disponible en aquest mode de color
+	Selection Preview:	Vista prèvia de la selecció:
+	Black Matte	Fons negre
+	White Matte	Blanc mate
+	Seafoam	Escuma de mar
+	Indigo	Indi
+	Fuchsia	Fúcsia
+	Violet	Violet
+	Large document: redrawing on the CPU	Document gran: redibuixant a la CPU
+	Redrawing	Redibuixant
+	This redraw took {seconds} s on the CPU.	Aquest redibuixament ha trigat {seconds} s a la CPU.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Les edicions que canvien tot el document, com ara el mode de fusió, l'opacitat o la visibilitat d'una capa, el redibuixen tot sencer.
+	The GPU compositor wasn't used: {reason}	El compositor de la GPU no s'ha utilitzat: {reason}
+fontWeight	Thin	Fi
+fontWeight	ExtraLight	Extra lleuger
+fontWeight	Light	Lleuger
+fontWeight	Regular	Regular
+fontWeight	Medium	Mitjà
+fontWeight	SemiBold	Seminegre
+fontWeight	Bold	Negreta
+fontWeight	ExtraBold	Extranegreta
+fontWeight	Black	Negre
+fontWeight	Italic	Cursiva
+	Pattern Stamp Tool	Eina Segell de motius
+	Pattern Stamp	Segell de motius
+	Impressionist	Impressionista
+	Rotate View	Gira la vista
+	Rotate View Tool	Eina Gira la vista
+	Reset View	Restableix la vista
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Arrossega al voltant del centre per girar la vista  ·  Maj restringeix a 15°
+	Dual Axis	Doble eix
+	Diagonal	Diagonal
+	Transform Symmetry	Transforma la simmetria
+	Point Sample	Mostra de punt
+	3 by 3 Average	Mitjana de 3 per 3
+	5 by 5 Average	Mitjana de 5 per 5
+	11 by 11 Average	Mitjana d'11 per 11
+	31 by 31 Average	Mitjana de 31 per 31
+	51 by 51 Average	Mitjana de 51 per 51
+	101 by 101 Average	Mitjana de 101 per 101
+	Sample Size:	Mida de la mostra:
+	All Layers No Adjustments	Totes les capes sense ajustos
+	Current & Below No Adjustments	Actual i inferiors sense ajustos
+	Show Sampling Ring	Mostra l'anell de mostreig
+	Out of gamut for printing: click for the nearest printable colour	Fora de gamma per a la impressió: fes clic per obtenir el color imprimible més proper
+	Not a web colour: click for the nearest web colour	No és un color web: fes clic per obtenir el color web més proper
+	Color to Alpha…	Color a alfa…
+	Transparency Threshold	Llindar de transparència
+	Opacity Threshold	Llindar d'opacitat
+	PhotoSplice — Screen Color Picker	PhotoSplice — Selector de color de pantalla
+	Rasterize svg groups deeper than	Rasteritza els grups SVG més profunds que
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 desactiva aquest llindar; els grups SVG anidats a més de 100 nivells es rasteritzen sempre.
+	Rule of Thirds	Regla dels terços
+	Triangle	Triangle
+	Golden Ratio	Secció àuria
+	Golden Spiral	Espiral àuria
+	Auto Show Overlay	Mostra la superposició automàticament
+	Always Show Overlay	Mostra sempre la superposició
+	Never Show Overlay	No mostris mai la superposició
+	Cycle Overlay	Commuta la superposició
+	Cycle Orientation	Commuta l'orientació
+	Set the overlay options for the Crop tool	Estableix les opcions de superposició per a l'eina Retall
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	El clic amb Alt ha anat a l'escriptori, el qual mou les finestres en arrossegar amb Alt. Establiu la drecera de moviment de finestres a Super, o bloquegeu l'Alt a Finestra › Tecles modificadores.
+	Color Picker (Layer Style Color)	Selector de color (color d'estil de capa)
+	Auto Hide Notifications	Amaga les notificacions automàticament
+	Notification Duration (seconds)	Durada de la notificació (segons)
+	Bundle Arrow-Key Nudges	Agrupa els desplaçaments amb les tecles de cursor
+	Nudge Bundle Pause (ms)	Pausa d'agrupament de desplaçaments (ms)
+	Appearance Mode	Mode d'aparença
+	Dark Theme	Tema fosc
+	Light Theme	Tema clar
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Mode d'aparença següent
+	Sync with system	Sincronitza amb el sistema
+	Active	Actiu
+	Color Picker (Solid Color)	Selector de color (color sòlid)
+	Straighten the image by drawing a line on it	Redreça la imatge dibuixant-hi una línia
+	Set additional Crop options	Estableix opcions de retall addicionals
+	Show Cropped Area	Mostra l'àrea retallada
+	Enable Crop Shield	Activa la pantalla de retall
+	Match Canvas	Igual que el llenç
+	Auto Adjust Opacity	Ajusta l'opacitat automàticament
+	Crop Shield color	Color de la pantalla de retall
+	Color Picker (Crop Shield Color)	Selector de color (color de la pantalla de retall)
+	From Center	Des del centre
+	Link radii	Enllaça els radis
+	Star Ratio:	Ràtio d'estrella:
+	Create Rectangle	Crea un rectangle
+	Create Ellipse	Crea una el·lipse
+	Create Triangle	Crea un triangle
+	Create Polygon	Crea un polígon
+	Pressure curve	Corba de pressió
+	Click to add a point, right-click to remove	Fes clic per afegir un punt, clica amb el botó dret per eliminar-lo
+	Some brush presets could not be loaded	No s'han pogut carregar alguns predisposats de pinzell
+	Retry saving presets	Torna a intentar desar els predisposats
+	Brush preset changes are not saved: {error}	Els canvis dels predisposats de pinzell no s'han desat: {error}
+	Keep this tab open to retain your brushes.	Mantén aquesta pestanya oberta per conservar els pinzells.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	L'emmagatzematge del navegador no està disponible; els pinzells només són per a aquesta sessió. Mantén aquesta pestanya oberta per conservar-los.
+	Saving brush presets… Keep this tab open until saving finishes.	S'estan desant els predisposats de pinzell… Mantén aquesta pestanya oberta fins que s'acabi de desar.
+	Reflect	Reflexiona
+	Glow	Resplendor
+	Negation	Negació
+	XOR	XOR
+	Color Burn (Paint.NET)	Crema de color (Paint.NET)
+	Color Dodge (Paint.NET)	Esclariment de color (Paint.NET)
+	Stroke Options	Opcions de traç
+	Solid	Sòlid
+	Dashed	Ratllat
+	Dotted	Puntejat
+	Alignment	Alineació
+	Caps	Extremitats
+	Butt / Flat	Plana
+	Corners	Angles
+	Miter	Unió biaixada
+	Round	Arrodonida
+	Bevel	Bisellada
+	Miter limit	Límit de biaix
+	Dashed line	Línia ratllada
+	Dash	Ratlla
+	Gap	Espai
+	Dash / gap lengths × stroke width	Longituds de ratlla / espai × amplada del traç
+	Add pair	Afegeix un parell
+	Remove pair	Elimina el parell
+	Dash offset	Desplaçament del ratllat
+	Open paths use centered strokes	Els traços oberts utilitzen traços centrats
+	Use finite lengths and a positive pattern total	Utilitza longituds finites i un total de patró positiu
+	No subject found — try Object Selection or the Lasso	No s'ha trobat cap subjecte; proveu Selecció d'objectes o el llaç
+	Quick Selection found nothing there	La selecció ràpida no ha trobat res aquí
+	Object Selection found nothing there — try a tighter rectangle	La selecció d'objectes no ha trobat res aquí; proveu un rectangle més ajustat
+	No subject found — try a rectangle around the object	No s'ha trobat cap subjecte; proveu un rectangle al voltant de l'objecte
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Feu clic al primer punt o premeu {key} per tancar · {del} suprimeix un punt · Esc cancel·la
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Feu clic i seguiu per la vora · clic per fixar un punt · {alt}-clic per a un segment recte · doble clic per tancar
+	Follows only edges this close to the pointer ([ and ] change it)	Només segueix les boques tan properes al punter ([ i ] ho canvien)
+	Higher values follow only edges that contrast sharply with their surroundings	Els valors més alts només segueixen les boques amb un contrast marcat respecte al seu entorn
+	How often fastening points are placed by themselves	La freqüència amb què es col·loquen automàticament els punts de fixació
+	Appearance Settings…	Configuració d'aparença…
+	Add to favorites	Afegeix als preferits
+	Remove from favorites	Elimina dels preferits
+	Camera Data	Dades de la càmera
+cameraData	Make	Fabricant
+cameraData	Model	Model
+cameraData	Date Taken	Data de captura
+cameraData	Exposure	Exposició
+cameraData	F-Stop	Obertura
+cameraData	ISO Speed	Sensibilitat ISO
+cameraData	Focal Length	Longitud focal
+cameraData	Focal Length (35 mm)	Longitud focal (35 mm)
+cameraData	Lens	Objectiu
+	Activate Panel	Activa el panell
+	Change Panel Group	Canvia el grup de panells
+	Change Panel Layout	Canvia la disposició dels panells
+	Close Panel	Tanca el panell
+	Dock Panel	Acobla el panell
+	Float Panel	Panell flotant
+	Move Panel	Mou el panell
+	Group with	Agrupa amb
+	Panel menu	Menú del panell
+	Resize panel window	Redimensiona la finestra del panell
+	Resize panels	Redimensiona els panells
+	Use Classic Mode	Utilitza el mode clàssic
+	Auto Center Preview	Centra l'avís automàticament
+	Next Document	Document següent
+	Previous Document	Document anterior
+	W x H x Resolution	An × Al × Resolució
+	Front Image	Imatge frontal
+	Frame Tool	Eina Marc
+	Create a new rectangular frame	Crea un marc rectangular nou
+	Create a new elliptical frame	Crea un marc el·líptic nou
+	Include in playback	Inclou en la reproducció
+	Perspective Crop Tool	Eina de retall de perspectiva
+	Show Grid	Mostra la graella
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Arrossegueu un requadre o feu clic a quatre cantonades; arrossegueu les cantonades cap a les vores d'una forma inclinada; {commit} confirma; Esc cancel·la
+	Artboard Tool	Eina de taula de treball
+	Make Portrait	Fes vertical
+	Make Landscape	Fes horitzontal
+	Add New Artboard	Afegeix una taula de treball nova
+	Freeform Pen Tool	Eina de ploma a mà lliure
+	Curvature Pen Tool	Eina de ploma de curvatura
+	Curve Fit:	Ajust de corba:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Arrossegar: dibuixa a mà lliure · {alt}-clic: segment recte · Deixar anar al punt d'inici: tanca
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Clic: punt suau · Doble clic: angle · Arrossegar un punt: mou · Clic al primer punt: tanca · {key} finalitza
+	New Crop Preset…	Nou predisposat de retall…
+	Delete Crop Preset…	Elimina el predisposat de retall…
+	Select the crop presets to delete:	Seleccioneu els predisposats de retall a eliminar:
+	Select the crop presets to delete	Seleccioneu els predisposats de retall a eliminar
+	Enter a name for the crop preset	Introduïu un nom per al predisposat de retall
+	There is no crop size or ratio to save	No hi ha cap mida o proporció de retall per desar
+	Scale:	Escala:
+	Snap to Origin	Ajusta a l'origen
+	Search settings…	Cerca configuracions…
+	No matching settings	No hi ha configuracions coincidents
+	Loading fonts…	S'estan carregant els tipus de lletra…
+	Response curve	Corba de resposta
+	Tool	Eina
+	Simulate Pressure	Simula la pressió
+	Stroke Path…	Fes un traç al camí…
+	Background Eraser	Eina d'esborrany de fons
+	Healing Brush	Pinzell corrector
+	Spot Healing Brush	Pinzell corrector puntual
+	Smudge	Garatge
+	Sponge	Esponja
+	Amount:	Quantitat:
+	Protect:	Protegeix:
+	Protect skin tones	Protegeix els tons de pell
+	Edit points to modify the curve	Modifica els punts per canviar la corba
+	Draw to modify the curve	Dibuixa per modificar la corba
+curves	Smooth	Suau
+	Smooth the curve values	Suavitza els valors de la corba
+	Drag to draw the curve · {key}-click draws a straight line	Arrossegueu per dibuixar la corba · {key}-clic dibuixa una línia recta
+	Edit Plane	Edita el pla
+	Create Plane	Crea un pla
+	Grid Size:	Mida de la graella:
+	Vanishing Point: click four corners to create a plane	Punt de fuga: feu clic a quatre cantonades per crear un pla
+	Vanishing Point is not active	El punt de fuga no està actiu
+	Apply Vanishing Point ({key})	Aplica el punt de fuga ({key})
+	Fix the red plane first: its corners must form a convex quad	Corregiu primer el pla vermell: les seves cantonades han de formar un quadrilàter convex
+	Onion Skin	Paper de ceba
+	Marching Ants	Formigues en marxa
+	On Black	Sobre fons negre
+	On White	Sobre fons blanc
+	On Layers	Sobre capes
+	Show Edge	Mostra la vora
+	Show Original	Mostra l'original
+	F cycles the views; hold X to see the image	F commuta les vistes; mantén pres X per veure la imatge
+	Refine Edge Brush (R)	Pinzell de millora de vora (R)
+	Expand Detection Area	Amplia l'àrea de detecció
+	Restore Original Edge	Restaura la vora original
+	Paint over hair or fur on the image; Alt paints the other mode	Pinta sobre els cabells o el pèl de la imatge; Alt pinta l'altre mode
+	Clear Brush Strokes	Neteja els traços de pinzell
+	Show rulers	Mostra els regles
+	Presentation	Presentació
+	Click to place · Alt-click or drag off-canvas to remove	Clic per col·locar · Alt-clic o arrossegar fora del llenç per eliminar
+	No document open	No hi ha cap document obert
+	{n} of {max} sample points	{n} de {max} punts de mostreig
+	Emulsion Down	Emulsió avall
+	Functions	Funcions
+	Print Resolution:	Resolució d'impressió:
+	Use Previous Layer to Create Clipping Mask	Utilitza la capa anterior per crear una màscara de retall
+	Fill with {mode}-neutral color (white)	Omple amb el color neutre de {mode} (blanc)
+	Fill with {mode}-neutral color (black)	Omple amb el color neutre de {mode} (negre)
+	Fill with {mode}-neutral color (50% gray)	Omple amb el color neutre de {mode} (gris 50%)
+	(No neutral color exists for {mode} mode.)	(No existeix cap color neutre per al mode {mode}.)
+	Apply mask to layer before removing?	Voleu aplicar la màscara a la capa abans d'eliminar-la?
+	The layer or its mask changed. Drag the mask onto the Trash again.	La capa o la seva màscara ha canviat. Arrossegueu de nou la màscara a la paperera.
+	Delete the vector mask?	Voleu suprimir la màscara vectorial?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	S'ha exportat {n} mostra a {file}|S'han exportat {n} mostres a {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	S'ha importat {n} pinzell de {group}|S'han importat {n} pinzells de {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	S'ha importat {n} mostra de {file}|S'han importat {n} mostres de {file}
+@plural	Played {n} step|Played {n} steps	S'ha reproduït {n} pas|S'han reproduït {n} passos
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	S'ha actualitzat {n} objecte avançat enllaçat modificat al disc|S'han actualitzat {n} objectes avançats enllaçats modificats al disc
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Desat per al web: {n} fitxer|Desat per al web: {n} fitxers
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	S'ha eliminat {n} capa registrada per aquesta composició. Actualitzeu la composició o esborreu l'avís.|S'han eliminat {n} capes registrades per aquesta composició. Actualitzeu la composició o esborreu l'avís.
+@plural	{n} plane|{n} planes	{n} pla|{n} plans
+@plural	{n} preset|{n} presets	{n} predisposat|{n} predisposats
+@plural	{n} sample point removed|{n} sample points removed	S'ha eliminat {n} punt de mostreig|S'han eliminat {n} punts de mostreig
+@plural	{n} slice|{n} slices	{n} sector|{n} sectors
+@plural	{n} step|{n} steps	{n} pas|{n} passos
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} avís de predisposat de pinzell més)|{warning} (+{n} avisos de predisposat de pinzell més)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} amb {n} avís|{what} amb {n} avisos
+	Light Blue	Blau clar
+	Light Red	Vermell clar
+	Medium Blue	Blau mitjà
+	Light Gray	Gris clar
+	No	No
+	Yes	Sí
+	Delete Smart Filters	Elimina els filtres intel·ligents
+	Enable Smart Filters	Activa els filtres intel·ligents
+	New Layer…	Capa nova…
+	Delete Layer…	Elimina la capa…
+	Select Similar Colors	Selecciona colors similars
+	New Selection	Selecció nova
+	Canvas rotation	Rotació del llenç
+	Extensions	Extensions
+	Libraries	Libreries
+	3D	3D
+	Toolbars	Barres d'eines
+	Wand	 vareta|Vareta
+	Healing	Correcció
+	Pen	Ploma
+	Hand	Mà
+	Sampler	Mostrejador
+	Note tool	Eina de nota
+	Magnetic Lasso	Llaç magnètic
+	Art History Brush	Pinzell d'història artística
+	Spot Healing	Correcció puntual
+	Perspective Crop	Retall de perspectiva
+	Dodge/Burn	Esclareix/Crema
+	Dynamics	Dinàmica
+	Tilt	Inclinació
+	Defaults restored.	S'han restaurat els valors predeterminats.
+	Stop	Atura
+	Create new set	Crea un conjunt nou
+	Technology Previews	Visions tecnològiques
+	Create new layer	Crea una capa nova
+	Group · {n} layer	Grup · {n} capes
+	General Blend	Mescla general
+	Advanced Blending	Mescla avançada
+	RGB	RGB
+	Spot Channel	Canal de tinta plana
+	Working Gray Plate	Placa de gris de treball
+	HSL/Grayscale	HSL/Escala de grisos
+	Tone Curve	Corba de tons
+	Split Toning	Viratge separat
+	Lens Corrections	Correccions de lent
+	Camera Calibration	Calibratge de la càmera
+	Snapshots	Instantànies
+	Recovery	Recuperació
+	Fill Light	Llum de farciment
+	Convert to Grayscale	Converteix a escala de grisos
+	Sharpness	Nitidesa
+	Color Noise Reduction	Reducció de soroll cromàtic
+	Luminance Smoothness	Suavitzat de luminància
+	Lens	Objectiu
+	ISO	ISO
+	Focal Length35mm	Longitud focal equivalent (35 mm)
+	Aspect Ratio	Proporcions
+	Time	Hora
+	Enter description…	Introduïu una descripció…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Estàndard de la indústria
+	Uncoated CMYK	CMYK no estucat
+	Newspaper	Paper de diari
+	Working Spaces	Espais de treball
+	Color Management Policies	Polítiques de gestió del color
+	Detect Faces	Detecta cares
+	Localize Color Clusters	Localitza clústers de color
+	Duplicated selection name	Nom de la selecció duplicada
+	Operation	Operació
+	New channel only	Només canal nou
+	Masked Areas	Àrees enmascarades
+	Selected Areas	Àrees seleccionades
+	Color indicates	El color indica
+	Create Snapshot	Crea instantània
+	Delete Snapshot	Elimina instantània
+	New Snapshot	Instantània nova
+	Snapshot 1	Instantània 1
+	Step Forward	Avança un pas
+	Step Backward	Retrocedeix un pas
+	Nonlinear History	Historial no lineal
+	Set New Snapshot as Default	Estableix la instantània nova com a predeterminada
+	Automatically Create First Snapshot	Crea automàticament la primera instantània
+	Automatically Create New Snapshot When Saving	Crea automàticament una instantània nova en desar
+	Show New Snapshot Dialog by Default	Mostra el diàleg de la instantània nova per defecte
+	Clear History	Neteja l'historial
+	Panel Options…	Opcions del panell…
+	View menu	Menú Visualitza
+	Keep view in sync	Mantén la vista sincronitzada
+	{zoom}%	{zoom}%
+	Mouse Controls	Controls del ratolí
+	Initial Direction of Stroke	Direcció inicial del traç
+	Direction of Stroke	Direcció del traç
+	Humidity	Humitat
+	Auto Clean Brush	Neteja automàtica del pinzell
+	Spacing:	Espaiat:
+	New Layer from Brush	Capes noves a partir del pinzell
+	New Brush	Pinzell nou
+	New Tool Preset	Predefinit d'eina nou
+	Auto-Leading	Interlineat automàtic
+	Scale Horizontally	Escala horitzontal
+	Scale Vertically	Escala vertical
+	Baseline Shift	Desplaçament de la línia de base
+	Mac LCD	LCD Mac
+	Mac Sharp	Mac nítid
+	Mac Crisp	Mac definit
+	Mac Strong	Mac fort
+	Mac Smooth	Mac suau
+	Superscript	Apíndex
+	Subscript	Subíndex
+	Ligature	Lligadura
+	Alternative	Alternativa
+	Ultra Light	Ultra lleuger
+	Extra Light	Extra lleuger
+	Semi Bold	Seminegreta
+	Extra Bold	Extranegreta
+	Ultra Bold	Ultra negreta
+	Condensed	Condensada
+	First Line Indent	Sagnat de la primera línia
+	Hanging Punctuation	Puntuació penjant
+	Roman Hanging Punctuation	Puntuació llatina penjant
+	Avoid Widows/Orphans	Evita línies vídues i orfes
+	Compose	Composició
+	Adobe Single-line Composer	Compositor de línia única d'Adobe
+	Adobe Every-line Composer	Compositor de cada línia d'Adobe
+	Word Spacing	Espaiat entre paraules
+	Letter Spacing	Espaiat entre lletres
+	Glyph Scaling	Escalat de glifs
+	Auto-leading %	Interlineat automàtic %
+	Single Word Justification	Justificació de paraula única
+	Justify	Justifica
+	Glyph	Glif
+	Alternates for Current Selection	Alternar per a la selecció actual
+	Digits	Xifres
+	Path:	Trassat:
+	Path to Illustrator…	Trassat a Illustrator…
+	Clipping Path	Trassat de retall
+	New Path	Trassat nou
+	Duplicate Path	Duplica el trassat
+	Auto-Hide	Amaga automàticament
+	X	X
+	Y	Y
+	Frame Sync	Sincronització de fotogrames
+	Quick Sync	Sincronització ràpida
+	Audio	Àudio
+	Frame Duration	Durada del fotograma
+	Loop	Bucle
+	Split at Playhead	Divideix al capçal de reproducció
+	Flatten Frames Into Clips	Fusiona els fotogrames en clips
+	Flatten Frames Into Layers	Fusiona els fotogrames en capes
+	Convert Frames > Video Layers	Converteix fotogrames > capes de vídeo
+	New Video Layer	Capes de vídeo noves
+	New Video Group	Grup de vídeo nou
+	Limit Playback	Limita la reproducció
+	Enable Timeline Quick Config	Habilita la configuració ràpida de la línia de temps
+	Set Start Timecode…	Estableix el codi de temps inicial…
+	Timecode	Codi de temps
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Temps actual
+	Out	Final
+	In	Inici
+	Duration	Durada
+	Repeat	Repeteix
+	Play Once	Reprodueix un cop
+	Info Options…	Opcions d'informació…
+	First Color Readout	Primera lectura de color
+	Second Color Readout	Segona lectura de color
+	Actual Color	Color real
+	Grayscale Slider	Control lliscant d'escala de grisos
+	Web Color	Color web
+	HSB Color	Color HSB
+	Total Ink	Tinta total
+	Opacity Mask	Màscara d'opacitat
+	Document Size	Mida del document
+	Timing	Temps
+	Status Information	Informació d'estat
+	Saved Multichannel	Multicanal desat
+	Mouse Coordinates	Coordenades del ratolí
+	Ruler Units	Unitats dels regles
+	Hide	Amaga
+	Restore last viewed comp	Restaura la darrera composició visualitzada
+	Select All Layers	Selecciona totes les capes
+	Keep proportions	Mantén les proporcions
+	Interpolation	Interpolació
+	Caption	Peu de foto
+	Caption Credits	Crèdits del peu de foto
+	Keywords	Paraules clau
+	Copyright Info URL	URL d'informació de copyright
+	Copyright Status	Estat de copyright
+	Copyrighted	Protegit amb copyright
+	Public Domain	Domini públic
+	Unknown	Desconegut
+	Credit	Crèdit
+	Transmission Reference	Referència de transmissió
+	Urgency	Urgència
+	High	Alta
+	Low	Baixa
+	Category	Categoria
+	Supplemental Categories	Categories suplementàries
+	Object Name / Title	Nom de l'objecte / Títol
+	Date Created	Data de creació
+	City	Ciutat
+	Province / State	Província / Estat
+	Country	País
+	Byline	Autor
+	Byline Title	Tàtol de l'autor
+	Phone	Telèfon
+	Email	Correu electrònic
+	URLs	URLs
+	Last Modified	Darrera modificació
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Model de la càmera
+	Camera Make	Fabricant de la càmera
+	EXIF Version	Versió EXIF
+	Exposure Program	Programa d'exposició
+	Aperture	Obertura
+	Shutter Speed	Velocitat d'obturació
+	Metering Mode	Mode de mesurament
+	Light Source	Font de llum
+	Flash	Flaix
+	Lens Info	Informació de l'objectiu
+	ISO Speed	Sensibilitat ISO
+	Subject Distance	Distància al subjecte
+	DateTime Original	Data i hora originals
+	Create Date	Data de creació
+	Modify Date	Data de modificació
+	Raw Data	Dades brutes
+	Import…	Importa…
+	PDF Presentation…	Presentació en PDF…
+	Create Multiple Picture Packages	Crea diversos paquets d'imatges
+	Picture Package…	Paquet d'imatges…
+	Web Photo Gallery…	Galeria de fotografies web…
+	Choose…	Tria…
+	Select Folder…	Selecciona la carpeta…
+	Override Action "Save" Commands	Sobreescriu les ordres \\"Desa\\" de l'acció
+	Compatibility	Compatibilitat
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Inclou el perfil ICC
+	Error File	Fitxer d'errors
+	Stop For Errors	Atura't en cas d'errors
+	Log Errors To File	Registra els errors en un fitxer
+	Errors	Errors
+	Settings	Configuració
+	Settings:	Configuració:
+	Working Space	Espai de treball
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Gris:
+	Spot:	Tinta plana:
+	Advanced Controls	Controls avançats
+	Desaturate Monitor Colors By	Desatura els colors del monitor un
+	Blend RGB Colors Using Gamma 1.0	Fusiona els colors RGB amb gamma 1,0
+	Profile Mismatches: Ask When Opening	Inconsistències de perfil: pregunta en obrir
+	Ask When Pasting	Pregunta en enganxar
+	Missing Profiles: Ask When Opening	Perfils absents: pregunta en obrir
+	Embed profiles	Incorpora els perfils
+	Ask Before Saving Saved Embedded	Pregunta abans de desar el perfil incorporat
+	Coerce to sRGB	Força a sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Gràfics i web
+	Minimalistic	Minimalista
+	Expand All Groups	Expandeix tots els grups
+	Photo (2 × 3 in)	Foto (2 × 3 in)
+	Photo (4 × 6 in)	Foto (4 × 6 in)
+	Photo (5 × 7 in)	Foto (5 × 7 in)
+	Photo (8 × 10 in)	Foto (8 × 10 in)
+	Recent Items	Elements recentment oberts
+	Delete Preset…	Elimina el predefinit…
+	Preset Name:	Nom del predefinit:
+	Width and Height	Amplada i alçada
+	Color Profile	Perfil de color
+	Units	Unitats
+	Create new count group	Crea un grup de recompte nou
+	Adjustment Layer	Capes de regulació
+	Drag to move the layer	Arrossega per moure la capa
+	Go to Layer	Vves a la capa
+	After (X)	Després (X)
+	Current	Actual
+	Reference point location	Ubicació del punt de referència
+	Toggle reference point	Commuta el punt de referència
+	Add Pins	Afegeix xinxetes
+	Delete Pins	Suprimeix xinxetes
+	Rotate Auto	Rotació automàtica
+	Rotate Fixed	Rotació fixa
+	Select Plane	Selecciona el pla
+	Measure	Mesura
+	Heal	Correcció
+	Heal Off	Correcció desativada
+	Heal On	Correcció activada
+	Heal Auto	Correcció automàtica
+	Blend	Fusió
+	Brush Size	Grandària del pinzell
+	Heal Color	Color de correcció
+	Result	Resultat
+	Duplicate	Duplica
+	Fast	Ràpid
+	Accurate	Precís
+	Add to	Afegeix a
+	Subtract from	Sostrau de
+	Intersect with	Interseca amb
+	Capture Comp	Captura la composició
+	No Layer Comps	No hi ha composicions de capes
+	Adobe PDF Presets…	Predefinits d'Adobe PDF…
+	3D…	3D…
+	Technology Previews…	Vista prèvia tecnològica…
+	Add a mask  (from the selection; ⌥ inverts)	Afegeix una màscara  (des de la selecció; ⌥ inverteix)
+	Add to selection  (⇧)	Afegeix a la selecció  (⇧)
+	Airbrush: keeps painting while the pointer rests.	Aerògraf: continua pintant mentre el punter està quiet.
+	Click the first point or press ↵ to close · Esc cancels	Fes clic al primer punt o prem ↵ per tancar · Esc cancel·la
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Fes clic per afegir un punt · arrossega a fora o ⌘/Ctrl-clic o Supr per eliminar
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Fes clic per aplicar, ⌥-clic per suprimir les substitucions, doble clic per a les opcions d'estil
+	Click to zoom in  ·  ⌥-click to zoom out	Fes clic per apropar  ·  ⌥-clic per allunyar
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Clic: vora · Arrossega: suau · Clic al primer punt: tanca · ↩ finalitza · Esc cancel·la
+	Commit Perspective Warp (↩)	Confirma la deformació de perspectiva (↩)
+	Commit Puppet Warp (↩)	Confirma la deformació de titella (↩)
+	Commit any current edits (⌘↩)	Confirma qualsevol edició actual (⌘↩)
+	Commit current crop operation  (↵)	Confirma l'operació de retallada actual  (↵)
+	Commit transform (↩)	Confirma la transformació (↩)
+	Commit warp (↩)	Confirma la deformació (↩)
+	Create a new layer  (⇧⌘N)	Crea una nova capa  (⇧⌘N)
+	Custom pattern	Patró personalitzat
+	General Brushes	Pinzells generals
+	Grid  (⌘')	Graella  (⌘')
+	Intersect with selection  (⇧⌥)	Interseca amb la selecció  (⇧⌥)
+	New document…     ⌘N	Nou document…     ⌘N
+	Open…     ⌘O	Obre…     ⌘O
+	Rulers  (⌘R)	Regles  (⌘R)
+	Search commands (⌘K)	Cerca ordres (⌘K)
+	Show Guides  (⌘;)	Mostra les guies  (⌘;)
+	Subtract from selection  (⌥)	Sostrau de la selecció  (⌥)
+	Uses the foreground and background colors.	Utilitza els colors de primer pla i de fons.
+	↑↓ navigate   ↵ run   esc close	↑↓ navega   ↵ executa   esc tanca
+	Adds grain to the soft edges of the brush tip.	Afegeix gra a les vores suaus de la punta del pinzell.
+	Keeps the current texture when switching presets.	Manté la textura actual en canviar de predefinit.
+	Watercolour look: lighter interior, darker rims.	Aspecte d'aquarel·la: interior més clar, vores més fosques.
+	Collapse group  (⌥-click: all groups)	Col·lapsa el grup  (⌥-clic: tots els grups)
+	Expand group  (⌥-click: all groups)	Expandeix el grup  (⌥-clic: tots els grups)
+	Hide the layer's effects  (⌥-click: all layers)	Amaga els efectes de la capa  (⌥-clic: totes les capes)
+	Show the layer's effects  (⌥-click: all layers)	Mostra els efectes de la capa  (⌥-clic: totes les capes)
+cameraRaw	Blacks	Negres
+cameraRaw	Masking	Emmascarament
+cameraRaw	Luminance	Luminància
+cameraRaw	Color	Color
+cameraRaw	Vibrance	Vivor
+cameraRaw	Color Grading	Gradació de color
+cameraRaw	Global	Global
+cameraRaw	Hue	Tonalitat
+cameraRaw	Luminance Detail	Detall de luminància
+cameraRaw	Color Detail	Detall de color
+cameraRaw	Roughness	Rugositat
+cameraRaw	Whites	Blancs
+	Content-Aware Move Tool	Eina de moviment segons el contingut
+layerLabel	No Color	Sense color
+	Preferences…	Preferències…
+	Actual Pixels	Píxels reals
+	Clipping Mask	Màscara de retall
+	Tool Options	Opcions de l'eina
+	Color Picker	Selector de color
+	Color Swatches	Mostres de color
+	Linear Dodge	Aclariment lineal
+	Preview Image	Imatge de vista prèvia
+	Save As	Anomena i desa
+	Remove All	Elimina-ho tot
+	Unlock	Desbloqueja
+	Enable	Activa
+	Disable	Desactiva
+	On	Activat
+	Clear Selection	Neteja la selecció
+	Invert Selection	Inverteix la selecció
+	Select Inverse	Selecciona la inversa
+	Contract	Contrau
+	Sample Size	Grandària de la mostra
+	Strength	Intensitat
+	Gamma	Gamma
+	Input	Entrada
+	Input Levels	Nivells d'entrada
+	Output Levels	Nivells de sortida
+	Layer Styles	Estils de capa
+	Blending Mode	Mode de fusió
+	Fill Color	Color de farciment
+	Stroke Color	Color del traç
+	Stroke Width	Amplada del traç
+	Shadow	Ombra
+	Adjustment Layers	Capes de regulació
+	Text Layer	Capa de text
+	Documents	Documents
+	File Name	Nom del fitxer
+	File Format	Format de fitxer
+	Compression	Compressió
+	Artboards	Taules de treball
+	Snap to Grid	Ajusta a la graella
+	Full Screen	Pantalla completa
+	Fullscreen	Pantalla completa
+	Workspaces	Àrees de treball
+	Show All	Mostra-ho tot
+	Hidden	Amagat
+	Duplicate Layer	Duplica la capa
+	Ungroup	Desagrupa
+	Lock Transparent Pixels	Bloca els píxels transparents
+	Lock Image Pixels	Bloca els píxels de la imatge
+	Lock Position	Bloca la posició
+	Lock All	Bloca-ho tot
+	Show Rulers	Mostra els regles
+	Guide Layout…	Disseny de guies…
+	Page Setup…	Configuració de pàgina…
+	Reset Preferences	Restableix les preferències
+	Documentation	Documentació
+	Check for Updates	Cerca actualitzacions
+	Loading…	S'està carregant…
+	Processing…	S'està processant…
+	Saving…	S'està desant…
+	Exporting…	S'està exportant…
+	Please wait…	Espereu, si us plau…
+	No selection	Cap selecció
+	No layers	Cap capa
+	No recent files	Cap fitxer recent
+	Unsupported file format	Format de fitxer no compatible
+	Failed to open file	No s'ha pogut obrir el fitxer
+	Failed to save file	No s'ha pogut desar el fitxer
+	Operation canceled	Operació cancel·lada
+	Changes have not been saved.	Els canvis no s'han desat.
+	Are you sure?	N'esteu segur?
+	Discard Changes	Ignora els canvis
+	Recent Files	Fitxers recents
+	Open File	Obre el fitxer
+	Save File	Desa el fitxer
+	Save Changes	Desa els canvis
+	Rendering…	S'està renderitzant…
+	Importing…	S'està important…
+	Ready	Prist a punt
+	Failed	Ha fallat
+	Warning	Avís
+	Information	Informació
+	Retry	Torna a intentar-ho
+	Continue	Continua
+	Skip	Omet
+	Resume	Reprèn
+	Reset All	Restableix-ho tot
+	Defaults	Predeterminats
+	Apply to All	Aplica-ho a tot
+	Confirm	Confirma
+	Finish	Finalitza
+	Back	Enrere
+	Next	Endavant
+	Previous	Anterior
+	More	Més
+	Less	Menys
+	Manual	Manual
+	Disabled	Desactivat
+	Locked	Blocat
+	Unlocked	Desbloquejat
+	Delete…	Elimina…
+	Create…	Crea…
+	Edit…	Modifica…
+	Change…	Canvia…
+	Transformation	Transformació
+	Scaling	Redimensionament
+	Canvas Size	Grandària del llenç
+	Percentage	Percentatge
+	Degrees	Graus
+	Middle	Centre
+	Diameter	Diametre
+	Intensity	Intensitat
+	Sensitivity	Sensibilitat
+	Softness	Suavitat
+	Feather Radius	Radi de difusió
+	Library	Lli-breria
+	Layer Properties	Propietats de la capa
+	Groups	Grups
+	Masks	Màscares
+	Add Mask	Afegeix una màscara
+	Delete Mask	Elimina la màscara
+	Invert Mask	Inverteix la màscara
+	Enable Mask	Activa la màscara
+	Disable Mask	Desactiva la màscara
+	Apply Mask	Aplica la màscara
+	Import Settings	Importa la configuració
+	Export Settings	Esporta la configuració
+	Shortcut	Drecera
+	Shortcuts	Dreceres
+	Keyboard	Teclat
+	Mouse	Ratolí
+	Tablet	Tauleta tàctil
+	Display	Pantalla
+	Panel	Pannell
+	Hide Grid	Amaga la graella
+	Fit to Window	Ajusta a la finestra
+	Live Preview	Vista prèvia en directe
+	Before	Abans
+	After	Després
+	Compare	Compara
+	File Size	Grandària del fitxer
+	Filename	Nom del fitxer
+	Folder	Carpeta
+	Open Folder	Obre la carpeta
+	Choose Folder	Tria una carpeta
+	Browse	Explora
+	Find	Cerca
+	Replace	Substitueix
+	Date	Data
+	Learn More	Més informació
+	Report a Bug	Informa d'un error
+	Updates	Actualitzacions
+	Update	Actualitza
+	Restart Required	Cal reiniciar
+	Restart	Reinicia
+	Quit	Surt
+	Quit PhotoSplice	Surt de PhotoSplice
+	Close Window	Tanca la finestra
+	New Window	Nova finestra
+	Open Image	Obre la imatge
+	Save Image	Desa la imatge
+	Export Image	Esporta la imatge
+	Import Image	Importa la imatge
+	Export As	Esporta com a
+	Export to	Esporta a
+	Export Options	Opcions d'esportació
+	Import Options	Opcions d'importació
+	No Selection	Cap selecció
+	No Document	Cap document
+	No Image	Cap imatge
+	No Layers	Cap capa
+	No Results	Cap resultat
+	No Results Found	No s'ha trobat cap resultat
+	Nothing to Undo	Res a desfer
+	Nothing to Redo	Res a refer
+	Changes Saved	Canvis desats
+	Unsaved Changes	Canvis no desats
+	Save before closing?	Voleu desar abans de tancar?
+	Are you sure you want to quit?	Segur que voleu sortir?
+	The file could not be opened.	No s'ha pogut obrir el fitxer.
+	The file could not be saved.	No s'ha pogut desar el fitxer.
+	Unsupported format	Format no compatible
+	Out of memory	Memòria insuficient
+	Permission denied	Permís denegat
+	File not found	Fitxer no trobat
+	Operation failed	L'operació ha fallat
+	Operation completed	Operació completada
+	Operation cancelled	Operació cancel·lada
+	Sharpen Amount	Quantitat de nitidesa
+	Sharpen Radius	Radi de nitidesa
+	Sharpen Detail	Detall de nitidesa
+	Sharpen Masking	Enmascarament de nitidesa
+	Noise Luminance	Lluminositat del soroll
+	Noise Luminance Detail	Detall de lluminositat del soroll
+	Noise Color	Color del soroll
+	Noise Color Detail	Detall de color del soroll
+	Grain Amount	Quantitat de gra
+	Grain Size	Mida del gra
+	Grain Roughness	Rugositat del gra
+	Vignette Roundness	Arrodoniment de la vinyeta
+	Vignette Feather	Difuminat de la vinyeta
+	Vignette Highlights	Llums de la vinyeta
+	Vignette Style	Estil de la vinyeta
+	Planes	Plans
+	Plane	Pla
+	Shadow Amount	Quantitat d'ombres
+	Shadow Tone	To de les ombres
+	Shadow Radius	Radi de les ombres
+	Highlight Amount	Quantitat de llums
+	Highlight Tone	To de les llums
+	Highlight Radius	Radi de les llums
+	Midtone	Mitjos tons
+	Black Clip	Retall de negres
+	White Clip	Retall de blancs
+	Fuzziness	Tolerància
+	Source Layer	Capa d'origen
+	Neutralize	Neutralitza
+	Use Selection In Source	Utilitza la selecció a l'origen
+	Use Selection In Target	Utilitza la selecció a la destinació
+	Flame Type	Tipus de flama
+	Randomize Length	Longitud aleatòria
+	Interval	Interval
+	Adjust Interval For Loops	Ajusta l'interval per als bucles
+	Use Custom Color	Utilitza un color personalitzat
+	Flame Lines	Línies de flama
+	Flame Bottom Alignment	Alineació inferior de la flama
+	Flame Style	Estil de flama
+	Flame Shape	Forma de flama
+	Randomize Shapes	Formes aleatòries
+	Frame	Marc
+	Arrangement	Disposició
+	Thickness	Gruix
+	Vine Color	Color de la liana
+	Flower Color	Color de la flor
+	Leaf Color	Color de les fulles
+	Base Tree Type	Tipus d'arbre base
+	Light Direction	Direcció de la llum
+	Leaves Amount	Quantitat de fulles
+	Leaves Size	Mida de les fulles
+	Branches Height	Alçada de les branques
+	Branches Thickness	Gruix de les branques
+	Default Leaves	Fulles per defecte
+	Leaves Color	Color de les fulles
+	Custom Branch Color	Color de branca personalitzat
+	Branches Color	Color de les branques
+	Flat Shading	Ombreig pla
+	Date and Time	Data i hora
+	Scale Units	Unitats d'escala
+	Scale Factor	Factor d'escala
+	Area	Àrea
+	Perimeter	Perímetre
+	Circularity	Circularitat
+	Gray Value (Minimum)	Valor de gris (mínim)
+	Gray Value (Maximum)	Valor de gris (màxim)
+	Gray Value (Mean)	Valor de gris (mitjana)
+	Gray Value (Median)	Valor de gris (mediana)
+	Integrated Density	Densitat integrada
+	Length	Longitud
+	In Black	Negre d'entrada
+	In White	Blanc d'entrada
+	Out Black	Negre de sortida
+	Out White	Blanc de sortida
+	Tint Color	Color de tint
+	Stops	Punts
+	Center X	Centre X
+	Center Y	Centre Y
+	Cell Size	Mida de la cel·la
+	Generators	Generadors
+	Wavelength Min	Longitud d'ona mín.
+	Wavelength Max	Longitud d'ona màx.
+	Amplitude Min	Amplitud mín.
+	Amplitude Max	Amplitud màx.
+	Undefined Areas	Àrees indefinides
+	Preserve	Mantén
+	Max Radius	Radi màxim
+	Depth Mode	Mode de profunditat
+	Solid Front Faces	Cares frontals sòlides
+	Mask Incomplete Blocks	Màscara de blocs incomplets
+	Stylization	Estilització
+	Cleanliness	Neteja
+	Bristle Detail	Detall de les truges
+	Lighting	Il·luminació
+	Shine	Brillantor
+	Max Offset	Desplaçament màxim
+	Map Document	Document de mapa
+	Map Path	Camí del mapa
+	Map Layer	Capa de mapa
+	Ridges	Crestes
+	Light Type	Tipus de llum
+	Light X	Llum X
+	Light Y	Llum Y
+	Light Z	Llum Z
+	Target X	Destinació X
+	Target Y	Destinació Y
+	Hotspot	Punt calent
+	Elevation	Elevació
+	Ambient	Ambient
+	Warmth	Calidesa
+	Gloss	Lluentor
+	Metallic	Metàl·lic
+	Ambience	Ambient
+	White Is High	El blanc és alt
+	Reduce Color Noise	Redueix el soroll de color
+	Sharpen Details	Refina els detalls
+	Remove Jpeg Artifact	Elimina l'artefacte JPEG
+	Focal Distance	Distància focal
+	Focus	Enfocament
+	Transition	Transició
+	Radius X	Radi X
+	Radius Y	Radi Y
+	Pins	Agulles
+	Blur Angle	Angle de difuminat
+	Speed	Velocitat
+	Taper	Afinament
+	Start X	Inici X
+	Start Y	Inici Y
+	End X	Final X
+	End Y	Final Y
+	Kernel	Nucli
+	Input Mode	Mode d'entrada
+	Row Order	Ordre de files
+	Eliminate	Elimina
+	Create By	Creat per
+	List	Llista
+	Pencil Width	Amplada del llapis
+	Stroke Pressure	Pressió del traç
+	Paper Brightness	Lluminositat del paper
+	Number Of Levels	Nombre de nivells
+	Edge Simplicity	Simplicitat de les vores
+	Edge Fidelity	Fidelitat de les vores
+	Brush Detail	Detall del pinzell
+	Highlight Area	Àrea de llums
+	Glow Size	Mida de la resplendor
+	Glow Brightness	Lluminositat de la resplendor
+	Brush Type	Tipus de pinzell
+	Stroke Size	Mida del traç
+	Stroke Detail	Detall del traç
+	Highlight Strength	Intensitat de les llums
+	Smoothness	Llissor
+	Edge Thickness	Gruix de les vores
+	Edge Intensity	Intensitat de les vores
+	Posterization	Posterització
+	Stroke Length	Longitud del traç
+	Relief	Relleu
+	Definition	Definició
+	Texture Coverage	Cobertura de la textura
+	Shadow Intensity	Intensitat de les ombres
+	Edge Width	Amplada de les vores
+	Edge Brightness	Lluminositat de les vores
+	Direction Balance	Equilibri de direcció
+	Black Intensity	Intensitat del negre
+	White Intensity	Intensitat del blanc
+	Dark Intensity	Intensitat dels foscos
+	Custom Pixel Aspect Ratio	Relació d'aspecte de píxels personalitzada
+	32-bit Preview Options	Opcions de previsualització de 32 bits
+	New Guide	Nova guia
+	Join the ArtCraft Discord	Uniu-vos al Discord d'ArtCraft
+	Report an Issue	Informa d'un problema
+	Load Files into Stack	Carrega fitxers a la pila
+	Statistics	Estadístiques
+	Duplicate Layers	Duplica les capes
+	Edit Toolbar	Edita la barra d'eines
+	Import Brushes	Importa pinzells
+	Load 3D LUT	Carrega la taula LUT 3D
+	New document	Nou document
+	Press keys	Premeu les tecles
+	Rename Group	Canvia el nom del grup
+	Rename Tool Preset	Canvia el nom de l'eina predefinida
+	Search commands, tools and panels	Cerca comandes, eines i panells
+	Slice Options	Opcions de sector
+	Rename Brush	Canvia el nom del pinzell
+	Opening	S'està obrint
+	Reading	S'està llegint
+	Working	S'està processant
+	Accented Edges	Vores accentuades
+	Angled Strokes	Traços angulars
+	Anisotropic	Anisotròpic
+	Around Center	Al voltant del centre
+	Artistic	Artístic
+	Bamboo	Bambú
+	Bas Relief	Baix relleu
+	Berries	Baies
+	Blast	Explosió
+	Bleach Bypass	Bleach bypass
+	Blocks	Blocs
+	Brick	Maó
+	Brush Strokes	Pinzellades
+	Burlap	Arpillera
+	Candle Light	Llum d'espelma
+	Circle	Cercle
+	Clumped	Agrupat
+	Coarse Dots	Punts grossos
+	Colored Pencil	Llapis de colors
+	Contrasty	Contrastat
+	Cool	Fresc
+	Craquelure	Craquelat
+	Cross	Creu
+	Cross Process	Procés encreuat
+	Crosshatch	Tramat creuat
+	Cutout	Retall
+	Daisies	Margarites
+	Dark Rough	Rúvid fosc
+	Dark Strokes	Traços foscos
+	Darken Only	Només enfosquir
+	Day For Night	Nit americana
+	Deep Blue	Blau intens
+	Deep Emerald	Maragda intens
+	Deep Red	Vermell intens
+	Deep Yellow	Groc intens
+	Dot	Punt
+	Double Line	Línia doble
+	Draft	Esborrany
+	Dry Brush	Pinzell sec
+	Duplication	Duplicació
+	Edge Extension	Extensió de vores
+	Edge Only	Només vores
+	Enlarged	Ampliat
+	Even Fields	Camps parells
+	Faded Film	Pel·lícula esvaïda
+	Film Grain	Gra de pel·lícula
+	Fine	Fi
+	Fine Dots	Punts finis
+	Flat	Pla
+	Fresco	Fresc
+	From Left	Des de l'esquerra
+	From Right	Des de la dreta
+	Frosted	Gebrat
+	Generic	Genèric
+	Glass	Vidre
+	Glowing Edges	Vores brillants
+	Grainy Dots	Punts granulats
+	Hearts	Cors
+	Heptagon	Heptàgon
+	Hexagon	Hexàgon
+	Horizontal Only	Només horitzontal
+	Infinite	Infinit
+	Ink Outlines	Contorns de tinta
+	Ivy	Heura
+	Left Diagonal	Diagonal esquerra
+	Level Based	Basat en nivells
+	Light Rough	Rugós clar
+	Lighten Only	Només aclarir
+	Long Lines	Línies llargues
+	Long Strokes	Traços llargs
+	Lower	Inferior
+	Medium Dots	Punts mitjans
+	Medium Lines	Línies mitjanes
+	Medium Strokes	Traços mitjans
+	Mono Contrast	Contrast monocromàtic
+	Mosaic Tiles	Tesseres de mosaic
+	Multiple Flames Along Path	Múltiples flames al llarg del camí
+	Multiple Flames One Direction	Múltiples flames en una direcció
+	Multiple Flames Path Directions	Múltiples flames segons les direccions del camí
+	Multiple Flames Various Length	Múltiples flames de longitud variable
+	Octagon	Octàgon
+	Odd Fields	Camps senars
+	One Flame Along Path	Una flama al llarg del camí
+	Out From Center	Des del centre cap a l'exterior
+	Oval	Oval
+	Overlay Edge	Superposa la vora
+	Palette Knife	Espàtula
+	Parallel	Paral·lel
+	Patchwork	Patchwork
+	Pentagon	Pentàgon
+	Point	Punt
+	Pointed	Puntiagut
+	Pond Ripples	Ones a l'estany
+	Pyramids	Piràmides
+	Random	Aleatori
+	Right Diagonal	Diagonal dreta
+	Rope	Corda
+	Roses	Roses
+	Sandstone	Gres
+	Scallops	Petxines
+	Sepia	Sèpia
+	Short Lines	Línies curtes
+	Short Strokes	Traços curts
+	Simple	Simple
+	Light Intensity	Intensitat de la llum
+	Spray Radius	Radi de polvorització
+	Stroke Direction	Direcció del traç
+	Graininess	Granulositat
+	Glow Amount	Quantitat de resplendor
+	Clear Amount	Àrea sense resplendor
+	Distortion	Distorsió
+	Ripple Size	Mida de l'ondulació
+	Ripple Magnitude	Magnitud de l'ondulació
+	Charcoal Area	Àrea de carbó
+	Chalk Area	Àrea de guix
+	Charcoal Thickness	Gruix del carbó
+	Light Dark Balance	Equilibri clar-fosc
+	Foreground Level	Nivell de primer pla
+	Background Level	Nivell de fons
+	Pattern Type	Tipus de patró
+	Image Balance	Equilibri de la imatge
+	Darkness	Foscor
+	Fiber Length	Longitud de la fibra
+	Crack Spacing	Espaiat de les esquerdes
+	Crack Depth	Profunditat de les esquerdes
+	Crack Brightness	Lluminositat de les esquerdes
+	Grain Type	Tipus de gra
+	Tile Size	Mida de la rajola
+	Grout Width	Amplada de les juntes
+	Lighten Grout	Aclarir les juntes
+	Square Size	Mida del quadrat
+	Border Thickness	Gruix de la vora
+	Correct Distortion	Corregeix la distorsió
+	Correct Vignette	Corregeix la vinyeta
+	Correct C A	Corregeix l'aberració cromàtica
+	Auto Scale	Escala automàtica
+	Red Cyan	Vermell/Cian
+	Blue Yellow	Blau/Groc
+	Vignette Amount	Quantitat de vinyeta
+	Vignette Midpoint	Punt mitjà de la vinyeta
+	Constraints	Restriccions
+	Curve Highlights	Llums de la corba
+	Curve Lights	Tons clars de la corba
+	Curve Darks	Tons foscos de la corba
+	Curve Shadows	Ombres de la corba
+	Curve Splits	Divisions de la corba
+	Point Curve	Corba de punts
+	Point Curve Red	Corba de punts (vermell)
+	Point Curve Green	Corba de punts (verd)
+	Point Curve Blue	Corba de punts (blau)
+	Hsl Hue	Tonalitat HSL
+	Hsl Sat	Saturació HSL
+	Hsl Lum	Luminància HSL
+	Grade Shadows	Gradació d'ombres
+	Grade Midtones	Gradació de tons mitjans
+	Grade Highlights	Gradació de llums
+	Grade Global	Gradació global
+	Grade Blending	Fusió de gradació
+	Grade Balance	Equilibri de gradació
+	Sine	Sinusoide
+	Sketch	Esbós
+	Snowflakes	Flocs de neu
+	Sparkle	Espurna
+	Spatter	Esquitxada
+	Speckle	Puntejat
+	Spin	Gir
+	Sprinkles	Grànuls
+	Squareness	Quadratura
+	Stagger	Esglaonat
+	Stained Glass	Vidrera
+	Star	Estrella
+	Stars	Estrelles
+	Stippled	Puntejat
+	Stretch	Estira
+	Teal Orange	Verd blauós i taronja
+	Tiny Lens	Llentilles diminutes
+	To Center	Cap al centre
+	Unaltered	Inalterat
+	Underpainting	Pintura de fons
+	Underwater	Sota l'aigua
+	Upper	Superior
+	Vertical Only	Només vertical
+	Vine With Flowers	Sarment amb flors
+	Vine With Leaves	Sarment amb fulles
+	Violent	Violent
+	Warm	Càlid
+	Watercolor	Aquarel·la
+	Waves	Ones
+	Wide Blurry	Ampli difuminat
+	Wide Sharp	Ampli nítid
+	Wrap	Repetició
+	Zigzag	Zig-zag
+	Wetness	Humitat
+	AI Integrations	Integracions d'IA
+	Add Noise	Afegeix soroll
+	Apply Data Set	Aplica el conjunt de dades
+	Apply Image	Aplica la imatge
+	Arbitrary	Arbitrari
+	Artboard from Group	Taula de treball a partir d'un grup
+	Artboard from Layers	Taula de treball a partir de nivells
+	Artboards to Files	Taules de treball a fitxers
+	Artboards to PDF	Taules de treball a PDF
+	Assign Profile	Assigna un perfil
+	At	A
+	Auto-Align Layers	Alinea els nivells automàticament
+	Auto-Blend Layers	Fusiona els nivells automàticament
+	Batch	Lot
+	Border	Vora
+	Box Blur	Difuminat de caixa
+	Calculations	Càlculs
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Filtre Camera Raw
+	Channel1	Canal 1
+	Channel2	Canal 2
+	Channel3	Canal 3
+	Channel4	Canal 4
+	Clone	Clona
+	Color Decontaminate	Decontamina el color
+	Color Halftone	Semitons de color
+	Color Lookup Tables	Taules de cerca de color
+	Color Settings	Configuració del color
+	Color Table	Taula de colors
+	Conditional Mode Change	Canvi de mode condicional
+	Content-Aware Fill	Ompliment segons el contingut
+	Convert to Linked	Converteix en enllaçat
+	Convert to Profile	Converteix al perfil
+	Crystallize	Cristal·litza
+	Data	Dades
+	Data Sets as Files	Conjunts de dades com a fitxers
+	De-Interlace	Desentrellaça
+	Define Brush Preset	Defineix el pinzell predeterminat
+	Define Custom Shape	Defineix una forma personalitzada
+	Define Pattern	Defineix el patró
+	Defringe	Elimina les franges
+	Diffuse	Difon
+	Diffuse Glow	Resplendor difusa
+	Displace	Desplaça
+	Do you want to save you made to “{name}” before quitting?	Voleu desar els canvis fets a “{name}” abans de sortir?
+	Dust & Scratches	Pols i esgarrapades
+	Export Contents	Exporta el contingut
+	Export Preferences	Exporta les preferències
+	Export/Import Presets	Exporta/Importa predefinits
+	Extrude	Extrudeix
+	Fibers	Fibres
+	Field Blur	Difuminat de camp
+	File Info	Informació del fitxer
+	Filter Gallery	Galeria de filtres
+	Find and Replace Text	Cerca i substitueix text
+	Fit Image	Ajusta la imatge
+	Flame	Flama
+	Focus Area	Àrea d'enfocament
+	Gaussian Blur	Difuminat gaussià
+	Global Light	Llum global
+	Group from Layers	Grup a partir de nivells
+	HDR Toning	Tonificació HDR
+	High Pass	Pas alt
+	Highlight	Llums
+	Image Processor	Processador d'imatges
+	Install Plug-in	Instal·la el connector
+	Interpret Footage	Interpreta el material
+	Iris Blur	Difuminat d'iris
+	Jag	Dient
+	Label	Etiqueta
+	Layer Comps to Files	Composicions de nivells a fitxers
+	Layer Content Options	Opcions de contingut de nivell
+	Layer From Background	Nivell a partir del fons
+	Layer from Background	Nivell a partir del fons
+	Layers to Files	Nivells a fitxers
+	Legacy	Legacy
+	Lens Blur	Difuminat de lent
+	Lens Correction	Correcció de lent
+	Lens Flare	Reflex de lent
+	Lighting Effects	Efectes d'il·luminació
+	Liquify	Liqua
+	Lock Layers	Bloqueja els nivells
+	Lum	Lum
+	Match Color	Iguala el color
+	Merge to HDR Pro	Combina a HDR Pro
+	Mezzotint	Mezzatinta
+	Mosaic	Mosaic
+	Motion Blur	Difuminat de moviment
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	L'arrossegar i deixar anar fitxers nadius encara no s'admet a Wayland. Utilitzeu Fitxer › Obre, o executeu PhotoSplice sota XWayland amb `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Resplendor de neó
+	New Guide Layout	Nou disseny de guies
+	New Video Layer from File	Nou nivell de vídeo a partir d'un fitxer
+	Ocean Ripple	Ona oceànica
+	Oil Paint	Pintura a l'oli
+	Open As	Obre com a
+	Package	Empaquetat
+	Paint Daubs	Pinzellades
+	Path Blur	Difuminat de camí
+	Paths to Illustrator	Camins a Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Marc de foto
+	Pinch	Pessiga
+	Place Embedded	Col·loca incrustat
+	Place Linked	Col·loca enllaçat
+	Place Scale Marker	Col·loca el marcador d'escala
+	Plastic Wrap	Film de plàstic
+	Pointillize	Puntejat
+	Polar Coordinates	Coordenades polars
+	Polar To Rectangular	De polars a rectangulars
+	Poster Edges	Vores de pòster
+	Preset Manager	Gestor de preajustos
+	Profile	Perfil
+	Radial Blur	Esfumin radial
+	Raw Defaults	Valors predeterminats de Raw
+	Rectangular To Polar	De rectangulars a polars
+	Reduce Noise	Redueix el soroll
+	Relink to File	Torna a enllaçar amb el fitxer
+	Render Video	Renderitza el vídeo
+	Replace Color	Substitueix el color
+	Replace Contents	Substitueix el contingut
+	Replace Footage	Substitueix el material audiovisual
+	Resolve Missing Fonts	Resol les lletres tipogràfiques faltants
+	Ripple	Ona
+	Rough Pastels	Pastels rugosos
+	Sat	Sat
+	Save a Copy	Desa una còpia
+	Save for Web (Legacy)	Desa per al web (antiguitat)
+	Scale Effects	Escala els efectes
+	Script Events Manager	Gestor d'esdeveniments de scripts
+	Search menus	Cerca als menús
+	Seed	Llavor
+	Select and Mask	Selecciona i màscara
+	Set Measurement Scale	Estableix l'escala de mesura
+	Shadows/Highlights	Ombres/Llums
+	Shape Blur	Esfumin de forma
+	Shear	Inclina
+	Smart Blur	Esfumin intel·ligent
+	Smart Sharpen	Enfocament intel·ligent
+	Smudge Stick	Palet d'esfumin
+	Solid Color	Color sòlid
+	Spherize	Esferitza
+	Spin Blur	Esfumin de gir
+	Spot	Punt
+	Sprayed Strokes	Traços polvoritzats
+	Strokes	Traços
+	Sumi-e	Sumi-e
+	Surface Blur	Esfumin de superfície
+	Texturizer	Texturitzador
+	Tiles	Rajoles
+	Tilt-Shift	Inclinació i desplaçament
+	Trace Contour	Rastra el contorn
+	Trap	Sagnat
+	Tree	Arbre
+	Trim	Retalla
+	Turbulent	Tubulent
+	Twirl	Vortici
+	Unsharp Mask	Màscara de constraste
+	Use File › Open to open an image.	Utilitza Fitxer › Obre per obrir una imatge.
+	Vanishing Point	Punt de fuga
+	Variable Data Sets	Conjunts de dades variables
+	Video Frames to Layers	Fotogrames de vídeo a capes
+	WIA Support	Suport WIA
+	Warp Text	Deforma el text
+	Wind	Vent
+	ZigZag	Zig-zag
+	Vertical Type Tool	Eina de text vertical
+	About {app}	Quant a {app}
+	Hide {app}	Amaga {app}
+	Quit {app}	 Surt de {app}
+	Services	Serveis
+	Hide Others	Amaga la resta
+	Lut	LUT
+	Cooling L B B	Filtre de fred (LBB)
+	Cooling80	Filtre de fred (80)
+	Cooling82	Filtre de fred (82)
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Lleuger cinematogràfic
+	Prime105	Lleuger 105 mm
+	Prime35	Lleuger 35 mm
+	Rgb	RGB
+	Warming L B A	Filtre de calor (LBA)
+	Warming81	Filtre de calor (81)
+	Warming85	Filtre de calor (85)
+	Good	Bona
+	Best	La millor
+	Adjustment Properties	Propietats d'ajustament
+	Default Foreground and Background Colors	Colors de primer pla i de fons predeterminats
+	Move Layer	Mou la capa
+	Rectangular Selection	Selecció rectangular
+	Reorder Layer	Reordena la capa
+	Select Layer	Selecciona la capa
+	Set Colors	Estableix els colors
+	Switch Foreground and Background Colors	Intercanvia els colors de primer pla i de fons
+	Target	Destinació
+	Make Work Path…	Crea un traçat de treball…
+	Create Vector Mask	Crea una màscara vectorial
+	Make Selection…	Crea una selecció…
+	Fill Path…	Omple el traçat…
+	Clipping Path…	Traçat de retall…
+	Free Transform Path	Transformació lliure del traçat
+	Unite Shapes at Overlap	Uneix les formes a la superposició
+	Subtract Shapes at Overlap	Sostrau les formes a la superposició
+	Copy Fill	Copia el farciment
+	Copy Complete Stroke	Copia el traç complet
+	Paste Fill	Enganxa el farciment
+	Paste Complete Stroke	Enganxa el traç complet
+	Dark Gray	Gris fosc
+	Medium Gray	Gris mitjà
+	Select Custom Color…	Selecciona un color personalitzat…
+	Color Picker (Custom Canvas Color)	Selector de color (color del llenç personalitzat)
+	Duplicate Channel	Duplica el canal
+	Delete Channel	Elimina el canal
+	Rename Channel…	Canvia el nom del canal…
+	Merge Spot Channel	Fusiona el canal de tinta plana
+	Convert to Alpha Channel	Converteix en canal alfa
+	Exit Quick Mask	Surt de la màscara ràpida
+	New Channel…	Nou canal…
+	New Spot Channel…	Nou canal de tinta plana…
+	Split Channels	Divideix els canals
+	Merge Channels…	Fusiona els canals…
+	Color Indicates Masked Areas	El color indica les àrees enmascarades
+	Color Indicates Selected Areas	El color indica les àrees seleccionades
+	✓ Color Indicates Masked Areas	✓ El color indica les àrees enmascarades
+	✓ Color Indicates Selected Areas	✓ El color indica les àrees seleccionades
+	Up	Amunt
+	To	A
+	Shallow	Superficial
+	Deep	Profunda
+	Blend Interior Effects as Group	Fusiona els efectes interiors com a grup
+	Blend Clipped Layers as Group	Fusiona les capes retallades com a grup
+	Transparency Shapes Layer	La transparència forma la capa
+	Layer Mask Hides Effects	La màscara de capa amaga els efectes
+	Vector Mask Hides Effects	La màscara vectorial amaga els efectes
+	General Blending	Fusió general
+	This Layer:	Aquesta capa:
+	Underlying Layer:	Capa subjacent:
+	Nothing to paste: the clipboard holds no image	No hi ha res a enganxar: el porta-retalls no conté cap imatge
+	Preferences saved	Preferències desades
+	Invalid panel layout; restored the default dock	Disposició de panells no vàlida; s'ha restaurat el moll predeterminat
+	Preferences were reset: {error}	S'han restablert les preferències: {error}
+	Recovered {name}	S'ha recuperat {name}
+	Couldn't save preferences: {error}. Retrying…	No s'han pogut desar les preferències: {error}. S'està reintentant…
+	Autosave failed: {error}	El desament automàtic ha fallat: {error}
+	Exported presets to {path}	S'han exportat els preajustos a {path}
+	Ran script {name}	S'ha executat el script {name}
+	Sent to the printer ({spooler})	S'ha enviat a la impressora ({spooler})
+	Printed to {path}	S'ha imprès a {path}
+	Exported {path} ({size})	S'ha exportat {path} ({size})
+	Exported {path}	S'ha exportat {path}
+	Added swatch {name}	S'ha afegit la mostra {name}
+	Step {step} ({id}) failed: {error}	El pas {step} ({id}) ha fallat: {error}
+	Could not rename the action: {error}	No s'ha pogut canviar el nom de l'acció: {error}
+	Action playback failed: {error}	La reproducció de l'acció ha fallat: {error}
+	Clone source set at {x}, {y}	S'ha establert la font de clonació a {x}, {y}
+	Color management: {error}	Gestió del color: {error}
+	Opened {url}	S'ha obert {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	No hi ha cap forma personalitzada «{name}»: tria'n una a la barra d'opcions o a Finestra › Formes
+	Saved a copy as {path}	S'ha desat una còpia com a {path}
+	Exported contents to {path}	S'ha exportat el contingut a {path}
+	{label} is not available: {reason}	{label} no està disponible: {reason}
+	Saved {path}; image assets: {n} in {dir}	S'ha desat {path}; recursos d'imatge: {n} a {dir}
+	{message} (notes: {n}; {warning})	{message} (notes: {n}; {warning})
+	Preferences can't be saved	No es poden desar les preferències
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice continua reintentant; fins que no es desi correctament, els canvis de preferències es perdran en tancar.
+	GPU retry scheduled	S'ha programat un reintent de la GPU
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Desa el teu treball i reinicia PhotoSplice per tornar a provar l'acceleració de la GPU. El renderitzat per CPU continua actiu per a aquesta sessió.
+	GPU device was lost; using the CPU renderer.	S'ha perdut el dispositiu GPU; s'està utilitzant el renderitzador de CPU.
+	GPU error; using the CPU renderer.	Error de la GPU; s'està utilitzant el renderitzador de CPU.
+	Couldn't open {name}: {error}	No s'ha pogut obrir {name}: {error}
+	Toggle the Brush Settings panel	Commuta el panell de configuració del pinzell
+	New Brush Preset	Nou preajust de pinzell
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Desvincula
+	Link	Vincula
+	layer mask	màscara de capa
+	vector mask	màscara vectorial
+	Commit transform	Aplica la transformació
+	Cancel transform	Cancel·la la transformació
+	Scroll menu up	Desplaça el menú cap amunt
+	Scroll menu down	Desplaça el menú cap avall
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Aquest capa de text s'ha de rasteritzar abans de continuar. El text ja no serà editable. Voleu rasteritzar el text?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Aquesta capa de forma s'ha de rasteritzar abans de continuar. Ja no serà editable com a forma. Voleu rasteritzar la forma?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Aquest objecte intel·ligent s'ha de rasteritzar abans de continuar. El seu contingut ja no serà editable. Voleu rasteritzar l'objecte intel·ligent?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Aquesta capa de farciment s'ha de rasteritzar abans de continuar. El seu contingut de farciment ja no serà editable. Voleu rasteritzar la capa?
+	This layer must be rasterized before proceeding.	Aquesta capa s'ha de rasteritzar abans de continuar.
+	Color Picker (Background Color)	Selector de color (color de fons)
+	Color Picker (Foreground Color)	Selector de color (color de primer pla)
+	Adwaita (Light)	Adwaita (clar)
+	Adwaita (Dark)	Adwaita (fosc)
+	Breeze Light	Breeze clar
+	Breeze Dark	Breeze fosc
+	Solarized Dark	Solarized fosc
+	Open Recent is unavailable on the web	Obrir recents no està disponible al web
+	Graphics adapter: {adapter}	Adaptador gràfic: {adapter}
+	Backend: {backend} ({type})	Rerefons: {backend} ({type})
+	Driver: {driver}	Controlador: {driver}
+	GPU backend preference: {backend}	Preferència de rerefons de la GPU: {backend}
+	Selected at launch: {backend}	Seleccionat en iniciar: {backend}
+	Image compositor: {processor}	Compositor d'imatges: {processor}
+	Fallback: {reason}	Alternativa: {reason}
+	This session: {reason}	Aquesta sessió: {reason}
+	Window renderer: {renderer}	Renderitzador de finestra: {renderer}
+	Software adapter	Adaptador de programari
+	Graphics adapter	Adaptador gràfic
+	unknown	desconegut
+	unknown type	tipus desconegut
+	auto	automàtic
+	Platform: {os} {arch}	Plataforma: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	s'ha mantingut la lectura anterior; l'última relectura ha fallat: {reason}
+	Monitor profile: {profile}	Perfil del monitor: {profile}
+	Display profiles: {reason}	Perfils de la pantalla: {reason}
+	Monitor profile in use on {display}: {profile}	Perfil del monitor en ús a {display}: {profile}
+	Monitor profile in use: {profile}	Perfil del monitor en ús: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	El llenç es mostra com a sRGB. Trieu un perfil de monitor a Edita › Configuració del color.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	El llenç a {display} es mostra com a sRGB. Trieu un perfil de monitor a Edita › Configuració del color.
+	Display profile not used	Perfil de pantalla no utilitzat
+	Monitor profile on {display} (main window): {profile}	Perfil del monitor a {display} (finestra principal): {profile}
+	Monitor profile on {display}: {profile}	Perfil del monitor a {display}: {profile}
+	manual	manual
+	fallback	alternativa
+	Importing {what} from {file}…	S'està important {what} de {file}…
+	brushes	pinzells
+	gradients	degradats
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	S'ha importat {n} pinzell de {file}|S'han importat {n} pinzells de {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	S'ha importat {n} degradat de {file}|S'han importat {n} degradats de {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	S'ha importat {n} patró de {file}|S'han importat {n} patrons de {file}
+	Data Set: {name}  ({index}/{total})	Conjunt de dades: {name}  ({index}/{total})
+	(none)	(cap)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Aplica {option}: {state}
+	on	activat
+	off	desactivat
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Aquest ajust ({key}) es manté tal com s'ha importat i encara no es pot editar.
+	Join the ArtCraft Discord ({url})	Uniu-vos al Discord d'ArtCraft ({url})
+	{index} of {total}	{index} de {total}
+	{shortcut} assigned.	{shortcut} assignada.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} ja està sent utilitzada per {commands} i se suprimirà quan feu clic a D'acord.
+	Object Finder	Cercador d'objectes
+	No object found there — drag a rectangle around it	No s'ha trobat cap objecte allí; arrossegueu un rectangle al voltant
+	Remove after each stroke	Elimina després de cada traç
+	Apply the removal ({key})	Aplica l'eliminació ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Traços a eliminar: {n} (Retorn aplica, Esc cancel·la)
+	Show home recent files	Mostra els fitxers recents de l'inici
+	Clear Brush Controls	Neteja els controls de pinzell
+	Reset All Locked Settings	Restableix totes les configuracions bloquejades
+	Copy Texture to Other Tools	Copia la textura a altres eines
+	Load Actions…	Carrega accions…
+	Save Actions…	Desa accions…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	S'ha carregat {n} acció de {file}|S'han carregat {n} accions de {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} pas no té cap equivalent a PhotoSplice encara|{n} passos no tenen cap equivalent a PhotoSplice encara
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	S'ha desat {n} acció a {file}|S'han desat {n} accions a {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	S'ha omès {n} pas sense equivalent a Photoshop|S'han omès {n} passos sense equivalent a Photoshop
+	File Naming	Nomenclatura de fitxers
+	Starting serial	Inici de sèrie
+	Insert Stop…	Insereix una aturada…
+	Save Set…	Desa el conjunt…
+	Message:	Missatge:
+	Allow Continue	Permet continuar
+	Show dialog during playback	Mostra el diàleg durant la reproducció
+	Select an action first	Selecciona primer una acció
+	Action playback stopped	Reproducció de l'acció aturada
+	Step {step} is waiting for its dialog	El pas {step} està esperant el seu diàleg
+@plural	{n} action|{n} actions	{n} acció|{n} accions
+	Background (Default)	Fons (per defecte)
+	Include All Subfolders	Inclou totes les subcarpetes
+	Auto Add/Delete	Afegeix/suprimeix automàticament
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	No marquis també Imatge en mirall a Configuració de impressió…: els dos volteigs s'anul·len.
+	Print Settings…	Configuració de impressió…
+	Remember to turn off the printer's own colour management in Print Settings…	Recorda desactivar la gestió de color pròpia de la impressora a Configuració de impressió…
+	Sent to {printer}	S'ha enviat a {printer}
+	set in Print Settings…	definit a Configuració de impressió…
+	ICO is limited to 256 × 256 pixels	ICO està limitat a 256 × 256 píxels
+	Use the embedded profile ({profile})	Utilitza el perfil incrustat ({profile})
+	Convert to the working space ({profile})	Converteix a l'espai de treball ({profile})
+	Remember this choice for future images	Recorda aquesta selecció per a futures imatges
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Torna a activar l'avís amb Pregunta en cas de discrepància a Edita › Paràmetres de color.
+	Button Mode	Mode de botó
+	Button Mode On	Mode de botó activat
+	Darken Interface	Foscafiqueu la interfície
+	Lighten Interface	Aclareix la interfície
+	Technique	Tècnica
+	Chisel Hard	Ciser dur
+	Chisel Soft	Ciser suau
+	Open color-less EXR as ACEScg	Obre els fitxers EXR sense color com a ACEScg
+	Adobe-rgb-compat	Adobe RGB (compatible)
+	Arc Lower	Arc inferior
+	Arc Upper	Arc superior
+	Arrows	Fletxes
+	Ask On Mismatch	Pregunta en cas de discrepància
+	Ask On Missing	Pregunta si manca
+	Ask On Paste	Pregunta en enganxar
+	Based On	Basat en
+	Basic Latin	Llatí bàsic
+	Bend	Corbura
+	Blend Text Gamma	Gamma de fusió del text
+	Bloat	Inflament
+	Bpc	Bpc
+	Coated-cmyk	CMYK estucat
+	Convert	Converteix
+	Currency	Moneda
+	Cyrillic	Ciríl·lic
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Arrossega un requadre de retall · arrossega a l'interior per moure · les vores redimensionen ({ratio} proporció, {centre} centre) · Espai mou mentre es dibuixa · {commit} confirma · Esc cancel·la
+	Drag: draw freehand · Release on the start point: close	Arrossega: dibuixa a mà alçada · Deixa anar al punt inicial: tanca
+	Forward Warp	Deformació cap endavant
+	Freeze Lasso	Congela amb llaç
+	Freeze Mask	Congela la màscara
+	Gray-gamma-2.2	Gris gamma 2.2
+	Greek	Grec
+	Horizontal Distortion	Distorsió horitzontal
+	Intent	Propòsit
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Espaiat entre lletres: mètric, òptic o un valor en 1/1000 em (Alt+←/→ al cursor)
+	Latin 1	Llatí 1
+	Latin Extended-A	Llatí estès-A
+	Latin Extended-B	Llatí estès-B
+	Linear-srgb	sRGB lineal
+	Mask Channel	Canal de màscara
+	Mask None	Cap màscara
+	Math Symbols	Símbols matemàtics
+	Monitor Profile	Perfil del monitor
+	Numbers	Nombres
+	Pick Color From Image	Mostra color de la imatge
+	Policy Cmyk	Política CMYK
+	Policy Gray	Política de gris
+	Policy Rgb	Política RGB
+	Prophoto-compat	ProPhoto RGB (compatible)
+	Pucker	Pinçament
+	Push Left	Empeny a l'esquerra
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Reconstrueix-ho tot
+	Save Path	Desa el traçat
+	Sgray	sGray
+	Source Channel	Canal d'origen
+	Source Invert	Inverteix l'origen
+	Source1 Channel	Canal d'origen 1
+	Source1 Invert	Inverteix l'origen 1
+	Source2 Channel	Canal d'origen 2
+	Source2 Invert	Inverteix l'origen 2
+	Temporary	Temporals
+	Thaw Mask	Descongela la màscara
+	Twirl Clockwise	Gir horari
+	Twirl Counterclockwise	Gir antihorari
+	Vertical Distortion	Distorsió vertical
+	Working Cmyk	CMYK de treball
+	Working Gray	Gris de treball
+	Working Rgb	RGB de treball
+	blue	blau
+	gray	gris
+	green	verd
+	none	cap
+	orange	taronja
+	red	vermell
+	violet	violeta
+	yellow	groc
+	Export As: {name}	Anomena i desa: {name}
+	Color Sampler Tool	Eina Mostres de color
+	Proof Setup…	Configuració de prova…
+	Toggle Layer Mask Overlay	Commuta la superposició de la màscara de capa
+	Increase Type Size	Augmenta la mida del text
+	Decrease Type Size	Redueix la mida del text
+	Increase Type Size by 10	Augmenta la mida del text 10 unitats
+	Decrease Type Size by 10	Redueix la mida del text 10 unitats
+	Target Composite Channel	Canal compost objectiu
+	Target Channel 3	Canal objectiu 3
+	Target Channel 4	Canal objectiu 4
+	Target Channel 5	Canal objectiu 5
+	Target Channel 6	Canal objectiu 6
+	Target Channel 7	Canal objectiu 7
+	Target Channel 8	Canal objectiu 8
+	Target Channel 9	Canal objectiu 9
+	Fill with Foreground Color	Omple amb el color de primer pla
+	Fill with Background Color	Omple amb el color de fons
+	Fill with Foreground Color, Preserve Transparency	Omple amb el color de primer pla, conserva la transparència
+	Fill with Background Color, Preserve Transparency	Omple amb el color de fons, conserva la transparència
+	Decrease Brush Size	Redueix la mida del pinzell
+	Increase Brush Size	Augmenta la mida del pinzell
+	Decrease Brush Hardness	Redueix la duresa del pinzell
+	Increase Brush Hardness	Augmenta la duresa del pinzell
+	Space	Espai
+	Hand Tool (hold)	Eina Mà (mantén premut)
+	Zoom In (hold, drag to scrub)	Apropa (mantén premut, arrossega per desplaçar)
+	Zoom Out (hold)	Allunya (mantén premut)
+	Erase with Brush or Pencil (hold)	Esborra amb pinzell o llapis (mantén premut)
+	Author Title	Títol d'autor
+	Copyright Url	URL de copyright
+	Title	Títol
+	Working-cmyk	CMYK-treball
+	Simulate Paper	Simula el paper
+	Warming Filter (85)	Filtre càlid (85)
+	Cw	Horari
+	Ccw	Antihorari
+	Nearest	El més proper
+	R G B	R G B
+	W:	Al.:
+	A:	A:
+	Pattern Fill…	Ompliment de motiu…
+	Any	Qualsevol
+	Cmyk	CMYK
+	Dont Enlarge	No amplis
+	Change Find	Canvia i troba
+	Case Sensitive	Distingeix majúscules i minúscules
+	Whole Word	Paraula sencera
+	Forward	Endavant
+	Checkerboard	Tauler d'escacs
+	The document does not have an embedded colour profile. Working space: {working}.	El document no té cap perfil de color incrustat. Espai de treball: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	El document té un perfil de color incrustat que no coincideix amb l'espai de treball.\\nIncrustat: {embedded}\\nDe treball: {working}
+cameraRaw	Balance	Balanceig
+cameraRaw	Clarity	Claredat
+cameraRaw	Color Mixer	Mesclador de color
+cameraRaw	Contrast	Contrast
+cameraRaw	Curve	Corba
+cameraRaw	Dehaze	Elimina la bruma
+cameraRaw	Detail	Detall
+cameraRaw	Effects	Efectes
+cameraRaw	Exposure	Exposició
+cameraRaw	Feather	Satllat
+cameraRaw	Highlights	Il·luminacions
+cameraRaw	Midpoint	Punt mitjà
+cameraRaw	Midtones	Rics mitjans
+cameraRaw	Radius	Radi
+cameraRaw	Roundness	Arrodoniment
+cameraRaw	Saturation	Saturació
+cameraRaw	Shadows	Ombres
+cameraRaw	Size	Mida
+cameraRaw	Texture	Textura
+colorRange	Invert	Inverteix
+document	Orientation	Orientació
+layerLabel	Magenta	Magenta
+layerLabel	Red	Vermell
+layers	Fill	Ompliment
+layers	Fill:	Ompliment:
+shape	Appearance	Aparença
+	Edit Selected Guides	Edita les guies seleccionades
+	Clear Selected Guides	Neteja les guies seleccionades
+	Delete this set	Elimina aquest conjunt
+	New Set…	Conjunt nou…
+	PhotoSplice Defaults	Valors predeterminats de PhotoSplice
+	Save a list of these shortcuts as a web page	Desa una llista d'aquestes dreceres com a pàgina web
+	Save the changes to this set	Desa els canvis d'aquest conjunt
+	Save these shortcuts as a .kys file	Desa aquestes dreceres com a fitxer .kys
+	Save these shortcuts as a new set	Desa aquestes dreceres com a conjunt nou
+	Set deleted.	Conjunt eliminat.
+	Set saved.	Conjunt desat.
+	Set:	Conjunt:
+	Summarize…	Resumeix…
+	There are too many sets: delete one first.	Hi ha massa conjunts: suprimeix-ne un primer.
+	set name	nom del conjunt
+	{set} (modified)	{set} (modificat)
+	Accept and Go to Conflict	Accepta i ves al conflicte
+	Changes undone.	S'han desfet els canvis.
+	Choose a new shortcut for this command, or leave it without one.	Tria una drecera nova per a aquesta ordre o deixa-la sense cap.
+	Put this command's shortcuts back as they were	Restaura les dreceres d'aquesta ordre a com eren
+	Take the shortcut from the other command and select it	Pren la drecera de l'altra ordre i selecciona-la
+	Undo Changes	Desfés els canvis
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} està reservada pel sistema i no es pot assignar.
+	Low-Latency Drawing (vsync off, applies at next launch)	Dibuix de baixa latència (vsync desactivat, s'aplica al proper inici)
+	Free Transform is still being applied; try again when it has finished.	La transformació lliure encara s'està aplicant; torneu-ho a provar quan hagi acabat.
+	The transform couldn't be applied.	No s'ha pogut aplicar la transformació.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Les seves capes necessiten {needed} de memòria de GPU; el pressupost deixa {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Estableix la memòria de GPU a Preferències › Rendiment segons el que pugui contenir la targeta gràfica, com a màxim 3/8 de la seva memòria. El mode automàtic segueix l'ús de memòria, dins d'un quart de la memòria d'aquest ordinador i 3/8 de la de la targeta, i no compta el document en una targeta la memòria de la qual es desconeix. La barra d'estat mostra Memòria GPU plena mentre no hi caben.
+	GPU Memory Full	Memòria GPU plena
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Les capes necessiten {needed} de memòria de GPU i poden contenir {budget}, de manera que les edicions que tornen a dibuixar tot el document ho fan a la CPU. Fes clic per configurar la memòria de GPU.
+	GPU memory budget: {budget}	Pressupost de memòria de GPU: {budget}
+	This document's layers: {needed} of {budget} for layers	Capes d'aquest document: {needed} de {budget} per a les capes
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Les capes d'aquest document necessiten {needed} però poden contenir {budget}: els redibuixos de tot el document utilitzen la CPU
+	GPU Memory (MB, 0 = Automatic)	Memòria de GPU (MB, 0 = Automàtic)
+	2-Up	2 panells
+	4-Up	4 panells
+	Add another	Afegeix-ne un altre
+	Alt-drag a point to split it.	Alt-arrossega un punt per dividir-lo.
+	Art Box	Marc d'art
+	Auto Correction	Correcció automàtica
+	Auto Scale Image	Escala automàtica de la imatge
+	Bicubic Downsampling To	Submostratge bicúbic a
+	Bit Depth:	Profunditat de bits:
+	Black Color	Color negre
+	Bleed Box	Marc de sagnat
+	Blue Primary	Primari blau
+	Bounding Box	Marc delimitador
+	Calibration	Calibratge
+	Changes Allowed:	Canvis permesos:
+	Chromatic Aberration	Aberració cromàtica
+	Click a point to delete it	Fes clic en un punt per suprimir-lo
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Fes clic en un punt: cantonada · Arrossega des d'un punt: suau · Arrossega un controlador: mou-lo sol
+	Click a segment to add a point · Drag to move it	Fes clic en un segment per afegir un punt · Arrossega per moure'l
+	Click to add a point, drag it off the graph or right-click to remove it	Fes clic per afegir un punt, arrossega'l fora del gràfic o fes clic amb el botó dret per suprimir-lo
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Fes clic: cantonada · Arrossega: suau ({alt}: vèrtex) · Fes clic al primer punt: tanca · {key} finalitza
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Fes clic: punt suau · {alt}-clic: cantonada · Arrossega un punt per moure'l · Fes clic al primer punt: tanca · {key} finalitza
+	Color Handling:	Gestió del color:
+	Colors:	Colors:
+	Compatibility:	Compatibilitat:
+	Compression:	Compressió:
+	Computing…	S'està calculant…
+	Copies:	 Còpies:
+	Create PDF Layers from Top-Level Layers	Crea capes PDF a partir de les capes de nivell superior
+	Crop Box	Marc de retall
+	Crop To:	Retalla a:
+	Dither:	Tramat:
+	Do Not Downsample	No submostregis
+	Document Open Password:	Contrasenya d'obertura del document:
+	Downsampling:	Submostratge:
+	Drag in the image with the Sampling Area tool to set the area.	Arrossega per la imatge amb l'eina Àrea de mostratge per definir l'àrea.
+	Drag to draw a path · {key} finish	Arrossega per dibuixar un traçat · {key} finalitza
+	Each page opens as one pixel layer, as in Photoshop.	Cada pàgina s'obre com una capa de píxels, igual que al Photoshop.
+	Editable Layers	Capes editables
+	Enable copying of text, images and other content	Permet copiar text, imatges i altre contingut
+	Enable plaintext metadata	Permet metadades en text pla
+	Enable text access of screen reader devices for the visually impaired	Permet l'accés al text per a dispositius lectors de pantalla per a persones amb discapacitat visual
+	Enter a Document Open Password, or untick Require a password to open the document.	Introduïu una contrasenya d'obertura del document, o desmarqueu Requereix una contrasenya per obrir el document.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Introduïu una contrasenya de permisos, o desmarqueu Utilitza una contrasenya per restringir la impressió, l'edició i altres tasques.
+	Export As: {n} layers	Exporta com a: {n} capes
+	Exported {n} files	S'han exportat {n} fitxers
+	Fix Blue/Yellow Fringe	Corregeix l'aberració blava/groga
+	Fix Green/Magenta Fringe	Corregeix l'aberració verda/magenta
+	Fix Red/Cyan Fringe	Corregeix l'aberració vermella/cian
+	Geometric Distortion	Distorsió geomètrica
+	Geometry	Geometria
+	Green Primary	Primari verd
+	H:	H:
+	Horizontal Perspective	Perspectiva horitzontal
+	Image Quality:	Qualitat de la imatge:
+	Images	Imatges
+	Import PDF	Importa PDF
+	Import Styles… (.asl)	Importa estils… (.asl)
+	Indicates	Indica
+	Lens Model	Model de l'objectiu
+	Lens profiles aren't available	Els perfils d'objectiu no estan disponibles
+	Matte:	Fons:
+	Media Box	Marcador de pàgina
+	Metadata:	Metadades:
+	No lens profile selected	Cap perfil d'objectiu seleccionat
+	No styles (Window › Styles)	Sense estils (Finestra › Estils)
+	Notices	Avís legal
+	Open As:	Obre com a:
+	Optics	Òptica
+	Output To	Sortida a
+	PDF/X files can't have passwords.	Els fitxers PDF/X no poden tenir contrasenyes.
+	Page Options	Opcions de pàgina
+	Pages	Pàgines
+	Paper:	Paper:
+	Password	Contrasenya
+	Percent:	Percentatge:
+	Permissions Password:	Contrasenya de permisos:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop i PhotoSplice reobren el PDF amb les seves capes. Altres aplicacions en mostren la pàgina.
+	Position:	Posició:
+	Preserve Photoshop Editing Capabilities	Conserva les capacitats d'edició del Photoshop
+	Print Size:	Mida d'impressió:
+	Printer Profile:	Perfil de la impressora:
+	Printer:	Impressora:
+	Printing Allowed:	Impressió permesa:
+	Quality:	Qualitat:
+	Red Primary	Primari vermell
+	Remove Distortion	Elimina la distorsió
+	Rendering Intent:	Propòsit de translació:
+	Require a password to open the document	Requereix una contrasenya per obrir el document
+	Reset all settings	Restableix tots els paràmetres
+	Rust Crates	Components de Rust
+	Sampling Area Tool	Eina d'àrea de mostreig
+	Search Criteria	Criteris de cerca
+	Security	Seguretat
+	Show Sampling Area	Mostra l'àrea de mostreig
+	Standard:	Estàndard:
+	Straighten Tool	Eina d'alineació
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	El text s'obre com a capes de tipus, l'art vectorial com a capes de forma i les imatges com a capes de píxels.
+	The Document Open Password and the Permissions Password can't be the same.	La contrasenya d'obertura del document i la contrasenya de permisos no poden ser la mateixa.
+	Third-Party Notices…	Avisos de tercers…
+	This PDF has no images.	Aquest PDF no conté imatges.
+	This PDF is password-protected. Enter its password to see its pages.	Aquest PDF està protegit amb contrasenya. Introduïu-ne la contrasenya per veure'n les pàgines.
+	Trim Box	Marc de retall
+	Units:	Unitats:
+	Use a password to restrict printing, editing and other tasks	Utilitza una contrasenya per restringir la impressió, l'edició i altres tasques
+	Vertical Perspective	Perspectiva vertical
+	Vignette	Vinyeta
+	Web Snap:	Ajust web:
+	White Color	Color blanc
+	fits what's on the page	s'ajusta al contingut de la pàgina
+	for images above	per a les imatges superiors
+	per page	per pàgina
+	{n} colors	{n} colors
+	{n} of {count} images selected	{n} de {count} imatges seleccionades
+	{n} of {count} pages selected	{n} de {count} pàgines seleccionades
+	{n} quality	qualitat {n}
+	{n}% dither	{n}% de tramat
+	{palette} palette	paleta {palette}

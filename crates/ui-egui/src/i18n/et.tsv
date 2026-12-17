@@ -2064,3 +2064,2335 @@
 	Faster	Kiirem
 	More Accurate	Täpsem
 	Reset	Lähtesta
+	Channel Color	Kanali värv
+	Color Indicates:	Värv näitab:
+	Solidity:	Tahkus:
+	Ink Characteristics	Tindi omadused
+	Paper Width	Paberi laius
+	Paper Height	Paberi kõrgus
+	Columns	Veerud
+	Rows	Read
+	Number	Number
+	Margin	Veeris
+	Top:	Ülevalt:
+	Left:	Vasakult:
+	Bottom:	Alt:
+	Right:	Paremalt:
+	Target:	Sihtkoht:
+	Selected Artboards	Valitud kunsttahvlid
+	Center Columns	Keskel veerud
+	Clear Existing Guides	Kustuta olemasolevad abijooned
+	Invalid guide layout	Vigane abijoonte paigutus
+	Leave empty for automatic size	Automaatse suuruse jaoks jäta tühjaks
+	5 Columns, 3 Rows	5 veergu, 3 rida
+	8 Columns	8 veergu
+	12 Columns	12 veergu
+	Selected	Valitud
+	Scope	Ulatus
+	Top Left	Üleval vasakul
+	Top Right	Üleval paremal
+	Bottom Left	All vasakul
+	Bottom Right	All paremal
+	Open EXR Parts…	Ava EXR-osad…
+	Add beauty precomp from the AOVs	Lisa AOV-dest iluprekompositsioon
+	Remove from Recent	Eemalda viimastest
+	Remove {name} from Recent	Eemalda {name} viimastest
+	Minimize	Minimeeri
+	Maximize	Maksimineeri
+	Restore	Taasta
+	{name} can't keep everything in this document	{name} ei saa kõike selles dokumendis säilitada
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Valige vorming, mis seda säilitab, näiteks Photoshop (PSD), või salvestage koopia.
+	Source Files	Lähtefailid
+	Use:	Kasuta:
+	Files	Failid
+	Add Open Files	Lisa avatud failid
+	Sort By Name	Sorteeri nime järgi
+	Attempt to Automatically Align Source Images	Proovi lähtepildid automaatselt joondada
+	Create Smart Object after Loading Layers	Loo nutikas objekt pärast kihtide laadimist
+	Show in Explorer	Näita failihalduris
+	Show in Folder	Näita kaustas
+	Add to Dictionary	Lisa sõnastikku
+	No Spelling Suggestions	Õigekirjasoovitused puuduvad
+	Delete and Fill Selection	Kustuta ja täida valik
+	Transform Again on a Copy	Transformeeri uuesti koopial
+	Set horizontal skew	Määra horisontaalne nihe
+	Set vertical skew	Määra vertikaalne nihe
+	Background from Layer	Taust kihist
+	Background From Layer	Taust kihist
+	Use Global Light	Kasuta globaalset valgust
+	Choose Stack Mode:	Vali pinu režiim:
+	Merge Group	Liida rühm
+	Select Layer Above	Vali ülemine kiht
+	Select Layer Below	Vali alumine kiht
+	Select Top Layer	Vali kõige ülemine kiht
+	Select Bottom Layer	Vali kõige alumine kiht
+	Add Layer Above to Selection	Lisa ülemine kiht valikusse
+	Add Layer Below to Selection	Lisa alumine kiht valikusse
+	Smart Radius	Nutikas raadius
+	Shift Edge	Nihuta serva
+	Decontaminate	Dekontamineeri
+	Output	Väljund
+	Refine Edge	Täpsusta serva
+	No pin selected	Nõela pole valitud
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Nõela lisamiseks klõpsake pilti; nõela liigutamiseks lohistage seda või selle rõngast hägususe muutmiseks. Kustuta eemaldab valitud nõela.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Piirjoone suuruse muutmiseks ja pööramiseks lohistage kontuuri käepidemeid, nurkade ümardamiseks ruutu ja sisemisi punkte hägususe alguskoha määramiseks.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Ribade liigutamiseks lohistage nõela või selle rõngast hägususe muutmiseks. Terava riba laiendamiseks lohistage pidevaid jooni, ülemineku määramiseks katkendlikke jooni ja pööramiseks punkte.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Suuruse muutmiseks ja pööramiseks lohistage kontuuri käepidemeid; rõngas määrab hägususe nurga.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Lähtesta tööriist
+	Reset All Tools	Lähtesta kõik tööriistad
+	Reset all tools to their default settings?	Kas lähtestada kõik tööriistad vaikesätetele?
+	Pro Light Gray Theme	Pro helehall teema
+	Pro Light Theme	Pro hele teema
+	Adwaita Light Theme	Adwaita hele teema
+	Adwaita Dark Theme	Adwaita tume teema
+	Solarized dark	Solarized tume
+	Solarized Dark Theme	Solarized tume teema
+	Breeze dark	Breeze tume
+	Breeze Dark Theme	Breeze tume teema
+	Breeze light	Breeze hele
+	Breeze Light Theme	Breeze hele teema
+	Soft dark	Pehme tume
+	Soft light	Pehme hele
+	Soft Dark Theme	Pehme tume teema
+	Soft Light Theme	Pehme hele teema
+	PhotoSplice Website	PhotoSplice'i veebisait
+	PhotoSplice on GitHub	PhotoSplice GitHubis
+	ArtCraft Website	ArtCrafti veebisait
+	Join the ArtCraft Discord…	Liitu ArtCrafti Discordiga…
+	Refine Strokes	Täpsusta tõmmaseid
+	All shortcuts reset to PhotoSplice defaults.	Kõik kiirklahvid on lähtestatud PhotoSplice'i vaikeväärtustele.
+	Add Mask to Selection	Lisa mask valikule
+	Subtract Mask from Selection	Lahuta mask valikust
+	Intersect Mask with Selection	Lõika mask valikuga
+	Custom background color	Kohandatud taustavärv
+	Save Settings…	Salvesta seaded…
+	Load Settings…	Laadi seaded…
+	Save these settings as a Camera Raw .xmp file	Salvesta need seaded Camera Raw .xmp-failina
+	Load settings from a Camera Raw .xmp file	Laadi seaded Camera Raw .xmp-failist
+	Loaded Camera Raw settings from {file}	Camera Raw seaded laaditud failist {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Camera Raw seaded laaditud failist {file} ({n} pole toetatud)
+	Automatic	Automaatne
+	Bicubic Smoother (enlargement)	Bikuubiline sujuvam (suurendus)
+	Bicubic Sharper (reduction)	Bikuubiline teravam (vähendus)
+	Manage submitted jobs in the system print queue	Halda saadetud töid süsteemi printimisjärjekorras
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Klõps: nurk · Lohistamine: sujuv · {alt}-lohistamine: murra käepide · Klõps või lohistamine esimesel punktil: sulge · {key} lõpeta · Esc tühista
+	Add Shortcut	Lisa kiirklahv
+	Delete layer ‘{name}’?	Kas kustutada kiht „{name}”?
+	Delete {count} layers? {names}	Kas kustutada {count} kihti? {names}
+	Delete layer?	Kas kustutada kiht?
+	The document is closed	Dokument on suletud
+	The document or selected layers changed. Please request deletion again.	Dokument või valitud kihid on muutunud. Palun esitage kustutamistaotlus uuesti.
+	Missing delete command	Puudub kustutamiskäsk
+	Invalid delete command	Vigane kustutamiskäsk
+	Layer deleted, but confirmation preference could not be saved: {error}	Kiht kustutati, kuid kinnituseelistust ei saanud salvestada: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Kohalik failide lohistamine pole saadaval
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Kohalik failide lohistamine pole Waylandis veel toetatud. Kasutage Fail › Ava või kopeerige pilt failihalduris ja kleepige see käsuga {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Failide lohistamiseks käivitage PhotoSplice XWaylandis: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Või määrake Eelistused › Jõudlus › Linuxi kuvaserver väärtusele X11: PhotoSplice käivitub seejärel alati XWaylandis.
+	Edit › Paste	Muuda › Kleebi
+	Use File › Open, or paste a copied image with {paste}.	Kasutage Fail › Ava või kleepige kopeeritud pilt käsuga {paste}.
+	Fill Screen	Täida ekraan
+	Gradient Preset Options	Ülemineku eelseadete valikud
+	Import .GRD	Impordi .GRD
+	Choose a gradient file (.grd).	Valige üleminekufail (.grd).
+	Import brushes (.abr)	Impordi pintslid (.abr)
+	Join us on Discord	Liitu meiega Discordis
+	Refine	Täpsusta
+	Remove Tool	Eemaldamise tööriist
+	Import Shortcuts…	Impordi kiirklahvid…
+	Load a keyboard shortcut set saved as .kys	Laadi .kys-failina salvestatud kiirklahvide komplekt
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Failist {file} imporditi {n} kiirklahvi. Nende säilitamiseks klõpsake OK.
+	{n} commands are not in PhotoSplice.	{n} käsku ei ole PhotoSplice'is.
+	Keyboard shortcuts imported	Kiirklahvid imporditud
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Teie kiirklahvide komplekt {set} on siin kasutusel: {n} kiirklahvi erinevad vaikeväärtustest. Muuda › Kiirklahvid näitab neid; Kõigi lähtestamine vaikeväärtustele tühistab selle.
+	Import keyboard shortcuts?	Kas imporditakse kiirklahvid?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice leidis sellel arvutil teise pildiredaktori kiirklahvide komplekti {set}: {n} selle kiirklahvi erinevad PhotoSplice'i omadest. Kas importida see?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Muuda › Kiirklahvid › Lähtesta kõik vaikeväärtustele tühistab impordi.
+	Don't Import	Ära impordi
+	The keyboard shortcut set was not imported: {error}	Kiirklahvide komplekti ei imporditud: {error}
+	Symmetry Off	Sümmeetria väljas
+	Location	Asukoht
+	Location:	Asukoht:
+	Slant	Kalle
+	New Document With Mask	Uus dokument maskiga
+	New Layer With Mask	Uus kiht maskiga
+	New Layer	Uus kiht
+	Save Preset…	Salvesta eelseadistus…
+	Preset Name	Eelseadistuse nimi
+	No saved presets yet.	Salvestatud eelseadistusi pole veel.
+	ArtCraft	ArtCraft
+	Block	Blokk
+	Default PhotoSplice Size	PhotoSplice'i vaikesuurus
+	Single Row Marquee Tool	Üherealise valiku tööriist
+	Single Column Marquee Tool	Üheveerulise valiku tööriist
+	Horizontal Type Mask Tool	Horisontaalse tekstimaski tööriist
+	Vertical Type Mask Tool	Vertikaalse tekstimaski tööriist
+	Could not use the move tool because the layer is locked.	Teisaldamistööriista ei saanud kasutada, kuna kiht on lukustatud.
+	Could not complete the Free Transform command because the layer is locked.	Vaba transformatsiooni käsku ei saanud täita, kuna kiht on lukustatud.
+	Direct Selection Tool	Otsevaliku tööriist
+	Add Anchor Point Tool	Ankrupunkti lisamise tööriist
+	Delete Anchor Point Tool	Ankrupunkti eemaldamise tööriist
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Ankrupunkti lisamiseks klõpsake segmenti · ankrupunkti eemaldamiseks tehke {alt}-klõps
+	Click an anchor point to delete it · {alt}-click a segment to add one	Ankrupunkti eemaldamiseks klõpsake seda · selle lisamiseks tehke {alt}-klõps segmendil
+	Convert Point Tool	Punkti teisendamise tööriist
+	Pro (Light)	Pro (hele)
+	Pro (Light Gray)	Pro (helehall)
+	Rasterize Layers	Rasterda kihid
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} kiht|{n} kihti
+	Show canvas dots	Näita lõuendi punkte
+	Clip thumbnails to layer bounds	Kärbi pisipildid kihi piirideni
+	Lossless	Kadudeta
+	Low resolution previews	Madala eraldusvõimega eelvaated
+	Open in camera raw	Ava camera raw's
+	Pro light	Pro hele
+	Pro light gray	Pro helehall
+	Enable animations	Luba animatsioonid
+	Show highlight on rollover	Näita esiletõstmist kursoriga ülekandmisel
+	System title bar	Süsteemi tiitelriba
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita tume
+	Update the current brush with these settings	Uuenda praegust pintslit nende seadetega
+	Import Brushes… (.abr or image)	Impordi pintslid… (.abr või pilt)
+	Import Brush from Image…	Impordi pintsel pildilt…
+	More documents	Rohkem dokumente
+	Rasterize Layer Style	Rasterda kihi laad
+	New Brush Preset…	Uus pintsli eelseadistus…
+	Capture Brush Size in Preset	Salvesta pintsli suurus eelseadistusse
+	Include Tool Settings	Kaasa tööriista seaded
+	Include Color	Kaasa värv
+	Enter a name for the brush preset	Sisestage pintsli eelseadistuse nimi
+	A brush preset with this name already exists	Selle nimega pintsli eelseadistus on juba olemas
+	Brush Preset Options	Pintsli eelseadistuse valikud
+	Brush Name	Pintsli nimi
+	Brush Stroke	Pintsli tõmme
+	Brush Tip	Pintsli ots
+	Mixer Brush Tool	Segamispintsel
+	Color Replacement Tool	Värviasenduse tööriist
+	Gradient Editor	Ülemineku redaktor
+	Gradient picker	Ülemineku valija
+	Gradient stops	Ülemineku punktid
+	Save As Preset	Salvesta eelseadistusena
+	The gradient the Gradient tool paints with	Üleminek, millega üleminekutööriist joonistab
+	Adds the current gradient to the Gradients panel	Lisab praeguse ülemineku üleminekute paneelile
+	Linux display server	Linuxi kuvaserver
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Dokumendil „{name}” ei ole manustatud {mode} profiili.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Dokumendil „{name}” on manustatud värviprofiil, mis ei vasta praegusele {mode} töökohale.
+	Working: {working}	Tööruum: {working}
+	Developing {name}	Faili {name} arendus
+	Opened {name}	Avatud: {name}
+	Saved {name}	Salvestatud: {name}
+	Saving {name}	Salvestamine: {name}
+	Saving {percent}	Salvestamine: {percent}
+	A save to {name} is still running; try again when it finishes	Salvestamine sihtkohta {name} ikka kestab; proovige uuesti, kui see lõpeb
+	{label} is writing the file and can no longer be cancelled	{label} kirjutab faili ja seda ei saa enam tühistada
+	Color Range	Värvide vahemik
+	Adaptive Wide Angle	Kohanduv lainurk
+	Chalk & Charcoal	Kriit ja süsi
+	Charcoal	Süsi
+	Chrome	Kroom
+	Conté Crayon	Conté kriit
+	Graphic Pen	Graafiline sulepea
+	Halftone Pattern	Pooltoonmuster
+	Note Paper	Märkmepaber
+	Photocopy	Fotokopia
+	Plaster	Krohv
+	Reticulation	Reticulation
+	Stamp	Templi jäljend
+	Torn Edges	Rebenenud servad
+	Water Paper	Vesipaber
+	Pencil	Harilik pliiats
+	Clone Stamp	Kloonimistempel
+	Dodge	Heledamine
+	Burn	Tumendamine
+	Quick Selection	Kiirvalik
+	History Brush	Ajaloo pintsel
+	Color Replacement	Värviasendus
+	New Group	Uus grupp
+	Layer Comp	Kihi kompositsioon
+	Alpha	Alfa
+	Make	Tootja
+	Model	Mudel
+	F	F
+	Artist	Autor
+	Spot Color	Lisavärv
+	Roman	Normaalne
+	Bold Italic	Rasvane kursiiv
+	Justification	Rööpjoondus
+	Symbols	Sümbolid
+	Punctuation	Kirjavahemärgid
+	Make Work Path	Loo töökontuur
+	Make Selection	Loo valik
+	Fill Path	Täida kontuur
+	Stroke Path	Kontuurjoon
+	Delete Path	Kustuta kontuur
+	W	L
+	H	K
+	Ruler	Joonlaud
+	New Layer Comp	Uus kihi kompositsioon
+	Duplicate Layer Comp	Dubleeri kihi kompositsioon
+	Rename Layer Comp	Nimeta kihi kompositsioon ümber
+	Apply Layer Comp	Rakenda kihi kompositsioon
+	Update Layer Comp	Uuenda kihi kompositsioon
+	Method	Meetod
+	Author	Autor
+	Software	Tarkvara
+	Pencil Tool	Pliiats
+	Pixel	Piksel
+	Adjustment	Korrektsioon
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Lohistage (lasso) või klõpsake punkte (polügonaalne) · {add} lisa · {sub} lahuta
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Lohistage kärpimiskasti · liigutamiseks lohistage sees · servad muudavad suurust ({ratio} suhe, {centre} keskel) · tühik liigutab joonistamise ajal · nooleklahvid nihutavad · X vahetab orientatsiooni · {commit} kinnitab · Esc tühistab
+	{mode} Color · {bits} bit	{mode} värv · {bits} bitti
+	Scrubby Zoom	Kiirsuum
+	Auto Erase	Automaatne kustutamine
+	Color Adaptation	Värvikohandus
+	Preserve Transparency	Säilita läbipaistvus
+	New Style…	Uus stiil…
+	shortcut	kiirklahv
+	Saved	Salvestatud
+	Arc	Kaar
+	Arch	Võlv
+	Bulge	Punnis
+	Shell Lower	Alumine kest
+	Shell Upper	Ülemine kest
+	Flag	Lipp
+	Fish	Kala
+	Wave	Laine
+	Rise	Tõus
+	Inflate	Paisuta
+	Twist	Keerdu
+	Squeeze	Suru kokku
+	Mask	Mask
+	Channel	Kanal
+	Rectangle	Ristkülik
+	New Channel	Uus kanal
+	Save Selection	Salvesta valik
+	Load Selection	Laadi valik
+	Shadow Clipping Warning (U)	Varjude kärpimise hoiatus (U)
+	Highlight Clipping Warning (O)	Esiletõstude kärpimise hoiatus (O)
+	Show Lab Color Readouts	Näita Lab-värvi väärtusi
+	Show Vectorscope	Näita vektorskoopiat
+	Show Red at 3 o'clock	Näita punast kell 3 asendis
+	Show Skin Tone Indicator	Näita nahatooni indikaatorit
+	Tone Histogram	Toonide histogramm
+	Show Selected Region	Näita valitud piirkonda
+cameraRaw	Light	Valgus
+	Camera Raw Filter ({layer})	Camera Raw filter ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Heledad toonid
+cameraRaw	Darks	Tumedad toonid
+cameraRaw	Red	Punane
+cameraRaw	Orange	Oranž
+cameraRaw	Yellow	Kollane
+cameraRaw	Green	Roheline
+cameraRaw	Aqua	Sinakasroheline
+cameraRaw	Blue	Sinine
+cameraRaw	Purple	Purpurpunane
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Segamine
+cameraRaw	Tint	Varjund
+cameraRaw	Temperature	Temperatuur
+cameraRaw	Amount	Kogus
+	Patch Tool	Paikatööriist
+	Transform On Drop	Transformeeri vabastamisel
+	Scale or rotate the moved area, then press {key}	Muuda teisaldatud ala suurust või pööra seda, seejärel vajuta {key}
+	Now drag the selection onto another area	Nüüd lohistage valik teisele alale
+	No patterns	Mustrid puuduvad
+	Enable {name}	Luba {name}
+	Hold Alt while drawing for straight segments	Sirgete segmentide joonistamiseks hoidke all Alt-klahvi
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Lohistage või klõpsake hulknurga punkte · hoidke lasse kasutamise ajal sirgete segmentide jaoks all Alt-klahvi · {add} lisa · {sub} enne joonistamist lahutab
+	Targa Options	Targa valikud
+	24 bits/pixel	24 bitti / piksel
+	32 bits/pixel	32 bitti / piksel
+	Style {name} saved	Stiil {name} salvestatud
+	Make Default	Määra vaikeväärtuseks
+	Reset to Default	Lähtesta vaikeväärtusele
+	Full-resolution preview unavailable	Täislahutusega eelvaade pole saadaval
+	Magnetic Lasso Tool	Magnetlasso
+	Frequency	Sagedus
+	Use tablet pressure to change pen width	Kasuta pliiatsi laiuse muutmiseks tahvelarvuti survet
+	About	Teave
+	Contributors	Kaastöötajad
+	Models	Mudelid
+	Sort	Sorteeri
+	Username	Kasutajanimi
+	Display name	Kuvatav nimi
+	Real name	Pärisnimi
+	Reverse the order	Muuda järjekord vastupidiseks
+	Grab bag	Mitmesugust
+	Table	Tabel
+	Name (A–Z)	Nimi (A–Z)
+	Merged PRs	Ühendatud PR-d
+	Commits	Commitid
+	Lines added	Lisatud read
+	Lines deleted	Kustutatud read
+	Line delta	Ridade delta
+	Binary assets added	Lisatud binaarvarad
+	Binary assets removed	Eemaldatud binaarvarad
+	First commit	Esimene commit
+	First	Esimene
+	Last commit	Viimane commit
+	Last	Viimane
+	Contributors: {contributors} · Commits: {commits}	Kaastöötajad: {contributors} · Commitid: {commits}
+	No contributor data was built into this copy.	See eksemplar ei sisalda kaastöötajate andmeid.
+	No model credits were built into this copy.	See eksemplar ei sisalda mudelite autoreid.
+	Company	Ettevõte
+	Version	Versioon
+	% of all commits	% kõigist commitidest
+	Lines +/−	Read +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR-i, {commits} commiti, +{added} / −{deleted} rida (Δ {delta}), +{binAdded} / −{binDeleted} binaarvara, {first} – {last}
+	Blend If:	Sega, kui:
+	Channels:	Kanalid:
+	Knockout	Väljalõige
+	Create new swatch	Loo uus värvinäidis
+	New Swatch…	Uus värvinäidis…
+	New Swatch Group…	Uus värvinäidiste grupp…
+	Import Swatches…	Impordi värvinäidised…
+	Replace Swatches…	Asenda värvinäidised…
+	Export Swatches…	Ekspordi värvinäidised…
+	Export Swatches for Exchange…	Ekspordi värvinäidised vahetuseks…
+	Reset Swatches	Lähtesta värvinäidised
+	Add to Swatches	Lisa värvinäidistesse
+	Apply At Canvas Bounds	Rakenda lõuendi piiridel
+	Color Picker (Text Color)	Värvivalija (teksti värv)
+	Color Picker ({name})	Värvivalija ({name})
+	Color Picker (Fill Color)	Värvivalija (täitevärv)
+	Fill color	Täitevärv
+	Color Picker (Stroke Color)	Värvivalija (kontuurvärv)
+	Stroke color	Kontuurvärv
+	Pick screen color	Vali ekraanilt värv
+	Sample a pixel anywhere on the screen	Võta pikselproov ükskõik kust ekraanilt
+	Click to pick · Esc to cancel	Klõpsake valimiseks · tühistamiseks vajutage Esc
+	Pick a screen pixel or press Esc to cancel	Valige ekraanipiksel või vajutage tühistamiseks Esc
+	Scroll to zoom	Suumimiseks kerige
+	Drag to pan · Scroll to zoom · Double-click to fit	Liigutamiseks lohistage · suumimiseks kerige · mahutamiseks topeltklõpsake
+	Show/Hide All Panels	Näita/peida kõik paneelid
+	Show/Hide Panels	Näita/peida paneelid
+	Could not open	Ei saanud avada
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: tee ei ole kehtiv Unicode; nimetage fail ümber ja avage see uuesti.
+	Contents:	Sisu:
+	Custom Pattern:	Kohandatud muster:
+	Foreground Color	Esivärv
+	Color…	Värv…
+	50% Gray	50% hall
+	{size} (was {old})	{size} (oli {old})
+	Cone	Koonus
+	Cone (Inverted)	Koonus (pööratud)
+	Domed	Kupliline
+	Domed (Inverted)	Kupliline (pööratud)
+	Diagonal (Descending)	Diagonaalne (kahanev)
+	Contour Editor	Kontuuri redaktor
+	Anti-aliased	Silutud
+	Corner	Nurk
+	Gloss Contour	Läikekontuur
+	Contour	Kontuur
+	Cone - Inverted	Koonus – pööratud
+	Cove - Deep	Õõnes – sügav
+	Cove - Shallow	Õõnes – madal
+	Half Round	Poolring
+	Ring	Rõngas
+	Ring - Double	Rõngas – kahekordne
+	Rolling Slope - Descending	Laineline kalle – kahanev
+	Rounded Steps	Ümardatud astmed
+	Sawtooth 1	Saehammas 1
+	Red Eye Tool	Punaste silmade eemaldaja
+	Red Eye	Punased silmad
+	Pupil Size	Pupilli suurus
+	Darken Amount	Tumenduse kogus
+	Click a red pupil to neutralize it	Klõpsake punasel pupillil selle eemaldamiseks
+	open source	avatud lähtekoodiga
+	…and {n} more	…ja veel {n}
+	Eyedroppers:	Pipetid:
+	Set Black Point	Määra musta punkt
+	Set Neutral Gray Point	Määra neutraalne hall punkt
+	Set White Point	Määra valge punkt
+	Unavailable in this color mode	Selles värvirežiimis pole saadaval
+	Selection Preview:	Valiku eelvaade:
+	Black Matte	Must matt
+	White Matte	Valge matt
+	Seafoam	Merivaht
+	Indigo	Indigo
+	Fuchsia	Fuksia
+	Violet	Violetne
+	Large document: redrawing on the CPU	Suur dokument: uuesti joonistamine protsessoril
+	Redrawing	Uuesti joonistamine
+	This redraw took {seconds} s on the CPU.	See uuesti joonistamine võttis protsessoril aega {seconds} s.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Muudatused, mis muudavad kogu dokumenti, näiteks kihi segamisrežiim, katvus või nähtavus, joonistavad selle tervikuna uuesti.
+	The GPU compositor wasn't used: {reason}	GPU-komposiitorit ei kasutatud: {reason}
+fontWeight	Thin	Õhuke
+fontWeight	ExtraLight	Väga kerge
+fontWeight	Light	Kerge
+fontWeight	Regular	Tavaline
+fontWeight	Medium	Keskmine
+fontWeight	SemiBold	Poolrasvane
+fontWeight	Bold	Rasvane
+fontWeight	ExtraBold	Väga rasvane
+fontWeight	Black	Must
+fontWeight	Italic	Kursiiv
+	Pattern Stamp Tool	Mustritempel
+	Pattern Stamp	Mustritempel
+	Impressionist	Impressionistlik
+	Rotate View	Pööra vaadet
+	Rotate View Tool	Vaate pööramise tööriist
+	Reset View	Lähtesta vaade
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Vaate pööramiseks lohistage keskpunkti ümber  ·  Shift piirab 15° sammuga
+	Dual Axis	Kaheteljeline
+	Diagonal	Diagonaalne
+	Transform Symmetry	Transformatsiooni sümmeetria
+	Point Sample	Punktproov
+	3 by 3 Average	3 × 3 keskmine
+	5 by 5 Average	5 × 5 keskmine
+	11 by 11 Average	11 × 11 keskmine
+	31 by 31 Average	31 × 31 keskmine
+	51 by 51 Average	51 × 51 keskmine
+	101 by 101 Average	101 × 101 keskmine
+	Sample Size:	Proovi suurus:
+	All Layers No Adjustments	Kõik kihid ilma korrektsioonideta
+	Current & Below No Adjustments	Praegune ja alumised ilma korrektsioonideta
+	Show Sampling Ring	Näita proovivõturõngast
+	Out of gamut for printing: click for the nearest printable colour	Printimisel värviruumist väljas: klõpsake lähima prinditava värvi saamiseks
+	Not a web colour: click for the nearest web colour	Pole veebivärv: klõpsake lähima veebivärvi saamiseks
+	Color to Alpha…	Värv alfaks…
+	Transparency Threshold	Läbipaistvuse lävi
+	Opacity Threshold	Katvuse lävi
+	PhotoSplice — Screen Color Picker	PhotoSplice — ekraani värvivalija
+	Rasterize svg groups deeper than	Rasterda SVG-grupid, mis on sügavamad kui
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 lülitab selle läve välja; üle 100 taseme sügavusele pesastatud SVG-grupid rasterdatakse alati.
+	Rule of Thirds	Kolmandikreegel
+	Triangle	Kolmnurk
+	Golden Ratio	Kuldne lõige
+	Golden Spiral	Kuldsed spiraal
+	Auto Show Overlay	Kuva kattekiht automaatselt
+	Always Show Overlay	Kuva kattekiht alati
+	Never Show Overlay	Ära kuva kattekihti kunagi
+	Cycle Overlay	Tsükliline kattekiht
+	Cycle Orientation	Tsükliline orientatsioon
+	Set the overlay options for the Crop tool	Määra kärpimistööriista kattekihi valikud
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-klõps viis töölauale, mis liigutab aknaid Alt-lohista abil. Määra akna liigutamise klahviks Super või lukusta Alt aknas › Modifikaatori klahvid.
+	Color Picker (Layer Style Color)	Värvivalija (kihi stiili värv)
+	Auto Hide Notifications	Peida teated automaatselt
+	Notification Duration (seconds)	Teate kestus (sekundites)
+	Bundle Arrow-Key Nudges	Grupeeri nooleklahvide nihked
+	Nudge Bundle Pause (ms)	Nihke grupeerimise paus (ms)
+	Appearance Mode	Välimuse režiim
+	Dark Theme	Tumeda teema
+	Light Theme	Heleda teema
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Järgmine välimuse režiim
+	Sync with system	Sünkrooni süsteemiga
+	Active	Aktiivne
+	Color Picker (Solid Color)	Värvivalija (ühtlane värv)
+	Straighten the image by drawing a line on it	Sirgenda pilti sellele joone joonistamisega
+	Set additional Crop options	Määra täiendavad kärpimise valikud
+	Show Cropped Area	Kuva kärbitud ala
+	Enable Crop Shield	Luba kärpimiskilp
+	Match Canvas	Sobita lõuendiga
+	Auto Adjust Opacity	Kohanda läbipaistvust automaatselt
+	Crop Shield color	Kärpimiskilbi värv
+	Color Picker (Crop Shield Color)	Värvivalija (kärpimiskilbi värv)
+	From Center	Keskmest
+	Link radii	Lingi raadiused
+	Star Ratio:	Tähe suhe:
+	Create Rectangle	Loo ristkülik
+	Create Ellipse	Loo ellips
+	Create Triangle	Loo kolmnurk
+	Create Polygon	Loo polügoon
+	Pressure curve	Survekõver
+	Click to add a point, right-click to remove	Punkti lisamiseks klõpsake, eemaldamiseks paremklõpsake
+	Some brush presets could not be loaded	Mõningaid pintsli eelseadistusi ei saanud laadida
+	Retry saving presets	Proovi eelseadistuste salvestamist uuesti
+	Brush preset changes are not saved: {error}	Pintsli eelseadistuse muudatusi ei salvestatud: {error}
+	Keep this tab open to retain your brushes.	Pintslite säilitamiseks hoidke see kaart lahti.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Brauseri salvestusruum pole saadaval; pintslid kehtivad ainult selle seansi ajal. Nende säilitamiseks hoidke see kaart lahti.
+	Saving brush presets… Keep this tab open until saving finishes.	Salvestan pintsli eelseadistusi… Hoidke see kaart lahti kuni salvestamise lõpuni.
+	Reflect	Peegelda
+	Glow	Hõõgus
+	Negation	Eitus
+	XOR	XOR
+	Color Burn (Paint.NET)	Värvipõletus (Paint.NET)
+	Color Dodge (Paint.NET)	Värvihelendus (Paint.NET)
+	Stroke Options	Joone valikud
+	Solid	Pidev
+	Dashed	Katkendlik
+	Dotted	Punktiline
+	Alignment	Joondus
+	Caps	Otsad
+	Butt / Flat	Lame
+	Corners	Nurgad
+	Miter	Teravnurk
+	Round	Ümar
+	Bevel	Faas
+	Miter limit	Teravnurga piir
+	Dashed line	Katkendlik joon
+	Dash	Kriips
+	Gap	Vahe
+	Dash / gap lengths × stroke width	Kriipsu / vahe pikkused × joone laius
+	Add pair	Lisa paar
+	Remove pair	Eemalda paar
+	Dash offset	Kriipsu nihe
+	Open paths use centered strokes	Avatud teed kasutavad tsentreeritud jooneosi
+	Use finite lengths and a positive pattern total	Kasuta lõplikke pikkusi ja positiivset mustri kogusummat
+	No subject found — try Object Selection or the Lasso	Objekti ei leitud — proovi objektivalikut või lassot
+	Quick Selection found nothing there	Kiirvalik ei leidnud sealt midagi
+	Object Selection found nothing there — try a tighter rectangle	Objekti valik ei leidnud sealt midagi — proovi kitsamat ristkülikut
+	No subject found — try a rectangle around the object	Objekti ei leitud — proovi objekti ümber ristkülikut
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Sulgemiseks klõpsake esimesel punktil või vajutage {key} · {del} eemaldab punkti · Esc katkestab
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Klõpsake ja liikuge mööda serva · punkti kinnitamiseks klõpsake · sirge segmendi jaoks {alt}-klõps · sulgemiseks topeltklõps
+	Follows only edges this close to the pointer ([ and ] change it)	Jälgib ainult kursori lähedal olevaid servu ([ ja ] muudavad seda)
+	Higher values follow only edges that contrast sharply with their surroundings	Kõrgemad väärtused jälgivad ainult ümbrusega teravalt kontrastseid servu
+	How often fastening points are placed by themselves	Kui sageli paigaldatakse kinnituspunkte automaatselt
+	Appearance Settings…	Välimuse seaded…
+	Add to favorites	Lisa lemmikutesse
+	Remove from favorites	Eemalda lemmikutest
+	Camera Data	Kaamera andmed
+cameraData	Make	Tootja
+cameraData	Model	Mudel
+cameraData	Date Taken	Pildistamise kuupäev
+cameraData	Exposure	Säriaeg
+cameraData	F-Stop	Avaarv
+cameraData	ISO Speed	ISO tundlikkus
+cameraData	Focal Length	Fookuskaugus
+cameraData	Focal Length (35 mm)	Fookuskaugus (35 mm)
+cameraData	Lens	Objektiiv
+	Activate Panel	Aktiveeri paneel
+	Change Panel Group	Muuda paneelide rühma
+	Change Panel Layout	Muuda paneelide paigutust
+	Close Panel	Sulge paneel
+	Dock Panel	Dokgi paneel
+	Float Panel	Ujuv paneel
+	Move Panel	Liiguta paneeli
+	Group with	Rühmita koos
+	Panel menu	Paneeli menüü
+	Resize panel window	Muuda paneeli akna suurust
+	Resize panels	Muuda paneelide suurust
+	Use Classic Mode	Kasuta klassikalist režiimi
+	Auto Center Preview	Keskel eelvaade automaatselt
+	Next Document	Järgmine dokument
+	Previous Document	Eelmine dokument
+	W x H x Resolution	L x K x eraldusvõime
+	Front Image	Esiplaanipilt
+	Frame Tool	Raamitööriist
+	Create a new rectangular frame	Loo uus ristkülikukujuline raam
+	Create a new elliptical frame	Loo uus elliptiline raam
+	Include in playback	Inkludeeri taasesitusse
+	Perspective Crop Tool	Perspektiivse kärpimise tööriist
+	Show Grid	Kuva ruudustik
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Lohelge kast või klõpsake nelja nurka · lohistage nurgad viltuse kuju servadele · {commit} kinnitab · Esc katkestab
+	Artboard Tool	Kunsttahvli tööriist
+	Make Portrait	Tee püstformaati
+	Make Landscape	Tee rõhtformaati
+	Add New Artboard	Lisa uus kunsttahvel
+	Freeform Pen Tool	Vabakäe penstitööriist
+	Curvature Pen Tool	Kõverpenstitööriist
+	Curve Fit:	Kõvera sobitus:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Lohista: joonista vabakäeliselt · {alt}-klõps: sirge segment · Vabasta algpunktis: sulge
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Klõps: ümar punkt · Topeltklõps: nurk · Lohista punkti: liiguta · Klõpsa esimesel punktil: sulge · {key} lõpeta
+	New Crop Preset…	Uus kärpimise eelseadistus…
+	Delete Crop Preset…	Kustuta kärpimise eelseadistus…
+	Select the crop presets to delete:	Valige kustutatavad kärpimise eelseadistused:
+	Select the crop presets to delete	Valige kustutatavad kärpimise eelseadistused
+	Enter a name for the crop preset	Sisestage kärpimise eelseadistuse nimi
+	There is no crop size or ratio to save	Salvestamiseks pole kärpimissuurust ega suhet
+	Scale:	Skaala:
+	Snap to Origin	Nõua alguspunktiga dokkimist
+	Search settings…	Otsi seadeid…
+	No matching settings	Sobivaid seadeid pole
+	Loading fonts…	Laadin fonte…
+	Response curve	Reaktsioonikõver
+	Tool	Tööriist
+	Simulate Pressure	Simuleeri survet
+	Stroke Path…	Joonista teele…
+	Background Eraser	Taustakustutaja
+	Healing Brush	Paranduspintsel
+	Spot Healing Brush	Kiirparanduspintsel
+	Smudge	Smiirdaja
+	Sponge	Käsn
+	Amount:	Kogus:
+	Protect:	Kaitse:
+	Protect skin tones	Kaitse naha toone
+	Edit points to modify the curve	Muuda kõvera muutmiseks punkte
+	Draw to modify the curve	Joonista kõvera muutmiseks
+curves	Smooth	Sile
+	Smooth the curve values	Sileda kõvera väärtused
+	Drag to draw the curve · {key}-click draws a straight line	Lohista kõvera joonistamiseks · {key}-klõps joonistab sirge joone
+	Edit Plane	Muuda tasandit
+	Create Plane	Loo tasand
+	Grid Size:	Ruudustiku suurus:
+	Vanishing Point: click four corners to create a plane	Kao punkt: klõpsake tasandi loomiseks neljal nurgal
+	Vanishing Point is not active	Kao punkt pole aktiivne
+	Apply Vanishing Point ({key})	Rakendage kao punkt ({key})
+	Fix the red plane first: its corners must form a convex quad	Parandage esmalt punane tasand: selle nurgad peavad moodustama kumer nelinurga
+	Onion Skin	Sibulakoor
+	Marching Ants	Käivad sipelgad
+	On Black	Mustal
+	On White	Valgel
+	On Layers	Kihtidel
+	Show Edge	Kuva serv
+	Show Original	Kuva originaal
+	F cycles the views; hold X to see the image	F vahetab vaateid; pildi nägemiseks hoidke X all
+	Refine Edge Brush (R)	Serva täpsustamise pintsel (R)
+	Expand Detection Area	Laienda tuvastusala
+	Restore Original Edge	Taasta algne serv
+	Paint over hair or fur on the image; Alt paints the other mode	Värvige pildil juustele või karvkattele; Alt maalib teist režiimi
+	Clear Brush Strokes	Tühjenda pintslitõmbed
+	Show rulers	Kuva joonlaudu
+	Presentation	Esitlus
+	Click to place · Alt-click or drag off-canvas to remove	Paigutamiseks klõpsake · eemaldamiseks Alt-klõps või lohistage lõuendilt välja
+	No document open	Ühtegi dokumenti pole avatud
+	{n} of {max} sample points	{n} / {max} näidispunktist
+	Emulsion Down	Emulsioon allpool
+	Functions	Funktsioonid
+	Print Resolution:	Trüki eraldusvõime:
+	Use Previous Layer to Create Clipping Mask	Kasuta lõikemaski loomiseks eelmist kihti
+	Fill with {mode}-neutral color (white)	Täida {mode}-neutraalse värviga (valge)
+	Fill with {mode}-neutral color (black)	Täida {mode}-neutraalse värviga (must)
+	Fill with {mode}-neutral color (50% gray)	Täida {mode}-neutraalse värviga (50% hall)
+	(No neutral color exists for {mode} mode.)	({mode} režiimi jaoks neutraalset värvi ei eksisteeri.)
+	Apply mask to layer before removing?	Kas rakendada mask kihile enne eemaldamist?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Kiht või selle mask muutus. Lohistage mask uuesti prügikasti.
+	Delete the vector mask?	Kas kustutada vektormask?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Eksporditi {n} näidis faili {file}|Eksporditi {n} näidist faili {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Imporditi {n} pintsel grupist {group}|Imporditi {n} pintslit grupist {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Imporditi {n} näidis failist {file}|Imporditi {n} näidist failist {file}
+@plural	Played {n} step|Played {n} steps	Esitati {n} samm|Esitati {n} sammu
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Uuendatud {n} lingitud nutikas objekt muutus kettal|Uuendatud {n} lingitud nutikat objekti muutus kettal
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Salvestatud veebi jaoks: {n} fail|Salvestatud veebi jaoks: {n} faili
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	Selle kompositsiooni salvestatud {n} kiht kustutati. Uuendage kompositsiooni või tühjendage hoiatus.|Selle kompositsiooni salvestatud {n} kihti kustutati. Uuendage kompositsiooni või tühjendage hoiatus.
+@plural	{n} plane|{n} planes	{n} tasand|{n} tasandit
+@plural	{n} preset|{n} presets	{n} eelseadistus|{n} eelseadistust
+@plural	{n} sample point removed|{n} sample points removed	{n} näidispunkt eemaldatud|{n} näidispunkti eemaldatud
+@plural	{n} slice|{n} slices	{n} osa|{n} osa
+@plural	{n} step|{n} steps	{n} samm|{n} sammu
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} veel pintsli eelseadistuse hoiatus)|{warning} (+{n} veel pintsli eelseadistuse hoiatust)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} {n} hoiatusega|{what} {n} hoiatusega
+	Light Blue	Helesinine
+	Light Red	Helerapunane
+	Medium Blue	Keskmine sinine
+	Light Gray	Helehall
+	No	Ei
+	Yes	Jah
+	Delete Smart Filters	Kustuta nutikad filtrid
+	Enable Smart Filters	Luba nutikad filtrid
+	New Layer…	Uus kiht…
+	Delete Layer…	Kustuta kiht…
+	Select Similar Colors	Vali sarnased värvid
+	New Selection	Uus valik
+	Canvas rotation	Lõuendi pööramine
+	Extensions	Laiendid
+	Libraries	Teegid
+	3D	3D
+	Toolbars	Tööriistaribad
+	Wand	Võlukepp
+	Healing	Parandamine
+	Pen	Pliiats
+	Hand	Käsi
+	Sampler	Proovivõtja
+	Note tool	Märkmetööriist
+	Magnetic Lasso	Magnetiline lasso
+	Art History Brush	Kunstiline ajaloo pintsel
+	Spot Healing	Kiirparandamine
+	Perspective Crop	Perspektiivne kärpimine
+	Dodge/Burn	Heledus/põletus
+	Dynamics	Dünaamika
+	Tilt	Kalle
+	Defaults restored.	Vaikeväärtused taastatud.
+	Stop	Peata
+	Create new set	Loo uus komplekt
+	Technology Previews	Tehnoloogia eelvaated
+	Create new layer	Loo uus kiht
+	Group · {n} layer	Rühm · {n} kiht
+	General Blend	Üldine segamine
+	Advanced Blending	Täpsem segamine
+	RGB	RGB
+	Spot Channel	Lisavärvikanal
+	Working Gray Plate	Töötav hall plaat
+	HSL/Grayscale	HSL / halltoonid
+	Tone Curve	Toonikõver
+	Split Toning	Pooltoonimine
+	Lens Corrections	Objektiivi korrektsioonid
+	Camera Calibration	Kaamera kalibreerimine
+	Snapshots	Kiirvaated
+	Recovery	Taastamine
+	Fill Light	Täitevalgus
+	Convert to Grayscale	Teisenda halltoonidesse
+	Sharpness	Teravus
+	Color Noise Reduction	Värvimüra vähendamine
+	Luminance Smoothness	Heleduse ühtlus
+	Lens	Objektiiv
+	ISO	ISO
+	Focal Length35mm	Fookuskaugus (35 mm)
+	Aspect Ratio	Kuvasuhe
+	Time	Aeg
+	Enter description…	Sisesta kirjeldus…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Tööstusstandard
+	Uncoated CMYK	Katmata CMYK
+	Newspaper	Ajaleht
+	Working Spaces	Tööruumid
+	Color Management Policies	Värvihalduse eeskirjad
+	Detect Faces	Tuvasta näod
+	Localize Color Clusters	Lokaliseeri värviklastrid
+	Duplicated selection name	Dubleeritud valiku nimi
+	Operation	Toiming
+	New channel only	Ainult uus kanal
+	Masked Areas	Maskeeritud alad
+	Selected Areas	Valitud alad
+	Color indicates	Värv tähistab
+	Create Snapshot	Loo kiirvaade
+	Delete Snapshot	Kustuta kiirvaade
+	New Snapshot	Uus kiirvaade
+	Snapshot 1	Kiirvaade 1
+	Step Forward	Samm edasi
+	Step Backward	Samm tagasi
+	Nonlinear History	Mittelineaarne ajalugu
+	Set New Snapshot as Default	Määra uus kiirvaade vaikeväärtuseks
+	Automatically Create First Snapshot	Loo esimene kiirvaade automaatselt
+	Automatically Create New Snapshot When Saving	Loo salvestamisel automaatselt uus kiirvaade
+	Show New Snapshot Dialog by Default	Näita vaikimisi uue kiirvaate dialoogi
+	Clear History	Tühjenda ajalugu
+	Panel Options…	Paneeli valikud…
+	View menu	Vaate menüü
+	Keep view in sync	Hoia vaade sünkroonis
+	{zoom}%	{zoom}%
+	Mouse Controls	Hiirejuhtimine
+	Initial Direction of Stroke	Tõmbe algsuund
+	Direction of Stroke	Tõmbe suund
+	Humidity	Niiskus
+	Auto Clean Brush	Puhasta pintsel automaatselt
+	Spacing:	Vaheaugud:
+	New Layer from Brush	Uus kiht pintslilt
+	New Brush	Uus pintsel
+	New Tool Preset	Uus tööriista eelhäälestus
+	Auto-Leading	Automaatne reavahe
+	Scale Horizontally	Skaleeri horisontaalselt
+	Scale Vertically	Skaleeri vertikaalselt
+	Baseline Shift	Alusjoone nihe
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac terav
+	Mac Crisp	Mac karge
+	Mac Strong	Mac tugev
+	Mac Smooth	Mac sile
+	Superscript	Ülapealne indeks
+	Subscript	Alaindeks
+	Ligature	Ligatuur
+	Alternative	Alternatiiv
+	Ultra Light	Ultrakerge
+	Extra Light	Lisakerge
+	Semi Bold	Poolpaks
+	Extra Bold	Lisapaks
+	Ultra Bold	Ultrapaks
+	Condensed	Kitsendatud
+	First Line Indent	Esimese rea taane
+	Hanging Punctuation	Rippuv kirjavahemärk
+	Roman Hanging Punctuation	Roomalik rippuv kirjavahemärk
+	Avoid Widows/Orphans	Väldi orbu ja leski
+	Compose	Kompositsioon
+	Adobe Single-line Composer	Adobe üherealine koostur
+	Adobe Every-line Composer	Adobe reavahene koostur
+	Word Spacing	Sõnade vahekaugus
+	Letter Spacing	Tähtede vahekaugus
+	Glyph Scaling	Glüüfide skaleerimine
+	Auto-leading %	Automaatne reavahe %
+	Single Word Justification	Ühe sõna joondamine
+	Justify	Joonda rööpselt
+	Glyph	Glüüf
+	Alternates for Current Selection	Praeguse valiku alternatiivid
+	Digits	Numbrid
+	Path:	Rajatis:
+	Path to Illustrator…	Rada Illustratorisse…
+	Clipping Path	Lõikerada
+	New Path	Uus rada
+	Duplicate Path	Dubleeri rada
+	Auto-Hide	Peida automaatselt
+	X	X
+	Y	Y
+	Frame Sync	Kaadri sünkroonimine
+	Quick Sync	Kiirsünkroonimine
+	Audio	Heli
+	Frame Duration	Kaadri kestus
+	Loop	Tsükkel
+	Split at Playhead	Jaga esituspea kohal
+	Flatten Frames Into Clips	Liida kaadrid klippideks
+	Flatten Frames Into Layers	Liida kaadrid kihtideks
+	Convert Frames > Video Layers	Teisenda kaadrid > videokihid
+	New Video Layer	Uus videokiht
+	New Video Group	Uus videorühm
+	Limit Playback	Piira taasesitust
+	Enable Timeline Quick Config	Luba ajajoone kiirseadistus
+	Set Start Timecode…	Määra algusaegkood…
+	Timecode	Aegkood
+	30 fps	30 kaadrit/s
+	25 fps	25 kaadrit/s
+	24 fps	24 kaadrit/s
+	15 fps	15 kaadrit/s
+	10 fps	10 kaadrit/s
+	Current Time	Praegune aeg
+	Out	Väljas
+	In	Sees
+	Duration	Kestus
+	Repeat	Korda
+	Play Once	Esita üks kord
+	Info Options…	Teabe valikud…
+	First Color Readout	Esimene värvilugem
+	Second Color Readout	Teine värvilugem
+	Actual Color	Tegelik värv
+	Grayscale Slider	Halltoonide liugur
+	Web Color	Veebivärv
+	HSB Color	HSB-värv
+	Total Ink	Kogutindimaht
+	Opacity Mask	Läbipaistvusmask
+	Document Size	Dokumendi suurus
+	Timing	Ajamõõt
+	Status Information	Oleku teave
+	Saved Multichannel	Salvestatud mitmekanaliline
+	Mouse Coordinates	Hiire koordinaadid
+	Ruler Units	Joonlaua ühikud
+	Hide	Peida
+	Restore last viewed comp	Taasta viimati vaadatud kompositsioon
+	Select All Layers	Vali kõik kihid
+	Keep proportions	Säilita proportsioonid
+	Interpolation	Interpolatsioon
+	Caption	Pealkiri
+	Caption Credits	Pealkirja autorid
+	Keywords	Märksõnad
+	Copyright Info URL	Autoriõiguse teabe URL
+	Copyright Status	Autoriõiguse olek
+	Copyrighted	Autoriõigusega kaitstud
+	Public Domain	Avalik omand
+	Unknown	Tundmatu
+	Credit	Autorid
+	Transmission Reference	Edastuse viide
+	Urgency	Kiireloomulisus
+	High	Kõrge
+	Low	Madal
+	Category	Kategooria
+	Supplemental Categories	Lisakategooriad
+	Object Name / Title	Objekti nimi / pealkiri
+	Date Created	Loomiskuupäev
+	City	Linn
+	Province / State	Maakond / osariik
+	Country	Riik
+	Byline	Autoririin
+	Byline Title	Autori ametinimetus
+	Phone	Telefon
+	Email	E-post
+	URLs	URL-id
+	Last Modified	Viimati muudetud
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Kaamera mudel
+	Camera Make	Kaamera tootja
+	EXIF Version	EXIF-i versioon
+	Exposure Program	Särituse programm
+	Aperture	Ava
+	Shutter Speed	Säriaeg
+	Metering Mode	Mõõtmisrežiim
+	Light Source	Valgusallikas
+	Flash	Välk
+	Lens Info	Objektiivi teave
+	ISO Speed	ISO kiirus
+	Subject Distance	Kaugus objektini
+	DateTime Original	Algne kuupäev ja kellaaeg
+	Create Date	Loomise kuupäev
+	Modify Date	Muutmise kuupäev
+	Raw Data	Toorandmed
+	Import…	Impordi…
+	PDF Presentation…	PDF-esitlus…
+	Create Multiple Picture Packages	Loo mitu pildipaketti
+	Picture Package…	Pildipakett…
+	Web Photo Gallery…	Veebifotogalerii…
+	Choose…	Vali…
+	Select Folder…	Vali kaust…
+	Override Action "Save" Commands	Kirjuta toimingu „Salvesta“ käsud üle
+	Compatibility	Ühilduvus
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Kaasa ICC-profil
+	Error File	Vigatõrje fail
+	Stop For Errors	Peata vigade korral
+	Log Errors To File	Logi vead faili
+	Errors	Vead
+	Settings	Sätted
+	Settings:	Sätted:
+	Working Space	Tööruum
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Hall:
+	Spot:	Lisavärv:
+	Advanced Controls	Täpsemad juhtseadised
+	Desaturate Monitor Colors By	Desakrüšeeri monitori värve võrra
+	Blend RGB Colors Using Gamma 1.0	Sega RGB-värve gamma 1.0 abil
+	Profile Mismatches: Ask When Opening	Profiilide mittevastavus: küsi avamisel
+	Ask When Pasting	Küsi kleepimisel
+	Missing Profiles: Ask When Opening	Puuduvad profiilid: küsi avamisel
+	Embed profiles	Manusta profiilid
+	Ask Before Saving Saved Embedded	Küsi enne manustatud profiiliga salvestamist
+	Coerce to sRGB	Sunni sRGB-vormingusse
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Graafika ja veeb
+	Minimalistic	Minimalistlik
+	Expand All Groups	Laienda kõik rühmad
+	Photo (2 × 3 in)	Foto (2 × 3 tolli)
+	Photo (4 × 6 in)	Foto (4 × 6 tolli)
+	Photo (5 × 7 in)	Foto (5 × 7 tolli)
+	Photo (8 × 10 in)	Foto (8 × 10 tolli)
+	Recent Items	Hiljutised üksused
+	Delete Preset…	Kustuta eelhäälestus…
+	Preset Name:	Eelhäälestuse nimi:
+	Width and Height	Laius ja kõrgus
+	Color Profile	Värviprofiil
+	Units	Ühikud
+	Create new count group	Loo uus loendusrühm
+	Adjustment Layer	Korrigeerimiskiht
+	Drag to move the layer	Lohistage kihi liigutamiseks
+	Go to Layer	Vali kiht
+	After (X)	Pärast (X)
+	Current	Praegune
+	Reference point location	Võrdluspunkti asukoht
+	Toggle reference point	Lülita võrdluspunkti nähtavust
+	Add Pins	Lisa nööpnõelad
+	Delete Pins	Kustuta nööpnõelad
+	Rotate Auto	Automaatne pööramine
+	Rotate Fixed	Fikseeritud pööramine
+	Select Plane	Vali tasand
+	Measure	Mõõda
+	Heal	Paranda
+	Heal Off	Parandamine väljas
+	Heal On	Parandamine sees
+	Heal Auto	Automaatne parandamine
+	Blend	Segamine
+	Brush Size	Pintsli suurus
+	Heal Color	Paranduse värv
+	Result	Tulemus
+	Duplicate	Duplikeeri
+	Fast	Kiire
+	Accurate	Täpne
+	Add to	Lisa valikule
+	Subtract from	Lahuta valikust
+	Intersect with	Lõigu valikuga
+	Capture Comp	Salvesta kompositsioon
+	No Layer Comps	Kompositsioonid puuduvad
+	Adobe PDF Presets…	Adobe PDF eelseadistused…
+	3D…	3D…
+	Technology Previews…	Tehnoloogia eelvaated…
+	Add a mask  (from the selection; ⌥ inverts)	Lisa mask (valikust; ⌥ pöörab ümber)
+	Add to selection  (⇧)	Lisa valikule (⇧)
+	Airbrush: keeps painting while the pointer rests.	Õhupüstol: jätkab maalimist, kui kursor seisab paigal.
+	Click the first point or press ↵ to close · Esc cancels	Klõpsake esimest punkti või vajutage ↵ sulgemiseks · Esc tühistab
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Klõpsake punkti lisamiseks · lohistage välja, ⌘/Ctrl-klõpsake või vajutage Delete eemaldamiseks
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Klõpsake rakendamiseks, ⌥-klõpsake eirajate tühistamiseks, topeltklõpsake stiilivalikute jaoks
+	Click to zoom in  ·  ⌥-click to zoom out	Suurendamiseks klõpsake · Vähendamiseks ⌥-klõpsake
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Klõps: nurk · Lohistamine: sile · Klõps esimesel punktil: sulge · ↩ lõpeta · Esc tühista
+	Commit Perspective Warp (↩)	Kinnita perspektiivi moonutus (↩)
+	Commit Puppet Warp (↩)	Kinnita nuku moonutus (↩)
+	Commit any current edits (⌘↩)	Kinnita praegused muudatused (⌘↩)
+	Commit current crop operation  (↵)	Kinnita praegune kärpimistöö (↵)
+	Commit transform (↩)	Kinnita teisendus (↩)
+	Commit warp (↩)	Kinnita moonutus (↩)
+	Create a new layer  (⇧⌘N)	Loo uus kiht (⇧⌘N)
+	Custom pattern	Kohandatud muster
+	General Brushes	Üldised pintslid
+	Grid  (⌘')	Ruudustik (⌘')
+	Intersect with selection  (⇧⌥)	Lõigu valikuga (⇧⌥)
+	New document…     ⌘N	Uus dokument… ⌘N
+	Open…     ⌘O	Ava… ⌘O
+	Rulers  (⌘R)	Joonlauad (⌘R)
+	Search commands (⌘K)	Otsi käske (⌘K)
+	Show Guides  (⌘;)	Kuva juhikud (⌘;)
+	Subtract from selection  (⌥)	Lahuta valikust (⌥)
+	Uses the foreground and background colors.	Kasutab esi- ja taustavärvi.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigeeri ↵ käivita esc sulge
+	Adds grain to the soft edges of the brush tip.	Lisab pintsliotsa pehmetele äärtele teralisust.
+	Keeps the current texture when switching presets.	Säilitab eelseadistuste vahetamisel praeguse tekstuuri.
+	Watercolour look: lighter interior, darker rims.	Akvarelli välimus: heledam sisu, tumedamad ääred.
+	Collapse group  (⌥-click: all groups)	Ahenda rühm (⌥-klõps: kõik rühmad)
+	Expand group  (⌥-click: all groups)	Laienda rühma (⌥-klõps: kõik rühmad)
+	Hide the layer's effects  (⌥-click: all layers)	Peida kihi efektid (⌥-klõps: kõik kihid)
+	Show the layer's effects  (⌥-click: all layers)	Kuva kihi efektid (⌥-klõps: kõik kihid)
+cameraRaw	Blacks	Mustad toonid
+cameraRaw	Masking	Maskeerimine
+cameraRaw	Luminance	Heledus
+cameraRaw	Color	Värv
+cameraRaw	Vibrance	Elavus
+cameraRaw	Color Grading	Värvigradatsioon
+cameraRaw	Global	Globaalne
+cameraRaw	Hue	Värvitoon
+cameraRaw	Luminance Detail	Heleduse detailid
+cameraRaw	Color Detail	Värvi detailid
+cameraRaw	Roughness	Karedus
+cameraRaw	Whites	Valged toonid
+	Content-Aware Move Tool	Sisupõhise liigutamise tööriist
+layerLabel	No Color	Värv puudub
+	Preferences…	Eelistused…
+	Actual Pixels	Tegelikud pikslid
+	Clipping Mask	Lõikemask
+	Tool Options	Tööriista valikud
+	Color Picker	Värvivalija
+	Color Swatches	Värvinäidised
+	Linear Dodge	Lineaarne heledamaks muutmine
+	Preview Image	Pildi eelvaade
+	Save As	Salvesta nimega
+	Remove All	Eemalda kõik
+	Unlock	Vabasta lukustus
+	Enable	Luba
+	Disable	Keela
+	On	Sees
+	Clear Selection	Tühista valik
+	Invert Selection	Pööra valik ümber
+	Select Inverse	Vali vastupidine
+	Contract	Kitsenda
+	Sample Size	Valimi suurus
+	Strength	Tugevus
+	Gamma	Gamma
+	Input	Sisend
+	Input Levels	Sisendtase
+	Output Levels	Väljundtase
+	Layer Styles	Kihi stiilid
+	Blending Mode	Segamisrežiim
+	Fill Color	Täitevärv
+	Stroke Color	Äärejoone värv
+	Stroke Width	Äärejoone laius
+	Shadow	Varju
+	Adjustment Layers	Korrigeerimiskihid
+	Text Layer	Tekstikiht
+	Documents	Dokumendid
+	File Name	Failinimi
+	File Format	Failivorming
+	Compression	Tihendus
+	Artboards	Joonestusalused
+	Snap to Grid	Joonda ruudustikuga
+	Full Screen	Täisekraan
+	Fullscreen	Täisekraan
+	Workspaces	Töötsoonid
+	Show All	Kuva kõik
+	Hidden	Peidetud
+	Duplicate Layer	Dubleeri kiht
+	Ungroup	Katkesta rühm
+	Lock Transparent Pixels	Lukusta läbipaistvad pikslid
+	Lock Image Pixels	Lukusta pildi pikslid
+	Lock Position	Lukusta asukoht
+	Lock All	Lukusta kõik
+	Show Rulers	Kuva joonlauad
+	Guide Layout…	Juhikute paigutus…
+	Page Setup…	Lehekülje häälestus…
+	Reset Preferences	Lähtesta eelistused
+	Documentation	Dokumentatsioon
+	Check for Updates	Kontrolli värskendusi
+	Loading…	Laadimine…
+	Processing…	Töötlemine…
+	Saving…	Salvestamine…
+	Exporting…	Eksporditakse…
+	Please wait…	Palun oodake…
+	No selection	Valik puudub
+	No layers	Kihte pole
+	No recent files	Hiljutisi faile pole
+	Unsupported file format	Toetamata failivorming
+	Failed to open file	Faili avamine ebaõnnestus
+	Failed to save file	Faili salvestamine ebaõnnestus
+	Operation canceled	Toiming tühistatud
+	Changes have not been saved.	Muudatusi ei ole salvestatud.
+	Are you sure?	Kas olete kindel?
+	Discard Changes	Loobu muudatustest
+	Recent Files	Hiljutised failid
+	Open File	Ava fail
+	Save File	Salvesta fail
+	Save Changes	Salvesta muudatused
+	Rendering…	Renderdamine…
+	Importing…	Importimine…
+	Ready	Valmis
+	Failed	Ebaõnnestus
+	Warning	Hoiatus
+	Information	Teave
+	Retry	Proovi uuesti
+	Continue	Jätka
+	Skip	Jäta vahele
+	Resume	Jätka
+	Reset All	Lähtesta kõik
+	Defaults	Vaikeväärtused
+	Apply to All	Rakenda kõigile
+	Confirm	Kinnita
+	Finish	Lõpeta
+	Back	Tagasi
+	Next	Edasi
+	Previous	Eelmine
+	More	Rohkem
+	Less	Vähem
+	Manual	Käsitsi
+	Disabled	Keelatud
+	Locked	Lukustatud
+	Unlocked	Lukust lahti
+	Delete…	Kustuta…
+	Create…	Loo…
+	Edit…	Muuda…
+	Change…	Muuda…
+	Transformation	Teisendus
+	Scaling	Mõõtkava muutmine
+	Canvas Size	Lõuendi suurus
+	Percentage	Protsent
+	Degrees	Kraadid
+	Middle	Keskel
+	Diameter	Läbimõõt
+	Intensity	Intensiivsus
+	Sensitivity	Tundlikkus
+	Softness	Pehmedus
+	Feather Radius	Hajususe raadius
+	Library	Teek
+	Layer Properties	Kihi omadused
+	Groups	Rühmad
+	Masks	Maskid
+	Add Mask	Lisa mask
+	Delete Mask	Kustuta mask
+	Invert Mask	Pööra mask ümber
+	Enable Mask	Luba mask
+	Disable Mask	Keela mask
+	Apply Mask	Rakenda mask
+	Import Settings	Impordi sätted
+	Export Settings	Ekspordi sätted
+	Shortcut	Kiirklahv
+	Shortcuts	Kiirklahvid
+	Keyboard	Klaviatuur
+	Mouse	Hiir
+	Tablet	Tahvelarvuti
+	Display	Ekraan
+	Panel	Paneel
+	Hide Grid	Peida ruudustik
+	Fit to Window	Sobita aknasse
+	Live Preview	Reaalajas eelvaade
+	Before	Enne
+	After	Pärast
+	Compare	Võrdle
+	File Size	Faili suurus
+	Filename	Failinimi
+	Folder	Kaust
+	Open Folder	Ava kaust
+	Choose Folder	Vali kaust
+	Browse	Sirvi
+	Find	Otsi
+	Replace	Asenda
+	Date	Kuupäev
+	Learn More	Lisateave
+	Report a Bug	Teata veast
+	Updates	Värskendused
+	Update	Värskenda
+	Restart Required	Vajalik on taaskäivitamine
+	Restart	Taaskäivita
+	Quit	Välju
+	Quit PhotoSplice	Välju PhotoSplice'ist
+	Close Window	Sulge aken
+	New Window	Uus aken
+	Open Image	Ava pilt
+	Save Image	Salvesta pilt
+	Export Image	Ekspordi pilt
+	Import Image	Impordi pilt
+	Export As	Ekspordi nagu
+	Export to	Ekspordi sihtaadressile
+	Export Options	Ekspordi valikud
+	Import Options	Importimise valikud
+	No Selection	Valik puudub
+	No Document	Dokument puudub
+	No Image	Pilti pole
+	No Layers	Kihte pole
+	No Results	Tulemusi pole
+	No Results Found	Tulemusi ei leitud
+	Nothing to Undo	Midagi pole tagasi võtta
+	Nothing to Redo	Midagi pole uuesti teha
+	Changes Saved	Muudatused salvestatud
+	Unsaved Changes	Salvestamata muudatused
+	Save before closing?	Salvestada enne sulgemist?
+	Are you sure you want to quit?	Kas olete kindel, et soovite väljuda?
+	The file could not be opened.	Faili avamine ebaõnnestus.
+	The file could not be saved.	Faili salvestamine ebaõnnestus.
+	Unsupported format	Toetamata vorming
+	Out of memory	Mälu sai otsa
+	Permission denied	Juurdepääs keelatud
+	File not found	Faili ei leitud
+	Operation failed	Toiming ebaõnnestus
+	Operation completed	Toiming on lõpetatud
+	Operation cancelled	Toiming tühistati
+	Sharpen Amount	Teravustamise tugevus
+	Sharpen Radius	Teravustamise raadius
+	Sharpen Detail	Teravustamise detailid
+	Sharpen Masking	Teravustamise mask
+	Noise Luminance	Heleduse müra
+	Noise Luminance Detail	Heleduse müra detailid
+	Noise Color	Värvimüra
+	Noise Color Detail	Värvimüra detailid
+	Grain Amount	Teralisuse tugevus
+	Grain Size	Terakeste suurus
+	Grain Roughness	Teralisuse karedus
+	Vignette Roundness	Vigneti ümarus
+	Vignette Feather	Vigneti hajutatus
+	Vignette Highlights	Vigneti esiletõstud
+	Vignette Style	Vigneti stiil
+	Planes	Tasandid
+	Plane	Tasand
+	Shadow Amount	Varjude tugevus
+	Shadow Tone	Varjude toon
+	Shadow Radius	Varjude raadius
+	Highlight Amount	Esiletõstude tugevus
+	Highlight Tone	Esiletõstude toon
+	Highlight Radius	Esiletõstude raadius
+	Midtone	Keskmine toon
+	Black Clip	Musta kärpimine
+	White Clip	Valge kärpimine
+	Fuzziness	Hajuvus
+	Source Layer	Lähtekiht
+	Neutralize	Neutraliseeri
+	Use Selection In Source	Kasuta valikut lähteallikas
+	Use Selection In Target	Kasuta valikut sihtmärgis
+	Flame Type	Leegi tüüp
+	Randomize Length	Juhuslik pikkus
+	Interval	Intervall
+	Adjust Interval For Loops	Kohanda intervalli tsüklite jaoks
+	Use Custom Color	Kasuta kohandatud värvi
+	Flame Lines	Leegijooned
+	Flame Bottom Alignment	Leegi alumine joondus
+	Flame Style	Leegi stiil
+	Flame Shape	Leegi kuju
+	Randomize Shapes	Juhuslikud kujundid
+	Frame	Raam
+	Arrangement	Paigutus
+	Thickness	Paksus
+	Vine Color	Väändtaime värv
+	Flower Color	Lillede värv
+	Leaf Color	Lehtede värv
+	Base Tree Type	Põhipuu tüüp
+	Light Direction	Valguse suund
+	Leaves Amount	Lehtede kogus
+	Leaves Size	Lehtede suurus
+	Branches Height	Okste kõrgus
+	Branches Thickness	Okste paksus
+	Default Leaves	Vaikelehed
+	Leaves Color	Lehtede värv
+	Custom Branch Color	Kohandatud okste värv
+	Branches Color	Okste värv
+	Flat Shading	Lamevarjutus
+	Date and Time	Kuupäev ja kellaaeg
+	Scale Units	Mõõtkava ühikud
+	Scale Factor	Skaleerimistegur
+	Area	Pindala
+	Perimeter	Ümbermõõt
+	Circularity	Ringikujulisus
+	Gray Value (Minimum)	Hallväärtus (minimaalne)
+	Gray Value (Maximum)	Hallväärtus (maksimaalne)
+	Gray Value (Mean)	Hallväärtus (keskmine)
+	Gray Value (Median)	Hallväärtus (mediaan)
+	Integrated Density	Integreeritud tihedus
+	Length	Pikkus
+	In Black	Sisendmust
+	In White	Sisendvalge
+	Out Black	Väljundmust
+	Out White	Väljundvalge
+	Tint Color	Toonivärv
+	Stops	Üleminekupunktid
+	Center X	Keskpunkt X
+	Center Y	Keskpunkt Y
+	Cell Size	Lahtri suurus
+	Generators	Generaatorid
+	Wavelength Min	Lainepikkus min
+	Wavelength Max	Lainepikkus max
+	Amplitude Min	Amplituud min
+	Amplitude Max	Amplituud max
+	Undefined Areas	Määratlemata alad
+	Preserve	Säilita
+	Max Radius	Maksimaalne raadius
+	Depth Mode	Sügavusrežiim
+	Solid Front Faces	Täiskujul esiküljed
+	Mask Incomplete Blocks	Maskeeri mittetäielikud plokid
+	Stylization	Stiliseerimine
+	Cleanliness	Puhtus
+	Bristle Detail	Harjaste detailid
+	Lighting	Valgustus
+	Shine	Läige
+	Max Offset	Maksimaalne nihe
+	Map Document	Kaardidokument
+	Map Path	Kaardi tee
+	Map Layer	Kaardikiht
+	Ridges	Harjad
+	Light Type	Valguse tüüp
+	Light X	Valgus X
+	Light Y	Valgus Y
+	Light Z	Valgus Z
+	Target X	Sihtmärk X
+	Target Y	Sihtmärk Y
+	Hotspot	Aktiivne ala
+	Elevation	Kõrgus
+	Ambient	Ümbritsev valgus
+	Warmth	Soojus
+	Gloss	Läige
+	Metallic	Metallik
+	Ambience	Ümbritsev keskkond
+	White Is High	Valge on kõrge
+	Reduce Color Noise	Vähenda värvimüra
+	Sharpen Details	Teravusta detaile
+	Remove Jpeg Artifact	Eemalda JPEG-artefaktid
+	Focal Distance	Fookuskaugus
+	Focus	Fookus
+	Transition	Üleminek
+	Radius X	Raadius X
+	Radius Y	Raadius Y
+	Pins	Nõelad
+	Blur Angle	Hajutusnurk
+	Speed	Kiirus
+	Taper	Koonusjas ots
+	Start X	Algus X
+	Start Y	Algus Y
+	End X	Lõpp X
+	End Y	Lõpp Y
+	Kernel	Tuum
+	Input Mode	Sisendrežiim
+	Row Order	Ridade järjestus
+	Eliminate	Kõrvalda
+	Create By	Loo
+	List	Loend
+	Pencil Width	Pliiatsi laius
+	Stroke Pressure	Tõmbe surve
+	Paper Brightness	Paberi heledus
+	Number Of Levels	Tasemete arv
+	Edge Simplicity	Servade lihtsus
+	Edge Fidelity	Servade täpsus
+	Brush Detail	Pintsli detailid
+	Highlight Area	Esiletõstetud ala
+	Glow Size	Kuma suurus
+	Glow Brightness	Kuma heledus
+	Brush Type	Pintsli tüüp
+	Stroke Size	Tõmbe suurus
+	Stroke Detail	Tõmbe detailid
+	Highlight Strength	Esiletõstude tugevus
+	Smoothness	Siledus
+	Edge Thickness	Serva paksus
+	Edge Intensity	Serva tugevus
+	Posterization	Posterisatsioon
+	Stroke Length	Tõmbe pikkus
+	Relief	Reljeef
+	Definition	Definitsioon
+	Texture Coverage	Tekstuuri katvus
+	Shadow Intensity	Varjude tugevus
+	Edge Width	Serva laius
+	Edge Brightness	Serva heledus
+	Direction Balance	Suuna tasakaal
+	Black Intensity	Musta tugevus
+	White Intensity	Valge tugevus
+	Dark Intensity	Tumeda tugevus
+	Custom Pixel Aspect Ratio	Kohandatud pikslisuhe
+	32-bit Preview Options	32-bitise eelvaate valikud
+	New Guide	Uus abijoon
+	Join the ArtCraft Discord	Liitu ArtCrafti Discordiga
+	Report an Issue	Teata probleemist
+	Load Files into Stack	Laadi failid virna
+	Statistics	Statistika
+	Duplicate Layers	Duplikeeri kihid
+	Edit Toolbar	Muuda tööriistariba
+	Import Brushes	Impordi pintslid
+	Load 3D LUT	Laadi 3D LUT
+	New document	Uus dokument
+	Press keys	Vajuta klahve
+	Rename Group	Nimeta rühm ümber
+	Rename Tool Preset	Nimeta tööriista eelseadistus ümber
+	Search commands, tools and panels	Otsi käske, tööriistu ja paneele
+	Slice Options	Lõigu valikud
+	Rename Brush	Nimeta pintsel ümber
+	Opening	Avamine
+	Reading	Lugemine
+	Working	Töötamine
+	Accented Edges	Rõhutatud servad
+	Angled Strokes	Nurga all tõmbed
+	Anisotropic	Anisotroopne
+	Around Center	Ümber keskpunkti
+	Artistic	Kunstiline
+	Bamboo	Bambus
+	Bas Relief	Madalreljeef
+	Berries	Marjad
+	Blast	Plahvatus
+	Bleach Bypass	Bleach Bypass
+	Blocks	Plokid
+	Brick	Telliskivi
+	Brush Strokes	Pintslitõmbed
+	Burlap	Džuut
+	Candle Light	Küünlavalgus
+	Circle	Ring
+	Clumped	Pundunud
+	Coarse Dots	Jämedad punktid
+	Colored Pencil	Värvipliiats
+	Contrasty	Kontrastne
+	Cool	Jahe
+	Craquelure	Craquelure
+	Cross	Rist
+	Cross Process	Risttöötlus
+	Crosshatch	Ristviirutus
+	Cutout	Väljalõige
+	Daisies	Karikakrad
+	Dark Rough	Tume kare
+	Dark Strokes	Tumedad tõmbed
+	Darken Only	Ainult tumenev
+	Day For Night	Päev ööks
+	Deep Blue	Sügav sinine
+	Deep Emerald	Sügav smaragd
+	Deep Red	Sügav punane
+	Deep Yellow	Sügav kollane
+	Dot	Punkt
+	Double Line	Kahekordne joon
+	Draft	Mustand
+	Dry Brush	Kuiv pintsel
+	Duplication	Duplikeerimine
+	Edge Extension	Serva laiendus
+	Edge Only	Ainult servad
+	Enlarged	Suurendatud
+	Even Fields	Paarisväljad
+	Faded Film	Pleekinud film
+	Film Grain	Filmiteralisus
+	Fine	Peen
+	Fine Dots	Peened punktid
+	Flat	Lame
+	Fresco	Fresco
+	From Left	Vasakult
+	From Right	Paremalt
+	Frosted	Matistatud
+	Generic	Üldine
+	Glass	Klaas
+	Glowing Edges	Hõõguvad servad
+	Grainy Dots	Teralised punktid
+	Hearts	Südamikud
+	Heptagon	Seitsmenurk
+	Hexagon	Kuusnurk
+	Horizontal Only	Ainult horisontaalselt
+	Infinite	Lõpmatu
+	Ink Outlines	Tindi kontuurid
+	Ivy	Luuderohi
+	Left Diagonal	Vasak diagonaal
+	Level Based	Tasemepõhine
+	Light Rough	Hele kare
+	Lighten Only	Ainult heledamaks
+	Long Lines	Pikad jooned
+	Long Strokes	Pikad tõmbed
+	Lower	Alumine
+	Medium Dots	Keskmised punktid
+	Medium Lines	Keskmised jooned
+	Medium Strokes	Keskmised tõmbed
+	Mono Contrast	Monokroomne kontrast
+	Mosaic Tiles	Mosiikplaadid
+	Multiple Flames Along Path	Mitu leeki piki teed
+	Multiple Flames One Direction	Mitu leeki ühes suunas
+	Multiple Flames Path Directions	Mitu leeki tee suundades
+	Multiple Flames Various Length	Mitu erineva pikkusega leeki
+	Octagon	Kaheksanurk
+	Odd Fields	Paarisarvulised väljad
+	One Flame Along Path	Üks leek piki teed
+	Out From Center	Keskpunktist väljapoole
+	Oval	Ovaal
+	Overlay Edge	Kattuvad servad
+	Palette Knife	Paletilabidas
+	Parallel	Paralleelne
+	Patchwork	Lapitehnik
+	Pentagon	Viisnurk
+	Point	Punkt
+	Pointed	Terav
+	Pond Ripples	Tiigi virvendus
+	Pyramids	Püramiidid
+	Random	Juhuslik
+	Right Diagonal	Parem diagonaal
+	Rope	Köis
+	Roses	Roosid
+	Sandstone	Liivakivi
+	Scallops	Kammkarbid
+	Sepia	Seepia
+	Short Lines	Lühikesed jooned
+	Short Strokes	Lühikesed tõmbed
+	Simple	Lihtne
+	Light Intensity	Valgustugevus
+	Spray Radius	Pihustusraadius
+	Stroke Direction	Tõmbe suund
+	Graininess	Teralisus
+	Glow Amount	Hõõguse kogus
+	Clear Amount	Puhas ala
+	Distortion	Moonutus
+	Ripple Size	Virvenduse suurus
+	Ripple Magnitude	Virvenduse tugevus
+	Charcoal Area	Söeala
+	Chalk Area	Kriidiala
+	Charcoal Thickness	Söe paksus
+	Light Dark Balance	Heleda-tumeda tasakaal
+	Foreground Level	Esiala tase
+	Background Level	Tausta tase
+	Pattern Type	Mustritüüp
+	Image Balance	Pildi tasakaal
+	Darkness	Pimedus
+	Fiber Length	Kiu pikkus
+	Crack Spacing	Pragude vahekaugus
+	Crack Depth	Pragude sügavus
+	Crack Brightness	Pragude heledus
+	Grain Type	Teratüüp
+	Tile Size	Plaadi suurus
+	Grout Width	Vuugi laius
+	Lighten Grout	Heledam vuuk
+	Square Size	Ruudu suurus
+	Border Thickness	Ääre paksus
+	Correct Distortion	Paranda moonutus
+	Correct Vignette	Paranda vinjett
+	Correct C A	Paranda kromaatiline aberratsioon
+	Auto Scale	Automaatne skaala
+	Red Cyan	Punane-tsüaan
+	Blue Yellow	Sinine-kollane
+	Vignette Amount	Vinjeti kogus
+	Vignette Midpoint	Vinjeti keskpunkt
+	Constraints	Piirangud
+	Curve Highlights	Kõverate heledad alad
+	Curve Lights	Kõverate heledad toonid
+	Curve Darks	Kõverate tumedad toonid
+	Curve Shadows	Kõverate varjud
+	Curve Splits	Kõverate jaotused
+	Point Curve	Punktkõver
+	Point Curve Red	Punktkõver (punane)
+	Point Curve Green	Punktkõver (roheline)
+	Point Curve Blue	Punktkõver (sinine)
+	Hsl Hue	HSL toon
+	Hsl Sat	HSL küllastus
+	Hsl Lum	HSL heledus
+	Grade Shadows	Varjude liigitamine
+	Grade Midtones	Keskmiste toonide liigitamine
+	Grade Highlights	Heledate alade liigitamine
+	Grade Global	Üldine liigitamine
+	Grade Blending	Liigitamise segamine
+	Grade Balance	Liigitamise tasakaal
+	Sine	Sinusoid
+	Sketch	Visand
+	Snowflakes	Lumehelbed
+	Sparkle	Sädelus
+	Spatter	Pritsmed
+	Speckle	Tähniline
+	Spin	Pöörlemine
+	Sprinkles	Puistatud puru
+	Squareness	Ruudulisus
+	Stagger	Nihe
+	Stained Glass	Vitraaž
+	Star	Täht
+	Stars	Tähed
+	Stippled	Torkeline
+	Stretch	Venitus
+	Teal Orange	Sinakasroheline ja oranž
+	Tiny Lens	Väike lääts
+	To Center	Keskpunkti poole
+	Unaltered	Muutmata
+	Underpainting	Alusmaaling
+	Underwater	Veealune
+	Upper	Ülemine
+	Vertical Only	Ainult vertikaalselt
+	Vine With Flowers	Õisikuga vääntaim
+	Vine With Leaves	Lehtedega vääntaim
+	Violent	Vägivaldne
+	Warm	Soe
+	Watercolor	Akvarell
+	Waves	Lained
+	Wide Blurry	Lai ja udune
+	Wide Sharp	Lai ja terav
+	Wrap	Mähis
+	Zigzag	Siksak
+	Wetness	Märgus
+	AI Integrations	AI integratsioonid
+	Add Noise	Lisa müra
+	Apply Data Set	Rakenda andmekogum
+	Apply Image	Rakenda pilt
+	Arbitrary	Meelevaldne
+	Artboard from Group	Kunsttahvel rühmast
+	Artboard from Layers	Kunsttahvel kihtidest
+	Artboards to Files	Kunsttahvlid failideks
+	Artboards to PDF	Kunsttahvlid PDF-iks
+	Assign Profile	Määra profiil
+	At	Asukohas
+	Auto-Align Layers	Joonda kihid automaatselt
+	Auto-Blend Layers	Ühenda kihid automaatselt
+	Batch	Pakett töötlus
+	Border	Äärise ruut
+	Box Blur	Kastuseblur
+	Calculations	Arvutused
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw filter
+	Channel1	Kanal 1
+	Channel2	Kanal 2
+	Channel3	Kanal 3
+	Channel4	Kanal 4
+	Clone	Klooni
+	Color Decontaminate	Värvi dekontamineerimine
+	Color Halftone	Värviline rasterpunkt
+	Color Lookup Tables	Värviotsingu tabelid
+	Color Settings	Värvisätted
+	Color Table	Värvitabel
+	Conditional Mode Change	Tingimuslik režiimimuutus
+	Content-Aware Fill	Sisupõhine täide
+	Convert to Linked	Teisenda lingitud objektiks
+	Convert to Profile	Teisenda profiiliks
+	Crystallize	Kristalliseeri
+	Data	Andmed
+	Data Sets as Files	Andmekogumid failidena
+	De-Interlace	Deinterlatsi
+	Define Brush Preset	Määra pintsli eelseadistus
+	Define Custom Shape	Määra kohandatud kuju
+	Define Pattern	Määra muster
+	Defringe	Eemalda servavärv
+	Diffuse	Hajuta
+	Diffuse Glow	Hajus kuma
+	Displace	Nihesta
+	Do you want to save you made to “{name}” before quitting?	Kas soovite faili „{name}“ tehtud muudatused enne väljumist salvestada?
+	Dust & Scratches	Tolmu ja kriimustuste eemaldamine
+	Export Contents	Ekspordi sisu
+	Export Preferences	Ekspordi eelistused
+	Export/Import Presets	Ekspordi/impordi eelseadistused
+	Extrude	Ekstrudeeri
+	Fibers	Kiud
+	Field Blur	Välja hägu
+	File Info	Faili teave
+	Filter Gallery	Filtrite galerii
+	Find and Replace Text	Otsi ja asenda tekst
+	Fit Image	Sobita pilt
+	Flame	Leek
+	Focus Area	Teravustamisala
+	Gaussian Blur	Gaussi hägu
+	Global Light	Üldine valgus
+	Group from Layers	Rühm kihtidest
+	HDR Toning	HDR-i toonimine
+	High Pass	Kõrgpääsfilter
+	Highlight	Helendatud ala
+	Image Processor	Pildiprotsessor
+	Install Plug-in	Installi plugin
+	Interpret Footage	Tõlgenda materjali
+	Iris Blur	Iirise hägu
+	Jag	Sakiline
+	Label	Silt
+	Layer Comps to Files	Kihtide kompositsioonid failideks
+	Layer Content Options	Kihi sisu valikud
+	Layer From Background	Kiht taustast
+	Layer from Background	Kiht taustast
+	Layers to Files	Kihid failideks
+	Legacy	Pärand
+	Lens Blur	Objektiivihägu
+	Lens Correction	Objektiivi korrektsioon
+	Lens Flare	Objektiivi helk
+	Lighting Effects	Valgusefektid
+	Liquify	Vedeldamine
+	Lock Layers	Lukusta kihid
+	Lum	Lum
+	Match Color	Ühtlusta värv
+	Merge to HDR Pro	Ühenda HDR Pro-ks
+	Mezzotint	Mezzotüüp
+	Mosaic	Mosaiik
+	Motion Blur	Liikumishägu
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Failide lohistamine otse on Waylandis veel toetamata. Kasutage käsku Fail › Ava või käivitage PhotoSplice XWaylandis keskkonnamuutujaga `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Neoonkuma
+	New Guide Layout	Uus juhikute paigutus
+	New Video Layer from File	Uus videokiht failist
+	Ocean Ripple	Ookeani virvendus
+	Oil Paint	Õlivärv
+	Open As	Ava kui
+	Package	Koosta pakett
+	Paint Daubs	Värvitõmbed
+	Path Blur	Teehägu
+	Paths to Illustrator	Teed Illustratorisse
+	Photomerge	Fotode ühendamine
+	Picture Frame	Pildiraam
+	Pinch	Pigista
+	Place Embedded	Sisesta manustatud
+	Place Linked	Sisesta lingitud
+	Place Scale Marker	Sisesta skaalamarker
+	Plastic Wrap	Plastkile
+	Pointillize	Punktikiri
+	Polar Coordinates	Polaarkoordinaadid
+	Polar To Rectangular	Polaarkoordinaadid ristkoordinaatideks
+	Poster Edges	Postri servad
+	Preset Manager	Eelseadete haldur
+	Profile	Profiil
+	Radial Blur	Radiaalhägu
+	Raw Defaults	Raw-vaikeseaded
+	Rectangular To Polar	Ristkoordinaadid polaarkoordinaatideks
+	Reduce Noise	Vähenda müra
+	Relink to File	Lingasta fail uuesti
+	Render Video	Renderda video
+	Replace Color	Asenda värv
+	Replace Contents	Asenda sisu
+	Replace Footage	Asenda videoklipp
+	Resolve Missing Fonts	Lahenda puuduvad fondid
+	Ripple	Lainetus
+	Rough Pastels	Karedad pastellid
+	Sat	Küllus
+	Save a Copy	Salvesta koopia
+	Save for Web (Legacy)	Salvesta veebi jaoks (pärand)
+	Scale Effects	Skaleeri efektid
+	Script Events Manager	Skriptisündmuste haldur
+	Search menus	Otsi menüüdest
+	Seed	Seeme
+	Select and Mask	Vali ja maskeeri
+	Set Measurement Scale	Määra mõõtkava
+	Shadows/Highlights	Varjud/helendused
+	Shape Blur	Kujundi hägu
+	Shear	Kalle
+	Smart Blur	Nutikas hägu
+	Smart Sharpen	Nutikas teravustamine
+	Smudge Stick	Määrimistikk
+	Solid Color	Ühtlane värv
+	Spherize	Kerajas moonutus
+	Spin Blur	Pöörlemishägu
+	Spot	Täpp
+	Sprayed Strokes	Pihustatud tõmbed
+	Strokes	Tõmbed
+	Sumi-e	Sumi-e
+	Surface Blur	Pinna hägu
+	Texturizer	Tekstuurija
+	Tiles	Plaadid
+	Tilt-Shift	Kallutus-nihe
+	Trace Contour	Jälgi kontuuri
+	Trap	Värviülekate
+	Tree	Puu
+	Trim	Kärbi
+	Turbulent	Turbulentne
+	Twirl	Keeris
+	Unsharp Mask	Teravusmask
+	Use File › Open to open an image.	Kasuta pildi avamiseks käsku Fail › Ava.
+	Vanishing Point	KaoPunkt
+	Variable Data Sets	Muutuvad andmekogumid
+	Video Frames to Layers	Videokaadrid kihtideks
+	WIA Support	WIA tugi
+	Warp Text	Väänle текст
+	Wind	Tuul
+	ZigZag	Siksak
+	Vertical Type Tool	Vertikaalse teksti tööriist
+	About {app}	Teave rakenduse {app} kohta
+	Hide {app}	Peida {app}
+	Quit {app}	Välju rakendusest {app}
+	Services	Teenused
+	Hide Others	Peida teised
+	Lut	LUT
+	Cooling L B B	Jahedam LBB
+	Cooling80	Jahedam 80
+	Cooling82	Jahedam 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Filmifookus
+	Prime105	Fookus 105
+	Prime35	Fookus 35
+	Rgb	RGB
+	Warming L B A	Soojem LBA
+	Warming81	Soojem 81
+	Warming85	Soojem 85
+	Good	Hea
+	Best	Parim
+	Adjustment Properties	Kohanduse omadused
+	Default Foreground and Background Colors	Vaikeesiala- ja taustavärvid
+	Move Layer	Teisalda kiht
+	Rectangular Selection	Ristkülikukujuline valik
+	Reorder Layer	Muuda kihi järjekorda
+	Select Layer	Vali kiht
+	Set Colors	Määra värvid
+	Switch Foreground and Background Colors	Vaheta esiala- ja taustavärvid
+	Target	Sihtmärk
+	Make Work Path…	Loo töökontuur…
+	Create Vector Mask	Loo vektormask
+	Make Selection…	Loo valik…
+	Fill Path…	Täida kontuur…
+	Clipping Path…	Lõikekontuur…
+	Free Transform Path	Vaba kontuuri teisendamine
+	Unite Shapes at Overlap	Ühenda kujundid kattumiskohas
+	Subtract Shapes at Overlap	Lahuta kujundid kattumiskohas
+	Copy Fill	Kopeeri täide
+	Copy Complete Stroke	Kopeeri täielik tõmme
+	Paste Fill	Kleebi täide
+	Paste Complete Stroke	Kleebi täielik tõmme
+	Dark Gray	Tumehall
+	Medium Gray	Keskmine hall
+	Select Custom Color…	Vali kohandatud värv…
+	Color Picker (Custom Canvas Color)	Värvivalija (kohandatud lõuendivärv)
+	Duplicate Channel	Dubleeri kanal
+	Delete Channel	Kustuta kanal
+	Rename Channel…	Nimeta kanal ümber…
+	Merge Spot Channel	Ühenda spot-kanal
+	Convert to Alpha Channel	Teisenda alfakanaliks
+	Exit Quick Mask	Välju kiirmaskist
+	New Channel…	Uus kanal…
+	New Spot Channel…	Uus spot-kanal…
+	Split Channels	Jaga kanalid
+	Merge Channels…	Ühenda kanalid…
+	Color Indicates Masked Areas	Värv tähistab maskeeritud alasid
+	Color Indicates Selected Areas	Värv tähistab valitud alasid
+	✓ Color Indicates Masked Areas	✓ Värv tähistab maskeeritud alasid
+	✓ Color Indicates Selected Areas	✓ Värv tähistab valitud alasid
+	Up	Üles
+	To	Kuni
+	Shallow	Pinnane
+	Deep	Sügav
+	Blend Interior Effects as Group	Segada sisefektid rühmana
+	Blend Clipped Layers as Group	Segada kärbitud kihid rühmana
+	Transparency Shapes Layer	Läbipaistvus kujundab kihti
+	Layer Mask Hides Effects	Kihimask peidab efektid
+	Vector Mask Hides Effects	Vektormask peidab efektid
+	General Blending	Üldine segamine
+	This Layer:	See kiht:
+	Underlying Layer:	Alumise kihi:
+	Nothing to paste: the clipboard holds no image	Midagi kleepida: lõikelaual pole pilti
+	Preferences saved	Eelistused salvestatud
+	Invalid panel layout; restored the default dock	Vigane paneelipaigutus; taastati vaikimisi dokk
+	Preferences were reset: {error}	Eelistused lähtestati: {error}
+	Recovered {name}	Taastatud: {name}
+	Couldn't save preferences: {error}. Retrying…	Eelistuste salvestamine ebaõnnestus: {error}. Proovitakse uuesti…
+	Autosave failed: {error}	Automaatne salvestamine ebaõnnestus: {error}
+	Exported presets to {path}	Eelseaded eksportiti kausta {path}
+	Ran script {name}	Käivitati skript {name}
+	Sent to the printer ({spooler})	Saadeti printerisse ({spooler})
+	Printed to {path}	Prinditi asukohta {path}
+	Exported {path} ({size})	Eksportiti: {path} ({size})
+	Exported {path}	Eksportiti: {path}
+	Added swatch {name}	Lisati värvinäidis {name}
+	Step {step} ({id}) failed: {error}	Samm {step} ({id}) ebaõnnestus: {error}
+	Could not rename the action: {error}	Toimingu ümbernimetamine ebaõnnestus: {error}
+	Action playback failed: {error}	Toimingu esitamine ebaõnnestus: {error}
+	Clone source set at {x}, {y}	Klooni lähteallikas määratud asukohta {x}, {y}
+	Color management: {error}	Värvihaldus: {error}
+	Opened {url}	Avatud: {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Kohandatud kujundit „{name}“ pole: vali see valikuribalt või menüüst Aken › Kujundid
+	Saved a copy as {path}	Koopia salvestati asukohta {path}
+	Exported contents to {path}	Sisu eksportiti asukohta {path}
+	{label} is not available: {reason}	{label} pole saadaval: {reason}
+	Saved {path}; image assets: {n} in {dir}	Salvestatud: {path}; pildivarad: {n} kaustas {dir}
+	{message} (notes: {n}; {warning})	{message} (märkmed: {n}; {warning})
+	Preferences can't be saved	Eelistusi ei saa salvestada
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice proovib uuesti; kuni salvestamine õnnestub, lähevad eelistuste muudatused sulgemisel kaotsi.
+	GPU retry scheduled	GPU korduskatse on planeeritud
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Salvestage oma töö ja taaskäivitage PhotoSplice GPU kiirenduse uuesti proovimiseks. Selle seansi jaoks jääb aktiivseks protsessoriga renderdamine.
+	GPU device was lost; using the CPU renderer.	GPU seade kaotati; kasutatakse protsessorirenderdajat.
+	GPU error; using the CPU renderer.	GPU tõrge; kasutatakse protsessorirenderdajat.
+	Couldn't open {name}: {error}	Objekti {name} avamine ebaõnnestus: {error}
+	Toggle the Brush Settings panel	Lülita pintsli sätete paneeli
+	New Brush Preset	Uus pintsli eelseade
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Lahuta link
+	Link	Lingi
+	layer mask	kihimask
+	vector mask	vektormask
+	Commit transform	Kinnita teisendus
+	Cancel transform	Tühista teisendus
+	Scroll menu up	Keri menüüd üles
+	Scroll menu down	Keri menüüd alla
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	See tekstikiht tuleb enne jätkamist rasterdada. Selle teksti muutmine pole enam võimalik. Kas rasterdada tekst?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	See kujundikiht tuleb enne jätkamist rasterdada. Seda ei saa enam kujundina muuta. Kas rasterdada kujund?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	See nutikas objekt tuleb enne jätkamist rasterdada. Selle sisu muutmine pole enam võimalik. Kas rasterdada nutikas objekt?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	See täitekihis tuleb enne jätkamist rasterdada. Selle täitesisu pole enam muudetav. Kas rasterdada kiht?
+	This layer must be rasterized before proceeding.	See kiht tuleb enne jätkamist rasterdada.
+	Color Picker (Background Color)	Värvivalija (taustavärv)
+	Color Picker (Foreground Color)	Värvivalija (esialavärv)
+	Adwaita (Light)	Adwaita (hele)
+	Adwaita (Dark)	Adwaita (tume)
+	Breeze Light	Breeze hele
+	Breeze Dark	Breeze tume
+	Solarized Dark	Solarized tume
+	Open Recent is unavailable on the web	Valik „Ava hiljutised“ pole veebis saadaval
+	Graphics adapter: {adapter}	Graafikakaart: {adapter}
+	Backend: {backend} ({type})	Taustaprogramm: {backend} ({type})
+	Driver: {driver}	Draiver: {driver}
+	GPU backend preference: {backend}	GPU taustaprogrammi eelistus: {backend}
+	Selected at launch: {backend}	Valitud käivitamisel: {backend}
+	Image compositor: {processor}	Pildikomposiitor: {processor}
+	Fallback: {reason}	Varuvariant: {reason}
+	This session: {reason}	See seanss: {reason}
+	Window renderer: {renderer}	Akna renderdaja: {renderer}
+	Software adapter	Tarkvaraline adapter
+	Graphics adapter	Graafikakaart
+	unknown	teadmata
+	unknown type	teadmata tüüp
+	auto	automaatne
+	Platform: {os} {arch}	Platvorm: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	eelmine lugemine säilitati; viimane uuesti lugemine ebaõnnestus: {reason}
+	Monitor profile: {profile}	Monitori profiil: {profile}
+	Display profiles: {reason}	Ekraaniprofiilid: {reason}
+	Monitor profile in use on {display}: {profile}	Ekraanil {display} kasutusel olev monitori profiil: {profile}
+	Monitor profile in use: {profile}	Kasutusel olev monitori profiil: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Lõuendit kuvatakse sRGB-näidikuna. Valige monitori profiil menüüst Muuda › Värvisätted.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Lõuendit ekraanil {display} kuvatakse sRGB-näidikuna. Valige monitori profiil menüüst Muuda › Värvisätted.
+	Display profile not used	Ekraaniprofiili ei kasutata
+	Monitor profile on {display} (main window): {profile}	Monitori profiil ekraanil {display} (peaaken): {profile}
+	Monitor profile on {display}: {profile}	Monitori profiil ekraanil {display}: {profile}
+	manual	käsitsi
+	fallback	varuvariant
+	Importing {what} from {file}…	Elemendi {what} importimine failist {file}…
+	brushes	pislid
+	gradients	värviüleminekud
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Failist {file} imporditi {n} pintsel|Failist {file} imporditi {n} pintslit
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Failist {file} imporditi {n} värviüleminek|Failist {file} imporditi {n} värviüleminekut
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Failist {file} imporditi {n} muster|Failist {file} imporditi {n} mustrit
+	Data Set: {name}  ({index}/{total})	Andmekogum: {name}  ({index}/{total})
+	(none)	(puudub)
+navigator	Zoom	Suum
+	Apply {option}: {state}	Rakenda {option}: {state}
+	on	sees
+	off	väljas
+	This adjustment ({key}) is kept as imported and can't be edited yet.	See kohandus ({key}) on säilitatud imporditud kujul ja seda ei saa veel muuta.
+	Join the ArtCraft Discord ({url})	Liituge ArtCrafti Discordiga ({url})
+	{index} of {total}	{index} / {total}
+	{shortcut} assigned.	{shortcut} on määratud.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	Kiirklahvi {shortcut} kasutab juba käsk {commands} ja see eemaldatakse sellest, kui klõpsate OK.
+	Object Finder	Objektide otsija
+	No object found there — drag a rectangle around it	Sealt ei leitud ühtegi objekti – lohistage selle ümber ristkülik
+	Remove after each stroke	Eemalda pärast iga tõmmet
+	Apply the removal ({key})	Rakenda eemaldamine ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Eemaldatavad tõmbed: {n} (Enter rakendab, Esc tühistab)
+	Show home recent files	Kuva avalehe hiljutisi faile
+	Clear Brush Controls	Tühjenda pintsli juhtnupud
+	Reset All Locked Settings	Lähtesta kõik lukustatud sätted
+	Copy Texture to Other Tools	Kopeeri tekstuur teistesse tööriistadesse
+	Load Actions…	Laadi toimingud…
+	Save Actions…	Salvesta toimingud…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Failist {file} laaditi {n} toiming|Failist {file} laaditi {n} toimingut
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	Sammul {n} pole veel PhotoSplice'i ekvivalenti|Sammudel {n} pole veel PhotoSplice'i ekvivalenti
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Faili {file} salvestati {n} toiming|Faili {file} salvestati {n} toimingut
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Jäeti välja {n} samm ilma Photoshopi ekvivalendita|Jäeti välja {n} sammu ilma Photoshopi ekvivalendita
+	File Naming	Failide nimetamine
+	Starting serial	Algseerianumber
+	Insert Stop…	Lisa peatus…
+	Save Set…	Salvesta komplekt…
+	Message:	Sõnum:
+	Allow Continue	Luba jätkamine
+	Show dialog during playback	Kuva dialoog esituse ajal
+	Select an action first	Vali esmalt tegevus
+	Action playback stopped	Tegevuse esitus peatatud
+	Step {step} is waiting for its dialog	Samm {step} ootab oma dialoogi
+@plural	{n} action|{n} actions	{n} tegevus|{n} tegevust
+	Background (Default)	Taust (vaikimisi)
+	Include All Subfolders	Kaasa kõik alamkaustad
+	Auto Add/Delete	Automaatne lisamine/kustutamine
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Ära vali prindiseadetes ka valikut Peegelpilt…: need kaks pööramist tühistavad teineteise.
+	Print Settings…	Printimissätted…
+	Remember to turn off the printer's own colour management in Print Settings…	Ära unusta printeri oma värvihaldust printimissätetes välja lülitada…
+	Sent to {printer}	Saadetud printerisse {printer}
+	set in Print Settings…	määratud printimissätetes…
+	ICO is limited to 256 × 256 pixels	ICO on piiratud 256 × 256 piksliga
+	Use the embedded profile ({profile})	Kasuta manustatud profiili ({profile})
+	Convert to the working space ({profile})	Teisenda töökruumiks ({profile})
+	Remember this choice for future images	Pea see valik tulevaste piltide jaoks meeles
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Lülita viip uuesti sisse menüüs Redigeerimine › Värvisätted valikuga Küsi vastuolu korral.
+	Button Mode	Nupurežiim
+	Button Mode On	Nupurežiim sees
+	Darken Interface	Tumenda liidest
+	Lighten Interface	Heledanda liidest
+	Technique	Tehnika
+	Chisel Hard	Kandiline serv
+	Chisel Soft	Pehme serv
+	Open color-less EXR as ACEScg	Ava värvita EXR-failid ACEScg-näol
+	Adobe-rgb-compat	Adobe RGB (ühilduv)
+	Arc Lower	Alumine kaar
+	Arc Upper	Ülemine kaar
+	Arrows	Nooled
+	Ask On Mismatch	Küsi vastuolu korral
+	Ask On Missing	Küsi puudumisel
+	Ask On Paste	Küsi kleepimisel
+	Based On	Alus:
+	Basic Latin	Põhiline ladina
+	Bend	Painutus
+	Blend Text Gamma	Teksti segamise gamma
+	Bloat	Paisutus
+	Bpc	Musta punkti kompensatsioon
+	Coated-cmyk	Kaetud CMYK
+	Convert	Teisenda
+	Currency	Valuuta
+	Cyrillic	Kirillitsa
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Lohista kärpimiskasti · liigutamiseks lohista sees · servad muudavad suurust ({ratio} suhe, {centre} kespunkt) · tühik liigutab joonistamise ajal · {commit} kinnitab · Esc tühistab
+	Drag: draw freehand · Release on the start point: close	Lohista: joonista vabakäeliselt · Vabasta alguspunktis: sulge
+	Forward Warp	Edasivään
+	Freeze Lasso	Külmuta lasso
+	Freeze Mask	Külmuta mask
+	Gray-gamma-2.2	Hall gamma 2.2
+	Greek	Kreeka
+	Horizontal Distortion	Horisontaalne moonutus
+	Intent	Kavatsus
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kirjavahemärkide vahe (kerning): Meetriline, Optiline või väärtus 1/1000 em-is (kursoril Alt+←/→)
+	Latin 1	Ladina 1
+	Latin Extended-A	Ladina laiendatud A
+	Latin Extended-B	Ladina laiendatud B
+	Linear-srgb	Lineaarne sRGB
+	Mask Channel	Maski kanal
+	Mask None	Mask puudub
+	Math Symbols	Matemaatilised sümbolid
+	Monitor Profile	Monitoriprofiil
+	Numbers	Numbrid
+	Pick Color From Image	Vali värv pildilt
+	Policy Cmyk	CMYK põhimõte
+	Policy Gray	Halltoonide põhimõte
+	Policy Rgb	RGB põhimõte
+	Prophoto-compat	ProPhoto RGB (ühilduv)
+	Pucker	Krimpsutus
+	Push Left	Lükka vasakule
+	R g b	R G B
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstrueeri kõik
+	Save Path	Salvesta teekond
+	Sgray	sGray
+	Source Channel	Lähtekanal
+	Source Invert	Lähte inverteerimine
+	Source1 Channel	Allika 1 kanal
+	Source1 Invert	Allika 1 inverteerimine
+	Source2 Channel	Allika 2 kanal
+	Source2 Invert	Allika 2 inverteerimine
+	Temporary	Ajutine
+	Thaw Mask	Sulata mask
+	Twirl Clockwise	Pööra päripäeva
+	Twirl Counterclockwise	Pööra vastupäeva
+	Vertical Distortion	Vertikaalne moonutus
+	Working Cmyk	Töö-CMYK
+	Working Gray	Tööhall
+	Working Rgb	Töötav RGB
+	blue	sinine
+	gray	hall
+	green	roheline
+	none	puudub
+	orange	oranž
+	red	punane
+	violet	lilla
+	yellow	kollane
+	Export As: {name}	Ekspordi kui: {name}
+	Color Sampler Tool	Värviproovuri tööriist
+	Proof Setup…	Tõendi häälestus…
+	Toggle Layer Mask Overlay	Lülita kihi maski ülekate sisse/välja
+	Increase Type Size	Suurenda kirja suurust
+	Decrease Type Size	Vähenda kirja suurust
+	Increase Type Size by 10	Suurenda kirja suurust 10 võrra
+	Decrease Type Size by 10	Vähenda kirja suurust 10 võrra
+	Target Composite Channel	Sihi komposiitkanalit
+	Target Channel 3	Sihi kanalit 3
+	Target Channel 4	Sihi kanalit 4
+	Target Channel 5	Sihi kanalit 5
+	Target Channel 6	Sihi kanalit 6
+	Target Channel 7	Sihi kanalit 7
+	Target Channel 8	Sihi kanalit 8
+	Target Channel 9	Sihi kanalit 9
+	Fill with Foreground Color	Täida esiplaani värviga
+	Fill with Background Color	Täida taustavärviga
+	Fill with Foreground Color, Preserve Transparency	Täida esiplaani värviga, säilita läbipaistvus
+	Fill with Background Color, Preserve Transparency	Täida taustavärviga, säilita läbipaistvus
+	Decrease Brush Size	Vähenda pintsli suurust
+	Increase Brush Size	Suurenda pintsli suurust
+	Decrease Brush Hardness	Vähenda pintsli kõvadust
+	Increase Brush Hardness	Suurenda pintsli kõvadust
+	Space	Tühik
+	Hand Tool (hold)	Käe tööriist (hoia all)
+	Zoom In (hold, drag to scrub)	Suurenda (hoia all, lohista kerimiseks)
+	Zoom Out (hold)	Vähenda (hoia all)
+	Erase with Brush or Pencil (hold)	Kustuta pintsli või pliiatsiga (hoia all)
+	Author Title	Autori ametinimetus
+	Copyright Url	Autoriõiguse URL
+	Title	Pealkiri
+	Working-cmyk	Töö-CMYK
+	Simulate Paper	Simuleeri paberit
+	Warming Filter (85)	Soojendusfilter (85)
+	Cw	Päripäeva
+	Ccw	Vastupäeva
+	Nearest	Lähim
+	R G B	R G B
+	W:	L:
+	A:	A:
+	Pattern Fill…	Mustri täide…
+	Any	Iga
+	Cmyk	CMYK
+	Dont Enlarge	Ära suurenda
+	Change Find	Muuda ja otsi
+	Case Sensitive	Tõstutundlik
+	Whole Word	Terve sõna
+	Forward	Edasi
+	Checkerboard	Malelaud
+	The document does not have an embedded colour profile. Working space: {working}.	Dokumendil ei ole manustatud värviprofiili. Tööruum: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokumendil on manustatud värviprofiil, mis ei vasta tööruumile.\\nManustatud: {embedded}\\nTööruum: {working}
+cameraRaw	Balance	Tasakaal
+cameraRaw	Clarity	Selgus
+cameraRaw	Color Mixer	Värvisegisti
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Kõver
+cameraRaw	Dehaze	Udu eemaldamine
+cameraRaw	Detail	Üksikasjad
+cameraRaw	Effects	Efektid
+cameraRaw	Exposure	Säritus
+cameraRaw	Feather	Hajutus
+cameraRaw	Highlights	Heledad toonid
+cameraRaw	Midpoint	Keskpunkt
+cameraRaw	Midtones	Kesktoonid
+cameraRaw	Radius	Raadius
+cameraRaw	Roundness	Ümarus
+cameraRaw	Saturation	Küllastus
+cameraRaw	Shadows	Varjud
+cameraRaw	Size	Suurus
+cameraRaw	Texture	Tekstuur
+colorRange	Invert	Inverteeri
+document	Orientation	Orientatsioon
+layerLabel	Magenta	Magenta
+layerLabel	Red	Punane
+layers	Fill	Täida
+layers	Fill:	Täide:
+shape	Appearance	Välimus
+	Edit Selected Guides	Muuda valitud abijooni
+	Clear Selected Guides	Kustuta valitud abijooned
+	Delete this set	Kustuta see komplekt
+	New Set…	Uus komplekt…
+	PhotoSplice Defaults	PhotoSplice'i vaikeväärtused
+	Save a list of these shortcuts as a web page	Salvesta nende otseteede loend veebilehena
+	Save the changes to this set	Salvesta selle komplekti muudatused
+	Save these shortcuts as a .kys file	Salvesta need otseteed .kys-failina
+	Save these shortcuts as a new set	Salvesta need otseteed uue komplektina
+	Set deleted.	Komplekt kustutatud.
+	Set saved.	Komplekt salvestatud.
+	Set:	Komplekt:
+	Summarize…	Võta kokku…
+	There are too many sets: delete one first.	Komplekte on liiga palju: kustuta esmalt üks.
+	set name	komplekti nimi
+	{set} (modified)	{set} (muudetud)
+	Accept and Go to Conflict	Nõustu ja mine konfliktile
+	Changes undone.	Muudatused tühistatud.
+	Choose a new shortcut for this command, or leave it without one.	Vali sellele käsule uus otsetee või jäta see ilma.
+	Put this command's shortcuts back as they were	Taasta selle käsu otseteed endisele kujule
+	Take the shortcut from the other command and select it	Võta otsetee teiselt käsult ja vali see
+	Undo Changes	Võta muudatused tagasi
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} on süsteemi poolt reserveeritud ja seda ei saa määrata.
+	Low-Latency Drawing (vsync off, applies at next launch)	Madala latentsusega joonistamine (vsync väljas, rakendub järgmisel käivitamisel)
+	Free Transform is still being applied; try again when it has finished.	Vaba teisendust rakendatakse endiselt; proovi uuesti, kui see on lõpetatud.
+	The transform couldn't be applied.	Teisendust ei saanud rakendada.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Selle kihid vajavad {needed} GPU mälu; eelarve jätab neile {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Määra GPU mälu menüüs Eelistused › Jõudlus väärtusele, mida graafikakaart mahutab, maksimaalselt 3/8 selle mälust. Automaatne järgib mälukasutust, olles kuni neljandiku selle arvuti mälust ja 3/8 kaardi mälust, ning ei arvesta dokumenti kaardi vastu, mille mälu on teada. Olekuriba kuvab „GPU mälu täis“, kuni need ei mahu ära.
+	GPU Memory Full	GPU mälu täis
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Kihid vajavad {needed} GPU mälu ja võivad mahutada {budget}, seega kogu dokumendi ümber joonistavad muudatused tehakse CPU-l. Klõpsake GPU mälu seadistamiseks.
+	GPU memory budget: {budget}	GPU mälu eelarve: {budget}
+	This document's layers: {needed} of {budget} for layers	Selle dokumendi kihid: {needed} / {budget} kihtide jaoks
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Selle dokumendi kihid vajavad {needed}, aga saavad mahutada {budget}: kogu dokumendi uuesti joonistamine kasutab CPU-d
+	GPU Memory (MB, 0 = Automatic)	GPU mälu (MB, 0 = automaatne)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Lisa teine
+	Alt-drag a point to split it.	Punkti poolitamiseks lohista seda Alt-klahviga.
+	Art Box	Kunstikast
+	Auto Correction	Automaatne korrektsioon
+	Auto Scale Image	Automaatne pildi skaala
+	Bicubic Downsampling To	Kuupiline alandamine väärtuseni
+	Bit Depth:	Bitisügavus:
+	Black Color	Must värv
+	Bleed Box	Lõikevaru kast
+	Blue Primary	Sinine põhitoon
+	Bounding Box	Piirav kast
+	Calibration	Kalibreerimine
+	Changes Allowed:	Lubatud muudatused:
+	Chromatic Aberration	Kromaatiline aberratsioon
+	Click a point to delete it	Punkti kustutamiseks klõpsake seda
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klõpsake punkti: nurk · Lohistage punktist: sujuv · Lohistage pidemest: liigutage seda eraldi
+	Click a segment to add a point · Drag to move it	Punkti lisamiseks klõpsake segmendil · Lohistage selle liigutamiseks
+	Click to add a point, drag it off the graph or right-click to remove it	Punkti lisamiseks klõpsake, lohistage see graafikult välja või eemaldage paremklõpsuga
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klõps: nurk · Lohistamine: sujuv ({alt}: teravik) · Klõps esimesel punktil: sulge · {key} lõpeta
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klõps: sujuv punkt · {alt}-klõps: nurk · Punkti liigutamiseks lohistage seda · Klõps esimesel punktil: sulge · {key} lõpeta
+	Color Handling:	Värvihaldus:
+	Colors:	Värvid:
+	Compatibility:	Ühilduvus:
+	Compression:	Tihendus:
+	Computing…	Arvutamine…
+	Copies:	Koopiad:
+	Create PDF Layers from Top-Level Layers	Loo PDF-kihid ülataseme kihtidest
+	Crop Box	Kärpimiskast
+	Crop To:	Kärbi:
+	Dither:	Segamine (dither):
+	Do Not Downsample	Ära alanda eraldusvõimet
+	Document Open Password:	Dokumendi avamise parool:
+	Downsampling:	eraldusvõime alandamine:
+	Drag in the image with the Sampling Area tool to set the area.	Ala määramiseks lohista pildil proovivõtuala tööriistaga.
+	Drag to draw a path · {key} finish	Lohistage tee joonistamiseks · {key} lõpetamiseks
+	Each page opens as one pixel layer, as in Photoshop.	Iga leht avaneb ühe pikslikihina, nagu Photoshopis.
+	Editable Layers	Muudetavad kihid
+	Enable copying of text, images and other content	Luba teksti, piltide ja muu sisu kopeerimine
+	Enable plaintext metadata	Luba lihttekstina metaandmed
+	Enable text access of screen reader devices for the visually impaired	Luba ekraanilugejate tekstijuurdepääs vaegnägijatele
+	Enter a Document Open Password, or untick Require a password to open the document.	Sisestage dokumendi avamise parool või tühjendage valik „Dokumendi avamiseks on vaja parooli“.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Sisestage õiguste parool või tühjendage valik „Kasuta parooli printimise, muutmise ja muude toimingute piiramiseks“.
+	Export As: {n} layers	Ekspordi nimega: {n} kihti
+	Exported {n} files	Eksporditud {n} faili
+	Fix Blue/Yellow Fringe	Paranda sinine/kollane ääris
+	Fix Green/Magenta Fringe	Paranda roheline/magenta ääris
+	Fix Red/Cyan Fringe	Paranda punane/tsüaan ääris
+	Geometric Distortion	Geomeetriline moonutus
+	Geometry	Geomeetria
+	Green Primary	Roheline põhivärv
+	H:	K:
+	Horizontal Perspective	Horisontaalne perspektiiv
+	Image Quality:	Pildi kvaliteet:
+	Images	Pildid
+	Import PDF	Impordi PDF
+	Import Styles… (.asl)	Impordi laadid… (.asl)
+	Indicates	Näitab
+	Lens Model	Objektiivi mudel
+	Lens profiles aren't available	Objektiivi profiilid pole saadaval
+	Matte:	Matte:
+	Media Box	Meediumikast
+	Metadata:	Metaandmed:
+	No lens profile selected	Objektiivi profiili pole valitud
+	No styles (Window › Styles)	Laade pole (Aken › Laadid)
+	Notices	Märkused
+	Open As:	Ava nimega:
+	Optics	Optika
+	Output To	Väljund asukohta
+	PDF/X files can't have passwords.	PDF/X-failidel ei saa olla paroole.
+	Page Options	Lehe valikud
+	Pages	Lehed
+	Paper:	Paber:
+	Password	Parool
+	Percent:	Protsent:
+	Permissions Password:	Õiguste parool:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop ja PhotoSplice avavad PDF-i koos selle kihtidega. Teised rakendused kuvavad selle lehe.
+	Position:	Asukoht:
+	Preserve Photoshop Editing Capabilities	Säilita Photoshopi redigeerimisvõimalused
+	Print Size:	Printimissuurus:
+	Printer Profile:	Printeri profiil:
+	Printer:	Printer:
+	Printing Allowed:	Printimine lubatud:
+	Quality:	Kvaliteet:
+	Red Primary	Punane põhivärv
+	Remove Distortion	Eemalda moonutus
+	Rendering Intent:	Renderdamise laad:
+	Require a password to open the document	Dokumendi avamiseks on vaja parooli
+	Reset all settings	Lähtesta kõik sätted
+	Rust Crates	Rusti paketid
+	Sampling Area Tool	Proovivõtuala tööriist
+	Search Criteria	Otsingukriteeriumid
+	Security	Turvalisus
+	Show Sampling Area	Näita proovivõtuala
+	Standard:	Standard:
+	Straighten Tool	Sirgestamistööriist
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Tekst avaneb tüübikihtidena, vektorgraafika kujundikihtidena, pildid pikslikihtidena.
+	The Document Open Password and the Permissions Password can't be the same.	Dokumendi avamise parool ja õiguste parool ei saa olla samad.
+	Third-Party Notices…	Kolmandate osapoolte märkused…
+	This PDF has no images.	Sellel PDF-il pole pilte.
+	This PDF is password-protected. Enter its password to see its pages.	See PDF on parooliga kaitstud. Lehekülgede nägemiseks sisestage selle parool.
+	Trim Box	Kärpimiskast
+	Units:	Ühikud:
+	Use a password to restrict printing, editing and other tasks	Kasuta parooli printimise, muutmise ja muude toimingute piiramiseks
+	Vertical Perspective	Vertikaalne perspektiiv
+	Vignette	Vignett
+	Web Snap:	Veebisnäpp:
+	White Color	Valge värv
+	fits what's on the page	sobib lehel olevaga
+	for images above	ülaltoodud piltide jaoks
+	per page	lehe kohta
+	{n} colors	{n} värvi
+	{n} of {count} images selected	Valitud on {n} pilti {count}-st
+	{n} of {count} pages selected	Valitud on {n} lehte {count}-st
+	{n} quality	{n} kvaliteet
+	{n}% dither	{n}% dither
+	{palette} palette	{palette} palett

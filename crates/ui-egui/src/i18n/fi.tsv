@@ -2064,3 +2064,2335 @@
 	Faster	Nopeampi
 	More Accurate	Tarkempi
 	Reset	Palauta
+	Channel Color	Kanavan väri
+	Color Indicates:	Väri osoittaa:
+	Solidity:	Peittävyys:
+	Ink Characteristics	Musteen ominaisuudet
+	Paper Width	Paperin leveys
+	Paper Height	Paperin korkeus
+	Columns	Sarakkeet
+	Rows	Rivit
+	Number	Numero
+	Margin	Marginaali
+	Top:	Ylä:
+	Left:	Vasen:
+	Bottom:	Ala:
+	Right:	Oikea:
+	Target:	Kohde:
+	Selected Artboards	Valitut piirtoalustat
+	Center Columns	Keskitä sarakkeet
+	Clear Existing Guides	Tyhjennä olemassa olevat apulinjat
+	Invalid guide layout	Virheellinen apulinjaulkoasu
+	Leave empty for automatic size	Jätä tyhjäksi automaattista kokoa varten
+	5 Columns, 3 Rows	5 saraketta, 3 riviä
+	8 Columns	8 saraketta
+	12 Columns	12 saraketta
+	Selected	Valitut
+	Scope	Laajuus
+	Top Left	Ylävasen
+	Top Right	Yläoikea
+	Bottom Left	Alavasen
+	Bottom Right	Alaoikea
+	Open EXR Parts…	Avaa EXR-osat…
+	Add beauty precomp from the AOVs	Lisää beauty-esikooste AOV-kanavista
+	Remove from Recent	Poista viimeaikaisista
+	Remove {name} from Recent	Poista {name} viimeaikaisista
+	Minimize	Pienennä
+	Maximize	Suurenna
+	Restore	Palauta
+	{name} can't keep everything in this document	{name} ei voi säilyttää kaikkea tässä asiakirjassa
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Valitse muoto, joka säilyttää kaiken, kuten Photoshop (PSD), tai tallenna kopio.
+	Source Files	Lähdetiedostot
+	Use:	Käytä:
+	Files	Tiedostot
+	Add Open Files	Lisää avoimet tiedostot
+	Sort By Name	Järjestä nimen mukaan
+	Attempt to Automatically Align Source Images	Yritä kohdistaa lähdekuvat automaattisesti
+	Create Smart Object after Loading Layers	Luo älykäs kohde tasojen lataamisen jälkeen
+	Show in Explorer	Näytä tiedostonhallinnassa
+	Show in Folder	Näytä kansiossa
+	Add to Dictionary	Lisää sanakirjaan
+	No Spelling Suggestions	Ei oikeinkirjoitusehdotuksia
+	Delete and Fill Selection	Poista ja täytä valinta
+	Transform Again on a Copy	Muunna uudelleen kopiolle
+	Set horizontal skew	Aseta vaakasuuntainen vääristymä
+	Set vertical skew	Aseta pystysuuntainen vääristymä
+	Background from Layer	Tausta tasosta
+	Background From Layer	Tausta tasosta
+	Use Global Light	Käytä yleistä valoa
+	Choose Stack Mode:	Valitse pinoamistila:
+	Merge Group	Yhdistä ryhmä
+	Select Layer Above	Valitse ylempi taso
+	Select Layer Below	Valitse alempi taso
+	Select Top Layer	Valitse ylin taso
+	Select Bottom Layer	Valitse alin taso
+	Add Layer Above to Selection	Lisää ylempi taso valintaan
+	Add Layer Below to Selection	Lisää alempi taso valintaan
+	Smart Radius	Älykäs säde
+	Shift Edge	Siirrä reunaa
+	Decontaminate	Poista värivuoto
+	Output	Tuloste
+	Refine Edge	Tarkenna reunaa
+	No pin selected	Ei valittua nastaa
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Lisää nasta napsauttamalla kuvaa; siirrä nastaa vetämällä tai muuta sen sumennusta renkaasta. Poista valittu nasta painamalla Poista.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Muuta ääriviivan kahvoista kokoa ja kierrä, pyöristä kulmat neliöllä ja määritä sisäpisteistä, mistä sumennus alkaa.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Siirrä aluetta vetämällä nastaa tai muuta sen sumennusta renkaasta. Levennä terävää aluetta vetämällä yhtenäisiä viivoja, määritä siirtymä katkoviivoilla ja kierrä pisteillä.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Muuta ääriviivan kahvoista kokoa ja kierrä; rengas määrittää sumennuskulman.
+	80%	80 %
+	85%	85 %
+	90%	90 %
+	95%	95 %
+	Reset Tool	Nollaa työkalu
+	Reset All Tools	Nollaa kaikki työkalut
+	Reset all tools to their default settings?	Nollataanko kaikkien työkalujen oletusasetukset?
+	Pro Light Gray Theme	Pro vaaleanharmaa teema
+	Pro Light Theme	Pro vaalea teema
+	Adwaita Light Theme	Adwaita vaalea teema
+	Adwaita Dark Theme	Adwaita tumma teema
+	Solarized dark	Solarized tumma
+	Solarized Dark Theme	Solarized tumma teema
+	Breeze dark	Breeze tumma
+	Breeze Dark Theme	Breeze tumma teema
+	Breeze light	Breeze vaalea
+	Breeze Light Theme	Breeze vaalea teema
+	Soft dark	Pehmeä tumma
+	Soft light	Pehmeä vaalea
+	Soft Dark Theme	Pehmeä tumma teema
+	Soft Light Theme	Pehmeä vaalea teema
+	PhotoSplice Website	PhotoSplice-verkkosivusto
+	PhotoSplice on GitHub	PhotoSplice GitHubissa
+	ArtCraft Website	ArtCraft-verkkosivusto
+	Join the ArtCraft Discord…	Liity ArtCraftin Discordiin…
+	Refine Strokes	Tarkenna vetoja
+	All shortcuts reset to PhotoSplice defaults.	Kaikki pikanäppäimet palautettu PhotoSplice-oletuksiksi.
+	Add Mask to Selection	Lisää maski valintaan
+	Subtract Mask from Selection	Vähennä maski valinnasta
+	Intersect Mask with Selection	Leikkaa maski valinnalla
+	Custom background color	Mukautettu taustaväri
+	Save Settings…	Tallenna asetukset…
+	Load Settings…	Lataa asetukset…
+	Save these settings as a Camera Raw .xmp file	Tallenna nämä asetukset Camera Raw .xmp -tiedostona
+	Load settings from a Camera Raw .xmp file	Lataa asetukset Camera Raw .xmp -tiedostosta
+	Loaded Camera Raw settings from {file}	Ladattiin Camera Raw -asetukset tiedostosta {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Ladattiin Camera Raw -asetukset tiedostosta {file} ({n} ei tueta)
+	Automatic	Automaattinen
+	Bicubic Smoother (enlargement)	Bikuubinen pehmeämpi (suurennus)
+	Bicubic Sharper (reduction)	Bikuubinen terävämpi (pienennys)
+	Manage submitted jobs in the system print queue	Hallitse lähetettyjä töitä järjestelmän tulostusjonossa
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Napsauta: kulma · Vedä: pehmeä · {alt}-vedä: katkaise kahva · Napsauta tai vedä ensimmäistä pistettä: sulje · {key} lopeta · Esc peruuta
+	Add Shortcut	Lisää pikanäppäin
+	Delete layer ‘{name}’?	Poistetaanko taso ‘{name}’?
+	Delete {count} layers? {names}	Poistetaanko {count} tasoa? {names}
+	Delete layer?	Poistetaanko taso?
+	The document is closed	Asiakirja on suljettu
+	The document or selected layers changed. Please request deletion again.	Asiakirja tai valitut tasot ovat muuttuneet. Pyydä poistamista uudelleen.
+	Missing delete command	Puuttuva poistokomento
+	Invalid delete command	Virheellinen poistokomento
+	Layer deleted, but confirmation preference could not be saved: {error}	Taso poistettiin, mutta vahvistusasetusta ei voitu tallentaa: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Tiedostojen alkuperäinen raahaaminen ei ole käytettävissä
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Tiedostojen alkuperäinen raahaaminen ei vielä tue Waylandia. Käytä Tiedosto › Avaa tai kopioi kuva tiedostonhallinnassa ja liitä se komennolla {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Voit pudottaa tiedostoja käynnistämällä PhotoSplicen XWaylandissa: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Tai aseta Asetukset › Suorituskyky › Linux-näyttöpalvelin arvoon X11: PhotoSplice käynnistyy sen jälkeen aina XWaylandissa.
+	Edit › Paste	Muokkaa › Liitä
+	Use File › Open, or paste a copied image with {paste}.	Käytä Tiedosto › Avaa tai liitä kopioitu kuva komennolla {paste}.
+	Fill Screen	Täytä näyttö
+	Gradient Preset Options	Liukuvärin esiasetuksen asetukset
+	Import .GRD	Tuo .GRD
+	Choose a gradient file (.grd).	Valitse liukuväritiedosto (.grd).
+	Import brushes (.abr)	Tuo siveltimet (.abr)
+	Join us on Discord	Liity Discordiimme
+	Refine	Tarkenna
+	Remove Tool	Poistotyökalu
+	Import Shortcuts…	Tuo pikanäppäimet…
+	Load a keyboard shortcut set saved as .kys	Lataa .kys-muodossa tallennettu pikanäppäinsarja
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Tuotiin {n} pikanäppäintä tiedostosta {file}. Napsauta OK säilyttääksesi ne.
+	{n} commands are not in PhotoSplice.	{n} komentoa ei ole PhotoSplicessa.
+	Keyboard shortcuts imported	Pikanäppäimet tuotu
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Pikanäppäinsarjasi {set} on käytössä täällä: {n} pikanäppäintä poikkeaa oletuksista. Muokkaa › Pikanäppäimet näyttää ne; Nollaa kaikki oletuksiksi kumoo tämän.
+	Import keyboard shortcuts?	Tuodaanko pikanäppäimet?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice löysi toisen kuvankäsittelyohjelman pikanäppäinsarjan {set} tältä tietokoneelta: {n} sen pikanäppäimistä poikkeaa PhotoSplicen oletuksista. Tuodaanko se?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Muokkaa › Pikanäppäimet › Nollaa kaikki oletuksiksi kumoo tuonnin.
+	Don't Import	Älä tuo
+	The keyboard shortcut set was not imported: {error}	Pikanäppäinsarjaa ei voitu tuoda: {error}
+	Symmetry Off	Symetria pois päältä
+	Location	Sijainti
+	Location:	Sijainti:
+	Slant	Kallistus
+	New Document With Mask	Uusi asiakirja maskilla
+	New Layer With Mask	Uusi taso maskilla
+	New Layer	Uusi taso
+	Save Preset…	Tallenna esiasetus…
+	Preset Name	Esiasetuksen nimi
+	No saved presets yet.	Ei vielä tallennettuja esiasetuksia.
+	ArtCraft	ArtCraft
+	Block	Lohko
+	Default PhotoSplice Size	PhotoSplicen oletuskoko
+	Single Row Marquee Tool	Yhden rivin valintatyökalu
+	Single Column Marquee Tool	Yhden sarakkeen valintatyökalu
+	Horizontal Type Mask Tool	Vaakasuuntainen tekstimaskityökalu
+	Vertical Type Mask Tool	Pystysuuntainen tekstimaskityökalu
+	Could not use the move tool because the layer is locked.	Siirtotyökalua ei voitu käyttää, koska taso on lukittu.
+	Could not complete the Free Transform command because the layer is locked.	Vapaa muunnos -komentoa ei voitu suorittaa loppuun, koska taso on lukittu.
+	Direct Selection Tool	Suoran valinnan työkalu
+	Add Anchor Point Tool	Lisää ankkuripiste -työkalu
+	Delete Anchor Point Tool	Poista ankkuripiste -työkalu
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Lisää ankkuripiste napsauttamalla segmenttiä · poista ankkuri {alt}-napsautuksella
+	Click an anchor point to delete it · {alt}-click a segment to add one	Poista ankkuripiste napsauttamalla sitä · lisää sellainen {alt}-napsauttamalla segmenttiä
+	Convert Point Tool	Muunna piste -työkalu
+	Pro (Light)	Pro (vaalea)
+	Pro (Light Gray)	Pro (vaaleanharmaa)
+	Rasterize Layers	Rasteroi tasot
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} taso|{n} tasoa
+	Show canvas dots	Näytä piirtoalustan pisteet
+	Clip thumbnails to layer bounds	Rajaa pienoiskuvat tason rajoihin
+	Lossless	Häviötön
+	Low resolution previews	Pienitarkkuuksiset esikatselut
+	Open in camera raw	Avaa Camera Rawssa
+	Pro light	Pro vaalea
+	Pro light gray	Pro vaaleanharmaa
+	Enable animations	Ota animaatiot käyttöön
+	Show highlight on rollover	Näytä korostus osoitettaessa
+	System title bar	Järjestelmän otsikkopalkki
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita tumma
+	Update the current brush with these settings	Päivitä nykyinen sivellin näillä asetuksilla
+	Import Brushes… (.abr or image)	Tuo siveltimet… (.abr tai kuva)
+	Import Brush from Image…	Tuo sivellin kuvasta…
+	More documents	Lisää asiakirjoja
+	Rasterize Layer Style	Rasteroi tasotyyli
+	New Brush Preset…	Uusi siveltimen esiasetus…
+	Capture Brush Size in Preset	Sisällytä siveltimen koko esiasetukseen
+	Include Tool Settings	Sisällytä työkalun asetukset
+	Include Color	Sisällytä väri
+	Enter a name for the brush preset	Kirjoita siveltimen esiasetukselle nimi
+	A brush preset with this name already exists	Tämänniminen siveltimen esiasetus on jo olemassa
+	Brush Preset Options	Siveltimen esiasetuksen asetukset
+	Brush Name	Siveltimen nimi
+	Brush Stroke	Siveltimen veto
+	Brush Tip	Siveltimen kärki
+	Mixer Brush Tool	Sekoittava sivellintyökalu
+	Color Replacement Tool	Värinvaihtotyökalu
+	Gradient Editor	Liukuvärin muokkain
+	Gradient picker	Liukuvärin valitsin
+	Gradient stops	Liukuvärin pysäytyspisteet
+	Save As Preset	Tallenna esiasetukseksi
+	The gradient the Gradient tool paints with	Liukuvärityökalun käyttämä liukuväri
+	Adds the current gradient to the Gradients panel	Lisää nykyisen liukuvärin Liukuvärit-paneeliin
+	Linux display server	Linux-näyttöpalvelin
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Asiakirjalla “{name}” ei ole upotettua {mode}-profiilia.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Asiakirjalla “{name}” on upotettu väriprofiili, joka ei vastaa nykyistä {mode}-työtilaa.
+	Working: {working}	Työskentely: {working}
+	Developing {name}	Kehitetään tiedostoa {name}
+	Opened {name}	Avattu: {name}
+	Saved {name}	Tallennettu: {name}
+	Saving {name}	Tallennetaan tiedostoa {name}
+	Saving {percent}	Tallennetaan {percent}
+	A save to {name} is still running; try again when it finishes	Tallennus kohteeseen {name} on vielä kesken; yritä uudelleen, kun se valmistuu
+	{label} is writing the file and can no longer be cancelled	{label} kirjoittaa tiedostoa eikä sitä voi enää perua
+	Color Range	Värialue
+	Adaptive Wide Angle	Mukautuva laajakulma
+	Chalk & Charcoal	Liitu ja hiili
+	Charcoal	Hiili
+	Chrome	Kromi
+	Conté Crayon	Conté-liitu
+	Graphic Pen	Graafinen kynä
+	Halftone Pattern	Puolisävykuvio
+	Note Paper	Muistiinpanopaperi
+	Photocopy	Valokopio
+	Plaster	Rappaus
+	Reticulation	Verkkomainen kuvio
+	Stamp	Leimasin
+	Torn Edges	Repaleiset reunat
+	Water Paper	Vesipaperi
+	Pencil	Lyijykynä
+	Clone Stamp	Kloonausleimasin
+	Dodge	Vaalennus
+	Burn	Tummennus
+	Quick Selection	Pikavalinta
+	History Brush	Historiasivellin
+	Color Replacement	Värinvaihto
+	New Group	Uusi ryhmä
+	Layer Comp	Tasokomp
+	Alpha	Alfa
+	Make	Valmistaja
+	Model	Malli
+	F	F
+	Artist	Tekijä
+	Spot Color	Pisteväri
+	Roman	Normaali
+	Bold Italic	Lihavoitu kurssi
+	Justification	Tasaus
+	Symbols	Symbolit
+	Punctuation	Välimerkit
+	Make Work Path	Luo työtie
+	Make Selection	Luo valinta
+	Fill Path	Täytä tie
+	Stroke Path	Reunusta tie
+	Delete Path	Poista tie
+	W	L
+	H	K
+	Ruler	Viivain
+	New Layer Comp	Uusi tasokomp
+	Duplicate Layer Comp	Kopioi tasokomp
+	Rename Layer Comp	Nimeä tasokomp uudelleen
+	Apply Layer Comp	Käytä tasokompia
+	Update Layer Comp	Päivitä tasokomp
+	Method	Menetelmä
+	Author	Tekijä
+	Software	Ohjelmisto
+	Pencil Tool	Kynätyökalu
+	Pixel	Pikseli
+	Adjustment	Säätö
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Vedä (lasso) tai napsauta pisteitä (monikulmio) · {add} lisää · {sub} vähennä
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Vedä rajauslaatikko · vedä sisällä siirtääksesi · reunat muuttavat kokoa ({ratio} suhde, {centre} keskusta) · Välilyönti siirtää piirrettäessä · nuolet siirtävät · X vaihtaa suuntaa · {commit} vahvistaa · Esc peruuttaa
+	{mode} Color · {bits} bit	{mode}-väri · {bits} bittiä
+	Scrubby Zoom	Nopea zoom
+	Auto Erase	Automaattinen pyyhkiminen
+	Color Adaptation	Värin mukautus
+	Preserve Transparency	Säilytä läpinäkyvyys
+	New Style…	Uusi tyyli…
+	shortcut	pikanäppäin
+	Saved	Tallennettu
+	Arc	Kaari
+	Arch	Holvi
+	Bulge	Pullistuma
+	Shell Lower	Alakuori
+	Shell Upper	Yläkuori
+	Flag	Lippu
+	Fish	Kala
+	Wave	Aalto
+	Rise	Nousu
+	Inflate	Puhalla
+	Twist	Kierrä
+	Squeeze	Purista
+	Mask	Maski
+	Channel	Kanava
+	Rectangle	Suorakulmio
+	New Channel	Uusi kanava
+	Save Selection	Tallenna valinta
+	Load Selection	Lataa valinta
+	Shadow Clipping Warning (U)	Varjojen leikkautumisvaroitus (U)
+	Highlight Clipping Warning (O)	Valojen leikkautumisvaroitus (O)
+	Show Lab Color Readouts	Näytä Lab-väriarvot
+	Show Vectorscope	Näytä vektorskooppi
+	Show Red at 3 o'clock	Näytä punainen klo 3 kohdassa
+	Show Skin Tone Indicator	Näytä ihon sävyn ilmaisin
+	Tone Histogram	Sävyhistrogrammi
+	Show Selected Region	Näytä valittu alue
+cameraRaw	Light	Valo
+	Camera Raw Filter ({layer})	Camera Raw -suodatin ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Vaaleat
+cameraRaw	Darks	Tummat
+cameraRaw	Red	Punainen
+cameraRaw	Orange	Oranssi
+cameraRaw	Yellow	Keltainen
+cameraRaw	Green	Vihreä
+cameraRaw	Aqua	Syaani
+cameraRaw	Blue	Sininen
+cameraRaw	Purple	Purppura
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Sekoitus
+cameraRaw	Tint	Sävy
+cameraRaw	Temperature	Värilämpötila
+cameraRaw	Amount	Määrä
+	Patch Tool	Paikkaustyökalu
+	Transform On Drop	Muunna pudotettaessa
+	Scale or rotate the moved area, then press {key}	Muuta siirretyn alueen kokoa tai kierrä sitä, paina sitten {key}
+	Now drag the selection onto another area	Vedä nyt valinta toiselle alueelle
+	No patterns	Ei kuvioita
+	Enable {name}	Ota käyttöön {name}
+	Hold Alt while drawing for straight segments	Pidä Alt pohjassa piirtäessäsi suoria segmentejä
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Vedä tai napsauta monikulmion pisteitä · pidä Alt pohjassa lasson aikana suorien segmenttien luomiseksi · {add} lisää · {sub} ennen piirtämistä vähentää
+	Targa Options	Targa-asetukset
+	24 bits/pixel	24 bittiä/pikseli
+	32 bits/pixel	32 bittiä/pikseli
+	Style {name} saved	Tyyli {name} tallennettu
+	Make Default	Aseta oletukseksi
+	Reset to Default	Palauta oletus
+	Full-resolution preview unavailable	Täyden tarkkuuden esikatselu ei käytettävissä
+	Magnetic Lasso Tool	Magneettinen lassotyökalu
+	Frequency	Taajuus
+	Use tablet pressure to change pen width	Käytä piirtopöydän painetta kynän leveyden muuttamiseen
+	About	Tietoja
+	Contributors	Avustajat
+	Models	Mallit
+	Sort	Järjestä
+	Username	Käyttäjätunnus
+	Display name	Näyttönimi
+	Real name	Oikea nimi
+	Reverse the order	Käännä järjestys
+	Grab bag	Sekalaiset
+	Table	Taulukko
+	Name (A–Z)	Nimi (A–Z)
+	Merged PRs	Yhdistetyt PR:ät
+	Commits	Commitit
+	Lines added	Lisätyt rivit
+	Lines deleted	Poistetut rivit
+	Line delta	Rivimuutos
+	Binary assets added	Lisätyt binääriresurssit
+	Binary assets removed	Poistetut binääriresurssit
+	First commit	Ensimmäinen commit
+	First	Ensimmäinen
+	Last commit	Viimeinen commit
+	Last	Viimeinen
+	Contributors: {contributors} · Commits: {commits}	Avustajat: {contributors} · Commitit: {commits}
+	No contributor data was built into this copy.	Tähän kopioon ei ole sisällytetty avustajatietoja.
+	No model credits were built into this copy.	Tähän kopioon ei ole sisällytetty mallitietoja.
+	Company	Yritys
+	Version	Versio
+	% of all commits	% kaikista commiteista
+	Lines +/−	Rivit +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR:ää, {commits} commitia, +{added} / −{deleted} riviä (Δ {delta}), +{binAdded} / −{binDeleted} binääriresurssia, {first} – {last}
+	Blend If:	Sekoita jos:
+	Channels:	Kanavat:
+	Knockout	Poisto
+	Create new swatch	Luo uusi näyte
+	New Swatch…	Uusi näyte…
+	New Swatch Group…	Uusi näiteryhmä…
+	Import Swatches…	Tuo näytteet…
+	Replace Swatches…	Korvaa näytteet…
+	Export Swatches…	Vie näytteet…
+	Export Swatches for Exchange…	Vie näytteet vaihtoa varten…
+	Reset Swatches	Palauta näytteet
+	Add to Swatches	Lisää näytteisiin
+	Apply At Canvas Bounds	Käytä kuva-alueen rajoilla
+	Color Picker (Text Color)	Värivalitsin (tekstin väri)
+	Color Picker ({name})	Värivalitsin ({name})
+	Color Picker (Fill Color)	Värivalitsin (täyttöväri)
+	Fill color	Täyttöväri
+	Color Picker (Stroke Color)	Värivalitsin (reunuksen väri)
+	Stroke color	Reunuksen väri
+	Pick screen color	Poimi näytön väri
+	Sample a pixel anywhere on the screen	Näytteenota pikseli mistä tahansa näytöltä
+	Click to pick · Esc to cancel	Napsauta poimiaksesi · Esc peruuttaa
+	Pick a screen pixel or press Esc to cancel	Valitse näytön pikseli tai paina Esc peruuttaaksesi
+	Scroll to zoom	Vieritä zoomataksesi
+	Drag to pan · Scroll to zoom · Double-click to fit	Vedä siirtääksesi · Vieritä zoomataksesi · Kaksoisnapsauta sovittaaksesi
+	Show/Hide All Panels	Näytä/piilota kaikki paneelit
+	Show/Hide Panels	Näytä/piilota paneelit
+	Could not open	Avaaminen epäonnistui
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: polku ei ole kelvollista Unicodea; nimeä tiedosto uudelleen ja avaa se uudelleen.
+	Contents:	Sisältö:
+	Custom Pattern:	Mukautettu kuvio:
+	Foreground Color	Edustaväri
+	Color…	Väri…
+	50% Gray	50% harmaa
+	{size} (was {old})	{size} (oli {old})
+	Cone	Kartio
+	Cone (Inverted)	Kartio (käänteinen)
+	Domed	Kuvonmuotoinen
+	Domed (Inverted)	Kuvonmuotoinen (käänteinen)
+	Diagonal (Descending)	Diagonaali (laskeva)
+	Contour Editor	Muotoutumiseditori
+	Anti-aliased	Reunojen pehmennys
+	Corner	Kulma
+	Gloss Contour	Kiiltoääriviiva
+	Contour	Ääriviiva
+	Cone - Inverted	Kartio - käänteinen
+	Cove - Deep	Notko - syvä
+	Cove - Shallow	Notko - matala
+	Half Round	Puolipyöreä
+	Ring	Rengas
+	Ring - Double	Rengas - kaksois
+	Rolling Slope - Descending	Rullaava rinne - laskeva
+	Rounded Steps	Pyöristetyt portaat
+	Sawtooth 1	Sahanterä 1
+	Red Eye Tool	Punasilmäisyyden poistotyökalu
+	Red Eye	Punasilmäisyys
+	Pupil Size	Pupillin koko
+	Darken Amount	Tummennusmäärä
+	Click a red pupil to neutralize it	Napsauta punaista pupillia korjataksesi sen
+	open source	avoin lähdekoodi
+	…and {n} more	…ja {n} muuta
+	Eyedroppers:	Pipetit:
+	Set Black Point	Aseta mustapiste
+	Set Neutral Gray Point	Aseta neutraali harmaapiste
+	Set White Point	Aseta valkopiste
+	Unavailable in this color mode	Ei käytettävissä tässä väritilassa
+	Selection Preview:	Valinnan esikatselu:
+	Black Matte	Musta pohja
+	White Matte	Valkoinen pohja
+	Seafoam	Merivaahto
+	Indigo	Indigonsininen
+	Fuchsia	Fuksia
+	Violet	Violetti
+	Large document: redrawing on the CPU	Suuri dokumentti: uudelleenpiirto suorittimella
+	Redrawing	Piirretään uudelleen
+	This redraw took {seconds} s on the CPU.	Tämä uudelleenpiirto kesti {seconds} s suorittimella.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Muutokset, jotka vaikuttavat koko dokumenttiin, kuten tason sekoitustila, peittävyys tai näkyvyys, piirtävät kaiken uudelleen.
+	The GPU compositor wasn't used: {reason}	GPU-komposiittoria ei käytetty: {reason}
+fontWeight	Thin	Ohut
+fontWeight	ExtraLight	Erittäin kevyt
+fontWeight	Light	Kevyt
+fontWeight	Regular	Normaali
+fontWeight	Medium	Keskiraskas
+fontWeight	SemiBold	Puolilihavoitu
+fontWeight	Bold	Lihavoitu
+fontWeight	ExtraBold	Erittäin lihavoitu
+fontWeight	Black	Musta
+fontWeight	Italic	Kursiivi
+	Pattern Stamp Tool	Kuviotimppotyökalu
+	Pattern Stamp	Kuviotimmi
+	Impressionist	Impressionistinen
+	Rotate View	Kierrä näkymää
+	Rotate View Tool	Näkymän kiertotyökalu
+	Reset View	Palauta näkymä
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Vedä keskustan ympärillä kiertääksesi näkymää  ·  Vaihto rajoittaa 15° välein
+	Dual Axis	Kaksoisakseli
+	Diagonal	Diagonaali
+	Transform Symmetry	Muunnoskeskipiste
+	Point Sample	Pistenäyte
+	3 by 3 Average	3 × 3 keskiarvo
+	5 by 5 Average	5 × 5 keskiarvo
+	11 by 11 Average	11 × 11 keskiarvo
+	31 by 31 Average	31 × 31 keskiarvo
+	51 by 51 Average	51 × 51 keskiarvo
+	101 by 101 Average	101 × 101 keskiarvo
+	Sample Size:	Näytteen koko:
+	All Layers No Adjustments	Kaikki tasot ilman säätöjä
+	Current & Below No Adjustments	Nykyinen ja alemmat ilman säätöjä
+	Show Sampling Ring	Näytä näytteenottorengas
+	Out of gamut for printing: click for the nearest printable colour	Tulostusväriavaruuden ulkopuolella: napsauta löytääksesi lähimmän tulostettavan värin
+	Not a web colour: click for the nearest web colour	Ei ole web-väri: napsauta löytääksesi lähimmän web-värin
+	Color to Alpha…	Väri alfaksi…
+	Transparency Threshold	Läpinäkyvyyskynnys
+	Opacity Threshold	Peittävyyskynnys
+	PhotoSplice — Screen Color Picker	PhotoSplice — Näytön värivalitsin
+	Rasterize svg groups deeper than	Rasteroi SVG-ryhmät, jotka ovat syvemmällä kuin
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 poistaa tämän kynnyksen käytöstä; SVG-ryhmät, jotka on sisäkkäin yli 100 tason syvyyteen, rasteroidaan aina.
+	Rule of Thirds	Kolmasosan sääntö
+	Triangle	Kolmio
+	Golden Ratio	Kultainen leikkaus
+	Golden Spiral	Kultainen spiraali
+	Auto Show Overlay	Näytä peiteautomatiikka
+	Always Show Overlay	Näytä peite aina
+	Never Show Overlay	Älä näytä peitettä koskaan
+	Cycle Overlay	Vaihda peitettä
+	Cycle Orientation	Vaihda suuntaa
+	Set the overlay options for the Crop tool	Aseta rajaustyökalun peiteasetukset
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-klikattu työpöydälle, joka siirtää ikkunoita Alt-vedolla. Aseta ikkunan siirtonäppäimeksi Super tai lukitse Alt kohdasta Ikkuna › Muunnosnäppäimet.
+	Color Picker (Layer Style Color)	Värivalitsin (tason tyylin väri)
+	Auto Hide Notifications	Piilota ilmoitukset automaattisesti
+	Notification Duration (seconds)	Ilmoituksen kesto (sekuntia)
+	Bundle Arrow-Key Nudges	Ryhmitä nuolinäppäinsiirrot
+	Nudge Bundle Pause (ms)	Siirron ryhmityksen tauko (ms)
+	Appearance Mode	Ulkoasutila
+	Dark Theme	Tumma teema
+	Light Theme	Vaalea teema
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Seuraava ulkoasutila
+	Sync with system	Synkronoi järjestelmän kanssa
+	Active	Aktiivinen
+	Color Picker (Solid Color)	Värivalitsin (tasainen väri)
+	Straighten the image by drawing a line on it	Suorista kuva piirtämällä siihen viiva
+	Set additional Crop options	Aseta ylimääräiset rajausasetukset
+	Show Cropped Area	Näytä rajattu alue
+	Enable Crop Shield	Ota käyttöön rajaussuoja
+	Match Canvas	Sopeuta pohjaan
+	Auto Adjust Opacity	Säädä peittävyyttä automaattisesti
+	Crop Shield color	Rajaussuojan väri
+	Color Picker (Crop Shield Color)	Värivalitsin (rajaussuojan väri)
+	From Center	Keskeltä
+	Link radii	Yhdistä säteet
+	Star Ratio:	Tähden suhde:
+	Create Rectangle	Luo suorakulmio
+	Create Ellipse	Luo ellipsi
+	Create Triangle	Luo kolmio
+	Create Polygon	Luo monikulmio
+	Pressure curve	Paineen käyrä
+	Click to add a point, right-click to remove	Lisää piste napsauttamalla, poista napsauttamalla hiiren kakkospainikkeella
+	Some brush presets could not be loaded	Joitakin siveltimen esiasetuksia ei voitu ladata
+	Retry saving presets	Yritä esiasetusten tallennusta uudelleen
+	Brush preset changes are not saved: {error}	Siveltimen esiasetuksen muutoksia ei ole tallennettu: {error}
+	Keep this tab open to retain your brushes.	Pidä tämä välilehti auki siveltimien säilyttämiseksi.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Selaimen tallennustila ei ole käytettävissä; siveltimet ovat vain istuntokohtaisia. Pidä tämä välilehti auki niiden säilyttämiseksi.
+	Saving brush presets… Keep this tab open until saving finishes.	Tallennetaan siveltimen esiasetuksia… Pidä tämä välilehti auki, kunnes tallennus on valmis.
+	Reflect	Heijasta
+	Glow	Hehku
+	Negation	Kieltö
+	XOR	Pois poissulkeva OR
+	Color Burn (Paint.NET)	Värin poltto (Paint.NET)
+	Color Dodge (Paint.NET)	Värin väistö (Paint.NET)
+	Stroke Options	Reunaviivan asetukset
+	Solid	Yhtenäinen
+	Dashed	Katkoviiva
+	Dotted	Pisteviiva
+	Alignment	Kohdistus
+	Caps	Päätteet
+	Butt / Flat	Puskuri / Tasainen
+	Corners	Kulmat
+	Miter	Jiiri
+	Round	Pyöreä
+	Bevel	Viiste
+	Miter limit	Jiiriraja
+	Dashed line	Katkoviiva
+	Dash	Veto
+	Gap	Väli
+	Dash / gap lengths × stroke width	Vedon / välin pituudet × viivan leveys
+	Add pair	Lisää pari
+	Remove pair	Poista pari
+	Dash offset	Katkon siirtymä
+	Open paths use centered strokes	Avoimet polut käyttävät keskitettyjä viivoja
+	Use finite lengths and a positive pattern total	Käytä rajallisia pituuksia ja positiivista kuvion kokonaismäärää
+	No subject found — try Object Selection or the Lasso	Kohdetta ei löytynyt — kokeile kohdevalintaa tai lasoa
+	Quick Selection found nothing there	Pikavalinta ei löytänyt sieltä mitään
+	Object Selection found nothing there — try a tighter rectangle	Kohdevalinta ei löytänyt sieltä mitään — kokeile tiukempaa suorakulmiota
+	No subject found — try a rectangle around the object	Kohdetta ei löytynyt — kokeile kohteen ympärillä olevaa suorakulmiota
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Napsauta ensimmäistä pistettä tai sulje painamalla {key} · {del} poistaa pisteen · Esc peruuttaa
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Napsauta ja liiku reunaa pitkin · kiinnitä piste napsauttamalla · {alt}-napsautus tekee suoran segmentin · kaksoisnapsautus sulkee
+	Follows only edges this close to the pointer ([ and ] change it)	Seuraa vain osoittimen lähellä olevia reunoja ([ ja ] muuttavat sitä)
+	Higher values follow only edges that contrast sharply with their surroundings	Korkeammat arvot seuraavat vain reunoja, jotka erottuvat jyrkästi ympäristöstään
+	How often fastening points are placed by themselves	Kuinka usein kiinnityspisteet asetetaan automaattisesti
+	Appearance Settings…	Ulkoasuasetukset…
+	Add to favorites	Lisää suosikkeihin
+	Remove from favorites	Poista suosikeista
+	Camera Data	Kameran tiedot
+cameraData	Make	Valmistaja
+cameraData	Model	Malli
+cameraData	Date Taken	Kuvauspäivä
+cameraData	Exposure	Valotusaika
+cameraData	F-Stop	Aukko
+cameraData	ISO Speed	ISO-herkkyys
+cameraData	Focal Length	Polttoväli
+cameraData	Focal Length (35 mm)	Polttoväli (35 mm)
+cameraData	Lens	Objektiivi
+	Activate Panel	Ota paneeli käyttöön
+	Change Panel Group	Vaihda paneeliryhmää
+	Change Panel Layout	Vaihda paneeliasettelua
+	Close Panel	Sulje paneeli
+	Dock Panel	Telakoi paneeli
+	Float Panel	Kelluva paneeli
+	Move Panel	Siirrä paneelia
+	Group with	Ryhmitä yhteen
+	Panel menu	Paneelivalikko
+	Resize panel window	Muuta paneeli-ikkunan kokoa
+	Resize panels	Muuta paneelien kokoa
+	Use Classic Mode	Käytä klassista tilaa
+	Auto Center Preview	Keskitä esikatselu automaattisesti
+	Next Document	Seuraava asiakirja
+	Previous Document	Edellinen asiakirja
+	W x H x Resolution	L x K x Resoluutio
+	Front Image	Etukuva
+	Frame Tool	Kehystystyökalu
+	Create a new rectangular frame	Luo uusi suorakulmainen kehys
+	Create a new elliptical frame	Luo uusi elliptinen kehys
+	Include in playback	Sisällytä toistoon
+	Perspective Crop Tool	Perspektiivinen rajaustyökalu
+	Show Grid	Näytä ruudukko
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Vedä laatikko tai napsauta neljää kulmaa · vedä kulmat vääntyneen muodon reunoille · {commit} vahvistaa · Esc peruuttaa
+	Artboard Tool	Piirtoalustatyökalu
+	Make Portrait	Tee pystysuuntainen
+	Make Landscape	Tee vaakasuuntainen
+	Add New Artboard	Lisää uusi piirtoalusta
+	Freeform Pen Tool	Vapaan käden kynätyökalu
+	Curvature Pen Tool	Käyräkynätyökalu
+	Curve Fit:	Käyrän sovitus:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Vedä: piirrä vapaasti · {alt}-napsautus: suora segmentti · Vapauta aloituspisteeseen: sulje
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Napsauta: tasainen piste · Kaksoisnapsautus: kulma · Vedä pistettä: siirrä · Napsauta ensimmäistä pistettä: sulje · {key} viimeistele
+	New Crop Preset…	Uusi rajauksen esiasetus…
+	Delete Crop Preset…	Poista rajauksen esiasetus…
+	Select the crop presets to delete:	Valitse poistettavat rajauksen esiasetukset:
+	Select the crop presets to delete	Valitse poistettavat rajauksen esiasetukset
+	Enter a name for the crop preset	Kirjoita rajauksen esiasetuksen nimi
+	There is no crop size or ratio to save	Tallennettavaa rajauskokoa tai -suhdetta ei ole
+	Scale:	Mittakaava:
+	Snap to Origin	Tartu alkuperään
+	Search settings…	Hae asetuksia…
+	No matching settings	Ei vastaavia asetuksia
+	Loading fonts…	Ladataan fontteja…
+	Response curve	Vastekäyrä
+	Tool	Työkalu
+	Simulate Pressure	Simuloi painetta
+	Stroke Path…	Piirrä polku…
+	Background Eraser	Taustapyyhin
+	Healing Brush	Korjaussivellin
+	Spot Healing Brush	Pikakorjaussivellin
+	Smudge	Sormi
+	Sponge	Sieni
+	Amount:	Määrä:
+	Protect:	Suojaa:
+	Protect skin tones	Suojaa ihon sävyjä
+	Edit points to modify the curve	Muokkaa pisteitä käyrän muuttamiseksi
+	Draw to modify the curve	Piirrä muuttaaksesi käyrää
+curves	Smooth	Tasoita
+	Smooth the curve values	Tasoita käyrän arvoja
+	Drag to draw the curve · {key}-click draws a straight line	Vedä piirtääksesi käyrän · {key}-napsautus piirtää suoran viivan
+	Edit Plane	Muokkaa tasoa
+	Create Plane	Luo taso
+	Grid Size:	Ruudukon koko:
+	Vanishing Point: click four corners to create a plane	Katoamispiste: luo taso napsauttamalla neljää kulmaa
+	Vanishing Point is not active	Katoamispiste ei ole aktiivinen
+	Apply Vanishing Point ({key})	Käytä katoamispistettä ({key})
+	Fix the red plane first: its corners must form a convex quad	Korjaa ensin punainen taso: sen kulmien on muodostettava kupera nelikulmio
+	Onion Skin	Sipulinkuori
+	Marching Ants	Kävelevät muurahaiset
+	On Black	Mustalla
+	On White	Valkoisella
+	On Layers	Tasoilla
+	Show Edge	Näytä reuna
+	Show Original	Näytä alkuperäinen
+	F cycles the views; hold X to see the image	F selaa näkymiä; pidä X painettuna nähdäksesi kuvan
+	Refine Edge Brush (R)	Reunanparannussivellin (R)
+	Expand Detection Area	Laajenna tunnistusaluetta
+	Restore Original Edge	Palauta alkuperäinen reuna
+	Paint over hair or fur on the image; Alt paints the other mode	Maalaa hiusten tai turkin päälle kuvassa; Alt maalaa toista tilaa
+	Clear Brush Strokes	Tyhjennä siveltimen vedot
+	Show rulers	Näytä viivaimet
+	Presentation	Esitys
+	Click to place · Alt-click or drag off-canvas to remove	Aseta napsauttamalla · Alt-napsauta tai vedä pois piirtoalustalta poistaaksesi
+	No document open	Ei asiakirjaa avoinna
+	{n} of {max} sample points	{n} / {max} otospistettä
+	Emulsion Down	Emulsio alaspäin
+	Functions	Toiminnot
+	Print Resolution:	Tulostustarkkuus:
+	Use Previous Layer to Create Clipping Mask	Käytä edellistä tasoa leikkausmaskin luomiseen
+	Fill with {mode}-neutral color (white)	Täytä tilan {mode} neutraalilla värillä (valkoinen)
+	Fill with {mode}-neutral color (black)	Täytä tilan {mode} neutraalilla värillä (musta)
+	Fill with {mode}-neutral color (50% gray)	Täytä tilan {mode} neutraalilla värillä (50 % harmaa)
+	(No neutral color exists for {mode} mode.)	(Tilalle {mode} ei ole olemassa neutraalia väriä.)
+	Apply mask to layer before removing?	Käytetäänkö maski tasoon ennen poistamista?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Taso tai sen maski on muuttunut. Vedä maski roskakoriin uudelleen.
+	Delete the vector mask?	Poistetaanko vektorimaski?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Vientiin {n} näyte tiedostoon {file}|Vientiin {n} näytettä tiedostoon {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Tuotu {n} sivellin ryhmästä {group}|Tuotu {n} sivellintä ryhmästä {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Tuotu {n} näyte tiedostosta {file}|Tuotu {n} näytettä tiedostosta {file}
+@plural	Played {n} step|Played {n} steps	Toistettu {n} vaihe|Toistettu {n} vaihetta
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Päivitetty {n} levyltä muuttunut linkitetty älykäs kohde|Päivitetty {n} levyltä muuttunutta linkitettyä älykästä kohdetta
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Tallennettu verkkoon: {n} tiedosto|Tallennettu verkkoon: {n} tiedostoa
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} tämän koosteen tallentama taso poistettiin. Päivitä kooste tai tyhjennä varoitus.|{n} tämän koosteen tallentamaa tasoa poistettiin. Päivitä kooste tai tyhjennä varoitus.
+@plural	{n} plane|{n} planes	{n} taso|{n} tasoa
+@plural	{n} preset|{n} presets	{n} esiasetus|{n} esiasetusta
+@plural	{n} sample point removed|{n} sample points removed	{n} otospiste poistettu|{n} otospistettä poistettu
+@plural	{n} slice|{n} slices	{n} lohko|{n} lohkoa
+@plural	{n} step|{n} steps	{n} vaihe|{n} vaihetta
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} muu siveltimen esiasetuksen varoitus)|{warning} (+{n} muuta siveltimen esiasetuksen varoitusta)}},{i:707,tr:
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} varoituksella {n}|{what} varoituksella {n}
+	Light Blue	Vaaleansininen
+	Light Red	Vaaleanpunainen
+	Medium Blue	Keskisininen
+	Light Gray	Vaaleanharmaa
+	No	Ei
+	Yes	Kyllä
+	Delete Smart Filters	Poista älykkäät suodattimet
+	Enable Smart Filters	Ota älykkäät suodattimet käyttöön
+	New Layer…	Uusi taso…
+	Delete Layer…	Poista taso…
+	Select Similar Colors	Valitse samanlaiset värit
+	New Selection	Uusi valinta
+	Canvas rotation	Piirtoalustan kierto
+	Extensions	Laajennukset
+	Libraries	Kirjastot
+	3D	3D
+	Toolbars	Työkalurivit
+	Wand	Taikasauva
+	Healing	Korjaus
+	Pen	Kynä
+	Hand	Käsi
+	Sampler	Näytteenottaja
+	Note tool	Muistiinpanotyökalu
+	Magnetic Lasso	Magneettinen laso
+	Art History Brush	Taidehistoriasivellin
+	Spot Healing	Pikakorjaus
+	Perspective Crop	Perspektiivinen rajaus
+	Dodge/Burn	Vähennys/Poltto
+	Dynamics	Dynamiikka
+	Tilt	Kallistus
+	Defaults restored.	Oletusasetukset palautettu.
+	Stop	Pysäytä
+	Create new set	Luo uusi setti
+	Technology Previews	Teknologia-esikatselut
+	Create new layer	Luo uusi taso
+	Group · {n} layer	Ryhmä · {n} taso
+	General Blend	Yleinen sekoitus
+	Advanced Blending	Edistynyt sekoitus
+	RGB	RGB
+	Spot Channel	Erikoisvärikanava
+	Working Gray Plate	Työskentelevä harmaa laatta
+	HSL/Grayscale	HSL / Harmaasävy
+	Tone Curve	Sävytyskäyrä
+	Split Toning	Halkaisuväritys
+	Lens Corrections	Linssikorjaukset
+	Camera Calibration	Kameran kalibrointi
+	Snapshots	Tilannevedokset
+	Recovery	Palautus
+	Fill Light	Valotusvalo
+	Convert to Grayscale	Muunna harmaasävyiksi
+	Sharpness	Terävyys
+	Color Noise Reduction	Värikohinan vaimennus
+	Luminance Smoothness	Luminanssin pehmeys
+	Lens	Linssi
+	ISO	ISO
+	Focal Length35mm	Polttoväli 35 mm
+	Aspect Ratio	Kuvasuhde
+	Time	Aika
+	Enter description…	Kirjoita kuvaus…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Teollisuusstandardi
+	Uncoated CMYK	Pinnoittamaton CMYK
+	Newspaper	Sanomalehti
+	Working Spaces	Työtilat
+	Color Management Policies	Värinhallintakäytännöt
+	Detect Faces	Tunnista kasvot
+	Localize Color Clusters	Paikallista värikasat
+	Duplicated selection name	Kahdennetun valinnan nimi
+	Operation	Toiminto
+	New channel only	Vain uusi kanava
+	Masked Areas	Peitetyt alueet
+	Selected Areas	Valitut alueet
+	Color indicates	Väri osoittaa
+	Create Snapshot	Luo tilannevedos
+	Delete Snapshot	Poista tilannevedos
+	New Snapshot	Uusi tilannevedos
+	Snapshot 1	Tilannevedos 1
+	Step Forward	Astu eteenpäin
+	Step Backward	Astu taaksepäin
+	Nonlinear History	Epälineaarinen historia
+	Set New Snapshot as Default	Aseta uusi tilannevedos oletukseksi
+	Automatically Create First Snapshot	Luo ensimmäinen tilannevedos automaattisesti
+	Automatically Create New Snapshot When Saving	Luo uusi tilannevedos automaattisesti tallennettaessa
+	Show New Snapshot Dialog by Default	Näytä Uusi tilannevedos -valintaikkuna oletuksena
+	Clear History	Tyhjennä historia
+	Panel Options…	Paneelin asetukset…
+	View menu	Näytä-valikko
+	Keep view in sync	Pidä näkymä synkronoituna
+	{zoom}%	{zoom} %
+	Mouse Controls	Hiiriohjaus
+	Initial Direction of Stroke	Vedon alkusuunta
+	Direction of Stroke	Vedon suunta
+	Humidity	Ilmankosteus
+	Auto Clean Brush	Puhdista sivellin automaattisesti
+	Spacing:	Välistys:
+	New Layer from Brush	Uusi taso siveltimestä
+	New Brush	Uusi sivellin
+	New Tool Preset	Uusi työkalun esiasetus
+	Auto-Leading	Automaattinen rivinväli
+	Scale Horizontally	Skaalaa vaakasuunnassa
+	Scale Vertically	Skaalaa pystysuunnassa
+	Baseline Shift	Perustason siirto
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac terävä
+	Mac Crisp	Mac tarkka
+	Mac Strong	Mac vahva
+	Mac Smooth	Mac pehmeä
+	Superscript	Yläindeksi
+	Subscript	Alaindeksi
+	Ligature	Ligatuuri
+	Alternative	Vaihtoehto
+	Ultra Light	Erittäin kevyt
+	Extra Light	Lisäkevyt
+	Semi Bold	Puolilihava
+	Extra Bold	Lisälihava
+	Ultra Bold	Erittäin lihava
+	Condensed	Tiivistetty
+	First Line Indent	Ensimmäisen rivin sisennys
+	Hanging Punctuation	Riippuva välimerkki
+	Roman Hanging Punctuation	Roomalainen riippuva välimerkki
+	Avoid Widows/Orphans	Vältä leski- ja orporivejä
+	Compose	Ladonta
+	Adobe Single-line Composer	Adobe-yksirivinen latoja
+	Adobe Every-line Composer	Adobe-monirivinen latoja
+	Word Spacing	Sanavälistys
+	Letter Spacing	Kirjainvälistys
+	Glyph Scaling	Glyfien skaalaus
+	Auto-leading %	Automaattinen rivinväli %
+	Single Word Justification	Yksittäisen sanan tasaus
+	Justify	Tasaa
+	Glyph	Glyfi
+	Alternates for Current Selection	Nykyisen valinnan vaihtoehdot
+	Digits	Numerot
+	Path:	Polku:
+	Path to Illustrator…	Polku Illustratoriin…
+	Clipping Path	Leikkauspolku
+	New Path	Uusi polku
+	Duplicate Path	Kahdenna polku
+	Auto-Hide	Piilota automaattisesti
+	X	X
+	Y	Y
+	Frame Sync	Kehyssynkronointi
+	Quick Sync	Pikautus synkronointi
+	Audio	Ääni
+	Frame Duration	Kehyksen kesto
+	Loop	Toista uudelleen
+	Split at Playhead	Jaa toistopäästä
+	Flatten Frames Into Clips	Tiivistä kehykset leikkeiksi
+	Flatten Frames Into Layers	Tiivistä kehykset tasoiksi
+	Convert Frames > Video Layers	Muunna kehykset > videotasot
+	New Video Layer	Uusi videotaso
+	New Video Group	Uusi videoryhmä
+	Limit Playback	Rajoita toistoa
+	Enable Timeline Quick Config	Ota käyttöön aikajanan pikamääritys
+	Set Start Timecode…	Aseta alkuaikakoodi…
+	Timecode	Aikakoodi
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Nykyinen aika
+	Out	Loppu
+	In	Alku
+	Duration	Kesto
+	Repeat	Toista
+	Play Once	Toista kerran
+	Info Options…	Tietojen asetukset…
+	First Color Readout	Ensimmäinen värilukema
+	Second Color Readout	Toinen värilukema
+	Actual Color	Todellinen väri
+	Grayscale Slider	Harmaasävysäädin
+	Web Color	Verkkoväri
+	HSB Color	HSB-väri
+	Total Ink	Musteen kokonaismäärä
+	Opacity Mask	Peittävyysmaski
+	Document Size	Asiakirjan koko
+	Timing	Ajoitus
+	Status Information	Tilatiedot
+	Saved Multichannel	Tallennettu monikanavainen
+	Mouse Coordinates	Hiiren koordinaatit
+	Ruler Units	Viivainyksiköt
+	Hide	Piilota
+	Restore last viewed comp	Palauta viimeksi katsottu koostumus
+	Select All Layers	Valitse kaikki tasot
+	Keep proportions	Säilytä mittasuhteet
+	Interpolation	Interpolointi
+	Caption	Kuvateksti
+	Caption Credits	Kuvatekstin tekijänoikeustiedot
+	Keywords	Avainsanat
+	Copyright Info URL	Tekijänoikeustietojen URL
+	Copyright Status	Tekijänoikeuden tila
+	Copyrighted	Tekijänoikeussuojattu
+	Public Domain	Julkinen omaisuus
+	Unknown	Tuntematon
+	Credit	Tekijätiedot
+	Transmission Reference	Lähetystunniste
+	Urgency	Kiireellisyys
+	High	Korkea
+	Low	Matala
+	Category	Luokka
+	Supplemental Categories	Lisäluokat
+	Object Name / Title	Kohteen nimi / otsikko
+	Date Created	Luontipäivämäärä
+	City	Kaupunki
+	Province / State	Maakunta / osavaltio
+	Country	Maa
+	Byline	Kirjoittaja
+	Byline Title	Kirjoittajan tittel
+	Phone	Puhelin
+	Email	Sähköposti
+	URLs	URL-osoitteet
+	Last Modified	Viimeksi muokattu
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Kameran malli
+	Camera Make	Kameran valmistaja
+	EXIF Version	EXIF-versio
+	Exposure Program	Valotusohjelma
+	Aperture	Aukko
+	Shutter Speed	Valotusaika
+	Metering Mode	Valonmittaustapa
+	Light Source	Valonlähde
+	Flash	Salama
+	Lens Info	Objektiivin tiedot
+	ISO Speed	ISO-herkkyys
+	Subject Distance	Kohteen etäisyys
+	DateTime Original	Alkuperäinen pvm ja aika
+	Create Date	Luontipäivämäärä
+	Modify Date	Muokkauspäivämäärä
+	Raw Data	Raakadata
+	Import…	Tuo…
+	PDF Presentation…	PDF-esitys…
+	Create Multiple Picture Packages	Luo useita kuvapaketteja
+	Picture Package…	Kuvapaketti…
+	Web Photo Gallery…	Verkkokuvagalleria…
+	Choose…	Valitse…
+	Select Folder…	Valitse kansio…
+	Override Action "Save" Commands	Korvaa toimenpiteen Tallenna-komennot
+	Compatibility	Yhteensopivuus
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Sisällytä ICC-profiili
+	Error File	Virhetiedosto
+	Stop For Errors	Pysäytä virheiden sattuessa
+	Log Errors To File	Kirjaa virheet tiedostoon
+	Errors	Virheet
+	Settings	Asetukset
+	Settings:	Asetukset:
+	Working Space	Työtila
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Harmaa:
+	Spot:	P Asetusväri / Spotti:
+	Advanced Controls	Lisäasetukset
+	Desaturate Monitor Colors By	Desaturaatiota näyttöväreistä verran
+	Blend RGB Colors Using Gamma 1.0	Sekoita RGB-värit gamma-arvolla 1.0
+	Profile Mismatches: Ask When Opening	Profiilivirheet: Kysy avattaessa
+	Ask When Pasting	Kysy liitettäessä
+	Missing Profiles: Ask When Opening	Puuttuvat profiilit: Kysy avattaessa
+	Embed profiles	Upota profiilit
+	Ask Before Saving Saved Embedded	Kysy ennen tallennusta, kun profiili on upotettu
+	Coerce to sRGB	Pakota sRGB:hen
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafiikka ja verkko
+	Minimalistic	Minimalistinen
+	Expand All Groups	Laajenna kaikki ryhmät
+	Photo (2 × 3 in)	Valokuva (2 × 3 tuumaa)
+	Photo (4 × 6 in)	Valokuva (4 × 6 tuumaa)
+	Photo (5 × 7 in)	Valokuva (5 × 7 tuumaa)
+	Photo (8 × 10 in)	Valokuva (8 × 10 tuumaa)
+	Recent Items	Viimeisimmät kohteet
+	Delete Preset…	Poista esiasetus…
+	Preset Name:	Esiasetuksen nimi:
+	Width and Height	Leveys ja korkeus
+	Color Profile	Väriprofiili
+	Units	Yksiköt
+	Create new count group	Luo uusi laskentaryhmä
+	Adjustment Layer	Säätötaso
+	Drag to move the layer	Vedä siirtääksesi tasoa
+	Go to Layer	Siirry tasoon
+	After (X)	Jälkeen (X)
+	Current	Nykyinen
+	Reference point location	Viittauspisteen sijainti
+	Toggle reference point	Vaihda viittauspistettä
+	Add Pins	Lisää nuppineulat
+	Delete Pins	Poista nuppineulat
+	Rotate Auto	Automaattinen kierto
+	Rotate Fixed	Kiinteä kierto
+	Select Plane	Valitse taso
+	Measure	Mittaa
+	Heal	Korjaus
+	Heal Off	Korjaus pois päältä
+	Heal On	Korjaus päällä
+	Heal Auto	Automaattinen korjaus
+	Blend	Sekoita
+	Brush Size	Siveltimen koko
+	Heal Color	Korjauksen väri
+	Result	Tulos
+	Duplicate	Kaksoiskappale
+	Fast	Nopea
+	Accurate	Tarkka
+	Add to	Lisää kohteeseen
+	Subtract from	Vähennä kohteesta
+	Intersect with	Leikkaa kohteen kanssa
+	Capture Comp	Tallenna sommittelu
+	No Layer Comps	Ei tasosommiteluja
+	Adobe PDF Presets…	Adobe PDF -esiasetukset…
+	3D…	3D…
+	Technology Previews…	Teknologia-esikatselut…
+	Add a mask  (from the selection; ⌥ inverts)	Lisää maski (valinnasta; ⌥ kääntää)
+	Add to selection  (⇧)	Lisää valintaan (⇧)
+	Airbrush: keeps painting while the pointer rests.	Ilmasivellin: jatkaa maalaamista osoittimen ollessa paikoillaan.
+	Click the first point or press ↵ to close · Esc cancels	Napsauta ensimmäistä pistettä tai paina ↵ sulkeaksesi · Esc peruuttaa
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Napsauta lisätäksesi pisteen · vedä pois, ⌘/Ctrl-napsauta tai Poista poistaaksesi
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Napsauta ottaaksesi käyttöön, ⌥-napsauta poistaaksesi ohitukset, kaksoisnapsauta tyyliasetuksia varten
+	Click to zoom in  ·  ⌥-click to zoom out	Napsauta lähentääksesi · ⌥-napsauta loitontaaksesi
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Napsauta: kulma · Vedä: pehmeä · Napsauta ensimmäistä pistettä: sulje · ↩ valmis · Esc peruuta
+	Commit Perspective Warp (↩)	Käytä perspektiivivääristystä (↩)
+	Commit Puppet Warp (↩)	Käytä nukkevääristystä (↩)
+	Commit any current edits (⌘↩)	Käytä nykyisiä muutoksia (⌘↩)
+	Commit current crop operation  (↵)	Käytä nykyistä rajaustoimintoa (↵)
+	Commit transform (↩)	Käytä muunnosta (↩)
+	Commit warp (↩)	Käytä vääristystä (↩)
+	Create a new layer  (⇧⌘N)	Luo uusi taso (⇧⌘N)
+	Custom pattern	Mukautettu kuvio
+	General Brushes	Yleiset siveltimet
+	Grid  (⌘')	Ruudukko (⌘')
+	Intersect with selection  (⇧⌥)	Leikkaa valinnan kanssa (⇧⌥)
+	New document…     ⌘N	Uusi asiakirja…     ⌘N
+	Open…     ⌘O	Avaa…     ⌘O
+	Rulers  (⌘R)	Viivaimet (⌘R)
+	Search commands (⌘K)	Etsi komentoja (⌘K)
+	Show Guides  (⌘;)	Näytä apuviivat (⌘;)
+	Subtract from selection  (⌥)	Vähennä valinnasta (⌥)
+	Uses the foreground and background colors.	Käyttää edusta- ja taustavärejä.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigoit   ↵ suoritat   esc suljet
+	Adds grain to the soft edges of the brush tip.	Lisää rakeisuutta siveltimen kärjen pehmeisiin reunoihin.
+	Keeps the current texture when switching presets.	Säilyttää nykyisen tekstuurin vaihdettaessa esiasetuksia.
+	Watercolour look: lighter interior, darker rims.	Akvarelli-ilme: vaaleampi sisäosa, tummemmat reunat.
+	Collapse group  (⌥-click: all groups)	Tiivistä ryhmä (⌥-napsautus: kaikki ryhmät)
+	Expand group  (⌥-click: all groups)	Laajenna ryhmä (⌥-napsautus: kaikki ryhmät)
+	Hide the layer's effects  (⌥-click: all layers)	Piilota tason tehosteet (⌥-napsautus: kaikki tasot)
+	Show the layer's effects  (⌥-click: all layers)	Näytä tason tehosteet (⌥-napsautus: kaikki tasot)
+cameraRaw	Blacks	Mustat
+cameraRaw	Masking	Maskaus
+cameraRaw	Luminance	Luminanssi
+cameraRaw	Color	Väri
+cameraRaw	Vibrance	Eloisuus
+cameraRaw	Color Grading	Värin määritys
+cameraRaw	Global	Yleinen
+cameraRaw	Hue	Sävy
+cameraRaw	Luminance Detail	Luminanssin yksityiskohdat
+cameraRaw	Color Detail	Värin yksityiskohdat
+cameraRaw	Roughness	Karheus
+cameraRaw	Whites	Valkoiset
+	Content-Aware Move Tool	Sisältötietoinen siirtotyökalu
+layerLabel	No Color	Ei väriä
+	Preferences…	Asetukset…
+	Actual Pixels	Todelliset pikselit
+	Clipping Mask	Leikkausmaski
+	Tool Options	Työkalun asetukset
+	Color Picker	Värinvalitsin
+	Color Swatches	Värimallit
+	Linear Dodge	Lineaarinen vähennys
+	Preview Image	Kuvan esikatselu
+	Save As	Tallenna nimellä
+	Remove All	Poista kaikki
+	Unlock	Poista lukitus
+	Enable	Ota käyttöön
+	Disable	Poista käytöstä
+	On	Päällä
+	Clear Selection	Tyhjennä valinta
+	Invert Selection	Käännä valinta
+	Select Inverse	Käännä valinta
+	Contract	Supista
+	Sample Size	Otoksen koko
+	Strength	Voimakkuus
+	Gamma	Gamma
+	Input	Syöte
+	Input Levels	Syötetason tasot
+	Output Levels	Tulostason tasot
+	Layer Styles	Tason tyylit
+	Blending Mode	Sekoitustila
+	Fill Color	Täyttöväri
+	Stroke Color	Reunuksen väri
+	Stroke Width	Reunuksen leveys
+	Shadow	Varjo
+	Adjustment Layers	Säätötasot
+	Text Layer	Tekstitaso
+	Documents	Asiakirjat
+	File Name	Tiedostonimi
+	File Format	Tiedostomuoto
+	Compression	Pakkaus
+	Artboards	Artboard-tasot
+	Snap to Grid	Kohdista ruudukkoon
+	Full Screen	Koko näyttö
+	Fullscreen	Koko näyttö
+	Workspaces	Työtilat
+	Show All	Näytä kaikki
+	Hidden	Piilotettu
+	Duplicate Layer	Kaksoiskappale tasosta
+	Ungroup	Purka ryhmittely
+	Lock Transparent Pixels	Lukitse läpinäkyvät pikselit
+	Lock Image Pixels	Lukitse kuvapikselit
+	Lock Position	Lukitse sijainti
+	Lock All	Lukitse kaikki
+	Show Rulers	Näytä viivaimet
+	Guide Layout…	Apuviivojen asettelu…
+	Page Setup…	Sivun asetukset…
+	Reset Preferences	Palauta asetukset
+	Documentation	Ohjeet
+	Check for Updates	Tarkista päivitykset
+	Loading…	Ladataan…
+	Processing…	Käsitellään…
+	Saving…	Tallennetaan…
+	Exporting…	Viedään…
+	Please wait…	Odota…
+	No selection	Ei valintaa
+	No layers	Ei tasoja
+	No recent files	Ei aikaisempia tiedostoja
+	Unsupported file format	Tuntematon tiedostomuoto
+	Failed to open file	Tiedoston avaaminen epäonnistui
+	Failed to save file	Tiedoston tallennus epäonnistui
+	Operation canceled	Toiminto peruutettu
+	Changes have not been saved.	Muutoksia ei ole tallennettu.
+	Are you sure?	Oletko varma?
+	Discard Changes	Hylkää muutokset
+	Recent Files	Viimeisimmät tiedostot
+	Open File	Avaa tiedosto
+	Save File	Tallenna tiedosto
+	Save Changes	Tallenna muutokset
+	Rendering…	Renderöidään…
+	Importing…	Tuodaan…
+	Ready	Valmis
+	Failed	Epäonnistui
+	Warning	Varoitus
+	Information	Tiedot
+	Retry	Yritä uudelleen
+	Continue	Jatka
+	Skip	Ohita
+	Resume	Jatka
+	Reset All	Palauta kaikki
+	Defaults	Oletukset
+	Apply to All	Käytä kaikkiin
+	Confirm	Vahvista
+	Finish	Valmis
+	Back	Takaisin
+	Next	Seuraava
+	Previous	Edellinen
+	More	Lisää
+	Less	Vähemmän
+	Manual	Manuaalinen
+	Disabled	Poistettu käytöstä
+	Locked	Lukittu
+	Unlocked	Lukitsematon
+	Delete…	Poista…
+	Create…	Luo…
+	Edit…	Muokkaa…
+	Change…	Vaihda…
+	Transformation	Muunnos
+	Scaling	Skaalaus
+	Canvas Size	Kuva-alan koko
+	Percentage	Prosenttiosuus
+	Degrees	Astetta
+	Middle	Keskiosa
+	Diameter	Halkaisija
+	Intensity	Voimakkuus
+	Sensitivity	Herkkyys
+	Softness	Pehmeys
+	Feather Radius	Reunan pehmennyksen säde
+	Library	Kirjasto
+	Layer Properties	Tason ominaisuudet
+	Groups	Ryhmät
+	Masks	Maskit
+	Add Mask	Lisää maski
+	Delete Mask	Poista maski
+	Invert Mask	Käännä maski
+	Enable Mask	Ota maski käyttöön
+	Disable Mask	Poista maski käytöstä
+	Apply Mask	Käytä maskia
+	Import Settings	Tuo asetukset
+	Export Settings	Vie asetukset
+	Shortcut	Pikanäppäin
+	Shortcuts	Pikanäppäimet
+	Keyboard	Näppäimistö
+	Mouse	Hiiri
+	Tablet	Piirtopöytä
+	Display	Näyttö
+	Panel	Paneeli
+	Hide Grid	Piilota ruudukko
+	Fit to Window	Sovita ikkunaan
+	Live Preview	Reaaliaikainen esikatselu
+	Before	Ennen
+	After	Jälkeen
+	Compare	Vertaa
+	File Size	Tiedostokoko
+	Filename	Tiedostonimi
+	Folder	Kansio
+	Open Folder	Avaa kansio
+	Choose Folder	Valitse kansio
+	Browse	Selaa
+	Find	Etsi
+	Replace	Korvaa
+	Date	Pvm
+	Learn More	Lisätietoja
+	Report a Bug	Ilmoita ohjelmistovirheestä
+	Updates	Päivitykset
+	Update	Päivitä
+	Restart Required	Vaatii uudelleenkäynnistyksen
+	Restart	Käynnistä uudelleen
+	Quit	Lopeta
+	Quit PhotoSplice	Lopeta PhotoSplice
+	Close Window	Sulje ikkuna
+	New Window	Uusi ikkuna
+	Open Image	Avaa kuva
+	Save Image	Tallenna kuva
+	Export Image	Vie kuva
+	Import Image	Tuo kuva
+	Export As	Vie nimellä
+	Export to	Vie kohteeseen
+	Export Options	Vientiasetukset
+	Import Options	Tuontiasetukset
+	No Selection	Ei valintaa
+	No Document	Ei asiakirjaa
+	No Image	Ei kuvaa
+	No Layers	Ei tasoja
+	No Results	Ei tuloksia
+	No Results Found	Tuloksia ei löytynyt
+	Nothing to Undo	Ei kumottavaa
+	Nothing to Redo	Ei toistettavaa
+	Changes Saved	Muutokset tallennettu
+	Unsaved Changes	Tallentamattomat muutokset
+	Save before closing?	Tallennetaanko ennen sulkemista?
+	Are you sure you want to quit?	Haluatko varmasti lopettaa?
+	The file could not be opened.	Tiedoston avaaminen epäonnistui.
+	The file could not be saved.	Tiedoston tallentaminen epäonnistui.
+	Unsupported format	Tuntematon tiedostomuoto
+	Out of memory	Muisti loppui
+	Permission denied	Käyttö estetty
+	File not found	Tiedostoa ei löydy
+	Operation failed	Toiminto epäonnistui
+	Operation completed	Toiminto valmis
+	Operation cancelled	Toiminto peruttu
+	Sharpen Amount	Terävöityksen määrä
+	Sharpen Radius	Terävöityksen säde
+	Sharpen Detail	Terävöityksen yksityiskohdat
+	Sharpen Masking	Terävöityksen maskaus
+	Noise Luminance	Kohinan kirkkaus
+	Noise Luminance Detail	Kirkkauskohinan yksityiskohdat
+	Noise Color	Värikohina
+	Noise Color Detail	Värikohinan yksityiskohdat
+	Grain Amount	Rakeisuuden määrä
+	Grain Size	Rakeisuuden koko
+	Grain Roughness	Rakeisuuden karkeus
+	Vignette Roundness	Vinjetoinnin pyöreys
+	Vignette Feather	Vinjetoinnin pehmennys
+	Vignette Highlights	Vinjetoinnin kohokohdat
+	Vignette Style	Vinjetoinnin tyyli
+	Planes	Tasot
+	Plane	Taso
+	Shadow Amount	Varjojen määrä
+	Shadow Tone	Varjojen sävyalue
+	Shadow Radius	Varjojen säde
+	Highlight Amount	Kohokohdan määrä
+	Highlight Tone	Kohokohdan sävyalue
+	Highlight Radius	Kohokohdan säde
+	Midtone	Keskisävyt
+	Black Clip	Mustan leikkaus
+	White Clip	Valkoisen leikkaus
+	Fuzziness	Sumeus
+	Source Layer	Lähdetaso
+	Neutralize	Neutraloi
+	Use Selection In Source	Käytä lähteen valintaa
+	Use Selection In Target	Käytä kohteen valintaa
+	Flame Type	Liekin tyyppi
+	Randomize Length	Satunnainen pituus
+	Interval	Aikaväli
+	Adjust Interval For Loops	Säädä aikaväli silmukoille
+	Use Custom Color	Käytä mukautettua väriä
+	Flame Lines	Liekkiviivat
+	Flame Bottom Alignment	Liekin alatasaus
+	Flame Style	Liekin tyyli
+	Flame Shape	Liekin muoto
+	Randomize Shapes	Satunnaista muodot
+	Frame	Kehys
+	Arrangement	Asettelu
+	Thickness	Paksuus
+	Vine Color	Köynnöksen väri
+	Flower Color	Kukkien väri
+	Leaf Color	Lehtien väri
+	Base Tree Type	Puu-pohjatyyppi
+	Light Direction	Valon suunta
+	Leaves Amount	Lehtien määrä
+	Leaves Size	Lehtien koko
+	Branches Height	Oksien korkeus
+	Branches Thickness	Oksien paksuus
+	Default Leaves	Oletuslehdet
+	Leaves Color	Lehtien väri
+	Custom Branch Color	Mukautettu oksien väri
+	Branches Color	Oksien väri
+	Flat Shading	Tasovarjostus
+	Date and Time	Päivämäärä ja kellonaika
+	Scale Units	Skaalausyksiköt
+	Scale Factor	Skaalauskerroin
+	Area	Pinta-ala
+	Perimeter	Piiri
+	Circularity	Pyöreys
+	Gray Value (Minimum)	Harmaan arvo (pienin)
+	Gray Value (Maximum)	Harmaan arvo (suurin)
+	Gray Value (Mean)	Harmaan arvo (keskiarvo)
+	Gray Value (Median)	Harmaan arvo (mediaani)
+	Integrated Density	Integroitu tiheys
+	Length	Pituus
+	In Black	Syötteen musta
+	In White	Syötteen valkoinen
+	Out Black	Tulosteen musta
+	Out White	Tulosteen valkoinen
+	Tint Color	Sävytysväri
+	Stops	Pysäytykset
+	Center X	Keskipiste X
+	Center Y	Keskipiste Y
+	Cell Size	Solun koko
+	Generators	Generaattorit
+	Wavelength Min	Aallonpituus vähintään
+	Wavelength Max	Aallonpituus enintään
+	Amplitude Min	Amplitudi vähintään
+	Amplitude Max	Amplitudi enintään
+	Undefined Areas	Määrittämättömät alueet
+	Preserve	Säilytä
+	Max Radius	Enimmäissäde
+	Depth Mode	Syvyystila
+	Solid Front Faces	Kiinteät etupinnat
+	Mask Incomplete Blocks	Maskaa puutteelliset lohkot
+	Stylization	Tyylittely
+	Cleanliness	Puhtaus
+	Bristle Detail	Harjasten yksityiskohdat
+	Lighting	Valaistus
+	Shine	Kiilto
+	Max Offset	Suurin siirtymä
+	Map Document	Karttamerkintäasiakirja
+	Map Path	Karttatiedoston polku
+	Map Layer	Karttataso
+	Ridges	Harjanteet
+	Light Type	Valon tyyppi
+	Light X	Valo X
+	Light Y	Valo Y
+	Light Z	Valo Z
+	Target X	Kohde X
+	Target Y	Kohde Y
+	Hotspot	Polttopiste
+	Elevation	Korkeusasema
+	Ambient	Ympäristövalo
+	Warmth	Lämpö
+	Gloss	Kiiltoaste
+	Metallic	Metallisuus
+	Ambience	Ympäristön valaistus
+	White Is High	Valkoinen on korkealla
+	Reduce Color Noise	Värikohinan vähennys
+	Sharpen Details	Terävöitä yksityiskohtia
+	Remove Jpeg Artifact	Poista JPEG-artefaktit
+	Focal Distance	Polttoväli
+	Focus	Tarkennus
+	Transition	Siirtymä
+	Radius X	Säde X
+	Radius Y	Säde Y
+	Pins	Nastat
+	Blur Angle	Epätarkkuuskulma
+	Speed	Nopeus
+	Taper	Kavennus
+	Start X	Alku X
+	Start Y	Alku Y
+	End X	Loppu X
+	End Y	Loppu Y
+	Kernel	Ydin
+	Input Mode	Syöttötila
+	Row Order	Rivijärjestys
+	Eliminate	Poista
+	Create By	Luo käyttäen
+	List	Luettelo
+	Pencil Width	Kynän leveys
+	Stroke Pressure	Vedon paine
+	Paper Brightness	Paperin kirkkaus
+	Number Of Levels	Tasojen määrä
+	Edge Simplicity	Reunojen yksinkertaisuus
+	Edge Fidelity	Reunojen tarkkuus
+	Brush Detail	Siveltimen yksityiskohdat
+	Highlight Area	Korostusalue
+	Glow Size	Hehkun koko
+	Glow Brightness	Hehkun kirkkaus
+	Brush Type	Sivellintyyppi
+	Stroke Size	Vedon koko
+	Stroke Detail	Vedon yksityiskohdat
+	Highlight Strength	Korostuksen voimakkuus
+	Smoothness	Pehmeys
+	Edge Thickness	Reunan paksuus
+	Edge Intensity	Reunan voimakkuus
+	Posterization	Posterisointi
+	Stroke Length	Vedon pituus
+	Relief	Kohokuvio
+	Definition	Tarkkuus
+	Texture Coverage	Tekstuurin peitto
+	Shadow Intensity	Varjon voimakkuus
+	Edge Width	Reunan leveys
+	Edge Brightness	Reunan kirkkaus
+	Direction Balance	Suuntasuhteiden tasapaino
+	Black Intensity	Mustan voimakkuus
+	White Intensity	Valkoisen voimakkuus
+	Dark Intensity	Tummuuden voimakkuus
+	Custom Pixel Aspect Ratio	Mukautettu pikselisuhde
+	32-bit Preview Options	32-bittiset esikatseluasetukset
+	New Guide	Uusi apuviiva
+	Join the ArtCraft Discord	Liity ArtCraftin Discordiin
+	Report an Issue	Ilmoita ongelmasta
+	Load Files into Stack	Lataa tiedostot pinoon
+	Statistics	Tilastot
+	Duplicate Layers	Kahdenna tasot
+	Edit Toolbar	Muokkaa työkaluriviä
+	Import Brushes	Tuo siveltimet
+	Load 3D LUT	Lataa 3D LUT
+	New document	Uusi asiakirja
+	Press keys	Paina näppäimiä
+	Rename Group	Nimeä ryhmä uudelleen
+	Rename Tool Preset	Nimeä työkalun esiasetus uudelleen
+	Search commands, tools and panels	Etsi komentoja, työkaluja ja paneeleja
+	Slice Options	Leikkuualueen asetukset
+	Rename Brush	Nimeä sivellin uudelleen
+	Opening	Avataan
+	Reading	Luetaan
+	Working	Työskennellään
+	Accented Edges	Korostetut reunat
+	Angled Strokes	Kulmikkaat vedot
+	Anisotropic	Anisotrooppinen
+	Around Center	Keskipisteen ympärille
+	Artistic	Taiteellinen
+	Bamboo	Bambu
+	Bas Relief	Matala reliefi
+	Berries	Marjat
+	Blast	Räjähdys
+	Bleach Bypass	Bleach bypass -valotus
+	Blocks	Lohkot
+	Brick	Tiili
+	Brush Strokes	Siveltimen vedot
+	Burlap	Juuttikangas
+	Candle Light	Kynttilänvalo
+	Circle	Ympyrä
+	Clumped	Rypistynyt
+	Coarse Dots	Karkeat pisteet
+	Colored Pencil	Värikynä
+	Contrasty	Kontrastikas
+	Cool	Viileä
+	Craquelure	Craquelure-säröily
+	Cross	Risti
+	Cross Process	Ristiprosessi
+	Crosshatch	Ristikkokuvio
+	Cutout	Leikkauskuva
+	Daisies	Päivänkakkarat
+	Dark Rough	Tumma karkea
+	Dark Strokes	Tummat vedot
+	Darken Only	Vain tummennus
+	Day For Night	Yö päivänvalossa
+	Deep Blue	Syvä sininen
+	Deep Emerald	Syvä smaragdi
+	Deep Red	Syvä punainen
+	Deep Yellow	Syvä keltainen
+	Dot	Piste
+	Double Line	Kaksoisviiva
+	Draft	Luonnos
+	Dry Brush	Kuiva sivellin
+	Duplication	Kahdennus
+	Edge Extension	Reunan laajennus
+	Edge Only	Vain reunat
+	Enlarged	Suurennettu
+	Even Fields	Parilliset kentät
+	Faded Film	Halistunut filmi
+	Film Grain	Filmikrae
+	Fine	Hieno
+	Fine Dots	Hienot pisteet
+	Flat	Litteä
+	Fresco	Fresco
+	From Left	Vasemmalta
+	From Right	Oikealta
+	Frosted	Huurrettu
+	Generic	Yleinen
+	Glass	Lasi
+	Glowing Edges	Hohtavat reunat
+	Grainy Dots	Rakeiset pisteet
+	Hearts	Sydämet
+	Heptagon	Seitsemänkulmio
+	Hexagon	Kuusikulmio
+	Horizontal Only	Vain vaaka
+	Infinite	Ääretön
+	Ink Outlines	Musteääreviivat
+	Ivy	Muratti
+	Left Diagonal	Vasen diagonaali
+	Level Based	Tasopohjainen
+	Light Rough	Kevyt karkea
+	Lighten Only	Vain vaalennus
+	Long Lines	Pitkät viivat
+	Long Strokes	Pitkät vedot
+	Lower	Alempi
+	Medium Dots	Keskikokoiset pisteet
+	Medium Lines	Keskikokoiset viivat
+	Medium Strokes	Keskikokoiset vedot
+	Mono Contrast	Yksivärinen kontrasti
+	Mosaic Tiles	Mosaiikkilaatat
+	Multiple Flames Along Path	Useita liekkejä polkua pitkin
+	Multiple Flames One Direction	Useita liekkejä yhteen suuntaan
+	Multiple Flames Path Directions	Useita liekkejä polun suuntiin
+	Multiple Flames Various Length	Useita eripituisia liekkejä
+	Octagon	Kahdeksankulmio
+	Odd Fields	Parittomat kentät
+	One Flame Along Path	Yksi liekki polkua pitkin
+	Out From Center	Keskustasta ulospäin
+	Oval	Soikio
+	Overlay Edge	Päällekkäinen reuna
+	Palette Knife	Palettiveitsi
+	Parallel	Rinnakkainen
+	Patchwork	Tilkkutyö
+	Pentagon	Viisikulmio
+	Point	Piste
+	Pointed	Terävä
+	Pond Ripples	Veden väreily
+	Pyramids	Pyramidit
+	Random	Satunnainen
+	Right Diagonal	Oikea diagonaali
+	Rope	Köysi
+	Roses	Ruusut
+	Sandstone	Hiekkakivi
+	Scallops	Kampasimpukat
+	Sepia	Seepia
+	Short Lines	Lyhyet viivat
+	Short Strokes	Lyhyet vedot
+	Simple	Yksinkertainen
+	Light Intensity	Valon voimakkuus
+	Spray Radius	Suihkutussäde
+	Stroke Direction	Vedon suunta
+	Graininess	Rakeisuus
+	Glow Amount	Hohdon määrä
+	Clear Amount	Selkeä määrä
+	Distortion	Vääristymä
+	Ripple Size	Väreilyn koko
+	Ripple Magnitude	Väreilyn voimakkuus
+	Charcoal Area	Hiilialue
+	Chalk Area	Liitualue
+	Charcoal Thickness	Hiilen paksuus
+	Light Dark Balance	Valo/varjo-tasapaino
+	Foreground Level	Etualan taso
+	Background Level	Taustan taso
+	Pattern Type	Kuviotyyppi
+	Image Balance	Kuvan tasapaino
+	Darkness	Tummuus
+	Fiber Length	Kuidun pituus
+	Crack Spacing	Halkeamien väli
+	Crack Depth	Halkeamien syvyys
+	Crack Brightness	Halkeamien kirkkaus
+	Grain Type	Rakennetyyppi
+	Tile Size	Laatan koko
+	Grout Width	Sauman leveys
+	Lighten Grout	Vaalenna saumoja
+	Square Size	Neliön koko
+	Border Thickness	Reunan paksuus
+	Correct Distortion	Korjaa vääristymä
+	Correct Vignette	Korjaa vinjetti
+	Correct C A	Korjaa kromaattinen aberraatio
+	Auto Scale	Automaattinen skaalaus
+	Red Cyan	Punainen/syaani
+	Blue Yellow	Sininen/keltainen
+	Vignette Amount	Vinjetin määrä
+	Vignette Midpoint	Vinjetin keskipiste
+	Constraints	Rajoitteet
+	Curve Highlights	Käyrän valokohdat
+	Curve Lights	Käyrän vaaleat sävyt
+	Curve Darks	Käyrän tummat sävyt
+	Curve Shadows	Käyrän varjot
+	Curve Splits	Käyrän jaot
+	Point Curve	Pistekäyrä
+	Point Curve Red	Pistekäyrä (punainen)
+	Point Curve Green	Pistekäyrä (vihreä)
+	Point Curve Blue	Pistekäyrä (sininen)
+	Hsl Hue	HSL:n sävy
+	Hsl Sat	HSL:n kylläisyys
+	Hsl Lum	HSL:n luminanssi
+	Grade Shadows	Varjojen värisäätö
+	Grade Midtones	Keskiäänien värisäätö
+	Grade Highlights	Valokohtien värisäätö
+	Grade Global	Yleinen värisäätö
+	Grade Blending	Värisäädön sekoitus
+	Grade Balance	Värisäädön tasapaino
+	Sine	Sini
+	Sketch	Luonnos
+	Snowflakes	Lumihiutaleet
+	Sparkle	Kimmellys
+	Spatter	Roiske
+	Speckle	Pilkkukuvio
+	Spin	Pyöritys
+	Sprinkles	Nonparellit
+	Squareness	Neliömäisyys
+	Stagger	Porrastus
+	Stained Glass	Lasimaalaus
+	Star	Tähti
+	Stars	Tähdet
+	Stippled	Pisteviivattu
+	Stretch	Venytä
+	Teal Orange	Sinivihreä ja oranssi
+	Tiny Lens	Pieni linssi
+	To Center	Kohti keskustaa
+	Unaltered	Muuttumaton
+	Underpainting	Pohjamaalaus
+	Underwater	Veden alla
+	Upper	Ylempi
+	Vertical Only	Vain pystysuora
+	Vine With Flowers	Kukkiva köynnös
+	Vine With Leaves	Lehtiköynnös
+	Violent	Voimakas
+	Warm	Lämmin
+	Watercolor	Vesiväri
+	Waves	Aallot
+	Wide Blurry	Leveä sumea
+	Wide Sharp	Leveä terävä
+	Wrap	Toista
+	Zigzag	Siksak
+	Wetness	Märkyys
+	AI Integrations	Tekoälyintegraatiot
+	Add Noise	Lisää kohina
+	Apply Data Set	Käytä tietojoukkoa
+	Apply Image	Käytä kuvaa
+	Arbitrary	Mielivaltainen
+	Artboard from Group	Piirtoalusta ryhmästä
+	Artboard from Layers	Piirtoalusta tasoista
+	Artboards to Files	Piirtoalustat tiedostoiksi
+	Artboards to PDF	Piirtoalustat PDF:ksi
+	Assign Profile	Määritä profiili
+	At	Kohdassa
+	Auto-Align Layers	Kohdista tasot automaattisesti
+	Auto-Blend Layers	Sekoita tasot automaattisesti
+	Batch	Erä
+	Border	Reunus
+	Box Blur	Ruutusumennus
+	Calculations	Laskelmat
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw -suodatin
+	Channel1	Kanava 1
+	Channel2	Kanava 2
+	Channel3	Kanava 3
+	Channel4	Kanava 4
+	Clone	Kloonaa
+	Color Decontaminate	Värin poisto
+	Color Halftone	Väripuolisävy
+	Color Lookup Tables	Värinhakutaulukot
+	Color Settings	Väriasetukset
+	Color Table	Väritaulukko
+	Conditional Mode Change	Ehdollinen tilamuutos
+	Content-Aware Fill	Sisältötietoinen täyttö
+	Convert to Linked	Muunna linkitetyksi
+	Convert to Profile	Muunna profiiliin
+	Crystallize	Kristallisoi
+	Data	Tiedot
+	Data Sets as Files	Tietojoukot tiedostoina
+	De-Interlace	Poista lomitus
+	Define Brush Preset	Määritä sivellinesiasetus
+	Define Custom Shape	Määritä mukautettu muoto
+	Define Pattern	Määritä kuvio
+	Defringe	Poista reunukset
+	Diffuse	Hajauta
+	Diffuse Glow	Hajautettu hohde
+	Displace	Siirrä
+	Do you want to save you made to “{name}” before quitting?	Haluatko tallentaa tiedostoon “{name}” tehdyt muutokset ennen lopettamista?
+	Dust & Scratches	Pöly ja naarmut
+	Export Contents	Vie sisältö
+	Export Preferences	Vie asetukset
+	Export/Import Presets	Vie/tuo esiasetukset
+	Extrude	Pursota
+	Fibers	Kuidut
+	Field Blur	Kenttäsumennus
+	File Info	Tiedoston tiedot
+	Filter Gallery	Suodatinkokoelma
+	Find and Replace Text	Etsi ja korvaa teksti
+	Fit Image	Sovita kuva
+	Flame	Liekki
+	Focus Area	Tarkennusalue
+	Gaussian Blur	Gaussin sumennus
+	Global Light	Yleisvalo
+	Group from Layers	Ryhmä tasoista
+	HDR Toning	HDR-sävytys
+	High Pass	Ylipäästö
+	Highlight	Valokohta
+	Image Processor	Kuvankäsittelijä
+	Install Plug-in	Asenna liitännäinen
+	Interpret Footage	Tulkkaa materiaali
+	Iris Blur	Iiris-sumennus
+	Jag	Särmä
+	Label	Tunniste
+	Layer Comps to Files	Tasokompositiot tiedostoiksi
+	Layer Content Options	Tason sisällön asetukset
+	Layer From Background	Taso taustasta
+	Layer from Background	Taso taustasta
+	Layers to Files	Tasot tiedostoiksi
+	Legacy	Peritty
+	Lens Blur	Linssisumennus
+	Lens Correction	Objektiivikorjaus
+	Lens Flare	Linssiheijastus
+	Lighting Effects	Valotehosteet
+	Liquify	Nesteytä
+	Lock Layers	Lukitse tasot
+	Lum	Luminanssi
+	Match Color	Yhdenmukaista väri
+	Merge to HDR Pro	Yhdistä HDR Pro -muotoon
+	Mezzotint	Mezzotinto
+	Mosaic	Mosaiikki
+	Motion Blur	Liikesumennus
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Alkuperäinen tiedostojen raahaa ja pudota -toiminto ei vielä tue Waylandia. Käytä Tiedosto › Avaa tai suorita PhotoSplice XWaylandin alla komennolla `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Neonhohde
+	New Guide Layout	Uusi apuviivojen asettelu
+	New Video Layer from File	Uusi videotaso tiedostosta
+	Ocean Ripple	Valtameren aaltoilu
+	Oil Paint	Öljymaalaus
+	Open As	Avaa nimellä
+	Package	Paketti
+	Paint Daubs	Maalausjäljet
+	Path Blur	Polkusumennus
+	Paths to Illustrator	Polut Illustratoriin
+	Photomerge	Photomerge
+	Picture Frame	Kuvakehys
+	Pinch	Purista
+	Place Embedded	Sijoita upotettu
+	Place Linked	Sijoita linkitetty
+	Place Scale Marker	Sijoita mittakaavamerkki
+	Plastic Wrap	Muovikääre
+	Pointillize	Pisteytys
+	Polar Coordinates	Napakoordinaatit
+	Polar To Rectangular	Napakoordinaateista suorakulmaisiksi
+	Poster Edges	Julisteen reunat
+	Preset Manager	Esiasetusten hallinta
+	Profile	Profiili
+	Radial Blur	Säteittäinen sumennus
+	Raw Defaults	Raw-oletukset
+	Rectangular To Polar	Suorakulmaisista napakoordinaateiksi
+	Reduce Noise	Poista kohina
+	Relink to File	Yhdistä uudelleen tiedostoon
+	Render Video	Renderöi video
+	Replace Color	Korvaa väri
+	Replace Contents	Korvaa sisältö
+	Replace Footage	Korvaa materiaali
+	Resolve Missing Fonts	Ratkaise puuttuvat fontit
+	Ripple	Väreily
+	Rough Pastels	Karkeat pastellit
+	Sat	Kyll.
+	Save a Copy	Tallenna kopio
+	Save for Web (Legacy)	Tallenna webbiin (perinne)
+	Scale Effects	Skaalaa tehosteet
+	Script Events Manager	Skriptitapahtumien hallinta
+	Search menus	Hae valikoista
+	Seed	Siemenluku
+	Select and Mask	Valitse ja peitä
+	Set Measurement Scale	Aseta mittakaava
+	Shadows/Highlights	Varjot/valokohdat
+	Shape Blur	Muotosumennus
+	Shear	Leikkausmuunnos
+	Smart Blur	Älykäs sumennus
+	Smart Sharpen	Älykäs terävöitys
+	Smudge Stick	Sumea tikku
+	Solid Color	Yksivärinen
+	Spherize	Pallomaiseksi
+	Spin Blur	Pyörityssumennus
+	Spot	Piste
+	Sprayed Strokes	Ruiskutetut vedot
+	Strokes	Vedot
+	Sumi-e	Sumi-e
+	Surface Blur	Pintasumennus
+	Texturizer	Teksturoija
+	Tiles	Laatat
+	Tilt-Shift	Tilt-Shift
+	Trace Contour	Jäljitä ääriviiva
+	Trap	Kohdistusvara
+	Tree	Puu
+	Trim	Rajaa
+	Turbulent	Turbulenssi
+	Twirl	Pyörre
+	Unsharp Mask	Epäterävä maski
+	Use File › Open to open an image.	Avaa kuva valitsemalla Tiedosto › Avaa.
+	Vanishing Point	Katoamispiste
+	Variable Data Sets	Muuttuvat tietojoukot
+	Video Frames to Layers	Videoruudut tasoiksi
+	WIA Support	WIA-tuki
+	Warp Text	Väännä tekstiä
+	Wind	Tuuli
+	ZigZag	Sahalaita
+	Vertical Type Tool	Pystytekstityökalu
+	About {app}	Tietoja sovelluksesta {app}
+	Hide {app}	Piilota {app}
+	Quit {app}	Lopeta {app}
+	Services	Palvelut
+	Hide Others	Piilota muut
+	Lut	LUT
+	Cooling L B B	Viestintäsuodin (LBB)
+	Cooling80	Viileä 80
+	Cooling82	Viileä 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Elokuva prime
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Lämmin LBA
+	Warming81	Lämmin 81
+	Warming85	Lämmin 85
+	Good	Hyvä
+	Best	Paras
+	Adjustment Properties	Säätöominaisuudet
+	Default Foreground and Background Colors	Oletusedusta- ja taustavärit
+	Move Layer	Siirrä tasoa
+	Rectangular Selection	Suorakulmainen valinta
+	Reorder Layer	Järjestä taso uudelleen
+	Select Layer	Valitse taso
+	Set Colors	Aseta värit
+	Switch Foreground and Background Colors	Vaihda edusta- ja taustavärit keskenään
+	Target	Kohde
+	Make Work Path…	Luo työtie…
+	Create Vector Mask	Luo vektorimaski
+	Make Selection…	Luo valinta…
+	Fill Path…	Täytä polku…
+	Clipping Path…	Leikkuupolku…
+	Free Transform Path	Vapaa polun muunnos
+	Unite Shapes at Overlap	Yhdistä muodot päällekkäisyyksissä
+	Subtract Shapes at Overlap	Vähennä muodot päällekkäisyyksistä
+	Copy Fill	Kopioi täyte
+	Copy Complete Stroke	Kopioi täydellinen veto
+	Paste Fill	Liitä täyte
+	Paste Complete Stroke	Liitä täydellinen veto
+	Dark Gray	Tummanharmaa
+	Medium Gray	Keskiharmaa
+	Select Custom Color…	Valitse mukautettu väri…
+	Color Picker (Custom Canvas Color)	Värinvalitsin (mukautettu kangasväri)
+	Duplicate Channel	Monista kanava
+	Delete Channel	Poista kanava
+	Rename Channel…	Nimeä kanava uudelleen…
+	Merge Spot Channel	Yhdistä pistevärikanava
+	Convert to Alpha Channel	Muunna alfakanavaksi
+	Exit Quick Mask	Poistu pikamaskista
+	New Channel…	Uusi kanava…
+	New Spot Channel…	Uusi pistevärikanava…
+	Split Channels	Jaa kanavat
+	Merge Channels…	Yhdistä kanavat…
+	Color Indicates Masked Areas	Väri ilmaisee peitetyt alueet
+	Color Indicates Selected Areas	Väri ilmaisee valitut alueet
+	✓ Color Indicates Masked Areas	✓ Väri ilmaisee peitetyt alueet
+	✓ Color Indicates Selected Areas	✓ Väri ilmaisee valitut alueet
+	Up	Ylös
+	To	Kohteeseen
+	Shallow	Matala
+	Deep	Syvä
+	Blend Interior Effects as Group	Sekoita sisäiset tehosteet ryhmänä
+	Blend Clipped Layers as Group	Sekoita leikatut tasot ryhmänä
+	Transparency Shapes Layer	Läpinäkyvyys muodostaa tason
+	Layer Mask Hides Effects	Tasomaski piilottaa tehosteet
+	Vector Mask Hides Effects	Vektorimaski piilottaa tehosteet
+	General Blending	Yleinen sekoitus
+	This Layer:	Tämä taso:
+	Underlying Layer:	Taustalla oleva taso:
+	Nothing to paste: the clipboard holds no image	Ei liitettävää: leikepöydällä ei ole kuvaa
+	Preferences saved	Asetukset tallennettu
+	Invalid panel layout; restored the default dock	Virheellinen paneeliasettelu; palautettiin oletustelakka
+	Preferences were reset: {error}	Asetukset palautettiin: {error}
+	Recovered {name}	Palautettu {name}
+	Couldn't save preferences: {error}. Retrying…	Asetusten tallennus epäonnistui: {error}. Yritetään uudelleen…
+	Autosave failed: {error}	Automaattinen tallennus epäonnistui: {error}
+	Exported presets to {path}	Esiasetukset viety kohteeseen {path}
+	Ran script {name}	Suoritettiin skripti {name}
+	Sent to the printer ({spooler})	Lähetetty tulostimelle ({spooler})
+	Printed to {path}	Tulostettu kohteeseen {path}
+	Exported {path} ({size})	Viety {path} ({size})
+	Exported {path}	Viety {path}
+	Added swatch {name}	Lisätty värisävy {name}
+	Step {step} ({id}) failed: {error}	Vaihe {step} ({id}) epäonnistui: {error}
+	Could not rename the action: {error}	Toiminnon uudelleennimeäminen epäonnistui: {error}
+	Action playback failed: {error}	Toiminnon toisto epäonnistui: {error}
+	Clone source set at {x}, {y}	Kloonauslähde asetettu koordinaatteihin {x}, {y}
+	Color management: {error}	Värinhallinta: {error}
+	Opened {url}	Avattu {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Mukautettua muotoa \\"{name}\\" ei löydy: valitse sellainen valintapalkista tai kohdasta Ikkuna › Muodot
+	Saved a copy as {path}	Tallennettiin kopio nimellä {path}
+	Exported contents to {path}	Sisältö viety kohteeseen {path}
+	{label} is not available: {reason}	Kohteisto {label} ei ole käytettävissä: {reason}
+	Saved {path}; image assets: {n} in {dir}	Tallennettiin {path}; kuvaresurssit: {n} kansiossa {dir}
+	{message} (notes: {n}; {warning})	{message} (muistiinpanot: {n}; {warning})
+	Preferences can't be saved	Asetuksia ei voi tallentaa
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice yrittää uudelleen; ennen kuin tallennus onnistuu, asetusmuutokset menetetään ohjelman sulkeutuessa.
+	GPU retry scheduled	GPU-uudelleenyritys ajoitettu
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Tallenna työnne ja käynnistä PhotoSplice uudelleen GPU-kiihdytyksen kokeilemiseksi. Suoritinrenderöinti pysyy aktiivisena tämän istunnon ajan.
+	GPU device was lost; using the CPU renderer.	GPU-laite menetettiin; käytetään suoritinrenderöintiä.
+	GPU error; using the CPU renderer.	GPU-virhe; käytetään suoritinrenderöintiä.
+	Couldn't open {name}: {error}	Kohteen {name} avaaminen epäonnistui: {error}
+	Toggle the Brush Settings panel	Näytä tai piilota Sivellinasetukset-paneeli
+	New Brush Preset	Uusi siveltimen esiasetus
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Poista linkitys
+	Link	Linkitä
+	layer mask	tasomaski
+	vector mask	vektorimaski
+	Commit transform	Käytä muunnosta
+	Cancel transform	Peruuta muunnos
+	Scroll menu up	Vieritä valikkoa ylös
+	Scroll menu down	Vieritä valikkoa alas
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Tämä tekstitaso on rasteroitava ennen jatkamista. Sen tekstiä ei voi enää muokata. Rasteroidaanko teksti?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Tämä muototaso on rasteroitava ennen jatkamista. Sitä ei voi enää muokata muotona. Rasteroidaanko muoto?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Tämä älykäs kohde on rasteroitava ennen jatkamista. Sen sisältöä ei voi enää muokata. Rasteroidaanko älykäs kohde?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Tämä täytetaso on rasteroitava ennen jatkamista. Sen täytesisältöä ei voi enää muokata. Rasteroidaanko taso?
+	This layer must be rasterized before proceeding.	Tämä taso on rasteroitava ennen jatkamista.
+	Color Picker (Background Color)	Värinvalitsin (taustaväri)
+	Color Picker (Foreground Color)	Värinvalitsin (edustaväri)
+	Adwaita (Light)	Adwaita (vaalea)
+	Adwaita (Dark)	Adwaita (tumma)
+	Breeze Light	Breeze (vaalea)
+	Breeze Dark	Breeze (tumma)
+	Solarized Dark	Solarized (tumma)
+	Open Recent is unavailable on the web	Avaa viimeisimmät ei ole käytettävissä verkossa
+	Graphics adapter: {adapter}	Näytönohjain: {adapter}
+	Backend: {backend} ({type})	Taustajärjestelmä: {backend} ({type})
+	Driver: {driver}	Ajuri: {driver}
+	GPU backend preference: {backend}	GPU-taustajärjestelmän asetus: {backend}
+	Selected at launch: {backend}	Valittu käynnistyksessä: {backend}
+	Image compositor: {processor}	Kuvankäsittelijä: {processor}
+	Fallback: {reason}	Varajärjestelmä: {reason}
+	This session: {reason}	Tämä istunto: {reason}
+	Window renderer: {renderer}	Ikkunan renderöijä: {renderer}
+	Software adapter	Ohjelmistosovitin
+	Graphics adapter	Näytönohjain
+	unknown	tuntematon
+	unknown type	tuntematon tyyppi
+	auto	automaattinen
+	Platform: {os} {arch}	Alusta: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	edellinen lukema säilytetty; viimeisin uudelleenluenta epäonnistui: {reason}
+	Monitor profile: {profile}	Näyttöprofiili: {profile}
+	Display profiles: {reason}	Näyttöprofiilit: {reason}
+	Monitor profile in use on {display}: {profile}	Käytössä oleva näyttöprofiili näytöllä {display}: {profile}
+	Monitor profile in use: {profile}	Käytössä oleva näyttöprofiili: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kangas näytetään sRGB-muodossa. Valitse näyttöprofiili kohdasta Muokkaa › Väriasetukset.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kangas näytöllä {display} näytetään sRGB-muodossa. Valitse näyttöprofiili kohdasta Muokkaa › Väriasetukset.
+	Display profile not used	Näyttöprofiilia ei käytetä
+	Monitor profile on {display} (main window): {profile}	Näyttöprofiili näytöllä {display} (pääikkuna): {profile}
+	Monitor profile on {display}: {profile}	Näyttöprofiili näytöllä {display}: {profile}
+	manual	manuaalinen
+	fallback	varajärjestelmä
+	Importing {what} from {file}…	Tuodaan kohdetta {what} tiedostosta {file}…
+	brushes	siveltimet
+	gradients	liukuvärit
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Tuotu {n} sivellin tiedostosta {file}|Tuotu {n} sivellintä tiedostosta {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Tuotu {n} liukuväri tiedostosta {file}|Tuotu {n} liukuväriä tiedostosta {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Tuotu {n} kuvio tiedostosta {file}|Tuotu {n} kuviota tiedostosta {file}
+	Data Set: {name}  ({index}/{total})	Tietojoukko: {name}  ({index}/{total})
+	(none)	(ei mitään)
+navigator	Zoom	Zoomaus
+	Apply {option}: {state}	Käytä asetusta {option}: {state}
+	on	päällä
+	off	pois päältä
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Tätä säätöä ({key}) pidetään tuodussa tilassa eikä sitä voi vielä muokata.
+	Join the ArtCraft Discord ({url})	Liity ArtCraftin Discordiin ({url})
+	{index} of {total}	{index} / {total}
+	{shortcut} assigned.	{shortcut} määritetty.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} on jo käytössä toiminnoilla {commands}, ja se poistetaan niistä, kun napsautat OK.
+	Object Finder	Objektinhakija
+	No object found there — drag a rectangle around it	Kohdetta ei löytynyt — vedä suorakulmio sen ympärille
+	Remove after each stroke	Poista jokaisen vedon jälkeen
+	Apply the removal ({key})	Käytä poistoa ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Poistettavat vedot: {n} (Enter vahvistaa, Esc peruuttaa)
+	Show home recent files	Näytä aloitussivun viimeisimmät tiedostot
+	Clear Brush Controls	Tyhjennä siveltimen säätimet
+	Reset All Locked Settings	Palauta kaikki lukitut asetukset
+	Copy Texture to Other Tools	Kopioi tekstuuri muihin työkaluihin
+	Load Actions…	Lataa toiminnot…
+	Save Actions…	Tallenna toiminnot…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Ladattu {n} toiminto tiedostosta {file}|Ladattu {n} toimintoa tiedostosta {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	Vaiheella {n} ei ole vielä PhotoSplice-vastinetta|Vaiheilla {n} ei ole vielä PhotoSplice-vastinetta
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Tallennettiin {n} toiminto tiedostoon {file}|Tallennettiin {n} toimintoa tiedostoon {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Jätetty pois {n} vaihe ilman Photoshop-vastinetta|Jätetty pois {n} vaihetta ilman Photoshop-vastinetta
+	File Naming	Tiedostojen nimeäminen
+	Starting serial	Aloitussarjanumero
+	Insert Stop…	Lisää pysäytys…
+	Save Set…	Tallenna sarja…
+	Message:	Viesti:
+	Allow Continue	Salli jatkaminen
+	Show dialog during playback	Näytä valintaikkuna toiston aikana
+	Select an action first	Valitse ensin toiminto
+	Action playback stopped	Toiston toisto pysäytetty
+	Step {step} is waiting for its dialog	Vaihe {step} odottaa valintaikkunaansa
+@plural	{n} action|{n} actions	{n} toiminto|{n} toimintoa
+	Background (Default)	Tausta (oletus)
+	Include All Subfolders	Sisällytä kaikki alikansiot
+	Auto Add/Delete	Lisää/poista automaattisesti
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Älä ruksia myös Peilikuva-asetusta tulostusasetuksissa…: nämä kaksi kääntöä kumoavat toisensa.
+	Print Settings…	Tulostusasetukset…
+	Remember to turn off the printer's own colour management in Print Settings…	Muista poistaa tulostimen oma värienhallinta käytöstä tulostusasetuksissa…
+	Sent to {printer}	Lähetetty tulostimelle {printer}
+	set in Print Settings…	määritetty tulostusasetuksissa…
+	ICO is limited to 256 × 256 pixels	ICO on rajoitettu enintään 256 × 256 pikselin kokoon
+	Use the embedded profile ({profile})	Käytä upotettua profiilia ({profile})
+	Convert to the working space ({profile})	Muunna työtilaan ({profile})
+	Remember this choice for future images	Muista tämä valinta tuleville kuville
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Ota kehotus uudelleen käyttöön valitsemalla Kysy yhteensopimattomuudesta kohdasta Muokkaa › Väriasetukset.
+	Button Mode	Painiketila
+	Button Mode On	Painiketila käytössä
+	Darken Interface	Tummenna käyttöliittymää
+	Lighten Interface	Vaalenna käyttöliittymää
+	Technique	Tekniikka
+	Chisel Hard	Kova taltta
+	Chisel Soft	Pehmeä taltta
+	Open color-less EXR as ACEScg	Avaa väritön EXR muodossa ACEScg
+	Adobe-rgb-compat	Adobe RGB (yhteensopiva)
+	Arc Lower	Kaari alaspäin
+	Arc Upper	Kaari ylöspäin
+	Arrows	Nuolet
+	Ask On Mismatch	Kysy yhteensopimattomuudesta
+	Ask On Missing	Kysy puuttuessa
+	Ask On Paste	Kysy liitettäessä
+	Based On	Perustuu
+	Basic Latin	Peruslatina
+	Bend	Kaarevuus
+	Blend Text Gamma	Tekstin sekoitusgamma
+	Bloat	Turvotus
+	Bpc	Mustan pisteen kompensointi
+	Coated-cmyk	Pinnoitettu CMYK
+	Convert	Muunna
+	Currency	Valuutat
+	Cyrillic	Kyrillinen
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Vedä rajauslaatikko · vedä sisältä siirtääksesi · reunat muuttavat kokoa (suhde {ratio}, keskus {centre}) · Välilyönti siirtää piirrettäessä · {commit} vahvistaa · Esc peruuttaa
+	Drag: draw freehand · Release on the start point: close	Vedä: piirrä vapaalla kädellä · Vapauta aloituspisteeseen: sulje
+	Forward Warp	Väännä eteenpäin
+	Freeze Lasso	Jäädytyslaso
+	Freeze Mask	Jäädytä maski
+	Gray-gamma-2.2	Harmaa gamma 2,2
+	Greek	Kreikka
+	Horizontal Distortion	Vaakasuuntainen vääristymä
+	Intent	Muunnostapa
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Välityö: metriikka, optinen tai arvo yksikössä 1/1000 em (Alt+←/→ kursorin kohdalla)
+	Latin 1	Latina 1
+	Latin Extended-A	Laajennettu latina A
+	Latin Extended-B	Laajennettu latina B
+	Linear-srgb	Lineaarinen sRGB
+	Mask Channel	Maskikanava
+	Mask None	Ei maskia
+	Math Symbols	Matematiikkasymbolit
+	Monitor Profile	Näytön profiili
+	Numbers	Numerot
+	Pick Color From Image	Poimi väri kuvasta
+	Policy Cmyk	CMYK-käytäntö
+	Policy Gray	Harmaakäytäntö
+	Policy Rgb	RGB-käytäntö
+	Prophoto-compat	ProPhoto RGB (yhteensopiva)
+	Pucker	Rypistys
+	Push Left	Työnnä vasemmalle
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstruoi kaikki
+	Save Path	Tallenna polku
+	Sgray	sGray
+	Source Channel	Lähdekanava
+	Source Invert	Käännä lähde
+	Source1 Channel	Lähde 1 -kanava
+	Source1 Invert	Käännä lähde 1
+	Source2 Channel	Lähde 2 -kanava
+	Source2 Invert	Käännä lähde 2
+	Temporary	Tilapäiset
+	Thaw Mask	Sulata maski
+	Twirl Clockwise	Pyörre myötäpäivään
+	Twirl Counterclockwise	Pyörre vastapäivään
+	Vertical Distortion	Pystysuuntainen vääristymä
+	Working Cmyk	Työskentely-CMYK
+	Working Gray	Työskentelyharmaa
+	Working Rgb	Työskentely-RGB
+	blue	sininen
+	gray	harmaa
+	green	vihreä
+	none	ei mitään
+	orange	oranssi
+	red	punainen
+	violet	violetti
+	yellow	keltainen
+	Export As: {name}	Vie nimellä: {name}
+	Color Sampler Tool	Värinäytteenottotyökalu
+	Proof Setup…	Vedoksen asetukset…
+	Toggle Layer Mask Overlay	Näytä/piilota tasomaskin peite
+	Increase Type Size	Suurenna tekstikokoa
+	Decrease Type Size	Pienennä tekstikokoa
+	Increase Type Size by 10	Suurenna tekstikokoa 10:llä
+	Decrease Type Size by 10	Pienennä tekstikokoa 10:llä
+	Target Composite Channel	Kohdistettu yhdistelmäkanava
+	Target Channel 3	Kohdistettu kanava 3
+	Target Channel 4	Kohdistettu kanava 4
+	Target Channel 5	Kohdistettu kanava 5
+	Target Channel 6	Kohdistettu kanava 6
+	Target Channel 7	Kohdistettu kanava 7
+	Target Channel 8	Kohdistettu kanava 8
+	Target Channel 9	Kohdistettu kanava 9
+	Fill with Foreground Color	Täytä edustavärillä
+	Fill with Background Color	Täytä taustavärillä
+	Fill with Foreground Color, Preserve Transparency	Täytä edustavärillä, säilytä läpinäkyvyys
+	Fill with Background Color, Preserve Transparency	Täytä taustavärillä, säilytä läpinäkyvyys
+	Decrease Brush Size	Pienennä siveltimen kokoa
+	Increase Brush Size	Suurenna siveltimen kokoa
+	Decrease Brush Hardness	Pienennä siveltimen kovuutta
+	Increase Brush Hardness	Suurenna siveltimen kovuutta
+	Space	Välilyönti
+	Hand Tool (hold)	Käsityökalu (pidä painettuna)
+	Zoom In (hold, drag to scrub)	Lähennä (pidä painettuna, vedä säätääksesi)
+	Zoom Out (hold)	Loitonna (pidä painettuna)
+	Erase with Brush or Pencil (hold)	Pyyhi siveltimellä tai kynällä (pidä painettuna)
+	Author Title	Tekijän titteli
+	Copyright Url	Tekijänoikeuden URL
+	Title	Otsikko
+	Working-cmyk	Työskentely-CMYK
+	Simulate Paper	Simuloi paperia
+	Warming Filter (85)	Lämpösuodatin (85)
+	Cw	Myötäpäivään
+	Ccw	Vastapäivään
+	Nearest	Lähin
+	R G B	RGB
+	W:	L:
+	A:	A:
+	Pattern Fill…	Kuvio täyttö…
+	Any	Mikä tahansa
+	Cmyk	CMYK
+	Dont Enlarge	Älä suurenna
+	Change Find	Vaihda ja etsi
+	Case Sensitive	Kirjainkoko huomioiden
+	Whole Word	Kokonainen sana
+	Forward	Eteenpäin
+	Checkerboard	Ruutukuvio
+	The document does not have an embedded colour profile. Working space: {working}.	Asiakirjassa ei ole upotettua väriprofiilia. Työtila: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Asiakirjassa on upotettu väriprofiili, joka ei vastaa työtilaa.\\nUpotettu: {embedded}\\nTyötila: {working}
+cameraRaw	Balance	Tasapaino
+cameraRaw	Clarity	Selkeys
+cameraRaw	Color Mixer	Värisekoitin
+cameraRaw	Contrast	Kontrasti
+cameraRaw	Curve	Käyrä
+cameraRaw	Dehaze	Sumun poisto
+cameraRaw	Detail	Yksityiskohta
+cameraRaw	Effects	Tehosteet
+cameraRaw	Exposure	Valotus
+cameraRaw	Feather	Pehmennysreuna
+cameraRaw	Highlights	Valokohdat
+cameraRaw	Midpoint	Keskipiste
+cameraRaw	Midtones	Keskisävyt
+cameraRaw	Radius	Säde
+cameraRaw	Roundness	Pyöreys
+cameraRaw	Saturation	Kylläisyys
+cameraRaw	Shadows	Varjot
+cameraRaw	Size	Koko
+cameraRaw	Texture	Tekstuuri
+colorRange	Invert	Käännä
+document	Orientation	Suunta
+layerLabel	Magenta	Magenta
+layerLabel	Red	Punainen
+layers	Fill	Peittävyys
+layers	Fill:	Peittävyys:
+shape	Appearance	Ulkonäkö
+	Edit Selected Guides	Muokkaa valittuja apulinjoja
+	Clear Selected Guides	Poista valitut apulinjat
+	Delete this set	Poista tämä setti
+	New Set…	Uusi setti…
+	PhotoSplice Defaults	PhotoSplice-oletukset
+	Save a list of these shortcuts as a web page	Tallenna luettelo näistä pikanäppäimistä verkkosivuna
+	Save the changes to this set	Tallenna muutokset tähän settiin
+	Save these shortcuts as a .kys file	Tallenna nämä pikanäppäimet .kys-tiedostona
+	Save these shortcuts as a new set	Tallenna nämä pikanäppäimet uutena settinä
+	Set deleted.	Setti poistettu.
+	Set saved.	Setti tallennettu.
+	Set:	Setti:
+	Summarize…	Yhteenveto…
+	There are too many sets: delete one first.	Settejä on liikaa: poista yksi ensin.
+	set name	setin nimi
+	{set} (modified)	{set} (muokattu)
+	Accept and Go to Conflict	Hyväksy ja siirry ristiriitaan
+	Changes undone.	Muutokset peruttu.
+	Choose a new shortcut for this command, or leave it without one.	Valitse tälle komennolle uusi pikanäppäin tai jätä se ilman.
+	Put this command's shortcuts back as they were	Palauta tämän komennon pikanäppäimet ennalleen
+	Take the shortcut from the other command and select it	Ota pikanäppäin pois toiselta komennolta ja valitse se
+	Undo Changes	Kumoa muutokset
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} on järjestelmän varaama eikä sitä voi määrittää.
+	Low-Latency Drawing (vsync off, applies at next launch)	Pienen viiveen piirto (vsync pois, otetaan käyttöön seuraavalla käynnistyksellä)
+	Free Transform is still being applied; try again when it has finished.	Vapaata muunnosta sovelletaan edelleen; yritä uudelleen, kun se on valmis.
+	The transform couldn't be applied.	Muunnosta ei voitu soveltaa.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Sen tasot vaativat {needed} GPU-muistia; budjetti jättää niille {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Aseta GPU-muisti kohdassa Asetukset › Suorituskyky sen mukaan, mitä näytönohjaimesi pystyy pitämään, enintään 3/8 sen muistista. Automaattinen noudattaa Muistin käyttöä, enintään neljäsosaa tämän tietokoneen muistista ja 3/8 näytönohjaimen muistista, eikä laske asiakirjaa mukaan kortille, jonka muistimäärä tunnetaan. Tilarivillä näkyy GPU-muisti täynnä, kun ne eivät mahdu.
+	GPU Memory Full	GPU-muisti täynnä
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Tasot vaativat {needed} GPU-muistia ja voivat sisältää {budget}, joten koko asiakirjan uudelleenpiirtävät muokkaukset tehdään suorittimella. Napsauta asettaaksesi GPU-muistin.
+	GPU memory budget: {budget}	GPU-muistibudjetti: {budget}
+	This document's layers: {needed} of {budget} for layers	Tämän asiakirjan tasot: {needed} / {budget} tasoille
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Tämän asiakirjan tasot vaativat {needed}, mutta voivat sisältää {budget}: koko asiakirjan uudelleenpiirrot käyttävät suoritinta
+	GPU Memory (MB, 0 = Automatic)	GPU-muisti (MB, 0 = Automaattinen)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Lisää toinen
+	Alt-drag a point to split it.	Alt-vedä pistettä jakaaksesi sen.
+	Art Box	Taidelaatikko
+	Auto Correction	Automaattinen korjaus
+	Auto Scale Image	Skaalaa kuva automaattisesti
+	Bicubic Downsampling To	Bikuubinen alinäytteistys arvoon
+	Bit Depth:	Bittisyvyys:
+	Black Color	Musta väri
+	Bleed Box	Leikkuuvara-laatikko
+	Blue Primary	Sininen pääväri
+	Bounding Box	Rajoittava laatikko
+	Calibration	Kalibrointi
+	Changes Allowed:	Sallitut muutokset:
+	Chromatic Aberration	Kromaattinen aberraatio
+	Click a point to delete it	Poista piste napsauttamalla sitä
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Napsauta pistettä: kulma · Vedä pisteestä: pehmeä · Vedä kahvasta: siirrä yksinään
+	Click a segment to add a point · Drag to move it	Lisää piste napsauttamalla segmenttiä · Siirrä vetämällä
+	Click to add a point, drag it off the graph or right-click to remove it	Lisää piste napsauttamalla, vedä se pois kaaviosta tai poista hiiren kakkospainikkeella
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Napsauta: kulma · Vedä: pehmeä ({alt}: kulmapiste) · Napsauta ensimmäistä pistettä: sulje · {key} viimeistele
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Napsauta: pehmeä piste · {alt}-napsauta: kulma · Siirrä pistettä vetämällä · Napsauta ensimmäistä pistettä: sulje · {key} viimeistele
+	Color Handling:	Värinkäsittely:
+	Colors:	Värit:
+	Compatibility:	Yhteensopivuus:
+	Compression:	Pakkaus:
+	Computing…	Lasketaan…
+	Copies:	Kopioita:
+	Create PDF Layers from Top-Level Layers	Luo PDF-tasot ylimmän tason tasoista
+	Crop Box	Rajauslaatikko
+	Crop To:	Rajaa kohteeseen:
+	Dither:	Dynaaminen vaalennus:
+	Do Not Downsample	Älä alinäytteistä
+	Document Open Password:	Asiakirjan avaussalasana:
+	Downsampling:	Alinäytteistys:
+	Drag in the image with the Sampling Area tool to set the area.	Aseta alue vetämällä kuvassa näytteenottoalueen työkalulla.
+	Drag to draw a path · {key} finish	Vedä piirtääksesi polun · {key} valmis
+	Each page opens as one pixel layer, as in Photoshop.	Jokainen sivu avautuu omana pikselitasonaan, kuten Photoshopissa.
+	Editable Layers	Muokattavat tasot
+	Enable copying of text, images and other content	Salli tekstin, kuvien ja muun sisällön kopiointi
+	Enable plaintext metadata	Salli selväkieliset metatiedot
+	Enable text access of screen reader devices for the visually impaired	Salli näkövammaisille tarkoitettujen ruudunlukijalaitteiden tekstituki
+	Enter a Document Open Password, or untick Require a password to open the document.	Anna asiakirjan avaussalasana tai poista valinta kohdasta Vaadi salasana asiakirjan avaamiseen.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Anna käyttöoikeussalasana tai poista valinta kohdasta Käytä salasanaa tulostuksen, muokkauksen ja muiden tehtävien rajoittamiseen.
+	Export As: {n} layers	Vie nimellä: {n} tasoa
+	Exported {n} files	Viety {n} tiedostoa
+	Fix Blue/Yellow Fringe	Korjaa sininen/keltainen reuna
+	Fix Green/Magenta Fringe	Korjaa vihreä/magenta reuna
+	Fix Red/Cyan Fringe	Korjaa punainen/syaani reuna
+	Geometric Distortion	Geometrinen vääristymä
+	Geometry	Geometria
+	Green Primary	Vihreä pääväri
+	H:	K:
+	Horizontal Perspective	Vaakasuora perspektiivi
+	Image Quality:	Kuvan laatu:
+	Images	Kuvat
+	Import PDF	Tuo PDF
+	Import Styles… (.asl)	Tuo tyylit… (.asl)
+	Indicates	Osoittaa
+	Lens Model	Objektiivimalli
+	Lens profiles aren't available	Objektiiviprofiileja ei ole saatavilla
+	Matte:	Kehys:
+	Media Box	Medialaatikko
+	Metadata:	Metatiedot:
+	No lens profile selected	Objektiiviprofiilia ei ole valittu
+	No styles (Window › Styles)	Ei tyylejä (Ikkuna › Tyylit)
+	Notices	Huomautukset
+	Open As:	Avaa nimellä:
+	Optics	Optiikka
+	Output To	Tuloste kohteeseen
+	PDF/X files can't have passwords.	PDF/X-tiedostoilla ei voi olla salasanoja.
+	Page Options	Sivuasetukset
+	Pages	Sivut
+	Paper:	Paperi:
+	Password	Salasana
+	Percent:	Prosentti:
+	Permissions Password:	Käyttöoikeussalasana:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop ja PhotoSplice avaavat PDF:n uudelleen sen tasojen kanssa. Muut sovellukset näyttävät sen sivun.
+	Position:	Sijainti:
+	Preserve Photoshop Editing Capabilities	Säilytä Photoshopin muokkausominaisuudet
+	Print Size:	Tulostuskoko:
+	Printer Profile:	Tulostinprofiili:
+	Printer:	Tulostin:
+	Printing Allowed:	Tulostus sallittu:
+	Quality:	Laatu:
+	Red Primary	Punainen pääväri
+	Remove Distortion	Poista vääristymä
+	Rendering Intent:	Muunnostapa:
+	Require a password to open the document	Vaadi salasana asiakirjan avaamiseen
+	Reset all settings	Palauta kaikki asetukset
+	Rust Crates	Rust-kirjastot
+	Sampling Area Tool	Näytteenottoalueen työkalu
+	Search Criteria	Hakuehdot
+	Security	Suojaus
+	Show Sampling Area	Näytä näytteenottoalue
+	Standard:	Standardi:
+	Straighten Tool	Suoristustyökalu
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Teksti avautuu tekstitasoina, vektorigrafiikka muototasoina ja kuvat pikselitasoina.
+	The Document Open Password and the Permissions Password can't be the same.	Asiakirjan avaussalasana ja käyttöoikeussalasana eivät voi olla samat.
+	Third-Party Notices…	Kolmannen osapuolen huomautukset…
+	This PDF has no images.	Tässä PDF-tiedostossa ei ole kuvia.
+	This PDF is password-protected. Enter its password to see its pages.	Tämä PDF on suojattu salasanalla. Anna sen salasana nähdäksesi sen sivut.
+	Trim Box	Rajauslaatikko
+	Units:	Yksiköt:
+	Use a password to restrict printing, editing and other tasks	Käytä salasanaa tulostuksen, muokkauksen ja muiden tehtävien rajoittamiseen
+	Vertical Perspective	Pystysuora perspektiivi
+	Vignette	Vinjetointi
+	Web Snap:	Web-sovitus:
+	White Color	Valkoinen väri
+	fits what's on the page	sopii sivun sisältöön
+	for images above	yllä oleville kuville
+	per page	per sivu
+	{n} colors	{n} väriä
+	{n} of {count} images selected	{n}/{count} kuvaa valittu
+	{n} of {count} pages selected	{n}/{count} sivua valittu
+	{n} quality	{n} laatu
+	{n}% dither	{n} % ditheroitua
+	{palette} palette	{palette}-paletti

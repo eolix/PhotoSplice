@@ -2064,3 +2064,2335 @@
 	Faster	Më shpejt
 	More Accurate	Më e saktë
 	Reset	Rivendos
+	Channel Color	Ngjyra e kanalit
+	Color Indicates:	Ngjyra tregon:
+	Solidity:	Ngurtësia:
+	Ink Characteristics	Karakteristikat e bojës
+	Paper Width	Gjerësia e letrës
+	Paper Height	Lartësia e letrës
+	Columns	Kolona
+	Rows	Rreshta
+	Number	Numri
+	Margin	Margina
+	Top:	Sipër:
+	Left:	Majtas:
+	Bottom:	Poshtë:
+	Right:	Djathtas:
+	Target:	Destinacioni:
+	Selected Artboards	Artboard-et e zgjedhura
+	Center Columns	Qendërzo kolonat
+	Clear Existing Guides	Pastro udhëzuesit ekzistues
+	Invalid guide layout	Layout i udhëzuesve i pavlefshëm
+	Leave empty for automatic size	Lëre bosh për madhësi automatike
+	5 Columns, 3 Rows	5 kolona, 3 rreshta
+	8 Columns	8 kolona
+	12 Columns	12 kolona
+	Selected	Të zgjedhura
+	Scope	Fusha e veprimit
+	Top Left	Lart majtas
+	Top Right	Lart djathtas
+	Bottom Left	Poshtë majtas
+	Bottom Right	Poshtë djathtas
+	Open EXR Parts…	Hap pjesët EXR…
+	Add beauty precomp from the AOVs	Shto parakompozimin e bukurisë nga AOV-të
+	Remove from Recent	Hiq nga të fundit
+	Remove {name} from Recent	Hiq {name} nga të fundit
+	Minimize	Minimizo
+	Maximize	Maksimizo
+	Restore	Rikthe
+	{name} can't keep everything in this document	{name} nuk mund të ruajë gjithçka në këtë dokument
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Zgjidh një format që e ruan atë, si Photoshop (PSD), ose ruaj një kopje.
+	Source Files	Skedarët burim
+	Use:	Përdor:
+	Files	Skedarët
+	Add Open Files	Shto skedarët e hapur
+	Sort By Name	Rendit sipas emrit
+	Attempt to Automatically Align Source Images	Provo të rreshtosh automatikisht imazhet burim
+	Create Smart Object after Loading Layers	Krijo Smart Object pas ngarkimit të shtresave
+	Show in Explorer	Shfaq në Explorer
+	Show in Folder	Shfaq në dosje
+	Add to Dictionary	Shto në fjalor
+	No Spelling Suggestions	Asnjë sugjerim drejtshkrimor
+	Delete and Fill Selection	Fshi dhe mbush zgjedhjen
+	Transform Again on a Copy	Transformo përsëri në një kopje
+	Set horizontal skew	Vendos zhdrejtësinë horizontale
+	Set vertical skew	Vendos zhdrejtësinë vertikale
+	Background from Layer	Sfond nga shtresa
+	Background From Layer	Sfond nga shtresa
+	Use Global Light	Përdor dritën globale
+	Choose Stack Mode:	Zgjidh modalitetin e grumbullimit:
+	Merge Group	Bashko grupin
+	Select Layer Above	Zgjidh shtresën sipër
+	Select Layer Below	Zgjidh shtresën poshtë
+	Select Top Layer	Zgjidh shtresën e sipërme
+	Select Bottom Layer	Zgjidh shtresën e poshtme
+	Add Layer Above to Selection	Shto shtresën sipër në zgjedhje
+	Add Layer Below to Selection	Shto shtresën poshtë në zgjedhje
+	Smart Radius	Rreze e mençur
+	Shift Edge	Zhvendos skajin
+	Decontaminate	Dekontamino
+	Output	Dalja
+	Refine Edge	Përsos skajin
+	No pin selected	Asnjë gjilpërë e zgjedhur
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Kliko mbi imazh për të shtuar një gjilpërë; tërhiq një gjilpërë për ta lëvizur, ose unazën e saj për të ndryshuar turbullirën. Fshi largon gjilpërën e zgjedhur.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Tërhiq dorezat në kontur për ta ridimensionuar dhe rrotulluar, katrorin për të rrumbullakosur skajet e tij, dhe pikat brenda për të caktuar se ku fillon turbullira.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Tërhiq gjilpërën për të lëvizur shiritin, ose unazën e saj për të ndryshuar turbullirën. Tërhiq vijat e plota për të zgjeruar shiritin e mprehtë, vijat e ndërprera për të caktuar tranzicionin, dhe pikat për ta rrotulluar.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Tërhiq dorezat në kontur për ta ridimensionuar dhe rrotulluar; unaza përcakton këndin e turbullirës.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Rivendos mjetin
+	Reset All Tools	Rivendos të gjitha mjetet
+	Reset all tools to their default settings?	Të rivendosen të gjitha mjetet në cilësimet e tyre të parazgjedhura?
+	Pro Light Gray Theme	Tema Pro Gri e Çelur
+	Pro Light Theme	Tema Pro e Çelur
+	Adwaita Light Theme	Tema Adwaita e Çelur
+	Adwaita Dark Theme	Tema Adwaita e Errët
+	Solarized dark	Solarized e errët
+	Solarized Dark Theme	Tema Solarized e Errët
+	Breeze dark	Breeze e errët
+	Breeze Dark Theme	Tema Breeze e Errët
+	Breeze light	Breeze e çelur
+	Breeze Light Theme	Tema Breeze e Çelur
+	Soft dark	E errët e butë
+	Soft light	E çelur e butë
+	Soft Dark Theme	Tema e Errët e Butë
+	Soft Light Theme	Tema e Çelur e Butë
+	PhotoSplice Website	Faqja e internetit e PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice në GitHub
+	ArtCraft Website	Faqja e internetit e ArtCraft
+	Join the ArtCraft Discord…	Bashkohu në Discord-in e ArtCraft…
+	Refine Strokes	Përsos goditjet
+	All shortcuts reset to PhotoSplice defaults.	Të gjitha shkurtoret u rivendosën në parazgjedhjet e PhotoSplice.
+	Add Mask to Selection	Shto maskë në zgjedhje
+	Subtract Mask from Selection	Zbrit maskën nga zgjedhja
+	Intersect Mask with Selection	Prit maskën me zgjedhjen
+	Custom background color	Ngjyrë sfondi e personalizuar
+	Save Settings…	Ruaj cilësimet…
+	Load Settings…	Ngarko cilësimet…
+	Save these settings as a Camera Raw .xmp file	Ruaj këto cilësime si skedar .xmp të Camera Raw
+	Load settings from a Camera Raw .xmp file	Ngarko cilësimet nga një skedar .xmp i Camera Raw
+	Loaded Camera Raw settings from {file}	U ngarkuan cilësimet e Camera Raw nga {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	U ngarkuan cilësimet e Camera Raw nga {file} ({n} nuk mbështeten)
+	Automatic	Automatik
+	Bicubic Smoother (enlargement)	Bikubike më e lëmuar (zmadhim)
+	Bicubic Sharper (reduction)	Bikubike më e mprehtë (zvogëlim)
+	Manage submitted jobs in the system print queue	Menaxho punët e dërguara në radhën e printimit të sistemit
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Kliko: kënd · Tërhiq: e lëmuar · {alt}-tërhiq: ndaj dorezën · Kliko ose tërhiq pikën e parë: mbyll · {key} përfundo · Esc anulo
+	Add Shortcut	Shto shkurtore
+	Delete layer ‘{name}’?	Të fshihet shtresa «{name}»?
+	Delete {count} layers? {names}	Të fshihen {count} shtresa? {names}
+	Delete layer?	Të fshihet shtresa?
+	The document is closed	Dokumenti është mbyllur
+	The document or selected layers changed. Please request deletion again.	Dokumenti ose shtresat e zgjedhura ndryshuan. Ju lutemi kërkoni përsëri fshirjen.
+	Missing delete command	Mungon komanda e fshirjes
+	Invalid delete command	Komandë fshirjeje e pavlefshme
+	Layer deleted, but confirmation preference could not be saved: {error}	Shtresa u fshi, por preferenca e konfirmimit nuk mund të ruhej: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Tërheqja dhe lëshimi i skedarëve vendas nuk është i disponueshëm
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Tërheqja dhe lëshimi i skedarëve vendas nuk mbështetet ende në Wayland. Përdor File › Hap, ose kopjo imazhin në menaxherin e skedarëve dhe ngjite me {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Për të lëshuar skedarë, nis PhotoSplice nën XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Ose cakto Preferencat › Performanca › Serveri i shfaqjes në Linux te X11: PhotoSplice më pas niset gjithmonë nën XWayland.
+	Edit › Paste	Redakto › Ngjit
+	Use File › Open, or paste a copied image with {paste}.	Përdor File › Hap, ose ngjit një imazh të kopjuar me {paste}.
+	Fill Screen	Mbush ekranin
+	Gradient Preset Options	Opsionet e parazgjedhura të gradientit
+	Import .GRD	Importo .GRD
+	Choose a gradient file (.grd).	Zgjidh një skedar gradienti (.grd).
+	Import brushes (.abr)	Importo furça (.abr)
+	Join us on Discord	Bashkohu me ne në Discord
+	Refine	Përsos
+	Remove Tool	Mjeti Hiq
+	Import Shortcuts…	Importo shkurtoret…
+	Load a keyboard shortcut set saved as .kys	Ngarko një grup shkurtoresh tastiere të ruajtur si .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	U importuan {n} shkurtore nga {file}. Kliko OK për t'i ruajtur.
+	{n} commands are not in PhotoSplice.	{n} komanda nuk janë në PhotoSplice.
+	Keyboard shortcuts imported	Shkurtoret e tastierës u importuan
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Grupi yt i shkurtoreve të tastierës {set} është në përdorim këtu: {n} shkurtore ndryshojnë nga parazgjedhjet. Redakto › Shkurtoret e tastierës i shfaq ato; Rivendos të gjitha te parazgjedhjet e anulon këtë.
+	Import keyboard shortcuts?	Të importohen shkurtoret e tastierës?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice gjeti grupin e shkurtoreve të tastierës {set} nga një editor tjetër imazhesh në këtë kompjuter: {n} nga shkurtoret e tij ndryshojnë nga ato të PhotoSplice. Të importohet?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Redakto › Shkurtoret e tastierës › Rivendos të gjitha te parazgjedhjet anulon një importim.
+	Don't Import	Mos importo
+	The keyboard shortcut set was not imported: {error}	Grupi i shkurtoreve të tastierës nuk u importua: {error}
+	Symmetry Off	Simmetria e fikur
+	Location	Vendndodhja
+	Location:	Vendndodhja:
+	Slant	Zhdrejtësia
+	New Document With Mask	Dokument i ri me maskë
+	New Layer With Mask	Shtresë e re me maskë
+	New Layer	Shtresë e re
+	Save Preset…	Ruaj parazgjedhjen…
+	Preset Name	Emri i parazgjedhjes
+	No saved presets yet.	Ende nuk ka parazgjedhje të ruajtura.
+	ArtCraft	ArtCraft
+	Block	Bllok
+	Default PhotoSplice Size	Madhësia e parazgjedhur e PhotoSplice
+	Single Row Marquee Tool	Mjeti i zgjedhjes së rreshtit të vetëm
+	Single Column Marquee Tool	Mjeti i zgjedhjes së kolonës së vetme
+	Horizontal Type Mask Tool	Mjeti i maskës së shkrimit horizontal
+	Vertical Type Mask Tool	Mjeti i maskës së shkrimit vertikal
+	Could not use the move tool because the layer is locked.	Nuk mund të përdorej mjeti lëviz sepse shtresa është e bllokuar.
+	Could not complete the Free Transform command because the layer is locked.	Nuk mund të plotësohej komanda e Transformimit të Lirë sepse shtresa është e bllokuar.
+	Direct Selection Tool	Mjeti i zgjedhjes së drejtpërdrejtë
+	Add Anchor Point Tool	Mjeti i shtimit të pikës së ankorimit
+	Delete Anchor Point Tool	Mjeti i fshirjes së pikës së ankorimit
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Kliko një segment për të shtuar një pikë ankorimi · {alt}-kliko një ankorim për ta fshirë
+	Click an anchor point to delete it · {alt}-click a segment to add one	Kliko një pikë ankorimi për ta fshirë · {alt}-kliko një segment për të shtuar një
+	Convert Point Tool	Mjeti i konvertimit të pikës
+	Pro (Light)	Pro (E çelur)
+	Pro (Light Gray)	Pro (Gri e çelur)
+	Rasterize Layers	Rasterizo shtresat
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} shtresë|{n} shtresa
+	Show canvas dots	Shfaq pikat e kanvasit
+	Clip thumbnails to layer bounds	Prit miniatura në kufijtë e shtresës
+	Lossless	Pa humbje
+	Low resolution previews	Parapamje me rezolucion të ulët
+	Open in camera raw	Hap në Camera Raw
+	Pro light	Pro i çelur
+	Pro light gray	Pro gri e çelur
+	Enable animations	Aktivizo animacionet
+	Show highlight on rollover	Shfaq theksimin gjatë kalimit të maust
+	System title bar	Shiriti i titullit të sistemit
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita e errët
+	Update the current brush with these settings	Përditëso furçën aktuale me këto cilësime
+	Import Brushes… (.abr or image)	Importo furça… (.abr ose imazh)
+	Import Brush from Image…	Importo furçë nga imazhi…
+	More documents	Më shumë dokumente
+	Rasterize Layer Style	Rasterizo stilin e shtresës
+	New Brush Preset…	Parazgjedhje e re furçe…
+	Capture Brush Size in Preset	Kap madhësinë e furçës në parazgjedhje
+	Include Tool Settings	Përfshi cilësimet e mjetit
+	Include Color	Përfshi ngjyrën
+	Enter a name for the brush preset	Vendos një emër për parazgjedhjen e furçës
+	A brush preset with this name already exists	Një parazgjedhje furçe me këtë emër ekziston tashmë
+	Brush Preset Options	Opsionet e parazgjedhjes së furçës
+	Brush Name	Emri i furçës
+	Brush Stroke	Goditja e furçës
+	Brush Tip	Punta e furçës
+	Mixer Brush Tool	Mjeti Furça e përzierjes
+	Color Replacement Tool	Mjeti i zëvendësimit të ngjyrës
+	Gradient Editor	Redaktuesi i gradientit
+	Gradient picker	Zgjedhësi i gradientit
+	Gradient stops	Ndalesat e gradientit
+	Save As Preset	Ruaj si parazgjedhje
+	The gradient the Gradient tool paints with	Gradienti me të cilin vizaton mjeti Gradient
+	Adds the current gradient to the Gradients panel	Shton gradientin aktual në panelin e gradienteve
+	Linux display server	Serveri i shfaqjes në Linux
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Dokumenti «{name}» nuk ka një profil të integruar {mode}.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Dokumenti «{name}» ka një profil ngjyrash të integruar që nuk përkon me hapësirën aktuale të punës {mode}.
+	Working: {working}	Puna: {working}
+	Developing {name}	Po zhvillohet {name}
+	Opened {name}	U hap {name}
+	Saved {name}	U ruajt {name}
+	Saving {name}	Po ruhet {name}
+	Saving {percent}	Po ruhet {percent}
+	A save to {name} is still running; try again when it finishes	Ruajtja te {name} është ende duke u ekzekutuar; provo përsëri kur të përfundojë
+	{label} is writing the file and can no longer be cancelled	{label} po shkruan skedarin dhe nuk mund të anulohet më
+	Color Range	Gama e ngjyrave
+	Adaptive Wide Angle	Kënd i gjerë përshtatës
+	Chalk & Charcoal	Shkumës & Qymyr
+	Charcoal	Qymyr
+	Chrome	Krom
+	Conté Crayon	Laps Conté
+	Graphic Pen	Penë grafike
+	Halftone Pattern	Model gjysmëtoni
+	Note Paper	Letër shënimesh
+	Photocopy	Fotokopje
+	Plaster	Suva
+	Reticulation	Rrjetëzim
+	Stamp	Vulë
+	Torn Edges	Skaje të grisura
+	Water Paper	Letër e lagur
+	Pencil	Laps
+	Clone Stamp	Vulë klonimi
+	Dodge	Shmang
+	Burn	Digj
+	Quick Selection	Zgjedhje e shpejtë
+	History Brush	Furça e historikut
+	Color Replacement	Zëvendësim ngjyre
+	New Group	Grup i ri
+	Layer Comp	Version i shtresës
+	Alpha	Alfa
+	Make	Prodhuesi
+	Model	Modeli
+	F	F
+	Artist	Artisti
+	Spot Color	Ngjyrë e veçantë
+	Roman	Normale
+	Bold Italic	I trashë i pjerrët
+	Justification	Justifikimi
+	Symbols	Simbole
+	Punctuation	Pikësimi
+	Make Work Path	Krijo shteg pune
+	Make Selection	Krijo përzgjedhje
+	Fill Path	Mbush shtegun
+	Stroke Path	Vizato skajin e shtegut
+	Delete Path	Fshi shtegun
+	W	G
+	H	L
+	Ruler	Vizore
+	New Layer Comp	Version i ri i shtresës
+	Duplicate Layer Comp	Dupliko versionin e shtresës
+	Rename Layer Comp	Riemërto versionin e shtresës
+	Apply Layer Comp	Apliko versionin e shtresës
+	Update Layer Comp	Përditëso versionin e shtresës
+	Method	Metoda
+	Author	Autori
+	Software	Softueri
+	Pencil Tool	Mjeti Laps
+	Pixel	Pixel
+	Adjustment	Rregullim
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Zvarrit (lazo) ose kliko pikat (poligonale) · {add} shto · {sub} hiq
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Zvarrit një kuti prerjeje · zvarrit brenda për të lëvizur · skajet ripërmasojnë ({ratio} raporti, {centre} qendra) · Hapësira lëviz gjatë vizatimit · shigjetat lëvizin lehtë · X ndryshon orientimin · {commit} konfirmon · Esc anullon
+	{mode} Color · {bits} bit	Ngjyrë {mode} · {bits} bit
+	Scrubby Zoom	Zmadhim i shpejtë
+	Auto Erase	Fshirje automatike
+	Color Adaptation	Përshtatje e ngjyrës
+	Preserve Transparency	Ruaj transparencën
+	New Style…	Stil i ri…
+	shortcut	shkurtorja
+	Saved	U ruajt
+	Arc	Arkë
+	Arch	Hark
+	Bulge	Fryrje
+	Shell Lower	Guaskë e poshtme
+	Shell Upper	Guaskë e sipërme
+	Flag	Flamur
+	Fish	Peshk
+	Wave	Valë
+	Rise	Ngritje
+	Inflate	Fryj
+	Twist	Përdredhje
+	Squeeze	Shtrydhje
+	Mask	Maskë
+	Channel	Kanal
+	Rectangle	Drejtkëndësh
+	New Channel	Kanal i ri
+	Save Selection	Ruaj përzgjedhjen
+	Load Selection	Ngarko përzgjedhjen
+	Shadow Clipping Warning (U)	Paralajmërim i skajeve të errëta (U)
+	Highlight Clipping Warning (O)	Paralajmërim i skajeve të ndritshme (O)
+	Show Lab Color Readouts	Shfaq leximet e ngjyrave Lab
+	Show Vectorscope	Shfaq vectorskopin
+	Show Red at 3 o'clock	Shfaq të kuqen në orën 3
+	Show Skin Tone Indicator	Shfaq treguesin e tonit të lëkurës
+	Tone Histogram	Histogrami i toneve
+	Show Selected Region	Shfaq rajonin e zgjedhur
+cameraRaw	Light	Dritë
+	Camera Raw Filter ({layer})	Filtri Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Toni i ndritshëm
+cameraRaw	Darks	Toni i errët
+cameraRaw	Red	E kuqe
+cameraRaw	Orange	Portokalli
+cameraRaw	Yellow	E verdhë
+cameraRaw	Green	E gjelbër
+cameraRaw	Aqua	Kaltër e hapur
+cameraRaw	Blue	Blu
+cameraRaw	Purple	Vjollcë
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Përzierje
+cameraRaw	Tint	Ton ngjyre
+cameraRaw	Temperature	Temperatura e ngjyrës
+cameraRaw	Amount	Sasia
+	Patch Tool	Mjeti Arnim
+	Transform On Drop	Transformo në lëshim
+	Scale or rotate the moved area, then press {key}	Ripërmaso ose rrotullo zonën e lëvizur, pastaj shtyp {key}
+	Now drag the selection onto another area	Tani zvarrit përzgjedhjen në një zonë tjetër
+	No patterns	Asnjë model
+	Enable {name}	Aktivizo {name}
+	Hold Alt while drawing for straight segments	Mbaj shtypur Alt gjatë vizatimit për segmente të drejta
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Zvarrit ose kliko pikat e poligonit · mbaj shtypur Alt gjatë lazos për segmente të drejta · {add} shto · {sub} para vizatimit heq
+	Targa Options	Opsionet Targa
+	24 bits/pixel	24 bit/pixel
+	32 bits/pixel	32 bit/pixel
+	Style {name} saved	Stili {name} u ruajt
+	Make Default	Bëj të paracaktuar
+	Reset to Default	Kthe te e paracaktuara
+	Full-resolution preview unavailable	Parashikimi me rezolucion të plotë nuk është i disponueshëm
+	Magnetic Lasso Tool	Mjeti Lazo magnetik
+	Frequency	Frekuenca
+	Use tablet pressure to change pen width	Përdor presionin e tabletës për të ndryshuar gjerësinë e stilolapsit
+	About	Rreth nesh
+	Contributors	Kontribuesit
+	Models	Modelet
+	Sort	Rendit
+	Username	Emri i përdoruesit
+	Display name	Emri i shfaqur
+	Real name	Emri i vërtetë
+	Reverse the order	Inverto rendin
+	Grab bag	Pëisë e përzier
+	Table	Tabelë
+	Name (A–Z)	Emri (A–Z)
+	Merged PRs	PR të bashkuara
+	Commits	Kryerjet (Commits)
+	Lines added	Rreshta të shtuar
+	Lines deleted	Rreshta të fshirë
+	Line delta	Ndryshimi i rreshtave
+	Binary assets added	Burime binare të shtuara
+	Binary assets removed	Burime binare të hiqura
+	First commit	Kryerja e parë
+	First	I pari
+	Last commit	Kryerja e fundit
+	Last	I fundit
+	Contributors: {contributors} · Commits: {commits}	Kontribuesit: {contributors} · Kryerjet: {commits}
+	No contributor data was built into this copy.	Nuk u përfshinë të dhëna kontribuesish në këtë kopje.
+	No model credits were built into this copy.	Nuk u përfshinë kredite modelesh në këtë kopje.
+	Company	Kompania
+	Version	Versioni
+	% of all commits	% e të gjitha kryerjeve
+	Lines +/−	Rreshtat +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR, {commits} kryerje, +{added} / −{deleted} rreshta (Δ {delta}), +{binAdded} / −{binDeleted} burime binare, {first} – {last}
+	Blend If:	Përzieje nëse:
+	Channels:	Kanalet:
+	Knockout	Gropëzim
+	Create new swatch	Krijo mostër të re
+	New Swatch…	Mostër e re…
+	New Swatch Group…	Grup i ri mostrash…
+	Import Swatches…	Importo mostrat…
+	Replace Swatches…	Zëvendëso mostrat…
+	Export Swatches…	Eksporto mostrat…
+	Export Swatches for Exchange…	Eksporto mostrat për shkëmbim…
+	Reset Swatches	Rivendos mostrat
+	Add to Swatches	Shto te mostrat
+	Apply At Canvas Bounds	Apliko në kufijtë e kanvasit
+	Color Picker (Text Color)	Zgjedhës i ngjyrës (Ngjyra e tekstit)
+	Color Picker ({name})	Zgjedhës i ngjyrës ({name})
+	Color Picker (Fill Color)	Zgjedhës i ngjyrës (Ngjyra e mbushjes)
+	Fill color	Ngjyra e mbushjes
+	Color Picker (Stroke Color)	Zgjedhës i ngjyrës (Ngjyra e skajit)
+	Stroke color	Ngjyra e skajit
+	Pick screen color	Zgjidh ngjyrën nga ekrani
+	Sample a pixel anywhere on the screen	Kampiono një pixel kudo në ekran
+	Click to pick · Esc to cancel	Kliko për të zgjedhur · Esc për të anuluar
+	Pick a screen pixel or press Esc to cancel	Zgjidh një pixel të ekranit ose shtyp Esc për të anuluar
+	Scroll to zoom	Rrokullis për të zmadhuar
+	Drag to pan · Scroll to zoom · Double-click to fit	Zvarrit për të lëvizur · Rrokullis për të zmadhuar · Dy klikime për t'u përshtatur
+	Show/Hide All Panels	Shfaq/Fshi të gjitha panelet
+	Show/Hide Panels	Shfaq/Fshi panelet
+	Could not open	I pamundur hapja
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: shtegu nuk është Unicode i vlefshëm; riemërto skedarin dhe hapë përsëri.
+	Contents:	Përmbajtja:
+	Custom Pattern:	Model i personalizuar:
+	Foreground Color	Ngjyra e planit të parë
+	Color…	Ngjyrë…
+	50% Gray	Gri 50%
+	{size} (was {old})	{size} (ishte {old})
+	Cone	Kon
+	Cone (Inverted)	Kon (I përmbysur)
+	Domed	Me kupolë
+	Domed (Inverted)	Me kupolë (I përmbysur)
+	Diagonal (Descending)	Diagonale (Zbritëse)
+	Contour Editor	Redaktuesi i konturit
+	Anti-aliased	Me zbutje skajesh (Anti-aliased)
+	Corner	Kënd
+	Gloss Contour	Konturi i shkëlqimit
+	Contour	Kontur
+	Cone - Inverted	Kon - I përmbysur
+	Cove - Deep	Gji - I thellë
+	Cove - Shallow	Gji - I cekët
+	Half Round	Gjysmë i rrumbullakët
+	Ring	Unazë
+	Ring - Double	Unazë - E dyfishtë
+	Rolling Slope - Descending	Pjerrësi e valëzuar - Zbritëse
+	Rounded Steps	Hapa të rrumbullakosur
+	Sawtooth 1	Dhëmb sharrë 1
+	Red Eye Tool	Mjeti i syve të kuq
+	Red Eye	Sy të kuq
+	Pupil Size	Madhësia e bebëzës
+	Darken Amount	Sasia e errësimit
+	Click a red pupil to neutralize it	Kliko mbi një bebëz të kuqe për ta neutralizuar
+	open source	me burim të hapur
+	…and {n} more	…dhe {n} të tjerë
+	Eyedroppers:	Pikat e syrit:
+	Set Black Point	Vendos pikën e zezë
+	Set Neutral Gray Point	Vendos pikën gri neutrale
+	Set White Point	Vendos pikën e bardhë
+	Unavailable in this color mode	E papërdorshme në këtë modalitet ngjyrash
+	Selection Preview:	Parashikimi i përzgjedhjes:
+	Black Matte	Sfond i zi
+	White Matte	Sfond i bardhë
+	Seafoam	Shkumë deti
+	Indigo	Indigo
+	Fuchsia	Fuksia
+	Violet	Vjollcë e çelur
+	Large document: redrawing on the CPU	Dokument i madh: po vizatohet përsëri në CPU
+	Redrawing	Duke vizatuar përsëri
+	This redraw took {seconds} s on the CPU.	Ky vizatim mori {seconds} s në CPU.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Ndryshimet që prekin të gjithë dokumentin, si mënyra e përzierjes, opaciteti ose dukshmëria e një shtrese, e ridizajnojnë atë plotësisht.
+	The GPU compositor wasn't used: {reason}	Kompozitori i GPU-së nuk u përdor: {reason}
+fontWeight	Thin	I hollë
+fontWeight	ExtraLight	Shumë i lehtë
+fontWeight	Light	I lehtë
+fontWeight	Regular	Normal
+fontWeight	Medium	Mesatar
+fontWeight	SemiBold	Gjysmë i trashë
+fontWeight	Bold	I trashë
+fontWeight	ExtraBold	Shumë i trashë
+fontWeight	Black	I zi
+fontWeight	Italic	I pjerrët
+	Pattern Stamp Tool	Mjeti i vulës së modelit
+	Pattern Stamp	Vula e modelit
+	Impressionist	Impresionist
+	Rotate View	Rrotullo pamjen
+	Rotate View Tool	Mjeti i rrotullimit të pamjes
+	Reset View	Rivendos pamjen
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Zvarrit rreth qendrës për të rrotulluar pamjen  ·  Shift e kufizon në 15°
+	Dual Axis	Bosht i dyfishtë
+	Diagonal	Diagonale
+	Transform Symmetry	Transformo simetrinë
+	Point Sample	Mostër pike
+	3 by 3 Average	Mesatare 3 × 3
+	5 by 5 Average	Mesatare 5 × 5
+	11 by 11 Average	Mesatare 11 × 11
+	31 by 31 Average	Mesatare 31 × 31
+	51 by 51 Average	Mesatare 51 × 51
+	101 by 101 Average	Mesatare 101 × 101
+	Sample Size:	Madhësia e mostrës:
+	All Layers No Adjustments	Të gjitha shtresat pa rregullime
+	Current & Below No Adjustments	Aktuale dhe më poshtë pa rregullime
+	Show Sampling Ring	Shfaq unazën e kampionimit
+	Out of gamut for printing: click for the nearest printable colour	Jashtë gamës për printim: kliko për ngjyrën më të afërt të printueshme
+	Not a web colour: click for the nearest web colour	Nuk është ngjyrë ueb: kliko për ngjyrën më të afërt të uebit
+	Color to Alpha…	Ngjyrë në alfa…
+	Transparency Threshold	Pragu i transparencës
+	Opacity Threshold	Pragu i opacitetit
+	PhotoSplice — Screen Color Picker	PhotoSplice — Zgjedhës i ngjyrës së ekranit
+	Rasterize svg groups deeper than	Rasterizo grupet SVG më të thella se
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 e çaktivizon këtë prag; grupet SVG të instaluara më thellë se 100 nivele rasterizohen gjithmonë.
+	Rule of Thirds	Rregulla e Terzave
+	Triangle	Trekëndësh
+	Golden Ratio	Raporti i Artë
+	Golden Spiral	Spiralja e Artë
+	Auto Show Overlay	Shfaq Mbivendosjen Automatikisht
+	Always Show Overlay	Shfaq Gjithmonë Mbivendosjen
+	Never Show Overlay	Mos Shfaq Kurrë Mbivendosjen
+	Cycle Overlay	Cikli i Mbivendosjes
+	Cycle Orientation	Cikli i Orientimit
+	Set the overlay options for the Crop tool	Vendos opsionet e mbivendosjes për mjetin e Krasitjes
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-kliku shkoi në desktop, i cili lëviz dritaret me Alt-tërheqje. Vendosni çelësin e lëvizjes së dritares në Super, ose bllokoni Alt te Dritarja › Çelësat Modifikues.
+	Color Picker (Layer Style Color)	Zgjedhësi i Ngjyrave (Ngjyra e Stilit të Shtresës)
+	Auto Hide Notifications	Fshih Njoftimet Automatikisht
+	Notification Duration (seconds)	Kohëzgjatja e Njoftimit (sekonda)
+	Bundle Arrow-Key Nudges	Grupo Lëvizjet me Shigjeta
+	Nudge Bundle Pause (ms)	Pauza e Grupit të Lëvizjeve (ms)
+	Appearance Mode	Mënyra e Pamjes
+	Dark Theme	Tema e Errët
+	Light Theme	Tema e Ndritshme
+	Pro Medium	Pro i Mesëm
+	Studio Light	Dritë Studioje
+	Next Appearance Mode	Mënyra e Ardhshme e Pamjes
+	Sync with system	Sinkronizo me sistemin
+	Active	Aktiv
+	Color Picker (Solid Color)	Zgjedhësi i Ngjyrave (Ngjyrë e Plotë)
+	Straighten the image by drawing a line on it	Drejto imazhin duke vizatuar një vijë mbi të
+	Set additional Crop options	Vendos opsione shtesë të krasitjes
+	Show Cropped Area	Shfaq Zonën e Krasitur
+	Enable Crop Shield	Aktivizo Mburojën e Krasitjes
+	Match Canvas	Përputh me Kanvasin
+	Auto Adjust Opacity	Rregullo Opacitetin Automatikisht
+	Crop Shield color	Ngjyra e mburojës së krasitjes
+	Color Picker (Crop Shield Color)	Zgjedhësi i Ngjyrave (Ngjyra e Mburojës së Krasitjes)
+	From Center	Nga Qendra
+	Link radii	Lidh rrezet
+	Star Ratio:	Raporti i Yllit:
+	Create Rectangle	Krijo Drejtkëndësh
+	Create Ellipse	Krijo Elips
+	Create Triangle	Krijo Trekëndësh
+	Create Polygon	Krijo Poligon
+	Pressure curve	Kryba e presionit
+	Click to add a point, right-click to remove	Klikoni për të shtuar një pikë, kliko djathtas për ta hequr
+	Some brush presets could not be loaded	Disa paravendosje furçash nuk u mundën të ngarkoheshin
+	Retry saving presets	Riprovo ruajtjen e paravendosjeve
+	Brush preset changes are not saved: {error}	Ndryshimet e paravendosjeve të furçës nuk janë ruajtur: {error}
+	Keep this tab open to retain your brushes.	Mbajeni këtë skedë të hapur për të ruajtur furçat tuaja.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Ruajtja e shfletuesit nuk është e disponueshme; furçat vlejnë vetëm për këtë sesion. Mbajeni këtë skedë të hapur për t'i ruajtur ato.
+	Saving brush presets… Keep this tab open until saving finishes.	Duke ruajtur paravendosjet e furçës… Mbajeni këtë skedë të hapur derisa të përfundojë ruajtja.
+	Reflect	Pasqyro
+	Glow	Shkëlqim
+	Negation	Mohim
+	XOR	XOR
+	Color Burn (Paint.NET)	Djegie Ngjyre (Paint.NET)
+	Color Dodge (Paint.NET)	Shmangie Ngjyre (Paint.NET)
+	Stroke Options	Opsionet e Konturit
+	Solid	I plotë
+	Dashed	Me vija
+	Dotted	Me pika
+	Alignment	Rreshtimi
+	Caps	Skajet
+	Butt / Flat	I sheshtë
+	Corners	Këndet
+	Miter	Miter
+	Round	I rrumbullakët
+	Bevel	Fasetë
+	Miter limit	Kufiri i miterit
+	Dashed line	Linjë me vija
+	Dash	Vija
+	Gap	Hapësirë
+	Dash / gap lengths × stroke width	Gjatësitë e vijës / hapësirës × gjerësia e konturit
+	Add pair	Shto çiftin
+	Remove pair	Hiq çiftin
+	Dash offset	Zhvendosja e vijës
+	Open paths use centered strokes	Trasesh e hapura përdorin konture të qendruara
+	Use finite lengths and a positive pattern total	Përdorni gjatësi të fundme dhe një total modeli pozitiv
+	No subject found — try Object Selection or the Lasso	Nuk u gjet asnjë subjekt — provoni Zgjedhjen e Objektit ose Lason
+	Quick Selection found nothing there	Zgjedhja e Shpejtë nuk gjeti asgjë atje
+	Object Selection found nothing there — try a tighter rectangle	Zgjedhja e Objektit nuk gjeti asgjë atje — provoni një drejtkëndësh më të ngushtë
+	No subject found — try a rectangle around the object	Nuk u gjet asnjë subjekt — provoni një drejtkëndësh rreth objektit
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Klikoni pikën e parë ose shtypni {key} për të mbyllur · {del} hiq një pikë · Esc anulon
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Klikoni, pastaj lëvizni përgjatë një skaji · klikoni për të fiksuar një pikë · {alt}-kliko për një segment të drejtë · dyklikoni për të mbyllur
+	Follows only edges this close to the pointer ([ and ] change it)	Ndjek vetëm skajet kaq afër treguesit ([ dhe ] e ndryshojnë atë)
+	Higher values follow only edges that contrast sharply with their surroundings	Vlerat më të larta ndjekin vetëm skajet që kontrastojnë fort me mjedisin e tyre
+	How often fastening points are placed by themselves	Sa shpesh pikat e fiksimit vendosen vetvetiu
+	Appearance Settings…	Cilësimet e Pamjes…
+	Add to favorites	Shto te të preferuarat
+	Remove from favorites	Hiq nga të preferuarat
+	Camera Data	Të dhënat e Kamerës
+cameraData	Make	Prodhuesi
+cameraData	Model	Modeli
+cameraData	Date Taken	Data e Shkrepjes
+cameraData	Exposure	Kohëzgjatja e Ekspozimit
+cameraData	F-Stop	Hapja e Diafragmës
+cameraData	ISO Speed	Shpejtësia ISO
+cameraData	Focal Length	Gjatësia Fokale
+cameraData	Focal Length (35 mm)	Gjatësia Fokale (35 mm)
+cameraData	Lens	Objektivi
+	Activate Panel	Aktivizo Panelin
+	Change Panel Group	Ndrysho Grupin e Paneleve
+	Change Panel Layout	Ndrysho Elamet e Paneleve
+	Close Panel	Mbyll Panelin
+	Dock Panel	Ankoro Panelin
+	Float Panel	Panel i Lëvizshëm
+	Move Panel	Shto Panelin
+	Group with	Rregullo me
+	Panel menu	Menuja e panelit
+	Resize panel window	Ridimensiono dritaren e panelit
+	Resize panels	Ridimensiono panelet
+	Use Classic Mode	Përdor Mënyrën Klasike
+	Auto Center Preview	Qendro Anteprimen Automatikisht
+	Next Document	Dokumenti Pasardhës
+	Previous Document	Dokumenti Paraardhës
+	W x H x Resolution	L x A x Rezolucioni
+	Front Image	Imazhi i Parë
+	Frame Tool	Mjeti i Kornizës
+	Create a new rectangular frame	Krijo një kornizë të re drejtkëndore
+	Create a new elliptical frame	Krijo një kornizë të re eliptike
+	Include in playback	Përfshi në riprodhim
+	Perspective Crop Tool	Mjeti i Krasitjes Perspektive
+	Show Grid	Shfaq Rrjetën
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Trastoni një kuti ose klikoni katër kënde · tërhiqni këndet në skajet e një forme të anuar · {commit} konfirmon · Esc anulon
+	Artboard Tool	Mjeti i Tavolinës së Punës
+	Make Portrait	Bëje Portret
+	Make Landscape	Bëje Peizazh
+	Add New Artboard	Shto Tavolinë të Re Pune
+	Freeform Pen Tool	Mjeti i Penës me Dorë të Lirë
+	Curvature Pen Tool	Mjeti i Penës së Përkuljes
+	Curve Fit:	Përshtatja e Kurvës:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Trasto: vizato me dorë të lirë · {alt}-kliko: segment i drejtë · Lësho në pikën fillore: mbyll
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Kliko: pikë e lëmuar · Dyklikoni: kënd · Tërhiqni një pikë: lëviz · Klikoni pikën e parë: mbyll · {key} përfundo
+	New Crop Preset…	Paravendosje e Re Krasitjeje…
+	Delete Crop Preset…	Fshi Paravendosjen e Krasitjes…
+	Select the crop presets to delete:	Zgjidhni paravendosjet e krasitjes për t'i fshirë:
+	Select the crop presets to delete	Zgjidhni paravendosjet e krasitjes për t'i fshirë
+	Enter a name for the crop preset	Futni një emër për paravendosjen e krasitjes
+	There is no crop size or ratio to save	Nuk ka madhësi ose raport krasitjeje për t'u ruajtur
+	Scale:	Shkalla:
+	Snap to Origin	Kap te Origjina
+	Search settings…	Kërko cilësimet…
+	No matching settings	Nuk ka cilësime përputhëse
+	Loading fonts…	Duke ngarkuar shkronjat…
+	Response curve	Kurva e përgjigjes
+	Tool	Mjeti
+	Simulate Pressure	Simulo Presionin
+	Stroke Path…	Konturo Tracen…
+	Background Eraser	Goma e Sondës
+	Healing Brush	Furça Korrigjuese
+	Spot Healing Brush	Furça Korrigjuese e Shpejtë
+	Smudge	Përlyes
+	Sponge	Sfungjer
+	Amount:	Sasia:
+	Protect:	Mbroj:
+	Protect skin tones	Mbro tonet e lëkurës
+	Edit points to modify the curve	Modifiko pikat për të ndryshuar kurvën
+	Draw to modify the curve	Vizato për të modifikuar kurvën
+curves	Smooth	Zbut
+	Smooth the curve values	Zbut vlerat e kurvës
+	Drag to draw the curve · {key}-click draws a straight line	Tërhiq për të vizatuar kurvën · {key}-kliko vizaton një vijë të drejtë
+	Edit Plane	Modifiko Rrafshin
+	Create Plane	Krijo Rrafsh
+	Grid Size:	Madhësia e Rrjetës:
+	Vanishing Point: click four corners to create a plane	Pika e Fugës: klikoni katër kënde për të krijuar një rrafsh
+	Vanishing Point is not active	Pika e Fugës nuk është aktive
+	Apply Vanishing Point ({key})	Apliko Pikën e Fugës ({key})
+	Fix the red plane first: its corners must form a convex quad	Korrigjoni fillimisht rrafshin e kuq: këndet e tij duhet të formojnë një katërkëndësh të mysët
+	Onion Skin	Lëkurë Qepë
+	Marching Ants	Milingonat Lëvizëse
+	On Black	Mbi të Zezë
+	On White	Mbi të Bardhë
+	On Layers	Mbi Shtresat
+	Show Edge	Shfaq Skajin
+	Show Original	Shfaq Origjinalin
+	F cycles the views; hold X to see the image	F kalon nëpër pamje; mbani shtypur X për të parë imazhin
+	Refine Edge Brush (R)	Furça e Përmirësimit të Skajit (R)
+	Expand Detection Area	Zgjero Zonën e Zbulimit
+	Restore Original Edge	Rivendos Skajin Origjinal
+	Paint over hair or fur on the image; Alt paints the other mode	Pikturoni mbi flokë ose gëzof në imazh; Alt pikturon mënyrën tjetër
+	Clear Brush Strokes	Pastro Goditjet e Furçës
+	Show rulers	Shfaq vizoret
+	Presentation	Prezantim
+	Click to place · Alt-click or drag off-canvas to remove	Klikoni për të vendosur · Alt-kliko ose tërhiqni jashtë kanvasit për të hequr
+	No document open	Nuk ka asnjë dokument të hapur
+	{n} of {max} sample points	{n} nga {max} pika kampionimi
+	Emulsion Down	Emulsioni Poshtë
+	Functions	Funksionet
+	Print Resolution:	Rezolucioni i Shtypjes:
+	Use Previous Layer to Create Clipping Mask	Përdor Shtresën e Mëparshme për të Krijuar Maskë Prerëse
+	Fill with {mode}-neutral color (white)	Mbush me ngjyrë neutrale {mode} (të bardhë)
+	Fill with {mode}-neutral color (black)	Mbush me ngjyrë neutrale {mode} (të zezë)
+	Fill with {mode}-neutral color (50% gray)	Mbush me ngjyrë neutrale {mode} (gri 50%)
+	(No neutral color exists for {mode} mode.)	(Nuk ekziston asnjë ngjyrë neutrale për modalitetin {mode}.)
+	Apply mask to layer before removing?	Të aplikohet maska në shtresë para se të hiqet?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Shtresa ose maska e saj ka ndryshuar. Tërhiqni përsëri maskën në Kosh.
+	Delete the vector mask?	Të fshihet maska vektoriale?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{n} mostër e eksportuar në {file}|{n} mostra të eksportuara në {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{n} furçë e importuar nga {group}|{n} furça të importuara nga {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{n} mostër e importuar nga {file}|{n} mostra të importuara nga {file}
+@plural	Played {n} step|Played {n} steps	{n} hap i riprodhuar|{n} hapa të riprodhuar
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	{n} objekt i avancuar i lidhur i ndryshuar në disk u përditësuar|{n} objekte të avancuara të lidhura të ndryshuara në disk u përditësuan
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Ruajtur për Web: {n} skedar|Ruajtur për Web: {n} skedarë
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} nivel i regjistruar nga ky kompozim u fshi. Përditësoni kompozimin ose pastroni paralajmërimin.|{n} nivele të regjistruara nga ky kompozim u fshinë. Përditësoni kompozimin ose pastroni paralajmërimin.
+@plural	{n} plane|{n} planes	{n} rrafsh|{n} rrafshe
+@plural	{n} preset|{n} presets	{n} paravendosje|{n} paravendosje
+@plural	{n} sample point removed|{n} sample points removed	{n} pikë kampionimi u hoq|{n} pika kampionimi u hoqën
+@plural	{n} slice|{n} slices	{n} prerje|{n} prerje
+@plural	{n} step|{n} steps	{n} hap|{n} hapa
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} paralajmërim shtesë për paravendosjen e furçës)|{warning} (+{n} paralajmërime shtesë për paravendosjen e furçës)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} me {n} paralajmërim|{what} me {n} paralajmërime
+	Light Blue	Blu e Çelët
+	Light Red	Kuq i Çelët
+	Medium Blue	Blu i Mesëm
+	Light Gray	Gri i Çelët
+	No	Jo
+	Yes	Po
+	Delete Smart Filters	Fshi Filtrat e Avancuar
+	Enable Smart Filters	Aktivizo Filtrat e Avancuar
+	New Layer…	Shtresë e Re…
+	Delete Layer…	Fshi Shtresën…
+	Select Similar Colors	Zgjidh Ngjyra të Ngjashme
+	New Selection	Zgjedhje e Re
+	Canvas rotation	Rotacioni i kanvasit
+	Extensions	Shtojca
+	Libraries	Biblioteka
+	3D	3D
+	Toolbars	Shirita mjetesh
+	Wand	Shkop
+	Healing	Korrigjim
+	Pen	Penë
+	Hand	Dorë
+	Sampler	Kampionues
+	Note tool	Mjeti i shënimit
+	Magnetic Lasso	Laso Magnetike
+	Art History Brush	Furça e Historisë Artistike
+	Spot Healing	Korrigjim i Shpejtë
+	Perspective Crop	Krasitje Perspektive
+	Dodge/Burn	Shmangie/Djegie
+	Dynamics	Dinamika
+	Tilt	Pjerrësi
+	Defaults restored.	Paravendosjet u rivendosën.
+	Stop	Ndalo
+	Create new set	Krijo grup të ri
+	Technology Previews	Paravendosje Teknologjike
+	Create new layer	Krijo shtresë të re
+	Group · {n} layer	Grup · {n} shtresë
+	General Blend	Përzierje e Përgjithshme
+	Advanced Blending	Përzierje e Avancuar
+	RGB	RGB
+	Spot Channel	Kanal me Ngjyrë të Paktë
+	Working Gray Plate	Pllaka Gri e Punës
+	HSL/Grayscale	HSL/Shkallë Grije
+	Tone Curve	Kurva e tonit
+	Split Toning	Tonizimi i ndarë
+	Lens Corrections	Korrigjimet e lenteve
+	Camera Calibration	Kalibrimi i kamerës
+	Snapshots	Pamjet e çastit
+	Recovery	Rikuperimi
+	Fill Light	Drita e mbushjes
+	Convert to Grayscale	Konverto në shkallë grije
+	Sharpness	Mprehtësia
+	Color Noise Reduction	Reduktimi i zhurmës së ngjyrave
+	Luminance Smoothness	Rrafshimi i ndriçimit
+	Lens	Objektivi
+	ISO	ISO
+	Focal Length35mm	Gjatësia fokale 35mm
+	Aspect Ratio	Raporti i pamjes
+	Time	Koha
+	Enter description…	Fut Përshkrimin…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Standardi i industrisë
+	Uncoated CMYK	CMYK i panisur
+	Newspaper	Gazetë
+	Working Spaces	Hapësirat e punës
+	Color Management Policies	Politikat e menaxhimit të ngjyrave
+	Detect Faces	Zbulo fytyrat
+	Localize Color Clusters	Lokalizo grupet e ngjyrave
+	Duplicated selection name	Emri i zgjedhjes së dyfishtë
+	Operation	Operacioni
+	New channel only	Vetëm kanal i ri
+	Masked Areas	Zonat e maskuara
+	Selected Areas	Zonat e zgjedhura
+	Color indicates	Ngjyra tregon
+	Create Snapshot	Krijo pamje çasti
+	Delete Snapshot	Fshi pamjen e çastit
+	New Snapshot	Pamje e re çasti
+	Snapshot 1	Pamja e çastit 1
+	Step Forward	Hapi përpara
+	Step Backward	Hapi prapa
+	Nonlinear History	Historia jolineare
+	Set New Snapshot as Default	Cakto pamjen e re të çastit si të paracaktuar
+	Automatically Create First Snapshot	Krijo automatikisht pamjen e parë të çastit
+	Automatically Create New Snapshot When Saving	Krijo automatikisht pamje të re çasti gjatë ruajtjes
+	Show New Snapshot Dialog by Default	Shfaq si parazgjedhje dialogun e pamjes së re të çastit
+	Clear History	Pastro historikun
+	Panel Options…	Opsionet e panelit…
+	View menu	Menuja e pamjes
+	Keep view in sync	Mbaj pamjen të sinkronizuar
+	{zoom}%	{zoom}%
+	Mouse Controls	Kontrollet e miut
+	Initial Direction of Stroke	Drejtimi fillestar i goditjes
+	Direction of Stroke	Drejtimi i goditjes
+	Humidity	Lagështia
+	Auto Clean Brush	Pastro automatikisht furçën
+	Spacing:	Hapësira:
+	New Layer from Brush	Shtresë e re nga furça
+	New Brush	Furçë e re
+	New Tool Preset	Paracaktim i ri i mjetit
+	Auto-Leading	Ndër-rreshtimi automatik
+	Scale Horizontally	Shkallëzo horizontalisht
+	Scale Vertically	Shkallëzo vertikalisht
+	Baseline Shift	Zhvendosja e vijës bazë
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac i mprehtë
+	Mac Crisp	Mac i qartë
+	Mac Strong	Mac i fortë
+	Mac Smooth	Mac i lëmuar
+	Superscript	Sipërfaqe
+	Subscript	Poshtëfaqe
+	Ligature	Lidhja
+	Alternative	Alternative
+	Ultra Light	Ultralehtë
+	Extra Light	Ekstralehtë
+	Semi Bold	Gjysmë e trashë
+	Extra Bold	Ekstratrasë
+	Ultra Bold	Ultratrasë
+	Condensed	Të ngjeshura
+	First Line Indent	Rreshti i parë i dhëmbëzuar
+	Hanging Punctuation	Pikësimi i varur
+	Roman Hanging Punctuation	Pikësimi i varur romak
+	Avoid Widows/Orphans	Shmang rreshtat e veuar/jetimë
+	Compose	Kompozo
+	Adobe Single-line Composer	Kompozitor me një rresht i Adobe
+	Adobe Every-line Composer	Kompozitor për çdo rresht i Adobe
+	Word Spacing	Hapësira e fjalëve
+	Letter Spacing	Hapësira e shkronjave
+	Glyph Scaling	Shkallëzimi i glifeve
+	Auto-leading %	Ndër-rreshtimi automatik %
+	Single Word Justification	Justifikimi i një fjalë të vetme
+	Justify	Justifiko
+	Glyph	Glif
+	Alternates for Current Selection	Alternativat për zgjedhjen aktuale
+	Digits	Shifrat
+	Path:	Shtegu:
+	Path to Illustrator…	Shtegu në Illustrator…
+	Clipping Path	Shtegu i prerjes
+	New Path	Shteg i ri
+	Duplicate Path	Dupliko shtegun
+	Auto-Hide	Fshi automatikisht
+	X	X
+	Y	Y
+	Frame Sync	Sinkronizimi i kornizave
+	Quick Sync	Sinkronizimi i shpejtë
+	Audio	Audio
+	Frame Duration	Kohëzgjatja e kornizës
+	Loop	Lak
+	Split at Playhead	Ndaj te treguesi i riprodhimit
+	Flatten Frames Into Clips	Bashko kornizat në klipe
+	Flatten Frames Into Layers	Bashko kornizat në shtresa
+	Convert Frames > Video Layers	Konverto kornizat > Shtresat e videos
+	New Video Layer	Shtresë e re videoje
+	New Video Group	Grup i ri videoje
+	Limit Playback	Kufizo riprodhimin
+	Enable Timeline Quick Config	Aktivizo konfig. e shpejtë të kohështrirjes
+	Set Start Timecode…	Cakto kodin kohor fillestar…
+	Timecode	Kodi kohor
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Koha aktuale
+	Out	Dalja
+	In	Hyrja
+	Duration	Kohëzgjatja
+	Repeat	Përsërit
+	Play Once	Luaj një herë
+	Info Options…	Opsionet e informacionit…
+	First Color Readout	Leximi i parë i ngjyrës
+	Second Color Readout	Leximi i dytë i ngjyrës
+	Actual Color	Ngjyra aktuale
+	Grayscale Slider	Rrëshqitësi i shkallës së grisë
+	Web Color	Ngjyra e uebit
+	HSB Color	Ngjyra HSB
+	Total Ink	Ngjyra totale
+	Opacity Mask	Maskë opaciteti
+	Document Size	Madhësia e dokumentit
+	Timing	Kohëzgjatja
+	Status Information	Informacioni i statusit
+	Saved Multichannel	Multikanal i ruajtur
+	Mouse Coordinates	Koordinatat e miut
+	Ruler Units	Njësitë e vizores
+	Hide	Fshih
+	Restore last viewed comp	Rikthe kompozicionin e fundit të shikuar
+	Select All Layers	Zgjidh të gjitha shtresat
+	Keep proportions	Ruaj përmasat
+	Interpolation	Interpolimi
+	Caption	Didaskali
+	Caption Credits	Kreditet e didaskalisë
+	Keywords	Fjalët kyçe
+	Copyright Info URL	URL-ja e të drejtave të autorit
+	Copyright Status	Statusi i të drejtave të autorit
+	Copyrighted	Me të drejta autori
+	Public Domain	Pronë publike
+	Unknown	I panjohur
+	Credit	Krediti
+	Transmission Reference	Referenca e transmetimit
+	Urgency	Urgjenca
+	High	E lartë
+	Low	E ulët
+	Category	Kategoria
+	Supplemental Categories	Kategoritë shtesë
+	Object Name / Title	Emri i objektit / Titulli
+	Date Created	Data e krijimit
+	City	Qyteti
+	Province / State	Provinca / Shteti
+	Country	Vendi
+	Byline	Autori
+	Byline Title	Titulli i autorit
+	Phone	Telefoni
+	Email	Email-i
+	URLs	URL-të
+	Last Modified	Modifikimi i fundit
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Modeli i kamerës
+	Camera Make	Prodhuesi i kamerës
+	EXIF Version	Verzioni EXIF
+	Exposure Program	Programi i ekspozimit
+	Aperture	Hapja e diafragmës
+	Shutter Speed	Shpejtësia e diafragmës
+	Metering Mode	Mënyra e matjes
+	Light Source	Burimi i dritës
+	Flash	Blici
+	Lens Info	Informacioni i objektivit
+	ISO Speed	Shpejtësia ISO
+	Subject Distance	Distanca e subjektit
+	DateTime Original	Data dhe koha origjinale
+	Create Date	Data e krijimit
+	Modify Date	Data e modifikimit
+	Raw Data	Të dhënat bruto
+	Import…	Importo…
+	PDF Presentation…	Prezantim PDF…
+	Create Multiple Picture Packages	Krijo paketa të shumta imazhesh
+	Picture Package…	Paketa e imazheve…
+	Web Photo Gallery…	Galeria e fotove në ueb…
+	Choose…	Zgjidh…
+	Select Folder…	Zgjidh dosjen…
+	Override Action "Save" Commands	Anashkalo komandat \\"Ruaj\\" të veprimit
+	Compatibility	Përputhshmëria
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Përfshi profilin ICC
+	Error File	Skedari i gabimeve
+	Stop For Errors	Ndalo për gabimet
+	Log Errors To File	Regjistro gabimet në skedar
+	Errors	Gabimet
+	Settings	Cilësimet
+	Settings:	Cilësimet:
+	Working Space	Hapësira e punës
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Gri:
+	Spot:	Ngjyrë e veçantë:
+	Advanced Controls	Kontrollet e avancuara
+	Desaturate Monitor Colors By	Desuro ngjyrat e monitorit për
+	Blend RGB Colors Using Gamma 1.0	Përziej ngjyrat RGB duke përdorur Gamma 1.0
+	Profile Mismatches: Ask When Opening	Mospërputhjet e profileve: Pyet gjatë hapjes
+	Ask When Pasting	Pyet gjatë ngjitjes
+	Missing Profiles: Ask When Opening	Profilet që mungojnë: Pyet gjatë hapjes
+	Embed profiles	Përfshi profilet
+	Ask Before Saving Saved Embedded	Pyet para se të ruash profilin e përfshirë
+	Coerce to sRGB	Detyro në sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafika dhe uebi
+	Minimalistic	Minimaliste
+	Expand All Groups	Zgjero të gjitha grupet
+	Photo (2 × 3 in)	Foto (2 × 3 in)
+	Photo (4 × 6 in)	Foto (4 × 6 in)
+	Photo (5 × 7 in)	Foto (5 × 7 in)
+	Photo (8 × 10 in)	Foto (8 × 10 in)
+	Recent Items	Artikujt e fundit
+	Delete Preset…	Fshi paracaktimin…
+	Preset Name:	Emri i paracaktimit:
+	Width and Height	Gjerësia dhe lartësia
+	Color Profile	Profil ngjyre
+	Units	Njësitë
+	Create new count group	Krijo grup të ri numërimi
+	Adjustment Layer	Shtresë rregullimi
+	Drag to move the layer	Tërhiq për të lëvizur shtresën
+	Go to Layer	Shko te Shtresa
+	After (X)	Pas (X)
+	Current	Aktuale
+	Reference point location	Vendndodhja e pikës së referencës
+	Toggle reference point	Ndrysho pikën e referencës
+	Add Pins	Shto kunja
+	Delete Pins	Fshi kunjat
+	Rotate Auto	Rrotullim automatik
+	Rotate Fixed	Rrotullim fiks
+	Select Plane	Zgjidh planin
+	Measure	Mat
+	Heal	Korrigjo
+	Heal Off	Korrigjimi i çaktivizuar
+	Heal On	Korrigjimi i aktivizuar
+	Heal Auto	Korrigjim automatik
+	Blend	Përziej
+	Brush Size	Madhësia e furçës
+	Heal Color	Ngjyra e korrigjimit
+	Result	Rezultati
+	Duplicate	Dupliko
+	Fast	Shpejt
+	Accurate	Saktë
+	Add to	Shto te
+	Subtract from	Hiq nga
+	Intersect with	Përndaj me
+	Capture Comp	Kap kompozimin
+	No Layer Comps	Asnjë kompozim shtresash
+	Adobe PDF Presets…	Paracaktimet Adobe PDF…
+	3D…	3D…
+	Technology Previews…	Pamjet paraprake teknologjike…
+	Add a mask  (from the selection; ⌥ inverts)	Shto një maskë (nga zgjedhja; ⌥ përmbys)
+	Add to selection  (⇧)	Shto te zgjedhja (⇧)
+	Airbrush: keeps painting while the pointer rests.	Airbrush: vazhdon të vizatojë ndërsa treguesi është i qetë.
+	Click the first point or press ↵ to close · Esc cancels	Kliko te pika e parë ose shtyp ↵ për të mbyllur · Esc anullon
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Kliko për të shtuar një pikë · tërhiq jashtë ose ⌘/Ctrl-kliko ose Fshi për të hequr
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Kliko për të aplikuar, ⌥-kliko për të pastruar mbivendosjet, dy-kliko për Opsionet e Stilit
+	Click to zoom in  ·  ⌥-click to zoom out	Kliko për të zmadhuar · ⌥-kliko për të zvogëluar
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Kliko: kënd · Tërhiq: e lëmuar · Kliko pikën e parë: mbyll · ↩ përfundo · Esc anulo
+	Commit Perspective Warp (↩)	Kryeso deformimin e perspektivës (↩)
+	Commit Puppet Warp (↩)	Kryeso deformimin e kukullës (↩)
+	Commit any current edits (⌘↩)	Kryeso çdo ndryshim aktual (⌘↩)
+	Commit current crop operation  (↵)	Kryeso operacionin aktual të prerjes (↵)
+	Commit transform (↩)	Kryeso transformimin (↩)
+	Commit warp (↩)	Kryeso deformimin (↩)
+	Create a new layer  (⇧⌘N)	Krijo një shtresë të re (⇧⌘N)
+	Custom pattern	Model i personalizuar
+	General Brushes	Furça të përgjithshme
+	Grid  (⌘')	Rrjeta (⌘')
+	Intersect with selection  (⇧⌥)	Përndaj me zgjedhjen (⇧⌥)
+	New document…     ⌘N	Dokument i ri… ⌘N
+	Open…     ⌘O	Hap… ⌘O
+	Rulers  (⌘R)	Vizore (⌘R)
+	Search commands (⌘K)	Kërko komanda (⌘K)
+	Show Guides  (⌘;)	Shfaq udhëzuesit (⌘;)
+	Subtract from selection  (⌥)	Hiq nga zgjedhja (⌥)
+	Uses the foreground and background colors.	Përdor ngjyrat e parzmoreve dhe sfondit.
+	↑↓ navigate   ↵ run   esc close	↑↓ lundro ↵ ekzekuto esc mbyll
+	Adds grain to the soft edges of the brush tip.	Shton grimca në skajet e buta të majës së furçës.
+	Keeps the current texture when switching presets.	Ruajtja e teksturës aktuale gjatë ndryshimit të paracaktimeve.
+	Watercolour look: lighter interior, darker rims.	Pamja e akuarelit: brendësi më e çelur, skaje më të errëta.
+	Collapse group  (⌥-click: all groups)	Palos grupin (⌥-kliko: të gjitha grupet)
+	Expand group  (⌥-click: all groups)	Zgjero grupin (⌥-kliko: të gjitha grupet)
+	Hide the layer's effects  (⌥-click: all layers)	Fshih efektet e shtresës (⌥-kliko: të gjitha shtresat)
+	Show the layer's effects  (⌥-click: all layers)	Shfaq efektet e shtresës (⌥-kliko: të gjitha shtresat)
+cameraRaw	Blacks	Të zinjët
+cameraRaw	Masking	Maskimi
+cameraRaw	Luminance	Luminanca
+cameraRaw	Color	Ngjyra
+cameraRaw	Vibrance	Gjallëria
+cameraRaw	Color Grading	Gradimi i ngjyrave
+cameraRaw	Global	Globale
+cameraRaw	Hue	Nuanca
+cameraRaw	Luminance Detail	Detajet e luminancës
+cameraRaw	Color Detail	Detajet e ngjyrës
+cameraRaw	Roughness	Ashpërsia
+cameraRaw	Whites	Të bardhët
+	Content-Aware Move Tool	Mjeti i Lëvizjes në Bazë të Përmbajtjes
+layerLabel	No Color	Pa ngjyrë
+	Preferences…	Preferencat…
+	Actual Pixels	Pixel-et aktuale
+	Clipping Mask	Maskë prerëse
+	Tool Options	Opsionet e mjetit
+	Color Picker	Zgjedhësi i ngjyrave
+	Color Swatches	Mostrat e ngjyrave
+	Linear Dodge	Shmangie lineare
+	Preview Image	Pamja paraprake e imazhit
+	Save As	Ruaj si
+	Remove All	Hiq të gjitha
+	Unlock	Zbulo
+	Enable	Aktivizo
+	Disable	Çaktivizo
+	On	Nezur
+	Clear Selection	Pastro zgjedhjen
+	Invert Selection	Përmbys zgjedhjen
+	Select Inverse	Zgjidh të anasjellën
+	Contract	Ngushto
+	Sample Size	Madhësia e mostrës
+	Strength	Fortësia
+	Gamma	Gama
+	Input	Hyrja
+	Input Levels	Nivelet e hyrjes
+	Output Levels	Nivelet e daljes
+	Layer Styles	Stilet e shtresës
+	Blending Mode	Mënyra e përzierjes
+	Fill Color	Ngjyra e mbushjes
+	Stroke Color	Ngjyra e skajit
+	Stroke Width	Gjerësia e skajit
+	Shadow	Hija
+	Adjustment Layers	Shtresat e rregullimit
+	Text Layer	Shtresa e tekstit
+	Documents	Dokumentet
+	File Name	Emri i skedarit
+	File Format	Formati i skedarit
+	Compression	Kompresimi
+	Artboards	Tavolinat e punës
+	Snap to Grid	Kap te rrjeta
+	Full Screen	Ekrani i plotë
+	Fullscreen	Ekrani i plotë
+	Workspaces	Hapësirat e punës
+	Show All	Shfaq të gjitha
+	Hidden	Fshehur
+	Duplicate Layer	Dupliko shtresën
+	Ungroup	Cungoje grupin
+	Lock Transparent Pixels	Blloko pixel-et e tejdukshme
+	Lock Image Pixels	Blloko pixel-et e imazhit
+	Lock Position	Blloko pozicionin
+	Lock All	Blloko të gjitha
+	Show Rulers	Shfaq vizoret
+	Guide Layout…	Formati i udhëzuesve…
+	Page Setup…	Caktimi i faqes…
+	Reset Preferences	Rivendos preferencat
+	Documentation	Dokumentacioni
+	Check for Updates	Kontrollo për përditësime
+	Loading…	Duke ngarkuar…
+	Processing…	Duke përpunuar…
+	Saving…	Duke ruajtur…
+	Exporting…	Duke eksportuar…
+	Please wait…	Ju lutemi prisni…
+	No selection	Asnjë zgjedhje
+	No layers	Asnjë shtresë
+	No recent files	Asnjë skedar i fundit
+	Unsupported file format	Format skedari i pambështetur
+	Failed to open file	Hapja e skedarit dështoi
+	Failed to save file	Ruajtja e skedarit dështoi
+	Operation canceled	Operacioni u anulua
+	Changes have not been saved.	Ndryshimet nuk janë ruajtur.
+	Are you sure?	Je i sigurt?
+	Discard Changes	Hidh poshtë ndryshimet
+	Recent Files	Skedarët e fundit
+	Open File	Hap skedarin
+	Save File	Ruaj skedarin
+	Save Changes	Ruaj ndryshimet
+	Rendering…	Duke renderuar…
+	Importing…	Duke importuar…
+	Ready	Gati
+	Failed	Dështoi
+	Warning	Paralajmërim
+	Information	Informacion
+	Retry	Provo sërish
+	Continue	Vazhdo
+	Skip	Anashkalo
+	Resume	Rinis
+	Reset All	Rivendos të gjitha
+	Defaults	Parazgjedhjet
+	Apply to All	Apliko për të gjitha
+	Confirm	Konfirmo
+	Finish	Përfundo
+	Back	Mbrapa
+	Next	Përpara
+	Previous	Mëparshme
+	More	Më shumë
+	Less	Më pak
+	Manual	Manuale
+	Disabled	I çaktivizuar
+	Locked	I bllokuar
+	Unlocked	I zbuluar
+	Delete…	Fshi…
+	Create…	Krijo…
+	Edit…	Modifiko…
+	Change…	Ndrysho…
+	Transformation	Transformimi
+	Scaling	Madhesia
+	Canvas Size	Madhësia e kuadrove
+	Percentage	Përqindja
+	Degrees	Shkallët
+	Middle	Qendra
+	Diameter	Diametri
+	Intensity	Intensiteti
+	Sensitivity	Ndjeshmëria
+	Softness	Butësia
+	Feather Radius	Rrezja e skajit
+	Library	Biblioteka
+	Layer Properties	Karakteristikat e shtresës
+	Groups	Grupet
+	Masks	Maskat
+	Add Mask	Shto maskë
+	Delete Mask	Fshi maskën
+	Invert Mask	Përmbys maskën
+	Enable Mask	Aktivizo maskën
+	Disable Mask	Çaktivizo maskën
+	Apply Mask	Apliko maskën
+	Import Settings	Importo cilësimet
+	Export Settings	Eksporto cilësimet
+	Shortcut	Shkurtorja
+	Shortcuts	Shkurtoret
+	Keyboard	Tastiera
+	Mouse	Miu
+	Tablet	Tabela grafike
+	Display	Ekrani
+	Panel	Paneli
+	Hide Grid	Fshih rrjetën
+	Fit to Window	Prshtat me dritaren
+	Live Preview	Pamja paraprake në kohë reale
+	Before	Para
+	After	Pas
+	Compare	Krahaso
+	File Size	Madhësia e skedarit
+	Filename	Emri i skedarit
+	Folder	Dosja
+	Open Folder	Hap dosjen
+	Choose Folder	Zgjidh dosjen
+	Browse	Shfleto
+	Find	Gjej
+	Replace	Zëvendëso
+	Date	Data
+	Learn More	Mëso më shumë
+	Report a Bug	Raporto një defekt
+	Updates	Përditësimet
+	Update	Përditëso
+	Restart Required	Kërkohet rinisja
+	Restart	Rinis
+	Quit	Dil
+	Quit PhotoSplice	Dil nga PhotoSplice
+	Close Window	Mbyll dritaren
+	New Window	Dritare e re
+	Open Image	Hap imazhin
+	Save Image	Ruaj imazhin
+	Export Image	Eksporto imazhin
+	Import Image	Importo imazhin
+	Export As	Eksporto si
+	Export to	Eksporto te
+	Export Options	Opsionet e eksportimit
+	Import Options	Opsionet e importimit
+	No Selection	Asnjë zgjedhje
+	No Document	Asnjë dokument
+	No Image	Asnjë imazh
+	No Layers	Asnjë shtresë
+	No Results	Asnjë rezultat
+	No Results Found	Nuk u gjet asnjë rezultat
+	Nothing to Undo	Asgjë për t'u anuluar
+	Nothing to Redo	Asgjë për t'u përsëritur
+	Changes Saved	Ndryshimet u ruajtën
+	Unsaved Changes	Ndryshime të paruajtura
+	Save before closing?	Të ruhet para mbylljes?
+	Are you sure you want to quit?	Je i sigurt që do të largohesh?
+	The file could not be opened.	Skedari nuk puti të hapej.
+	The file could not be saved.	Skedari nuk puti të ruhej.
+	Unsupported format	Format i pambështetur
+	Out of memory	Memorie e pamjaftueshme
+	Permission denied	Leja u refuzua
+	File not found	Skedari nuk u gjet
+	Operation failed	Operacioni dështoi
+	Operation completed	Operacioni përfundoi
+	Operation cancelled	Operacioni u anulua
+	Sharpen Amount	Sasia e mprehjes
+	Sharpen Radius	Rrezja e mprehjes
+	Sharpen Detail	Detajet e mprehjes
+	Sharpen Masking	Maskimi i mprehjes
+	Noise Luminance	Luminanca e zhurmës
+	Noise Luminance Detail	Detajet e luminancës së zhurmës
+	Noise Color	Ngjyra e zhurmës
+	Noise Color Detail	Detajet e ngjyrës së zhurmës
+	Grain Amount	Sasia e grurit
+	Grain Size	Madhësia e grurit
+	Grain Roughness	Ashpërsia e grurit
+	Vignette Roundness	Kerekësia e vinjetës
+	Vignette Feather	Përulja e vinjetës
+	Vignette Highlights	Dritat e vinjetës
+	Vignette Style	Stili i vinjetës
+	Planes	Planet
+	Plane	Plani
+	Shadow Amount	Sasia e hijeve
+	Shadow Tone	Tonet e hijeve
+	Shadow Radius	Rrezja e hijeve
+	Highlight Amount	Sasia e dritave
+	Highlight Tone	Tonet e dritave
+	Highlight Radius	Rrezja e dritave
+	Midtone	Tonet e mesme
+	Black Clip	Pritja e zinjve
+	White Clip	Pritja e të bardhëve
+	Fuzziness	Paqartësia
+	Source Layer	Shtresa burim
+	Neutralize	Neutralizo
+	Use Selection In Source	Përdor zgjedhjen në burim
+	Use Selection In Target	Përdor zgjedhjen në destinacion
+	Flame Type	Lloji i flakës
+	Randomize Length	Rregullo gjatësinë rastësisht
+	Interval	Intervali
+	Adjust Interval For Loops	Rregullo intervalin për ciklet
+	Use Custom Color	Përdor ngjyrë të personalizuar
+	Flame Lines	Linjat e flakës
+	Flame Bottom Alignment	Rreshtimi i bazës së flakës
+	Flame Style	Stili i flakës
+	Flame Shape	Forma e flakës
+	Randomize Shapes	Forma të rastësishme
+	Frame	Korniza
+	Arrangement	Disponimi
+	Thickness	Trashësia
+	Vine Color	Ngjyra e hardhisë
+	Flower Color	Ngjyra e luleve
+	Leaf Color	Ngjyra e gjetheve
+	Base Tree Type	Lloji bazë i pemës
+	Light Direction	Drejtimi i dritës
+	Leaves Amount	Sasia e gjetheve
+	Leaves Size	Madhësia e gjetheve
+	Branches Height	Lartësia e degëve
+	Branches Thickness	Trashësia e degëve
+	Default Leaves	Gjethet e parazgjedhura
+	Leaves Color	Ngjyra e gjetheve
+	Custom Branch Color	Ngjyra e personalizuar e degëve
+	Branches Color	Ngjyra e degëve
+	Flat Shading	Hije e sheshtë
+	Date and Time	Data dhe koha
+	Scale Units	Njësitë e shkallës
+	Scale Factor	Faktori i shkallës
+	Area	Zona
+	Perimeter	Perimetri
+	Circularity	Qarkore
+	Gray Value (Minimum)	Vlera e gri (minimumi)
+	Gray Value (Maximum)	Vlera e gri (maksimumi)
+	Gray Value (Mean)	Vlera e gri (mesatarja)
+	Gray Value (Median)	Vlera e gri (mediana)
+	Integrated Density	Dendësia e integruar
+	Length	Gjatësia
+	In Black	Në të zi
+	In White	Në të bardhë
+	Out Black	Jashtë të zi
+	Out White	Jashtë të bardhë
+	Tint Color	Ngjyra e tonit
+	Stops	Ndalesat
+	Center X	Qendra X
+	Center Y	Qendra Y
+	Cell Size	Madhësia e qelisë
+	Generators	Gjeneratorët
+	Wavelength Min	Gjatësia e valës Min
+	Wavelength Max	Gjatësia e valës Max
+	Amplitude Min	Amplituda Min
+	Amplitude Max	Amplituda Max
+	Undefined Areas	Zonat e padefinuara
+	Preserve	Ruaj
+	Max Radius	Rrezja maksimale
+	Depth Mode	Modaliteti i thellësisë
+	Solid Front Faces	Faqet e para të plota
+	Mask Incomplete Blocks	Masko blloqet e paplota
+	Stylization	Stilizimi
+	Cleanliness	Pastërtia
+	Bristle Detail	Detajet e fijeve
+	Lighting	Ndriçimi
+	Shine	Shkëlqimi
+	Max Offset	Lëvizja maksimale
+	Map Document	Dokumenti i hartës
+	Map Path	Shtegu i hartës
+	Map Layer	Shtresa e hartës
+	Ridges	Kreshtat
+	Light Type	Lloji i dritës
+	Light X	Drita X
+	Light Y	Drita Y
+	Light Z	Drita Z
+	Target X	Destinacioni X
+	Target Y	Destinacioni Y
+	Hotspot	Pika e nxehtë
+	Elevation	Lartësia mbi det
+	Ambient	Ambienti
+	Warmth	Ngrohtësia
+	Gloss	Shkëlqimi fin
+	Metallic	Metalike
+	Ambience	Ndriçimi mjedisor
+	White Is High	E bardha është e lartë
+	Reduce Color Noise	Redukto zhurmën e ngjyrave
+	Sharpen Details	Mpreh detajet
+	Remove Jpeg Artifact	Hiq artefaktet JPEG
+	Focal Distance	Largësia fokale
+	Focus	Fokusi
+	Transition	Tranzicioni
+	Radius X	Rrezja X
+	Radius Y	Rrezja Y
+	Pins	Gjilpërat
+	Blur Angle	Këndi i turbullimit
+	Speed	Shpejtësia
+	Taper	Konikëzimi
+	Start X	Fillimi X
+	Start Y	Fillimi Y
+	End X	Mbarimi X
+	End Y	Mbarimi Y
+	Kernel	Kernel
+	Input Mode	Modaliteti i hyrjes
+	Row Order	Rendi i rreshtave
+	Eliminate	Elimino
+	Create By	Krijo nga
+	List	Lista
+	Pencil Width	Gjerësia e lapsit
+	Stroke Pressure	Presioni i goditjes
+	Paper Brightness	Shkëlqimi i letrës
+	Number Of Levels	Numri i niveleve
+	Edge Simplicity	Thjeshtësia e skajeve
+	Edge Fidelity	Besnikëria e skajeve
+	Brush Detail	Detajet e furçës
+	Highlight Area	Zona e dritave
+	Glow Size	Madhësia e shkëlqimit rrethues
+	Glow Brightness	Intensiteti i shkëlqimit rrethues
+	Brush Type	Lloji i furçës
+	Stroke Size	Madhësia e goditjes
+	Stroke Detail	Detajet e goditjes
+	Highlight Strength	Fortësia e dritave
+	Smoothness	Lëmueshmëria
+	Edge Thickness	Trashësia e skajeve
+	Edge Intensity	Intensiteti i skajeve
+	Posterization	Posterizimi
+	Stroke Length	Gjatësia e goditjes
+	Relief	Relievi
+	Definition	Përkufizimi
+	Texture Coverage	Mbulimi i teksturës
+	Shadow Intensity	Intensiteti i hijeve
+	Edge Width	Gjerësia e skajeve
+	Edge Brightness	Shkëlqimi i skajeve
+	Direction Balance	Bilanci i drejtimit
+	Black Intensity	Intensiteti i së zezës
+	White Intensity	Intensiteti i së bardhës
+	Dark Intensity	Intensiteti i errët
+	Custom Pixel Aspect Ratio	Raporti i personalizuar i pamjes së pikselit
+	32-bit Preview Options	Opsionet e parapamjes 32-bit
+	New Guide	Udhëzues i ri
+	Join the ArtCraft Discord	Bashkohuni me Discord të ArtCraft
+	Report an Issue	Raporto një problem
+	Load Files into Stack	Ngarko skedarët në pirg
+	Statistics	Statistikat
+	Duplicate Layers	Dupliko shtresat
+	Edit Toolbar	Ndrysho shiritin e mjeteve
+	Import Brushes	Importo furçat
+	Load 3D LUT	Ngarko LUT 3D
+	New document	Dokument i ri
+	Press keys	Shtyp tastet
+	Rename Group	Riemërto grupin
+	Rename Tool Preset	Riemërto parazgjedhjen e mjetit
+	Search commands, tools and panels	Kërko komanda, mjete dhe panele
+	Slice Options	Opsionet e pjesës
+	Rename Brush	Riemërto furçën
+	Opening	Duke u hapur
+	Reading	Duke lexuar
+	Working	Duke punuar
+	Accented Edges	Skajet e theksuara
+	Angled Strokes	Goditjet e anuara
+	Anisotropic	Anizotropike
+	Around Center	Rreth qendrës
+	Artistic	Artistike
+	Bamboo	Bambu
+	Bas Relief	Bas-relief
+	Berries	Fruta pylli
+	Blast	Shpërthim
+	Bleach Bypass	Bleach bypass
+	Blocks	Blloqet
+	Brick	Tulla
+	Brush Strokes	Goditjet e furçës
+	Burlap	Pëlhurë jute
+	Candle Light	Drita e qiririt
+	Circle	Rreth
+	Clumped	Të grumbulluara
+	Coarse Dots	Pika të trasha
+	Colored Pencil	Laps me ngjyra
+	Contrasty	Me shumë kontrast
+	Cool	E ftohtë
+	Craquelure	Krakelur
+	Cross	Kryq
+	Cross Process	Përpunim i kryqëzuar
+	Crosshatch	Hije kryqëzuese
+	Cutout	Prerje
+	Daisies	Lule shtoguu
+	Dark Rough	E errët dhe e ashpër
+	Dark Strokes	Goditje të errëta
+	Darken Only	Serrë vetëm shto errësirë
+	Day For Night	Dita për natën
+	Deep Blue	Blu e thellë
+	Deep Emerald	Smerald i thellë
+	Deep Red	E kuqe e thellë
+	Deep Yellow	E verdhë e thellë
+	Dot	Pikë
+	Double Line	Linjë e dyfishtë
+	Draft	Bozë
+	Dry Brush	Furçë e thatë
+	Duplication	Duplikim
+	Edge Extension	Zgjatje e skajeve
+	Edge Only	Vetëm skajet
+	Enlarged	E zmadhuar
+	Even Fields	Fusha çift
+	Faded Film	Pellikulë e zbehur
+	Film Grain	Gruri i pellikulës
+	Fine	E hollë
+	Fine Dots	Pika të holla
+	Flat	E sheshtë
+	Fresco	Fresk
+	From Left	Nga majtas
+	From Right	Nga djathtas
+	Frosted	Ajsis/I ngrirë
+	Generic	Gjenerik
+	Glass	Qelq
+	Glowing Edges	Skaje të ndritshme
+	Grainy Dots	Pika të grimcuara
+	Hearts	Zemra
+	Heptagon	Eptagon
+	Hexagon	Gjashtëkëndësh
+	Horizontal Only	Vetëm horizontalisht
+	Infinite	E pafundme
+	Ink Outlines	Skica me tus
+	Ivy	Hederli/Hithër
+	Left Diagonal	Diagonale e majtë
+	Level Based	Bazuar në nivele
+	Light Rough	I vrazhdë i lehtë
+	Lighten Only	Vetëm zbardh
+	Long Lines	Vija të gjata
+	Long Strokes	Goditje të gjata
+	Lower	Më i ulët
+	Medium Dots	Pika mesatare
+	Medium Lines	Vija mesatare
+	Medium Strokes	Goditje mesatare
+	Mono Contrast	Kontrast mono
+	Mosaic Tiles	Pllaka mozaiku
+	Multiple Flames Along Path	Flakë të shumta përgjatë shtegut
+	Multiple Flames One Direction	Flakë të shumta në një drejtim
+	Multiple Flames Path Directions	Flakë të shumta në drejtimet e shtegut
+	Multiple Flames Various Length	Flakë të shumta me gjatësi të ndryshme
+	Octagon	Tetëkëndësh
+	Odd Fields	Fusha te tehta/tekjake
+	One Flame Along Path	Një flakë përgjatë shtegut
+	Out From Center	Nga qendra jashtë
+	Oval	Oval
+	Overlay Edge	Mbivendos skajin
+	Palette Knife	Spatul
+	Parallel	Paralel
+	Patchwork	Pashkverk
+	Pentagon	Pesëkëndësh
+	Point	Pikat
+	Pointed	Me majë
+	Pond Ripples	Valëzime pellgu
+	Pyramids	Piramida
+	Random	I rastësishëm
+	Right Diagonal	Diagonale e djathtë
+	Rope	Litar
+	Roses	Trëndafila
+	Sandstone	Gur ranor
+	Scallops	Skajor/Oka
+	Sepia	Sepje
+	Short Lines	Vija të shkurtra
+	Short Strokes	Goditje të shkurtra
+	Simple	I thjeshtë
+	Light Intensity	Intensiteti i dritës
+	Spray Radius	Rrezja e spërkatjes
+	Stroke Direction	Drejtimi i goditjes
+	Graininess	Kokrrizorja
+	Glow Amount	Sasia e ndriçimit
+	Clear Amount	Sasia e pastër
+	Distortion	Shtrembërimi
+	Ripple Size	Madhësia e valëzimit
+	Ripple Magnitude	Intensiteti i valëzimit
+	Charcoal Area	Zona e qymyrit
+	Chalk Area	Zona e shkumës
+	Charcoal Thickness	Trashësia e qymyrit
+	Light Dark Balance	Bilanci i errët-i ndritshëm
+	Foreground Level	Niveli i planit të parë
+	Background Level	Niveli i sfondit
+	Pattern Type	Lloji i modelit
+	Image Balance	Bilanci i imazhit
+	Darkness	Errësira
+	Fiber Length	Gjatësia e fibrave
+	Crack Spacing	Hapësira e të çeduarave
+	Crack Depth	Thellësia e të çeduarave
+	Crack Brightness	Rrezatimi i të çeduarave
+	Grain Type	Lloji i kokrrizës
+	Tile Size	Madhësia e pllakës
+	Grout Width	Gjerësia e fugave
+	Lighten Grout	Zbardh fugat
+	Square Size	Madhësia e katrorit
+	Border Thickness	Trashësia e skajit
+	Correct Distortion	Korrigjo shtrembërimin
+	Correct Vignette	Korrigjo vinjetimin
+	Correct C A	Korrigjo aberacionin kromatik
+	Auto Scale	Shkallëzim automatik
+	Red Cyan	E kuqe-cian
+	Blue Yellow	E kaltër-verdhë
+	Vignette Amount	Sasia e vinjetimit
+	Vignette Midpoint	Pika e mesit të vinjetimit
+	Constraints	Kufizimet
+	Curve Highlights	Dritat e kurbës
+	Curve Lights	Toni i ndritshëm i kurbës
+	Curve Darks	Toni i errët i kurbës
+	Curve Shadows	Hijet e kurbës
+	Curve Splits	Ndarjet e kurbës
+	Point Curve	Kurbë pikash
+	Point Curve Red	Kurbë pikash e kuqe
+	Point Curve Green	Kurbë pikash jeshile
+	Point Curve Blue	Kurbë pikash e kaltër
+	Hsl Hue	Nuanca HSL
+	Hsl Sat	Ngopja HSL
+	Hsl Lum	Luminanca HSL
+	Grade Shadows	Klasifiko hijet
+	Grade Midtones	Klasifiko tonet e mesme
+	Grade Highlights	Klasifiko dritat
+	Grade Global	Klasifiko globalisht
+	Grade Blending	Përzierja e klasifikimit
+	Grade Balance	Bilanci i klasifikimit
+	Sine	Sinusoidale
+	Sketch	Skicë
+	Snowflakes	Flokë dëbore
+	Sparkle	Shkëlqim
+	Spatter	Spërkatje
+	Speckle	Pikëzuar
+	Spin	Rrotullim
+	Sprinkles	Kokrra të shpërndara
+	Squareness	Katroresia
+	Stagger	Zhvendosje shkallore
+	Stained Glass	Xham i ngjyrosur
+	Star	Yll
+	Stars	Yje
+	Stippled	Me pika
+	Stretch	Shtriq
+	Teal Orange	Kaltër-jeshile dhe portokalli
+	Tiny Lens	Thjerrëz e vogël
+	To Center	Drejt qendrës
+	Unaltered	I pandryshuar
+	Underpainting	Bojë e poshtme
+	Underwater	Nënujore
+	Upper	Më i lartë
+	Vertical Only	Vetëm vertikalisht
+	Vine With Flowers	Rampicant me lule
+	Vine With Leaves	Rampicant me gjethe
+	Violent	I dhunshëm
+	Warm	I ngrohtë
+	Watercolor	Akuarel
+	Waves	Valë
+	Wide Blurry	I gjerë i paqartë
+	Wide Sharp	I gjerë i mprehtë
+	Wrap	Mbështjell
+	Zigzag	Zigzag
+	Wetness	Lagështia
+	AI Integrations	Integrizimet e IA
+	Add Noise	Shto zhurmë
+	Apply Data Set	Apliko grupin e të dhënave
+	Apply Image	Apliko imazhin
+	Arbitrary	Arbitrare
+	Artboard from Group	Tavolë nga grupi
+	Artboard from Layers	Tavolë nga nivelet
+	Artboards to Files	Tavolat në skedarë
+	Artboards to PDF	Tavolat në PDF
+	Assign Profile	Cakto profilin
+	At	Në
+	Auto-Align Layers	Njëso nivelet automatikisht
+	Auto-Blend Layers	Përzie nivelet automatikisht
+	Batch	Grumbull (Batch)
+	Border	Kufiri
+	Box Blur	Sfocim kutie
+	Calculations	Llogaritjet
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Filtri Camera Raw
+	Channel1	Kanali 1
+	Channel2	Kanali 2
+	Channel3	Kanali 3
+	Channel4	Kanali 4
+	Clone	Klono
+	Color Decontaminate	Dekontamino ngjyrën
+	Color Halftone	Mezzetinte me ngjyra
+	Color Lookup Tables	Tabelat e kërkimit të ngjyrave
+	Color Settings	Cilësimet e ngjyrave
+	Color Table	Tabela e ngjyrave
+	Conditional Mode Change	Ndryshim i kushtëzuar i modalitetit
+	Content-Aware Fill	Mbushje në bazë të përmbajtjes
+	Convert to Linked	Konverto në të lidhur
+	Convert to Profile	Konverto në profil
+	Crystallize	Kristalizo
+	Data	Të dhëna
+	Data Sets as Files	Grupet e të dhënave si skedarë
+	De-Interlace	Çinterlaco
+	Define Brush Preset	Përkufizo parazgjedhjen e furçës
+	Define Custom Shape	Përkufizo formën e personalizuar
+	Define Pattern	Përkufizo modelin
+	Defringe	Elimino skajet e zbehta
+	Diffuse	Përhap
+	Diffuse Glow	Ndriçim i përhapur
+	Displace	Zhvendos
+	Do you want to save you made to “{name}” before quitting?	Dëshironi t'i ruani ndryshimet e bëra te “{name}” para se të dilni?
+	Dust & Scratches	Pluhur dhe gërvishtje
+	Export Contents	Eksporto përmbajtjen
+	Export Preferences	Eksporto preferencat
+	Export/Import Presets	Eksporto/Importo parazgjedhjet
+	Extrude	Nxirr jashtë (Extrude)
+	Fibers	Fibrat
+	Field Blur	Sfocim fushe
+	File Info	Informacioni i skedarit
+	Filter Gallery	Galeria e filtravë
+	Find and Replace Text	Gjej dhe zëvendëso tekstin
+	Fit Image	Përshtat imazhin
+	Flame	Flakë
+	Focus Area	Zona e fokusit
+	Gaussian Blur	Sfocim Gaussian
+	Global Light	Drita globale
+	Group from Layers	Grup nga nivelet
+	HDR Toning	Tonifikimi HDR
+	High Pass	Kalim i lartë (High Pass)
+	Highlight	Ndriçim (Highlight)
+	Image Processor	Procesor imazhesh
+	Install Plug-in	Instalo shtojcën
+	Interpret Footage	Interpreto materialin filmik
+	Iris Blur	Sfocim diafragme
+	Jag	Dhëmbëz
+	Label	Etiketë
+	Layer Comps to Files	Kompozimet e niveleve në skedarë
+	Layer Content Options	Opsionet e përmbajtjes së nivelit
+	Layer From Background	Nivel nga sfondi
+	Layer from Background	Nivel nga sfondi
+	Layers to Files	Nivelet në skedarë
+	Legacy	Trashëgim (Legacy)
+	Lens Blur	Sfocim thjerrëze
+	Lens Correction	Korrigjim i thjerrëzës
+	Lens Flare	Rrezatim thjerrëze
+	Lighting Effects	Efekte ndriçimi
+	Liquify	Fluidifiko
+	Lock Layers	Blloko nivelet
+	Lum	Lum
+	Match Color	Përputh ngjyrën
+	Merge to HDR Pro	Bashko në HDR Pro
+	Mezzotint	Mezzatintë
+	Mosaic	Mozaik
+	Motion Blur	Sfocim lëvizjeje
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Tërhiq-dhe-lësho i skedarëve vendas nuk mbështetet ende në Wayland. Përdor Skedar › Hap, ose ekzekuto PhotoSplice nën XWayland me `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Ndriçim neon
+	New Guide Layout	Elaborim i ri udhëzuesish
+	New Video Layer from File	Nivel i ri videoje nga skedari
+	Ocean Ripple	Valëzim oqeani
+	Oil Paint	Bojë vajore
+	Open As	Hap si
+	Package	Krijo paketë
+	Paint Daubs	Njolla bojë
+	Path Blur	Sfocim shtegu
+	Paths to Illustrator	Shtigjet në Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Kornizë imazhi
+	Pinch	Përdredh
+	Place Embedded	Vendos të integruar
+	Place Linked	Vendos të lidhur
+	Place Scale Marker	Vendos treguesin e shkallës
+	Plastic Wrap	Mbështjellje plastike
+	Pointillize	Pointillize
+	Polar Coordinates	Koordinatat polare
+	Polar To Rectangular	Nga polare në drejtkëndore
+	Poster Edges	Skajet e posterit
+	Preset Manager	Menaxheri i paracaktimeve
+	Profile	Profili
+	Radial Blur	Sfumatura radiale
+	Raw Defaults	Paracaktimet Raw
+	Rectangular To Polar	Nga drejtkëndore në polare
+	Reduce Noise	Zvogëlo zhurmën
+	Relink to File	Lidh përsëri me skedarin
+	Render Video	Rendo videon
+	Replace Color	Zëvendëso ngjyrën
+	Replace Contents	Zëvendëso përmbajtjen
+	Replace Footage	Zëvendëso pamjet
+	Resolve Missing Fonts	Zgjidh fontet e humbura
+	Ripple	Valëzim
+	Rough Pastels	Pastel i vrazhdë
+	Sat	Sat
+	Save a Copy	Ruaj një kopje
+	Save for Web (Legacy)	Ruaj për Web (e vjetër)
+	Scale Effects	Shkallëzo efektet
+	Script Events Manager	Menaxheri i ngjarjeve të skripteve
+	Search menus	Kërko në meny
+	Seed	Farë
+	Select and Mask	Zgjidh dhe masko
+	Set Measurement Scale	Cakto shkallën e matjes
+	Shadows/Highlights	Hije/Ndriçim
+	Shape Blur	Sfumatura e formës
+	Shear	Pjerrtësi
+	Smart Blur	Sfumatura e mençur
+	Smart Sharpen	Mprehje e mençur
+	Smudge Stick	Shkopi i njollosjes
+	Solid Color	Ngjyrë e plotë
+	Spherize	Sferizim
+	Spin Blur	Sfumatura rrotulluese
+	Spot	Pika
+	Sprayed Strokes	Goditje me spërkatje
+	Strokes	Goditje
+	Sumi-e	Sumi-e
+	Surface Blur	Sfumatura e sipërfaqes
+	Texturizer	Teksturuesi
+	Tiles	Pllaka
+	Tilt-Shift	Tilt-Shift
+	Trace Contour	Gjurmo konturin
+	Trap	Trapping
+	Tree	Pemë
+	Trim	Prit
+	Turbulent	Turbulent
+	Twirl	Përdredhje
+	Unsharp Mask	Maskë mprehjeje
+	Use File › Open to open an image.	Përdor File › Hap për të hapur një imazh.
+	Vanishing Point	Pika e ikjes
+	Variable Data Sets	Komplete të dhënash të ndryshueshme
+	Video Frames to Layers	Kornizat e videos në shtresa
+	WIA Support	Mbështetje WIA
+	Warp Text	Përkul tekstin
+	Wind	Era
+	ZigZag	ZigZag
+	Vertical Type Tool	Mjeti i shkrimit vertikal
+	About {app}	Rreth {app}
+	Hide {app}	Fshiho {app}
+	Quit {app}	Dil nga {app}
+	Services	Shërbimet
+	Hide Others	Fshiho të tjerat
+	Lut	LUT
+	Cooling L B B	Ftohje LBB
+	Cooling80	Ftohje 80
+	Cooling82	Ftohje 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Prime i filmit
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Ngrohje LBA
+	Warming81	Ngrohje 81
+	Warming85	Ngrohje 85
+	Good	E mirë
+	Best	Më e mira
+	Adjustment Properties	Vetitë e rregullimit
+	Default Foreground and Background Colors	Ngjyrat e parazgjedhura të paraplanit dhe sfondit
+	Move Layer	Lëviz shtresën
+	Rectangular Selection	Zgjedhje drejtkëndore
+	Reorder Layer	Riordino shtresën
+	Select Layer	Zgjidh shtresën
+	Set Colors	Cakto ngjyrat
+	Switch Foreground and Background Colors	Ndërro ngjyrat e paraplanit dhe sfondit
+	Target	Synimi
+	Make Work Path…	Krijo shteg pune…
+	Create Vector Mask	Krijo maskë vektoriale
+	Make Selection…	Krijo zgjedhje…
+	Fill Path…	Mbush shtegun…
+	Clipping Path…	Shtegu i prerjes…
+	Free Transform Path	Transformim i lirë i shtegut
+	Unite Shapes at Overlap	Bashko format te mbivendosja
+	Subtract Shapes at Overlap	Zbrite format te mbivendosja
+	Copy Fill	Kopjo mbushjen
+	Copy Complete Stroke	Kopjo goditjen e plotë
+	Paste Fill	Ngjit mbushjen
+	Paste Complete Stroke	Ngjit goditjen e plotë
+	Dark Gray	Gri e errët
+	Medium Gray	Gri e mesme
+	Select Custom Color…	Zgjidh ngjyrë vetjake…
+	Color Picker (Custom Canvas Color)	Zgjedhësi i ngjyrave (Ngjyrë kanvasi vetjake)
+	Duplicate Channel	Dyfisho kanalin
+	Delete Channel	Fshi kanalin
+	Rename Channel…	Riemërto kanalin…
+	Merge Spot Channel	Bashko kanalin e bojës së veçantë
+	Convert to Alpha Channel	Konverto në kanal alfa
+	Exit Quick Mask	Dil nga maska e shpejtë
+	New Channel…	Kanal i ri…
+	New Spot Channel…	Kanal i ri boje të veçantë…
+	Split Channels	Ndaj kanalet
+	Merge Channels…	Bashko kanalet…
+	Color Indicates Masked Areas	Ngjyra tregon zonat e maskuara
+	Color Indicates Selected Areas	Ngjyra tregon zonat e zgjedhura
+	✓ Color Indicates Masked Areas	✓ Ngjyra tregon zonat e maskuara
+	✓ Color Indicates Selected Areas	✓ Ngjyra tregon zonat e zgjedhura
+	Up	Lart
+	To	Te
+	Shallow	E cekët
+	Deep	E thellë
+	Blend Interior Effects as Group	Përziej efektet e brendshme si grup
+	Blend Clipped Layers as Group	Përziej shtresat e prera si grup
+	Transparency Shapes Layer	Forma e transparencës së shtresës
+	Layer Mask Hides Effects	Maska e shtresës fsheh efektet
+	Vector Mask Hides Effects	Maska vektoriale fsheh efektet
+	General Blending	Përzierje e përgjithshme
+	This Layer:	Kjo shtresë:
+	Underlying Layer:	Shtresa e poshtme:
+	Nothing to paste: the clipboard holds no image	Asgjë për t'u ngjitur: memorja e shkurtër nuk përmban asnjë imazh
+	Preferences saved	Preferencat u ruajtën
+	Invalid panel layout; restored the default dock	Skemë panelesh e pavlefshme; u rivendos paneli i paracaktuar
+	Preferences were reset: {error}	Preferencat u rivendosën: {error}
+	Recovered {name}	U rikuperua {name}
+	Couldn't save preferences: {error}. Retrying…	Nuk u ruajtën preferencat: {error}. Po provohet përsëri…
+	Autosave failed: {error}	Ruajtja automatike dështoi: {error}
+	Exported presets to {path}	Paracaktimet u eksportuan te {path}
+	Ran script {name}	U ekzekutua skripti {name}
+	Sent to the printer ({spooler})	Dërguar te printeri ({spooler})
+	Printed to {path}	U printua te {path}
+	Exported {path} ({size})	U eksportua {path} ({size})
+	Exported {path}	U eksportua {path}
+	Added swatch {name}	U shtua kampioni {name}
+	Step {step} ({id}) failed: {error}	Hapi {step} ({id}) dështoi: {error}
+	Could not rename the action: {error}	Nuk u riemërtua veprimi: {error}
+	Action playback failed: {error}	Luajtja e veprimit dështoi: {error}
+	Clone source set at {x}, {y}	Burimi i klonimit u caktua te {x}, {y}
+	Color management: {error}	Menaxhimi i ngjyrave: {error}
+	Opened {url}	U hap {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Asnjë formë vetjake \\"{name}\\": zgjidhni një në shiritin e opsioneve ose te Dritarja › Format
+	Saved a copy as {path}	U ruajt një kopje si {path}
+	Exported contents to {path}	Përmbajtja u eksportua te {path}
+	{label} is not available: {reason}	{label} nuk është i disponueshëm: {reason}
+	Saved {path}; image assets: {n} in {dir}	U ruajt {path}; pasuritë e imazhit: {n} në {dir}
+	{message} (notes: {n}; {warning})	{message} (shënime: {n}; {warning})
+	Preferences can't be saved	Preferencat nuk mund të ruhen
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice vazhdon të provojë; derisa një ruajtje të ketë sukses, ndryshimet e preferencave humbasin kur mbyllet.
+	GPU retry scheduled	Provë e re e GPU-së e planifikuar
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Ruani punën tuaj dhe rinisni PhotoSplice për të riprovuar përshpejtimin e GPU-së. Renderimi i CPU-së mbetet aktiv për këtë sesion.
+	GPU device was lost; using the CPU renderer.	Pajisja e GPU-së u humb; po përdoret renderuesi i CPU-së.
+	GPU error; using the CPU renderer.	Gabim i GPU-së; po përdoret renderuesi i CPU-së.
+	Couldn't open {name}: {error}	Nuk u hap {name}: {error}
+	Toggle the Brush Settings panel	Shfaq/Fshiho panelin e cilësimeve të furçës
+	New Brush Preset	Paracaktim i ri furçe
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Shkëpute
+	Link	Lidh
+	layer mask	maska e shtresës
+	vector mask	maska vektoriale
+	Commit transform	Kryej transformimin
+	Cancel transform	Anulo transformimin
+	Scroll menu up	Lëviz menunë lart
+	Scroll menu down	Lëviz menunë poshtë
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Ky shtresë teksti duhet të rasterizohet para se të vazhdohet. Teksti i tij nuk do të jetë më i ndryshueshëm. Të rasterizohet teksti?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Kjo shtresë forme duhet të rasterizohet para se të vazhdohet. Ajo nuk do të jetë më e ndryshueshme si formë. Të rasterizohet forma?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Ky Objekt i Mençur duhet të rasterizohet para se të vazhdohet. Përmbajtja e tij nuk do të jetë më e ndryshueshme. Të rasterizohet Objekti i Mençur?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Kjo shtresë mbushjeje duhet të rasterizohet para se të vazhdohet. Përmbajtja e mbushjes së saj nuk do të jetë më e ndryshueshme. Të rasterizohet shtresa?
+	This layer must be rasterized before proceeding.	Kjo shtresë duhet të rasterizohet para se të vazhdohet.
+	Color Picker (Background Color)	Zgjedhësi i ngjyrave (Ngjyra e sfondit)
+	Color Picker (Foreground Color)	Zgjedhësi i ngjyrave (Ngjyra e paraplanit)
+	Adwaita (Light)	Adwaita (E çelët)
+	Adwaita (Dark)	Adwaita (E errët)
+	Breeze Light	Breeze i çelët
+	Breeze Dark	Breeze i errët
+	Solarized Dark	Solarized i errët
+	Open Recent is unavailable on the web	"Hap të fundit" nuk është i disponueshëm në web
+	Graphics adapter: {adapter}	Përshtatësi grafik: {adapter}
+	Backend: {backend} ({type})	Prapaskena: {backend} ({type})
+	Driver: {driver}	Drejtuesi: {driver}
+	GPU backend preference: {backend}	Preferenca e prapaskenës GPU: {backend}
+	Selected at launch: {backend}	E zgjedhur gjatë nisjes: {backend}
+	Image compositor: {processor}	Kompozitori i imazhit: {processor}
+	Fallback: {reason}	Zgjidhja alternative: {reason}
+	This session: {reason}	Ky sesion: {reason}
+	Window renderer: {renderer}	Renderuesi i dritares: {renderer}
+	Software adapter	Përshtatës softuerik
+	Graphics adapter	Përshtatës grafik
+	unknown	i panjohur
+	unknown type	lloj i panjohur
+	auto	auto
+	Platform: {os} {arch}	Platforma: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	leximi i mëparshëm u ruajt; leximi i fundit dështoi: {reason}
+	Monitor profile: {profile}	Profili i monitorit: {profile}
+	Display profiles: {reason}	Profilet e ekranit: {reason}
+	Monitor profile in use on {display}: {profile}	Profili i monitorit në përdorim në {display}: {profile}
+	Monitor profile in use: {profile}	Profili i monitorit në përdorim: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanvasi shfaqet si sRGB. Zgjidhni një profil monitori te Modifiko › Cilësimet e ngjyrave.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanvasi në {display} shfaqet si sRGB. Zgjidhni një profil monitori te Modifiko › Cilësimet e ngjyrave.
+	Display profile not used	Profili i ekranit nuk përdoret
+	Monitor profile on {display} (main window): {profile}	Profili i monitorit në {display} (dritarja kryesore): {profile}
+	Monitor profile on {display}: {profile}	Profili i monitorit në {display}: {profile}
+	manual	manual
+	fallback	alternativë
+	Importing {what} from {file}…	Po importohet {what} nga {file}…
+	brushes	furçat
+	gradients	gradacionet
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	U importua {n} furçë nga {file}|U importuan {n} furça nga {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	U importua {n} gradacion nga {file}|U importuan {n} gradacione nga {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	U importua {n} model nga {file}|U importuan {n} modele nga {file}
+	Data Set: {name}  ({index}/{total})	Komplet i të dhënave: {name}  ({index}/{total})
+	(none)	(asnjë)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Zbato {option}: {state}
+	on	aktiv
+	off	jo aktiv
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Kjo rregullim ({key}) mbahet siç është importuar dhe nuk mund të redaktohet ende.
+	Join the ArtCraft Discord ({url})	Bashkohuni me Discord-in e ArtCraft ({url})
+	{index} of {total}	{index} nga {total}
+	{shortcut} assigned.	{shortcut} u caktua.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} është tashmë në përdorim nga {commands} dhe do të hiqet prej tyre kur të klikoni OK.
+	Object Finder	Gjetësi i objekteve
+	No object found there — drag a rectangle around it	Nuk u gjet asnjë objekt atje — tërhiqni një drejtkëndësh rreth tij
+	Remove after each stroke	Hiq pas çdo goditjeje
+	Apply the removal ({key})	Zbato heqjen ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Goditje për t'u hequr: {n} (Enter zbaton, Esc anullon)
+	Show home recent files	Shfaq skedarët e fundit në faqen kryesore
+	Clear Brush Controls	Fshi kontrollet e furçës
+	Reset All Locked Settings	Rivendos të gjitha cilësimet e bllokuara
+	Copy Texture to Other Tools	Kopjo teksturën te mjetet e tjera
+	Load Actions…	Ngarko veprimet…
+	Save Actions…	Ruaj veprimet…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	U ngarkua {n} veprim nga {file}|U ngarkuan {n} veprime nga {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} hap nuk ka ende një ekuivalent në PhotoSplice|{n} hapa nuk kanë ende një ekuivalent në PhotoSplice
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	U ruajt {n} veprim te {file}|U ruajtën {n} veprime te {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	U la jashtë {n} hap pa ekuivalent në Photoshop|U lanë jashtë {n} hapa pa ekuivalent në Photoshop
+	File Naming	Emërtimi i skedarëve
+	Starting serial	Fillimi i serisë
+	Insert Stop…	Fut Ndalesën…
+	Save Set…	Ruaj Setin…
+	Message:	Mesazhi:
+	Allow Continue	Lejo Vazhdimin
+	Show dialog during playback	Shfaq dialogun gjatë luajtjes
+	Select an action first	Zgjidhni fillimisht një veprim
+	Action playback stopped	Luajtja e veprimit u ndalua
+	Step {step} is waiting for its dialog	Hapi {step} po pret për dialogun e tij
+@plural	{n} action|{n} actions	{n} veprim|{n} veprime
+	Background (Default)	Sfondi (Parazgjedhur)
+	Include All Subfolders	Përfshij të gjitha nënkatalogët
+	Auto Add/Delete	Shto/Fshi Automatikisht
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Mos aktivizoni gjithashtu Imazh Pasqyrë te Cilësimet e Printimit…: të dyja kthimet anulohen reciprokisht.
+	Print Settings…	Cilësimet e Printimit…
+	Remember to turn off the printer's own colour management in Print Settings…	Mos harroni të çaktivizoni menaxhimin e ngjyrave të vetë printerit te Cilësimet e Printimit…
+	Sent to {printer}	Dërguar te {printer}
+	set in Print Settings…	caktuar te Cilësimet e Printimit…
+	ICO is limited to 256 × 256 pixels	ICO është e kufizuar në 256 × 256 piksele
+	Use the embedded profile ({profile})	Përdor profilin e integruar ({profile})
+	Convert to the working space ({profile})	Konverto në hapësirën e punës ({profile})
+	Remember this choice for future images	Mbaj mend këtë zgjedhje për imazhet e ardhshme
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Rizgjidhni njoftimin me Pyet në Mos Përputhje te Modifiko › Cilësimet e Ngjyrave.
+	Button Mode	Mënyra e Butonit
+	Button Mode On	Mënyra e Butonit Aktivuar
+	Darken Interface	Serrë Nderfaqen
+	Lighten Interface	Ndriço Nderfaqen
+	Technique	Teknika
+	Chisel Hard	Daltë e Fortë
+	Chisel Soft	Daltë e Butë
+	Open color-less EXR as ACEScg	Hap EXR pa ngjyra si ACEScg
+	Adobe-rgb-compat	Adobe RGB (i pajtueshëm)
+	Arc Lower	Hark Poshtë
+	Arc Upper	Hark Sipër
+	Arrows	Shigjetat
+	Ask On Mismatch	Pyet në Mos Përputhje
+	Ask On Missing	Pyet kur Mungon
+	Ask On Paste	Pyet në Ngjitje
+	Based On	Bazuar Në
+	Basic Latin	Latinisht Bazë
+	Bend	Përkulje
+	Blend Text Gamma	Gamma e Përziejjes së Tekstit
+	Bloat	Fryrje
+	Bpc	Kompensimi i Pikës së Zezë
+	Coated-cmyk	CMYK me shkëlqim
+	Convert	Konverto
+	Currency	Valuta
+	Cyrillic	Cirilik
+	Display-p3	Shfaq P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Zvarrit një kuti prerjeje · zvarrit brenda për të lëvizur · skajet ripërmasojnë (raporti {ratio}, qendra {centre}) · Hapësira lëviz gjatë vizatimit · {commit} konfirmon · Esc anullon
+	Drag: draw freehand · Release on the start point: close	Zvarrit: vizato me dorë të lirë · Lësho në pikën fillore: mbyll
+	Forward Warp	Deformim Përpara
+	Freeze Lasso	Lazo Ngrirje
+	Freeze Mask	Ngrirje Maske
+	Gray-gamma-2.2	Gri gama 2.2
+	Greek	Greqisht
+	Horizontal Distortion	Shtrembërim Horizontal
+	Intent	Qëllimi
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Metrika, Optike ose një vlerë në 1/1000 em (Alt+←/→ te kursorit)
+	Latin 1	Latinisht 1
+	Latin Extended-A	Latinisht e Zgjeruar-A
+	Latin Extended-B	Latinisht e Zgjeruar-B
+	Linear-srgb	sRGB Linear
+	Mask Channel	Kanali i Maskës
+	Mask None	Asnjë Maskë
+	Math Symbols	Simbole Matematike
+	Monitor Profile	Profil i Monitorit
+	Numbers	Numrat
+	Pick Color From Image	Zgjidh Ngjyrën nga Imazhi
+	Policy Cmyk	Politika CMYK
+	Policy Gray	Politika Gri
+	Policy Rgb	Politika RGB
+	Prophoto-compat	ProPhoto RGB (i pajtueshëm)
+	Pucker	Rrudhosje
+	Push Left	Shtyj Majtas
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Rindërto të Gjitha
+	Save Path	Ruaj Shtegun
+	Sgray	sGray
+	Source Channel	Kanali Burim
+	Source Invert	Inverto Burimin
+	Source1 Channel	Kanali i Burimit 1
+	Source1 Invert	Inverto Burimin 1
+	Source2 Channel	Kanali i Burimit 2
+	Source2 Invert	Inverto Burimin 2
+	Temporary	Të Përkohshme
+	Thaw Mask	Shkri Maskën
+	Twirl Clockwise	Vortice Orar
+	Twirl Counterclockwise	Vortice Kundër-orar
+	Vertical Distortion	Shtrembërim Vertikal
+	Working Cmyk	CMYK i Punës
+	Working Gray	Gri e Punës
+	Working Rgb	RGB i Punës
+	blue	blu
+	gray	gri
+	green	jeshile
+	none	asnjë
+	orange	portokalli
+	red	kuq
+	violet	vjollcë
+	yellow	verdhë
+	Export As: {name}	Eksporto si: {name}
+	Color Sampler Tool	Mjeti i Kampionuesit të Ngjyrave
+	Proof Setup…	Cilësimet e Provës…
+	Toggle Layer Mask Overlay	Shfaq/Fshih Shtresën e Maskës Mbivendosëse
+	Increase Type Size	Rrit Madhësinë e Tekstit
+	Decrease Type Size	Zvogelo Madhësinë e Tekstit
+	Increase Type Size by 10	Rrit Madhësinë e Tekstit me 10
+	Decrease Type Size by 10	Zvogelo Madhësinë e Tekstit me 10
+	Target Composite Channel	Zgjidh Kanalin e Përbërë
+	Target Channel 3	Zgjidh Kanalin 3
+	Target Channel 4	Zgjidh Kanalin 4
+	Target Channel 5	Zgjidh Kanalin 5
+	Target Channel 6	Zgjidh Kanalin 6
+	Target Channel 7	Zgjidh Kanalin 7
+	Target Channel 8	Zgjidh Kanalin 8
+	Target Channel 9	Zgjidh Kanalin 9
+	Fill with Foreground Color	Mbush me Ngjyrën e Përparme
+	Fill with Background Color	Mbush me Ngjyrën e Sfondit
+	Fill with Foreground Color, Preserve Transparency	Mbush me Ngjyrën e Përparme, Ruaj Transparencën
+	Fill with Background Color, Preserve Transparency	Mbush me Ngjyrën e Sfondit, Ruaj Transparencën
+	Decrease Brush Size	Zvogëlo Madhësinë e Furçës
+	Increase Brush Size	Rrit Madhësinë e Furçës
+	Decrease Brush Hardness	Zvogëlo Fortësinë e Furçës
+	Increase Brush Hardness	Rrit Fortësinë e Furçës
+	Space	Hapësirë
+	Hand Tool (hold)	Mjeti Dorë (mbaj shtypur)
+	Zoom In (hold, drag to scrub)	Zmadho (mbaj shtypur, zvarrit për zmadhim të vazhdueshëm)
+	Zoom Out (hold)	Zvogëlo (mbaj shtypur)
+	Erase with Brush or Pencil (hold)	Fshi me Furçë ose Laps (mbaj shtypur)
+	Author Title	Titulli i Autorit
+	Copyright Url	URL e të Drejtave të Autorit
+	Title	Titulli
+	Working-cmyk	CMYK i punës
+	Simulate Paper	Simulo Letrën
+	Warming Filter (85)	Filtër Ngrohës (85)
+	Cw	Orar
+	Ccw	Kundërorar
+	Nearest	Më i Afërt
+	R G B	R G B
+	W:	G:
+	A:	A:
+	Pattern Fill…	Mbushje me Model…
+	Any	Çdo
+	Cmyk	CMYK
+	Dont Enlarge	Mos Zmadho
+	Change Find	Ndrysho dhe Gjej
+	Case Sensitive	Ndesh Madhësinë e Shkronjave
+	Whole Word	Fjala e Plotë
+	Forward	Përpara
+	Checkerboard	Tabela e Shahut
+	The document does not have an embedded colour profile. Working space: {working}.	Dokumenti nuk ka një profil ngjyrash të integruar. Hapësira e punës: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokumenti ka një profil ngjyrash të integruar që nuk përputhet me hapësirën e punës.\\nI integruar: {embedded}\\nI punës: {working}
+cameraRaw	Balance	Bilanci
+cameraRaw	Clarity	Qartësia
+cameraRaw	Color Mixer	Përziejësi i Ngjyrave
+cameraRaw	Contrast	Kontrasti
+cameraRaw	Curve	Kurva
+cameraRaw	Dehaze	Elimino Mjegullën
+cameraRaw	Detail	Detajet
+cameraRaw	Effects	Efektet
+cameraRaw	Exposure	Ekspozimi
+cameraRaw	Feather	Sfumatura
+cameraRaw	Highlights	Dritat
+cameraRaw	Midpoint	Pika Mesatare
+cameraRaw	Midtones	Tonet e Mesme
+cameraRaw	Radius	Rrezja
+cameraRaw	Roundness	Kryeshmëria
+cameraRaw	Saturation	Saturimi
+cameraRaw	Shadows	Hijet
+cameraRaw	Size	Madhësia
+cameraRaw	Texture	Tekstura
+colorRange	Invert	Inverto
+document	Orientation	Orientimi
+layerLabel	Magenta	Magenta
+layerLabel	Red	E kuqe
+layers	Fill	Mbushja
+layers	Fill:	Mbushja:
+shape	Appearance	Pamja
+	Edit Selected Guides	Modifiko Udhëzuesit e Zgjedhur
+	Clear Selected Guides	Pastro Udhëzuesit e Zgjedhur
+	Delete this set	Fshi këtë set
+	New Set…	Set i Ri…
+	PhotoSplice Defaults	Parazgjedhjet e PhotoSplice
+	Save a list of these shortcuts as a web page	Ruaj një listë të këtyre shkurtoreve si faqe web
+	Save the changes to this set	Ruaj ndryshimet në këtë set
+	Save these shortcuts as a .kys file	Ruaj këto shkurtore si skedar .kys
+	Save these shortcuts as a new set	Ruaj këto shkurtore si set të ri
+	Set deleted.	Seti u fshi.
+	Set saved.	Seti u ruajt.
+	Set:	Seti:
+	Summarize…	Përmblidh…
+	There are too many sets: delete one first.	Ka shumë sete: fshini një më parë.
+	set name	emri i setit
+	{set} (modified)	{set} (i modifikuar)
+	Accept and Go to Conflict	Prano dhe Shko te Konflikti
+	Changes undone.	Ndryshimet u anulluan.
+	Choose a new shortcut for this command, or leave it without one.	Zgjidhni një shkurtore të re për këtë komandë, ose lëreni pa të.
+	Put this command's shortcuts back as they were	Ktheji shkurtoret e kësaj komande siç ishin
+	Take the shortcut from the other command and select it	Merr shkurtoren nga komanda tjetër dhe zgjidhni atë
+	Undo Changes	Anullo Ndryshimet
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} rezervohet nga sistemi dhe nuk mund të caktohet.
+	Low-Latency Drawing (vsync off, applies at next launch)	Vizatim me Vonesë të Ulët (vsync joaktiv, zbatohet në nisjen e ardhshme)
+	Free Transform is still being applied; try again when it has finished.	Transformimi i Lirë është ende duke u zbatuar; provoni përsëri kur të ketë përfunduar.
+	The transform couldn't be applied.	Transformimi nuk mund të zbatohej.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Shtresat e tij kërkojnë {needed} kujtesë GPU; buxheti u lë atyre {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Caktoni Kujtesën GPU te Preferencat › Performanca në atë që mund të mbajë karta juaj grafike, maksimumi 3/8 e kujtesës së saj. Automatikja ndjek Përdorimin e Kujtesës, brenda një të katërtës së kujtesës së këtij kompjuteri dhe 3/8 të kartës, dhe nuk e llogarit dokumentin kundër një karte, kujtesa e së cilës njihet. Shirit i statusit tregon Kujtesa GPU plot ndërkohë që ato nuk futen.
+	GPU Memory Full	Kujtesa GPU Plot
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Shtresat kërkojnë {needed} kujtesë GPU dhe mund të mbajnë {budget}, kështu që ndryshimet që ridizajnojnë të gjithë dokumentin e bëjnë këtë në CPU. Klikoni për të caktuar Kujtesën GPU.
+	GPU memory budget: {budget}	Buxheti i kujtesës GPU: {budget}
+	This document's layers: {needed} of {budget} for layers	Shtresat e këtij dokumenti: {needed} nga {budget} për shtresat
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Shtresat e këtij dokumenti kërkojnë {needed}, por mund të mbajnë {budget}: ridizajnimet e të gjithë dokumentit përdorin CPU-në
+	GPU Memory (MB, 0 = Automatic)	Kujtesa GPU (MB, 0 = Automatikisht)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Shto një tjetër
+	Alt-drag a point to split it.	Alt-zvarrit një pikë për ta ndarë.
+	Art Box	Kutia e Artit
+	Auto Correction	Korrigjim Automatik
+	Auto Scale Image	Shkallëzimi Automatik i Imazhit
+	Bicubic Downsampling To	Kompensimi Bikubik te
+	Bit Depth:	Thellësia e Biteve:
+	Black Color	Ngjyra e Zezë
+	Bleed Box	Kutia e Prerjes së Skajit
+	Blue Primary	Ngjyra Kryesore Blu
+	Bounding Box	Kutia Kufizuese
+	Calibration	Kalibrimi
+	Changes Allowed:	Ndryshimet e Lejuara:
+	Chromatic Aberration	Aberacioni Kromatik
+	Click a point to delete it	Klikoni një pikë për ta fshirë
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klikoni një pikë: kënd · Zvarritni nga një pikë: e lëmuar · Zvarritni një dorezë: lëvizni vetëm atë
+	Click a segment to add a point · Drag to move it	Klikoni një segment për të shtuar një pikë · Zvarritni për ta lëvizur
+	Click to add a point, drag it off the graph or right-click to remove it	Klikoni për të shtuar një pikë, zvarritni atë jashtë grafikut ose klikoni me të djathtën për ta hequr
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klikoni: kënd · Zvarritni: e lëmuar ({alt}: majë) · Klikoni pikën e parë: mbyll · {key} përfundo
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klikoni: pikë e lëmuar · {alt}-klikoni: kënd · Zvarritni një pikë për ta lëvizur · Klikoni pikën e parë: mbyll · {key} përfundo
+	Color Handling:	Trajtimi i Ngjyrave:
+	Colors:	Ngjyrat:
+	Compatibility:	Pajtueshmëria:
+	Compression:	Kompresimi:
+	Computing…	Duke llogaritur…
+	Copies:	Kopjet:
+	Create PDF Layers from Top-Level Layers	Krijo Shtresa PDF nga Shtresat e Nivelit të Sipërm
+	Crop Box	Kutia e Prerjes
+	Crop To:	Prit te:
+	Dither:	Dither:
+	Do Not Downsample	Mos Zvogëlo Kampionimin
+	Document Open Password:	Fjalëkalimi i Hapjes së Dokumentit:
+	Downsampling:	Zvogëlimi i Kampionimit:
+	Drag in the image with the Sampling Area tool to set the area.	Zvarritni në imazh me mjetin Zona e Kampionimit për të caktuar zonën.
+	Drag to draw a path · {key} finish	Tërhiqni për të vizatuar një shteg · {key} përfundo
+	Each page opens as one pixel layer, as in Photoshop.	Çdo faqe hapet si një shtresë pikselësh, si në Photoshop.
+	Editable Layers	Shtresa të Editueshme
+	Enable copying of text, images and other content	Lejo kopjimin e tekstit, imazheve dhe përmbajtjeve të tjera
+	Enable plaintext metadata	Lejo metadatat e tekstit të thjeshtë
+	Enable text access of screen reader devices for the visually impaired	Lejo qasjen e tekstit nga pajisjet e leximit të ekraneve për personat me vështirësi në shikim
+	Enter a Document Open Password, or untick Require a password to open the document.	Vendosni një fjalëkalim hapjeje dokumenti, ose çaktivizoni Kërko një fjalëkalim për të hapur dokumentin.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Vendosni një fjalëkalim lejesh, ose çaktivizoni Përdor një fjalëkalim për të kufizuar printimin, redaktimin dhe detyra të tjera.
+	Export As: {n} layers	Eksporto si: {n} shtresa
+	Exported {n} files	U eksportuan {n} skedarë
+	Fix Blue/Yellow Fringe	Korrigjo Shmangien Blu/E Verdhë
+	Fix Green/Magenta Fringe	Korrigjo Shmangien Jeshile/Magenta
+	Fix Red/Cyan Fringe	Korrigjo Shmangien E Kuqe/Cian
+	Geometric Distortion	Shtrembërim Gjeometrik
+	Geometry	Gjeometria
+	Green Primary	Primari i Gjelbër
+	H:	H:
+	Horizontal Perspective	Perspektiva Horizontale
+	Image Quality:	Cilësia e Imazhit:
+	Images	Imazhet
+	Import PDF	Importo PDF
+	Import Styles… (.asl)	Importo Stilet… (.asl)
+	Indicates	Tregon
+	Lens Model	Modeli i Lensit
+	Lens profiles aren't available	Profilet e lenteve nuk janë të disponueshme
+	Matte:	Maska:
+	Media Box	Kutia e Medias
+	Metadata:	Metadatat:
+	No lens profile selected	Nuk është zgjedhur asnjë profil lentesh
+	No styles (Window › Styles)	Pa stile (Dritarja › Stilet)
+	Notices	Njoftimet
+	Open As:	Hap Si:
+	Optics	Optika
+	Output To	Nxirr Te
+	PDF/X files can't have passwords.	Skedarët PDF/X nuk mund të kenë fjalëkalime.
+	Page Options	Opsionet e Faqes
+	Pages	Faqet
+	Paper:	Letra:
+	Password	Fjalëkalimi
+	Percent:	Përqindja:
+	Permissions Password:	Fjalëkalimi i Lejeve:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop dhe PhotoSplice e rihapin PDF-në me shtresat e tij. Aplikacionet e tjera shfaqin faqen e tij.
+	Position:	Pozicioni:
+	Preserve Photoshop Editing Capabilities	Ruaj Aftësitë e Redaktimit të Photoshop-it
+	Print Size:	Madhësia e Printimit:
+	Printer Profile:	Profili i Printerit:
+	Printer:	Printeri:
+	Printing Allowed:	Printimi i Lejuar:
+	Quality:	Cilësia:
+	Red Primary	Primari i Kuq
+	Remove Distortion	Hiq Shtrembërimin
+	Rendering Intent:	Qëllimi i Shfaqjes:
+	Require a password to open the document	Kërko një fjalëkalim për të hapur dokumentin
+	Reset all settings	Rivendos të gjitha cilësimet
+	Rust Crates	Kornizat Rust
+	Sampling Area Tool	Mjeti i Zonës së Marrjes së Mostrave
+	Search Criteria	Kriteret e Kërkimit
+	Security	Siguria
+	Show Sampling Area	Shfaq Zonën e Marrjes së Mostrave
+	Standard:	Standardi:
+	Straighten Tool	Mjeti i Drejtimit
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Teksti hapet si shtresa shkronjash, arti vektorial si shtresa formash, imazhet si shtresa pikselësh.
+	The Document Open Password and the Permissions Password can't be the same.	Fjalëkalimi i Hapjes së Dokumentit dhe Fjalëkalimi i Lejeve nuk mund të jenë të njëjtë.
+	Third-Party Notices…	Njoftimet e Palëve të Tjera…
+	This PDF has no images.	Ky PDF nuk ka imazhe.
+	This PDF is password-protected. Enter its password to see its pages.	Ky PDF është i mbrojtur me fjalëkalim. Vendosni fjalëkalimin e tij për të parë faqet e tij.
+	Trim Box	Kutia e Prerjes
+	Units:	Njësitë:
+	Use a password to restrict printing, editing and other tasks	Përdor një fjalëkalim për të kufizuar printimin, redaktimin dhe detyra të tjera
+	Vertical Perspective	Perspektiva Vertikale
+	Vignette	Vinjeta
+	Web Snap:	Kapja në Web:
+	White Color	Ngjyra e Bardhë
+	fits what's on the page	përshtatet me atë që është në faqe
+	for images above	për imazhet sipër
+	per page	për faqe
+	{n} colors	{n} ngjyra
+	{n} of {count} images selected	{n} nga {count} imazhe të zgjedhura
+	{n} of {count} pages selected	{n} nga {count} faqe të zgjedhura
+	{n} quality	cilësi {n}
+	{n}% dither	{n}% shpërndarje pikselësh
+	{palette} palette	paleta {palette}

@@ -4138,3 +4138,268 @@ navigator	Zoom	Zoom
 	Specular Highlights	Reflejos especulares
 	Faster	Más rápida
 	More Accurate	Más precisa
+	Adobe-rgb-compat	Adobe RGB (compatible)
+	Arc Lower	Arco inferior
+	Arc Upper	Arco superior
+	Arrows	Flechas
+	Ask On Mismatch	Preguntar si no coincide
+	Ask On Missing	Preguntar si falta
+	Ask On Paste	Preguntar al pegar
+	Based On	Basado en
+	Basic Latin	Latín básico
+	Bend	Curvatura
+	Blend Text Gamma	Gamma de fusión de texto
+	Bloat	Inflar
+	Bpc	Compensación de punto negro
+	Coated-cmyk	CMYK estucado
+	Convert	Convertir
+	Currency	Monedas
+	Cyrillic	Cirílico
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Arrastra un cuadro de recorte · arrastra dentro para mover · los bordes redimensionan (proporción {ratio}, centro {centre}) · Espacio mueve mientras dibujas · {commit} confirma · Esc cancela
+	Drag: draw freehand · Release on the start point: close	Arrastrar: dibujar a mano libre · Soltar en el punto inicial: cerrar
+	Forward Warp	Deformación hacia adelante
+	Freeze Lasso	Lazo de congelación
+	Freeze Mask	Congelar máscara
+	Gray-gamma-2.2	Gris gamma 2,2
+	Greek	Griego
+	Horizontal Distortion	Distorsión horizontal
+	Intent	Intento
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: métrico, óptico o un valor en 1/1000 em (Alt+←/→ en el cursor)
+	Latin 1	Latín 1
+	Latin Extended-A	Latín extendido A
+	Latin Extended-B	Latín extendido B
+	Linear-srgb	sRGB lineal
+	Mask Channel	Canal de máscara
+	Mask None	Ninguna máscara
+	Math Symbols	Símbolos matemáticos
+	Monitor Profile	Perfil de monitor
+	Numbers	Números
+	Pick Color From Image	Muestrear color de la imagen
+	Policy Cmyk	Política CMYK
+	Policy Gray	Política de grises
+	Policy Rgb	Política RGB
+	Prophoto-compat	ProPhoto RGB (compatible)
+	Pucker	Desinflar
+	Push Left	Desplazar a la izquierda
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Reconstruir todo
+	Save Path	Guardar trazado
+	Sgray	sGray
+	Source Channel	Canal de origen
+	Source Invert	Invertir origen
+	Source1 Channel	Canal de origen 1
+	Source1 Invert	Invertir origen 1
+	Source2 Channel	Canal de origen 2
+	Source2 Invert	Invertir origen 2
+	Temporary	Temporal
+	Thaw Mask	Descongelar máscara
+	Twirl Clockwise	Girar en sentido horario
+	Twirl Counterclockwise	Girar en sentido antihorario
+	Vertical Distortion	Distorsión vertical
+	Working Cmyk	CMYK de trabajo
+	Working Gray	Gris de trabajo
+	Working Rgb	RGB de trabajo
+	blue	azul
+	gray	gris
+	green	verde
+	none	ninguno
+	orange	naranja
+	red	rojo
+	violet	violeta
+	yellow	giallo
+	Export As: {name}	Exportar como: {name}
+	Color Sampler Tool	Herramienta Muestreo de color
+	Proof Setup…	Configuración de prueba…
+	Toggle Layer Mask Overlay	Mostrar/ocultar superposición de máscara de capa
+	Increase Type Size	Aumentar tamaño de texto
+	Decrease Type Size	Reducir tamaño de texto
+	Increase Type Size by 10	Aumentar tamaño de texto en 10
+	Decrease Type Size by 10	Reducir tamaño de texto en 10
+	Target Composite Channel	Canal compuesto de destino
+	Target Channel 3	Canal 3 de destino
+	Target Channel 4	Canal 4 de destino
+	Target Channel 5	Canal 5 de destino
+	Target Channel 6	Canal 6 de destino
+	Target Channel 7	Canal 7 de destino
+	Target Channel 8	Canal 8 de destino
+	Target Channel 9	Canal 9 de destino
+	Fill with Foreground Color	Rellenar con color de primer plano
+	Fill with Background Color	Rellenar con color de fondo
+	Fill with Foreground Color, Preserve Transparency	Rellenar con color de primer plano, conservar transparencia
+	Fill with Background Color, Preserve Transparency	Rellenar con color de fondo, conservar transparencia
+	Decrease Brush Size	Reducir tamaño de pincel
+	Increase Brush Size	Aumentar tamaño de pincel
+	Decrease Brush Hardness	Reducir dureza de pincel
+	Increase Brush Hardness	Aumentar dureza de pincel
+	Space	Espacio
+	Hand Tool (hold)	Herramienta Mano (mantener)
+	Zoom In (hold, drag to scrub)	Acercar (mantener, arrastrar para zoom continuo)
+	Zoom Out (hold)	Alejar (mantener)
+	Erase with Brush or Pencil (hold)	Borrar con Pincel o Lápiz (mantener)
+	Author Title	Título del autor
+	Copyright Url	URL de copyright
+	Title	Título
+	Working-cmyk	CMYK de trabajo
+	Simulate Paper	Simular papel
+	Warming Filter (85)	Filtro cálido (85)
+	Cw	Horario
+	Ccw	Antihorario
+	Nearest	Vecino más próximo
+	R G B	RGB
+	W:	An:
+	A:	Al:
+	Pattern Fill…	Relleno de motivo…
+	Any	Cualquiera
+	Cmyk	CMYK
+	Dont Enlarge	No ampliar
+	Change Find	Cambiar y buscar
+	Case Sensitive	Distingue mayúsculas y minúsculas
+	Whole Word	Palabra completa
+	Forward	Adelante
+	Checkerboard	Cuadriculado
+cameraRaw	Balance	Equilibrio
+cameraRaw	Clarity	Claridad
+cameraRaw	Color Mixer	Mezclador de colores
+cameraRaw	Contrast	Contraste
+cameraRaw	Curve	Curva
+cameraRaw	Dehaze	Borrar neblina
+cameraRaw	Detail	Detalle
+cameraRaw	Effects	Efectos
+cameraRaw	Exposure	Exposición
+cameraRaw	Feather	Desvanecer
+cameraRaw	Highlights	Altas luces
+cameraRaw	Midpoint	Punto medio
+cameraRaw	Midtones	Tonos medios
+cameraRaw	Radius	Radio
+cameraRaw	Roundness	Redondez
+cameraRaw	Saturation	Saturación
+cameraRaw	Shadows	Sombras
+cameraRaw	Size	Tamaño
+cameraRaw	Texture	Textura
+colorRange	Invert	Invertir
+document	Orientation	Orientación
+layerLabel	Magenta	Magenta
+layerLabel	Red	Rojo
+layers	Fill	Relleno
+layers	Fill:	Relleno:
+shape	Appearance	Apariencia
+	2-Up	2 vistas
+	4-Up	4 vistas
+	Add another	Añadir otro
+	Alt-drag a point to split it.	Alt + arrastrar un punto para dividirlo.
+	Art Box	Cuadro de arte
+	Auto Correction	Corrección automática
+	Auto Scale Image	Autoescalar imagen
+	Bicubic Downsampling To	Submuestreo bicúbico a
+	Bit Depth:	Profundidad de bits:
+	Black Color	Color negro
+	Bleed Box	Cuadro de sangrado
+	Blue Primary	Primario azul
+	Bounding Box	Cuadro delimitador
+	Calibration	Calibración
+	Changes Allowed:	Cambios permitidos:
+	Chromatic Aberration	Aberración cromática
+	Click a point to delete it	Haz clic en un punto para eliminarlo
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Clic en un punto: vértice · Arrastrar desde un punto: suave · Arrastrar un controlador: moverlo solo
+	Click a segment to add a point · Drag to move it	Clic en un segmento para añadir un punto · Arrastrar para moverlo
+	Click to add a point, drag it off the graph or right-click to remove it	Haz clic para añadir un punto, arrástralo fuera del gráfico o haz clic derecho para eliminarlo
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Clic: vértice · Arrastrar: suave ({alt}: cúspide) · Clic en el primer punto: cerrar · {key} finalizar
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Clic: punto suave · Clic con {alt}: vértice · Arrastrar un punto para moverlo · Clic en el primer punto: cerrar · {key} finalizar
+	Color Handling:	Gestión de color:
+	Colors:	Colores:
+	Compatibility:	Compatibilidad:
+	Compression:	Compresión:
+	Computing…	Calculando…
+	Copies:	Copias:
+	Create PDF Layers from Top-Level Layers	Crear capas de PDF a partir de capas de nivel superior
+	Crop Box	Cuadro de recorte
+	Crop To:	Recortar a:
+	Dither:	Tramado:
+	Do Not Downsample	No submuestrear
+	Document Open Password:	Contraseña de apertura del documento:
+	Downsampling:	Submuestreo:
+	Drag in the image with the Sampling Area tool to set the area.	Arrastra en la imagen con la herramienta Área de muestra para definir el área.
+	Drag to draw a path · {key} finish	Arrastra para dibujar un trazado · {key} finalizar
+	Each page opens as one pixel layer, as in Photoshop.	Cada página se abre como una capa de píxeles, igual que en Photoshop.
+	Editable Layers	Capas editables
+	Enable copying of text, images and other content	Permitir la copia de texto, imágenes y otro contenido
+	Enable plaintext metadata	Habilitar metadatos en texto plano
+	Enable text access of screen reader devices for the visually impaired	Permitir el acceso al texto por lectores de pantalla para personas con discapacidad visual
+	Enter a Document Open Password, or untick Require a password to open the document.	Introduce una contraseña de apertura de documento o desmarca Exigir contraseña para abrir el documento.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Introduce una contraseña de permisos o desmarca Usar contraseña para restringir la impresión, edición y otras tareas.
+	Export As: {n} layers	Exportar como: {n} capas
+	Exported {n} files	Se han exportado {n} archivos
+	Fix Blue/Yellow Fringe	Corregir halo azul/amarillo
+	Fix Green/Magenta Fringe	Corregir halo verde/magenta
+	Fix Red/Cyan Fringe	Corregir halo rojo/cian
+	Geometric Distortion	Distorsión geométrica
+	Geometry	Geometría
+	Green Primary	Primario verde
+	H:	Al:
+	Horizontal Perspective	Perspectiva horizontal
+	Image Quality:	Calidad de imagen:
+	Images	Imágenes
+	Import PDF	Importar PDF
+	Import Styles… (.asl)	Importar estilos… (.asl)
+	Indicates	Indica
+	Lens Model	Modelo de lente
+	Lens profiles aren't available	Los perfiles de lente no están disponibles
+	Matte:	Mate:
+	Media Box	Cuadro de medios
+	Metadata:	Metadatos:
+	No lens profile selected	Ningún perfil de lente seleccionado
+	No styles (Window › Styles)	Sin estilos (Ventana › Estilos)
+	Notices	Avisos
+	Open As:	Abrir como:
+	Optics	Óptica
+	Output To	Salida a
+	PDF/X files can't have passwords.	Los archivos PDF/X no pueden tener contraseñas.
+	Page Options	Opciones de página
+	Pages	Páginas
+	Paper:	Papel:
+	Password	Contraseña
+	Percent:	Porcentaje:
+	Permissions Password:	Contraseña de permisos:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop y PhotoSplice reabren el PDF con sus capas. Otras aplicaciones muestran su página.
+	Position:	Posición:
+	Preserve Photoshop Editing Capabilities	Conservar las capacidades de edición de Photoshop
+	Print Size:	Tamaño de impresión:
+	Printer Profile:	Perfil de impresora:
+	Printer:	Impresora:
+	Printing Allowed:	Impresión permitida:
+	Quality:	Calidad:
+	Red Primary	Primario rojo
+	Remove Distortion	Eliminar distorsión
+	Rendering Intent:	Intento de representación:
+	Require a password to open the document	Exigir contraseña para abrir el documento
+	Reset all settings	Restablecer todos los ajustes
+	Rust Crates	Crates de Rust
+	Sampling Area Tool	Herramienta Área de muestra
+	Search Criteria	Criterios de búsqueda
+	Security	Seguridad
+	Show Sampling Area	Mostrar área de muestra
+	Standard:	Estándar:
+	Straighten Tool	Herramienta Enderezar
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	El texto se abre como capas de texto, el arte vectorial como capas de forma y las imágenes como capas de píxeles.
+	The Document Open Password and the Permissions Password can't be the same.	La contraseña de apertura del documento y la contraseña de permisos no pueden ser la misma.
+	Third-Party Notices…	Avisos de terceros…
+	This PDF has no images.	Este PDF no tiene imágenes.
+	This PDF is password-protected. Enter its password to see its pages.	Este PDF está protegido con contraseña. Introduce su contraseña para ver sus páginas.
+	Trim Box	Cuadro de corte
+	Units:	Unidades:
+	Use a password to restrict printing, editing and other tasks	Usar una contraseña para restringir la impresión, la edición y otras tareas
+	Vertical Perspective	Perspectiva vertical
+	Vignette	Viñeta
+	Web Snap:	Ajuste web:
+	White Color	Color blanco
+	fits what's on the page	se ajusta a lo que hay en la página
+	for images above	para imágenes superiores a
+	per page	por página
+	{n} colors	{n} colores
+	{n} of {count} images selected	{n} de {count} imágenes seleccionadas
+	{n} of {count} pages selected	{n} de {count} páginas seleccionadas
+	{n} quality	calidad {n}
+	{n}% dither	{n}% de tramado
+	{palette} palette	paleta {palette}

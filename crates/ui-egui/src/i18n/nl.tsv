@@ -3991,3 +3991,415 @@ curves	Smooth	Vloeiend maken
 	Specular Highlights	Spiegelende hooglichten
 	Faster	Sneller
 	More Accurate	Nauwkeuriger
+	Transparency Threshold	Transparantiedrempel
+	Opacity Threshold	Dekkraftdrempel
+	Make Work Path…	Werkpad maken…
+	Create Vector Mask	Vectormasker maken
+	Make Selection…	Selectie maken…
+	Fill Path…	Pad vullen…
+	Clipping Path…	Uitsnijdingspad…
+	Free Transform Path	Pad vrij transformeren
+	Unite Shapes at Overlap	Vormen samenvoegen bij overlap
+	Subtract Shapes at Overlap	Vormen aftrekken bij overlap
+	Copy Fill	Vulling kopiëren
+	Copy Complete Stroke	Volledige lijn kopiëren
+	Paste Fill	Vulling plakken
+	Paste Complete Stroke	Volledige lijn plakken
+	Dark Gray	Donkergrijs
+	Medium Gray	Middengrijs
+	Select Custom Color…	Aangepaste kleur selecteren…
+	Color Picker (Custom Canvas Color)	Kleurkiezer (Aangepaste canvas-kleur)
+	Duplicate Channel	Kanaal dupliceren
+	Delete Channel	Kanaal verwijderen
+	Rename Channel…	Kanaal hernoemen…
+	Merge Spot Channel	Steunkleurkanaal samenvoegen
+	Convert to Alpha Channel	Omzetten in alfacanaal
+	Exit Quick Mask	Snelle maskering afsluiten
+	New Channel…	Nieuw kanaal…
+	New Spot Channel…	Nieuw steunkleurkanaal…
+	Split Channels	Kanalen splitsen
+	Merge Channels…	Kanalen samenvoegen…
+	Color Indicates Masked Areas	Kleur geeft gemaskeerde gebieden aan
+	Color Indicates Selected Areas	Kleur geeft geselecteerde gebieden aan
+	✓ Color Indicates Masked Areas	✓ Kleur geeft gemaskeerde gebieden aan
+	✓ Color Indicates Selected Areas	✓ Kleur geeft geselecteerde gebieden aan
+	Up	Omhoog
+	To	Naar
+	Shallow	Oppervlakkig
+	Deep	Diep
+	Blend Interior Effects as Group	Interne effecten samenvoegen als groep
+	Blend Clipped Layers as Group	Geknipte lagen samenvoegen als groep
+	Transparency Shapes Layer	Transparantie vormt laag
+	Layer Mask Hides Effects	Laagmasker verbergt effecten
+	Vector Mask Hides Effects	Vectormasker verbergt effecten
+	General Blending	Algemene overgang
+	This Layer:	Deze laag:
+	Underlying Layer:	Onderliggende laag:
+	Nothing to paste: the clipboard holds no image	Niets te plakken: het klembord bevat geen afbeelding
+	Preferences saved	Voorkeuren opgeslagen
+	Invalid panel layout; restored the default dock	Ongeldige paneelindeling; standaarddock hersteld
+	Preferences were reset: {error}	Voorkeuren zijn gereset: {error}
+	Recovered {name}	{name} hersteld
+	Couldn't save preferences: {error}. Retrying…	Kan voorkeuren niet opslaan: {error}. Opnieuw proberen…
+	Autosave failed: {error}	Automatisch opslaan mislukt: {error}
+	Exported presets to {path}	Voorinstellingen geëxporteerd naar {path}
+	Ran script {name}	Script {name} uitgevoerd
+	Sent to the printer ({spooler})	Naar de printer verzonden ({spooler})
+	Printed to {path}	Afgedrukt naar {path}
+	Exported {path} ({size})	Geëxporteerd {path} ({size})
+	Exported {path}	Geëxporteerd {path}
+	Added swatch {name}	Staal {name} toegevoegd
+	Step {step} ({id}) failed: {error}	Stap {step} ({id}) mislukt: {error}
+	Could not rename the action: {error}	Kan de actie niet hernoemen: {error}
+	Action playback failed: {error}	Afspelen van actie mislukt: {error}
+	Clone source set at {x}, {y}	Kloonbron ingesteld op {x}, {y}
+	Color management: {error}	Kleurbeheer: {error}
+	Opened {url}	{url} geopend
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Geen aangepaste vorm "{name}": kies er een in de optiebalk of Venster › Vormen
+	Saved a copy as {path}	Kopie opgeslagen als {path}
+	Exported contents to {path}	Inhoud geëxporteerd naar {path}
+	{label} is not available: {reason}	{label} is niet beschikbaar: {reason}
+	Saved {path}; image assets: {n} in {dir}	Opgeslagen {path}; afbeeldingsbronnen: {n} in {dir}
+	{message} (notes: {n}; {warning})	{message} (notities: {n}; {warning})
+	Preferences can't be saved	Voorkeuren kunnen niet worden opgeslagen
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice blijft het proberen; totdat het opslaan lukt, gaan wijzigingen in voorkeuren verloren bij afsluiten.
+	GPU retry scheduled	GPU-opnieuw proberen gepland
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Sla je werk op en start PhotoSplice opnieuw om GPU-versnelling te proberen. CPU-rendering blijft actief voor deze sessie.
+	GPU device was lost; using the CPU renderer.	GPU-apparaat is verloren; gebruikt de CPU-renderer.
+	GPU error; using the CPU renderer.	GPU-fout; gebruikt de CPU-renderer.
+	Couldn't open {name}: {error}	Kan {name} niet openen: {error}
+	Toggle the Brush Settings panel	Paneel Penseelinstellingen in-/uitschakelen
+	New Brush Preset	Nieuwe penseelvoorinstelling
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Ontkoppelen
+	Link	Koppelen
+	layer mask	laagmasker
+	vector mask	vectormasker
+	Commit transform	Transformatie doorvoeren
+	Cancel transform	Transformatie annuleren
+	Scroll menu up	Menu omhoog scrollen
+	Scroll menu down	Menu omlaag scrollen
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Deze tekstlaag moet worden gerasterd voordat u verdergaat. De tekst kan niet langer worden bewerkt. Tekst rasteren?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Deze vormlaag moet worden gerasterd voordat u verdergaat. Deze kan niet langer als vorm worden bewerkt. Vorm rasteren?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Dit slimme object moet worden gerasterd voordat u verdergaat. De inhoud kan niet langer worden bewerkt. Slim object rasteren?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Deze vullingslaag moet worden gerasterd voordat u verdergaat. De vullingsinhoud kan niet langer worden bewerkt. Laag rasteren?
+	This layer must be rasterized before proceeding.	Deze laag moet worden gerasterd voordat u verdergaat.
+	Color Picker (Background Color)	Kleurkiezer (Achtergrondkleur)
+	Color Picker (Foreground Color)	Kleurkiezer (Voorgrondkleur)
+	Adwaita (Light)	Adwaita (Licht)
+	Adwaita (Dark)	Adwaita (Donker)
+	Breeze Light	Breeze Licht
+	Breeze Dark	Breeze Donker
+	Solarized Dark	Solarized Donker
+	Open Recent is unavailable on the web	Recent openen is niet beschikbaar op het web
+	Graphics adapter: {adapter}	Grafische adapter: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Stuurprogramma: {driver}
+	GPU backend preference: {backend}	GPU-backendvoorkeur: {backend}
+	Selected at launch: {backend}	Geselecteerd bij opstarten: {backend}
+	Image compositor: {processor}	Afbeeldingscompositor: {processor}
+	Fallback: {reason}	Terugval: {reason}
+	This session: {reason}	Deze sessie: {reason}
+	Window renderer: {renderer}	Vensterrenderer: {renderer}
+	Software adapter	Software-adapter
+	Graphics adapter	Grafische adapter
+	unknown	onbekend
+	unknown type	onbekend type
+	auto	automatisch
+	Platform: {os} {arch}	Platform: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	vorige lezing behouden; de laatste herlezing is mislukt: {reason}
+	Monitor profile: {profile}	Monitorprofiel: {profile}
+	Display profiles: {reason}	Beleeschermprofielen: {reason}
+	Monitor profile in use on {display}: {profile}	Monitorprofiel in gebruik op {display}: {profile}
+	Monitor profile in use: {profile}	Monitorprofiel in gebruik: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Het canvas wordt weergegeven als sRGB. Kies een monitorprofiel in Bewerken › Kleurinstellingen.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Het canvas op {display} wordt weergegeven als sRGB. Kies een monitorprofiel in Bewerken › Kleurinstellingen.
+	Display profile not used	Beleeschermprofiel niet gebruikt
+	Monitor profile on {display} (main window): {profile}	Monitorprofiel op {display} (hoofdvenster): {profile}
+	Monitor profile on {display}: {profile}	Monitorprofiel op {display}: {profile}
+	manual	handmatig
+	fallback	terugval
+	Importing {what} from {file}…	Bezig met importeren van {what} uit {file}…
+	brushes	penselen
+	gradients	verlopen
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{n} penseel geïmporteerd uit {file}|{n} penselen geïmporteerd uit {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{n} verloop geïmporteerd uit {file}|{n} verlopen geïmporteerd uit {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{n} patroon geïmporteerd uit {file}|{n} patronen geïmporteerd uit {file}
+	Data Set: {name}  ({index}/{total})	Gegevensset: {name}  ({index}/{total})
+	(none)	(geen)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Pas {option} toe: {state}
+	on	aan
+	off	uit
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Deze aanpassing ({key}) blijft behouden zoals geïmporteerd en kan nog niet worden bewerkt.
+	Join the ArtCraft Discord ({url})	Sluit je aan bij de ArtCraft Discord ({url})
+	{index} of {total}	{index} van {total}
+	{shortcut} assigned.	{shortcut} toegewezen.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} is al in gebruik door {commands} en wordt daaruit verwijderd wanneer u op OK klikt.
+	Adobe-rgb-compat	Adobe-rgb-compat
+	Arc Lower	Boog onder
+	Arc Upper	Boog boven
+	Arrows	Pijlen
+	Ask On Mismatch	Vragen bij niet-overeenkomst
+	Ask On Missing	Vragen bij ontbreken
+	Ask On Paste	Vragen bij plakken
+	Based On	Gebaseerd op
+	Basic Latin	Basis-Latijn
+	Bend	Buigen
+	Blend Text Gamma	Tekstgamma mengen
+	Bloat	Uitpuilen
+	Bpc	Zwartpuntcompensatie
+	Coated-cmyk	Coated-cmyk
+	Convert	Omzetten
+	Currency	Valuta
+	Cyrillic	Cyrillisch
+	Display-p3	Display-p3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Sleep een uitsnijdingskader · sleep naar binnen om te verplaatsen · randen schalen ({ratio} verhouding, {centre} midden) · Spatie verplaatst tijdens tekenen · {commit} bevestigt · Esc annuleert
+	Drag: draw freehand · Release on the start point: close	Sleep: teken uiterst vrij · Laat los op het startpunt: sluiten
+	Forward Warp	Naar voren vervormen
+	Freeze Lasso	Lasso bevriezen
+	Freeze Mask	Masker bevriezen
+	Gray-gamma-2.2	Grijs-gamma-2.2
+	Greek	Grieks
+	Horizontal Distortion	Horizontale vervorming
+	Intent	Intentie
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Metriek, Optisch of een waarde in 1/1000 em (Alt+←/→ bij de cursor)
+	Latin 1	Latijn 1
+	Latin Extended-A	Latijn uitgebreid-A
+	Latin Extended-B	Latijn uitgebreid-B
+	Linear-srgb	Lineair-srgb
+	Mask Channel	Maskerkanaal
+	Mask None	Geen masker
+	Math Symbols	Wiskundige symbolen
+	Monitor Profile	Monitorprofiel
+	Numbers	Getallen
+	Pick Color From Image	Kleur uit afbeelding nemen
+	Policy Cmyk	Beleid Cmyk
+	Policy Gray	Beleid Grijs
+	Policy Rgb	Beleid Rgb
+	Prophoto-compat	Prophoto-compat
+	Pucker	Pucker
+	Push Left	Naar links duwen
+	R g b	R g b
+	Rec2020	Rec2020
+	Reconstruct All	Alles reconstrueren
+	Save Path	Pad opslaan
+	Sgray	sGray
+	Source Channel	Bronkanaal
+	Source Invert	Bron inversie
+	Source1 Channel	Bron 1-kanaal
+	Source1 Invert	Bron 1 inversie
+	Source2 Channel	Bron 2-kanaal
+	Source2 Invert	Bron 2 inversie
+	Temporary	Tijdelijk
+	Thaw Mask	Masker ontdooien
+	Twirl Clockwise	Met de klok mee wervelen
+	Twirl Counterclockwise	Tegen de klok in wervelen
+	Vertical Distortion	Verticale vervorming
+	Working Cmyk	Werkend Cmyk
+	Working Gray	Werkend Grijs
+	Working Rgb	Werkend Rgb
+	blue	blauw
+	gray	grijs
+	green	groen
+	none	geen
+	orange	oranje
+	red	rood
+	violet	paars
+	yellow	geel
+	Export As: {name}	Exporteren als: {name}
+	Color Sampler Tool	Kleurmonstertool
+	Proof Setup…	Proefsetup…
+	Toggle Layer Mask Overlay	Laagmaskeroverlay in-/uitschakelen
+	Increase Type Size	Tekstgrootte vergroten
+	Decrease Type Size	Tekstgrootte verkleinen
+	Increase Type Size by 10	Tekstgrootte vergroten met 10
+	Decrease Type Size by 10	Tekstgrootte verkleinen met 10
+	Target Composite Channel	Doel-samengesteld kanaal
+	Target Channel 3	Doelkanaal 3
+	Target Channel 4	Doelkanaal 4
+	Target Channel 5	Doelkanaal 5
+	Target Channel 6	Doelkanaal 6
+	Target Channel 7	Doelkanaal 7
+	Target Channel 8	Doelkanaal 8
+	Target Channel 9	Doelkanaal 9
+	Fill with Foreground Color	Vullen met voorgrondkleur
+	Fill with Background Color	Vullen met achtergrondkleur
+	Fill with Foreground Color, Preserve Transparency	Vullen met voorgrondkleur, transparantie behouden
+	Fill with Background Color, Preserve Transparency	Vullen met achtergrondkleur, transparantie behouden
+	Decrease Brush Size	Penseelgrootte verkleinen
+	Increase Brush Size	Penseelgrootte vergroten
+	Decrease Brush Hardness	Penseelhardheid verkleinen
+	Increase Brush Hardness	Penseelhardheid vergroten
+	Space	Spatiebalk
+	Hand Tool (hold)	Handtool (ingedrukt houden)
+	Zoom In (hold, drag to scrub)	Inzoomen (ingedrukt houden, slepen om te scrubben)
+	Zoom Out (hold)	Uitzoomen (ingedrukt houden)
+	Erase with Brush or Pencil (hold)	Wissen met penseel of potlood (ingedrukt houden)
+	Author Title	Auteurstitel
+	Copyright Url	Copyright-URL
+	Title	Titel
+	Working-cmyk	Werkend-cmyk
+	Simulate Paper	Papier simuleren
+	Warming Filter (85)	Warmfilter (85)
+	Cw	Met klok mee
+	Ccw	Tegen de klok in
+	Nearest	Dichtstbijzijnde
+	R G B	R G B
+	W:	B:
+	A:	A:
+	Pattern Fill…	Patroonvulling…
+	Any	Elke
+	Cmyk	CMYK
+	Dont Enlarge	Niet vergroten
+	Change Find	Zoeken en vervangen
+	Case Sensitive	Hoofdlettergevoelig
+	Whole Word	Hele woord
+	Forward	Voorwaarts
+	Checkerboard	Schaakbord
+	The document does not have an embedded colour profile. Working space: {working}.	Het document heeft geen ingebed kleurprofiel. Werkruimte: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Het document heeft een ingebed kleurprofiel dat niet overeenkomt met de werkruimte.\\nIngebed: {embedded}\\nWerkend: {working}
+cameraRaw	Balance	Balans
+cameraRaw	Clarity	Helderheid
+cameraRaw	Color Mixer	Kleurenmixer
+cameraRaw	Contrast	Contraste
+cameraRaw	Curve	Kromme
+cameraRaw	Dehaze	Nevel verwijderen
+cameraRaw	Detail	Detail
+cameraRaw	Effects	Effecten
+cameraRaw	Exposure	Belichting
+cameraRaw	Feather	Doezelaar
+cameraRaw	Highlights	Lichtinten
+cameraRaw	Midpoint	Middenpunt
+cameraRaw	Midtones	Middenstappen
+cameraRaw	Radius	Straal
+cameraRaw	Roundness	Rondheid
+cameraRaw	Saturation	Verzadiging
+cameraRaw	Shadows	Schaduwen
+cameraRaw	Size	Grootte
+cameraRaw	Texture	Textuur
+colorRange	Invert	Inverteren
+document	Orientation	Oriëntatie
+layerLabel	Magenta	Magenta
+layerLabel	Red	Rood
+layers	Fill	Vulling
+layers	Fill:	Vulling:
+shape	Appearance	Uiterlijk
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Nog een toevoegen
+	Alt-drag a point to split it.	Alt-sleep een punt om deze te splitsen.
+	Art Box	Kunstkader
+	Auto Correction	Automatische correctie
+	Auto Scale Image	Afbeelding automatisch schalen
+	Bicubic Downsampling To	Bicubisch downsizen naar
+	Bit Depth:	Bitdiepte:
+	Black Color	Zwarte kleur
+	Bleed Box	Afloopkader
+	Blue Primary	Blauw primair
+	Bounding Box	Begrenzingskader
+	Calibration	Kalibratie
+	Changes Allowed:	Toegestane wijzigingen:
+	Chromatic Aberration	Chromatische aberratie
+	Click a point to delete it	Klik op een punt om dit te verwijderen
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klik op een punt: hoek · Sleep vanaf een punt: vloeiend · Sleep een hendel: verplaats deze alleen
+	Click a segment to add a point · Drag to move it	Klik op een segment om een punt toe te voegen · Sleep om te verplaatsen
+	Click to add a point, drag it off the graph or right-click to remove it	Klik om een punt toe te voegen, sleep het uit de grafiek of klik met de rechtermuisknop om het te verwijderen
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klik: hoek · Sleep: vloeiend ({alt}: hoekpunt) · Klik op eerste punt: sluiten · {key} voltooi
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klik: vloeiend punt · {alt}-klik: hoek · Sleep een punt om te verplaatsen · Klik op eerste punt: sluiten · {key} voltooi
+	Color Handling:	Kleurbeheer:
+	Colors:	Kleuren:
+	Compatibility:	Compatibiliteit:
+	Compression:	Compressie:
+	Computing…	Berekenen…
+	Copies:	Kopieën:
+	Create PDF Layers from Top-Level Layers	PDF-lagen maken van lagen op het hoogste niveau
+	Crop Box	Uitsnijdelingskader
+	Crop To:	Bijsnijden tot:
+	Dither:	Dither:
+	Do Not Downsample	Niet downsizen
+	Document Open Password:	Wachtwoord voor openen document:
+	Downsampling:	Downsampling:
+	Drag in the image with the Sampling Area tool to set the area.	Sleep in de afbeelding met het gereedschap Monstergebied om het gebied in te stellen.
+	Drag to draw a path · {key} finish	Sleep om een pad te tekenen · {key} voltooi
+	Each page opens as one pixel layer, as in Photoshop.	Elke pagina opent als één pixellaag, net als in Photoshop.
+	Editable Layers	Bewerkbare lagen
+	Enable copying of text, images and other content	Kopiëren van tekst, afbeeldingen en andere inhoud toestaan
+	Enable plaintext metadata	Platte-tekstmetadata inschakelen
+	Enable text access of screen reader devices for the visually impaired	Toegang tot tekst voor schermlezers voor visueel gehandicapten inschakelen
+	Enter a Document Open Password, or untick Require a password to open the document.	Voer een wachtwoord voor openen in, of vink 'Wachtwoord vereisen om het document te openen' uit.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Voer een machtigingswachtwoord in, of vink 'Een wachtwoord gebruiken om afdrukken, bewerken en andere taken te beperken' uit.
+	Export As: {n} layers	Exporteren als: {n} lagen
+	Exported {n} files	{n} bestanden geëxporteerd
+	Fix Blue/Yellow Fringe	Blauwe/gele randen corrigeren
+	Fix Green/Magenta Fringe	Groene/magenta randen corrigeren
+	Fix Red/Cyan Fringe	Rode/cyaan randen corrigeren
+	Geometric Distortion	Geometrische vervorming
+	Geometry	Geometrie
+	Green Primary	Groen primair
+	H:	H:
+	Horizontal Perspective	Horizontaal perspectief
+	Image Quality:	Afbeeldingskwaliteit:
+	Images	Afbeeldingen
+	Import PDF	PDF importeren
+	Import Styles… (.asl)	Stijlen importeren… (.asl)
+	Indicates	Geeft aan
+	Lens Model	Lensmodel
+	Lens profiles aren't available	Lensprofielen zijn niet beschikbaar
+	Matte:	Matte:
+	Media Box	Mediakader
+	Metadata:	Metadata:
+	No lens profile selected	Geen lensprofiel geselecteerd
+	No styles (Window › Styles)	Geen stijlen (Venster › Stijlen)
+	Notices	Kennisgevingen
+	Open As:	Openen als:
+	Optics	Optica
+	Output To	Uitvoer naar
+	PDF/X files can't have passwords.	PDF/X-bestanden kunnen geen wachtwoord hebben.
+	Page Options	Paginaopties
+	Pages	Pagina's
+	Paper:	Papier:
+	Password	Wachtwoord
+	Percent:	Percentage:
+	Permissions Password:	Machtigingswachtwoord:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop en PhotoSplice heropenen de PDF met de lagen behouden. Andere toepassingen tonen de pagina.
+	Position:	Positie:
+	Preserve Photoshop Editing Capabilities	Photoshop-bewerkingsmogelijkheden behouden
+	Print Size:	Afdrukformaat:
+	Printer Profile:	Printerprofiel:
+	Printer:	Printer:
+	Printing Allowed:	Afdrukken toegestaan:
+	Quality:	Kwaliteit:
+	Red Primary	Rood primair
+	Remove Distortion	Vervorming verwijderen
+	Rendering Intent:	Renderingintentie:
+	Require a password to open the document	Een wachtwoord vereisen om het document te openen
+	Reset all settings	Alle instellingen resetten
+	Rust Crates	Rust-pakketten
+	Sampling Area Tool	Gereedschap Monstergebied
+	Search Criteria	Zoekcriteria
+	Security	Beveiliging
+	Show Sampling Area	Monstergebied weergeven
+	Standard:	Standaard:
+	Straighten Tool	Rechttrekken-gereedschap
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Tekst opent als tekstlagen, vectorartefacten als vormlagen, afbeeldingen als pixellagen.
+	The Document Open Password and the Permissions Password can't be the same.	Het wachtwoord voor openen en het machtigingswachtwoord mogen niet dezelfde zijn.
+	Third-Party Notices…	Kennisgevingen van derden…
+	This PDF has no images.	Deze PDF bevat geen afbeeldingen.
+	This PDF is password-protected. Enter its password to see its pages.	Deze PDF is met een wachtwoord beveiligd. Voer het wachtwoord in om de pagina's te bekijken.
+	Trim Box	Snijkader
+	Units:	Eenheden:
+	Use a password to restrict printing, editing and other tasks	Een wachtwoord gebruiken om afdrukken, bewerken en andere taken te beperken
+	Vertical Perspective	Verticaal perspectief
+	Vignette	Vignet
+	Web Snap:	Websnap:
+	White Color	Witte kleur
+	fits what's on the page	past op wat er op de pagina staat
+	for images above	voor bovenstaande afbeeldingen
+	per page	per pagina
+	{n} colors	{n} kleuren
+	{n} of {count} images selected	{n} van {count} afbeeldingen geselecteerd
+	{n} of {count} pages selected	{n} van {count} pagina's geselecteerd
+	{n} quality	{n} kwaliteit
+	{n}% dither	{n}% dither
+	{palette} palette	{palette}-palet

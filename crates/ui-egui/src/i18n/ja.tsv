@@ -3413,7 +3413,7 @@ fontWeight	Italic	斜体
 	ProPhoto RGB	ProPhoto RGB
 	Profile Mismatches: Ask When Opening	プロファイルの不一致: 開くときに確認
 	Province / State	都道府県 / 州
-	Quick Sync	Quick Sync
+	Quick Sync	クイック同期
 	RGB:	RGB:
 	Raw Data	Raw データ
 	Recent Items	最近使用した項目
@@ -3859,3 +3859,559 @@ curves	Smooth	スムーズ
 	Specular Highlights	反射光
 	Faster	高速
 	More Accurate	高精度
+cameraRaw	Darks	暗部
+cameraRaw	Red	レッド
+cameraRaw	Orange	オレンジ
+cameraRaw	Yellow	イエロー
+cameraRaw	Green	グリーン
+cameraRaw	Aqua	アクア
+cameraRaw	Blue	ブルー
+cameraRaw	Purple	パープル
+cameraRaw	Magenta	マゼンタ
+cameraRaw	Tint	色合い
+cameraRaw	Temperature	色温度
+	Group · {n} layer	グループ · {n} レイヤー
+cameraRaw	Masking	マスキング
+cameraRaw	Luminance	輝度
+cameraRaw	Vibrance	自然な彩度
+cameraRaw	Color Grading	カラーグレーディング
+cameraRaw	Global	グローバル
+cameraRaw	Hue	色相
+cameraRaw	Luminance Detail	輝度ディテール
+cameraRaw	Color Detail	カラーディテール
+cameraRaw	Roughness	粗さ
+cameraRaw	Whites	白レベル
+layerLabel	No Color	カラーなし
+	Preferences…	環境設定…
+	Actual Pixels	実際のピクセル
+	Clipping Mask	クリッピングマスク
+	Tool Options	ツールオプション
+	Color Picker	カラーピッカー
+	Color Swatches	カラースウォッチ
+	Linear Dodge	リニア比較 (加算)
+	Preview Image	プレビュー画像
+	Remove All	すべて削除
+	Unlock	ロック解除
+	Enable	有効にする
+	Disable	無効にする
+	On	オン
+	Clear Selection	選択を解除
+	Invert Selection	選択範囲を反転
+	Select Inverse	選択範囲を反転
+	Sample Size	サンプルサイズ
+	Input	入力
+	Input Levels	入力レベル
+	Output Levels	出力レベル
+	Layer Styles	レイヤースタイル
+	Blending Mode	描画モード
+	Fill Color	塗りつぶしのカラー
+	Stroke Color	線のカラー
+	Adjustment Layers	調整レイヤー
+	Text Layer	テキストレイヤー
+	Documents	ドキュメント
+	File Name	ファイル名
+	File Format	ファイル形式
+	Compression	圧縮
+	Artboards	アートボード
+	Snap to Grid	グリッドにスナップ
+	Full Screen	フルスクリーン
+	Fullscreen	フルスクリーン
+	Workspaces	ワークスペース
+	Show All	すべて表示
+	Hidden	非表示
+	Ungroup	グループ解除
+	Lock Transparent Pixels	透明ピクセルをロック
+	Lock Image Pixels	画像ピクセルをロック
+	Lock Position	位置をロック
+	Lock All	すべてロック
+	Show Rulers	定規を表示
+	Guide Layout…	ガイドレイアウト…
+	Page Setup…	ページ設定…
+	Reset Preferences	環境設定をリセット
+	Documentation	ドキュメント
+	Check for Updates	アップデートを確認
+	Loading…	読み込み中…
+	Processing…	処理中…
+	Saving…	保存中…
+	Exporting…	書き出し中…
+	Please wait…	お待ちください…
+	No selection	選択範囲なし
+	No layers	レイヤーなし
+	No recent files	最近使ったファイルはありません
+	Unsupported file format	サポートされていないファイル形式です
+	Failed to open file	ファイルを開けませんでした
+	Failed to save file	ファイルを保存できませんでした
+	Operation canceled	操作がキャンセルされました
+	Changes have not been saved.	変更内容が保存されていません。
+	Are you sure?	よろしいですか？
+	Discard Changes	変更を破棄
+	Recent Files	最近使ったファイル
+	Open File	ファイルを開く
+	Save File	ファイルを保存
+	Save Changes	変更を保存
+	Rendering…	レンダリング中…
+	Importing…	インポート中…
+	Ready	準備完了
+	Failed	失敗
+	Warning	警告
+	Information	情報
+	Retry	再試行
+	Continue	続行
+	Skip	スキップ
+	Resume	再開
+	Reset All	すべてリセット
+	Defaults	デフォルト
+	Apply to All	すべてに適用
+	Confirm	確認
+	Finish	完了
+	Back	戻る
+	Next	次へ
+	Previous	前へ
+	More	その他
+	Less	少なくする
+	Manual	マニュアル
+	Disabled	無効
+	Locked	ロック済み
+	Unlocked	ロック解除済み
+	Delete…	削除…
+	Create…	作成…
+	Edit…	編集…
+	Change…	変更…
+	Transformation	変形
+	Percentage	パーセンテージ
+	Degrees	角度
+	Middle	中央
+	Diameter	直径
+	Sensitivity	感度
+	Feather Radius	ぼかしの半径
+	Library	ライブラリ
+	Groups	グループ
+	Masks	マスク
+	Add Mask	マスクを追加
+	Delete Mask	マスクを削除
+	Invert Mask	マスクを反転
+	Enable Mask	マスクを有効にする
+	Disable Mask	マスクを無効にする
+	Apply Mask	マスクを適用
+	Import Settings	設定をインポート
+	Export Settings	設定を書き出し
+	Shortcut	ショートカット
+	Shortcuts	ショートカット
+	Keyboard	キーボード
+	Mouse	マウス
+	Tablet	タブレット
+	Display	ディスプレイ
+	Panel	パネル
+	Hide Grid	グリッドを非表示
+	Fit to Window	ウィンドウに合わせる
+	Live Preview	ライブプレビュー
+	Before	変更前
+	After	変更後
+	Compare	比較
+	File Size	ファイルサイズ
+	Filename	ファイル名
+	Open Folder	フォルダを開く
+	Choose Folder	フォルダを選択
+	Find	検索
+	Replace	置換
+	Date	日付
+	Learn More	詳細情報
+	Report a Bug	バグを報告
+	Updates	アップデート
+	Update	アップデート
+	Restart Required	再起動が必要 です
+	Restart	再起動
+	Quit	終了
+	Quit PhotoSplice	PhotoSpliceを終了
+	Close Window	ウィンドウを閉じる
+	New Window	新規ウィンドウ
+	Open Image	画像を開く
+	Save Image	画像を保存
+	Export Image	画像を書き出し
+	Import Image	画像をインポート
+	Export to	形式を指定して書き出し
+	Export Options	書き出しオプション
+	Import Options	インポートオプション
+	No Selection	選択範囲なし
+	No Document	ドキュメントなし
+	No Image	画像なし
+	No Layers	レイヤーなし
+	No Results	結果なし
+	No Results Found	結果が見つかりません
+	Nothing to Undo	元に戻す操作はありません
+	Nothing to Redo	やり直す操作はありません
+	Changes Saved	変更が保存されました
+	Unsaved Changes	未保存の変更
+	Save before closing?	閉じる前に保存しますか？
+	Are you sure you want to quit?	本当に終了しますか？
+	The file could not be opened.	ファイルを開けませんでした。
+	The file could not be saved.	ファイルを保存できませんでした。
+	Unsupported format	サポートされていない形式です
+	Out of memory	メモリ不足です
+	Permission denied	アクセス権がありません
+	File not found	ファイルが見つかりません
+	Operation failed	操作に失敗しました
+	Operation completed	操作が完了しました
+	Operation cancelled	操作がキャンセルされました
+	About {app}	{app} について
+	Hide {app}	{app} を非表示
+	Quit {app}	{app} を終了
+	Services	サービス
+	Hide Others	ほかを隠す
+	Make Work Path…	作業用パスを作成…
+	Create Vector Mask	ベクトルマスクを作成
+	Make Selection…	選択範囲を作成…
+	Fill Path…	パス内を塗りつぶし…
+	Clipping Path…	クリッピングパス…
+	Free Transform Path	パスの自由変形
+	Unite Shapes at Overlap	重なり合うシェイプを結合
+	Subtract Shapes at Overlap	重なり合うシェイプを消去
+	Copy Fill	塗りをコピー
+	Copy Complete Stroke	完全な線をコピー
+	Paste Fill	塗りをペースト
+	Paste Complete Stroke	完全な線をペースト
+	Color Picker (Custom Canvas Color)	カラーピッカー (カスタムキャンバスカラー)
+	Color Indicates Masked Areas	マスクされた領域を示すカラー
+	Color Indicates Selected Areas	選択された領域を示すカラー
+	✓ Color Indicates Masked Areas	✓ マスクされた領域を示すカラー
+	✓ Color Indicates Selected Areas	✓ 選択された領域を示すカラー
+	Up	上
+	To	へ
+	Shallow	浅い
+	Deep	深い
+	Nothing to paste: the clipboard holds no image	貼り付けられません: クリップボードに画像がありません
+	Preferences saved	環境設定を保存しました
+	Invalid panel layout; restored the default dock	パネルレイアウトが無効です。デフォルトのドックを復元しました
+	Preferences were reset: {error}	環境設定がリセットされました: {error}
+	Recovered {name}	{name} を復元しました
+	Couldn't save preferences: {error}. Retrying…	環境設定を保存できませんでした: {error}。再試行中…
+	Autosave failed: {error}	自動保存に失敗しました: {error}
+	Exported presets to {path}	プリセットを {path} に書き出しました
+	Ran script {name}	スクリプト {name} を実行しました
+	Sent to the printer ({spooler})	プリンターに送信しました ({spooler})
+	Printed to {path}	{path} に印刷しました
+	Exported {path} ({size})	{path} ({size}) を書き出ししました
+	Exported {path}	{path} を書き出ししました
+	Added swatch {name}	スウォッチ {name} を追加しました
+	Step {step} ({id}) failed: {error}	ステップ {step} ({id}) が失敗しました: {error}
+	Could not rename the action: {error}	アクション名を変更できませんでした: {error}
+	Action playback failed: {error}	アクションの再生に失敗しました: {error}
+	Clone source set at {x}, {y}	複製元を設定しました: {x}, {y}
+	Color management: {error}	カラーマネジメント: {error}
+	Opened {url}	{url} を開きました
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	カスタムシェイプ "{name}" がありません: オプションバーまたは「ウィンドウ」 › 「シェイプ」から選択してください
+	Saved a copy as {path}	{path} としてコピーを保存しました
+	Exported contents to {path}	{path} にコンテンツを書き出ししました
+	{label} is not available: {reason}	{label} は利用できません: {reason}
+	Saved {path}; image assets: {n} in {dir}	{path} を保存しました; 画像アセット: {dir} 内に {n} 個
+	{message} (notes: {n}; {warning})	{message} (メモ: {n}; {warning})
+	Preferences can't be saved	環境設定を保存できません
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice は再試行を続けています。保存が成功するまで、終了時に環境設定の変更内容が失われます。
+	GPU retry scheduled	GPU の再試行がスケジュールされました
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	GPU アクセラレーションを再試行するには、作業を保存して PhotoSplice を再起動してください。このセッションでは CPU レンダリングが有効なままになります。
+	GPU device was lost; using the CPU renderer.	GPU デバイスが失われました。CPU レンダラーを使用します。
+	GPU error; using the CPU renderer.	GPU エラーが発生しました。CPU レンダラーを使用します。
+	Couldn't open {name}: {error}	{name} を開けませんでした: {error}
+	Toggle the Brush Settings panel	ブラシ設定パネルの表示/非表示を切り替え
+	New Brush Preset	新規ブラシプリセット
+	{verb} {mask} {layer}	{layer} の {mask} を {verb}
+	Unlink	リンクを解除
+	Link	リンク
+	layer mask	レイヤーマスク
+	vector mask	ベクターマスク
+	Commit transform	変形を確定
+	Cancel transform	変形をキャンセル
+	Scroll menu up	メニューを上にスクロール
+	Scroll menu down	メニューを下にスクロール
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	続行する前に、この文字レイヤーをラスタライズする必要があります。テキストは編集できなくなります。ラスタライズしますか？
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	続行する前に、このシェイプレイヤーをラスタライズする必要があります。シェイプとして編集できなくなります。ラスタライズしますか？
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	続行する前に、このスマートオブジェクトをラスタライズする必要があります。コンテンツは編集できなくなります。ラスタライズしますか？
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	続行する前に、この塗りつぶしレイヤーをラスタライズする必要があります。塗りつぶしコンテンツは編集できなくなります。ラスタライズしますか？
+	This layer must be rasterized before proceeding.	続行する前に、このレイヤーをラスタライズする必要があります。
+	Color Picker (Background Color)	カラーピッカー (背景色)
+	Color Picker (Foreground Color)	カラーピッカー (描画色)
+	Adwaita (Light)	Adwaita (ライト)
+	Adwaita (Dark)	Adwaita (ダーク)
+	Breeze Light	Breeze ライト
+	Breeze Dark	Breeze ダーク
+	Solarized Dark	Solarized ダーク
+	Open Recent is unavailable on the web	最近使ったファイルを開く機能はウェブ版では利用できません
+	Graphics adapter: {adapter}	グラフィックスアダプター: {adapter}
+	Backend: {backend} ({type})	バックエンド: {backend} ({type})
+	Driver: {driver}	ドライバー: {driver}
+	GPU backend preference: {backend}	GPU バックエンドの環境設定: {backend}
+	Selected at launch: {backend}	起動時の選択: {backend}
+	Image compositor: {processor}	画像コンポジター: {processor}
+	Fallback: {reason}	フォールバック: {reason}
+	This session: {reason}	今回のセッション: {reason}
+	Window renderer: {renderer}	ウィンドウレンダラー: {renderer}
+	Software adapter	ソフトウェアアダプター
+	Graphics adapter	グラフィックスアダプター
+	unknown	不明
+	unknown type	不明なタイプ
+	auto	自動
+	Platform: {os} {arch}	プラットフォーム: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	前回の読み取りを維持しました。最後の再読み取りに失敗しました: {reason}
+	Monitor profile: {profile}	モニタープロファイル: {profile}
+	Display profiles: {reason}	ディスプレイプロファイル: {reason}
+	Monitor profile in use on {display}: {profile}	{display} で使用中のモニタープロファイル: {profile}
+	Monitor profile in use: {profile}	使用中のモニタープロファイル: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	カンバスは sRGB として表示されています。「編集」 › 「カラー設定」でモニタープロファイルを選択してください。
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	{display} のカンバスは sRGB として表示されています。「編集」 › 「カラー設定」でモニタープロファイルを選択してください。
+	Display profile not used	ディスプレイプロファイルは使用されていません
+	Monitor profile on {display} (main window): {profile}	{display} のモニタープロファイル (メインウインドウ): {profile}
+	Monitor profile on {display}: {profile}	{display} のモニタープロファイル: {profile}
+	manual	手動
+	fallback	フォールバック
+	Importing {what} from {file}…	{file} から {what} をインポートしています…
+	brushes	ブラシ
+	gradients	グラデーション
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{file} から {n} 個のブラシをインポートしました
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{file} から {n} 個のグラデーションをインポートしました
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{file} から {n} 個のパターンをインポートしました
+	Data Set: {name}  ({index}/{total})	データセット: {name}  ({index}/{total})
+	(none)	(なし)
+navigator	Zoom	ズーム
+	Apply {option}: {state}	{option} を適用: {state}
+	on	オン
+	off	オフ
+	This adjustment ({key}) is kept as imported and can't be edited yet.	この色調補正 ({key}) はインポート時の状態に保持されており、まだ編集できません。
+	Join the ArtCraft Discord ({url})	ArtCraft Discord に参加 ({url})
+	{index} of {total}	{total} 中 {index} 番目
+	{shortcut} assigned.	{shortcut} を割り当てました。
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} はすでに {commands} で使用されています。「OK」をクリックすると、そちらから削除されます。
+	Adobe-rgb-compat	Adobe RGB (互換)
+	Arc Lower	下弦弧
+	Arc Upper	上弦弧
+	Ask On Mismatch	不一致時に確認
+	Ask On Missing	不足時に確認
+	Ask On Paste	ペースト時に確認
+	Blend Text Gamma	テキスト合成ガンマ
+	Bpc	黒点補正
+	Coated-cmyk	コート紙 CMYK
+	Convert	変換
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	トリミング枠をドラッグ · 内側をドラッグして移動 · 境界線でサイズ変更 ({ratio} 比率, {centre} 中心) · スペースキーを押しながら描画で移動 · {commit} で確定 · Esc でキャンセル
+	Drag: draw freehand · Release on the start point: close	ドラッグ: フリーハンドで描画 · 開始点で離す: 閉じる
+	Freeze Lasso	凍結なげなわ
+	Gray-gamma-2.2	グレーガンマ 2.2
+	Intent	形式
+	Linear-srgb	リニア sRGB
+	Mask None	マスクなし
+	Monitor Profile	モニタープロファイル
+	Pick Color From Image	画像から色を採取
+	Policy Cmyk	CMYK ポリシー
+	Policy Gray	グレーポリシー
+	Policy Rgb	RGB ポリシー
+	Prophoto-compat	ProPhoto RGB (互換)
+	Rec2020	Rec. 2020
+	Reconstruct All	すべてを再構築
+	Sgray	sGray
+	Temporary	一時的
+	Working Cmyk	作業用 CMYK
+	Working Gray	作業用グレー
+	Working Rgb	作業用 RGB
+	blue	青
+	gray	グレー
+	green	緑
+	none	なし
+	orange	オレンジ
+	red	赤
+	violet	バイオレット
+	yellow	黄
+	Export As: {name}	書き出し形式: {name}
+	Color Sampler Tool	カラーサンプラーツール
+	Proof Setup…	校正設定…
+	Toggle Layer Mask Overlay	レイヤーマスクオーバーレイの表示/非表示を切り替え
+	Increase Type Size	文字サイズを拡大
+	Decrease Type Size	文字サイズを縮小
+	Increase Type Size by 10	文字サイズを 10 拡大
+	Decrease Type Size by 10	文字サイズを 10 縮小
+	Target Composite Channel	複合チャンネルを対象にする
+	Target Channel 3	チャンネル 3 を対象にする
+	Target Channel 4	チャンネル 4 を対象にする
+	Target Channel 5	チャンネル 5 を対象にする
+	Target Channel 6	チャンネル 6 を対象にする
+	Target Channel 7	チャンネル 7 を対象にする
+	Target Channel 8	チャンネル 8 を対象にする
+	Target Channel 9	チャンネル 9 を対象にする
+	Fill with Foreground Color	描画色で塗りつぶす
+	Fill with Background Color	背景色で塗りつぶす
+	Fill with Foreground Color, Preserve Transparency	描画色で塗りつぶし (透明度を保持)
+	Fill with Background Color, Preserve Transparency	背景色で塗りつぶし (透明度を保持)
+	Decrease Brush Size	ブラシサイズを縮小
+	Increase Brush Size	ブラシサイズを拡大
+	Decrease Brush Hardness	ブラシの硬さを下げる
+	Increase Brush Hardness	ブラシの硬さを上げる
+	Space	スペース
+	Hand Tool (hold)	手のひらツール (長押し)
+	Zoom In (hold, drag to scrub)	拡大 (長押し、ドラッグしてスクラブ)
+	Zoom Out (hold)	縮小 (長押し)
+	Erase with Brush or Pencil (hold)	ブラシまたは鉛筆で消去 (長押し)
+	Author Title	著作者の肩書
+	Copyright Url	著作権 URL
+	Title	タイトル
+	Working-cmyk	作業用 CMYK
+	Simulate Paper	用紙の色をシミュレート
+	Warming Filter (85)	温調フィルター (85)
+	Cw	時計回リ
+	Ccw	反時計回り
+	Nearest	ニアレスト隣接法
+	R G B	RGB
+	W:	W:
+	A:	A:
+	Pattern Fill…	パターン塗りつぶし…
+	Any	すべて
+	Cmyk	CMYK
+	Dont Enlarge	拡大しない
+	Change Find	置換して検索
+	Case Sensitive	大文字と小文字を区別
+	Whole Word	単語単位
+	Forward	前方
+	Checkerboard	チェック柄
+	The document does not have an embedded colour profile. Working space: {working}.	ドキュメントに埋め込みカラープロファイルがありません。作業用スペース: {working}。
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	ドキュメントの埋め込みカラープロファイルが作業用スペースと一致しません。\\n埋め込み: {embedded}\\n作業用: {working}
+cameraRaw	Balance	バランス
+cameraRaw	Clarity	明瞭度
+cameraRaw	Color Mixer	カラーミキサー
+cameraRaw	Contrast	コントラスト
+cameraRaw	Curve	トーンカーブ
+cameraRaw	Dehaze	かすみ除去
+cameraRaw	Detail	ディテール
+cameraRaw	Effects	効果
+cameraRaw	Exposure	露出量
+cameraRaw	Feather	ぼかし
+cameraRaw	Highlights	ハイライト
+cameraRaw	Midpoint	中間点
+cameraRaw	Midtones	中間調
+cameraRaw	Radius	半径
+cameraRaw	Roundness	角丸
+cameraRaw	Saturation	自然な彩度
+cameraRaw	Shadows	シャドウ
+cameraRaw	Size	サイズ
+cameraRaw	Texture	テクスチャ
+colorRange	Invert	階調の反転
+document	Orientation	向き
+layerLabel	Magenta	マゼンタ
+layerLabel	Red	レッド
+layers	Fill	塗りつぶし
+layers	Fill:	塗りつぶし:
+shape	Appearance	アピアランス
+	2-Up	2 アップ
+	4-Up	4 アップ
+	Add another	他を追加
+	Alt-drag a point to split it.	Alt キーを押しながらポイントをドラッグして分割します。
+	Art Box	アートボックス
+	Auto Correction	自動補正
+	Auto Scale Image	画像を自動拡大/縮小
+	Bicubic Downsampling To	バイキュービック法による縮小先:
+	Bit Depth:	ビット深度:
+	Black Color	黒
+	Bleed Box	仕上がり裁ち落としボックス
+	Blue Primary	青の原色
+	Bounding Box	バウンディングボックス
+	Calibration	キャリブレーション
+	Changes Allowed:	許可される変更:
+	Chromatic Aberration	色収差
+	Click a point to delete it	ポイントをクリックして削除します
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	ポイントをクリック: コーナー · ポイントからドラッグ: スムーズ · ハンドルをドラッグ: 個別に移動
+	Click a segment to add a point · Drag to move it	セグメントをクリックしてポイントを追加 · ドラッグして移動
+	Click to add a point, drag it off the graph or right-click to remove it	クリックしてポイントを追加、グラフの外にドラッグするか右クリックして削除します
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	クリック: コーナー · ドラッグ: スムーズ ({alt}: カスプ) · 最初のポイントをクリック: 閉じる · {key} で完了
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	クリック: スムーズポイント · {alt} + クリック: コーナー · ポイントをドラッグして移動 · 最初のポイントをクリック: 閉じる · {key} で完了
+	Color Handling:	カラー処理:
+	Colors:	色:
+	Compatibility:	互換性:
+	Compression:	圧縮:
+	Computing…	計算中…
+	Copies:	部数:
+	Create PDF Layers from Top-Level Layers	トップレベルレイヤーから PDF レイヤーを作成
+	Crop Box	トリミングボックス
+	Crop To:	トリミング基準:
+	Dither:	ディザ:
+	Do Not Downsample	ダウンサンプルしない
+	Document Open Password:	文書を開くパスワード:
+	Downsampling:	ダウンサンプル:
+	Drag in the image with the Sampling Area tool to set the area.	サンプリングエリアツールで画像をドラッグしてエリアを設定します。
+	Drag to draw a path · {key} finish	ドラッグしてパスを描画 · {key} で完了
+	Each page opens as one pixel layer, as in Photoshop.	Photoshop と同様に、各ページが 1 つのピクセルレイヤーとして開きます。
+	Editable Layers	編集可能なレイヤー
+	Enable copying of text, images and other content	テキスト、画像、その他のコンテンツのコピーを有効にする
+	Enable plaintext metadata	プレーンテキストメタデータを有効にする
+	Enable text access of screen reader devices for the visually impaired	視覚障害者向けスクリーンリーダーデバイスによるテキストアクセスを有効にする
+	Enter a Document Open Password, or untick Require a password to open the document.	文書を開くパスワードを入力するか、「文書を開くのにパスワードが必要」のチェックを外してください。
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	権限パスワードを入力するか、「印刷、編集およびその他のタスクを制限するのにパスワードを使用する」のチェックを外してください。
+	Export As: {n} layers	書き出し: {n} レイヤー
+	Exported {n} files	{n} 個のファイルを書き出しました
+	Fix Blue/Yellow Fringe	青/黄フリンジの補正
+	Fix Green/Magenta Fringe	緑/マゼンタフリンジの補正
+	Fix Red/Cyan Fringe	赤/シアンフリンジの補正
+	Geometric Distortion	幾何学歪み
+	Geometry	ジオメトリ
+	Green Primary	緑の原色
+	H:	H:
+	Horizontal Perspective	水平方向の遠近
+	Image Quality:	画質:
+	Images	画像
+	Import PDF	PDF を読み込み
+	Import Styles… (.asl)	スタイルを読み込み… (.asl)
+	Indicates	インジケーター
+	Lens Model	レンズモデル
+	Lens profiles aren't available	レンズプロファイルを利用できません
+	Matte:	マット:
+	Media Box	メディアボックス
+	Metadata:	メタデータ:
+	No lens profile selected	レンズプロファイルが選択されていません
+	No styles (Window › Styles)	スタイルなし (ウィンドウ › スタイル)
+	Notices	注意事項
+	Open As:	次形式で開く:
+	Optics	光学
+	Output To	出力先
+	PDF/X files can't have passwords.	PDF/X ファイルにはパスワードを設定できません。
+	Page Options	ページオプション
+	Pages	ページ
+	Paper:	用紙:
+	Password	パスワード
+	Percent:	パーセント:
+	Permissions Password:	権限パスワード:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop および PhotoSplice はレイヤーを保持した状態で PDF を開き、他のアプリケーションではページとして表示されます。
+	Position:	位置:
+	Preserve Photoshop Editing Capabilities	Photoshop の編集機能を保持
+	Print Size:	プリントサイズ:
+	Printer Profile:	プリンタープロファイル:
+	Printer:	プリンター:
+	Printing Allowed:	印刷の許可:
+	Quality:	品質:
+	Red Primary	赤の原色
+	Remove Distortion	歪みの軽減
+	Rendering Intent:	レンダリングインテント:
+	Require a password to open the document	文書を開くのにパスワードを要求する
+	Reset all settings	すべての設定をリセット
+	Rust Crates	Rust クレート
+	Sampling Area Tool	サンプリングエリアツール
+	Search Criteria	検索条件
+	Security	セキュリティ
+	Show Sampling Area	サンプリングエリアを表示
+	Standard:	規格:
+	Straighten Tool	角度補正ツール
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	テキストは文字レイヤー、ベクターアートはシェイプレイヤー、画像はピクセルレイヤーとして開かれます。
+	The Document Open Password and the Permissions Password can't be the same.	文書を開くパスワードと権限パスワードを同じにすることはできません。
+	Third-Party Notices…	サードパーティの権利表記…
+	This PDF has no images.	この PDF には画像が含まれていません。
+	This PDF is password-protected. Enter its password to see its pages.	この PDF はパスワードで保護されています。ページを表示するにはパスワードを入力してください。
+	Trim Box	トリムボックス
+	Units:	単位:
+	Use a password to restrict printing, editing and other tasks	印刷、編集およびその他のタスクを制限するのにパスワードを使用する
+	Vertical Perspective	垂直方向の遠近
+	Vignette	周辺光量補正
+	Web Snap:	Web スナップ:
+	White Color	白
+	fits what's on the page	ページに合わせる
+	for images above	上記の画像の場合
+	per page	1ページあたり
+	{n} colors	{n} 色
+	{n} of {count} images selected	{count} 枚中 {n} 枚の画像を選択中
+	{n} of {count} pages selected	{count} ページ中 {n} ページを選択中
+	{n} quality	品質 {n}
+	{n}% dither	{n}% ディザ
+	{palette} palette	{palette} パレット

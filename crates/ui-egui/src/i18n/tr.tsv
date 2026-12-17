@@ -2196,7 +2196,7 @@
 	Pro (Light Gray)	Pro (Açık Gri)
 	Rasterize Layers	Katmanları Rasterleştir
 	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} x {h} {unit} ({ppi} ppi)
-@plural	{n} layer|{n} layers	{n} katman
+@plural	{n} layer|{n} layers	{n} katman|{n} katman
 	Show canvas dots	Kanvas noktalarını göster
 	Clip thumbnails to layer bounds	Küçük resimleri katman sınırlarına kırp
 	Clip Thumbnails to Layer Bounds	Küçük resimleri katman sınırlarına kırp
@@ -3858,20 +3858,20 @@ cameraData	Lens	Lens
 	Transform On Drop	Bırakınca Dönüştür
 	Vanishing Point is not active	Ufuk Noktası etkin değil
 	Vanishing Point: click four corners to create a plane	Ufuk Noktası: düzlem oluşturmak için dört köşeye tıklayın
-@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{n} renk örneği {file} dosyasına dışa aktarıldı
-@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{group} grubundan {n} fırça içe aktarıldı
-@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{file} dosyasından {n} renk örneği içe aktarıldı
-@plural	Played {n} step|Played {n} steps	{n} adım oynatıldı
-@plural	Saved for Web: {n} file|Saved for Web: {n} files	Web İçin Kaydedildi: {n} dosya
-@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Diskte değişen {n} bağlantılı akıllı nesne güncellendi
-@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	Bu kompozisyonun kaydettiği {n} katman silindi. Kompozisyonu güncelleyin veya uyarıyı temizleyin.
-@plural	{n} plane|{n} planes	{n} düzlem
-@plural	{n} preset|{n} presets	{n} ön ayar
-@plural	{n} sample point removed|{n} sample points removed	{n} örnek nokta kaldırıldı
-@plural	{n} slice|{n} slices	{n} dilim
-@plural	{n} step|{n} steps	{n} adım
-@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} fırça ön ayarı uyarısı daha)
-@plural	{what} with {n} warning|{what} with {n} warnings	{what}, {n} uyarı ile
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{n} renk örneği {file} dosyasına dışa aktarıldı|{n} renk örneği {file} dosyasına dışa aktarıldı
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{group} grubundan {n} fırça içe aktarıldı|{group} grubundan {n} fırça içe aktarıldı
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{file} dosyasından {n} renk örneği içe aktarıldı|{file} dosyasından {n} renk örneği içe aktarıldı
+@plural	Played {n} step|Played {n} steps	{n} adım oynatıldı|{n} adım oynatıldı
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Web İçin Kaydedildi: {n} dosya|Web İçin Kaydedildi: {n} dosya
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Diskte değişen {n} bağlantılı akıllı nesne güncellendi|Diskte değişen {n} bağlantılı akıllı nesne güncellendi
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	Bu kompozisyonun kaydettiği {n} katman silindi. Kompozisyonu güncelleyin veya uyarıyı temizleyin.|Bu kompozisyonun kaydettiği {n} katman silindi. Kompozisyonu güncelleyin veya uyarıyı temizleyin.
+@plural	{n} plane|{n} planes	{n} düzlem|{n} düzlem
+@plural	{n} preset|{n} presets	{n} ön ayar|{n} ön ayar
+@plural	{n} sample point removed|{n} sample points removed	{n} örnek nokta kaldırıldı|{n} örnek nokta kaldırıldı
+@plural	{n} slice|{n} slices	{n} dilim|{n} dilim
+@plural	{n} step|{n} steps	{n} adım|{n} adım
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} fırça ön ayarı uyarısı daha)|{warning} (+{n} fırça ön ayarı uyarısı daha)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what}, {n} uyarı ile|{what}, {n} uyarı ile
 	Response curve	Yanıt eğrisi
 	Show home recent files	Ana ekranda son dosyaları göster
 	Clear Brush Controls	Fırça Denetimlerini Temizle
@@ -3881,10 +3881,10 @@ cameraData	Lens	Lens
 	Save Actions…	Eylemleri Kaydet…
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
-@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{file} dosyasından {n} eylem yüklendi
-@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} adımın PhotoSplice’ta henüz karşılığı yok
-@plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} eylem {file} dosyasına kaydedildi
-@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Photoshop karşılığı olmayan {n} adım atlandı
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{file} dosyasından {n} eylem yüklendi|{file} dosyasından {n} eylem yüklendi
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} adımın PhotoSplice'ta henüz karşılığı yok|{n} adımın PhotoSplice'ta henüz karşılığı yok
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} eylem {file} dosyasına kaydedildi|{n} eylem {file} dosyasına kaydedildi
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Photoshop karşılığı olmayan {n} adım atlandı|Photoshop karşılığı olmayan {n} adım atlandı
 	Starting serial	Başlangıç sıra numarası
 	Insert Stop…	Durdurma Ekle…
 	Save Set…	Seti Kaydet…
@@ -3894,7 +3894,7 @@ cameraData	Lens	Lens
 	Select an action first	Önce bir eylem seçin
 	Action playback stopped	Eylem oynatma durduruldu
 	Step {step} is waiting for its dialog	{step}. adım iletişim kutusunu bekliyor
-@plural	{n} action|{n} actions	{n} eylem
+@plural	{n} action|{n} actions	{n} eylem|{n} eylem
 	Object Finder	Nesne Bulucu
 	No object found there — drag a rectangle around it	Orada nesne bulunamadı — çevresine bir dikdörtgen sürükleyin
 	Drag to pan · Scroll to zoom · Double-click to fit	Kaydırmak için sürükleyin · Yakınlaştırmak için kaydırın · Sığdırmak için çift tıklayın
@@ -3984,3 +3984,422 @@ cameraData	Lens	Lens
 	Specular Highlights	Aynasal Vurgular
 	Faster	Daha Hızlı
 	More Accurate	Daha Doğru
+	Import Brushes… (.abr or image)	Fırçaları İçe Aktar… (.abr veya görsel)
+	Import Brush from Image…	Görselden Fırça İçe Aktar…
+	Simulate Pressure	Basıncı Simüle Et
+	Stroke Path…	Yolu Konturla…
+	Background Eraser	Arka Plan Silgisi
+	Healing Brush	İyileştirme Fırçası
+	Spot Healing Brush	Nokta İyileştirme Fırçası
+	Smudge	Bulaştırma
+curves	Smooth	Yumuşat
+	Apply mask to layer before removing?	Kaldırmadan önce maske katmana uygulansın mı?
+	Delete the vector mask?	Vektör maskesi silinsin mi?
+	Make Work Path…	Çalışma Yolu Oluştur…
+	Create Vector Mask	Vektör Maskesi Oluştur
+	Make Selection…	Seçim Oluştur…
+	Fill Path…	Yolu Doldur…
+	Clipping Path…	Kırpma Yolu…
+	Free Transform Path	Yolu Serbest Dönüştür
+	Unite Shapes at Overlap	Kesişimde Şekilleri Birleştir
+	Subtract Shapes at Overlap	Kesişimde Şekilleri Çıkar
+	Copy Fill	Dolguyu Kopyala
+	Copy Complete Stroke	Tam Konturu Kopyala
+	Paste Fill	Dolguyu Yapıştır
+	Paste Complete Stroke	Tam Konturu Yapıştır
+	Dark Gray	Koyu Gri
+	Medium Gray	Orta Gri
+	Select Custom Color…	Özel Renk Seç…
+	Color Picker (Custom Canvas Color)	Renk Seçici (Özel Tuval Rengi)
+	Duplicate Channel	Kanalı Çoğalt
+	Delete Channel	Kanalı Sil
+	Rename Channel…	Kanalı Yeniden Adlandır…
+	Merge Spot Channel	Özel Renk Kanalını Birleştir
+	Convert to Alpha Channel	Alfa Kanalına Dönüştür
+	Exit Quick Mask	Hızlı Maskeden Çık
+	New Channel…	Yeni Kanal…
+	New Spot Channel…	Yeni Özel Renk Kanalı…
+	Split Channels	Kanalları Böl
+	Merge Channels…	Kanalları Birleştir…
+	Color Indicates Masked Areas	Renk Maskelenen Alanları Belirtir
+	Color Indicates Selected Areas	Renk Seçilen Alanları Belirtir
+	✓ Color Indicates Masked Areas	✓ Renk Maskelenen Alanları Belirtir
+	✓ Color Indicates Selected Areas	✓ Renk Seçilen Alanları Belirtir
+	Up	Yukarı
+	To	Hedef
+	Shallow	Sığ
+	Deep	Derin
+	Blend Interior Effects as Group	İç Efektleri Grup Olarak Harmanla
+	Blend Clipped Layers as Group	Kırpılmış Katmanları Grup Olarak Harmanla
+	Transparency Shapes Layer	Şeffaflık Katmanı Şekillendirir
+	Layer Mask Hides Effects	Katman Maskesi Efektleri Gizler
+	Vector Mask Hides Effects	Vektör Maskesi Efektleri Gizler
+	General Blending	Genel Harmanlama
+	This Layer:	Bu Katman:
+	Underlying Layer:	Alttaki Katman:
+	Nothing to paste: the clipboard holds no image	Yapıştırılacak şey yok: panoda görsel yok
+	Preferences saved	Tercihler kaydedildi
+	Invalid panel layout; restored the default dock	Geçersiz panel düzeni; varsayılan yerleştirme geri yüklendi
+	Preferences were reset: {error}	Tercihler sıfırlandı: {error}
+	Recovered {name}	{name} kurtarıldı
+	Couldn't save preferences: {error}. Retrying…	Tercihler kaydedilemedi: {error}. Yeniden deneniyor…
+	Autosave failed: {error}	Otomatik kaydetme başarısız oldu: {error}
+	Exported presets to {path}	Ön ayarlar {path} konumuna dışa aktarıldı
+	Ran script {name}	{name} betiği çalıştırıldı
+	Sent to the printer ({spooler})	Yazıcıya gönderildi ({spooler})
+	Printed to {path}	{path} konumuna yazdırıldı
+	Exported {path} ({size})	{path} dışa aktarıldı ({size})
+	Exported {path}	{path} dışa aktarıldı
+	Added swatch {name}	{name} renk örneği eklendi
+	Step {step} ({id}) failed: {error}	{step} numaralı adım ({id}) başarısız oldu: {error}
+	Could not rename the action: {error}	Eylem yeniden adlandırılamadı: {error}
+	Action playback failed: {error}	Eylem oynatılamadı: {error}
+	Clone source set at {x}, {y}	Klon kaynağı {x}, {y} konumunda ayarlandı
+	Color management: {error}	Renk yönetimi: {error}
+	Opened {url}	{url} açıldı
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	"{name}" özel şekli yok: seçenekler çubuğundan veya Pencere › Shapes menüsünden bir tane seçin
+	Saved a copy as {path}	{path} olarak bir kopya kaydedildi
+	Exported contents to {path}	İçerik {path} konumuna dışa aktarıldı
+	{label} is not available: {reason}	{label} kullanılamıyor: {reason}
+	Saved {path}; image assets: {n} in {dir}	{path} kaydedildi; görsel varlıkları: {dir} içinde {n} adet
+	{message} (notes: {n}; {warning})	{message} (notlar: {n}; {warning})
+	Preferences can't be saved	Tercihler kaydedilemiyor
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice yeniden denemeye devam ediyor; bir kaydetme başarılı olana kadar, kapatıldığında tercih değişiklikleri kaybolur.
+	GPU retry scheduled	GPU yeniden denemesi planlandı
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Çalışmanızı kaydedin ve GPU hızlandırmasını yeniden denemek için PhotoSplice'ı yeniden başlatın. Bu oturum için CPU ile işleme etkin kalır.
+	GPU device was lost; using the CPU renderer.	GPU aygıtı kayboldu; CPU işleyicisi kullanılıyor.
+	GPU error; using the CPU renderer.	GPU hatası; CPU işleyicisi kullanılıyor.
+	Couldn't open {name}: {error}	{name} açılamadı: {error}
+	Toggle the Brush Settings panel	Fırça Ayarları panelini aç/kapat
+	New Brush Preset	Yeni Fırça Ön Ayarı
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Bağlantıyı Kaldır
+	Link	Bağla
+	layer mask	katman maskesi
+	vector mask	vektör maskesi
+	Commit transform	Dönüştürmeyi Onayla
+	Cancel transform	Dönüştürmeyi İptal Et
+	Scroll menu up	Menüyü yukarı kaydır
+	Scroll menu down	Menüyü aşağı kaydır
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Devam etmeden önce bu metin katmanının rasterleştirilmesi gerekiyor. Metin artık düzenlenemez olacak. Metin rasterleştirilsin mi?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Devam etmeden önce bu şekil katmanının rasterleştirilmesi gerekiyor. Artık bir şekil olarak düzenlenemez olacak. Şekil rasterleştirilsin mi?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Devam etmeden önce bu Akıllı Nesne'nin rasterleştirilmesi gerekiyor. İçeriği artık düzenlenemez olacak. Akıllı Nesne rasterleştirilsin mi?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Devam etmeden önce bu dolgu katmanının rasterleştirilmesi gerekiyor. Dolgu içeriği artık düzenlenemez olacak. Katman rasterleştirilsin mi?
+	This layer must be rasterized before proceeding.	Devam etmeden önce bu katmanın rasterleştirilmesi gerekiyor.
+	Color Picker (Background Color)	Renk Seçici (Arka Plan Rengi)
+	Color Picker (Foreground Color)	Renk Seçici (Ön Plan Rengi)
+	Adwaita (Light)	Adwaita (Açık)
+	Adwaita (Dark)	Adwaita (Koyu)
+	Breeze Light	Breeze Açık
+	Breeze Dark	Breeze Koyu
+	Solarized Dark	Solarized Koyu
+	Open Recent is unavailable on the web	Son Kullanılanları Aç web üzerinde kullanılamıyor
+	Graphics adapter: {adapter}	Grafik bağdaştırıcısı: {adapter}
+	Backend: {backend} ({type})	Arka uç: {backend} ({type})
+	Driver: {driver}	Sürücü: {driver}
+	GPU backend preference: {backend}	GPU arka uç tercihi: {backend}
+	Selected at launch: {backend}	Başlangıçta seçilen: {backend}
+	Image compositor: {processor}	Görsel kompozitörü: {processor}
+	Fallback: {reason}	Yedek: {reason}
+	This session: {reason}	Bu oturum: {reason}
+	Window renderer: {renderer}	Pencere işleyicisi: {renderer}
+	Software adapter	Yazılım bağdaştırıcısı
+	Graphics adapter	Grafik bağdaştırıcısı
+	unknown	bilinmiyor
+	unknown type	bilinmeyen tür
+	auto	otomatik
+	Platform: {os} {arch}	Platform: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	önceki okuma korundu; son yeniden okuma başarısız oldu: {reason}
+	Monitor profile: {profile}	Monitör profili: {profile}
+	Display profiles: {reason}	Ekran profilleri: {reason}
+	Monitor profile in use on {display}: {profile}	{display} üzerinde kullanımda olan monitör profili: {profile}
+	Monitor profile in use: {profile}	Kullanımda olan monitör profili: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Tuval sRGB olarak gösteriliyor. Düzenle › Renk Ayarları menüsünden bir monitör profili seçin.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	{display} üzerindeki tuval sRGB olarak gösteriliyor. Düzenle › Renk Ayarları menüsünden bir monitör profili seçin.
+	Display profile not used	Ekran profili kullanılmıyor
+	Monitor profile on {display} (main window): {profile}	{display} üzerindeki monitör profili (ana pencere): {profile}
+	Monitor profile on {display}: {profile}	{display} üzerindeki monitör profili: {profile}
+	manual	manuel
+	fallback	yedek
+	Importing {what} from {file}…	{file} dosyasından {what} içe aktarılıyor…
+	brushes	fırçalar
+	gradients	degrade tonlar
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{file} dosyasından {n} fırça içe aktarıldı|{file} dosyasından {n} fırça içe aktarıldı
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{file} dosyasından {n} degrade içe aktarıldı|{file} dosyasından {n} degrade içe aktarıldı
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{file} dosyasından {n} desen içe aktarıldı|{file} dosyasından {n} desen içe aktarıldı
+	Data Set: {name}  ({index}/{total})	Veri Kümesi: {name}  ({index}/{total})
+	(none)	(hiçbiri)
+navigator	Zoom	Yakınlaştır
+	Apply {option}: {state}	{option} uygulandı: {state}
+	on	açık
+	off	kapalı
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Bu ayar ({key}) içe aktarıldığı gibi tutulur ve henüz düzenlenemez.
+	Join the ArtCraft Discord ({url})	ArtCraft Discord sunucusuna katılın ({url})
+	{index} of {total}	{total} içinden {index}
+	{shortcut} assigned.	{shortcut} atandı.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} kısayolu zaten {commands} tarafından kullanılıyor ve Tamam'a tıkladığınızda bundan kaldırılacak.
+	Adobe-rgb-compat	Adobe RGB (uyumlu)
+	Arc Lower	Alt Kavis
+	Arc Upper	Üst Kavis
+	Arrows	Oklar
+	Ask On Mismatch	Uyuşmazlıkta Sor
+	Ask On Missing	Eksik Olduğunda Sor
+	Ask On Paste	Yapıştırırken Sor
+	Based On	Dayanak
+	Basic Latin	Temel Latince
+	Bend	Bük
+	Blend Text Gamma	Metin Gamını Harmanla
+	Bloat	Şişir
+	Bpc	Siyah Nokta Telafisi
+	Coated-cmyk	Kuşeli CMYK
+	Convert	Dönüştür
+	Currency	Para Birimi
+	Cyrillic	Kiril
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Kırpma kutusu sürükleyin · taşımak için içine sürükleyin · kenarlar yeniden boyutlandırır ({ratio} oran, {centre} merkez) · Boşluk çubuğu çizerken taşır · {commit} onaylar · Esc iptal eder
+	Forward Warp	İleri Çarpıt
+	Freeze Lasso	Dondurma Kementi
+	Freeze Mask	Maskeyi Dondur
+	Gray-gamma-2.2	Gri Gama 2.2
+	Greek	Yunanca
+	Horizontal Distortion	Yatay Bozulma
+	Intent	İçerik Dönüştürme Algoritması
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Karakter Aralığı: Metrik, Optik veya 1/1000 em cinsinden bir değer (İmleçteyken Alt+←/→)
+	Latin 1	Latin 1
+	Latin Extended-A	Genişletilmiş Latin A
+	Latin Extended-B	Genişletilmiş Latin B
+	Linear-srgb	Doğrusal sRGB
+	Mask Channel	Maske Kanalı
+	Mask None	Maske Yok
+	Math Symbols	Matematik Sembolleri
+	Monitor Profile	Monitör Profili
+	Numbers	Rakamlar
+	Policy Cmyk	CMYK İlkesi
+	Policy Gray	Gri İlkesi
+	Policy Rgb	RGB İlkesi
+	Prophoto-compat	ProPhoto RGB (uyumlu)
+	Pucker	Büz
+	Push Left	Sola İtiştir
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Tümünü Yeniden Oluştur
+	Save Path	Yolu Kaydet
+	Sgray	sGray
+	Source Channel	Kaynak Kanalı
+	Source Invert	Kaynak Ters Çevirme
+	Source1 Channel	Kaynak 1 Kanalı
+	Source1 Invert	Kaynak 1 Ters Çevirme
+	Source2 Channel	Kaynak 2 Kanalı
+	Source2 Invert	Kaynak 2 Ters Çevirme
+	Temporary	Geçici
+	Thaw Mask	Maskeyi Çöz
+	Twirl Clockwise	Saat Yönünde Döndür
+	Twirl Counterclockwise	Saat Yönünün Tersine Döndür
+	Vertical Distortion	Dikey Bozulma
+	Working Cmyk	Çalışma CMYK'sı
+	Working Gray	Çalışma Grisi
+	Working Rgb	Çalışma RGB'si
+	blue	mavi
+	gray	gri
+	green	yeşil
+	none	yok
+	orange	turuncu
+	red	kırmızı
+	violet	mor
+	yellow	sarı
+	Export As: {name}	Farklı Dışa Aktar: {name}
+	Color Sampler Tool	Renk Örnekleyicisi Aracı
+	Proof Setup…	Prova Kurulumu…
+	Toggle Layer Mask Overlay	Katman Maskesi Kaplamasını Aç/Kapat
+	Increase Type Size	Metin Boyutunu Büyüt
+	Decrease Type Size	Metin Boyutunu Küçült
+	Increase Type Size by 10	Metin Boyutunu 10 Artır
+	Decrease Type Size by 10	Metin Boyutunu 10 Azalt
+	Target Composite Channel	Hedef Bileşik Kanal
+	Target Channel 3	Hedef Kanal 3
+	Target Channel 4	Hedef Kanal 4
+	Target Channel 5	Hedef Kanal 5
+	Target Channel 6	Hedef Kanal 6
+	Target Channel 7	Hedef Kanal 7
+	Target Channel 8	Hedef Kanal 8
+	Target Channel 9	Hedef Kanal 9
+	Fill with Foreground Color	Ön Plan Rengiyle Doldur
+	Fill with Background Color	Arka Plan Rengiyle Doldur
+	Fill with Foreground Color, Preserve Transparency	Ön Plan Rengiyle Doldur, Saydamlığı Koru
+	Fill with Background Color, Preserve Transparency	Arka Plan Rengiyle Doldur, Saydamlığı Koru
+	Decrease Brush Size	Fırça Boyutunu Küçült
+	Increase Brush Size	Fırça Boyutunu Büyüt
+	Decrease Brush Hardness	Fırça Sertliğini Azalt
+	Increase Brush Hardness	Fırça Sertliğini Artır
+	Space	Boşluk
+	Hand Tool (hold)	El Aracı (basılı tutun)
+	Zoom In (hold, drag to scrub)	Yakınlaştır (basılı tutun, kaydırmak için sürükleyin)
+	Zoom Out (hold)	Uzaklaştır (basılı tutun)
+	Erase with Brush or Pencil (hold)	Fırça veya Kalemle Sil (basılı tutun)
+	Author Title	Yazar Unvanı
+	Copyright Url	Telif Hakkı URLsi
+	Title	Başlık
+	Working-cmyk	Çalışma CMYK
+	Simulate Paper	Kağıdı Simüle Et
+	Warming Filter (85)	Isıtma Filtresi (85)
+	Cw	Saat Yönünde
+	Ccw	Saat Yönünün Tersine
+	Nearest	En Yakın Komşu
+	R G B	R G B
+	W:	G:
+	A:	A:
+	Pattern Fill…	Desen Dolgusu…
+	Any	Herhangi Biri
+	Cmyk	CMYK
+	Dont Enlarge	Büyütme
+	Change Find	Değiştir ve Bul
+	Case Sensitive	Büyük/Küçük Harf Duyarlı
+	Whole Word	Tam Sözcük
+	Forward	İleri
+	Checkerboard	Damalı Zemin
+	The document does not have an embedded colour profile. Working space: {working}.	Belgede gömülü bir renk profili yok. Çalışma alanı: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Belgede çalışma alanıyla eşleşmeyen gömülü bir renk profili var.\\nGömülü: {embedded}\\nÇalışma Alanı: {working}
+cameraRaw	Balance	Denge
+cameraRaw	Clarity	Netlik
+cameraRaw	Color Mixer	Renk Karıştırıcı
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Eğri
+cameraRaw	Dehaze	Buğuyu Gider
+cameraRaw	Detail	Ayrıntı
+cameraRaw	Effects	Efektler
+cameraRaw	Exposure	Pozlama
+cameraRaw	Feather	Yumuşatma
+cameraRaw	Highlights	Vurgular
+cameraRaw	Midpoint	Orta Nokta
+cameraRaw	Midtones	Orta Tonlar
+cameraRaw	Radius	Yarıçap
+cameraRaw	Roundness	Yuvarlaklık
+cameraRaw	Saturation	Doygunluk
+cameraRaw	Shadows	Gölgeler
+cameraRaw	Size	Boyut
+cameraRaw	Texture	Doku
+colorRange	Invert	Ters Çevir
+document	Orientation	Yönlendirme
+layerLabel	Magenta	Macenta
+layerLabel	Red	Kırmızı
+layers	Fill	Dolgu
+layers	Fill:	Dolgu:
+shape	Appearance	Görünüm
+	2-Up	2li Görünüm
+	4-Up	4lü Görünüm
+	Add another	Başka ekle
+	Alt-drag a point to split it.	Bir noktayı bölmek için Alt tuşuna basarak sürükleyin.
+	Art Box	Sanat Sınırı
+	Auto Correction	Otomatik Düzeltme
+	Auto Scale Image	Görüntüyü Otomatik Ölçeklendir
+	Bicubic Downsampling To	İki Kübille Aşağı Örnekle
+	Bit Depth:	Bit Derinliği:
+	Black Color	Siyah Renk
+	Bleed Box	Taşma Sınırı
+	Blue Primary	Mavi Ana Renk
+	Bounding Box	Sınırlayıcı Kutu
+	Calibration	Kalibrasyon
+	Changes Allowed:	İzin Verilen Değişiklikler:
+	Chromatic Aberration	Renk Sapması
+	Click a point to delete it	Silmek için bir noktaya tıklayın
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Nokta tıklayın: köşe · Noktadan sürükleyin: kavisli · Tutamacı sürükleyin: yalnız taşı
+	Click a segment to add a point · Drag to move it	Nokta eklemek için bir segmente tıklayın · Taşımak için sürükleyin
+	Click to add a point, drag it off the graph or right-click to remove it	Nokta eklemek için tıklayın, grafikten dışarı sürükleyin veya kaldırmak için sağ tıklayın
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Tıkla: köşe · Sürükle: kavisli ({alt}: köşe) · İlk noktaya tıkla: kapat · {key} bitir
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Tıkla: kavisli nokta · {alt} tıklama: köşe · Noktayı taşımak için sürükleyin · İlk noktaya tıkla: kapat · {key} bitir
+	Color Handling:	Renk Yönetimi:
+	Colors:	Renkler:
+	Compatibility:	Uyumluluk:
+	Compression:	Sıkıştırma:
+	Computing…	Hesaplanıyor…
+	Copies:	Kopya Sayısı:
+	Create PDF Layers from Top-Level Layers	Üst Düzey Katmanlardan PDF Katmanları Oluştur
+	Crop Box	Kırpma Sınırı
+	Crop To:	Şuna Kırp:
+	Dither:	Titreşim:
+	Do Not Downsample	Örnek Azaltma
+	Document Open Password:	Belge Açma Parolası:
+	Downsampling:	Örnek Azaltma:
+	Drag in the image with the Sampling Area tool to set the area.	Alanı ayarlamak için Örnekleme Alanı aracıyla görüntüde sürükleyin.
+	Drag to draw a path · {key} finish	Yol çizmek için sürükleyin · {key} bitir
+	Each page opens as one pixel layer, as in Photoshop.	Photoshopta olduğu gibi her sayfa tek bir piksel katmanı olarak açılır.
+	Editable Layers	Düzenlenebilir Katmanlar
+	Enable copying of text, images and other content	Metin, görüntü ve diğer içeriklerin kopyalanmasına izin ver
+	Enable plaintext metadata	Düz metin üst verilerini etkinleştir
+	Enable text access of screen reader devices for the visually impaired	Görme engelliler için ekran okuyucu cihazların metin erişimini etkinleştir
+	Enter a Document Open Password, or untick Require a password to open the document.	Bir Belge Açma Parolası girin veya Belgeyi açmak için parola gerekir seçeneğinin işaretini kaldırın.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Bir İzinler Parolası girin veya Yazdırma, düzenleme ve diğer görevleri kısıtlamak için parola kullan seçeneğinin işaretini kaldırın.
+	Export As: {n} layers	Dışa Aktar: {n} katman
+	Exported {n} files	{n} dosya dışa aktarıldı
+	Fix Blue/Yellow Fringe	Mavi/Sarı Saçaklanmayı Düzelt
+	Fix Green/Magenta Fringe	Yeşil/Macenta Saçaklanmayı Düzelt
+	Fix Red/Cyan Fringe	Kırmızı/Camgöbeği Saçaklanmayı Düzelt
+	Geometric Distortion	Geometrik Bozulma
+	Geometry	Geometri
+	Green Primary	Yeşil Ana Renk
+	H:	Y:
+	Horizontal Perspective	Yatay Perspektif
+	Image Quality:	Görüntü Kalitesi:
+	Images	Görüntüler
+	Import PDF	PDF İçe Aktar
+	Import Styles… (.asl)	Stilleri İçe Aktar… (.asl)
+	Indicates	Gösterir
+	Lens Model	Lens Modeli
+	Lens profiles aren't available	Lens profilleri mevcut değil
+	Matte:	Mat:
+	Media Box	Ortam Sınırı
+	Metadata:	Üst Veriler:
+	No lens profile selected	Lens profili seçilmedi
+	No styles (Window › Styles)	Stil yok (Pencere › Stiller)
+	Notices	Bildirimler
+	Open As:	Farklı Aç:
+	Optics	Optik
+	Output To	Şuraya Çıktı Ver
+	PDF/X files can't have passwords.	PDF/X dosyaları parolaya sahip olamaz.
+	Page Options	Sayfa Seçenekleri
+	Pages	Sayfalar
+	Paper:	Kağıt:
+	Password	Parola
+	Percent:	Yüzde:
+	Permissions Password:	İzinler Parolası:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop ve PhotoSplice PDFyi katmanlarıyla birlikte yeniden açar. Diğer uygulamalar sayfasını gösterir.
+	Position:	Konum:
+	Preserve Photoshop Editing Capabilities	Photoshop Düzenleme Yeteneklerini Koru
+	Print Size:	Baskı Boyutu:
+	Printer Profile:	Yazıcı Profili:
+	Printer:	Yazıcı:
+	Printing Allowed:	İzin Verilen Yazdırma:
+	Quality:	Kalite:
+	Red Primary	Kırmızı Ana Renk
+	Remove Distortion	Bozulmayı Kaldır
+	Rendering Intent:	İşleme Amacı:
+	Require a password to open the document	Belgeyi açmak için parola gereksin
+	Reset all settings	Tüm ayarları sıfırla
+	Rust Crates	Rust Paketleri
+	Sampling Area Tool	Örnekleme Alanı Aracı
+	Search Criteria	Arama Kriterleri
+	Security	Güvenlik
+	Show Sampling Area	Örnekleme Alanını Göster
+	Standard:	Standart:
+	Straighten Tool	Düzeltme Aracı
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Metin tür katmanları olarak, vektör sanat şekil katmanları olarak, görüntüler piksel katmanları olarak açılır.
+	The Document Open Password and the Permissions Password can't be the same.	Belge Açma Parolası ile İzinler Parolası aynı olamaz.
+	Third-Party Notices…	Üçüncü Taraf Bildirimleri…
+	This PDF has no images.	Bu PDFte görüntü yok.
+	This PDF is password-protected. Enter its password to see its pages.	Bu PDF parola korumalıdır. Sayfalarını görmek için parolasını girin.
+	Trim Box	Kırpma Sınırı
+	Units:	Birimler:
+	Use a password to restrict printing, editing and other tasks	Yazdırmayı, düzenlemeyi ve diğer görevleri kısıtlamak için bir parola kullan
+	Vertical Perspective	Dikey Perspektif
+	Vignette	Vinyet
+	Web Snap:	Web Uyumlu Yap:
+	White Color	Beyaz Renk
+	fits what's on the page	sayfadakine uyar
+	for images above	yukarıdaki görüntüler için
+	per page	sayfa başına
+	{n} colors	{n} renk
+	{n} of {count} images selected	{count} görüntüden {n} tanesi seçildi
+	{n} of {count} pages selected	{count} sayfadan {n} tanesi seçildi
+	{n} quality	{n} kalite
+	{n}% dither	%{n} titreşim
+	{palette} palette	{palette} paleti

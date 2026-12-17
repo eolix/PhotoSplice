@@ -73,7 +73,7 @@
 	Browse…	དྲ་བཤེར་བྱེད་པ།…
 	Reveal in Finder	འཚོལ་ཞིབ་ནང་གསལ་སྟོན་བྱས།
 	File Info…	ཡིག་ཆའི་གནས་ཚུལ…
-	Print…	Print…
+	Print…	པར་འདེབས…
 	Print One Copy	འདྲ་བཤུས་གཅིག་དཔར་བསྐྲུན།
 	Exit	ཕྱིར་ཐོན།
 	Undo	ཕྱིར་འཐེན་བྱེད་པ།
@@ -163,7 +163,7 @@
 	Settings…	སྒྲིག་སྟངས།…
 	Mode	རྣམ་པ།
 	Bitmap	བིཊ་མེཔ།
-	Grayscale	Grayscale
+	Grayscale	ཚོས་མདོག་སྐྱ་བོ།
 	Duotone	སྒྲ་གཉིས།
 	Indexed Color	ཟུར་ཐོའི་ཚོས་གཞི།
 	RGB Color	RGB ཚོས་གཞི།
@@ -689,7 +689,7 @@
 	Split Warp Horizontally	འཕྲེད་ལ་གྱེས་པ།
 	Split Warp Vertically	ལངས་པའི་སྒོ་ནས་གུག་གུག
 	Statistics…	རྩིས་དཔྱད།…
-@plural	{n} item|{n} items	{n} རྣམ་གྲངས།|{n} རྣམ་གྲངས།
+@plural	{n} item|{n} items	{n} རྣམ་གྲངས།
 	Auto	རང་འགུལ་ཅན།
 	(print to the printer)	(པར་འཕྲུལ་ལ་པར་ཤོག)
 	+ Add variable	+ འགྱུར་ཅན་ཁ་སྣོན་བྱེད།
@@ -1216,7 +1216,7 @@
 	Preview	སྔོན་ལྟ།
 	Previous frame	སྔོན་གྱི་སྒྲོམ་གཞི།
 	Previous note	སྔོན་གྱི་མཆན་འགྲེལ།
-	Print	Print
+	Print	པར་འདེབས།
 	Printer	པར་འཕྲུལ།
 	Printer Manages Colors	པར་འཕྲུལ་གྱིས་ཚོན་མདོག་དོ་དམ།
 	Printer Setup	པར་འཕྲུལ་སྒྲིག་བཀོད།
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	ཡིག་ཆ་སྟོང་པའི་སྔོན་སྒྲིག་({n})
 	Constraints ({n})	ཚད་བཀག་({n})
 	Align {what}	ཕྲེང་སྒྲིག་ {what}
-@plural	{n} Layer|{n} Layers	{n} བང་རིམ་1།|{n} བང་རིམ་གཉིས།
-@plural	Group · {n} layer|Group · {n} layers	{n} སྡེ་ཚན། · བང་རིམ་གཅིག|{n} སྡེ་ཚན། · བང་རིམ་གཉིས།
+@plural	{n} Layer|{n} Layers	{n} བང་རིམ།
+@plural	Group · {n} layer|Group · {n} layers	སྡེ་ཚན། · {n} བང་རིམ།
 	Additional plugins folder	ཁ་སྣོན་པ་ལག་ཨིན་གྱི་སྣོད་ཐོ།
 	Adobe	ཨེ་ཌོབ།
 	Adobe rgb	ཨེ་ཌོབ་rgb
@@ -1803,7 +1803,7 @@
 	Smart guide color	ལམ་སྟོན་ཚོན་མདོག་རིག་པ།
 	Smart quotes	ཚིག་བཅད་རིག་པ་ཅན།
 	Snap vector tools and transforms to pixel grid	བརྡ་རྟགས་ལག་ཆ་འཛིན་ནས་པིག་སེལ་དྲ་མིག་ལ་སྒྱུར་བ།
-	Srgb	Srgb
+	Srgb	sRGB
 	Standard	ཚད་ལྡན་ཅན།
 	Studio	གློག་བརྙན་ཁང་།
 	Studio light	གློག་བརྙན་ཁང་གི་གློག་སྒྲོན།
@@ -1824,7 +1824,7 @@
 	Use legacy free transform	ཤུལ་བཞག་རིན་མེད་སྒྱུར་བཅོས་བེད་སྤྱོད་བྱེད་པ།
 	Use shift key for tool switch	ལག་ཆ་བརྗེ་སྒྱུར་ཆེད་དུ་བརྗེ་སྒྱུར་ལྡེ་མིག་བེད་སྤྱོད་བྱེད།
 	Vary round brush hardness on hud	ཧུད་སྟེང་གི་སྤུ་སྨྱུག་སྒོར་པོའི་མཁྲེགས་ཚད་མི་འདྲ་བ།
-	Webp	Webp
+	Webp	WebP
 	World ready	འཛམ་གླིང་གྲ་སྒྲིག།
 	Zoom clicked point to center	ཟུམ་གྱིས་དཀྱིལ་ལ་སྣུན།
 	Zoom resizes windows	Zoom ཡིས་སྒེའུ་ཁུང་ཆེ་ཆུང་བསྒྱུར།
@@ -1843,7 +1843,7 @@
 	Exclusion	ཟུར་འདོན་ཅན།
 	Divide	ཆ་བགོས་ཅན།
 	Luminosity	འོད་ཀྱི་ཁྱབ་ཤུགས།
-@plural	{n} sample|{n} samples	{n} དཔེ་ཚད།|{n} དཔེ་ཚད།2
+@plural	{n} sample|{n} samples	{n} དཔེ་ཚད།
 	{added}, {removed} subtracted	{added}, {removed} ཕབ་ཡོད།
 	Adjustment Preview	སྙོམ་སྒྲིག་སྔོན་ལྟ།
 	Airbrush: keeps depositing paint while the pointer rests.	མཁའ་དབྱིངས་རི་མོ། མཚོན་རྟགས་དེ་ངལ་གསོ་བྱེད་པའི་སྐབས་སུ་ཚོན་བཏང་བཞིན་ཡོད།
@@ -2064,3 +2064,2335 @@
 	Faster	དེ་བས་མགྱོགས།
 	More Accurate	དེ་བས་ཏག་ཏག
 	Reset	སླར་སྒྲིག
+	Channel Color	འཕྲེད་མདོག་ཚོས་གཞི།
+	Color Indicates:	ཚོས་གཞིས་མཚོན་པ།:
+	Solidity:	སྲ་ཚད།:
+	Ink Characteristics	སྣག་ཚོའི་ཁྱད་ཆོས།
+	Paper Width	ཤོག་བུའི་རྒྱ་ཁྱོན།
+	Paper Height	ཤོག་བུའི་མོ་ཚད།
+	Columns	ཀེར་ཕྲེང།
+	Rows	འཕྲེད་ཕྲེང།
+	Number	གྲངས་ཀ
+	Margin	དཔག་མཐའ།
+	Top:	གོང་མ།:
+	Left:	གཡོན་པ།:
+	Bottom:	འོག་མ།:
+	Right:	གཡས་པ།:
+	Target:	དམིགས་འབེན།:
+	Selected Artboards	བདམས་ཟིན་པའི་སྒྱུ་རྩལ་པང་ལེ།
+	Center Columns	ཀེར་ཕྲེང་དབུས་སུ་སྒྲིག་པ།
+	Clear Existing Guides	ཡོད་པའི་ཁྲིད་ཚད་གཙང་སེལ་བྱེད་པ།
+	Invalid guide layout	འཛོལ་བའི་ཁྲིད་ཚད་བཀོད་པ།
+	Leave empty for automatic size	རང་འགུལ་ཆེ་ཆུང་བཟོ་བར་སྟོང་པར་ཞོག
+	5 Columns, 3 Rows	ཀེར་ཕྲེང་ 5། འཕྲེད་ཕྲེང་ 3།
+	8 Columns	ཀེར་ཕྲེང་ 8།
+	12 Columns	ཀེར་ཕྲེང་ 12།
+	Selected	བདམས་ཟིན་པ།
+	Scope	ཁྱབ་ཁོངས།
+	Top Left	གཡོན་གོང་མ།
+	Top Right	གཡས་གོང་མ།
+	Bottom Left	གཡོན་འོག་མ།
+	Bottom Right	གཡས་འོག་མ།
+	Open EXR Parts…	EXR དུས་ཚན་འབྱེད་པ…
+	Add beauty precomp from the AOVs	AOVs ནས་མཛེས་བཟོའི་སྔོན་བཟོ་སྣོན་པ།
+	Remove from Recent	ཉེ་ཆར་གྱི་ནས་སྤོ་བཤུད་གཏོང་བ།
+	Remove {name} from Recent	{name} ཉེ་ཆར་གྱི་ནས་སྤོ་བཤུད་གཏོང་བ།
+	Minimize	ཆུང་དུ་གཏོང་བ།
+	Maximize	ཆེ་ཤོས་སུ་གཏོང་བ།
+	Restore	སོར་ཆུད།
+	{name} can't keep everything in this document	{name} ཡིག་ཆ་འདིའི་ནང་ཚང་མ་ཉར་ཚགས་བྱེད་མི་ཐུབ།
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Photoshop (PSD) ལྟ་བུ་ཚང་མ་ཉར་ཐུབ་པའི་རྣམ་གཞག་ཅིག་འདེམས་པའམ་ཡང་ན་ཕྱི་བཤུས་ཤིག་ཉར་ཚགས་གྱིས།
+	Source Files	ཁུངས་ཡིག་ཆ།
+	Use:	སྤྱོད་པ།:
+	Files	ཡིག་ཆ།
+	Add Open Files	ཁ་ཕྱེ་ཡོད་པའི་ཡིག་ཆ་སྣོན་པ།
+	Sort By Name	མིང་ལྟར་གོ་རིམ་སྒྲིག་པ།
+	Attempt to Automatically Align Source Images	ཁུངས་པར་རིས་རང་འགུལ་གྱིས་གཤིབ་འགྲིག་བྱེད་པར་རྩོལ་བ།
+	Create Smart Object after Loading Layers	བང་རིམ་ཁ་ཕྱེ་རྗེས་རིག་ནུས་དངོས་པོ་བཟོ་བ།
+	Show in Explorer	Explorer ནང་སྟོན་པ།
+	Show in Folder	སྣོད་འཛིན་ནང་སྟོན་པ།
+	Add to Dictionary	ཚིག་མཛོད་དུ་སྣོན་པ།
+	No Spelling Suggestions	ཡིག་ནོར་བཅོས་འདོན་སྤྲོད་མེད་པ།
+	Delete and Fill Selection	སུབ་ནས་འདེམས་ཁ་ཁེངས་པར་བྱེད་པ།
+	Transform Again on a Copy	ཕྱི་བཤུས་ཤིག་གི་ཐོག་བསྐྱར་དུ་བཟོ་བཅོས་རྒྱག་པ།
+	Set horizontal skew	འཕྲེད་ཀྱི་གཡོ་ཟུར་སྒྲིག་པ།
+	Set vertical skew	ཀེར་གྱི་གཡོ་ཟུར་སྒྲིག་པ།
+	Background from Layer	བང་རིམ་ནས་རྒྱབ་ལྗོངས་བཟོ་བ།
+	Background From Layer	བང་རིམ་ནས་རྒྱབ་ལྗོངས་བཟོ་བ།
+	Use Global Light	སྤྱི་ཁྱབ་ཀྱི་འོད་སྤྱོད་པ།
+	Choose Stack Mode:	བརྩེགས་ཚུལ་འདེམས་པ།:
+	Merge Group	སྡེ་ཚན་ཟླེག་པ།
+	Select Layer Above	གོང་གི་བང་རིམ་འདེམས་པ།
+	Select Layer Below	འོག་གི་བང་རིམ་འདེམས་པ།
+	Select Top Layer	གོང་ཤོས་ཀྱི་བང་རིམ་འདེམས་པ།
+	Select Bottom Layer	འོག་ཤོས་ཀྱི་བང་རིམ་འདེམས་པ།
+	Add Layer Above to Selection	གོང་གི་བང་རིམ་འདེམས་ཁར་སྣོན་པ།
+	Add Layer Below to Selection	འོག་གི་བང་རིམ་འདེམས་ཁར་སྣོན་པ།
+	Smart Radius	རིག་ནུས་མཐའ་ཁྱོད།
+	Shift Edge	མཐའ་མཚམས་སྤོ་བ།
+	Decontaminate	དག་སེལ།
+	Output	ཕྱིར་འདྲེན།
+	Refine Edge	མཐའ་མཚམས་ལེགས་བཅོས།
+	No pin selected	གཟེར་གང་ཡང་མ་བདམས་པ།
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	པར་རིས་ལ་ནེན་ནས་གཟེར་ཞིག་སྣོན་པ།; གཟེར་ཞིག་འདྲུད་དེ་སྤོ་བའམ་ཡང་ན་དེའི་དབྱིབས་ཀྱིས་མོག་མོག་བཟོ་བ། Delete ཡིས་བདམས་ཟིན་པའི་གཟེར་སེལ་བ།
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	མཐའ་སྒྲོམ་གྱི་དྲུག་དབྱིབས་འདྲུད་དེ་ཆེ་ཆུང་དང་ཁ་ཕྱོགས་སྒྱུར་བ། གྲུ་བཞིས་ཟུར་བཟོ་བ།
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	གཟེར་འདྲུད་དེ་ཐག་ཁུལ་སྤོ་བ།
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	མཐའ་སྒྲོམ་གྱི་དྲུག་དབྱིབས་འདྲུད་དེ་ཆེ་ཆུང་དང་ཁ་ཕྱོགས་སྒྱུར་བ།
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	ལག་ཆ་སོར་ཆུད།
+	Reset All Tools	ལག་ཆ་ཡོངས་རྫོགས་སོར་ཆུད།
+	Reset all tools to their default settings?	ལག་ཆ་ཡོངས་རྫོགས་སྔོན་སྒྲིག་ཁག་ལ་སོར་ཆུད་གཏོང་གམ?
+	Pro Light Gray Theme	Pro སྐྱ་མདོག་དཀར་པོའི་བརྗོད་གཞི།
+	Pro Light Theme	Pro དཀར་པོའི་བརྗོད་གཞི།
+	Adwaita Light Theme	Adwaita དཀར་པོའི་བརྗོད་གཞི།
+	Adwaita Dark Theme	Adwaita ནག་པོའི་བརྗོད་གཞི།
+	Solarized dark	Solarized ནག་པོ།
+	Solarized Dark Theme	Solarized ནག་པོའི་བརྗོད་གཞི།
+	Breeze dark	Breeze ནག་པོ།
+	Breeze Dark Theme	Breeze ནག་པོའི་བརྗོད་གཞི།
+	Breeze light	Breeze དཀར་པོ།
+	Breeze Light Theme	Breeze དཀར་པོའི་བརྗོད་གཞི།
+	Soft dark	འཇམ་པོའི་ནག་པོ།
+	Soft light	འཇམ་པོའི་དཀར་པོ།
+	Soft Dark Theme	འཇམ་པོའི་ནག་པོའི་བརྗོད་གཞི།
+	Soft Light Theme	འཇམ་པོའི་དཀར་པོའི་བརྗོད་གཞི།
+	PhotoSplice Website	PhotoSplice དྲ་ཚིགས།
+	PhotoSplice on GitHub	GitHub སྟེང་གི་ PhotoSplice།
+	ArtCraft Website	ArtCraft དྲ་ཚིགས།
+	Join the ArtCraft Discord…	ArtCraft Discord དུ་ཞུགས་པ…
+	Refine Strokes	པར་རིས་ཀྱི་ཚོན་རིས་ལེགས་བཅོས།
+	All shortcuts reset to PhotoSplice defaults.	མགྱོགས་ཐབས་ཡོངས་རྫོགས་ PhotoSplice སྔོན་སྒྲིག་ཏུ་སོར་ཆུད་སོང་།
+	Add Mask to Selection	འདེམས་ཁར་གདོང་ཁེབས་སྣོན་པ།
+	Subtract Mask from Selection	འདེམས་ཁ་ནས་གདོང་ཁེབས་ཕྱིར་འཐེན་པ།
+	Intersect Mask with Selection	འདེམས་ཁ་དང་གདོང་ཁེབས་བསྣོལ་མཚམས་བཟོ་བ།
+	Custom background color	རང་མོས་རྒྱབ་ལྗོངས་ཚོས་གཞི།
+	Save Settings…	སྒྲིག་འགོད་ཉར་ཚགས…
+	Load Settings…	སྒྲིག་འགོད་ནང་འཇུག…
+	Save these settings as a Camera Raw .xmp file	སྒྲིག་འགོད་འዲདག་ Camera Raw .xmp ཡིག་ཆ་ཞིག་ཏུ་ཉར་ཚགས་གྱིས།
+	Load settings from a Camera Raw .xmp file	Camera Raw .xmp ཡིག་ཆ་ཞིག་ནས་སྒྲིག་འགོད་ནང་འཇུག་གྱིས།
+	Loaded Camera Raw settings from {file}	{file} ནས་ Camera Raw སྒྲིག་འགོད་ནང་འཇུག་བྱུང་།
+	Loaded Camera Raw settings from {file} ({n} not supported)	{file} ནས་ Camera Raw སྒྲིག་འགོད་ནང་འཇུག་བྱུང་ ({n} རྒྱབ་སྐྱོར་མེད་པ)
+	Automatic	རང་འགུལ།
+	Bicubic Smoother (enlargement)	Bicubic འཇམ་པོ་ (ཆེ་རུ་གཏོང་བ)
+	Bicubic Sharper (reduction)	Bicubic རྣོ་བོ་ (ཆུང་དུ་གཏོང་བ)
+	Manage submitted jobs in the system print queue	ལམ་ལུགས་པར་འདེབས་གྲལ་བསྟར་ནང་གི་ལས་ཀ་རྣམས་འཛིན་སྐྱོང་བྱེད་པ།
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	ནེན་པ།: ཟུར་ · འདྲུད།: འཇམ་པོ་ · {alt}-འདྲུད།: འགག་སྒོ་གཅོག་པ། · དང་པོའི་ཚག་ལ་ནེན་པའམ་འདྲུད།: ཁ་རྒྱག་པ། · {key} ཚར་བ། · Esc དོར་བ།
+	Add Shortcut	མགྱོགས་ཐབས་སྣོན་པ།
+	Delete layer ‘{name}’?	བང་རིམ་ ‘{name}’ སུབ་བམ?
+	Delete {count} layers? {names}	བང་རིམ་ {count} སུབ་བམ? {names}
+	Delete layer?	བང་རིམ་སུབ་བམ?
+	The document is closed	ཡིག་ཆ་ཁ་བརྒྱድཡོད།
+	The document or selected layers changed. Please request deletion again.	ཡིག་ཆའམ་བང་རིམ་བདམས་ཟིན་པ་བསྒྱུར་ཟིན། སུབ་རྒྱུ་བསྐྱར་དུ་རེ་བ་རྒྱོབས།
+	Missing delete command	སུབ་རྒྱུའི་བཀའ་བརྡ་མེད་པ།
+	Invalid delete command	འཛོལ་བའི་སུབ་རྒྱུའི་བཀའ་བརྡ།
+	Layer deleted, but confirmation preference could not be saved: {error}	བང་རིམ་སུབ་ཟིན་ཡང་། གཏན་འཁེལ་གྱི་དགའ་མོས་ཉར་ཚགས་ཐུབ་མེད་པ: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	རང་འབྱུང་ཡིག་ཆ་འདྲུད་འཇུག་བྱེད་ཐབས་མེད་པ།
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Wayland སྟེང་རང་འབྱུང་ཡིག་ཆ་འདྲུད་འཇུག་ལ་རྒྱབ་སྐྱོར་མེད། ཡིག་ཆ་ › ཁ་ཕྱེ་ སྤྱོད་པའམ་ཡང་ན་ཡིག་ཆ་དོ་དམ་ཆས་སུ་པར་རིས་བཤུས་ནས་ {paste} ཡིས་སྦྱར་དང༌།
+	To drop files, start PhotoSplice under XWayland: `{command}`	ཡིག་ཆ་འདྲུད་འཇུག་ཆེད་དུ། XWayland འོག་ནས་ PhotoSplice འགོ་ཚུགས་དང༌: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	ཡང་ན་ དགའ་མོས་ › འཁྲབ་ནུས་ › Linux གསལ་འཆོར་ཞབས་ཞུ་ X11 ལ་སྒྲིག་དང༌། PhotoSplice རྟག་ཏུ་ XWayland འོག་འགོ་ཚུགས་ཀྱི་རེད།
+	Edit › Paste	རྩོམ་སྒྲིག་ › སྦྱར་བ།
+	Use File › Open, or paste a copied image with {paste}.	ཡིག་ཆ་ › ཁ་ཕྱེ་ སྤྱོད་པའམ་ཡང་ན་བཤུས་པའི་པར་རིས་ {paste} ཡིས་སྦྱར་དང༌།
+	Fill Screen	གསལ་འཆོར་ཁེངས་པར་བྱེད་པ།
+	Gradient Preset Options	འདྲེས་མདོག་སྔོན་སྒྲིག་གདམ་ཚན།
+	Import .GRD	.GRD ནང་འཇུག་བྱེད་པ།
+	Choose a gradient file (.grd).	འདྲེས་མདོག་ཡིག་ཆ་ (.grd) ཞིག་འདེམས་པ།
+	Import brushes (.abr)	སྨྱུག་ཁྲེག་ (.abr) ནང་འཇུག་བྱེད་པ།
+	Join us on Discord	Discord ནང་ང་ཚོར་མཉམ་ཞུགས་གྱིས།
+	Refine	ལེགས་བཅོས།
+	Remove Tool	སུབ་བྱེད་ལག་ཆ།
+	Import Shortcuts…	མགྱོགས་ཐབས་ནང་འཇུག…
+	Load a keyboard shortcut set saved as .kys	.kys སུ་ཉར་བའི་མགྱོགས་ཐབས་ཆ་ཚན་ཞིག་ནང་འཇུག་བྱེད་པ།
+	Imported {n} shortcuts from {file}. Click OK to keep them.	{file} ནས་མགྱོགས་ཐབས་ {n} ནང་འཇུག་བྱུང་། OK ནེན་ནས་ཉར་ཚགས་གྱིས།
+	{n} commands are not in PhotoSplice.	བཀའ་བརྡ་ {n} ནི་ PhotoSplice ནང་མེད།
+	Keyboard shortcuts imported	མགྱོགས་ཐབས་ནང་འཇུག་ཟིན་པ།
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	ཁྱེད་ཀྱི་མགྱོགས་ཐབས་ཆ་ཚན་ {set} འདིར་སྤྱོད་བཞིན་ཡོད: མགྱོགས་ཐབས་ {n} སྔོན་སྒྲིག་དང་མི་འདྲ། བཟོ་བཅོས › མགྱོགས་ཐབས་ཀྱི་སྟེང་ནས་མཐོང་ཐུབ། ཡོངས་རྫོགས་སྔོན་སྒྲིག་ཏུ་སླར་གསོ་བྱས་ན་འདི་ཕྱིར་འཐེན་བྱེད་ཐུབ།
+	Import keyboard shortcuts?	མགྱོགས་ཐབས་ནང་འཇུག་གམ?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice ཡིས་ཁྱེད་ཀྱི་གློག་ཀླད་འདིའི་པར་རིས་རྩོམ་སྒྲིག་པ་གཞན་ཞིག་གི་མགྱོགས་ཐབས་ཆ་ཚན་ {set} རྙེད་བྱུང་: དེའི་མགྱོགས་ཐབས་ {n} ནི་ PhotoSplice དང་མི་འདྲ། ནང་འཇུག་བྱེད་དམ།
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	རྩོམ་སྒྲིག་ › མགྱོགས་ཐབས་ › ཐམས་ཅད་སྔོན་སྒྲིག་ཏུ་སོར་ཆུད་གྱིས་ནང་འཇུག་མེད་པར་བཟོ་བ།
+	Don't Import	ནང་འཇུག་མ་བྱེད་པ།
+	The keyboard shortcut set was not imported: {error}	མགྱོགས་ཐབས་ཆ་ཚན་ནང་འཇུག་ཐུབ་མེད་པ: {error}
+	Symmetry Off	ནང་མཉམ་དཀྱོག་ཁ་བརྒྱབ་པ།
+	Location	གནས་ཡུལ།
+	Location:	གནས་ཡུལ།:
+	Slant	གཡོ་བ།
+	New Document With Mask	གདོང་ཁེབས་དང་བཅས་པའི་ཡིག་ཆ་གསར་པ།
+	New Layer With Mask	གདོང་ཁེབས་དང་བཅས་པའི་བང་རིམ་གསར་པ།
+	New Layer	བང་རིམ་གསར་པ།
+	Save Preset…	སྔོན་སྒྲིག་ཉར་ཚགས…
+	Preset Name	སྔོན་སྒྲིག་མིང་།
+	No saved presets yet.	ད་ទུང་སྔོན་སྒྲིག་ཉར་ཚགས་བྱས་མེད།
+	ArtCraft	ArtCraft
+	Block	བཀག་འགོག
+	Default PhotoSplice Size	PhotoSplice སྔོན་སྒྲིག་ཆེ་ཆུང་།
+	Single Row Marquee Tool	ཕྲེང་གཅིག་གི་འདེམས་ཆས་ལག་ཆ།
+	Single Column Marquee Tool	ཀེར་ཕྲེང་གཅིག་གི་འདེམས་ཆས་ལག་ཆ།
+	Horizontal Type Mask Tool	འཕྲེད་ཀྱི་ཡིག་རྟགས་གདོང་ཁེབས་ལག་ཆ།
+	Vertical Type Mask Tool	ཀེར་གྱི་ཡིག་རྟགས་གདོང་ཁེབས་ལག་ཆ།
+	Could not use the move tool because the layer is locked.	བང་རིམ་བསྡམས་ཡོད་པས་སྤོ་བཤུད་ལག་ཆ་སྤྱོད་ཐུབ་མེད།
+	Could not complete the Free Transform command because the layer is locked.	བང་རིམ་བསྡམས་ཡོད་པས་རང་མོས་བཟོ་བཅོས་བཀའ་བརྡ་ལེགས་གྲུབ་བྱེད་ཐུབ་མེད།
+	Direct Selection Tool	ཐད་ཀར་འདེམས་པའི་ལག་ཆ།
+	Add Anchor Point Tool	འཇོག་ཚག་སྣོན་པའི་ལག་ཆ།
+	Delete Anchor Point Tool	འཇོག་ཚག་སུབ་པའི་ལག་ཆ།
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	དུས་མཚམས་ཤིག་ལ་ནེན་ནས་འཇོག་ཚག་སྣོན་པ · {alt}-ནེན་ནས་འཇོག་ཚག་སུབ་པ
+	Click an anchor point to delete it · {alt}-click a segment to add one	འཇོག་ཚག་ཅིག་ལ་ནེན་ནས་སུབ་པ · {alt}-དུས་མཚམས་ཤིག་ལ་ནེན་ནས་སྣོན་པ
+	Convert Point Tool	ཚག་སྒྱུར་བའི་ལག་ཆ།
+	Pro (Light)	Pro (དཀར་པོ)
+	Pro (Light Gray)	Pro (སྐྱ་མདོག་དཀར་པོ)
+	Rasterize Layers	བང་རིམ་གྱི་གཟུགས་སུ་སྒྱུར་བ།
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} བང་རིམ།
+	Show canvas dots	གསལ་འཆོར་ཚག་སྟོན་པ།
+	Clip thumbnails to layer bounds	བང་རིམ་གྱི་ཚད་ལ་བཟོ་བཀོད་བསྡུ་བ།
+	Lossless	གྱོང་གུད་མེད་པ།
+	Low resolution previews	གསལ་འཆོར་སྔོན་ལྟ་གསལ་ཚད་དམའ་བ།
+	Open in camera raw	camera raw ནང་ཁ་ཕྱེ་བ།
+	Pro light	Pro དཀར་པོ།
+	Pro light gray	Pro སྐྱ་མདོག་དཀར་པོ།
+	Enable animations	འགུལ་རིས་སྤྱོད་ཐུབ་པར་བྱེད་པ།
+	Show highlight on rollover	མཐེབ་གནོན་སྐབས་མངོན་པར་བྱེད་པ།
+	System title bar	ལམ་ལུགས་ཁ་བྱང་ཕྲེང་།
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita ནག་པོ།
+	Update the current brush with these settings	སྒྲིག་འགོད་འདི་དག་གིས་སྨྱུག་ཁྲེག་ད་ལྟ་ཡོད་པ་དེ་ نو བཟོ་བ།
+	Import Brushes… (.abr or image)	སྨྱຸག་ཁྲེག་ནང་འཇུག… (.abr འམ་པར་རིས)
+	Import Brush from Image…	པར་རིས་ནས་སྨྱུག་ཁྲེག་ནང་འཇུག…
+	More documents	ཡིག་ཆ་གཞན།
+	Rasterize Layer Style	བང་རིམ་བཟོ་ལྟ་གཟུགས་སུ་སྒྱུར་བ།
+	New Brush Preset…	སྨྱུག་ཁྲེག་སྔོན་སྒྲིག་གསར་པ…
+	Capture Brush Size in Preset	སྔོན་སྒྲིག་ནང་སྨྱུག་ཁྲེག་ཆེ་ཆུང་ཟིན་པ།
+	Include Tool Settings	ལག་ཆའི་སྒྲིག་འགོད་འཇུག་པ།
+	Include Color	ཚོས་གཞི་འཇུག་པ།
+	Enter a name for the brush preset	སྨྱུག་ཁྲེག་སྔོན་སྒྲིག་ལ་མིང་ཞིག་འཇུག་པ།
+	A brush preset with this name already exists	མིང་འདི་ཡོད་པའི་སྨྱུག་ཁྲེག་སྔོན་སྒྲིག་ཅིག་སྔོན་ནས་འདུག
+	Brush Preset Options	སྨྱུག་ཁྲེག་སྔོན་སྒྲིག་གདམ་ཚན།
+	Brush Name	སྨྱུག་ཁྲེག་མིང་།
+	Brush Stroke	སྨྱུག་ཁྲེག་རིས་མོ།
+	Brush Tip	སྨྱུག་ཁྲེག་སྣེ།
+	Mixer Brush Tool	བསྲེས་མའི་སྨྱུག་ཁྲེག་ལག་ཆ།
+	Color Replacement Tool	ཚོས་གཞི་བརྗེ་བའི་ལག་ཆ།
+	Gradient Editor	འདྲེས་མདོག་རྩོམ་སྒྲིག་ཆེ།
+	Gradient picker	འདྲེས་མདོག་འདེམས་ཆེ།
+	Gradient stops	འདྲེས་མདོག་མཚམས་ཚིག
+	Save As Preset	སྔོན་སྒྲིག་ལྟར་ཉར་ཚགས་པ།
+	The gradient the Gradient tool paints with	འདྲེས་མདོག་ལག་ཆས་བྲིས་པའི་འདྲེས་མདོག
+	Adds the current gradient to the Gradients panel	འདྲེས་མདོག་ད་ལྟ་ཡོད་པ་དེ་འདྲེས་མདོག་པང་ལེར་སྣོན་པ།
+	Linux display server	Linux གསལ་འཆོར་ཞབས་ཞུ།
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	ཡིག་ཆ་ “{name}” ལ་ {mode} གཟུགས་བཀོད་སྦྱར་ཡོད་པ་མེད།
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	ཡིག་ཆ་ “{name}” ལ་ {mode} ལས་ཀའི་བར་སྟོང་དང་མི་མཐུན་པའི་ཚོས་གཞིའི་གཟུགས་བཀོད་སྦྱར་ཡོད།
+	Working: {working}	ལས་ཀ།: {working}
+	Developing {name}	{name} གོང་སྤེལ་གཏོང་བཞིན་པ།
+	Opened {name}	ཁ་ཕྱེ་ཡོད་པ: {name}
+	Saved {name}	ཉར་ཚགས་ཟིན་པ: {name}
+	Saving {name}	{name} ཉར་ཚགས་བྱེད་བཞིན་པ།
+	Saving {percent}	{percent} ཉར་ཚགས་བྱེད་པ།
+	A save to {name} is still running; try again when it finishes	{name} ལ་ཉར་ཚགས་བྱེད་བཞིན་པ་ཡིན། ཚར་དུས་བསྐྱར་དུ་ཁྲོལ་དང༌།
+	{label} is writing the file and can no longer be cancelled	{label} ཡིས་ཡིག་ཆ་འབྲི་བཞིན་ཡོད་པས་ཕྱིར་འཐེན་མི་ཐུབ།
+	Color Range	ཚོས་མདོག་ཁྱབ་ཁོངས།
+	Adaptive Wide Angle	བསྟུན་མཁས་ཀྱི་ཟུར་ཡངས་པོ།
+	Chalk & Charcoal	དཀར་ཞུན་དང་སོལ་ནག
+	Charcoal	སོལ་ནག
+	Chrome	ཁྲོམ
+	Conté Crayon	ཁོན་ཊེ་ཚོན་སྨྱུག
+	Graphic Pen	རི་མོའི་སྨྱུག་ཁུ
+	Halftone Pattern	ཕྱེད་སྐུད་དཔེ་རིས
+	Note Paper	ཟིན་ཐོའི་ཤོག་བུ
+	Photocopy	པར་བཤུས
+	Plaster	ལྡེབས་འདམ
+	Reticulation	དྲ་བཟོ
+	Stamp	ཐེལ་ཙེ
+	Torn Edges	ཧྲུག་པོའི་མཐའ་ཁོག
+	Water Paper	ཆུ་ཤོག
+	Pencil	སྨྱུག་ཁུ
+	Clone Stamp	འདྲ་བཤུས་ཐེལ་ཙེ
+	Dodge	གསལ་འདོན
+	Burn	སྨག་གཏོང་
+	Quick Selection	མགྱོགས་མྱུར་འདེམས་ཁྱེ
+	History Brush	བྱུང་རིམ་ཚོན་སྨྱུག
+	Color Replacement	ཁ་དོག་བརྗེ་སོག
+	New Group	ཚོགས་པ་གསར་པ
+	Layer Comp	རིམ་སྒྲོབ
+	Alpha	ཨཱལ་ཕ
+	Make	བཟོ་མཁན
+	Model	དཔེ་གཟུགས
+	F	F
+	Artist	སྒྱུ་རྩལ་པ
+	Spot Color	དམིགས་བསལ་ཁ་དོག
+	Roman	རྒྱུན་ལྡན
+	Bold Italic	སྦོམ་ཞིང་འཁྱོག་པོ
+	Justification	ཕྱོགས་སྒྲིག
+	Symbols	རྟགས་མཚན
+	Punctuation	ཚིག་མཚམས་རྟགས
+	Make Work Path	ལས་ཀའི་ལམ་བཟོ་བ
+	Make Selection	འདེམས་ཁྱེར་བཟོ་བ
+	Fill Path	ལམ་ཁེབས་པ
+	Stroke Path	ལམ་ཐིག་འབྲི་བ
+	Delete Path	ལམ་སུབ་པ
+	W	W
+	H	H
+	Ruler	ཚད་ཤིང
+	New Layer Comp	རིམ་སྒྲོབ་གསར་པ
+	Duplicate Layer Comp	རིམ་སྒྲོབ་བསྐྱར་པ
+	Rename Layer Comp	རིམ་སྒྲོབ་མིང་བསྒྱུར་བ
+	Apply Layer Comp	རིམ་སྒྲོབ་ལག་བསྟར་བྱེད་པ
+	Update Layer Comp	རིམ་སྒྲོབ་གསར་བརྗེ་བྱེད་པ
+	Method	ཐབས་ལམ
+	Author	རྩོམ་པ་པོ
+	Software	མཉེན་ཆས
+	Pencil Tool	སྨྱུག་ཁུའི་ལག་ཆ
+	Pixel	པེག་སེལ
+	Adjustment	བཟོ་བཅོས
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	འཐེན་པ་ (ལཱ་སོ་) ཡང་ན་ ཚེག་ལ་ ཀླིཀ་རྒྱག་པ (སྣེ་མང་) · {add} ཁ་སྣོན · {sub} འཕྲི་བ
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	བཀོད་སྒྲིག་སྒམ་འཐེན་པ · ནང་དུ་འཐེན་ནས་སྤོ་བ · མཐའ་ཁོག་ཆེ་ཆུང་བསྒྱུར་བ ({ratio} བསྡུར་ཚད, {centre} དཀྱིལ་བསྟེན) · བར་སྟོང་གིས་འབྲི་སྐབས་སྤོ་བ · མདའ་རྟགས་ཀྱིས་སྤོ་བ · X ཡིས་ཁ་ཕྱོགས་བརྗེ་བ · {commit} གཏན་འཁེལ་བྱེད་པ · Esc ཡིས་མེད་པ་བཟོ་བ
+	{mode} Color · {bits} bit	{mode} ཁ་དོག · {bits} བིཊ
+	Scrubby Zoom	མགྱོགས་མྱུར་ཆེ་ཤེལ
+	Auto Erase	རང་འགུལ་སུབ་བྱེད
+	Color Adaptation	ཁ་དོག་བསྟུན་སྒྲིག
+	Preserve Transparency	དྭངས་ཚད་སྲུང་སྐྱོབ
+	New Style…	བཟོ་ལྟ་གསར་པ…
+	shortcut	མགྱོགས་མྱུར་མཐེབ་གནོན
+	Saved	ཉར་ཚགས་ཟིན་པ
+	Arc	གཞུ
+	Arch	སྒོ་གཞུ
+	Bulge	འབུར་བ
+	Shell Lower	སྦག་མཐའ་འོག་མ
+	Shell Upper	སྦག་མཐའ་གོང་མ
+	Flag	དར་ཆ
+	Fish	ཉ
+	Wave	རླབས་རིས
+	Rise	ཡར་འཕར
+	Inflate	སྦོམ་པོར་གཏོང་བ
+	Twist	སྒྲིམ་པ
+	Squeeze	གཙིར་བ
+	Mask	ཁེབས་གཟུགས
+	Channel	རྒྱུད་ལམ
+	Rectangle	གྲུ་བཞི་ནི
+	New Channel	རྒྱུད་ལམ་གསར་པ
+	Save Selection	འདེམས་ཁྱེར་ཉར་བ
+	Load Selection	འདེམས་ཁྱེར་ནང་འདྲེན་བྱེད་པ
+	Shadow Clipping Warning (U)	གྲིབ་ནག་བཅད་ཚད་ཉེན་བརྡ (U)
+	Highlight Clipping Warning (O)	དཀར་ཆ་བཅད་ཚད་ཉེན་བརྡ (O)
+	Show Lab Color Readouts	Lab ཁ་དོག་ཀློག་གྲངས་སྟོན་པ
+	Show Vectorscope	ཁ་ཕྱོགས་ལྟ་ཆས་སྟོན་པ
+	Show Red at 3 o'clock	ཆུ་ཚོད་ 3 པར་དམར་པོ་སྟོན་པ
+	Show Skin Tone Indicator	པགས་མདོག་མཚོན་རྟགས་སྟོན་པ
+	Tone Histogram	ཁ་དོག་ཚད་རིས
+	Show Selected Region	འདེམས་ཡུལ་སྟོན་པ
+cameraRaw	Light	འོད
+	Camera Raw Filter ({layer})	ཁེམ་ར་རའོ་བཟོ་བཅོས་ ({layer})
+	Camera Raw ({name})	ཁེམ་ར་རའོ ({name})
+cameraRaw	Lights	འོད་མདོག་ཁག
+cameraRaw	Darks	སྨག་མདོག་ཁག
+cameraRaw	Red	དམར་པོ
+cameraRaw	Orange	སེར་སྐྱ
+cameraRaw	Yellow	སེར་པོ
+cameraRaw	Green	ལྗང་གུ
+cameraRaw	Aqua	སྔོ་ལྗང
+cameraRaw	Blue	སྔོ་པོ
+cameraRaw	Purple	སྨུག་པོ
+cameraRaw	Magenta	རྒྱ་སྨུག
+cameraRaw	Blending	བསྲེ་སྦྱོར
+cameraRaw	Tint	ཚོན་མདོག
+cameraRaw	Temperature	དྲོད་ཚད
+cameraRaw	Amount	གྲངས་འབོར
+	Patch Tool	ཁ་གསབ་ལག་ཆ
+	Transform On Drop	གློད་སྐབས་བཟོ་བཅོས་བྱེད་པ
+	Scale or rotate the moved area, then press {key}	སྤོ་བའི་ཁུལ་ཆེ་ཆུང་བསྒྱུར་བ་སྟེ་འཁོར་བ་བྱས་རྗེས་ {key} མནན་དགོས
+	Now drag the selection onto another area	ད་ལྟ་འདེམས་ཁྱེར་ས་ཁུལ་གཞན་ཞིག་ཏུ་འཐེན་དགོས
+	No patterns	དཔེ་རིས་མེད
+	Enable {name}	{name} སྤྱོད་སྒོ་འཛུགས་པ
+	Hold Alt while drawing for straight segments	ཐིག་དྲང་པོ་འབྲི་བར་ Alt མནན་ནས་འབྲི
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	སྣེ་མང་གི་ཚེག་འཐེན་པ་ཡང་ན་ཀླིཀ་རྒྱག་པ · ལཱ་སོ་འབྲི་སྐབས་ Alt མནན་ནས་ཐིག་དྲང་འབྲི་བ · {add} ཁ་སྣོན · {sub} མ་འབྲི་གོང་ནས་འཕྲི་བ
+	Targa Options	ཊར་ག་འདེམས་ཚན
+	24 bits/pixel	24 བིཊ་/པེག་སེལ
+	32 bits/pixel	32 བིཊ་/པེག་སེལ
+	Style {name} saved	{name} བཟོ་ལྟ་ཉར་ཚགས་ཟིན་པ
+	Make Default	སྔོན་སྒྲིག་ཏུ་བཟོ་བ
+	Reset to Default	སྔོན་སྒྲིག་ཏུ་སླར་གསོ་བ
+	Full-resolution preview unavailable	ཚད་གཞི་ཆ་ཚང་གི་སྔོན་ལྟ་མི་ཐུབ
+	Magnetic Lasso Tool	ཁབ་ལེན་ལཱ་སོའི་ལག་ཆ
+	Frequency	ཐེངས་གྲངས
+	Use tablet pressure to change pen width	པང་ལེའི་གནོན་ཤུགས་སྤྱད་ནས་སྨྱུག་ཁུའི་རྒྱ་ཁྱོན་བསྒྱུར་བ
+	About	སྐོར་ལ
+	Contributors	ལས་རོགས་པ
+	Models	དཔེ་གཟུགས
+	Sort	གོ་རིམ་སྒྲིག་པ
+	Username	སྤྱོད་མིའི་མིང་
+	Display name	མངོན་པའི་མིང་
+	Real name	མིང་ངོ
+	Reverse the order	གོ་རིམ་ལྡོག་པ
+	Grab bag	སྣ་ཚོགས
+	Table	རེའུ་མིག
+	Name (A–Z)	མིང་ (A–Z)
+	Merged PRs	མཉེན་འཇུག་ཟླེས་ཟིན
+	Commits	འཇུག་པ
+	Lines added	ཕྲེང་ཁ་སྣོན་བྱས་པ
+	Lines deleted	ཕྲེང་སུབ་པ
+	Line delta	ཕྲེང་ཁྱད
+	Binary assets added	ཟུང་ལྡན་རྒྱུ་ཆ་ཁ་སྣོན་བྱས་པ
+	Binary assets removed	ཟུང་ལྡན་རྒྱུ་ཆ་སུབ་པ
+	First commit	ཐོག་མའི་འཇུག་པ
+	First	དང་པོ
+	Last commit	མཐའ་མའི་འཇུག་པ
+	Last	མཐའ་མ
+	Contributors: {contributors} · Commits: {commits}	ལས་རོགས་པ: {contributors} · འཇུག་པ: {commits}
+	No contributor data was built into this copy.	པར་གཞི་འདིའི་ནང་ལས་རོགས་པའི་གཞི་གྲངས་མེད
+	No model credits were built into this copy.	པར་གཞི་འདིའི་ནང་དཔེ་གཟུགས་ཀྱི་ཆེད་བསྟོད་མེད
+	Company	ཚོགས་པ
+	Version	པར་གཞི
+	% of all commits	འཇུག་པ་ཡོངས་ཀྱི་ %
+	Lines +/−	ཕྲེང་ +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} པི་ཨར་ཁག, {commits} འཇུག་པ, +{added} / −{deleted} ཕྲེང་ (Δ {delta}), +{binAdded} / −{binDeleted} ཟུང་ལྡན་རྒྱུ་ཆ, {first} – {last}
+	Blend If:	བསྲེ་ཚེ:
+	Channels:	རྒྱུད་ལམ་ཁག:
+	Knockout	སྟོང་པར་བཟོ་བ
+	Create new swatch	ཚོན་དཔེ་གསར་པ་བཟོ་བ
+	New Swatch…	ཚོན་དཔེ་གསར་པ…
+	New Swatch Group…	ཚོན་དཔེ་ཚོགས་པ་གསར་པ…
+	Import Swatches…	ཚོན་དཔེ་ནང་འདྲེན་བྱེད་པ…
+	Replace Swatches…	ཚོན་དཔེ་བརྗེ་བ…
+	Export Swatches…	ཚོན་དཔེ་ཕྱིར་འདྲེན་བྱེད་པ…
+	Export Swatches for Exchange…	བརྗེ་ལེན་ཆེད་ཚོན་དཔེ་ཕྱིར་འདྲེན་བྱེད་པ…
+	Reset Swatches	ཚོན་དཔེ་སླར་གསོ་བ
+	Add to Swatches	ཚོན་དཔེར་ཁ་སྣོན་རྒྱག་པ
+	Apply At Canvas Bounds	རི་མོའི་མཐའ་མཚམས་སུ་ལག་བསྟར་བྱེད་པ
+	Color Picker (Text Color)	ཁ་དོག་འདེམས་ཆེས (ཡིག་རྟགས་ཁ་དོག)
+	Color Picker ({name})	ཁ་དོག་འདེམས་ཆེས ({name})
+	Color Picker (Fill Color)	ཁ་དོག་འདེམས་ཆེས (ཁེབས་ཁ་དོག)
+	Fill color	ཁེབས་ཁ་དོག
+	Color Picker (Stroke Color)	ཁ་དོག་འདེམས་ཆེས (ཐིག་ཁ་དོག)
+	Stroke color	ཐིག་ཁ་དོག
+	Pick screen color	འཆར་ཡོལ་ཁ་དོག་འདེམས་པ
+	Sample a pixel anywhere on the screen	འཆར་ཡོལ་གྱི་གནས་གང་རུང་ནས་པེག་སེལ་ཞིག་ལྟ་ཞིབ་བྱེད་པ
+	Click to pick · Esc to cancel	འདེམས་པར་ཀླིཀ་རྒྱག་པ · མེད་པ་བཟོ་བར་ Esc མནན་པ
+	Pick a screen pixel or press Esc to cancel	འཆར་ཡོལ་པེག་སེལ་ཞིག་འདེམས་པ་ཡང་ན་ Esc མནན་ནས་མེད་པ་བཟོ་བ
+	Scroll to zoom	སྒྲིལ་ཤིང་བཀོལ་ནས་ཆེ་ཆུང་བསྒྱུར་བ
+	Drag to pan · Scroll to zoom · Double-click to fit	འཐེན་ནས་སྤོ་བ · སྒྲིལ་ཤིང་གིས་ཆེ་ཆུང་བསྒྱུར་བ · ཟུང་ཀླིཀ་རྒྱག་ནས་འཚམ་པར་བཟོ་བ
+	Show/Hide All Panels	པང་ལེག་ཡོངས་སྟོན་པ/བསྦེད་པ
+	Show/Hide Panels	པང་ལེག་སྟོན་པ/བསྦེད་པ
+	Could not open	ཁ་ཕྱེ་ཐུབ་མེད
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: ལམ་ཡིག་འདི་ཡུ་ནི་ཁོཌ་ནུས་ལྡན་མིན་པས་ཡིག་ཆའི་མིང་བསྒྱུར་ནས་ཡང་བསྐྱར་ཁ་ཕྱེ་རོགས
+	Contents:	ནང་དོན།:
+	Custom Pattern:	རང་མོས་དཔེ་རིས།:
+	Foreground Color	མདུན་ངོས་ཁ་དོག
+	Color…	ཁ་དོག…
+	50% Gray	50% སྐྱ་པོ
+	{size} (was {old})	{size} (སྔོན་ཆད་ {old} ཡིན)
+	Cone	གཟུགས་ཀོན
+	Cone (Inverted)	གཟུགས་ཀོན་ (ལྡོག་པ)
+	Domed	གཟུགས་དབྱིབས
+	Domed (Inverted)	གཟུགས་དབྱིབས་ (ལྡོག་པ)
+	Diagonal (Descending)	གསེག་མ (མར་འབབ)
+	Contour Editor	མཐའ་ཁོག་རྩོམ་སྒྲིག་ཆེས
+	Anti-aliased	འཇམ་བཟོ
+	Corner	ཟུར་ཁ
+	Gloss Contour	འགྱུར་མཐའ་ཁོག
+	Contour	མཐའ་ཁོག
+	Cone - Inverted	གཟུགས་ཀོན་ - ལྡོག་པ
+	Cove - Deep	ཁུང་ཟབ
+	Cove - Shallow	ཁུང་ཡང་
+	Half Round	ཕྱེད་ཟླུམ
+	Ring	གွင်းཁོག
+	Ring - Double	གွင်းཁོག་ - ཟུང་ལྡན
+	Rolling Slope - Descending	འབབ་ཚུལ་ - མར་འབབ
+	Rounded Steps	ཟུར་ཟླུམ་རིམ་པ
+	Sawtooth 1	སོ་མདའ་ 1
+	Red Eye Tool	མིག་དམར་བཟོ་བཅོས་ལག་ཆ
+	Red Eye	མིག་དམར་པོ
+	Pupil Size	མིག་འབྲས་ཆེ་ཆུང
+	Darken Amount	སྨག་ཏུ་གཏོང་ཚད
+	Click a red pupil to neutralize it	མིག་དམར་པོར་ཀླིཀ་རྒྱག་ནས་དག་སྒྲིག་བྱེད་པ
+	open source	ཁ་ཕྱེ་བའི་འབྱུང་ཁུངས
+	…and {n} more	…ཡང་ {n} མང་བ
+	Eyedroppers:	ཁ་དོག་ལེན་ཆེས:
+	Set Black Point	ནག་པོའི་ཚེག་སྒྲིག་པ
+	Set Neutral Gray Point	སྐྱ་པོ་བར་མའི་ཚེག་སྒྲིག་པ
+	Set White Point	དཀར་པོའི་ཚེག་སྒྲིག་པ
+	Unavailable in this color mode	ཁ་དོག་ཐབས་ལམ་འདིའི་ནང་བེད་སྤྱོད་མི་ཐུབ
+	Selection Preview:	འདེམས་ཁྱེར་སྔོན་ལྟ:
+	Black Matte	ནག་པོ་འཇམ་པོ
+	White Matte	དཀར་པོ་འཇམ་པོ
+	Seafoam	རྒྱ་མཚོའི་ལྦུ་བ
+	Indigo	སྔོ་སྨུག
+	Fuchsia	ཕུ་སི་ཡ
+	Violet	སྨག་སྐྱ
+	Large document: redrawing on the CPU	ཡིག་ཆ་ཆེན་པོ: CPU ཐོག་ནས་ཡང་བསྐྱར་འབྲི་བ
+	Redrawing	ཡང་བསྐྱར་འབྲི་བ
+	This redraw took {seconds} s on the CPU.	CPU ཐོག་ཡང་བསྐྱར་འབྲི་བར་སྐར་ཆ་ {seconds} འགོར་ཡོད
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	ཡིག་ཆ་ཡོངས་ལ་བཟོ་བཅོས་རྒྱག་པའི་བཟོ་བཅོས་, དཔེར་ན་རིམ་པའི་བསྲེ་ཐབས་, དྭངས་ཚད་ཡང་ན་མཐོང་ཚད་ལྟ་བུས་ཡིག་ཆ་ཡོངས་རྫོགས་ཡང་བསྐྱར་འབྲི་བར་བྱེད
+	The GPU compositor wasn't used: {reason}	GPU སྒྲིག་སྦྱོར་པ་བེད་སྤྱོད་བྱས་མེད: {reason}
+fontWeight	Thin	ཤིན་ཏུ་སྲབ་པ
+fontWeight	ExtraLight	ཤིན་ཏུ་ཡང་བ
+fontWeight	Light	ཡང་བ
+fontWeight	Regular	སྤྱིར་བཏང་
+fontWeight	Medium	འབྲིང་བ
+fontWeight	SemiBold	ཅུང་སྦོམ་པ
+fontWeight	Bold	སྦོམ་པ
+fontWeight	ExtraBold	ཤིན་ཏུ་སྦོམ་པ
+fontWeight	Black	ནག་པོ
+fontWeight	Italic	འཁྱོག་པོ
+	Pattern Stamp Tool	དཔེ་རིས་ཐེལ་ཙེའི་ལག་ཆ
+	Pattern Stamp	དཔེ་རིས་ཐེལ་ཙེ
+	Impressionist	བག་ཆགས་རིང་ལུགས
+	Rotate View	ལྟ་སྟངས་འཁོར་བསྒྱུར
+	Rotate View Tool	ལྟ་སྟངས་འཁོར་བསྒྱུར་ལག་ཆ
+	Reset View	ལྟ་སྟངས་སླར་གསོ་བ
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	དཀྱིལ་བསྐོར་ནས་ལྟ་སྟངས་འཁོར་བསྒྱུར་བྱེད་པ  ·  Shift ཡིས་ 15° ལ་ཚོད་འཛིན་བྱེད་པ
+	Dual Axis	ཚངས་ཐིག་ཟུང་ལྡན
+	Diagonal	གསེག་མ
+	Transform Symmetry	ཆ་འདྲ་བཟོ་བཅོས
+	Point Sample	ཚེག་དཔེ
+	3 by 3 Average	3 ✖ 3 དنا་མס</span>གྱུར།
+	5 by 5 Average	5 ✖ 5 དྲ་མས།
+	11 by 11 Average	11 ✖ 11 དྲ་མས།
+	31 by 31 Average	31 ✖ 31 དྲ་མས།
+	51 by 51 Average	51 ✖ 51 དྲ་མས།
+	101 by 101 Average	101 ✖ 101 དྲ་མས།
+	Sample Size:	དཔེ་ལེན་ཆེ་ཆུང་།:
+	All Layers No Adjustments	བཀོད་སྒྲིག་མེད་པའི་རིམ་པ་ཚང་མ།
+	Current & Below No Adjustments	བཀོད་སྒྲིག་མེད་པའི་ད་ལྟའི་དང་དེའི་འོག་མ།
+	Show Sampling Ring	དཔེ་ལེན་འཁོར་ལོ་སྟོན།
+	Out of gamut for printing: click for the nearest printable colour	པར་འདེบས་ཚད་ལས་བརྒལ་བ།: ཉེ་ཤོས་ཀྱི་པར་འདེབས་ཐུབ་པའི་ཚོས་གཞི་བདམས་ནས་གནོན་རོགས།
+	Not a web colour: click for the nearest web colour	དྲ་རྒྱའི་ཚོས་གཞི་མིན་པ།: ཉེ་ཤོས་ཀྱི་དྲ་རྒྱའི་ཚོས་གཞི་བདམས་ནས་གནོན་རོགས།
+	Color to Alpha…	ཚོས་གཞི་ནས་ཨེལ་ཕ་བར…
+	Transparency Threshold	དྭངས་གསལ་ཚད་གཞི།
+	Opacity Threshold	མཐོང་མི་ཐུབ་པའི་ཚད་གཞི།
+	PhotoSplice — Screen Color Picker	PhotoSplice — བརྙན་ཡོལ་ཚོས་གཞི་བླངས་མཁན།
+	Rasterize svg groups deeper than	གཤམ་གྱི་ཚད་ལས་བརྒལ་བའི་ svg ཚོགས་པ་རིས་འགྲེལ་དུ་སྒྱུར།
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 ཡིས་ཚད་གཞི་འདི་སྒོ་རྒྱག་གི ། རིམ་པ་ 100 ལས་བརྒལ་བའི་ SVG ཚོགས་པ་རྣམས་རྟག་ཏུ་རིས་འགྲེལ་དུ་སྒྱུར་བཞིན་ཡོད།
+	Rule of Thirds	ཆ་གསུམ་གྱི་ წེ་བརྗོད།
+	Triangle	གྲུ་གསུམ་མ།
+	Golden Ratio	གསེར་གྱི་དཔྱད་ཚད།
+	Golden Spiral	གསེར་གྱི་འཁྱིལ་འཁོར།
+	Auto Show Overlay	རང་འགུལ་གྱིས་ཁེབས་གཡོག་སྟོན།
+	Always Show Overlay	རྟག་ཏུ་ཁེབས་གཡོག་སྟོན།
+	Never Show Overlay	ནམ་ཡང་ཁེབས་གཡོག་མ་སྟོན།
+	Cycle Overlay	ཁེབས་གཡོག་བརྗེ་བསྒྱུར།
+	Cycle Orientation	ཕྱོགས་སྟོན་བརྗེ་བསྒྱུར།
+	Set the overlay options for the Crop tool	བotong་ཆེན་གྱི་ཁེབས་གཡོག་གདམ་ཚན་སྒྲིག་སྒོད།
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-click འགེམས་ངོས་སུ་ཕྱིན་པ་དང་། དེས་ Alt-drag བརྒྱད་དེ་སྒེའུ་ཁུང་སྤོ་བཞིན་ཡོད། དེའི་སྒེའུ་ཁུང་སྤོ་བའི་མཐེབ་དེ་ Super ལ་སྒྲིག་སྒོད། ཡང་ན་ Window › Modifier Keys ནང་དུ་ Alt བསྡམས་རོགས།
+	Color Picker (Layer Style Color)	ཚོས་གཞི་བླངས་མཁན། (རིམ་པའི་བཟོ་ལྟའི་ཚོས་གཞི)
+	Auto Hide Notifications	རང་འགུལ་གྱིས་བརྡ་ཐོ་སྦེད་པ།
+	Notification Duration (seconds)	བརྡ་ཐོའི་དུས་ཡུན། (སྐར་ཆ)
+	Bundle Arrow-Key Nudges	མདའ་མཐེབ་ཀྱི་འགུལ་སྐྱོད་སྡེ་ཚན་དུ་བསྒྲིལ་བ།
+	Nudge Bundle Pause (ms)	འགུལ་སྐྱོད་སྡེ་ཚན་གྱི་བར་མཚམས། (ms)
+	Appearance Mode	མཐོང་ཚུལ་གྱི་རྣམ་པ།
+	Dark Theme	བརྗེད་མདོག་ནག་པོ།
+	Light Theme	བརྗེད་མདོག་དཀར་པོ།
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	རྗེས་མའི་མཐོང་ཚུལ་གྱི་རྣམ་པ།
+	Sync with system	ལམ་ལུགས་དང་མཉམ་དུ་མཐུན་སྒྲིག་བྱེད་པ།
+	Active	ལས་འགུལ་ཅན།
+	Color Picker (Solid Color)	ཚོས་གཞི་བླངས་མཁན། (ཚོས་གཞི་གཅིག་པ)
+	Straighten the image by drawing a line on it	པར་རིས་ཐོག་ཐིག་ཅིག་བྲིས་ནས་དྲང་མོར་སྒྱུར།
+	Set additional Crop options	གཅོད་འཕྲིའི་གདམ་ཚན་ཁ་སྣོན་སྒྲིག་སྒོད།
+	Show Cropped Area	བཅད་པའི་ཁྱབ་ཁོངས་སྟོན།
+	Enable Crop Shield	གཅོད་འཕྲིའི་སྲུང་སྐྱོབ་སྒོ་འབྱེད།
+	Match Canvas	རི་མོའི་རྒྱབ་གཞི་དང་བསྟུན་པ།
+	Auto Adjust Opacity	རང་འགུལ་གྱིས་དྭངས་གསལ་ཚད་སྒྲིག་བྱེད་པ།
+	Crop Shield color	གཅོད་འཕྲིའི་སྲུང་སྐྱོབ་ཀྱི་ཚོས་གཞི།
+	Color Picker (Crop Shield Color)	ཚོས་གཞི་བླངས་མཁན། (གཅོད་འཕྲིའི་སྲུང་སྐྱོབ་ཀྱི་ཚོས་གཞི)
+	From Center	དབུས་ནས།
+	Link radii	ཟླུམ་ཚད་མཐུད་པ།
+	Star Ratio:	སྐར་མའི་བསྡུར་ཚད།:
+	Create Rectangle	གྲུ་བཞི་མ་བཟོ་བ།
+	Create Ellipse	ཟླུམ་གཟུགས་བཟོ་བ།
+	Create Triangle	གྲུ་གསུམ་མ་བཟོ་བ།
+	Create Polygon	མང་ཚོན་མ་བཟོ་བ།
+	Pressure curve	གནོན་ཤུགས་ཀྱི་དྲང་ཐིག
+	Click to add a point, right-click to remove	ཚེག་ཅིག་ཁ་སྣོན་བྱེད་པར་ཆོག་རྐྱང་། སྤོ་བར་ཆོག་གཡས་མནན་ནས་སྤོ་བ།
+	Some brush presets could not be loaded	སྨྱུག་རྩེའི་སྔོན་སྒྲིག་ཁག་ཅིག་སྐྱེལ་འདྲེན་བྱེད་མ་ཐུབ།
+	Retry saving presets	སྔོན་སྒྲིག་ཉར་ཚགས་བསྐྱར་ཞིབ་བྱེད་པ།
+	Brush preset changes are not saved: {error}	སྨྱུག་རྩེའི་སྔོན་སྒྲིག་གི་བཟོ་བཅོས་ཉར་ཚགས་མ་བྱུང་། {error}
+	Keep this tab open to retain your brushes.	སྨྱུག་རྩེ་ཉར་ཆེད་ཤོག་ལྷེ་འདི་ཁ་ཕྱེ་ནས་འཇོག་རོགས།
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	དྲ་རྒྱའི་གསོག་འཇོག་སྤྱོད་མི་ཐུབ། སྨྱུག་རྩེ་ནི་སྐབས་འདིའི་ཁོ་ནར་སྤྱོད་ཆོག ཉར་ཆེད་ཤོག་ལྷེ་འདི་ཁ་ཕྱེ་ནས་འཇོག་རོགས།
+	Saving brush presets… Keep this tab open until saving finishes.	སྨྱུག་རྩེའི་སྔོན་སྒྲིག་ཉར་ཚགས་བྱེད་བཞིན་ཡོད་… ཉར་ཚགས་མ་ཚར་བར་ཤོག་ལྷེ་འདི་ཁ་ཕྱེ་ནས་འཇོག་རོགས།
+	Reflect	གཟུགས་བརྙན།
+	Glow	འོད་མདངས།
+	Negation	དོར་འོག
+	XOR	XOR
+	Color Burn (Paint.NET)	ཚོས་གཞི་འཚིག་པ། (Paint.NET)
+	Color Dodge (Paint.NET)	ཚོས་གཞི་གཡོལ་བ། (Paint.NET)
+	Stroke Options	ཐིག་གི་གདམ་ཚན།
+	Solid	སྲ་མཁྲེགས།
+	Dashed	ཆད་མཚམས་ཅན།
+	Dotted	ཚེག་ཅན་མ།
+	Alignment	ཕྱོགས་སྒྲིག
+	Caps	མཐའ་མཇུག
+	Butt / Flat	གཏད་པ། / ཐད་མཉམ།
+	Corners	ཟུར་ཁག
+	Miter	རྩེ་ཟུར།
+	Round	ཟླུམ་པོ།
+	Bevel	གཤོངས་ཟུར།
+	Miter limit	རྩེ་ཟུར་གྱི་ཚད་མཐའ།
+	Dashed line	ཆད་མཚམས་ཅན་གྱི་ཐིག
+	Dash	ཆད་མཚམས།
+	Gap	བར་སྟོང་།
+	Dash / gap lengths × stroke width	ཆད་མཚམས་ / བར་སྟོང་གི་རིང་ཚད་ × ཐིག་གི་ཞེང་ཚད།
+	Add pair	ཟུང་ཁ་སྣོན་བྱེད་པ།
+	Remove pair	ཟུང་འདོره་བྱེད་པ།
+	Dash offset	ཆད་མཚམས་ཀྱི་ཁྱད་པར།
+	Open paths use centered strokes	ཁ་ཕྱེ་བའི་ལམ་གྱིས་དབུས་སུ་བསྒྲིགས་པའི་ཐིག་སྤྱོད་པ།
+	Use finite lengths and a positive pattern total	ཚད་ངེས་ཅན་གྱི་རིང་ཚད་དང་དྲ་ཁྲའི་སྤྱི་འབོར་ཨང་ཀེ་བཟང་པོ་སྤྱོད་པ།
+	No subject found — try Object Selection or the Lasso	བརྗོད་གཞི་མ་རྙེད་པ — དངོས་པོའི་གདམ་ག་འམ་ལྷེ་མདའ་སྤྱད་ནས་ཚོད་ལྟ་གནང་རོགས།
+	Quick Selection found nothing there	མགྱོག་མྱུར་གདམ་གས་གང་ཡང་མ་རྙེད།
+	Object Selection found nothing there — try a tighter rectangle	དངོས་པོའི་གདམ་གས་གང་ཡང་མ་རྙེད་པ — གྲུ་བཞི་མ་དམ་ཙམ་ཞིག་བཟོས་ནས་ཚོད་ལྟ་གནང་རོགས།
+	No subject found — try a rectangle around the object	བརྗོད་གཞི་མ་རྙེད་པ — དངོས་པོའི་ச்சுོར་དུ་གྲུ་བཞི་མ་ཞིག་བཟོས་ནས་ཚོད་ལྟ་གནང་རོགས།
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	ཚེག་དང་པོར་མནན་ནམ་ {key} མནན་ནས་སྒོ་རྒྱག་པ · {del} ྱིས་ཚེག་ཅིག་སེལ་བ · Esc ཡིས་འདོར་བ།
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	མནན་ནས་མཐའ་ཐིག་གི་ཞོར་དུ་སྤོ་བ · ཚེག་ཅིག་བརྟན་པོར་བཟོ་བར་མནན་པ · {alt}-click ཡིས་ཐད་མཉམ་གྱི་དུམ་བུ་བཟོ་བ · ཐེངས་གཉིས་མནན་ནས་སྒོ་རྒྱག་པ།
+	Follows only edges this close to the pointer ([ and ] change it)	མདའ་རྟགས་དང་འདི་ཙམ་གྱི་ཉེ་སར་ཡོད་པའི་མཐའ་ཐིག་ཁོ་ན་རྗེས་འདེད་བྱེད་པ ([ དང་ ] ཡིས་བརྗེ་ཐུབ)
+	Higher values follow only edges that contrast sharply with their surroundings	གྲངས་གནས་མཐོ་བ་དེ་ཚོས་ཁོར་ཡུག་དང་བསྡུར་ན་ཁྱད་པར་ཆེ་བའི་མཐའ་ཐིག་ཁོ་ནར་རྗེས་འདེད་བྱེད་པ།
+	How often fastening points are placed by themselves	རང་བཞིན་གྱིས་བརྟན་ཚེག་འཇོག་པའི་སྤྱི་ཁྱབ་ཀྱི་ཕྲད་ཚད།
+	Appearance Settings…	མཐོང་ཚུལ་གྱི་སྒྲིག་འགོད…
+	Add to favorites	དགའ་ོས་ཁྲོད་དུ་ཁ་སྣོན་བྱེད་པ།
+	Remove from favorites	དགའ་ོས་ཁྲོད་ནས་སེལ་བ།
+	Camera Data	པར་ཆས་ཀྱི་གཞི་གྲངས།
+cameraData	Make	བཟོ་མཁན།
+cameraData	Model	དཔེ་རྟགས།
+cameraData	Date Taken	བླངས་པའི་ཚེས།
+cameraData	Exposure	གསལ་ཚད།
+cameraData	F-Stop	འོད་སྒོ།
+cameraData	ISO Speed	ISO མགྱོགས་ཚད།
+cameraData	Focal Length	ཚེག་གི་རིང་ཚད།
+cameraData	Focal Length (35 mm)	ཚེག་གི་རིང་ཚད། (35 mm)
+cameraData	Lens	កྲ་ཤེལ།
+	Activate Panel	སྒྲོམ་གཞི་སྒོ་འབྱེད།
+	Change Panel Group	སྒྲོམ་གཞིའི་ཚོགས་པ་བརྗེ་བ།
+	Change Panel Layout	སྒྲོམ་གཞིའི་བཀོད་པ་བརྗེ་བ།
+	Close Panel	སྒྲོམ་གཞི་སྒོ་རྒྱག་པ།
+	Dock Panel	སྒྲོམ་གཞི་སྦྲེལ་བ།
+	Float Panel	འཕུར་ལྡིང་སྒྲོམ་གཞི།
+	Move Panel	སྒྲོམ་གཞི་སྤོ་བ།
+	Group with	མཉམ་དུ་ཚོགས་པར་བཟོ་བ།
+	Panel menu	སྒྲོམ་གཞིའི་དཀར་ཆེན།
+	Resize panel window	སྒྲོམ་གཞིའི་སྒེའུ་ཁུང་གི་ཆེ་ཆུང་བཟོ་བ།
+	Resize panels	སྒྲོམ་གཞིའི་ཆེ་ཆུང་བཟོ་བ།
+	Use Classic Mode	སྤྱིར་བཏང་གི་རྣམ་པ་སྤྱོད་པ།
+	Auto Center Preview	རང་འགུལ་གྱིས་སྔོན་ལྟ་དབུས་སུ་སྒྲིག་པ།
+	Next Document	རྗེས་མའི་ཡིག་ཆ།
+	Previous Document	སྔོན་མའི་ཡིག་ཆ།
+	W x H x Resolution	ཞེང་ × མཐོ་ × གསལ་ཚད།
+	Front Image	མདུན་གྱི་པར་རིས།
+	Frame Tool	 රාཁྲོའི་ལག་ཆ།
+	Create a new rectangular frame	གྲུ་བཞིའི་ රාཁྲོ་གསར་པ་ཞིག་བཟོ་བ།
+	Create a new elliptical frame	ཟླུམ་གཟུགས་ཀྱི་ රාཁྲོ་གསར་པ་ཞིག་བཟོ་བ།
+	Include in playback	བསྐྱར་གཏོང་ནང་དུ་འཇུག་པ།
+	Perspective Crop Tool	མཐོང་ཚུལ་གྱི་གཅོད་འཕྲི་ལག་ཆ།
+	Show Grid	དྲ་ཁྲ་སྟོན།
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	སྒྲོམ་བཟོ་འམ་ཟུར་བཞི་མནན་པ · ཟུར་བཞི་དེ་གཟུགས་ཀྱི་མཐར་འཐེན་པ · {commit} ཡིས་གཏན་འཁེལ་བྱེད་པ · Esc ཡིས་འདོར་བ།
+	Artboard Tool	ལས་ཁྲའི་ལག་ཆ།
+	Make Portrait	 ठाར་པོར་བཟོ་བ།
+	Make Landscape	ཡངས་པོར་བཟོ་བ།
+	Add New Artboard	ལས་ཁྲ་གསར་པ་ཁ་སྣོན་བྱེད་པ།
+	Freeform Pen Tool	རང་དབང་སྨྱུ་གུའི་ལག་ཆ།
+	Curvature Pen Tool	འཁྱོག་ཐིག་སྨྱུ་གུའི་ལག་ཆ།
+	Curve Fit:	འཁྱོག་ཐིག་མཐུན་སྒྲིག:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	འཐེན་ནས་རང་དབང་བྲིས་པ · {alt}-click ཡིས་ཐད་མཉམ་དུམ་བུ་བཟོ་བ · འགོ་ཚུགས་སར་བཞག་ནས་སྒོ་རྒྱག་པ།
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	མནན་ནས་འཇམ་པར་བཟོ་བ · ཐེངས་གཉིས་མནན་ནས་ཟུར་བཟོ་བ · འཐེན་ནས་སྤོ་བ · ཚེག་དང་པོར་མནན་ནས་སྒོ་རྒྱག་པ · {key} ཡིས་རྫོགས་པར་བྱེད་པ།
+	New Crop Preset…	གཅོད་འཕྲིའི་སྔོན་སྒྲིག་གསར་པ…
+	Delete Crop Preset…	གཅོད་འཕྲིའི་སྔོན་སྒྲིག་སེལ་བ…
+	Select the crop presets to delete:	སེལ་དོས་ཀྱི་གཅོད་འཕྲིའི་སྔོན་སྒྲིག་འདེམས་པ།:
+	Select the crop presets to delete	སེལ་དོས་ཀྱི་གཅོད་འཕྲིའི་སྔོན་སྒྲིག་འདེམས་པ།
+	Enter a name for the crop preset	གཅོད་འཕྲིའི་སྔོན་སྒྲིག་གི་མིང་ཞིག་འཇུག་པ།
+	There is no crop size or ratio to save	ཉར་ཚགས་བྱེད་དགོས་པའི་གཅོད་འཕྲིའི་ཆེ་ཆུང་ངམ་བསྡུར་ཚད་མེད།
+	Scale:	ཚད་སྒྱུར།:
+	Snap to Origin	འགོ་ཁུངས་སུ་སྦྲེལ་བ།
+	Search settings…	སྒྲིག་འགོད་ཚོལ་བ…
+	No matching settings	མཐུན་པའི་སྒྲིག་འགོད་མིན་འདུག
+	Loading fonts…	ཡིག་གཟུགས་སྐྱེལ་འདྲེན་བྱེད་བཞིན་ཡོད…
+	Response curve	 ප්‍රතිචར་གྱི་འཁྱོག་ཐིག
+	Tool	ལག་ཆ།
+	Simulate Pressure	གནོན་ཤུགས་འཁྲུལ་བཟོ།
+	Stroke Path…	ལམ་ཐིག་ལ་ཐིག་འབྲི་བ…
+	Background Eraser	རྒྱབ་གཞིའི་སུབ་བྱེད།
+	Healing Brush	བཅོས་སྒྲིག་སྨྱུ་གུ།
+	Spot Healing Brush	གནས་སྐབས་བཅོས་སྒྲིག་སྨྱུ་གུ།
+	Smudge	འདག་པ།
+	Sponge	སྤོང་བ།
+	Amount:	གྲངས་འབོར།:
+	Protect:	སྲུང་སྐྱོབ།:
+	Protect skin tones	པགས་པའི་མདོག་སྲུང་སྐྱོབ་བྱེད་པ།
+	Edit points to modify the curve	འཁྱོག་ཐིག་བཟོ་བཅོས་ཆེད་ཚེག་བཟོ་བཅོས་བྱེད་པ།
+	Draw to modify the curve	འཁྱོག་ཐིག་བཟོ་བཅོས་ཆེད་འབྲི་བ།
+curves	Smooth	འཇམ་པོ།
+	Smooth the curve values	འཁྱོག་ཐིག་གི་རིན་ཐང་འཇམ་པོར་བཟོ་བ།
+	Drag to draw the curve · {key}-click draws a straight line	འཐེན་ནས་འཁྱོག་ཐིག་འབྲི་བ · {key}-click ཡིས་ཐད་ཐིག་ཅིག་འབྲི་བ།
+	Edit Plane	ངོས་བཟོ་བཅོས་བྱེད་པ།
+	Create Plane	ངོས་གསར་པ་བཟོ་བ།
+	Grid Size:	དྲ་ཁྲའི་ཆེ་ཆུང་།:
+	Vanishing Point: click four corners to create a plane	མི་མངོན་པའི་ཚེག་: ངོས་ཤིག་བཟོ་ཆེད་ཟུར་བཞི་མནན་པ།
+	Vanishing Point is not active	མི་མངོན་པའི་ཚེག་ལས་འགུལ་མེད།
+	Apply Vanishing Point ({key})	མི་མངོན་པའི་ཚེག་ ({key}) སྤྱོད་པ།
+	Fix the red plane first: its corners must form a convex quad	དམར་པོའི་ངོས་དེ་སྔོན་བཟོ་བཅོས་བྱེད་པ: ཟུར་བཞི་དེ་ངེས་པར་དུ་གྲུ་བཞི་ཟུར་དོག་ཅན་དུ་གྲུབ་དགོས།
+	Onion Skin	པགས་པའི་པར་རིས།
+	Marching Ants	འགྲོ་བཞིན་པའི་གྲོག་མ།
+	On Black	ནག་པོའི་སྟེང་དུ།
+	On White	དཀར་པོའི་སྟེང་དུ།
+	On Layers	རིམ་པའི་སྟེང་དུ།
+	Show Edge	མཐའ་མཇུག་སྟོན།
+	Show Original	དངོས་གཞི་སྟོན།
+	F cycles the views; hold X to see the image	F ཡིས་མཐོང་རིས་བརྗེ་བ · པར་རིས་མཐོང་ཆེད་ X མནན་ནས་སྡོད་པ།
+	Refine Edge Brush (R)	མཐའ་མཇུག་ལེགས་སྒྲིག་སྨྱུ་གུ། (R)
+	Expand Detection Area	ངོས་འཛིན་ཁྱབ་ཁོངས་རྒྱ་སྐྱེད་པ།
+	Restore Original Edge	དངོས་གཞིའི་མཐའ་མཇུག་སླར་གསོ་བྱེད་པ།
+	Paint over hair or fur on the image; Alt paints the other mode	པར་རིས་ཀྱི་སྐྲ་འམ་པགས་པའི་སྟེང་དུ་འབྲི་བ; Alt ཡིས་རྣམ་པ་གཞན་དུ་འབྲི་བ།
+	Clear Brush Strokes	སྨྱུག་རྩེའི་རི་མོ་སུབ་པ།
+	Show rulers	ཚད་ཤིང་སྟོན།
+	Presentation	ངོམ་སྟོན།
+	Click to place · Alt-click or drag off-canvas to remove	འཇོག་ཆེད་མནན་པ · Alt-click འམ་རི་མོའི་ཕྱིར་འཐེན་ནས་སེལ་བ།
+	No document open	ཡིག་ཆ་ཁ་ཕྱེ་མེད།
+	{n} of {max} sample points	དཔེ་ལེན་ཚེག་ {max} ལས་ {n}
+	Emulsion Down	བཞུ་སྨན་འོག་ཏུ།
+	Functions	ལས་འགན།
+	Print Resolution:	པར་འདེབས་གསལ་ཚད།:
+	Use Previous Layer to Create Clipping Mask	སྔོན་མའི་རིམ་པ་སྤྱད་ནས་བཅད་པའི་ཁེབས་གཡོག་བཟོ་བ།
+	Fill with {mode}-neutral color (white)	{mode} ཡི་དཀྱིལ་མའི་ཚོས་གཞི་ (དཀར་པོ) ཡིས་བཀང་བ།
+	Fill with {mode}-neutral color (black)	{mode} ཡི་དཀྱིལ་མའི་ཚོས་གཞི་ (ནག་པོ) ཡིས་བཀང་བ།
+	Fill with {mode}-neutral color (50% gray)	{mode} ཡི་དཀྱིལ་མའི་ཚོས་གཞི་ (སྔོ་སྐྱ་ 50%) ཡིས་བཀང་བ།
+	(No neutral color exists for {mode} mode.)	({mode} རྣམ་པའི་ཆེད་དུ་དཀྱིལ་མའི་ཚོས་གཞི་མེད།)
+	Apply mask to layer before removing?	སེལ་དོག་མ་བྱས་གོང་རིམ་པར་ཁེབས་གཡོག་སྦྱར་རམ།
+	The layer or its mask changed. Drag the mask onto the Trash again.	རིམ་པ་འམ་དེའི་ཁེབས་གཡོག་བསྒྱུར་ཟིན། ཁེབས་གཡོག་དེ་བསྐྱར་དུ་གསེ་ལོང་ནང་དུ་འཐེན་པ།
+	Delete the vector mask?	དབྱིབས་འགྱུར་ཁེབས་གཡོག་སེལ་དོག་བྱེད་རམ།
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{file} ནང་དུ་དཔེ་མཚོན་ {n} ཕྱིར་འདོན་བྱས་པ།
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{group} ནས་སྨྱུག་རྩེ་ {n} ནང་འདྲེན་བྱས་པ།
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{file} ནས་དཔེ་མཚོན་ {n} ནང་འདྲེན་བྱས་པ།
+@plural	Played {n} step|Played {n} steps	རིམ་པ་ {n} བསྐྱར་གཏོང་བྱས་པ།
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	ឌིསེཀ་སྟེང་དུ་བསྒྱུར་བའི་འབྲེལ་ཡོད་སྤྱང་གྲུང་དངོས་པོ་ {n} གསར་བརྗེས་བྱས་པ།
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	དྲ་རྒྱའི་ཆེད་ཉར་བ: ཡིག་ཆ་ {n}
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	བཟོ་བཀོད་འདིས་ཟིན་ཐོར་བཀོད་པའི་རིམ་པ་ {n} བསུབས་ཟིན། བཟོ་བཀོད་གསར་བརྗེས་བྱེད་པའམ་ཡང་ན་ཉེན་བརྡ་སེལ་དགོས།
+@plural	{n} plane|{n} planes	ངོས་ {n}
+@plural	{n} preset|{n} presets	སྔོན་སྒྲིག་ {n}
+@plural	{n} sample point removed|{n} sample points removed	དཔེ་ལེན་ཚེག་ {n} བསུབས་ཟིན།
+@plural	{n} slice|{n} slices	དུམ་བུ་ {n}
+@plural	{n} step|{n} steps	རིམ་པ་ {n}
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (སྨྱུག་རྩེའི་སྔོན་སྒྲིག་ཉེན་བརྡ་ {n} ཁ་སྣོན)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} ཉེན་བརྡ་ {n} དང་བཅས།
+	Light Blue	སྔོ་སྐྱ།
+	Light Red	དམར་སྐྱ།
+	Medium Blue	སྔོ་མདོག་འབྲིང་བ།
+	Light Gray	γκྱི་སྐྱ་པོ།
+	No	མེད།
+	Yes	ཡོད།
+	Delete Smart Filters	སྤྱང་གྲུང་འཚག་ཐག་སེལ་བ།
+	Enable Smart Filters	སྤྱང་གྲུང་འཚག་ཐག་སྒོ་འབྱེད།
+	New Layer…	རིམ་པ་གསར་པ…
+	Delete Layer…	རིམ་པ་སེལ་བ…
+	Select Similar Colors	འདྲ་མཚུངས་ཀྱི་ཚོས་གཞི་འདེམས་པ།
+	New Selection	གདམ་ག་གསར་པ།
+	Canvas rotation	རི་མོའི་རྒྱབ་གཞིའི་འཁོར་བསྒྱུར།
+	Extensions	རྒྱ་སྐྱེད་ཁག
+	Libraries	མཛོད་ཁག
+	3D	3D
+	Toolbars	ལག་ཆའི་ཕྲེང་།
+	Wand	དབྱུག་གུ།
+	Healing	བཅོས་སྒྲིག
+	Pen	སྨྱུ་གུ།
+	Hand	ལག་པ།
+	Sampler	དཔེ་ལེན་མཁན།
+	Note tool	དྲན་ཐོའི་ལག་ཆ།
+	Magnetic Lasso	ཁབ་ལེན་ལྷེ་མདའ།
+	Art History Brush	སྒྱུ་རྩལ་ལོ་རྒྱུས་ཚོན་བྲིས་སྨྱུག་ཁུ།
+	Spot Healing	དམིགས་བསལ་གསོ་བཅོས།
+	Perspective Crop	ཟུར་ལྟའི་བཅད་ཟུར།
+	Dodge/Burn	འོད་གསང་/བསྲེགས་པ།
+	Dynamics	འགུལ་ཤུགས།
+	Tilt	གཡོ་འགུལ།
+	Defaults restored.	སོར་བཞག་བསྐྱར་གསོ་བྱུང་ཡོད།
+	Stop	འགོག་པ།
+	Create new set	ཚོགས་པ་གསར་བཟོ་བྱེད་པ།
+	Technology Previews	འཕྲུལ་རིག་སྔོན་ལྟ།
+	Create new layer	རིམ་པ་གསར་བཟོ་བྱེད་པ།
+	Group · {n} layer	སྡེ་ཚན། · རིམ་པ་ {n}
+	General Blend	སྤྱིར་བཏང་བསྲེས་སྦྱོར།
+	Advanced Blending	རིམ་པ་མཐོ་བའི་བསྲེས་སྦྱོར།
+	RGB	RGB
+	Spot Channel	ཚོན་མདོག་དམིགས་བསལ་ཁམས།
+	Working Gray Plate	ལས་ཀའི་སྐྱ་ཐབས་ལེབ་མོ།
+	HSL/Grayscale	HSL/སྐྱ་མདོག
+	Tone Curve	ཁ་དོག་དྲང་ཐིག
+	Split Toning	ཁ་དོག་དབྱེ་སེལ།
+	Lens Corrections	མིག་ཤེལ་དག་སྒྲིག
+	Camera Calibration	པར་ཆས་ཚད་འཇལ།
+	Snapshots	དུས་སྐབས་དྲན་འཛིན།
+	Recovery	སླར་གསོ།
+	Fill Light	ཁ་སྐོང་འོད།
+	Convert to Grayscale	སྐྱ་མདོག་ཏུ་བསྒྱུར་བ།
+	Sharpness	རྣོ་ཚད།
+	Color Noise Reduction	ཁ་དོག་ཟིང་ཆ་ཆག་སྡུད།
+	Luminance Smoothness	འོད་མདངས་འཇམ་ཚད།
+	Lens	མིག་ཤེལ།
+	ISO	ISO
+	Focal Length35mm	འཕྲེད་ཐག་རྒྱང་ཚད་ 35mm
+	Aspect Ratio	ཆེ་ཆུང་བསྡུར་ཚད།
+	Time	དུས་ཚོད།
+	Enter description…	འགྲེལ་བཤད་ནང་འཇུག་གནང་རོགས…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	ལས་རིགས་ཚད་གཞི།
+	Uncoated CMYK	ཤོག་སྣུམ་མེད་པའི་ CMYK
+	Newspaper	ཚགས་པར།
+	Working Spaces	ལས་ཀའི་བར་ཁོངས།
+	Color Management Policies	ཁ་དོག་དོ་དམ་སྲིད་ཇུས།
+	Detect Faces	གདོང་རིས་ངོས་འཛིན།
+	Localize Color Clusters	ཁ་དོག་ཚོགས་པ་ས་གནས་སུ་བཀོད་པ།
+	Duplicated selection name	པར་རིས་འདེམས་པའི་མིང་བསྐྱར་ཟློས།
+	Operation	བཀོལ་སྤྱོད།
+	New channel only	ཁམས་གསར་པ་ཁོ་ན།
+	Masked Areas	ཁེབས་པའི་ས་ཁུལ།
+	Selected Areas	འདེམས་པའི་ས་ཁུལ།
+	Color indicates	ཁ་དོག་གིས་མཚོན་པ།
+	Create Snapshot	དུས་སྐབས་དྲན་འཛིན་གསར་བཟོ་བྱེད་པ།
+	Delete Snapshot	དུས་སྐབས་དྲན་འཛིན་སུབ་པ།
+	New Snapshot	དུས་སྐབས་དྲན་འཛིན་གསར་པ།
+	Snapshot 1	དུས་སྐབས་དྲན་འཛིན་ 1
+	Step Forward	མདུན་དུ་གོམ་པ་སྤོ་བ།
+	Step Backward	ཕྱིར་གོམ་པ་སྤོ་བ།
+	Nonlinear History	རིམ་མིན་ལོ་རྒྱུས།
+	Set New Snapshot as Default	དུས་སྐབས་དྲན་འཛིན་གསར་པ་སོར་བཞག་ཏུ་འཇོག་པ།
+	Automatically Create First Snapshot	རང་འགུལ་གྱིས་དུས་སྐབས་དྲན་འཛིན་དང་པོ་བཟོ་བ།
+	Automatically Create New Snapshot When Saving	ཉར་ཚགས་བྱེད་སྐབས་རང་འགུལ་གྱིས་དུས་སྐབས་དྲན་འཛིན་གསར་པ་བཟོ་བ།
+	Show New Snapshot Dialog by Default	སོར་བཞག་ལྟར་དུས་སྐབས་དྲན་འཛིན་གསར་པའི་སྒེའུ་ཁུང་སྟོན་པ།
+	Clear History	ལོ་རྒྱུས་གཙང་སེལ་བྱེད་པ།
+	Panel Options…	པང་ལེབ་ཀྱི་འདེམས་གཞི…
+	View menu	མཐོང་སྣེའི་འདེམས་ཐོ།
+	Keep view in sync	མཐོང་སྣེ་མཉམ་དུ་སྲུང་འཛིན་བྱེད་པ།
+	{zoom}%	{zoom}%
+	Mouse Controls	མུའུ་སིའི་ཚོད་འཛིན།
+	Initial Direction of Stroke	ཚོན་བྲིས་ཀྱི་ཐོག་མའི་ཁ་ཕྱོགས།
+	Direction of Stroke	ཚོན་བྲིས་ཀྱི་ཁ་ཕྱོགས།
+	Humidity	བརླན་ཚད།
+	Auto Clean Brush	སྨྱུག་ཁུ་རང་འགུལ་གཙང་སེལ།
+	Spacing:	བར་ཐག:
+	New Layer from Brush	སྨྱུག་ཁུ་ལས་རིམ་པ་གསར་པ།
+	New Brush	སྨྱུག་ཁུ་གསར་པ།
+	New Tool Preset	ལག་ཆའི་སོར་བཞག་གསར་པ།
+	Auto-Leading	ཚན་བར་རང་འགུལ།
+	Scale Horizontally	འཕྲེད་སྒྱུར།
+	Scale Vertically	ཐད་སྒྱུར།
+	Baseline Shift	གཞི་ཐིག་སྤོ་བ།
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac རྣོ་ངར་ཅན།
+	Mac Crisp	Mac གསལ་པོ།
+	Mac Strong	Mac སྟོབས་ལྡན།
+	Mac Smooth	Mac འཇམ་པོ།
+	Superscript	གོང་རྟགས།
+	Subscript	འོག་རྟགས།
+	Ligature	ཡི་གེ་སྦྲེལ་མཐུད།
+	Alternative	ཚབ་བྱེད་སྲིད་པ།
+	Ultra Light	ཤིན་ཏུ་ཡང་བ།
+	Extra Light	ལྷག་ཏུ་ཡང་བ།
+	Semi Bold	ཅུང་ཟད་སྦོམ་པོ།
+	Extra Bold	ལྷག་ཏུ་སྦོམ་པོ།
+	Ultra Bold	ཤིན་ཏུ་སྦོམ་པོ།
+	Condensed	བསྡུས་པ།
+	First Line Indent	ཕྲེང་དང་པོའི་ནང་འཛུལ།
+	Hanging Punctuation	ཚིག་མཚམས་རྟགས་གཞལ།
+	Roman Hanging Punctuation	རོ་མན་ཚིག་མཚམས་རྟགས་གཞལ།
+	Avoid Widows/Orphans	ཕྲེང་ཁེར་རྐྱང་སྤོང་བ།
+	Compose	སྒྲིག་སྦྱོར།
+	Adobe Single-line Composer	Adobe ཕྲེང་གཅིག་སྒྲིག་བྱེད།
+	Adobe Every-line Composer	Adobe ཕྲེང་རེ་རེ་སྒྲིག་བྱེད།
+	Word Spacing	ཚིག་བར།
+	Letter Spacing	ཡི་གེའི་བར་ཐག
+	Glyph Scaling	ཡིག་གཟུགས་ཆེ་ཆུང་སྒྱུར་བ།
+	Auto-leading %	རང་འགུལ་འཕྲེད་ཐག་ %
+	Single Word Justification	ཚིག་གཅིག་དྲང་སྒྲིག
+	Justify	ཕྱོགས་མཉམ་བཟོ་བ།
+	Glyph	ཡིག་གཟུགས།
+	Alternates for Current Selection	འདེམས་ཟིན་པའི་ཚབ་བྱེད་ཐབས།
+	Digits	ཨང་གྲངས།
+	Path:	ལམ་བུ:
+	Path to Illustrator…	Illustrator ལ་འཇུག་པའི་ལམ་བུ…
+	Clipping Path	དྲས་བཅད་ལམ་བུ།
+	New Path	ལམ་བུ་གསར་པ།
+	Duplicate Path	ལམ་བུ་བསྐྱར་ཟློས།
+	Auto-Hide	རང་འགུལ་སྦེད་པ།
+	X	X
+	Y	Y
+	Frame Sync	སྒྲོམ་གཞི་མཉམ་སྒྲིག
+	Quick Sync	མགྱོགས་མྱུར་མཉམ་སྒྲིག
+	Audio	སྒྲ་ཟློས།
+	Frame Duration	སྒྲོམ་གཞིའི་དུས་ཡུན།
+	Loop	འཁོར་སྐྱོད།
+	Split at Playhead	ལྟ་ཆས་མཚམས་ནས་གཤག་པ།
+	Flatten Frames Into Clips	སྒྲོམ་གཞི་རྣམས་ཀློག་བརྙན་དུ་སྒྲིལ་བ།
+	Flatten Frames Into Layers	སྒྲོམ་གཞི་རྣམས་རིམ་པ་རུ་སྒྲིལ་བ།
+	Convert Frames > Video Layers	སྒྲོམ་གཞི་བསྒྱུར་བ་ > བརྙན་རིས་རིམ་པ།
+	New Video Layer	བརྙན་རིས་རིམ་པ་གསར་པ།
+	New Video Group	བརྙན་རིས་སྡེ་ཚན་གསར་པ།
+	Limit Playback	འཁོར་གཏོང་ཚད་བཀག་པ།
+	Enable Timeline Quick Config	དུས་ཐིག་མགྱོགས་བཀོད་སྒྲིག་སྤྱོད་པ།
+	Set Start Timecode…	འགོ་ཚུགས་དུས་ཚོད་ཨང་རྟགས་སྒྲིག་པ…
+	Timecode	དུས་ཚོད་ཨང་རྟགས།
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	ད་ལྟའི་དུས་ཚོད།
+	Out	ཕྱིར་ཐོན།
+	In	ནང་འཇུག
+	Duration	དུས་ཡུན།
+	Repeat	བསྐྱར་ཟློས།
+	Play Once	ཚར་གཅིག་འཁོར་གཏོང་བ།
+	Info Options…	གནས་ཚུལ་འདེམས་གཞི…
+	First Color Readout	ཁ་དོག་ཀློག་ལེན་དང་པོ།
+	Second Color Readout	ཁ་དོག་ཀློག་ལེན་གཉིས་པ།
+	Actual Color	དངོས་ཡོད་ཁ་དོག
+	Grayscale Slider	སྐྱ་མདོག་འགུལ་ཚད།
+	Web Color	དྲ་རྒྱའི་ཁ་དོག
+	HSB Color	HSB ཁ་དོག
+	Total Ink	ཚོན་སྣུམ་ཡོངས་རྫོགས།
+	Opacity Mask	གསང་ཚད་ཁེབས་པ།
+	Document Size	ཡིག་ཆའི་ཆེ་ཆུང་།
+	Timing	དུས་ཚོད་སྒྲིག་པ།
+	Status Information	གནས་ཚུལ་གནས་བབ།
+	Saved Multichannel	ཉར་ཚགས་བྱས་པའི་ཁམས་མང་པོ།
+	Mouse Coordinates	མུའུ་སིའི་ས་ཁྲ།
+	Ruler Units	ཚད་ཤིང་གི་ལྷུ་ལག
+	Hide	སྦེད་པ།
+	Restore last viewed comp	མཐོང་མྱོང་བའི་བཟོ་བཀོད་མཐའ་མ་སོར་ཆུད་པ།
+	Select All Layers	རིམ་པ་ཚང་མ་འདེམས་པ།
+	Keep proportions	ཆེ་ཆུང་ཆ་སྙོམས་སྲུང་བ།
+	Interpolation	བར་འཇུག་ཚོན་རྩིས།
+	Caption	པར་འགྲེལ།
+	Caption Credits	པར་འགྲེལ་རྩོམ་པ་པོ།
+	Keywords	གཙོ་འཛིན་ཚིག་ཚོགས།
+	Copyright Info URL	དཔེ་སྐྲུན་དབང་ཆའི་གནས་ཚུལ་ URL
+	Copyright Status	དཔེ་སྐྲུན་དབང་ཆའི་གནས་བབ།
+	Copyrighted	དཔེ་སྐྲུན་དབང་ཆ་ཡོད་པ།
+	Public Domain	སྤྱི་སྤྱོད་ཁྱབ་ཁོངས།
+	Unknown	མ་ཤེས་པ།
+	Credit	མཚན་གསོལ།
+	Transmission Reference	སྤེལ་བའི་དཔྱད་གཞི།
+	Urgency	ཛམ་དྲག
+	High	མཐོ་པོ།
+	Low	དམའ་པོ།
+	Category	དབྱེ་ཁོགས།
+	Supplemental Categories	ཁ་སྣོན་དབྱེ་ཁོགས།
+	Object Name / Title	དངོས་པོའི་མིང་ / ཁ་བྱང་།
+	Date Created	གསར་བཟོ་བྱས་པའི་ཚེས་གྲངས།
+	City	གྲོང་ཁྱེར།
+	Province / State	ཞིང་ཆེན་ / རྒྱལ་ཁབ།
+	Country	རྒྱལ་ཁབ།
+	Byline	རྩོམ་པ་པོའི་མིང་།
+	Byline Title	རྩོམ་པ་པོའི་ཁ་བྱང་།
+	Phone	ཁ་པར།
+	Email	གློག་འཕྲིན།
+	URLs	URLs
+	Last Modified	བཟོ་བཅོས་མཐའ་མ།
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	པར་ཆས་དཔེ་རྟགས།
+	Camera Make	པར་ཆས་བཟོ་ཁང་།
+	EXIF Version	EXIF པར་གཞི།
+	Exposure Program	འོད་སྟོན་ལས་རིམ།
+	Aperture	འོད་སྒོ།
+	Shutter Speed	པར་མིག་མགྱོགས་ཚད།
+	Metering Mode	འོད་ཚད་འཇལ་ཐབས།
+	Light Source	འོད་ཁུངས།
+	Flash	འོད་མདངས།
+	Lens Info	མིག་ཤེལ་གནས་ཚུལ།
+	ISO Speed	ISO མགྱོགས་ཚད།
+	Subject Distance	དམིགས་འབེན་བར་ཐག
+	DateTime Original	ཐོག་མའི་ཚེས་གྲངས་དང་དུས་ཚོད།
+	Create Date	བཟོ་བའི་ཚེས་གྲངས།
+	Modify Date	བཟོ་བཅོས་ཚེས་གྲངས།
+	Raw Data	མ་ཡིག་གཞི་གྲངས།
+	Import…	ནང་འདྲེན་…
+	PDF Presentation…	PDF འགྲེམས་སྟོན་…
+	Create Multiple Picture Packages	པར་རིས་ཁུག་མ་མང་པོ་བཟོ་བ།
+	Picture Package…	པར་རིས་ཁུག་མ…
+	Web Photo Gallery…	དྲ་རྒྱའི་པར་རིས་བང་ཁ…
+	Choose…	འདེམས་པ…
+	Select Folder…	ཡིག་ཁུག་འདེམས་པ…
+	Override Action "Save" Commands	བྱ་བའི་ \\"ཉར་ཚགས་\\" བཀའ་རྒྱ་བརྗེ་བ།
+	Compatibility	མཐུན་འཕྲོད་རང་བ།
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	ICC རི་མོ་མཉམ་དུ་བཞག་པ།
+	Error File	ནོར་འཁྲུལ་ཡིག་ཆ།
+	Stop For Errors	ནོར་འཁྲུལ་བྱུང་ན་མཚམས་འཇོག་པ།
+	Log Errors To File	ནོར་འཁྲུལ་ཡིག་ཆར་ཟིན་ཐོར་འགོད་པ།
+	Errors	ནོར་འཁྲུལ།
+	Settings	སྒྲིག་བཀོད།
+	Settings:	སྒྲིག་བཀོད:
+	Working Space	ལས་ཀའི་བར་ཁོངས།
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	སྐྱ་མདོག:
+	Spot:	དམིགས་བསལ:
+	Advanced Controls	ཚོད་འཛིན་མཐོ་བ།
+	Desaturate Monitor Colors By	ལྟེ་གནས་ཀྱི་མདོག་དམཱུན་དུ་གཏོང་བ།
+	Blend RGB Colors Using Gamma 1.0	Gamma 1.0 སྤྱད་ནས་ RGB ཁ་དོག་བསྲེས་པ།
+	Profile Mismatches: Ask When Opening	རི་མོ་མི་མཐུན་པ: ཁ་ཕྱེ་སྐབས་འདྲི་བ།
+	Ask When Pasting	སྦྱར་སྐབས་འདྲི་བ།
+	Missing Profiles: Ask When Opening	རི་མོ་བརླགས་པ: ཁ་ཕྱེ་སྐབས་འདྲི་བ།
+	Embed profiles	རི་མོ་ནང་འཇུག་བྱེད་པ།
+	Ask Before Saving Saved Embedded	ནང་འཇུག་རི་མོ་མ་ཉར་སྔོན་དུ་འདྲི་བ།
+	Coerce to sRGB	sRGB ཏུ་བསྒྱུར་བ།
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	རིས་མདོངས་དང་དྲ་རྒྱ།
+	Minimalistic	རྒྱས་སྤྲོས་མེད་པ།
+	Expand All Groups	ཚོགས་པ་ཚང་མ་ཁ་ཕྱེ་བ།
+	Photo (2 × 3 in)	པར་རིས། (2 × 3 in)
+	Photo (4 × 6 in)	པར་རིས། (4 × 6 in)
+	Photo (5 × 7 in)	པར་རིས། (5 × 7 in)
+	Photo (8 × 10 in)	པར་རིས། (8 × 10 in)
+	Recent Items	ཉེ་ཆར་གྱི་དངོས་པོ།
+	Delete Preset…	སྔོན་སྒྲིག་སེལ་བ…
+	Preset Name:	སྔོན་སྒྲིག་མིང་།
+	Width and Height	རྒྱ་ཁྱོན་དང་མཐོ་ཚད།
+	Color Profile	ཚོས་གཞིའི་སྣེ་འཛིན།
+	Units	ཚད་གཞི།
+	Create new count group	གྲངས་ཀའི་ཚོགས་པ་གསར་པ་བཟོ་བ།
+	Adjustment Layer	བཟོ་བཅོས་རིམ་པ།
+	Drag to move the layer	རིམ་པ་སྤོ་ཆེད་འཐེན་པ།
+	Go to Layer	རིམ་པར་འགྲོ་བ།
+	After (X)	རྗེས་སུ། (X)
+	Current	ད་ལྟའི་བ།
+	Reference point location	དཔྱད་གཞིའི་གནས་ས།
+	Toggle reference point	དཔྱད་གཞིའི་གནས་ས་བརྗེ་བ།
+	Add Pins	གཟེར་ཁ་སྣོན་པ།
+	Delete Pins	གཟེར་ཁ་སེལ་བ།
+	Rotate Auto	རང་འགུལ་འཁོར་བ།
+	Rotate Fixed	བརྟན་པོར་འཁོར་བ།
+	Select Plane	ངོས་འདེམས་པ།
+	Measure	ཚད་ལེན་པ།
+	Heal	གསོ་བ།
+	Heal Off	གསོ་བ་བཀག་པ།
+	Heal On	གསོ་བ་སྤྱད་པ།
+	Heal Auto	རང་འགུལ་གསོ་བ།
+	Blend	བསྲེ་བ།
+	Brush Size	སྨྱུག་ཁའི་ཆེ་ཆུང་།
+	Heal Color	གསོ་བའི་ཚོས་གཞི།
+	Result	གྲུབ་འབྲས།
+	Duplicate	འདྲ་བཤུས་རྒྱག་པ།
+	Fast	མགྱོགས་པོ།
+	Accurate	དག་པོ།
+	Add to	ཁ་སྣོན་རྒྱག་ས།
+	Subtract from	འཕྲི་བ།
+	Intersect with	སྣོལ་མཚམས།
+	Capture Comp	བཟོ་བཀོད་ལེན་པ།
+	No Layer Comps	རིམ་པའི་བཟོ་བཀོད་མེད་པ།
+	Adobe PDF Presets…	Adobe PDF སྔོན་སྒྲིག…
+	3D…	3D…
+	Technology Previews…	ལག་རྩལ་སྔོན་ལྟ…
+	Add a mask  (from the selection; ⌥ inverts)	ཁ་གདོང་སྣོན་པ། (འདེམས་ཁོག་ནས། ⌥ ལྡོག་ཕྱོགས་སུ་བསྒྱུར་བ)
+	Add to selection  (⇧)	འདེམས་ཁོག་ལ་སྣོན་པ། (⇧)
+	Airbrush: keeps painting while the pointer rests.	མཁའ་རླུང་སྨྱུག་གུ: མདའ་རྟེན་ངལ་གསོ་སྐབས་ཚོན་འབྱུག་མུས་ཡིན་པ།
+	Click the first point or press ↵ to close · Esc cancels	གནས་དང་པོར་བསྣུན་པའམ་ ↵ བཙུར་ནས་ཁ་རྒྱག་པ · Esc བטלབྱེད་པ
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	གནས་སྣོན་པར་བསྣུན་པ · ཕྱིར་འཐེན་པའམ་ ⌘/Ctrl-བསྣུན་པའམ་ Delete བསུབ་པ
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	བསྣུན་ནས་འཇུག་པ། ⌥-བསྣུན་ནས་ཟུར་འདོར་སེལ་བ། ལྡབ་བསྣུན་གྱིས་བཟོ་ལྟའི་གདམ་ཁར་འགྲོ་བ
+	Click to zoom in  ·  ⌥-click to zoom out	བསྣུན་ནས་ཆེ་རུ་གཏོང་བ · ⌥-བསྣུན་ནས་ཆུང་དུ་གཏོང་བ
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	བསྣུན: ཟུར · འཐེན: འཇམ་པོ · གནས་ཐོག་མར་བསྣུན: ཁ་རྒྱག་པ · ↩ ཚར་བ · Esc བཏལ
+	Commit Perspective Warp (↩)	བལྟ་ཕྱོགས་བརྗེ་སྒྱུར་སྒྲིག་འཇུག་བྱེད་པ (↩)
+	Commit Puppet Warp (↩)	ཚངས་སྐུད་བརྗེ་སྒྱུར་སྒྲིག་འཇུག་བྱེད་པ (↩)
+	Commit any current edits (⌘↩)	ད་ལྟའི་བཟོ་བཅོས་རྣམས་སྒྲིག་འཇུག་བྱེད་པ (⌘↩)
+	Commit current crop operation  (↵)	ད་ལྟའི་བཅད་བཟོའི་ལས་ཀ་སྒྲིག་འཇུག་བྱེད་པ (↵)
+	Commit transform (↩)	བརྗེ་སྒྱུར་སྒྲིག་འཇུག་བྱེད་པ (↩)
+	Commit warp (↩)	བརྗེ་བསྒྱུར་སྒྲིག་འཇུག་བྱེད་པ (↩)
+	Create a new layer  (⇧⌘N)	རིམ་པ་གསར་པ་བཟོ་བ (⇧⌘N)
+	Custom pattern	རང་མོས་དཔེ་རིས།
+	General Brushes	སྤྱིར་བཏང་སྨྱུག་ཁ།
+	Grid  (⌘')	དྲ་མིག (⌘\\u0027)
+	Intersect with selection  (⇧⌥)	འདེམས་ཁོག་དང་སྣོལ་བ (⇧⌥)
+	New document…     ⌘N	ཡིག་ཆ་གསར་པ…     ⌘N
+	Open…     ⌘O	ཁ་ཕྱེ་བ…     ⌘O
+	Rulers  (⌘R)	ཚད་ཤིང་། (⌘R)
+	Search commands (⌘K)	བཀོད་ཁྱབ་འཚོལ་བ (⌘K)
+	Show Guides  (⌘;)	ཁྲིད་ཡིག་སྟོན་པ (⌘;)
+	Subtract from selection  (⌥)	འདེམས་ཁོག་ནས་འཕྲི་བ (⌥)
+	Uses the foreground and background colors.	མདུན་ངོས་དང་རྒྱབ་ངོས་ཀྱི་ཚོས་གཞི་བེད་སྤྱོད་པ།
+	↑↓ navigate   ↵ run   esc close	↑↓ འགྲོ་ས།   ↵ བཀོལ་སྤྱོད།   esc ཁ་རྒྱག་པ།
+	Adds grain to the soft edges of the brush tip.	སྨྱུག་ཁའི་ཟུར་འཇམ་པོར་འབྲས་བུ་སྣོན་པ།
+	Keeps the current texture when switching presets.	སྔོན་སྒྲིག་བརྗེ་དུས་ད་ལྟའི་ཚེམ་བཟོ་འཛིན་པ།
+	Watercolour look: lighter interior, darker rims.	ཆུ་ཚོན་བཟོ་ལྟ: ནང་ཁོལ་སྐྱ་བ། ཟུར་ཁ་ནག་པོ།
+	Collapse group  (⌥-click: all groups)	ཚོགས་པ་བསྡུ་བ (⌥-བསྣུན: ཚོགས་པ་ཚང་མ)
+	Expand group  (⌥-click: all groups)	ཚོགས་པ་རྒྱ་སྐྱེད་པ (⌥-བསྣུན: ཚོགས་པ་ཚང་མ)
+	Hide the layer's effects  (⌥-click: all layers)	རིམ་པའི་འབྲས་བུ་སྦེད་པ (⌥-བསྣུན: རིམ་པ་ཚང་མ)
+	Show the layer's effects  (⌥-click: all layers)	རིམ་པའི་འབྲས་བུ་སྟོན་པ (⌥-བསྣུན: རིམ་པ་ཚང་མ)
+cameraRaw	Blacks	ནག་པོ།
+cameraRaw	Masking	ཁ་གདོང་བཟོ་བ།
+cameraRaw	Luminance	འོད་མདངས།
+cameraRaw	Color	ཚོས་གཞི།
+cameraRaw	Vibrance	གསོན་ཤུགས།
+cameraRaw	Color Grading	ཚོས་གཞི་རིམ་སྒྲིག
+cameraRaw	Global	སྤྱི་ཁྱབ།
+cameraRaw	Hue	ཚོས་མདོག
+cameraRaw	Luminance Detail	འོད་མདངས་ཞིབ་ཕྲ།
+cameraRaw	Color Detail	ཚོས་གཞི་ཞིབ་ཕྲ།
+cameraRaw	Roughness	རྩུབ་ཚད།
+cameraRaw	Whites	དཀར་པོ།
+	Content-Aware Move Tool	ནང་དོན་རྟོགས་པའི་སྤོ་འགུལ་ལག་ཆ།
+layerLabel	No Color	ཚོས་གཞི་མེད་པ།
+	Preferences…	དགའ་གཅེས་སྒྲིག་འགོད་…
+	Actual Pixels	དངོས་ཡོད་པེ་ལིས།
+	Clipping Mask	བསྣོལ་མཚམས་ཁ་གདོང།
+	Tool Options	ལག་ཆའི་གདམ་ཁ།
+	Color Picker	ཚོས་གཞི་འདེམས་བྱེད།
+	Color Swatches	ཚོས་གཞིའི་དཔེ་མཚོན།
+	Linear Dodge	ཐད་རྒྱུག་སྙོམས་སྒྲིག
+	Preview Image	པར་རིས་སྔོན་ལྟ།
+	Save As	གཞན་ཉར་བྱེད་པ།
+	Remove All	ཡོངས་སུ་སེལ་བ།
+	Unlock	ལྡེ་མིག་གྲོལ་བ།
+	Enable	སྤྱོད་འགོ་ཚུགས་པ།
+	Disable	སྤྱོད་མཚམས་འཇོག་པ།
+	On	སྤྱད་པ།
+	Clear Selection	འདེམས་ཁོག་སྟོངས་པར་བཟོ་བ།
+	Invert Selection	འདེམས་ཁོག་ལྡོག་པ།
+	Select Inverse	ལྡོག་ཕྱོགས་འདེམས་པ།
+	Contract	བསྡུས་པ།
+	Sample Size	དཔེ་ཚད་ཆེ་ཆུང་།
+	Strength	སྟོབས་ཤུགས།
+	Gamma	Gamma
+	Input	ནང་འཇུག
+	Input Levels	ནང་འཇུག་རིམ་པ།
+	Output Levels	ཕྱིར་འདོན་རིམ་པ།
+	Layer Styles	རིམ་པའི་བཟོ་ལྟ།
+	Blending Mode	བསྲེ་ཐབས།
+	Fill Color	ཁེངས་ཚོས།
+	Stroke Color	འབྲི་ཐིག་ཚོས་གཞི།
+	Stroke Width	འབྲི་ཐིག་རྒྱ་ཁྱོན།
+	Shadow	གྲིབ་མ།
+	Adjustment Layers	བཟོ་བཅོས་རིམ་པ།
+	Text Layer	ཡིག་རིགས་རིམ་པ།
+	Documents	ཡིག་ཆ།
+	File Name	ཡིག་ཆའི་མིང་།
+	File Format	ཡིག་ཆའི་རྣམ་པ།
+	Compression	གནོན་ཤུགས།
+	Artboards	བཟོ་འགོད་བྱང་བུ།
+	Snap to Grid	དྲ་མིག་ལ་སྦྲེལ་བ།
+	Full Screen	ཡོངས་ཁྱབ།
+	Fullscreen	ཡོངས་ཁྱབ།
+	Workspaces	ལས་ཡུལ།
+	Show All	ཚང་མ་སྟོན་པ།
+	Hidden	བསྒྲིབས་པ།
+	Duplicate Layer	རིམ་པ་འདྲ་བཤུས་རྒྱག་པ།
+	Ungroup	ཚོགས་པ་དབྱེ་བ།
+	Lock Transparent Pixels	དྭངས་གསལ་པེ་ལིས་ལྡེ་མིག་རྒྱག་པ།
+	Lock Image Pixels	པར་རིས་པེ་ལིས་ལྡེ་མིག་རྒྱག་པ།
+	Lock Position	གནས་ས་ལྡེ་མིག་རྒྱག་པ།
+	Lock All	ཚང་མ་ལྡེ་མིག་རྒྱག་པ།
+	Show Rulers	ཚད་ཤིང་སྟོན་པ།
+	Guide Layout…	ཁྲིད་ཡིག་བཟོ་བཀོད…
+	Page Setup…	ཤོག་ངོས་སྒྲིག་འགོད…
+	Reset Preferences	དགའ་གཅེས་སྒྲིག་འགོད་སླར་གསོ་བ།
+	Documentation	ཡིག་ཆ།
+	Check for Updates	དུས་མཐུན་ཡོད་མེད་བརྟག་པ།
+	Loading…	ཁུར་བཞིན་པ…
+	Processing…	བཟོ་བཞིན་པ…
+	Saving…	ཉར་བཞིན་པ…
+	Exporting…	ཕྱིར་འདོན་བྱེད་བཞིན་པ…
+	Please wait…	ཐུགས་རྗེས་གནང་སྒུག་རོགས…
+	No selection	འདེམས་ཁོག་མེད་པ།
+	No layers	རིམ་པ་མེད་པ།
+	No recent files	ཉེ་ཆར་གྱི་ཡིག་ཆ་མེད་པ།
+	Unsupported file format	རྒྱབ་སྐྱོར་མེད་པའི་ཡིག་ཆའི་རྣམ་པ།
+	Failed to open file	ཡིག་ཆ་ཁ་ཕྱེ་ཐུབ་མེད་པ།
+	Failed to save file	ཡིག་ཆ་ཉར་ཐུབ་མེད་པ།
+	Operation canceled	ལས་ཀ་བཏལ་ཡོད།
+	Changes have not been saved.	བཟོ་བཅོས་རྣམས་ཉར་མེད།
+	Are you sure?	ངེས་པ་ཡིན་ནམ།
+	Discard Changes	བཟོ་བཅོས་སྣང་མེད་དུ་གཏོང་བ།
+	Recent Files	ཉེ་ཆར་གྱི་ཡིག་ཆ།
+	Open File	ཡིག་ཆ་ཁ་ཕྱེ་བ།
+	Save File	ཡིག་ཆ་ཉར་བ།
+	Save Changes	བཟོ་བཅོས་ཉར་བ།
+	Rendering…	བཟོ་འདོན་བྱེད་བཞིན་པ…
+	Importing…	ནང་འདྲེན་བྱེད་བཞིན་པ…
+	Ready	གྲ་སྒྲིག་ཨང་ཡིན།
+	Failed	མ་འགྲུབ་པ།
+	Warning	དྲན་སྐུལ།
+	Information	གནས་ཚུལ།
+	Retry	ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད་པ།
+	Continue	མུ་མཐུད་པ།
+	Skip	འདོར་བ།
+	Resume	མུ་མཐུད་ནས་སྒྲུབ་པ།
+	Reset All	ཚང་མ་སླར་གསོ་བ།
+	Defaults	སྔོན་སྒྲིག
+	Apply to All	ཚང་མར་བཀོལ་སྤྱོད་པ།
+	Confirm	གཏན་འཁེལ།
+	Finish	ཚར་བ།
+	Back	རྒྱབ་ཏུ།
+	Next	རྗེས་མ།
+	Previous	སྔོན་མ།
+	More	མང་བ།
+	Less	ཉུང་བ།
+	Manual	ལག་བསྟར།
+	Disabled	སྤྱད་མེད་པ།
+	Locked	ལྡེ་མིག་བརྒྱབ་པ།
+	Unlocked	ལྡེ་མིག་གྲོལ་བ།
+	Delete…	སེལ་བ…
+	Create…	གསར་བཟོ་…
+	Edit…	བཟོ་བཅོས་…
+	Change…	བརྗེ་བ…
+	Transformation	བརྗེ་སྒྱུར།
+	Scaling	ཆེ་ཆུང་སྒྲིག་པ།
+	Canvas Size	རི་མོའི་རྒྱ་ཁྱོན།
+	Percentage	བརྒྱ་ཆ།
+	Degrees	ཚད་ཀ
+	Middle	དཀྱིལ།
+	Diameter	អង្གས།
+	Intensity	དྲག་ཚད།
+	Sensitivity	ཚོར་སླ་ཚད།
+	Softness	འཇམ་ཚད།
+	Feather Radius	སྤུས་འཇམ་ཟླུམ་ཐིག
+	Library	མཛོད་ཁང།
+	Layer Properties	རིམ་པའི་ཁྱད་ཆོས།
+	Groups	ཚོགས་པ།
+	Masks	ཁ་གདོང་།
+	Add Mask	ཁ་གདོང་སྣོན་པ།
+	Delete Mask	ཁ་གདོང་སེལ་བ།
+	Invert Mask	ཁ་གདོང་ལྡོག་པ།
+	Enable Mask	ཁ་གདོང་སྤྱོད་པ།
+	Disable Mask	ཁ་གདོང་མཚམས་འཇོག་པ།
+	Apply Mask	ཁ་གདོང་བཀོལ་སྤྱོད་པ།
+	Import Settings	སྒྲིག་འགོད་ནང་འདྲེན་བྱེད་པ།
+	Export Settings	སྒྲིག་འགོད་ཕྱིར་འདོན་བྱེད་པ།
+	Shortcut	མགྱོགས་མཐེབ།
+	Shortcuts	མགྱོགས་མཐེབ།
+	Keyboard	མཐེབ་གཞོང་།
+	Mouse	མོསི།
+	Tablet	འབྲི་དེབ།
+	Display	འཆར་ཤེལ།
+	Panel	པང་ལེགས།
+	Hide Grid	དྲ་མིག་སྦེད་པ།
+	Fit to Window	སྒེའུ་ཁུང་དང་བསྟུན་པ།
+	Live Preview	དུས་མཉམ་སྔོན་ལྟ།
+	Before	སྔོན་ལ།
+	After	རྗེས་སུ།
+	Compare	བསྡུར་བ།
+	File Size	ཡིག་ཆའི་ཆེ་ཆུང་།
+	Filename	ཡིག་ཆའི་མིང་།
+	Folder	ཡིག་ཁོག
+	Open Folder	ཡིག་ཁོག་ཁ་ཕྱེ་བ།
+	Choose Folder	ཡིག་ཁོག་འདེམས་པ།
+	Browse	བཤར་ལྟ།
+	Find	འཚོལ་བ།
+	Replace	བརྗེ་བ།
+	Date	ཚེས་གྲངས།
+	Learn More	ཞིབ་ཕྲའི་གནས་ཚུལ་ཤེས་པ།
+	Report a Bug	སྐྱོན་ཆ་སྙན་སེང་ཞུ་བ།
+	Updates	དུས་མཐུན།
+	Update	དུས་མཐུན་བཟོ་བ།
+	Restart Required	བསྐྱར་སློང་དགོས་པ།
+	Restart	བསྐྱར་སློང་བྱེད་པ།
+	Quit	འདོར་བ།
+	Quit PhotoSplice	PhotoSplice སྒོ་རྒྱག་པ།
+	Close Window	སྒེའུ་ཁུང་ཟླུམ་པ།
+	New Window	སྒེའུ་ཁུང་གསར་པ།
+	Open Image	པྲིས་བཤུས་ཁ་ཕྱེ་བ།
+	Save Image	པྲིས་བཤུས་ཉར་ཚགས་པ།
+	Export Image	པྲིས་བཤུས་ཕྱིར་འདྲེན་པ།
+	Import Image	པྲིས་བཤུས་ནང་འཇུག་པ།
+	Export As	གཞན་དུ་ཕྱིར་འདྲེན་པ།
+	Export to	ཕྱིར་འདྲེན་ཡུལ།
+	Export Options	ཕྱིར་འདྲེན་འདེམས་གཞི།
+	Import Options	ནང་འཇུག་འདེམས་གཞི།
+	No Selection	འདེམས་ཁོངས་མེད་པ།
+	No Document	ཡིག་ཆ་མེད་པ།
+	No Image	པྲིས་བཤུས་མེད་པ།
+	No Layers	རིམ་པ་མེད་པ།
+	No Results	འབྲས་བུ་མེད་པ།
+	No Results Found	འབྲས་བུ་མ་རྙེད་པ།
+	Nothing to Undo	ཕྱིར་འཐེན་བྱ་རྒྱུ་མེད་པ།
+	Nothing to Redo	བསྐྱར་འདོན་བྱ་རྒྱུ་མེད་པ།
+	Changes Saved	བཟོ་བཅོས་ཉར་ཚགས་ཟིན་པ།
+	Unsaved Changes	བཟོ་བཅོས་ཉར་ཚགས་མ་བྱས་པ།
+	Save before closing?	སྒོ་མ་རྒྱག་གོང་ཉར་ཚགས་བྱེད་དམ།
+	Are you sure you want to quit?	ཁྱོད་ཀྱིས་ངེས་པར་དུ་འདོར་འདོད་དམ།
+	The file could not be opened.	ཡིག་ཆ་འདི་ཁ་ཕྱེ་མ་ཐུབ།
+	The file could not be saved.	ཡིག་ཆ་འདི་ཉར་ཚགས་བྱེད་མ་ཐུབ།
+	Unsupported format	རྒྱབ་སྐྱོར་མེད་པའི་རྣམ་གཞག
+	Out of memory	དྲན་ཤེས་མི་འདང་བ།
+	Permission denied	དབང་ཚད་མེད་པ།
+	File not found	ཡིག་ཆ་མ་རྙེད་པ།
+	Operation failed	ལས་འགན་མ་གྲུབ་པ།
+	Operation completed	ལས་འགན་གྲུབ་པ།
+	Operation cancelled	ལས་འགན་ཕྱིར་འཐེན་ཟིན་པ།
+	Sharpen Amount	རྣམ་པ་གསལ་ཚད་འབོར་ཚད།
+	Sharpen Radius	རྣམ་པ་གསལ་ཚད་ཀྱི་རྒྱ་ཁྱོན།
+	Sharpen Detail	རྣམ་པ་གསལ་ཚད་ཀྱི་ཞིབ་ཕྲ།
+	Sharpen Masking	རྣམ་པ་གསལ་ཚད་ཀྱི་ཁེབས་པ།
+	Noise Luminance	འོད་ཟེར་ཟིང་ཆ།
+	Noise Luminance Detail	འོད་ཟེར་ཟིང་ཆའི་ཞིབ་ཕྲ།
+	Noise Color	ཚོས་གཞིའི་ཟིང་ཆ།
+	Noise Color Detail	ཚོས་གཞིའི་ཟིང་ཆའི་ཞིབ་ཕྲ།
+	Grain Amount	འབྲུ་མང་ཚད།
+	Grain Size	འབྲུ་ཆེ་ཆུང་།
+	Grain Roughness	འབྲུ་རྩུབ་ཚད།
+	Vignette Roundness	ཟུར་བཅད་ཟླུམ་ཚད།
+	Vignette Feather	ཟུར་བཅད་མཁྲེགས་འཇམ།
+	Vignette Highlights	ཟུར་བཅད་འོད་ཆེ།
+	Vignette Style	ཟུར་བཅད་བཟོ་ལྟ།
+	Planes	ངོས་སྙོམས།
+	Plane	ངོས་སྙོམས།
+	Shadow Amount	གྲིབ་ནག་འབོར་ཚད།
+	Shadow Tone	གྲིབ་ནག་ཚོས་གཞི།
+	Shadow Radius	གྲིབ་ནག་རྒྱ་ཁྱོན།
+	Highlight Amount	འོད་ཆེ་འབོར་ཚད།
+	Highlight Tone	འོད་ཆེ་ཚོས་གཞི།
+	Highlight Radius	འོད་ཆེ་རྒྱ་ཁྱོན།
+	Midtone	དཀྱིལ་ཐིག
+	Black Clip	ནག་པོ་གཅོད་པ།
+	White Clip	དཀར་པོ་གཅོད་པ།
+	Fuzziness	མོག་མོག་ཚད།
+	Source Layer	ཁུངས་ཀྱི་རིམ་པ།
+	Neutralize	དོ་མཉམ་བཟོ་བ།
+	Use Selection In Source	ཁུངས་སུ་འདེམས་ཁོངས་སྤྱོད་པ།
+	Use Selection In Target	དམིགས་སུ་འདེམས་ཁོངས་སྤྱོད་པ།
+	Flame Type	མེ་ལྕེའི་རིགས་ནི།
+	Randomize Length	ക്രമསྒྲིག་མེད་པའི་རིང་ཚད།
+	Interval	བར་མཚམས།
+	Adjust Interval For Loops	འཁོར་བསྐྱོད་ཀྱི་བར་མཚམས་སྒྲིག་པ།
+	Use Custom Color	རང་མོས་ཚོས་གཞི་སྤྱོད་པ།
+	Flame Lines	མེ་ལྕེའི་ཐིག་ལམ།
+	Flame Bottom Alignment	མེ་ལྕེའི་གཞི་སྒྲིག
+	Flame Style	མེ་ལྕེའི་བཟོ་ལྟ།
+	Flame Shape	མེ་ལྕེའི་དབྱིབས།
+	Randomize Shapes	དབྱིབས་གཏོར་སྤེལ་བ།
+	Frame	སྒྲོམ་གཞི།
+	Arrangement	བཀོད་སྒྲིག
+	Thickness	སྦོམ་ཚད།
+	Vine Color	འཁྱོག་ཤིང་གི་ཚོས་གཞི།
+	Flower Color	མེ་ཏོག་གི་ཚོས་གཞི།
+	Leaf Color	ལོ་མའི་ཚོས་གཞི།
+	Base Tree Type	ཤིང་སྡོང་གཞི་མའི་རིགས།
+	Light Direction	འོད་ཀྱི་ཁ་ཕྱོགས།
+	Leaves Amount	ལོ་མ་འབོར་ཚད།
+	Leaves Size	ལོ་མ་ཆེ་ཆུང་།
+	Branches Height	ཡན་ལག་མཐོ་ཚད།
+	Branches Thickness	ཡན་ལག་སྦོམ་ཚད།
+	Default Leaves	སྔོན་སྒྲིག་ལོ་མ།
+	Leaves Color	ལོ་མའི་ཚོས་གཞི།
+	Custom Branch Color	རང་མོས་ཡན་ལག་ཚོས་གཞི།
+	Branches Color	ཡན་ལག་ཚོས་གཞི།
+	Flat Shading	ངོས་སྙོམས་གྲིབ་བཟོ།
+	Date and Time	ཚེས་གྲངས་དང་དུས་ཚོད།
+	Scale Units	ཚད་གཞིའི་འཇལ་བྱེད།
+	Scale Factor	ཆེ་ཆུང་སྒྱུར་བྱེད།
+	Area	རྒྱ་ཁྱོན།
+	Perimeter	མཐའ་སྐོར།
+	Circularity	ཟླུམ་ཚད།
+	Gray Value (Minimum)	ཁྲྲ་མདོག་རིན་ཐང་ཆེས་ཆུང་བ།
+	Gray Value (Maximum)	ཁྲྲ་མདོག་རིན་ཐང་ཆེས་ཆེ་བ།
+	Gray Value (Mean)	ཁྲྲ་མདོག་རིན་ཐང་འབྲིང་མ།
+	Gray Value (Median)	ཁྲྲ་མདོག་རིན་ཐང་དཀྱིལ་མ།
+	Integrated Density	ཕྱོགས་བསྡོམས་སྟུག་ཚད།
+	Length	རིང་ཚད།
+	In Black	ནང་འཇུག་ནག་པོ།
+	In White	ནང་འཇུག་དཀར་པོ།
+	Out Black	ཕྱིར་འདྲེན་ནག་པོ།
+	Out White	ཕྱིར་འདྲེན་དཀར་པོ།
+	Tint Color	ཚོས་གཞིའི་བྱུག་བྱད།
+	Stops	མཚམས་ཚིག
+	Center X	དཀྱིལ་ X
+	Center Y	དཀྱིལ་ Y
+	Cell Size	དྲ་མིག་ཆེ་ཆུང་།
+	Generators	བཟོ་སྐྲུན་བྱེད་པོ།
+	Wavelength Min	རླབས་རྫོང་ཆེས་ཆུང་བ།
+	Wavelength Max	རླབས་རྫོང་ཆེས་ཆེ་བ།
+	Amplitude Min	རྒྱ་ཁྱོན་ཆེས་ཆུང་བ།
+	Amplitude Max	རྒྱ་ཁྱོན་ཆེས་ཆེ་བ།
+	Undefined Areas	ངེས་གཏན་མེད་པའི་ཁོངས་ཁོನ್།
+	Preserve	སྲུང་སྐྱོབ་བྱེད་པ།
+	Max Radius	རྒྱ་ཁྱོན་ཆེས་ཆེ་བ།
+	Depth Mode	ཟབ་ཚད་རྣམ་པ།
+	Solid Front Faces	མདུན་ངོས་སྲ་མཁྲེགས།
+	Mask Incomplete Blocks	ཆ་མ་ཚང་བའི་དྲྭ་མིག་ཁེབས་པ།
+	Stylization	བཟོ་ལྟ་གཏོད་པ།
+	Cleanliness	གཙང་སྦྲ་ཚད།
+	Bristle Detail	ཁྱབ་བྱེད་ཞིབ་ཕྲ།
+	Lighting	འོད་སྤྲོ།
+	Shine	འོད་མདངས།
+	Max Offset	གཡོ་འཛོལ་ཆེས་ཆེ་བ།
+	Map Document	ས་ཁྲའི་ཡིག་ཆ།
+	Map Path	ས་ཁྲའི་ལམ་ཡིག
+	Map Layer	ས་ཁྲའི་རིམ་པ།
+	Ridges	རི་རྩེ།
+	Light Type	འོད་ཀྱི་རིགས།
+	Light X	འོད་ X
+	Light Y	འོད་ Y
+	Light Z	འོད་ Z
+	Target X	དམིགས་ས་ X
+	Target Y	དམིགས་ས་ Y
+	Hotspot	གཙོ་ཁོགས།
+	Elevation	མཐོ་ཚད།
+	Ambient	ཁོར་ཡུག་འོད་ཟེར།
+	Warmth	དྲོད་ཚད།
+	Gloss	འོད་མདངས།
+	Metallic	ལྕགས་རིགས་རྣམས།
+	Ambience	ཁོར་ཡུག་འོད་ཟེར།
+	White Is High	དཀར་པོ་མཐོ་བ།
+	Reduce Color Noise	ཚོས་གཞིའི་ཟིང་ཆ་ཆག་པ།
+	Sharpen Details	ཞིབ་ཕྲ་གསལ་དུ་གཏོང་བ།
+	Remove Jpeg Artifact	JPEG བཟོ་བཅོས་སྙིགས་མེད་དུ་གཏོང་བ།
+	Focal Distance	དམིགས་འཛུགས་རྒྱང་ཐག
+	Focus	དམིགས་འཛུགས།
+	Transition	བརྒལ་འགྱུར།
+	Radius X	རྒྱ་ཁྱོན་ X
+	Radius Y	རྒྱ་ཁྱོན་ Y
+	Pins	ཟེར་ཁབ།
+	Blur Angle	མོག་མོག་ཟུར།
+	Speed	མགྱོགས་ཚད།
+	Taper	ཞིབ་མོར་གཏོང་བ།
+	Start X	འགོ་ཚུགས་ X
+	Start Y	འགོ་ཚུགས་ Y
+	End X	མཇུག་རྫོགས་ X
+	End Y	མཇུག་རྫོགས་ Y
+	Kernel	ལྟེ་སྙིང།
+	Input Mode	ནང་འཇུག་རྣམ་པ།
+	Row Order	གྲལ་གྱི་གོ་རིམ།
+	Eliminate	སناསྲུབ་གཏོང་བ།
+	Create By	བཟོ་སྐྲུན་བྱེད་པོ།
+	List	དེ་ཐོ།
+	Pencil Width	སྣྱུག་གུའི་རྒྱ་ཁྱོན།
+	Stroke Pressure	འབྲི་སྐྱོན་གནོན་ཤུགས།
+	Paper Brightness	ཤོག་བུའི་དཀར་ཆ།
+	Number Of Levels	རིམ་པའི་གྲངས་ཀ།
+	Edge Simplicity	མཐའ་མཚམས་སྟབས་བདེ།
+	Edge Fidelity	མཐའ་མཚམས་བློ་གཏད་ཆོག་པ།
+	Brush Detail	བྲིས་ཆས་ཞིབ་ཕྲ།
+	Highlight Area	འོད་ཆེའི་ཁོངས།
+	Glow Size	འོད་ཟེར་ཆེ་ཆུང་།
+	Glow Brightness	འོད་ཟེར་དཀར་ཆ།
+	Brush Type	བྲིས་ཆས་རིགས།
+	Stroke Size	རྗེས་ཤུལ་ཆེ་ཆུང་།
+	Stroke Detail	རྗེས་ཤུལ་ཞིབ་ཕྲ།
+	Highlight Strength	འོད་ཆེའི་སྟོབས་ཤུགས།
+	Smoothness	འཇམ་ཞིབ་ཚད།
+	Edge Thickness	མཐའ་མཚམས་སྦོམ་ཚད།
+	Edge Intensity	མཐའ་མཚམས་སྟོབས་ཤུགས།
+	Posterization	མདོག་བསྒྱུར།
+	Stroke Length	རྗེས་ཤུལ་རིང་ཚད།
+	Relief	ཕྱིར་འབུར་བཟོ།
+	Definition	གསལ་ཆ།
+	Texture Coverage	བཟོ་ལྟའི་ཁེབས་ཁོན།
+	Shadow Intensity	གྲིབ་ནག་སྟོབས་ཤུགས།
+	Edge Width	མཐའ་མཚམས་ཞེང་ཚད།
+	Edge Brightness	མཐའ་མཚམས་དཀར་ཆ།
+	Direction Balance	ཁ་ཕྱོགས་དོ་མניམ།
+	Black Intensity	ནག་པོའི་སྟོབས་ཤུགས།
+	White Intensity	དཀར་པོའི་སྟོབས་ཤུགས།
+	Dark Intensity	སྨུག་པོའི་སྟོབས་ཤུགས།
+	Custom Pixel Aspect Ratio	རང་མོས་ཟེར་ཐིག་སྡུར་ཚད།
+	32-bit Preview Options	སྨི་ 32 སྔོན་ལྟའི་འདེམས་གཞི།
+	New Guide	ཁྲིད་མཚམས་གསར་པ།
+	Join the ArtCraft Discord	ArtCraft Discord ལ་ཞུགས་པ།
+	Report an Issue	གནད་དོན་སྙན་སེང་ཞུ་བ།
+	Load Files into Stack	སྤུང་མིར་ཡིག་ཆ་ནང་འཇུག་པ།
+	Statistics	ស្ថิติཁྲ།
+	Duplicate Layers	རིམ་པ་ཟུང་འཁྱོག
+	Edit Toolbar	ལག་ཆ་སྒྲོམ་བཟོ་བཅོས།
+	Import Brushes	སྣྱུག་ཆས་ནང་འཇུག་པ།
+	Load 3D LUT	3D LUT ནང་འཇུག་པ།
+	New document	ཡིག་ཆ་གསར་པ།
+	Press keys	མཐེབ་གནོན་པ།
+	Rename Group	ཚོགས་པ་བསྐྱར་མིང་བཏགས་པ།
+	Rename Tool Preset	ལག་ཆ་སྔོན་སྒྲིག་བསྐྱར་མིང་བཏགས་པ།
+	Search commands, tools and panels	བཀའ་བརྡ་དང་། ལག་ཆ། སྟེགས་བུ་འཚོལ་བ།
+	Slice Options	དུས་བགོད་འདེམས་གཞི།
+	Rename Brush	སྣྱུག་ཆས་བསྐྱར་མིང་བཏགས་པ།
+	Opening	ཁ་ཕྱེ་བཞིན་པ།
+	Reading	ཀློག་བཞིན་པ།
+	Working	ལས་ཀ་བྱེད་བཞིན་པ།
+	Accented Edges	མཐའ་མཚམས་དམིགས་བསལ་ཅན།
+	Angled Strokes	ཟུར་བཅད་རྗེས་ཤུལ།
+	Anisotropic	ཕྱོགས་མཚུངས་མིན་པ།
+	Around Center	དཀྱིལ་སྐོར་དུ།
+	Artistic	སྒྱུ་རྩལ།
+	Bamboo	སྤྲུག་ཤིང་།
+	Bas Relief	འབུར་དམན།
+	Berries	ཤིང་འབྲས།
+	Blast	གས་གས་འབོར་བ།
+	Bleach Bypass	ཁྲག་མདོག་དབྱེ་བ།
+	Blocks	དབྱིབས་གྲུ།
+	Brick	ཝ་རྡོ།
+	Brush Strokes	སྣྱུག་རྗེས།
+	Burlap	ཚགས་རས་རྩུབ་མོ།
+	Candle Light	ཚེམ་སྒྲོན་འོད།
+	Circle	ཟླུམ་པོ།
+	Clumped	ཚོགས་པ།
+	Coarse Dots	ཚག་རྩུབ་མོ།
+	Colored Pencil	ཚོན་མདོག་ཅན་གྱི་སྨྱུག་གུ
+	Contrasty	ཁྱད་པར་ཆེ་བ།
+	Cool	གྲང་མོ།
+	Craquelure	གས་ཆག་རི་མོ།
+	Cross	རྒྱ་གྲམ།
+	Cross Process	བརྒལ་བསྒྱུར།
+	Crosshatch	དྲ་མིག་འཕྲེད་བཅད།
+	Cutout	གཅོད་གཏུབ།
+	Daisies	དཀར་མེ་ཏོག
+	Dark Rough	རྩུབ་མོ་ནག་པོ།
+	Dark Strokes	རྗེས་ཤུལ་ནག་པོ།
+	Darken Only	ནག་པོ་ཁོ་ནར་སྒྱུར་བ།
+	Day For Night	ཉིན་མོ་མཚན་མོར་བསྒྱུར་བ།
+	Deep Blue	སྔོན་པོ་གཏིང་ཟབ།
+	Deep Emerald	མཁྲེགས་རྡོ་གཏིང་ཟབ།
+	Deep Red	དམར་པོ་གཏིང་ཟབ།
+	Deep Yellow	སེར་པོ་གཏིང་ཟབ།
+	Dot	ཚག་ཐིག
+	Double Line	ཐིག་ཟུང་།
+	Draft	ཟིན་བྲིས།
+	Dry Brush	ཚོན་སྨྱུག་སྐམ་པོ།
+	Duplication	ངོ་བཤུས།
+	Edge Extension	ཟུག་ཁྱབ་རྒྱ་སྐྱེད།
+	Edge Only	ཟུག་ཁོ་ན།
+	Enlarged	ཆེ་རུ་བཏང་བ།
+	Even Fields	ཆ་སྙོམས་ཁྱམས་རྭ།
+	Faded Film	ཤོག་ལྷེ་སྲབ་མོ།
+	Film Grain	ཤོག་ལྷེའི་རྡུལ་ཕྲན།
+	Fine	ཞིབ་ཚགས།
+	Fine Dots	ཚག་ཕྲན།
+	Flat	ངོས་སྙོམས།
+	Fresco	ལྡེབས་བྲིས་རྙིང་པ།
+	From Left	གཡོན་ནས།
+	From Right	གཡས་ནས།
+	Frosted	འཁྱགས་རོམ་ཅན།
+	Generic	སྤྱིར་བཏང་།
+	Glass	ཤེལ་ཁྲིས།
+	Glowing Edges	འོད་འཕྲོ་བའི་ཟུར་ཁ།
+	Grainy Dots	རྡུལ་ཕྲན་ཅན་གྱི་ཚག
+	Hearts	སྙིང་གཟུགས།
+	Heptagon	ཟུར་བདུན་མ།
+	Hexagon	ཟུར་དྲུག་མ།
+	Horizontal Only	ផ្ེད་ཀྱི་ཁོ་ན།
+	Infinite	མཐའ་མེད་པ།
+	Ink Outlines	སྣག་ཚིའི་མཐའ་རིས།
+	Ivy	སྦྲང་མ།
+	Left Diagonal	གཡོན་ཟུར་གྱི་གכེ།
+	Level Based	གནས་རིམ་གཞིར་བཟུང་།
+	Light Rough	རྩུབ་མདོག་དཀར་པོ།
+	Lighten Only	དཀར་པོ་བཟོ་བ་ཁོ་ན།
+	Long Lines	ཐིག་རིང་པོ།
+	Long Strokes	སྨྱུག་རིས་རིང་པོ།
+	Lower	འོག་མ།
+	Medium Dots	དབུས་ཁྱམས་འབྲིང་བ།
+	Medium Lines	ཐིག་འབྲིང་བ།
+	Medium Strokes	སྨྱུག་རིས་འབྲིང་བ།
+	Mono Contrast	ཚོན་མདངས་གཅིག་པའི་ཁྱད་པར།
+	Mosaic Tiles	བཟོ་རྩལ་ལྡེབས་ལེབ།
+	Multiple Flames Along Path	ལམ་རྒྱུད་དུ་མེ་ལྕེ་མང་པོ།
+	Multiple Flames One Direction	ཕྱོགས་གཅིག་ཏུ་མེ་ལྕེ་མང་པོ།
+	Multiple Flames Path Directions	ལམ་རྒྱུད་ཕྱོགས་སུ་མེ་ལྕེ་མང་པོ།
+	Multiple Flames Various Length	རིང་ཐུང་མི་འདྲ་བའི་མེ་ལྕེ་མང་པོ།
+	Octagon	ཟུར་བརྒྱད་མ།
+	Odd Fields	ཆ་མེད་ཁྱམས་རྭ།
+	One Flame Along Path	ལམ་རྒྱུད་དུ་མེ་ལྕེ་གཅིག
+	Out From Center	དབུས་ནས་ཕྱིར་འཕྲོས།
+	Oval	སྒོ་ང་གཟུགས།
+	Overlay Edge	ཟུག་ཁྱབ་སྟེང་འཇོག
+	Palette Knife	ཚོན་སྨྱུག་གྲི།
+	Parallel	འགྲེན།
+	Patchwork	ཁ་ཚར་བཟོ་རྩལ།
+	Pentagon	ཟུར་ལྔ་མ།
+	Point	ཚག་རྣམ།
+	Pointed	རྩེ་མོ་ཅན།
+	Pond Ripples	ཆུ་རྫིང་གི་རླབས་རིས།
+	Pyramids	rato་མཐོ་ཚོགས།
+	Random	ዘེ་མེད་པ།
+	Right Diagonal	གཡས་ཟུར་གྱི་གཁེ།
+	Rope	ཐག་པ།
+	Roses	མེ་ཏོག་རྒྱ་སྨུག
+	Sandstone	བྱེ་རྡོ་རྩུབ་མོ།
+	Scallops	མུ་ཁྱུད།
+	Sepia	སྣག་མདོག
+	Short Lines	ཐིག་ཐུང་ངུ།
+	Short Strokes	སྨྱུག་རིས་ཐུང་ངུ།
+	Simple	སླ་མོ།
+	Light Intensity	འོད་ཀྱི་དྲག་ཚད།
+	Spray Radius	གཏོར་ཚེར་རྒྱ་ཁྱོན།
+	Stroke Direction	སྨྱུག་རིས་ཁ་ཕྱོགས།
+	Graininess	རྡུལ་ཕྲན་རང་བժིན།
+	Glow Amount	འོད་འཕྲོ་ཚད།
+	Clear Amount	འོད་མེད་ཁྱོན།
+	Distortion	བཟོ་ཉམས་འཁྱོག་འགྲོས།
+	Ripple Size	རླབས་རིས་ཆེ་ཆུང་།
+	Ripple Magnitude	རླབས་རིས་ཤུགས་ཚད།
+	Charcoal Area	སོལ་ནག་རྒྱ་ཁྱོན།
+	Chalk Area	སྣག་བྲིས་རྒྱ་ཁྱོན།
+	Charcoal Thickness	སོལ་ནག་སྦོམ་ཚད།
+	Light Dark Balance	དཀར་ནག་ཆ་སྙོམས།
+	Foreground Level	མདུན་ངོས་གནས་རིམ།
+	Background Level	རྒྱབ་ལྗོངས་གནས་རིམ།
+	Pattern Type	དཔེ་རིས་རིགས་གྲོས།
+	Image Balance	གཟུགས་བརྙན་ཆ་སྙོམས།
+	Darkness	ནག་ཚད།
+	Fiber Length	ཚביםརིང་ཚད།
+	Crack Spacing	གས་ཁྲའི་བར་ཐག
+	Crack Depth	གས་ཁྲའི་གཏིང་ཚད།
+	Crack Brightness	གས་ཁྲའི་འོད་མདོག
+	Grain Type	རྡུལ་རིགས།
+	Tile Size	ལྡེབས་ལེབ་ཆེ་ཆུང་།
+	Grout Width	སྦྱོར་མཚམས་ཞེང་ཚད།
+	Lighten Grout	སྦྱོར་མཚམས་དཀར་པོ་བཟོ་བ།
+	Square Size	གྲུ་བཞིའི་ཆེ་ཆུང་།
+	Border Thickness	མཐའ་ལྕེའི་སྦོམ་ཚད།
+	Correct Distortion	བཟོ་ཉམས་འཁྱོག་འགྲོས་དག་སྒྲིག
+	Correct Vignette	ཟུར་འོད་དག་སྒྲིག
+	Correct C A	ཚོན་མདངས་ནོར་འཁྲུལ་དག་སྒྲིག
+	Auto Scale	རང་འགུལ་ཚད་འཇལ།
+	Red Cyan	དམར་པོ་དང་སྔོ་སྐྱ།
+	Blue Yellow	སྔོ་དང་སེར་པོ།
+	Vignette Amount	ཟུར་འོད་ཚད།
+	Vignette Midpoint	ཟུར་འོད་དབུས་མཚམས།
+	Constraints	ཚོད་འཛིན་སྡེ་ཚན།
+	Curve Highlights	འཁྱོག་ཐིག་གི་འོད་ཚད།
+	Curve Lights	འཁྱོག་ཐིག་གི་འོད་དཀར།
+	Curve Darks	འོད་ནག་འཁྱོག་ཐིག
+	Curve Shadows	ནག་གྲིབ་འཁྱོག་ཐིག
+	Curve Splits	འཁྱོག་ཐིག་དབྱེ་མཚམས།
+	Point Curve	ཚག་གི་འཁྱོག་ཐིག
+	Point Curve Red	དམར་པོའི་ཚག་འཁྱོག་ཐིག
+	Point Curve Green	ལྗང་ཁུའི་ཚག་འཁྱོག་ཐིག
+	Point Curve Blue	སྔོ་པོའི་ཚག་འཁྱོག་ཐིག
+	Hsl Hue	ཚོན་མདངས་ HSL །
+	Hsl Sat	སྟུག་ཚད་ HSL །
+	Hsl Lum	འོད་མདངས་ HSL །
+	Grade Shadows	ནག་གྲིབ་རིམ་སྤོས།
+	Grade Midtones	བར་མདངས་རིམ་སྤོས།
+	Grade Highlights	འོད་ཚད་རིམ་སྤོས།
+	Grade Global	སྤྱི་ཁྱབ་རིམ་སྤོས།
+	Grade Blending	རིམ་སྤོས་བསྲེ་སྦྱོར།
+	Grade Balance	རིམ་སྤོས་ཆ་སྙོམས།
+	Sine	རླབས་རིས་འཁྱོག་ཐིག
+	Sketch	ཟིན་བྲིས་རི་མོ།
+	Snowflakes	ཁ་བའི་འདབ་མ།
+	Sparkle	འོད་ཟེར།
+	Spatter	གཏོར་བ།
+	Speckle	ཚག་ཆུང་།
+	Spin	འཁོར་བསྒྱུར།
+	Sprinkles	འཐོར་རྡུལ།
+	Squareness	གྲུ་བཞིའི་རང་བཞིན།
+	Stagger	གོ་རིམ་འཁྲུག་པ།
+	Stained Glass	ཤེལ་ཁྲ་བཟོ་རྩལ།
+	Star	སྐར་མ།
+	Stars	སྐར་མ།
+	Stippled	ཚག་ཐིག
+	Stretch	བསྲིངས་བ།
+	Teal Orange	སྔོ་ལྗང་དང་སེར་སྐྱ།
+	Tiny Lens	ក้องཆུང་ངུ།
+	To Center	དབུས་ཕྱོགས།
+	Unaltered	མ་བསྒྱུར་བ།
+	Underpainting	གཞི་རྩའི་རི་མོ།
+	Underwater	ཆུ་འོག
+	Upper	གོང་མ།
+	Vertical Only	དྲང་འཕྱང་ཁོ་ན།
+	Vine With Flowers	མེ་ཏོག་ཅན་གྱི་རྩྭ་ལོད།
+	Vine With Leaves	ལོ་མ་ཅན་གྱི་རྩྭ་ལོད།
+	Violent	དྲག་པོ།
+	Warm	དྲོད་མདོག
+	Watercolor	ཆུ་ཚོན་རི་མོ།
+	Waves	རླབས་རིས།
+	Wide Blurry	འཁྱོག་སྒྲིབ་ཆེ་བ།
+	Wide Sharp	གསལ་ཆ་ཆེ་བ།
+	Wrap	འཁྱོག་འཁྲིད།
+	Zigzag	གཟེ୽བ་རིས།
+	Wetness	བརླན་ཚད།
+	AI Integrations	རིག་ནུས་མཉམ་བསྲེས།
+	Add Noise	ཟུག་རྡུལ་ཁ་སྣོན།
+	Apply Data Set	གཞི་གྲངས་ཚོགས་པ་སྦྱོར་བ།
+	Apply Image	གཟུགས་བརྙན་སྦྱོར་བ།
+	Arbitrary	βའདོད་རྒྱལ།
+	Artboard from Group	ཚོགས་པ་ནས་བཟོས་པའི་བཀོད་པ།
+	Artboard from Layers	གནས་རིམ་ནས་བཟོས་པའི་བཀོད་པ།
+	Artboards to Files	ཡིག་ཆར་བཀོད་པ་བཟོ་བ།
+	Artboards to PDF	PDF ལ་བཀོད་པ་བཟོ་བ།
+	Assign Profile	གཟུགས་རིས་བསྐོ་བཞག
+	At	གནས་ཡུལ།
+	Auto-Align Layers	རང་འགུལ་གྱིས་གནས་རིམ་སྒྲིག་པ།
+	Auto-Blend Layers	རང་འགུལ་གྱིས་གནས་རིམ་བསྲེ་བ།
+	Batch	ཚན་པ།
+	Border	མཐའ་ལྕེ།
+	Box Blur	སྒྲོམ་གྱི་སྒྲིབ་པ།
+	Calculations	རྩིས་རྒྱག་པ།
+	Camera Raw	པར་ཆས་མ་བཅོས་པ།
+	Camera Raw Filter	པར་ཆས་མ་བཅོས་པའི་བཙོག་སྐྱོན།
+	Channel1	བརྒྱུད་ལམ་ 1 །
+	Channel2	བརྒྱུད་ལམ་ 2 །
+	Channel3	བརྒྱུད་ལམ་ 3 །
+	Channel4	བརྒྱུད་ལམ་ 4 །
+	Clone	འདྲ་བཤུས།
+	Color Decontaminate	ཚོན་མདངས་གཙང་སེལ།
+	Color Halftone	ཚོན་མདངས་ཀྱི་མཚམས་ཐིག
+	Color Lookup Tables	ཚོན་མདངས་འཚོལ་ཞིབ་རེའུ་མིག
+	Color Settings	ཚོན་མདངས་སྒྲིག་བཀོད།
+	Color Table	ཚོན་མདངས་རེའུ་མིག
+	Conditional Mode Change	ཆ་རྐྱེན་ལྡན་པའི་རྣམ་པ་བསྒྱུར་བ།
+	Content-Aware Fill	ནང་དོན་རྟོགས་པའི་བཀང་བ།
+	Convert to Linked	འབྲེལ་མཐུད་ཅན་དུ་བསྒྱུར་བ།
+	Convert to Profile	གཟུགས་རིས་སུ་བསྒྱུར་བ།
+	Crystallize	crystalline བཟོ་བ།
+	Data	གཞི་གྲངས།
+	Data Sets as Files	ཡིག་ཆ་ལྟར་གྱི་གཞི་གྲངས་ཚོགས།
+	De-Interlace	བར་བསྲུབས་སེལ་བ།
+	Define Brush Preset	སྨྱུག་རིས་སྔོན་སྒྲིག་གཏན་འབེབས།
+	Define Custom Shape	རང་བཟོའི་བཟོ་དབྱིབས་གཏན་འབེབས།
+	Define Pattern	དཔེ་རིས་གཏན་འབེབས།
+	Defringe	མཐའ་མདངས་སེལ་བ།
+	Diffuse	ཁྱབ་སྤེལ།
+	Diffuse Glow	ཁྱབ་སྤེལ་འོད་འཕྲོ།
+	Displace	གནས་སྤོས།
+	Do you want to save you made to “{name}” before quitting?	ཁྱེད་རང་ “{name}” ནས་མ་ཐོན་གོང་བཟོས་པའི་བཟོ་བཅོས་རྣམས་ཉར་ཚགས་བྱེད་འདོད་དམ།
+	Dust & Scratches	ཐལ་རྡུལ་དང་ར་ཁྲིད།
+	Export Contents	ནང་དོན་ཕྱིར་འདྲེན།
+	Export Preferences	ཕྱིར་འདྲེན་དགའ་གཅེས།
+	Export/Import Presets	ཕྱིར་འདྲེན་དང་ནང་འཇུག་སྔོན་སྒྲིག
+	Extrude	ཕྱིར་བུད།
+	Fibers	ཚབ།
+	Field Blur	ས་ཁོངས་སྒྲིབ་པ།
+	File Info	ཡིག་ཆའི་ཆ་འཕྲིན།
+	Filter Gallery	བཙོག་སྐྱོན་ཁང་།
+	Find and Replace Text	ཡིག་རིགས་འཚོལ་ཞིབ་དང་བརྗེ་བ།
+	Fit Image	གཟུགས་བརྙན་འཚམ་པོ།
+	Flame	མེ་ལྕེ།
+	Focus Area	དོ་སྣང་ས་ཁོངས།
+	Gaussian Blur	Gaussian སྒྲིབ་པ།
+	Global Light	སྤྱི་ཁྱབ་འོད།
+	Group from Layers	གནས་རིམ་ནས་བཟོས་པའི་ཚོགས་པ།
+	HDR Toning	HDR ཚོན་སྒྱུར།
+	High Pass	མཐོ་རྒྱུག
+	Highlight	འོད་མདངས།
+	Image Processor	གཟུགས་བརྙན་བཟོ་སྦྱོར་བ།
+	Install Plug-in	བསྒྲུབས་བྱ་སྒྲིག་འཇུག
+	Interpret Footage	བརྙན་རིས་འགྲེལ་བཤད།
+	Iris Blur	དྲེའུ་མིག་སྒྲིབ་པ།
+	Jag	གཤོང་རིས།
+	Label	ངོས་རྟགས།
+	Layer Comps to Files	ཡིག་ཆ་ནང་གི་གནས་རིམ་བཀོད་པ།
+	Layer Content Options	གནས་རིམ་ནང་དོན་འདེམས་པ།
+	Layer From Background	རྒྱབ་ལྗོངས་ནས་བཟོས་པའི་གནས་རིམ།
+	Layer from Background	རྒྱབ་ལྗོངས་ནས་བཟོས་པའི་གནས་རིམ།
+	Layers to Files	ཡིག་ཆ་རུ་བསྒྱུར་བའི་གནས་རིམ།
+	Legacy	སྔོན་མ།
+	Lens Blur	ལེנסསྒྲིབ་པ།
+	Lens Correction	ལེנסདག་སྒྲིག
+	Lens Flare	ལེנסའོད་མདངས།
+	Lighting Effects	འོད་ཀྱི་འགྱུར་བ།
+	Liquify	གזེབ།
+	Lock Layers	གནས་རིམ་ལྡེ་མིག་རྒྱག་པ།
+	Lum	འོད་མདོག
+	Match Color	ཚོན་མདངས་མཐུན་པ།
+	Merge to HDR Pro	HDR Pro རུ་མཉམ་བསྲེས།
+	Mezzotint	བར་མདངས་ཕྲ་མོ།
+	Mosaic	ཤེལ་རིས།
+	Motion Blur	འགུལ་སྐྱོད་སྒྲིབ་པ།
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Wayland ཐོག་ཡིག་ཆ་ཐད་ཀར་འཐེན་འཇུག་ (drag-and-drop) རྒྱབ་སྐྱོར་མི་བྱེད་པས། ཡིག་ཆ་ › ཁ་ཕྱེ་ བེད་སྤྱོད་གཏོང་རོགས། ཡང་ནན་ `WAYLAND_DISPLAY= photosplice` བེད་སྤྱོད་དེ་ XWayland འོག་ PhotoSplice སྦོལ་ཅིག
+	Neon Glow	 νέονའོད་མདངས།
+	New Guide Layout	ཁྲིད་ཤོག་བཀོད་པ་གསར་པ།
+	New Video Layer from File	ཡིག་ཆ་ནས་བརྙན་རིས་བརྩེགས་ཁྲ་གསར་པ།
+	Ocean Ripple	རྒྱ་མཚོའི་རླབས་རིས་།
+	Oil Paint	སྣུམ་ཚོན་རི་མོ།
+	Open As	གཞན་ལྟར་ཁ་ཕྱེ།
+	Package	ཐུམ་སྒྲིལ།
+	Paint Daubs	ཚོན་སྨྱུག་ཤུལ་རིས།
+	Path Blur	ལམ་ཐིག་ནག་ཧྲོག
+	Paths to Illustrator	Illustrator ལ་ལམ་ཐིག་བསྐྱེལ་བ།
+	Photomerge	Photomerge
+	Picture Frame	པར་སྒྲོམ།
+	Pinch	བཙིར་བ།
+	Place Embedded	ནང་འཇུག་བཙུགས་པ།
+	Place Linked	འབྲེལ་མཐུད་བྱས་ཏེ་འཇུག་པ།
+	Place Scale Marker	ཚད་གཞིའི་རྟགས་བཙུགས་པ།
+	Plastic Wrap	འགྱིག་ཤོག་དྲིལ་བ།
+	Pointillize	ཚག་རིས་བཟོ་བ།
+	Polar Coordinates	 πολar ཟུང་ཕྱོགས་ཀོཌིན།
+	Polar To Rectangular	ཟུང་ཕྱོགས་ནས་གྲུ་བཞིར་བསྒྱུར་བ།
+	Poster Edges	པོ་སི་ཊེར་གྱི་ཟུར་མཐའ།
+	Preset Manager	སྔོན་སྒྲིག་དོ་དམ་པ།
+	Profile	གཟུགས་བརྙན་ཁ་དོག་པོར་ཧྥིལ།
+	Radial Blur	འཁོར་དབྱིབས་ནག་ཧྲོག
+	Raw Defaults	Raw སྔོན་སྒྲིག
+	Rectangular To Polar	གྲུ་བཞི་ནས་ཟུང་ཕྱོགས་སུ་བསྒྱུར་བ།
+	Reduce Noise	ཟིང་ཆ་ཆུང་དུ་གཏོང་བ།
+	Relink to File	ཡིག་ཆར་འབྲེལ་མཐུད་བསྐྱར་དུ་བྱེད་པ།
+	Render Video	བརྙན་རིས་བཟོ་སྐྲུན།
+	Replace Color	ཁ་དོག་བརྗེ་བ།
+	Replace Contents	ནང་དོན་བརྗེ་བ།
+	Replace Footage	བརྙན་རྒྱུ་བརྗེ་བ།
+	Resolve Missing Fonts	ཡིག་གཟུགས་མ་མཐོང་བ་བཟོ་བ།
+	Ripple	རླབས་རིས།
+	Rough Pastels	ཚོན་པاستེར་རྩུབ་མོ།
+	Sat	སྦིར་ཚོན།
+	Save a Copy	འདྲ་བཤུས་ ཤིག་ཉར་ཚགས་བྱེད་པ།
+	Save for Web (Legacy)	དྲ་རྒྱའི་ཆེད་དུ་ཉར་ཚགས་བྱེད་པ། (རྙིང་པ)
+	Scale Effects	ཆེ་ཆུང་འགྱུར་བའི་ནུས་པ།
+	Script Events Manager	ཡིག་ཚགས་བྱ་འགུལ་དོ་དམ་པ།
+	Search menus	དྲུང་ཡིག་འཚོལ་ཞིབ།
+	Seed	ས་བོན།
+	Select and Mask	འདེམས་པ་དང་ཁེབས་བཟོ་བ།
+	Set Measurement Scale	ཚད་འཇལ་ཚད་གཞི་སྒྲིག་པ།
+	Shadows/Highlights	གྲིབ་ནག་དང་འོད་ཆེ།
+	Shape Blur	དབྱིབས་ནག་ཧྲོག
+	Shear	གཤོང་བ།
+	Smart Blur	རིག་ནུས་ནག་ཧྲོག
+	Smart Sharpen	རིག་ནུས་རྣོ་གཏོང་།
+	Smudge Stick	བྱུག་ཤུལ་ཚོན་སྨྱུག
+	Solid Color	ཁ་དོག་གཅིག་པ།
+	Spherize	ཟླུམ་གཟུགས་སུ་སྒྱུར་བ།
+	Spin Blur	འཁོར་བའི་ནག་ཧྲོག
+	Spot	གནས་ཡུལ།
+	Sprayed Strokes	གཏོར་བའི་ཚོན་ཤུལ།
+	Strokes	ཚོན་ཤུལ།
+	Sumi-e	སུ་མི་ཡེ།
+	Surface Blur	ངོས་ཀྱི་ནག་ཧྲོག
+	Texturizer	ཚོམ་བཟོ་བྱེད་པ།
+	Tiles	ཁྲ་མ།
+	Tilt-Shift	ཁ་ཕྱོགས་སྒྱུར་བ།
+	Trace Contour	མཐའ་ཐིག་འཚོལ་བ།
+	Trap	འཛིན་གྲོལ།
+	Tree	ཤིང་སྡོང་།
+	Trim	མཐའ་གཅོད་པ།
+	Turbulent	རླུང་འཚུབ།
+	Twirl	འཁྱིལ་བ།
+	Unsharp Mask	མི་གསལ་བའི་ཁེབས།
+	Use File › Open to open an image.	པར་རིས་ཤིག་ཁ་ཕྱེ་ཆེད་ ཡིག་ཆ་ › ཁ་ཕྱེ་ བེད་སྤྱོད་གཏོང་རོགས།
+	Vanishing Point	མཐོང་མི་ཐུབ་པའི་མཐའ།
+	Variable Data Sets	འགྱུར་རུང་གཞི་གྲངས་ཚོམ།
+	Video Frames to Layers	བརྙན་རིས་སྒྲོམ་ནས་བརྩེགས་ཁྲར་བསྒྱུར་བ།
+	WIA Support	WIA རྒྱབ་སྐྱོར།
+	Warp Text	ཡི་གེ་སྒྲིམ་པ།
+	Wind	རླུང་།
+	ZigZag	སོག་རིས།
+	Vertical Type Tool	 κάθετος ཡི་གེའི་ལག་ཆ།
+	About {app}	{app} འི་སྐོར།
+	Hide {app}	{app} སྦེད་པ།
+	Quit {app}	{app} ནས་ཐོན་པ།
+	Services	ཞབས་ཞུ།
+	Hide Others	གཞན་དག་སྦེད་པ།
+	Lut	LUT
+	Cooling L B B	གྲང་བཟོ་ L B B
+	Cooling80	གྲང་བཟོ་ 80
+	Cooling82	གྲང་བཟོ་ 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	གློག་བརྙན་གཙོ་བོ།
+	Prime105	གཙོ་བོ་ 105
+	Prime35	གཙོ་བོ་ 35
+	Rgb	RGB
+	Warming L B A	དྲོད་བཟོ་ L B A
+	Warming81	དྲོད་བཟོ་ 81
+	Warming85	དྲོད་བཟོ་ 85
+	Good	ལེགས་པོ།
+	Best	མཆོག་ཏུ་གྱུར་པ།
+	Adjustment Properties	བཟོ་བཅོས་རྒྱུ་ཆ།
+	Default Foreground and Background Colors	སྔོན་གྱི་དང་རྒྱབ་ལྗོངས་ཀྱི་ཁ་དོག་སྔོན་སྒྲིག
+	Move Layer	བརྩེགས་ཁྲ་སྤོ་བ།
+	Rectangular Selection	གྲུ་བཞིའི་འདེམས་ཁ།
+	Reorder Layer	བརྩེགས་ཁྲ་བསྐྱར་དུ་སྒྲིག་པ།
+	Select Layer	བརྩེགས་ཁྲ་འདེམས་པ།
+	Set Colors	ཁ་དོག་སྒྲིག་པ།
+	Switch Foreground and Background Colors	སྔོན་གྱི་དང་རྒྱབ་ལྗོངས་ཀྱི་ཁ་དོག་བརྗེ་བ།
+	Target	དམིགས་འབེན།
+	Make Work Path…	ལས་ཀའི་ལམ་ཐིག་བཟོ་བ…
+	Create Vector Mask	དེབས་ཟུང་ཁེབས་བཟོ་བ།
+	Make Selection…	འདེམས་ཁ་བཟོ་བ…
+	Fill Path…	ལམ་ཐིག་ནག་ཚོན་གཏོང་བ…
+	Clipping Path…	གཅོད་བྲེག་ལམ་ཐིག…
+	Free Transform Path	རང་མོས་སྒྱུར་བཀོད་ལམ་ཐིག
+	Unite Shapes at Overlap	ཁ་གཅིག་པའི་དབྱིབས་སྦྲེལ་བ།
+	Subtract Shapes at Overlap	ཁ་གཅིག་པའི་དབྱིབས་འཕྲི་བ།
+	Copy Fill	ནང་ཚོན་འདྲ་བཤུས་རྒྱག་པ།
+	Copy Complete Stroke	ཚོན་ཤུལ་ཆ་ཚང་འདྲ་བཤུས་རྒྱག་པ།
+	Paste Fill	ནང་ཚོན་སྦྱར་བ།
+	Paste Complete Stroke	ཚོན་ཤུལ་ཆ་ཚང་སྦྱར་བ།
+	Dark Gray	γκρι མོག་མོག་མུན་ནག
+	Medium Gray	γκρι མོག་མོག་འབྲིང་བ།
+	Select Custom Color…	རང་མོས་ཁ་དོག་འདེམས་པ…
+	Color Picker (Custom Canvas Color)	ཁ་དོག་འདེམས་པ། (རང་མོས་གཞི་ཁྱོན་ཁ་དོག)
+	Duplicate Channel	རྒྱུད་ལམ་འདྲ་ཕྱི་རྒྱག་པ།
+	Delete Channel	རྒྱུད་ལམ་བསུབ་པ།
+	Rename Channel…	རྒྱུད་ལམ་མིང་བརྗེ་བ…
+	Merge Spot Channel	དམིགས་བསྟལ་ཁ་དོག་རྒྱུད་ལམ་སྦྲེལ་བ།
+	Convert to Alpha Channel	អាលྥ་རྒྱུད་ལམ་དུ་བསྒྱུར་བ།
+	Exit Quick Mask	མགྱོགས་མྱུར་ཁེབས་ནས་ཐོན་པ།
+	New Channel…	རྒྱུད་ལམ་གསར་པ…
+	New Spot Channel…	དམིགས་བསྟལ་ཁ་དོག་རྒྱུད་ལམ་གསར་པ…
+	Split Channels	རྒྱུད་ལམ་ཁ་ཕྱེ་བ།
+	Merge Channels…	རྒྱུད་ལམ་སྦྲེལ་བ…
+	Color Indicates Masked Areas	ཁ་དོག་གིས་ཁེབས་པའི་ཁུལ་མཚོན་པ།
+	Color Indicates Selected Areas	ཁ་དོག་གིས་འདེམས་པའི་ཁུལ་མཚོན་པ།
+	✓ Color Indicates Masked Areas	✓ ཁ་དོག་གིས་ཁེབས་པའི་ཁུལ་མཚོན་པ།
+	✓ Color Indicates Selected Areas	✓ ཁ་དོག་གིས་འདེམས་པའི་ཁུལ་མཚོན་པ།
+	Up	གོང་དུ།
+	To	བར།
+	Shallow	ངོས་ཙམ།
+	Deep	ཟབ་མོ།
+	Blend Interior Effects as Group	ནང་ཁུལ་གྱི་ནུས་པ་ཚོགས་པར་བསྲེ་བ།
+	Blend Clipped Layers as Group	བཅད་པའི་བརྩེགས་ཁྲ་ཚོགས་པར་བསྲེ་བ།
+	Transparency Shapes Layer	དྭངས་གསལ་བརྩེགས་ཁྲའི་དབྱིབས།
+	Layer Mask Hides Effects	བརྩེགས་ཁྲའི་ཁེབས་ཀྱིས་ནུས་པ་སྦེད་པ།
+	Vector Mask Hides Effects	དེབས་ཟུང་ཁེབས་ཀྱིས་ནུས་པ་སྦེད་པ།
+	General Blending	སྤྱིར་བཏང་བསྲེ་བ།
+	This Layer:	བརྩེགས་ཁྲ་འདི།
+	Underlying Layer:	འོག་གི་བརྩེགས་ཁྲ།
+	Nothing to paste: the clipboard holds no image	སྦྱར་རྒྱུ་མེད་དེ། དྲན་འཛིན་སྣོད་དུ་པར་རིས་མེད།
+	Preferences saved	དགའ་གཅེས་སྒྲིག་འགོད་ཉར་ཚགས་ཟིན་པ།
+	Invalid panel layout; restored the default dock	སྒྲོམ་གྱི་བཀོད་པ་ནོར་ཡོད་པས་ སྔོན་སྒྲིག་སྒྲོམ་བསྐྱར་གསོ་བྱས་ཡོད།
+	Preferences were reset: {error}	དགའ་གཅེས་སྒྲིག་འགོད་བསྐྱར་སྒྲིག་བྱས་ཡོད: {error}
+	Recovered {name}	{name} བསྐྱར་གསོ་བྱས་ཟིན་པ།
+	Couldn't save preferences: {error}. Retrying…	དགའ་གཅེས་སྒྲིག་འགོད་ཉར་ཚགས་ཐུབ་མེད་པ: {error} བསྐྱར་དུ་རྩོལ་བཞིན་པ…
+	Autosave failed: {error}	རང་འགུལ་ཉར་ཚགས་མ་ཐུབ་པ: {error}
+	Exported presets to {path}	སྔོན་སྒྲིག་ {path} ལ་ཕྱིར་འདོན་བྱས་པ།
+	Ran script {name}	ཡིག་ཚགས་བྱ་འགུལ་ {name} བཀོལ་སྤྱོད་བྱས་པ།
+	Sent to the printer ({spooler})	པར་འཁོར་ལ་བཏང་ཟིན་པ ({spooler})
+	Printed to {path}	{path} ལ་པར་འདེབས་བྱས་པ།
+	Exported {path} ({size})	{path} ཕྱིར་འདོན་བྱས་པ ({size})
+	Exported {path}	{path} ཕྱིར་འདོན་བྱས་པ།
+	Added swatch {name}	ཁ་དོག་དཔེ་ཚད་ {name} བསྣན་ཡོད།
+	Step {step} ({id}) failed: {error}	རིམ་པ་ {step} ({id}) མ་འགྲུབ་པ: {error}
+	Could not rename the action: {error}	བྱ་འགུལ་གྱི་མིང་བརྗེ་མ་ཐུབ་པ: {error}
+	Action playback failed: {error}	བྱ་འགུལ་གཏོང་ཐུབ་མེད་པ: {error}
+	Clone source set at {x}, {y}	འདྲ་ཕྱི་འབྱུང་ཁུངས་ {x}, {y} ལ་བཀོད་པ།
+	Color management: {error}	ཁ་དོག་དོ་དམ: {error}
+	Opened {url}	{url} ཁ་ཕྱེ་ཡོད།
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	རང་མོས་དབྱིབས་ \\"{name}\\" མེད་པས། འདེམས་ཐེེམ་ཡང་ནས་ ཝིན་དོ་ › དབྱིབས་ ནས་གཅིག་འདེམས་རོགས།
+	Saved a copy as {path}	འདྲ་བཤུས་ཤིག་ {path} ལ་ཉར་ཚགས་བྱས་པ།
+	Exported contents to {path}	ནང་དོན་ {path} ལ་ཕྱིར་འདོན་བྱས་པ།
+	{label} is not available: {reason}	{label} མི་རྙེད་པ: {reason}
+	Saved {path}; image assets: {n} in {dir}	{path} ཉར་ཚགས་བྱས་པ། པར་རིས་རྒྱུ་ཆ: {dir} ནང་གི་ {n}
+	{message} (notes: {n}; {warning})	{message} (ཟིན་ཐོ: {n}; {warning})
+	Preferences can't be saved	དགའ་གཅེས་སྒྲིག་འགོད་ཉར་ཚགས་བྱེད་མི་ཐུབ།
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice ཡིས་མུ་མཐུད་དུ་ཚོད་ལྟ་བྱེད་ཀིན་ཡོད། ཉར་ཚགས་མ་ཐུབ་བར་དུ་ སྒྲིག་འགོད་འགྱུར་བ་རྣམས་ཁ་རྒྱག་སྐབས་བརླག་འགྲོ་ཡི་རེད།
+	GPU retry scheduled	GPU བསྐྱར་ཚོད་ལྟ་དུས་ཚོད་བཀོད་ཟིན་པ།
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	ལས་ཀ་ཉར་ཚགས་བྱས་ཏེ་ PhotoSplice སླར་འགོ་ཚུགས་ནས་ GPU མགྱོགས་ཚད་བསྐྱར་དུ་ཚོད་ལྟ་གྱིས། འཛིན་ཐེངས་འདིར་ CPU བཟོ་བཀོད་རྒྱུན་འཁྱོངས་ཡིན།
+	GPU device was lost; using the CPU renderer.	GPU སྒྲིག་ཆས་བརླག་སོང་། CPU བཟོ་བཀོད་པ་བེད་སྤྱོད་བཞིན་པ།
+	GPU error; using the CPU renderer.	GPU ནོར་འཁྲུལ་བྱུང་བ། CPU བཟོ་བཀོད་པ་བེད་སྤྱོད་བཞིན་པ།
+	Couldn't open {name}: {error}	{name} ཁ་ཕྱེ་མ་ཐུབ་པ: {error}
+	Toggle the Brush Settings panel	ཚོན་སྨྱུག་སྒྲིག་འགོད་སྒྲོམ་ཁ་ཕྱེ་བའམ་སྦེད་པ།
+	New Brush Preset	ཚོན་སྨྱུག་སྔོན་སྒྲིག་གསར་པ།
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	འབྲེལ་མཐུད་གཅོད་པ།
+	Link	འབྲེལ་མཐུད་པ།
+	layer mask	བརྩེགས་ཁྲའི་ཁེབས།
+	vector mask	དེབས་ཟུང་ཁེབས།
+	Commit transform	སྒྱུར་བཀོད་ཁས་ལེན་པ།
+	Cancel transform	སྒྱུར་བཀོད་འདོར་བ།
+	Scroll menu up	དྲུང་ཡིག་གོང་དུ་སྒྲིལ་བ།
+	Scroll menu down	དྲུང་ཡིག་འོག་ཏུ་སྒྲིལ་བ།
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	འཕྲོ་མཐུད་པའི་སྔོན་ལ་ཡིག་རིགས་བརྩེགས་ཁྲ་འདི་པར་རིས་སུ་བསྒྱུར་དགོས། ཡི་གེ་བཟོ་བཅོས་བྱེད་མི་ཐུབ་པར་འགྱུར་རྒྱུ་རེད། པར་རིས་སུ་བསྒྱུར་ནམ?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	འཕྲོ་མཐུད་པའི་སྔོན་ལ་དབྱིབས་བརྩེགས་ཁྲ་འདི་པར་རིས་སུ་བསྒྱུར་དགོས། དབྱིབས་ཀྱི་ཚུལ་དུ་བཟོ་བཅོས་བྱེད་མི་ཐུབ་པར་འགྱུར་རྒྱུ་རེད། པར་རིས་སུ་བསྒྱུར་ནམ?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	འཕྲོ་མཐུད་པའི་སྔོན་ལ་རིག་ནུས་དངོས་པོ་འདི་པར་རིས་སུ་བསྒྱུར་དགོས། ནང་དོན་བཟོ་བཅོས་བྱེད་མི་ཐུབ་པར་འགྱུར་རྒྱུ་རེད། པར་རིས་སུ་བསྒྱུར་ནམ?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	འཕྲོ་མཐུད་པའི་སྔོན་ལ་ནང་ཚོན་བརྩེགས་ཁྲ་འདི་པར་རིས་སུ་བསྒྱུར་དགོས། ནང་ཚོན་བཟོ་བཅོས་བྱེད་མི་ཐུབ་པར་འགྱུར་རྒྱུ་རེད། པར་རིས་སུ་བསྒྱུར་ནམ?
+	This layer must be rasterized before proceeding.	འཕྲོ་མཐུད་པའི་སྔོན་ལ་བརྩེགས་ཁྲ་འདི་པར་རིས་སུ་བསྒྱུར་དགོས།
+	Color Picker (Background Color)	ཁ་དོག་འདེམས་པ། (རྒྱབ་ལྗོངས་ཁ་དོག)
+	Color Picker (Foreground Color)	ཁ་དོག་འདེམས་པ། (སྔོན་གྱི་ཁ་དོག)
+	Adwaita (Light)	ཨད་ཝེ་ཐ། (དཀར་པོ)
+	Adwaita (Dark)	ཨད་ཝེ་ཐ། (ནག་པོ)
+	Breeze Light	བྷི་རིཛ། (དཀར་པོ)
+	Breeze Dark	བྷི་རིཛ། (ནག་པོ)
+	Solarized Dark	སོ་ལ་རའེ་ཟེཌི། (ནག་པོ)
+	Open Recent is unavailable on the web	དྲ་རྒྱའི་སྟེང་དུ་ཉེ་དུས་ཁ་ཕྱེ་བ་བེད་སྤྱོད་མི་ཐུབ།
+	Graphics adapter: {adapter}	གཟུགས་བརྙན་སྒྲིག་ཆས: {adapter}
+	Backend: {backend} ({type})	རྒྱབ་གཞུང: {backend} ({type})
+	Driver: {driver}	ཁ་ལོགས: {driver}
+	GPU backend preference: {backend}	GPU རྒྱབ་གཞུང་གདམ་གསེས: {backend}
+	Selected at launch: {backend}	འགོ་ཚུགས་དུས་འདེམས་པ: {backend}
+	Image compositor: {processor}	པར་རིས་བསྲེ་བྱེད: {processor}
+	Fallback: {reason}	ཁ་གསེབ: {reason}
+	This session: {reason}	འཛིན་ཐེངས་འདི: {reason}
+	Window renderer: {renderer}	སྒྲོམ་བཟོ་བཀོད་པ: {renderer}
+	Software adapter	མཉེན་ཆས་སྒྲིག་ཆས།
+	Graphics adapter	གཟུགས་བརྙན་སྒྲིག་ཆས།
+	unknown	མ་ཤེས་པ།
+	unknown type	མ་ཤེས་པའི་དབྱིབས།
+	auto	རང་འགུལ།
+	Platform: {os} {arch}	སྟེགས་བུ: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	སྔོན་གྱི་ཀློག་གྲངས་རྒྱུན་འཁྱོངས་བྱས་པ། མཐའ་མའི་བསྐྱར་ཀློག་མ་འགྲུབ་པ: {reason}
+	Monitor profile: {profile}	གཟུགས་བརྙན་ཁ་དོག་པོར་ཧྥིལ: {profile}
+	Display profiles: {reason}	བཀྲམས་སྟོན་པོར་ཧྥིལ: {reason}
+	Monitor profile in use on {display}: {profile}	{display} ཐོག་བེད་སྤྱོད་བཞིན་པའི་བཀྲམས་སྟོན་པོར་ཧྥིལ: {profile}
+	Monitor profile in use: {profile}	བེད་སྤྱོད་བཞིན་པའི་བཀྲམས་སྟོན་པོར་ཧྥིལ: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	གཞི་ཁྱོན་འདི་ sRGB ལྟར་བསྟན་ཡོད། བཟོ་བཅོས་ › ཁ་དོག་སྒྲིག་འགོད་ ནས་བཀྲམས་སྟོན་པོར་ཧྥིལ་ཞིག་གདམས་རོགས།
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	{display} ཐོག་གི་གཞི་ཁྱོན་འདི་ sRGB ལྟར་བསྟན་ཡོད། བཟོ་བཅོས་ › ཁ་དོག་སྒྲིག་འགོད་ ནས་བཀྲམས་སྟོན་པོར་ཧྥིལ་ཞིག་གདམས་རོགས།
+	Display profile not used	བཀྲམས་སྟོན་པོར་ཧྥིལ་བེད་སྤྱོད་མ་བྱས་པ།
+	Monitor profile on {display} (main window): {profile}	{display} ཐོག་གི་བཀྲམས་སྟོན་པོར་ཧྥིལ (གཙོ་བོའི་ཝིན་དོ): {profile}
+	Monitor profile on {display}: {profile}	{display} ཐོག་གི་བཀྲམས་སྟོན་པོར་ཧྥིལ: {profile}
+	manual	ལག་བཟོ།
+	fallback	ཁ་གསེབ།
+	Importing {what} from {file}…	{file} ནས་ {what} ནང་འདྲེན་བྱེད་བཞིན་པ…
+	brushes	ཚོན་སྨྱུག
+	gradients	ཁ་དོག་འགྱུར་རིས།
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{file} ནས་ཚོན་སྨྱུག་ {n} ནང་འདྲེན་བྱས་པ།
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{file} ནས་ཁ་དོག་འགྱུར་རིས་ {n} ནང་འདྲེན་བྱས་པ།
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{file} ནས་དཔེ་རིས་ {n} ནང་འདྲེན་བྱས་པ།
+	Data Set: {name}  ({index}/{total})	གཞི་གྲངས་ཚོམ: {name}  ({index}/{total})
+	(none)	(མེད་པ)
+navigator	Zoom	རྒྱ་བསྐྱེད།
+	Apply {option}: {state}	{option} ལག་བསྟར་བྱེད་པ: {state}
+	on	སྤྱད་པ།
+	off	བཀག་པ།
+	This adjustment ({key}) is kept as imported and can't be edited yet.	བཟོ་བཅོས་འདི་ ({key}) ནང་འདྲེན་བྱས་པ་ཇི་བཞིན་བཞག་ཡོད་པས་ད་ទང་བཟོ་བཅོས་བྱེད་མི་ཐུབ།
+	Join the ArtCraft Discord ({url})	ArtCraft Discord ({url}) ལ་ཞུགས་རོགས།
+	{index} of {total}	{total} ནས་ {index}།
+	{shortcut} assigned.	{shortcut} བཀོད་སྒྲིག་བྱས་ཟིན་པ།
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} ནི་ {commands} གིས་བེད་སྤྱོད་བཞིན་ཡོད་པས་ ཁྱེད་ཀྱིས་ OK མནན་སྐབས་དེའི་ནས་སུབ་རྒྱུ་རེད།
+	Object Finder	དངོས་པོ་འཚོལ་བྱེད།
+	No object found there — drag a rectangle around it	དེར་དངོས་པོ་གང་ཡང་མ་རྙེད — དེའི་མཐའ་འཁོར་དུ་གྲུ་བཞི་ཞིག་འཐེན་རོགས།
+	Remove after each stroke	ཚག་རེ་རེའི་རྗེས་སུ་སེལ་བ།
+	Apply the removal ({key})	སེལ་བ་ལག་བསྟར་བྱེད་པ ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	སེལ་དགོས་པའི་ཚག {n} (Enter གྱིས་ལག་བསྟར་བྱེད། Esc གྱིས་དོར་བ)
+	Show home recent files	གཙོ་ངོས་ཀྱི་ཉེ་ཆར་གྱི་ཡིག་ཆ་སྟོན་པ།
+	Clear Brush Controls	སྨྱུང་ཀོའི་ཚོད་འཛིན་གཙང་སེལ་བྱེད་པ།
+	Reset All Locked Settings	ལྡེ་མིག་བརྒྱབ་པའི་སྒྲིག་བཀོད་ཡོད་ཚད་སླར་གསོ་བྱེད་པ།
+	Copy Texture to Other Tools	པགས་གཟུགས་འདི་ལག་ཆ་གཞན་ལ་འདྲེན་པ།
+	Load Actions…	བྱ་ཐབས་ནང་འཇུག་བྱེད་པ…
+	Save Actions…	བྱ་ཐབས་ཉར་ཚགས་བྱེད་པ…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	ཡིག་ཆ་ {file} ནས་བྱ་ཐབས་ {n} ནང་འཇུག་བྱས།
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	རིམ་པ {n} ལ་ད་དུང་ PhotoSplice དང་མཚུངས་པའི་ནུས་པ་མེད།
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	བྱ་ཐབས་ {n} ཡིག་ཆ་ {file} ནང་ཉར་ཚགས་བྱས།
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Photoshop དང་མཚུངས་པ་མེད་པའི་རིམ་པ {n} བསྐྱུར་ཡོད།
+	File Naming	ཡིག་ཆའི་མིང་བཏགས་པ།
+	Starting serial	རིམ་པའི་འགོ་ཚུགས་ས།
+	Insert Stop…	མཚམས་འཇོག་འཇུག་པ…
+	Save Set…	ཚན་པ་ཉར་ཚགས་བྱེད་པ…
+	Message:	འཕྲིན།
+	Allow Continue	མུ་མཐུད་དུ་འགྲོ་བར་ཆོག་མཆན་སྟེར་བ།
+	Show dialog during playback	གཏོང་བའི་སྐབས་སུ་གླེང་སྒྲོམ་སྟོན་པ།
+	Select an action first	ཐོག་མར་བྱ་ཐབས་ཤིག་གདམ་རོགས།
+	Action playback stopped	བྱ་ཐབས་གཏོང་བ་མཚམས་ཆད་ཡོད།
+	Step {step} is waiting for its dialog	རིམ་པ {step} གྱི་གླེང་སྒྲོམ་ལ་སྒུག་བཞིན་ཡོད།
+@plural	{n} action|{n} actions	བྱ་ཐབས {n}
+	Background (Default)	རྒྱབ་ལྗོངས (སྔོན་སྒྲིག)
+	Include All Subfolders	ནུས་སྣོད་ཐོག་ཡོད་ཚད་ཚུད་པར་བྱེད་པ།
+	Auto Add/Delete	རང་འགུལ་གྱིས་ཁ་སྣོན་/སེལ་བ།
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	པར་བསྐྲུན་སྒྲིག་བཀོད་ནང་གི་པར་རིས་མེ་ལོང་དུ་སྒྱུར་བ་དེར་རྟགས་མ་རྒྱབ…: ཕྱོགས་གཉིས་ཀ་ལྡོག་སྟེ་གནས་མེད་དུ་འགྱུར་འགྲོ།
+	Print Settings…	པར་བསྐྲུན་སྒྲིག་བཀོད…
+	Remember to turn off the printer's own colour management in Print Settings…	པར་བསྐྲུན་སྒྲིག་བཀོད་ནང་པར་འཕྲུལ་རང་ཉིད་ཀྱི་ཁ་དོག་བདག་སྐྱོང་སྒོ་རྒྱག་རྒྱུ་མ་བརྗེད་པ…
+	Sent to {printer}	{printer} ལ་བཏང་ཟིན་པ།
+	set in Print Settings…	པར་བསྐྲུན་སྒྲིག་བཀོད་ནང་བཀོད་སྒྲིག་བྱས་པ…
+	ICO is limited to 256 × 256 pixels	ICO ནི་ 256 × 256 པིཀ་སེལ་བར་ཚད་བཀག་ཡོད།
+	Use the embedded profile ({profile})	ནང་འཇུག་གི་ཁ་དོག་རྣམ་པ་སྤྱོད་པ ({profile})
+	Convert to the working space ({profile})	ལས་ཀའི་དབྱིངས་སུ་བསྒྱུར་བ ({profile})
+	Remember this choice for future images	མ་འོངས་པའི་པར་རིས་ཀྱི་ཆེད་དུ་འདི་དྲན་པར་བྱེད་པ།
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	བཟོ་བཅོས་ › ཁ་དོག་སྒྲིག་བཀོད་ནང་གི་ «མི་མཐུན་ཚེ་འདྲི་བ» བརྒྱུད་ནས་བརྡ་འཕྲིན་སླར་གསོ་བྱེད་པ།
+	Button Mode	མཐེབ་བཀོད།
+	Button Mode On	མཐེབ་བཀོད་སྤྱོད་བཞིན་པ།
+	Darken Interface	བརྙན་ངོས་མུན་པར་བཟོ་བ།
+	Lighten Interface	བརྙན་ངོས་གསལ་པོར་བཟོ་བ།
+	Technique	ལག་རྩལ།
+	Chisel Hard	རྡོ་བརྐོས་མཁྲེགས་པོ།
+	Chisel Soft	རྡོ་བརྐོས་འཇམ་པོ།
+	Open color-less EXR as ACEScg	ཁ་དོག་མེད་པའི་ EXR ནི་ ACEScg ལྟར་ཁ་ཕྱེ་བ།
+	Adobe-rgb-compat	Adobe-rgb-compat
+	Arc Lower	གཞུ་འོག་མ།
+	Arc Upper	གཞུ་གོང་མ།
+	Arrows	མདའ་རྟགས།
+	Ask On Mismatch	མི་མཐུན་ཚེ་འདྲི་བ།
+	Ask On Missing	མེད་ཚེ་འདྲི་བ།
+	Ask On Paste	སྦྱར་ཚེ་འདྲི་བ།
+	Based On	གཞི་བཟུང་སྟེ།
+	Basic Latin	ལེ་ཊིན་གཞི་རྩ།
+	Bend	ཀྱོག་པ།
+	Blend Text Gamma	ཚིག་གི་ག་མ་བསྲེ་བ།
+	Bloat	ཕྱིར་སྦོས་པ།
+	Bpc	ནག་པོའི་ཚག་གི་དོག་མཉམ།
+	Coated-cmyk	Coated-cmyk
+	Convert	བསྒྱུར་བ།
+	Currency	དངུལ་ལོག
+	Cyrillic	སི་རི་ལིག
+	Display-p3	Display-p3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	གཅོད་སྒྲོམ་ཞིག་འཐེན་པ་ · ནང་དུ་འཐེན་ནས་སྤོ་བ · མཐའ་མཚམས་ཀྱིས་ཆེ་ཆུང་སྒྱུར་བ ({ratio} བསྡུར་ཚད, {centre} དཀྱིལ) · འབྲི་སྐབས་བར་སྟོང་གིས་སྤོ་བ · {commit} གྱིས་ཁས་ལེན་པ · Esc གྱིས་འདོར་བ།
+	Drag: draw freehand · Release on the start point: close	འཐེན་པ: ལག་བྲིས་སུ་འབྲི་བ · འགོ་ཚུགས་སར་གློད་པ: སྒོ་རྒྱག་པ།
+	Forward Warp	མདུན་དུ་སྒྲིམ་པ།
+	Freeze Lasso	འཁྱགས་རོམ་འཆིང་ཐག
+	Freeze Mask	འཁྱགས་རོམ་གྱི་ཁ་གཡོག
+	Gray-gamma-2.2	Gray-gamma-2.2
+	Greek	ཡོ་ནན་སྐད།
+	Horizontal Distortion	ཕྱོགས་ཕྱོགས་ཀྱི་འཁྱོག་བཟོ།
+	Intent	དམིགས་ཡུལ།
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	ཡིག་བར་སྒྲིག་བཀོད།
+	Latin 1	ལེ་ཊིན་ 1
+	Latin Extended-A	ལེ་ཊིན་རྒྱ་བསྐྱེད་ A
+	Latin Extended-B	ལེ་ཊིན་རྒྱ་བསྐྱེད་ B
+	Linear-srgb	Linear-srgb
+	Mask Channel	ཁ་གཡོག་རྒྱུད་ལམ།
+	Mask None	ཁ་གཡོག་མེད་པ།
+	Math Symbols	ཨང་རྩིས་ཀྱི་རྟགས།
+	Monitor Profile	བརྙན་ཡོལ་གྱི་རྣམ་པ།
+	Numbers	ཨང་ཡིག
+	Pick Color From Image	པར་རིས་ནས་ཁ་དོག་ལེན་པ།
+	Policy Cmyk	སྲིད་ཇུས་ CMYK
+	Policy Gray	སྲིད་ཇུས་སྐྱ་བོ།
+	Policy Rgb	སྲིད་ཇུས་ RGB
+	Prophoto-compat	Prophoto-compat
+	Pucker	བསྡམས་པ།
+	Push Left	གཡོན་དུ་སྐུལ་བ།
+	R g b	R g b
+	Rec2020	Rec2020
+	Reconstruct All	ཡོངས་སུ་བསྐྱར་བཟོ་བྱེད་པ།
+	Save Path	ལམ་བུ་ཉར་ཚགས་བྱེད་པ།
+	Sgray	Sgray
+	Source Channel	ཁུངས་ཀྱི་རྒྱུད་ལམ།
+	Source Invert	ཁུངས་ལྡོག་པ།
+	Source1 Channel	ཁུངས་ 1 པོའི་རྒྱུད་ལམ།
+	Source1 Invert	ཁུངས་ 1 པོ་ལྡོག་པ།
+	Source2 Channel	ཁུངས་ 2 པོའི་རྒྱུད་ལམ།
+	Source2 Invert	ཁུངས་ 2 པོ་ལྡོག་པ།
+	Temporary	གནས་སྐབས་ཀྱི།
+	Thaw Mask	འཁྱགས་ཞུ་བའི་ཁ་གཡོག
+	Twirl Clockwise	ཆུ་ཚོད་འཁོར་ཕྱོགས་སུ་དཀྲོག་པ།
+	Twirl Counterclockwise	ཆུ་ཚོད་འཁོར་ཕྱོགས་ལྡོག་ཏུ་དཀྲོག་པ།
+	Vertical Distortion	སྟར་ཕྱོགས་ཀྱི་འཁྱོག་བཟོ།
+	Working Cmyk	ལས་ཀའི་ CMYK
+	Working Gray	ལས་ཀའི་སྐྱ་བོ།
+	Working Rgb	ལས་ཀའི་ RGB
+	blue	སྔོན་པོ།
+	gray	སྐྱ་བོ།
+	green	ལྗང་ཁུ།
+	none	མེད་པ།
+	orange	ལི་མདོག
+	red	དམར་པོ།
+	violet	མུ་མེན།
+	yellow	སེར་པོ།
+	Export As: {name}	ཕྱིར་འདོན་བྱེད་སྟངས: {name}
+	Color Sampler Tool	ཁ་དོག་དཔེ་འཇལ་ལག་ཆ།
+	Proof Setup…	ཚོད་ལྟའི་སྒྲིག་བཀོད…
+	Toggle Layer Mask Overlay	བང་རིམ་ཁ་གཡོག་གི་ངོས་སྟེང་བརྗེ་བ།
+	Increase Type Size	ཡིག་རྟགས་ཆེ་རུ་གཏོང་བ།
+	Decrease Type Size	ཡིག་རྟགས་ཆུང་རུ་གཏོང་བ།
+	Increase Type Size by 10	ཡིག་རྟགས་ཆེ་ཆུང་ 10 ཡིས་འཕར་བ།
+	Decrease Type Size by 10	ཡིག་རྟགས་ཆེ་ཆུང་ 10 ཡིས་ཆུང་རུ་གཏོང་བ།
+	Target Composite Channel	དམིགས་འབེན་གྱི་སྡེབ་སྒྲིག་རྒྱུད་ལམ།
+	Target Channel 3	དམིགས་འབེན་རྒྱུད་ལམ་ 3
+	Target Channel 4	དམིགས་འབེན་རྒྱུད་ལམ་ 4
+	Target Channel 5	དམིགས་འབེན་རྒྱུད་ལམ་ 5
+	Target Channel 6	དམིགས་འབེན་རྒྱུད་ལམ་ 6
+	Target Channel 7	དམིགས་འབེན་རྒྱུད་ལམ་ 7
+	Target Channel 8	དམིགས་འབེན་རྒྱུད་ལམ་ 8
+	Target Channel 9	དམིགས་འབེན་རྒྱུད་ལམ་ 9
+	Fill with Foreground Color	མདུན་ངོས་ཁ་དོག་གིས་བཀང་བ།
+	Fill with Background Color	རྒྱབ་ལྗོངས་ཁ་དོག་གིས་བཀང་བ།
+	Fill with Foreground Color, Preserve Transparency	མདུན་ངོས་ཁ་དོག་གིས་བཀང་སྟེ། དྭངས་གསལ་ཉར་ཚགས་བྱེད་པ།
+	Fill with Background Color, Preserve Transparency	རྒྱབ་ལྗོངས་ཁ་དོག་གིས་བཀང་སྟེ། དྭངས་གསལ་ཉར་ཚགས་བྱེད་པ།
+	Decrease Brush Size	སྨྱུང་ཀོའི་ཆེ་ཆུང་ཆུང་རུ་གཏོང་བ།
+	Increase Brush Size	སྨྱུང་ཀོའི་ཆེ་ཆུང་ཆེ་རུ་གཏོང་བ།
+	Decrease Brush Hardness	སྨྱུང་ཀོའི་མཁྲེགས་ཚད་ཆུང་རུ་གཏོང་བ།
+	Increase Brush Hardness	སྨྱུང་ཀོའི་མཁྲེགས་ཚད་ཆེ་རུ་གཏོང་བ།
+	Space	བར་སྟོང་།
+	Hand Tool (hold)	ལག་པའི་ལག་ཆ (བཟུང་ནས་སྡོད་པ)
+	Zoom In (hold, drag to scrub)	ཆེ་རུ་གཏོང་བ (བཟུང་ནས་འཐེན་ཏེ་ཕྱོགས་སྒྱུར་བྱེད་པ)
+	Zoom Out (hold)	ཆུང་རུ་གཏོང་བ (བཟུང་བ)
+	Erase with Brush or Pencil (hold)	སྨྱུང་ཀོ་འམ་སྨྱུག་གུས་བསུབ་པ (བཟུང་བ)
+	Author Title	རྩོམ་པ་པོའི་མིང་།
+	Copyright Url	པར་དབང་ URL
+	Title	ཁ་བྱང་།
+	Working-cmyk	Working-cmyk
+	Simulate Paper	ཤོག་བུ་ལད་མོ་བྱེད་པ།
+	Warming Filter (85)	དྲོད་ཚད་ཚགས་ཐུམ (85)
+	Cw	ཆུ་ཚོད་འཁོར་ཕྱོགས།
+	Ccw	ཆུ་ཚོད་འཁོར་ཕྱོགས་ལྡོག་པ།
+	Nearest	ཉེ་ཤོས།
+	R G B	R G B
+	W:	རྒྱ:
+	A:	མཐོ:
+	Pattern Fill…	དཔེ་རིས་ཀྱིས་ཁེངས་པར་བྱེད་པ…
+	Any	གང་རུང་།
+	Cmyk	CMYK
+	Dont Enlarge	ཆེ་རུ་མ་གཏོང་བ།
+	Change Find	བསྒྱུར་ནས་འཚོལ་བ།
+	Case Sensitive	ཡི་གེ་ཆེ་ཆུང་མཐུན་པ།
+	Whole Word	ཚིག་ཆ་ཚང་།
+	Forward	མདུན་དུ།
+	Checkerboard	མིག་མང་རིས་མོ།
+	The document does not have an embedded colour profile. Working space: {working}.	ཡིག་ཆར་ནང་འཇུག་བྱས་པའི་ཁ་དོག་རྣམ་པ་མེད། ལས་ཀའི་དབྱིངས: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	ཡིག་ཆ་འདིར་ནང་འཇུག་བྱས་པའི་ཁ་དོག་རྣམ་པ་ལས་ཀའི་དབྱིངས་དང་མི་མཐུན།\\nནང་འཇུག: {embedded}\\nལས་ཀ: {working}
+cameraRaw	Balance	དོ་མཉམ།
+cameraRaw	Clarity	གསལ་ཚད།
+cameraRaw	Color Mixer	ཁ་དོག་བསྲེ་བྱེད།
+cameraRaw	Contrast	བསྡུར་ཚད།
+cameraRaw	Curve	དབྱིབས་ཀྱོག
+cameraRaw	Dehaze	རླངས་སེལ་བ།
+cameraRaw	Detail	ཞིབ་ཕྲ།
+cameraRaw	Effects	ནུས་པ།
+cameraRaw	Exposure	འོད་འཕྲོ།
+cameraRaw	Feather	འཇམ་སྤོ།
+cameraRaw	Highlights	འོད་ཆེ།
+cameraRaw	Midpoint	དཀྱིལ་གྱི་ཚག
+cameraRaw	Midtones	དཀྱིལ་གྱི་མདོག
+cameraRaw	Radius	ཕྱེད་ཚངས་ཁྱོན།
+cameraRaw	Roundness	ཟླུམ་ཚད།
+cameraRaw	Saturation	ཚོས་མདོག་དྲག་ཚད།
+cameraRaw	Shadows	གྲིབ་མ།
+cameraRaw	Size	ཆེ་ཆུང་།
+cameraRaw	Texture	པགས་གཟུགས།
+colorRange	Invert	ལྡོག་པ།
+document	Orientation	ཁ་ཕྱོགས།
+layerLabel	Magenta	མེ་ཇེན་ཊ།
+layerLabel	Red	དམར་པོ།
+layers	Fill	ཁེངས་པར་བྱེད་པ།
+layers	Fill:	ཁེངས་པར་བྱེད་པ:
+shape	Appearance	སྣང་ཚུལ།
+	Edit Selected Guides	ཁྲིད་ཐིག་བཟོ་བཅོས་བྱེད་པ།
+	Clear Selected Guides	འདེམས་ཟིན་པའི་ཁྲིད་ཐིག་གཙང་སེལ་བྱེད་པ།
+	Delete this set	ཚན་པ་འདི་སུབ་པ།
+	New Set…	ཚན་པ་གསར་པ…
+	PhotoSplice Defaults	PhotoSplice སྔོན་སྒྲིག
+	Save a list of these shortcuts as a web page	མགྱོགས་ལྡེའི་ཐོག་མའི་རེའུ་མིག་དེ་དྲ་རྒྱའི་ཤོག་ངོས་སུ་ཉར་ཚགས་བྱེད་པ།
+	Save the changes to this set	ཚན་པ་འདིའི་བཟོ་བཅོས་རྣམས་ཉར་ཚགས་བྱེད་པ།
+	Save these shortcuts as a .kys file	མགྱོགས་ལྡེ་འདི་དག་ .kys ཡིག་ཆ་ཞིག་ཏུ་ཉར་ཚགས་བྱེད་པ།
+	Save these shortcuts as a new set	མགྱོགས་ལྡེ་འདི་དག་ཚན་པ་གསར་པ་ཞིག་ཏུ་ཉར་ཚགས་བྱེད་པ།
+	Set deleted.	ཚན་པ་སུབ་ཟིན་པ།
+	Set saved.	ཚན་པ་ཉར་ཚགས་བྱས་ཟིན་པ།
+	Set:	ཚན་པ:
+	Summarize…	ཕྱོགས་བསྡོམས་བྱེད་པ…
+	There are too many sets: delete one first.	ཚན་པ་མང་དྲགས་འདུག: ཐོག་མར་གཅིག་སུབ་རོགས།
+	set name	ཚན་པའི་མིང་།
+	{set} (modified)	{set} (བཟོ་བཅོས་བྱས་པ)
+	Accept and Go to Conflict	ཁས་ལེན་ནས་འགལ་ཟླར་འགྲོ་བ།
+	Changes undone.	བཟོ་བཅོས་རྣམས་ཕྱིར་འཐེན་བྱས་པ།
+	Choose a new shortcut for this command, or leave it without one.	བཀའ་བརྡ་འདིའི་ཆེད་དུ་མགྱོགས་ལྡེ་གསར་པ་ཞིག་གདམ་པའམ་ཡང་ན་སྟོང་པ་རང་དུ་འཇོག་པ།
+	Put this command's shortcuts back as they were	བཀའ་བརྡ་འདིའི་མགྱོགས་ལྡེ་སྔར་བཞིན་སླར་གསོ་བྱེད་པ།
+	Take the shortcut from the other command and select it	བཀའ་བརྡ་གཞན་གྱི་མགྱོགས་ལྡེ་བླངས་ཏེ་འདེམས་པ།
+	Undo Changes	བཟོ་བཅོས་ཕྱིར་འཐེན་བྱེད་པ།
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} ནི་ལམ་ལུགས་ཀྱིས་ཟུར་བཀག་བྱས་ཡོད་པས་བཀོལ་སྤྱོད་བྱེད་མི་ཐུབ།
+	Low-Latency Drawing (vsync off, applies at next launch)	འགོར་འགྱངས་དམའ་བའི་འབྲི་བ (vsync བསད་ཡོད། རྗེས་མའི་ཐེངས་སུ་སྤྱོད་པ)
+	Free Transform is still being applied; try again when it has finished.	རང་དབང་བསྒྱུར་བཀོད་ད་དུང་ལག་བསྟར་བྱེད་བཞིན་ཡོད། གྲུབ་པའི་རྗེས་སུ་ཡང་བསྐྱར་ཚོད་ལྟ་གྱིས་དང་།
+	The transform couldn't be applied.	བསྒྱུར་བཀོད་ལག་བསྟར་བྱེད་ཐུབ་མེད།
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	དེའི་བང་རིམ་ལ་ GPU དྲན་ཤེས་ {needed} དགོས་ཀྱིན་ཡོད། སྔོན་རྩིས་ཀྱིས་ {budget} འཇོག་བཞིན་ཡོད།
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	དགའ་གཅེས་ › འཁྲབ་ནུས་ནང་དུ་ GPU དྲན་ཤེས་དེ་ཁྱེད་ཀྱི་པར་རིས་པར་ཆས་ཀྱིས་འཁུར་ཐུབ་ཚད་ལ་བཀོད་སྒྲིག་བྱེད་པ། མང་མཐར་དེའི་དྲན་ཤེས་ཀྱི་ 3/8 ཡིན།
+	GPU Memory Full	GPU དྲན་ཤེས་ཁེངས་ཡོད།
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	བང་རིམ་ལ་ GPU དྲན་ཤེས་ {needed} པ་དང་ {budget} འཁུར་ཐུབ་པས། ཡིག་ཆ་ཧྲིལ་པོ་སླར་འབྲི་བའི་བཟོ་བཅོས་རྣམས་ CPU ཡིས་བྱེད་ཀྱི་ཡོད། GPU དྲན་ཤེས་སྒྲིག་བཀོད་བྱེད་པར་ཆེས་སྣོན་རྒྱོབ།
+	GPU memory budget: {budget}	GPU དྲན་ཤེས་སྔོན་རྩིས: {budget}
+	This document's layers: {needed} of {budget} for layers	ཡིག་ཆ་འདིའི་བང་རིམ: བང་རིམ་གྱི་ཆེད་དུ་ {budget} ལས་ {needed}
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	ཡིག་ཆ་འདིའི་བང་རིམ་ལ་ {needed} དགོས་ཀྱང་ {budget} འཁུར་ཐུབ: ཡིག་ཆ་ཧྲིལ་པོ་སླར་འབྲི་བར་ CPU བཀོལ་བ།
+	GPU Memory (MB, 0 = Automatic)	GPU དྲན་ཤེས (MB, 0 = རང་འགུལ)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	གཞན་ཞིག་ཁ་སྣོན་བྱེད་པ།
+	Alt-drag a point to split it.	ཚག་ཅིག་ Alt དང་མཉམ་དུ་འཐེན་ནས་གཤག་པ།
+	Art Box	སྒྱུ་རྩལ་སྒྲོམ།
+	Auto Correction	རང་འགུལ་དག་བཅོས།
+	Auto Scale Image	རང་འགུལ་གྱིས་པར་རིས་ཆེ་ཆུང་སྒྲིག་པ།
+	Bicubic Downsampling To	ཚད་གཞི་གཉིས་པའི་སྒོ་ནས་ཆུང་རུ་གཏོང་ཡུལ།
+	Bit Depth:	བིཊ་ཀྱི་གཏིང་ཚད:
+	Black Color	ནག་པོ།
+	Bleed Box	ཟུར་གཅོད་སྒྲོམ།
+	Blue Primary	སྔོན་པོའི་གཞི་རྩ།
+	Bounding Box	མཐའ་སྒྲོམ།
+	Calibration	ཚད་ལྡན་བཟོ་བ།
+	Changes Allowed:	བཟོ་བཅོས་ཆོག་པའི་ཚད:
+	Chromatic Aberration	ཚོས་མདོག་འཁྱོག་འགྲོ།
+	Click a point to delete it	ཚག་ཅིག་ལ་རྡེབ་ནས་སུབ་པ།
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	ཚག་ཅིག་ལ་རྡེབ: ཟུར · ཚག་ཅིག་ནས་འཐེན: འཇམ་པོ · ཡིག་མགོ་ཞིག་འཐེན: ཁེར་རྐྱང་དུ་སྤོ་བ།
+	Click a segment to add a point · Drag to move it	ཚེག་ཅིག་བསྣན་ཆེད་དུམ་བུར་ཆོམ་རྐྱབ། · སྤོ་ཆེད་འཐེན།
+	Click to add a point, drag it off the graph or right-click to remove it	ཚེག་ཅིག་བསྣན་ཆེད་ཆོམ་རྐྱབ། རི་མོའི་ཕྱི་ལ་འཐེན་པའམ་གཡས་ཆོམ་བརྒྱབ་ནས་སྤྱིར་བཏང་བཏོན་གཏོང་།
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	ཆོམ: ཟུར། · འཐེན: འཇམ་པོ། ({alt}: རྩེ་ཁེག) · ཚེག་དང་པོར་ཆོམ: ཁ་རྒྱབ། · {key} ཚར་རོགས།
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	ཆོམ: ཚེག་འཇམ་པོ། · {alt}-ཆོམ: ཟུར། · ཚེག་ཅིག་སྤོ་ཆེད་འཐེན། · ཚེག་དང་པོར་ཆོམ: ཁ་རྒྱབ། · {key} ཚར་རོགས།
+	Color Handling:	ཚོས་གཞི་ཐག་གཅོད།
+	Colors:	ཚོས་གཞི།
+	Compatibility:	མཐུན་འཕྲོད།
+	Compression:	གཙོ་གནོན:
+	Computing…	རྩིས་རྒྱག་བཞིན་པ…
+	Copies:	པར་སློག
+	Create PDF Layers from Top-Level Layers	རིམ་པ་མཐོ་ཤོས་ནས་ PDF རིམ་པ་གསར་བཟོ་བྱེད་པ།
+	Crop Box	བཅད་པའི་སྒྲོམ་གཞི།
+	Crop To:	བཅད་ས།:
+	Dither:	ཁྲ་ཁྲ།:
+	Do Not Downsample	ཆུང་དུ་མི་གཏོང་བ།
+	Document Open Password:	ཡིག་ཆ་ཁ་ཕྱེ་བའི་གསང་ཚིག:
+	Downsampling:	ཆུང་དུ་གཏོང་བཞིན་པ།:
+	Drag in the image with the Sampling Area tool to set the area.	དཔེ་རིས་ཀྱི་ནང་དུ་དཔེ་མཚོན་ཁུལ་གྱི་ལག་ཆས་ཁུལ་དེ་གཏན་འཁེལ་བྱེད་ཆེད་འཐེན།
+	Drag to draw a path · {key} finish	ལམ་ཐིག་འབྲི་ཆེད་འཐེན། · {key} ཚར་རོགས།
+	Each page opens as one pixel layer, as in Photoshop.	Photoshop བཞིན་ཤོག་ལྷེ་རེ་རེ་ནི་པོག་སེལ་རིམ་པ་རེ་ཡིན་པར་ཁ་ཕྱེ་གི
+	Editable Layers	རྩོམ་སྒྲིག་བྱེད་ཐུབ་པའི་རིམ་པ།
+	Enable copying of text, images and other content	ཡིག་རྐྱང་དང་པར་རིས། ནང་དོན་གཞན་དག་བཤུ་བཤུ་བྱེད་པར་ཆོག་མཆན་འགོད་པ།
+	Enable plaintext metadata	ཡིག་རྐྱང་གི་གསང་གྲངས་སྦྱོར་བསྟར་བཅུག་པ།
+	Enable text access of screen reader devices for the visually impaired	མིག་སྐྱོན་ཅན་གྱི་ཆེད་དུ་ཀློག་ཆས་ཀྱི་ཡིག་རིགས་འཛུལ་སྤྱོད་ཆོག་པར་བཟོ་བ།
+	Enter a Document Open Password, or untick Require a password to open the document.	ཡིག་ཆ་ཁ་ཕྱེ་བའི་གསང་ཚིག་ཅིག་འཇུག་པའམ་ཡང་ན་ཡིག་ཆ་ཁ་ཕྱེ་བར་གསང་ཚིག་དགོས་པའི་མཆན་རྟགས་ཕྱིར་འཐེན་བྱེད་པ།
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	དབང་ཚད་ཀྱི་གསང་ཚིག་ཅིག་འཇུག་པའམ་ཡང་ན་པར་སྐྲུན་དང་རྩོམ་སྒྲིག ལས་ཀ་གཞན་དག་ཚོད་འཛིན་བྱེད་པར་གསང་ཚིག་སྤྱོད་པའི་མཆན་རྟགས་ཕྱིར་འཐེན་བྱེད་པ།
+	Export As: {n} layers	ཕྱིར་འདོན་བྱེད་སྟངས: {n} རིམ་པ།
+	Exported {n} files	ཕྱིར་འདོན་བྱས་པའི་ཡིག་ཆ {n}།
+	Fix Blue/Yellow Fringe	སྔོན་པོ་དང་སེར་པོའི་མཐའ་སྣེ་བཅོས་པ།
+	Fix Green/Magenta Fringe	ལྗང་ཁུ་དང་དམར་སྨུག་གི་མཐའ་སྣེ་བཅོས་པ།
+	Fix Red/Cyan Fringe	དམར་པོ་དང་སྔོ་སྐྱའི་མཐའ་སྣེ་བཅོས་པ།
+	Geometric Distortion	དབྱིབས་ཀྱི་ विकृति།
+	Geometry	དབྱིབས་རྩིས།
+	Green Primary	ལྗང་ཁུ་གཙོ་བོ།
+	H:	ཕྲེད་ཕྱོགས:
+	Horizontal Perspective	ཕྲེད་ཕྱོགས་ཀྱི་མཐོང་སྣེ།
+	Image Quality:	པར་རིས་ཀྱི་སྤུས་ཚད:
+	Images	པར་རིས།
+	Import PDF	PDF ནང་འཇུག་བྱེད་པ།
+	Import Styles… (.asl)	བཟོ་ལྟ་ནང་འཇུག་བྱེད་པ… (.asl)
+	Indicates	མཚོན་པར་བྱེད་པ།
+	Lens Model	པར་ཆས་དཔེ་གཟུགས།
+	Lens profiles aren't available	པར་ཆས་ཀྱི་རྣམ་གཞག་རྙེད་མི་ཐུབ་པ།
+	Matte:	མཐའ་ཁེབས:
+	Media Box	བརྡ་འཕྲིན་སྒྲོམ་གཞི།
+	Metadata:	ཁ་སྐོང་གནས་ཚུལ:
+	No lens profile selected	པར་ཆས་ཀྱི་རྣམ་གཞག་གང་ཡང་མ་འདེམས་པ།
+	No styles (Window › Styles)	བཟོ་ལྟ་མེད་པ (ཡིག་སྒྲོམ་ › བཟོ་ལྟ)
+	Notices	བརྡ་ཐོ།
+	Open As:	འབྱེད་སྟངས:
+	Optics	འོད་རིག
+	Output To	ཕྱིར་འདོན་ས།
+	PDF/X files can't have passwords.	PDF/X ཡིག་ཆར་གསང་ཚིག་འཇོག་མི་ཐུབ།
+	Page Options	ཤོག་ལྷེའི་འདེམས་གཞི།
+	Pages	ཤོག་ལྷེ།
+	Paper:	ཤོག་བུ:
+	Password	གསང་ཚིག
+	Percent:	བརྒྱ་ཆ:
+	Permissions Password:	དབང་ཚད་ཀྱི་གསང་ཚིག:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop དང་ PhotoSplice གཉིས་ཀྱིས་ PDF དེ་རིམ་པར་བཅས་ནས་བསྐྱར་དུ་འབྱེད་ཀྱི་ཡོད། ཉེར་སྤྱོད་གཞན་དག་གིས་དེའི་ཤོག་ལྷེ་སྟོན་གྱི་ཡོད།
+	Position:	གནས་སས:
+	Preserve Photoshop Editing Capabilities	Photoshop རྩོམ་སྒྲིག་ནུས་པ་ཉར་ཚགས་བྱེད་པ།
+	Print Size:	པར་སྐྲུན་ཆེ་ཆད:
+	Printer Profile:	པར་འཕྲུལ་གྱི་རྣམ་གཞག:
+	Printer:	པར་འཕྲུལ:
+	Printing Allowed:	པར་སྐྲུན་བྱེད་ཆོག་པ:
+	Quality:	སྤུས་ཚད:
+	Red Primary	དམར་པོ་གཙོ་བོ།
+	Remove Distortion	བཟོ་ཉམས་བསལ་བ།
+	Rendering Intent:	འདོན་པའི་དམིགས་ཡུལ:
+	Require a password to open the document	ཡིག་ཆ་ཁ་ཕྱེ་བར་གསང་ཚིག་ཅིག་དགོས་པ།
+	Reset all settings	སྒྲིག་བཀོད་ཡོངས་རྫོགས་སོར་བཞག་ཏུ་སླར་གསོ་བ།
+	Rust Crates	སོག་ལྕགས་སྒྲོམ་གཞི།
+	Sampling Area Tool	དཔེ་མཚོན་ཁུལ་གྱི་ལག་ཆས།
+	Search Criteria	ཚད་གཞི་འཚོལ་ཞིབ།
+	Security	ཉེན་མེད་བདེ་འཇགས།
+	Show Sampling Area	དཔེ་མཚོན་ཁུལ་སྟོན་པ།
+	Standard:	ཚད་གཞི:
+	Straighten Tool	དྲང་པོ་བཟོ་བྱེད་ཀྱི་ལག་ཆས།
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	ཡིག་རིགས་ནི་ཡིག་རིགས་རིམ་པ་དང་། བཟོ་རིས་ནི་དབྱིབས་རིམ་པ། པར་རིས་ནི་པོག་སེལ་རིམ་པ་ལྟར་ཁ་ཕྱེ་གི
+	The Document Open Password and the Permissions Password can't be the same.	ཡིག་ཆ་ཁ་ཕྱེ་བའི་གསང་ཚིག་དང་དབང་ཚད་ཀྱི་གསང་ཚིག་གཉིས་གཅིག་པ་ཡིན་མི་ཆོག
+	Third-Party Notices…	ཕྱི་ཕྱོགས་ཀྱི་བརྡ་ཐོ…
+	This PDF has no images.	PDF འདིར་པར་རིས་མེད།
+	This PDF is password-protected. Enter its password to see its pages.	PDF འདི་ལ་གསང་ཚིག་གིས་སྲུང་སྐྱོབ་བྱས་ཡོད། དེའི་ཤོག་ལྷེ་མཐོང་ཆེད་གསང་ཚིག་འཇུག་རོགས།
+	Trim Box	བཅད་སའི་སྒྲོམ།
+	Units:	འཇལ་བྱེད:
+	Use a password to restrict printing, editing and other tasks	པར་སྐྲུན་དང་རྩོམ་སྒྲིག ལས་ཀ་གཞན་དག་ཚོད་འཛིན་བྱེད་པར་གསང་ཚིག་སྤྱོད་པ།
+	Vertical Perspective	གཞུང་ཕྱོགས་ཀྱི་མཐོང་སྣེ།
+	Vignette	མཐའ་སྨུག
+	Web Snap:	དྲ་རྒྱའི་དབྱིབས:
+	White Color	དཀར་པོའི་ཚོས་གཞི།
+	fits what's on the page	ཤོག་ལྷེའི་སྟེང་གི་ནང་དོན་དང་མཐུན་པ།
+	for images above	གོང་གི་པར་རིས་ཀྱི་ཆེད།
+	per page	ཤོག་ལྷེ་རེར་བཟོས།
+	{n} colors	ཚོས་གཞི {n}།
+	{n} of {count} images selected	པར་རིས {n} ({count} ནང་ནས་འདེམས་ཡོད)
+	{n} of {count} pages selected	ཤོག་ལྷེ {n} ({count} ནང་ནས་འདེམས་ཡོད)
+	{n} quality	སྤུས་ཚད {n}
+	{n}% dither	ཁྲ་ཁྲ {n}%
+	{palette} palette	{palette} ཚོས་གཞིའི་སྒམ།

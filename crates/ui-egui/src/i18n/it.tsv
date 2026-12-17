@@ -4288,3 +4288,121 @@ shape	Appearance	Aspetto
 	Specular Highlights	Luci speculari
 	Faster	Più veloce
 	More Accurate	Più preciso
+	2-Up	2 affiancate
+	4-Up	4 affiancate
+	Add another	Aggiungi un altro
+	Alt-drag a point to split it.	Trascina un punto tenendo premuto Alt per dividerlo.
+	Art Box	Riquadro grafica
+	Auto Correction	Correzione automatica
+	Auto Scale Image	Scala immagine automaticamente
+	Bicubic Downsampling To	Ricampionamento bicubico a
+	Bit Depth:	Profondità bit:
+	Black Color	Colore nero
+	Bleed Box	Riquadro pagina al vivo
+	Blue Primary	Primario blu
+	Bounding Box	Riquadro di delimitazione
+	Calibration	Calibrazione
+	Changes Allowed:	Modifiche consentite:
+	Chromatic Aberration	Aberrazione cromatica
+	Click a point to delete it	Fai clic su un punto per eliminarlo
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Fai clic su un punto: angolo · Trascina da un punto: morbido · Trascina una maniglia: spostala da sola
+	Click a segment to add a point · Drag to move it	Fai clic su un segmento per aggiungere un punto · Trascina per spostarlo
+	Click to add a point, drag it off the graph or right-click to remove it	Fai clic per aggiungere un punto, trascinalo fuori dal grafico o fai clic destro per rimuoverlo
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Fai clic: angolo · Trascina: morbido ({alt}: cuspide) · Fai clic sul primo punto: chiudi · {key} per terminare
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Fai clic: punto morbido · {alt}+clic: angolo · Trascina un punto per spostarlo · Fai clic sul primo punto: chiudi · {key} per terminare
+	Color Handling:	Gestione colore:
+	Colors:	Colori:
+	Compatibility:	Compatibilità:
+	Compression:	Compressione:
+	Computing…	Calcolo…
+	Copies:	Copie:
+	Create PDF Layers from Top-Level Layers	Crea livelli PDF dai livelli di primo livello
+	Crop Box	Riquadro ritaglio
+	Crop To:	Ritaglia a:
+	Dither:	Dither:
+	Do Not Downsample	Non ricampionare
+	Document Open Password:	Password di apertura documento:
+	Downsampling:	Ricampionamento:
+	Drag in the image with the Sampling Area tool to set the area.	Trascina nell'immagine con lo strumento Area di campionamento per impostare l'area.
+	Drag to draw a path · {key} finish	Trascina per disegnare un tracciato · {key} per terminare
+	Each page opens as one pixel layer, as in Photoshop.	Ogni pagina si apre come un unico livello pixel, come in Photoshop.
+	Editable Layers	Livelli modificabili
+	Enable copying of text, images and other content	Abilita la copia di testo, immagini e altri contenuti
+	Enable plaintext metadata	Abilita metadati in chiaro
+	Enable text access of screen reader devices for the visually impaired	Abilita l'accesso al testo per i dispositivi di lettura schermo per ipovedenti
+	Enter a Document Open Password, or untick Require a password to open the document.	Inserisci una password di apertura documento o deseleziona Richiedi una password per aprire il documento.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Inserisci una password per le autorizzazioni o deseleziona Usa una password per limitare stampa, modifica e altre operazioni.
+	Export As: {n} layers	Esporta come: {n} livelli
+	Exported {n} files	Esportati {n} file
+	Fix Blue/Yellow Fringe	Correggi alone blu/giallo
+	Fix Green/Magenta Fringe	Correggi alone verde/magenta
+	Fix Red/Cyan Fringe	Correggi alone rosso/ciano
+	Geometric Distortion	Distorsione geometrica
+	Geometry	Geometria
+	Green Primary	Primario verde
+	H:	A:
+	Horizontal Perspective	Prospettiva orizzontale
+	Image Quality:	Qualità immagine:
+	Images	Immagini
+	Import PDF	Importa PDF
+	Import Styles… (.asl)	Importa stili… (.asl)
+	Indicates	Indica
+	Lens Model	Modello obiettivo
+	Lens profiles aren't available	I profili obiettivo non sono disponibili
+	Matte:	Alone:
+	Media Box	Riquadro media
+	Metadata:	Metadati:
+	No lens profile selected	Nessun profilo obiettivo selezionato
+	No styles (Window › Styles)	Nessuno stile (Finestra › Stili)
+	Notices	Avvisi
+	Open As:	Apri come:
+	Optics	Ottica
+	Output To	Destinazione
+	PDF/X files can't have passwords.	I file PDF/X non possono avere password.
+	Page Options	Opzioni pagina
+	Pages	Pagine
+	Paper:	Carta:
+	Password	Password
+	Percent:	Percentuale:
+	Permissions Password:	Password autorizzazioni:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop e PhotoSplice riaprono il PDF con i suoi livelli. Le altre applicazioni ne mostrano la pagina.
+	Position:	Posizione:
+	Preserve Photoshop Editing Capabilities	Mantieni capacità di modifica di Photoshop
+	Print Size:	Dimensioni di stampa:
+	Printer Profile:	Profilo stampante:
+	Printer:	Stampante:
+	Printing Allowed:	Stampa consentita:
+	Quality:	Qualità:
+	Red Primary	Primario rosso
+	Remove Distortion	Rimuovi distorsione
+	Rendering Intent:	Intento rendering:
+	Require a password to open the document	Richiedi una password per aprire il documento
+	Reset all settings	Ripristina tutte le impostazioni
+	Rust Crates	Crate Rust
+	Sampling Area Tool	Strumento Area di campionamento
+	Search Criteria	Criteri di ricerca
+	Security	Sicurezza
+	Show Sampling Area	Mostra area di campionamento
+	Standard:	Standard:
+	Straighten Tool	Strumento Raddrizza
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Il testo si apre come livelli di testo, la grafica vettoriale come livelli forma e le immagini come livelli pixel.
+	The Document Open Password and the Permissions Password can't be the same.	La password di apertura documento e la password delle autorizzazioni non possono essere uguali.
+	Third-Party Notices…	Avvisi di terze parti…
+	This PDF has no images.	Questo PDF non contiene immagini.
+	This PDF is password-protected. Enter its password to see its pages.	Questo PDF è protetto da password. Inserisci la password per visualizzarne le pagine.
+	Trim Box	Riquadro rifilo
+	Units:	Unità:
+	Use a password to restrict printing, editing and other tasks	Usa una password per limitare stampa, modifica e altre operazioni
+	Vertical Perspective	Prospettiva verticale
+	Vignette	Vignettatura
+	Web Snap:	Aggancio Web:
+	White Color	Colore bianco
+	fits what's on the page	si adatta al contenuto della pagina
+	for images above	per immagini superiori a
+	per page	per pagina
+	{n} colors	{n} colori
+	{n} of {count} images selected	{n} di {count} immagini selezionate
+	{n} of {count} pages selected	{n} di {count} pagine selezionate
+	{n} quality	qualità {n}
+	{n}% dither	dither {n}%
+	{palette} palette	tavolozza {palette}

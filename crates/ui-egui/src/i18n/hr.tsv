@@ -2064,3 +2064,2335 @@
 	Faster	Brže
 	More Accurate	Točnije
 	Reset	Resetiraj
+	Channel Color	Boja kanala
+	Color Indicates:	Boja označava:
+	Solidity:	Neprozirnost:
+	Ink Characteristics	Karakteristike tinte
+	Paper Width	Širina papira
+	Paper Height	Visina papira
+	Columns	Stupci
+	Rows	Redci
+	Number	Broj
+	Margin	Margina
+	Top:	Vrh:
+	Left:	Lijevo:
+	Bottom:	Dno:
+	Right:	Desno:
+	Target:	Cilj:
+	Selected Artboards	Odabrane radne ploče
+	Center Columns	Centriraj stupce
+	Clear Existing Guides	Ukloni postojeće vodilice
+	Invalid guide layout	Nevažeći raspored vodilica
+	Leave empty for automatic size	Ostavite prazno za automatsku veličinu
+	5 Columns, 3 Rows	5 stupaca, 3 retka
+	8 Columns	8 stupaca
+	12 Columns	12 stupaca
+	Selected	Odabrano
+	Scope	Opseg
+	Top Left	Gore lijevo
+	Top Right	Gore desno
+	Bottom Left	Dolje lijevo
+	Bottom Right	Dolje desno
+	Open EXR Parts…	Otvori EXR dijelove…
+	Add beauty precomp from the AOVs	Dodaj beauty prekomp iz AOV-a
+	Remove from Recent	Ukloni iz nedavnih
+	Remove {name} from Recent	Ukloni {name} iz nedavnih
+	Minimize	Minimiziraj
+	Maximize	Maksimiziraj
+	Restore	Vrati
+	{name} can't keep everything in this document	{name} ne može zadržati sve u ovom dokumentu
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Odaberite format koji to podržava, kao što je Photoshop (PSD), ili spremite kopiju.
+	Source Files	Izvorišne datoteke
+	Use:	Koristi:
+	Files	Datoteke
+	Add Open Files	Dodaj otvorene datoteke
+	Sort By Name	Sortiraj po imenu
+	Attempt to Automatically Align Source Images	Pokušaj automatski poravnati izvorišne slike
+	Create Smart Object after Loading Layers	Stvori pametni objekt nakon učitavanja slojeva
+	Show in Explorer	Prikaži u Exploreru
+	Show in Folder	Prikaži u mapi
+	Add to Dictionary	Dodaj u rječnik
+	No Spelling Suggestions	Nema prijedloga pravopisa
+	Delete and Fill Selection	Izbriši i ispuni odabir
+	Transform Again on a Copy	Ponovno transformiraj na kopiji
+	Set horizontal skew	Postavi vodoravno naginjanje
+	Set vertical skew	Postavi okomito naginjanje
+	Background from Layer	Pozadina iz sloja
+	Background From Layer	Pozadina iz sloja
+	Use Global Light	Koristi globalno svjetlo
+	Choose Stack Mode:	Odaberi način slaganja:
+	Merge Group	Spoji grupu
+	Select Layer Above	Odaberi sloj iznad
+	Select Layer Below	Odaberi sloj ispod
+	Select Top Layer	Odaberi gornji sloj
+	Select Bottom Layer	Odaberi donji sloj
+	Add Layer Above to Selection	Dodaj sloj iznad u odabir
+	Add Layer Below to Selection	Dodaj sloj ispod u odabir
+	Smart Radius	Pametni polumjer
+	Shift Edge	Pomakni rub
+	Decontaminate	Dekontaminiraj
+	Output	Izlaz
+	Refine Edge	Poboljšaj rub
+	No pin selected	Nije odabrana nijedna pribadača
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Kliknite na sliku za dodavanje pribadače; povucite pribadaču da biste je pomaknuli, ili njezin prsten da biste promijenili zamućenje. Delete uklanja odabranu pribadaču.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Povucite ručice na obrisu da biste promijenili veličinu i okrenuli ga, kvadrat da biste zaoblili njegove kutove, te točke unutra da biste postavili gdje počinje zamućenje.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Povucite pribadaču za pomicanje trake ili njezin prsten za promjenu zamućenja. Povucite pune linije za proširenje oštre trake, isprekidane linije za postavljanje prijelaza, a točke za rotiranje.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Povucite ručice na obrisu da biste promijenili veličinu i okrenuli ga; prsten postavlja kut zamućenja.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Resetiraj alat
+	Reset All Tools	Resetiraj sve alate
+	Reset all tools to their default settings?	Resetirati sve alate na zadane postavke?
+	Pro Light Gray Theme	Pro svijetlosiva tema
+	Pro Light Theme	Pro svijetla tema
+	Adwaita Light Theme	Adwaita svijetla tema
+	Adwaita Dark Theme	Adwaita tamna tema
+	Solarized dark	Solarized tamna
+	Solarized Dark Theme	Solarized tamna tema
+	Breeze dark	Breeze tamna
+	Breeze Dark Theme	Breeze tamna tema
+	Breeze light	Breeze svijetla
+	Breeze Light Theme	Breeze svijetla tema
+	Soft dark	Meka tamna
+	Soft light	Meka svijetla
+	Soft Dark Theme	Meka tamna tema
+	Soft Light Theme	Meka svijetla tema
+	PhotoSplice Website	Web-mjesto PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice na GitHubu
+	ArtCraft Website	Web-mjesto ArtCraft
+	Join the ArtCraft Discord…	Pridružite se ArtCraft Discordu…
+	Refine Strokes	Poboljšaj poteze
+	All shortcuts reset to PhotoSplice defaults.	Svi su prečaci vraćeni na PhotoSplice zadane vrijednosti.
+	Add Mask to Selection	Dodaj masku u odabir
+	Subtract Mask from Selection	Oduzmi masku iz odabira
+	Intersect Mask with Selection	Presijeci masku s odabirom
+	Custom background color	Prilagođena boja pozadine
+	Save Settings…	Spremi postavke…
+	Load Settings…	Učitaj postavke…
+	Save these settings as a Camera Raw .xmp file	Spremi ove postavke kao Camera Raw .xmp datoteku
+	Load settings from a Camera Raw .xmp file	Učitaj postavke iz Camera Raw .xmp datoteke
+	Loaded Camera Raw settings from {file}	Učitane Camera Raw postavke iz {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Učitane Camera Raw postavke iz {file} ({n} nije podržano)
+	Automatic	Automatski
+	Bicubic Smoother (enlargement)	Bikubično mekše (uvećanje)
+	Bicubic Sharper (reduction)	Bikubično oštrije (smanjenje)
+	Manage submitted jobs in the system print queue	Upravljajte poslanim poslovima u sistemskom redu čekanja za ispis
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Klik: kut · Povuci: glatko · {alt}-povuci: prekini ručicu · Klik ili povlačenje prve točke: zatvori · {key} završi · Esc odustani
+	Add Shortcut	Dodaj prečac
+	Delete layer ‘{name}’?	Izbrisati sloj „{name}”?
+	Delete {count} layers? {names}	Izbrisati {count} slojeva? {names}
+	Delete layer?	Izbrisati sloj?
+	The document is closed	Dokument je zatvoren
+	The document or selected layers changed. Please request deletion again.	Dokument ili odabrani slojevi su promijenjeni. Ponovno zatražite brisanje.
+	Missing delete command	Nedostaje naredba za brisanje
+	Invalid delete command	Nevažeća naredba za brisanje
+	Layer deleted, but confirmation preference could not be saved: {error}	Sloj je izbrisan, ali postavka potvrde nije mogla biti spremljena: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Izvorni drag-and-drop datoteka nije dostupan
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Izvorni drag-and-drop datoteka još nije podržan na sustavu Wayland. Upotrijebite Datoteka › Otvori ili kopirajte sliku u upravitelju datoteka i zalijepite je s {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Za ispuštanje datoteka pokrenite PhotoSplice pod XWaylandom: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Ili postavite Postavke › Performanse › Linux poslužitelj prikaza na X11: PhotoSplice će se tada uvijek pokretati pod XWaylandom.
+	Edit › Paste	Uredi › Zalijepi
+	Use File › Open, or paste a copied image with {paste}.	Upotrijebite Datoteka › Otvori ili zalijepite kopiranu sliku s {paste}.
+	Fill Screen	Ispuni zaslon
+	Gradient Preset Options	Opcije predefiniranih prijelaza boja
+	Import .GRD	Uvezi .GRD
+	Choose a gradient file (.grd).	Odaberite datoteku prijelaza boja (.grd).
+	Import brushes (.abr)	Uvezi kistove (.abr)
+	Join us on Discord	Pridružite nam se na Discordu
+	Refine	Poboljšaj
+	Remove Tool	Alat Ukloni
+	Import Shortcuts…	Uvezi prečace…
+	Load a keyboard shortcut set saved as .kys	Učitaj skup tipkovnih prečaca spremljen kao .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Uvezeno {n} prečaca iz {file}. Kliknite U redu da biste ih zadržali.
+	{n} commands are not in PhotoSplice.	{n} naredbi nije u programu PhotoSplice.
+	Keyboard shortcuts imported	Tipkovni prečaci uvezeni
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Vaš skup tipkovnih prečaca {set} ovdje je u upotrebi: {n} prečaca razlikuje se od zadanih. Uredi › Tipkovni prečaci ih prikazuje; Vrati sve na zadano poništava ovo.
+	Import keyboard shortcuts?	Uvesti tipkovne prečace?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice je pronašao vaš skup tipkovnih prečaca {set} iz drugog uređivača slika na ovom računalu: {n} njegovih prečaca razlikuje se od PhotoSpliceovih. Želite li ih uvesti?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Uredi › Tipkovni prečaci › Vrati sve na zadano poništava uvoz.
+	Don't Import	Nemoj uvoziti
+	The keyboard shortcut set was not imported: {error}	Skup tipkovnih prečaca nije uvezen: {error}
+	Symmetry Off	Simetrija isključena
+	Location	Lokacija
+	Location:	Lokacija:
+	Slant	Nagib
+	New Document With Mask	Novi dokument s maskom
+	New Layer With Mask	Novi sloj s maskom
+	New Layer	Novi sloj
+	Save Preset…	Spremi predef. postavku…
+	Preset Name	Naziv predef. postavke
+	No saved presets yet.	Još nema spremljenih predef. postavki.
+	ArtCraft	ArtCraft
+	Block	Blok
+	Default PhotoSplice Size	Zadana veličina PhotoSplice
+	Single Row Marquee Tool	Alat za odabir jednog retka
+	Single Column Marquee Tool	Alat za odabir jednog stupca
+	Horizontal Type Mask Tool	Alat za vodoravnu tekstualnu masku
+	Vertical Type Mask Tool	Alat za okomitu tekstualnu masku
+	Could not use the move tool because the layer is locked.	Nije moguće koristiti alat za premještanje jer je sloj zaključan.
+	Could not complete the Free Transform command because the layer is locked.	Nije moguće dovršiti naredbu Slobodna transformacija jer je sloj zaključan.
+	Direct Selection Tool	Alat za izravan odabir
+	Add Anchor Point Tool	Alat za dodavanje sidrišne točke
+	Delete Anchor Point Tool	Alat za brisanje sidrišne točke
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Kliknite na segment da biste dodali sidrišnu točku · {alt}-kliknite na sidrište da biste ga izbrisali
+	Click an anchor point to delete it · {alt}-click a segment to add one	Kliknite na sidrišnu točku da biste je izbrisali · {alt}-kliknite na segment da biste ga dodali
+	Convert Point Tool	Alat za pretvaranje točke
+	Pro (Light)	Pro (svijetlo)
+	Pro (Light Gray)	Pro (svijetlosivo)
+	Rasterize Layers	Rasteriziraj slojeve
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} sloj|{n} slojeva
+	Show canvas dots	Prikaži točke platna
+	Clip thumbnails to layer bounds	Ograniči minijature na granice sloja
+	Lossless	Bez gubitaka
+	Low resolution previews	Pretpregledi niske rezolucije
+	Open in camera raw	Otvori u camera raw
+	Pro light	Pro svijetla
+	Pro light gray	Pro svijetlosiva
+	Enable animations	Omogući animacije
+	Show highlight on rollover	Prikaži isticanje pri prelazu mišem
+	System title bar	Naslovna traka sustava
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita tamna
+	Update the current brush with these settings	Ažurirajte trenutni kist ovim postavkama
+	Import Brushes… (.abr or image)	Uvezi kistove… (.abr ili slika)
+	Import Brush from Image…	Uvezi kist iz slike…
+	More documents	Više dokumenata
+	Rasterize Layer Style	Rasteriziraj stil sloja
+	New Brush Preset…	Novi predef. kist…
+	Capture Brush Size in Preset	Zabilježi veličinu kista u predef. postavki
+	Include Tool Settings	Uključi postavke alata
+	Include Color	Uključi boju
+	Enter a name for the brush preset	Unesite naziv za predef. kist
+	A brush preset with this name already exists	Predef. kist s tim nazivom već postoji
+	Brush Preset Options	Opcije predef. kista
+	Brush Name	Naziv kista
+	Brush Stroke	Potez kistom
+	Brush Tip	Vrh kista
+	Mixer Brush Tool	Alat Miješajući kist
+	Color Replacement Tool	Alat za zamjenu boja
+	Gradient Editor	Uređivač prijelaza boja
+	Gradient picker	Birač prijelaza boja
+	Gradient stops	Točke prijelaza boja
+	Save As Preset	Spremi kao predef. postavku
+	The gradient the Gradient tool paints with	Prijelaz boja kojim alat Prijelaz boja crta
+	Adds the current gradient to the Gradients panel	Dodaje trenutačni prijelaz boja u ploču Prijelazi boja
+	Linux display server	Linux poslužitelj prikaza
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Dokument „{name}” nema ugrađeni {mode} profil.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Dokument „{name}” ima ugrađeni profil boja koji se ne poklapa s trenutačnim radnim prostorom {mode}.
+	Working: {working}	Radno: {working}
+	Developing {name}	Razvijanje {name}
+	Opened {name}	Otvoreno {name}
+	Saved {name}	Spremljeno {name}
+	Saving {name}	Spremanje {name}
+	Saving {percent}	Spremanje {percent}
+	A save to {name} is still running; try again when it finishes	Spremanje u {name} je još uvijek u tijeku; pokušajte ponovno kada završi
+	{label} is writing the file and can no longer be cancelled	{label} zapisuje datoteku i više se ne može otkazati
+	Color Range	Raspon boja
+	Adaptive Wide Angle	Prilagodljivi široki kut
+	Chalk & Charcoal	Kreda i ugljen
+	Charcoal	Ugljen
+	Chrome	Krom
+	Conté Crayon	Conté kreda
+	Graphic Pen	Grafička olovka
+	Halftone Pattern	Polutonski uzorak
+	Note Paper	Papir za bilješke
+	Photocopy	Fotokopija
+	Plaster	Gips
+	Reticulation	Mrežasta struktura
+	Stamp	Pečat
+	Torn Edges	Raskidani rubovi
+	Water Paper	Vlažni papir
+	Pencil	Olovka
+	Clone Stamp	Klonirajući pečat
+	Dodge	Svijetljenje
+	Burn	Tamnjenje
+	Quick Selection	Brzi odabir
+	History Brush	Kist povijesti
+	Color Replacement	Zamjena boja
+	New Group	Nova grupa
+	Layer Comp	Kompozicija slojeva
+	Alpha	Alfa
+	Make	Proizvođač
+	Model	Model
+	F	F
+	Artist	Autor
+	Spot Color	Spot boja
+	Roman	Uspravno
+	Bold Italic	Podebljani kurziv
+	Justification	Poravnanje
+	Symbols	Simboli
+	Punctuation	Interpunkcija
+	Make Work Path	Stvori radnu stazu
+	Make Selection	Stvori odabir
+	Fill Path	Ispuni stazu
+	Stroke Path	Ocrtaj stazu
+	Delete Path	Izbriši stazu
+	W	Š
+	H	V
+	Ruler	Ravnalo
+	New Layer Comp	Nova kompozicija slojeva
+	Duplicate Layer Comp	Dupliciraj kompoziciju slojeva
+	Rename Layer Comp	Preimenuj kompoziciju slojeva
+	Apply Layer Comp	Primijeni kompoziciju slojeva
+	Update Layer Comp	Ažuriraj kompoziciju slojeva
+	Method	Metoda
+	Author	Autor
+	Software	Softver
+	Pencil Tool	Alat Olovka
+	Pixel	Piksel
+	Adjustment	Prilagodba
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Povuci (lasso) ili klikni točke (poligonalno) · {add} dodaj · {sub} oduzmi
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Povuci okvir za obrezivanje · povuci unutra za premještanje · rubovi mijenjaju veličinu ({ratio} omjer, {centre} centar) · Razmak pomiče tijekom crtanja · strelice pomiču · X zamjenjuje orijentaciju · {commit} potvrđuje · Esc poništava
+	{mode} Color · {bits} bit	Boja {mode} · {bits} bit
+	Scrubby Zoom	Klizno uvećavanje
+	Auto Erase	Automatsko brisanje
+	Color Adaptation	Prilagodba boje
+	Preserve Transparency	Zadrži prozirnost
+	New Style…	Novi stil…
+	shortcut	prečac
+	Saved	Spremljeno
+	Arc	Luk
+	Arch	Svod
+	Bulge	Ispupčenje
+	Shell Lower	Donja školjka
+	Shell Upper	Gornja školjka
+	Flag	Zastava
+	Fish	Riba
+	Wave	Val
+	Rise	Uzdizanje
+	Inflate	Napuhavanje
+	Twist	Uvijanje
+	Squeeze	Stezanje
+	Mask	Maska
+	Channel	Kanal
+	Rectangle	Pravokutnik
+	New Channel	Novi kanal
+	Save Selection	Spremi odabir
+	Load Selection	Učitaj odabir
+	Shadow Clipping Warning (U)	Upozorenje o rezanju sjena (U)
+	Highlight Clipping Warning (O)	Upozorenje o rezanju svijetlih dijelova (O)
+	Show Lab Color Readouts	Prikaži očitanja Lab boja
+	Show Vectorscope	Prikaži vektorskop
+	Show Red at 3 o'clock	Prikaži crvenu na 3 sata
+	Show Skin Tone Indicator	Prikaži indikator boje kože
+	Tone Histogram	Histogram tonova
+	Show Selected Region	Prikaži odabrano područje
+cameraRaw	Light	Svjetlo
+	Camera Raw Filter ({layer})	Filter Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Svijetli tonovi
+cameraRaw	Darks	Tamni tonovi
+cameraRaw	Red	Crvena
+cameraRaw	Orange	Narančasta
+cameraRaw	Yellow	Žuta
+cameraRaw	Green	Zelena
+cameraRaw	Aqua	Akvamarin
+cameraRaw	Blue	Plava
+cameraRaw	Purple	Ljubičasta
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Miješanje
+cameraRaw	Tint	Nijansa
+cameraRaw	Temperature	Temperatura boje
+cameraRaw	Amount	Količina
+	Patch Tool	Alat Zakrpa
+	Transform On Drop	Transformiraj pri otpuštanju
+	Scale or rotate the moved area, then press {key}	Skaliraj ili rotiraj premješteno područje, zatim pritisni {key}
+	Now drag the selection onto another area	Sada povuci odabir na drugo područje
+	No patterns	Nema uzoraka
+	Enable {name}	Omogući {name}
+	Hold Alt while drawing for straight segments	Drži Alt tijekom crtanja za ravne segmente
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Povuci ili klikni točke poligona · drži Alt tijekom laza za ravne segmente · {add} dodaje · {sub} prije crtanja oduzima
+	Targa Options	Mogućnosti za Targa
+	24 bits/pixel	24 bita/piksel
+	32 bits/pixel	32 bita/piksel
+	Style {name} saved	Stil {name} je spremljen
+	Make Default	Postavi kao zadano
+	Reset to Default	Vrati na zadano
+	Full-resolution preview unavailable	Pregled u punoj rezoluciji nije dostupan
+	Magnetic Lasso Tool	Alat Magnetski lasso
+	Frequency	Frekvencija
+	Use tablet pressure to change pen width	Koristi pritisak grafičke tablete za promjenu širine olovke
+	About	O programu
+	Contributors	Suradnici
+	Models	Modeli
+	Sort	Sortiraj
+	Username	Korisničko ime
+	Display name	Prikazano ime
+	Real name	Pravo ime
+	Reverse the order	Obrni redoslijed
+	Grab bag	Razno
+	Table	Tablica
+	Name (A–Z)	Naziv (A–Z)
+	Merged PRs	Spojeni PR-ovi
+	Commits	Commitovi
+	Lines added	Dodani redci
+	Lines deleted	Izbrisani redci
+	Line delta	Razlika redaka
+	Binary assets added	Dodani binarni resursi
+	Binary assets removed	Uklonjeni binarni resursi
+	First commit	Prvi commit
+	First	Prvi
+	Last commit	Zadnji commit
+	Last	Zadnji
+	Contributors: {contributors} · Commits: {commits}	Suradnici: {contributors} · Commitovi: {commits}
+	No contributor data was built into this copy.	Ova kopija ne sadrži podatke o suradnicima.
+	No model credits were built into this copy.	Ova kopija ne sadrži zasluge za modele.
+	Company	Tvrtka
+	Version	Verzija
+	% of all commits	% svih commitova
+	Lines +/−	Redci +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR-ova, {commits} commitova, +{added} / −{deleted} redaka (Δ {delta}), +{binAdded} / −{binDeleted} binarnih resursa, {first} – {last}
+	Blend If:	Miješaj ako:
+	Channels:	Kanali:
+	Knockout	Probijanje
+	Create new swatch	Stvori novi uzorak
+	New Swatch…	Novi uzorak…
+	New Swatch Group…	Nova grupa uzoraka…
+	Import Swatches…	Uvezi uzorke…
+	Replace Swatches…	Zamijeni uzorke…
+	Export Swatches…	Izvezi uzorke…
+	Export Swatches for Exchange…	Izvezi uzorke za razmjenu…
+	Reset Swatches	Vrati izvorne uzorke
+	Add to Swatches	Dodaj u uzorke
+	Apply At Canvas Bounds	Primijeni na granicama platna
+	Color Picker (Text Color)	Birač boje (Boja teksta)
+	Color Picker ({name})	Birač boje ({name})
+	Color Picker (Fill Color)	Birač boje (Boja ispune)
+	Fill color	Boja ispune
+	Color Picker (Stroke Color)	Birač boje (Boja poteza)
+	Stroke color	Boja poteza
+	Pick screen color	Odaberi boju sa zaslona
+	Sample a pixel anywhere on the screen	Uzorkuj piksel bilo gdje na zaslonu
+	Click to pick · Esc to cancel	Klikni za odabir · Esc za otkazivanje
+	Pick a screen pixel or press Esc to cancel	Odaberi piksel sa zaslona ili pritisni Esc za otkazivanje
+	Scroll to zoom	Pomakni kotačić za uvećavanje
+	Drag to pan · Scroll to zoom · Double-click to fit	Povuci za pomicanje · Pomakni kotačić za uvećavanje · Dvostruki klik za prilagodbu
+	Show/Hide All Panels	Prikaži/sakrij sve ploče
+	Show/Hide Panels	Prikaži/sakrij ploče
+	Could not open	Nije moguće otvoriti
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: putanja nije valjani Unicode; preimenujte datoteku i otvorite je ponovno.
+	Contents:	Sadržaj:
+	Custom Pattern:	Prilagođeni uzorak:
+	Foreground Color	Boja prednjeg plana
+	Color…	Boja…
+	50% Gray	50% siva
+	{size} (was {old})	{size} (bilo je {old})
+	Cone	Stožac
+	Cone (Inverted)	Stožac (obrnuto)
+	Domed	Kupolasto
+	Domed (Inverted)	Kupolasto (obrnuto)
+	Diagonal (Descending)	Dijagonalno (silazno)
+	Contour Editor	Uređivač kontura
+	Anti-aliased	S omekšavanjem rubova
+	Corner	Kut
+	Gloss Contour	Kontura sjaja
+	Contour	Kontura
+	Cone - Inverted	Stožac – obrnuto
+	Cove - Deep	Uvala – duboka
+	Cove - Shallow	Uvala – plitka
+	Half Round	Polukružno
+	Ring	Prsten
+	Ring - Double	Prsten – dvostruki
+	Rolling Slope - Descending	Blaga padina – silazna
+	Rounded Steps	Zaobljeni koraci
+	Sawtooth 1	Pilasti zub 1
+	Red Eye Tool	Alat Crvene oči
+	Red Eye	Crvene oči
+	Pupil Size	Veličina zjenice
+	Darken Amount	Količina tamnjenja
+	Click a red pupil to neutralize it	Kliknite na crvenu zjenicu kako biste je neutralizirali
+	open source	otvoreni kod
+	…and {n} more	…i još {n}
+	Eyedroppers:	Kapalice:
+	Set Black Point	Postavi crnu točku
+	Set Neutral Gray Point	Postavi neutralnu sivu točku
+	Set White Point	Postavi bijelu točku
+	Unavailable in this color mode	Nije dostupno u ovom načinu boje
+	Selection Preview:	Pregled odabira:
+	Black Matte	Crni mat
+	White Matte	Bijeli mat
+	Seafoam	Morska pjena
+	Indigo	Indigo
+	Fuchsia	Fuksija
+	Violet	Ljubičasta
+	Large document: redrawing on the CPU	Veliki dokument: ponovno iscrtavanje na CPU-u
+	Redrawing	Ponovno iscrtavanje
+	This redraw took {seconds} s on the CPU.	Ovo ponovno iscrtavanje na CPU-u trajalo je {seconds} s.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Uređivanja koja mijenjaju cijeli dokument, poput načina miješanja, neprozirnosti ili vidljivosti sloja, ponovno iscrtavaju cijeli dokument.
+	The GPU compositor wasn't used: {reason}	GPU compositor nije korišten: {reason}
+fontWeight	Thin	Tanak
+fontWeight	ExtraLight	Ekstra lagan
+fontWeight	Light	Lagan
+fontWeight	Regular	Običan
+fontWeight	Medium	Srednji
+fontWeight	SemiBold	Polupodebljan
+fontWeight	Bold	Podebljan
+fontWeight	ExtraBold	Ekstra podebljan
+fontWeight	Black	Crni
+fontWeight	Italic	Kurziv
+	Pattern Stamp Tool	Alat Pečat uzorka
+	Pattern Stamp	Pečat uzorka
+	Impressionist	impresionistički
+	Rotate View	Rotiraj pogled
+	Rotate View Tool	Alat Rotiraj pogled
+	Reset View	Poništi pogled
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Povucite oko centra za rotiranje prikaza  ·  Shift ograničava na 15°
+	Dual Axis	Dvostruka os
+	Diagonal	Dijagonalno
+	Transform Symmetry	Transformiraj simetriju
+	Point Sample	Uzorak točke
+	3 by 3 Average	Prosjek 3 × 3
+	5 by 5 Average	Prosjek 5 × 5
+	11 by 11 Average	Prosjek 11 × 11
+	31 by 31 Average	Prosjek 31 × 31
+	51 by 51 Average	Prosjek 51 × 51
+	101 by 101 Average	Prosjek 101 × 101
+	Sample Size:	Veličina uzorka:
+	All Layers No Adjustments	Svi slojevi bez prilagodbi
+	Current & Below No Adjustments	Trenutni i ispod bez prilagodbi
+	Show Sampling Ring	Prikaži prsten uzorkovanja
+	Out of gamut for printing: click for the nearest printable colour	Izvan raspona boja za ispis: kliknite za najbližu boju koja se može ispisati
+	Not a web colour: click for the nearest web colour	Nije web boja: kliknite za najbližu web boju
+	Color to Alpha…	Boja u alfa…
+	Transparency Threshold	Prag prozirnosti
+	Opacity Threshold	Prag neprozirnosti
+	PhotoSplice — Screen Color Picker	PhotoSplice — Birač boje sa zaslona
+	Rasterize svg groups deeper than	Rasteriziraj SVG grupe dublje od
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 isključuje ovaj prag; SVG grupe ugniježđene dublje od 100 razina uvijek se rasteriziraju.
+	Rule of Thirds	Pravilo trećina
+	Triangle	Trokut
+	Golden Ratio	Zlatni rez
+	Golden Spiral	Zlatna spirala
+	Auto Show Overlay	Automatski prikaži preklapanje
+	Always Show Overlay	Uvijek prikaži preklapanje
+	Never Show Overlay	Nikad ne prikazuj preklapanje
+	Cycle Overlay	Kruži preklapanje
+	Cycle Orientation	Kruži orijentaciju
+	Set the overlay options for the Crop tool	Postavi opcije preklapanja za alat za obrezivanje
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-klik je otišao na radnu površinu, koja pomiče prozore povlačenjem s tipkom Alt. Postavite tipku za pomicanje prozora na Super ili zaključajte Alt u izborniku Prozor › Modifikatorske tipke.
+	Color Picker (Layer Style Color)	Birač boja (boja stila sloja)
+	Auto Hide Notifications	Automatski sakrij obavijesti
+	Notification Duration (seconds)	Trajanje obavijesti (sekunde)
+	Bundle Arrow-Key Nudges	Grupiraj pomicanja tipkama sa strelicama
+	Nudge Bundle Pause (ms)	Pauza za grupiranje pomicanja (ms)
+	Appearance Mode	Način izgleda
+	Dark Theme	Tamna tema
+	Light Theme	Svijetla tema
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Sljedeći način izgleda
+	Sync with system	Sinkroniziraj sa sustavom
+	Active	Aktivno
+	Color Picker (Solid Color)	Birač boja (puna boja)
+	Straighten the image by drawing a line on it	Izravnaj sliku crtanjem linije po njoj
+	Set additional Crop options	Postavi dodatne opcije obrezivanja
+	Show Cropped Area	Prikaži obrezano područje
+	Enable Crop Shield	Omogući štit za obrezivanje
+	Match Canvas	Kao platno
+	Auto Adjust Opacity	Automatski prilagodi neprozirnost
+	Crop Shield color	Boja štita za obrezivanje
+	Color Picker (Crop Shield Color)	Birač boja (boja štita za obrezivanje)
+	From Center	Iz središta
+	Link radii	Poveži polumjere
+	Star Ratio:	Omjer zvijezde:
+	Create Rectangle	Stvori pravokutnik
+	Create Ellipse	Stvori elipsu
+	Create Triangle	Stvori trokut
+	Create Polygon	Stvori poligon
+	Pressure curve	Krivulja pritiska
+	Click to add a point, right-click to remove	Kliknite za dodavanje točke, desni klik za uklanjanje
+	Some brush presets could not be loaded	Neke predbilježbe kistova nije bilo moguće učitati
+	Retry saving presets	Pokušaj ponovno spremiti predloške
+	Brush preset changes are not saved: {error}	Promjene predložaka kistova nisu spremljene: {error}
+	Keep this tab open to retain your brushes.	Držite ovu karticu otvorenom kako biste zadržali svoje kistove.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Pohrana preglednika nije dostupna; kistovi vrijede samo za ovu sesiju. Držite ovu karticu otvorenom kako biste ih zadržali.
+	Saving brush presets… Keep this tab open until saving finishes.	Spremanje predložaka kistova… Držite ovu karticu otvorenom dok se spremanje ne dovrši.
+	Reflect	Refleksija
+	Glow	Sjaj
+	Negation	Negacija
+	XOR	XOR
+	Color Burn (Paint.NET)	Spaljivanje boje (Paint.NET)
+	Color Dodge (Paint.NET)	Izbjeljivanje boje (Paint.NET)
+	Stroke Options	Opcije obrisa
+	Solid	Puno
+	Dashed	Iscrtkano
+	Dotted	Točkasto
+	Alignment	Poravnanje
+	Caps	Završeci
+	Butt / Flat	Ravno
+	Corners	Kutovi
+	Miter	Kosi spoj
+	Round	Zaobljeno
+	Bevel	Zakošeno
+	Miter limit	Granica kosog spoja
+	Dashed line	Iscrtkana linija
+	Dash	Crta
+	Gap	Razmak
+	Dash / gap lengths × stroke width	Duljine crte / razmaka × širina obrisa
+	Add pair	Dodaj par
+	Remove pair	Ukloni par
+	Dash offset	Pomak crtkanja
+	Open paths use centered strokes	Otvoreni putovi koriste centrirane obrise
+	Use finite lengths and a positive pattern total	Koristite konačne duljine i pozitivan ukupni uzorak
+	No subject found — try Object Selection or the Lasso	Predmet nije pronađen — pokušajte s odabirom objekta ili lasom
+	Quick Selection found nothing there	Brzi odabir nije pronašao ništa ondje
+	Object Selection found nothing there — try a tighter rectangle	Odabir objekta nije pronašao ništa ondje — pokušajte s užim pravokutnikom
+	No subject found — try a rectangle around the object	Predmet nije pronađen — pokušajte s pravokutnikom oko objekta
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Kliknite na prvu točku ili pritisnite {key} za zatvaranje · {del} uklanja točku · Esc poništava
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Kliknite, zatim se pomičite duž ruba · kliknite za učvršćivanje točke · {alt}-klik za ravni segment · dvostruki klik za zatvaranje
+	Follows only edges this close to the pointer ([ and ] change it)	Prati samo rubove koji su ovako blizu pokazivaču ([ i ] to mijenjaju)
+	Higher values follow only edges that contrast sharply with their surroundings	Više vrijednosti prate samo rubove koji snažno kontrastiraju s okolinom
+	How often fastening points are placed by themselves	Koliko se često točke učvršćivanja postavljaju same od sebe
+	Appearance Settings…	Postavke izgleda…
+	Add to favorites	Dodaj u favorite
+	Remove from favorites	Ukloni iz favorita
+	Camera Data	Podaci o kameri
+cameraData	Make	Proizvođač
+cameraData	Model	Model
+cameraData	Date Taken	Datum snimanja
+cameraData	Exposure	Ekspozicija
+cameraData	F-Stop	Blenda
+cameraData	ISO Speed	ISO osjetljivost
+cameraData	Focal Length	Žarišna duljina
+cameraData	Focal Length (35 mm)	Žarišna duljina (35 mm)
+cameraData	Lens	Objektiv
+	Activate Panel	Aktiviraj ploču
+	Change Panel Group	Promijeni grupu ploča
+	Change Panel Layout	Promijeni raspored ploča
+	Close Panel	Zatvori ploču
+	Dock Panel	Sidri ploču
+	Float Panel	Lebdeća ploča
+	Move Panel	Pomakni ploču
+	Group with	Grupiraj s
+	Panel menu	Izbornik ploče
+	Resize panel window	Promijeni veličinu prozora ploče
+	Resize panels	Promijeni veličinu ploča
+	Use Classic Mode	Koristi klasični način rada
+	Auto Center Preview	Automatski centriraj pregled
+	Next Document	Sljedeći dokument
+	Previous Document	Prethodni dokument
+	W x H x Resolution	Š x V x Razlučivost
+	Front Image	Prednja slika
+	Frame Tool	Alat za okvir
+	Create a new rectangular frame	Stvori novi pravokutni okvir
+	Create a new elliptical frame	Stvori novi eliptični okvir
+	Include in playback	Uključi u reprodukciju
+	Perspective Crop Tool	Alat za perspektivno obrezivanje
+	Show Grid	Prikaži rešetku
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Povucite okvir ili kliknite četiri kuta · povucite kuteve na rubove nakošenog oblika · {commit} potvrđuje · Esc poništava
+	Artboard Tool	Alat za radnu površinu
+	Make Portrait	Učini okomitim
+	Make Landscape	Učini vodoravnim
+	Add New Artboard	Dodaj novu radnu površinu
+	Freeform Pen Tool	Alat za slobodoručnu penku
+	Curvature Pen Tool	Alat za penku zakrivljenosti
+	Curve Fit:	Prilagodba krivulje:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Povuci: crtaj slobodnom rukom · {alt}-klik: ravni segment · otpusti na početnoj točki: zatvori
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Klik: glatka točka · dvostruki klik: kut · povuci točku: pomakni · klikni prvu točku: zatvori · {key} završi
+	New Crop Preset…	Novi predložak obrezivanja…
+	Delete Crop Preset…	Izbriši predložak obrezivanja…
+	Select the crop presets to delete:	Odaberite predloške obrezivanja za brisanje:
+	Select the crop presets to delete	Odaberite predloške obrezivanja za brisanje
+	Enter a name for the crop preset	Unesite naziv za predložak obrezivanja
+	There is no crop size or ratio to save	Nema veličine ili omjera obrezivanja za spremanje
+	Scale:	Skaliranje:
+	Snap to Origin	Učvrsti na ishodište
+	Search settings…	Pretraži postavke…
+	No matching settings	Nema odgovarajućih postavki
+	Loading fonts…	Učitavanje fontova…
+	Response curve	Krivulja odziva
+	Tool	Alat
+	Simulate Pressure	Simuliraj pritisak
+	Stroke Path…	Obrisi put…
+	Background Eraser	Gumica za pozadinu
+	Healing Brush	Kist za uklanjanje mrlja
+	Spot Healing Brush	Pomoćni kist za mrlje
+	Smudge	Razmazivanje
+	Sponge	Spužva
+	Amount:	Količina:
+	Protect:	Zaštiti:
+	Protect skin tones	Zaštiti tonove kože
+	Edit points to modify the curve	Uredi točke za izmjenu krivulje
+	Draw to modify the curve	Crtaj za izmjenu krivulje
+curves	Smooth	Glatko
+	Smooth the curve values	Izgladi vrijednosti krivulje
+	Drag to draw the curve · {key}-click draws a straight line	Povucite za crtanje krivulje · {key}-klik crta ravnu liniju
+	Edit Plane	Uredi ravninu
+	Create Plane	Stvori ravninu
+	Grid Size:	Veličina rešetke:
+	Vanishing Point: click four corners to create a plane	Točka bijega: kliknite četiri kuta za stvaranje ravnine
+	Vanishing Point is not active	Točka bijega nije aktivna
+	Apply Vanishing Point ({key})	Primijeni točku bijega ({key})
+	Fix the red plane first: its corners must form a convex quad	Najprije ispravite crvenu ravninu: njezini kutevi moraju tvoriti konveksni četverokut
+	Onion Skin	Prozirni list
+	Marching Ants	Pomični mravi
+	On Black	Na crnom
+	On White	Na bijelom
+	On Layers	Na slojevima
+	Show Edge	Prikaži rub
+	Show Original	Prikaži izvorno
+	F cycles the views; hold X to see the image	F listi krugove pogleda; držite X da biste vidjeli sliku
+	Refine Edge Brush (R)	Kist za poboljšanje ruba (R)
+	Expand Detection Area	Proširi područje otkrivanja
+	Restore Original Edge	Vrati izvorni rub
+	Paint over hair or fur on the image; Alt paints the other mode	Obojite preko kose ili krzna na slici; Alt boja u drugom načinu rada
+	Clear Brush Strokes	Očisti poteze kistom
+	Show rulers	Prikaži ravnela
+	Presentation	Prezentacija
+	Click to place · Alt-click or drag off-canvas to remove	Kliknite za postavljanje · Alt-klik ili povucite izvan platna za uklanjanje
+	No document open	Nema otvorenog dokumenta
+	{n} of {max} sample points	{n} od {max} točaka uzorkovanja
+	Emulsion Down	Emulzija dolje
+	Functions	Funkcije
+	Print Resolution:	Razlučivost ispisivanja:
+	Use Previous Layer to Create Clipping Mask	Upotrijebite prethodni sloj za stvaranje maske za obrezivanje
+	Fill with {mode}-neutral color (white)	Ispunite bojom neutralnom za {mode} (bijela)
+	Fill with {mode}-neutral color (black)	Ispunite bojom neutralnom za {mode} (crna)
+	Fill with {mode}-neutral color (50% gray)	Ispunite bojom neutralnom za {mode} (siva 50%)
+	(No neutral color exists for {mode} mode.)	(Ne postoji neutralna boja za način rada {mode}.)
+	Apply mask to layer before removing?	Primijeniti masku na sloj prije uklanjanja?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Sloj ili njegova maska su promijenjeni. Ponovno povucite masku u koš za smeće.
+	Delete the vector mask?	Izbrisati vektorsku masku?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Izvezen je {n} uzorak u {file}|Izvezeno je {n} uzoraka u {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Uvezen je {n} kist iz grupe {group}|Uvezeno je {n} kistova iz grupe {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Uvezen je {n} uzorak iz datoteke {file}|Uvezeno je {n} uzoraka iz datoteke {file}
+@plural	Played {n} step|Played {n} steps	Reproduciran je {n} korak|Reproducirana su {n} koraka
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Ažuriran je {n} povezani pametni objekt promijenjen na disku|Ažurirana su {n} povezana pametna objekta promijenjena na disku
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Spremljeno za web: {n} datoteka|Spremljeno za web: {n} datoteka
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	Izbrisan je {n} sloj koji je zabilježila ova kompozicija. Ažurirajte kompoziciju ili izbrišite upozorenje.|Izbrisana su {n} sloja koja je zabilježila ova kompozicija. Ažurirajte kompoziciju ili izbrišite upozorenje.
+@plural	{n} plane|{n} planes	{n} ravnina|{n} ravnina
+@plural	{n} preset|{n} presets	{n} predložak|{n} predložaka
+@plural	{n} sample point removed|{n} sample points removed	Uklonjena je {n} točka uzorkovanja|Uklonjene su {n} točke uzorkovanja
+@plural	{n} slice|{n} slices	{n} odsječak|{n} odsječaka
+@plural	{n} step|{n} steps	{n} korak|{n} koraka
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} dodatno upozorenje o predlošku kista)|{warning} (+{n} dodatna upozorenja o predlošcima kistova)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} s {n} upozorenjem|{what} s {n} upozorenja
+	Light Blue	Svijetloplava
+	Light Red	Svijetlocrvena
+	Medium Blue	Srednje plava
+	Light Gray	Sivkasto siva
+	No	Ne
+	Yes	Da
+	Delete Smart Filters	Izbriši pametne filtre
+	Enable Smart Filters	Omogući pametne filtre
+	New Layer…	Novi sloj…
+	Delete Layer…	Izbriši sloj…
+	Select Similar Colors	Odaberi slične boje
+	New Selection	Novi odabir
+	Canvas rotation	Rotacija platna
+	Extensions	Proširenja
+	Libraries	Biblioteke
+	3D	3D
+	Toolbars	Alatne trake
+	Wand	Čarobni štapić
+	Healing	Korekcija
+	Pen	Pero
+	Hand	Ruka
+	Sampler	Uzorkovatelj
+	Note tool	Alat za bilješke
+	Magnetic Lasso	Magnetni lasso
+	Art History Brush	Umjetnički kist za povijest
+	Spot Healing	Korekcija mrlja
+	Perspective Crop	Perspektivno obrezivanje
+	Dodge/Burn	Izbjeljivanje/spaljivanje
+	Dynamics	Dinamika
+	Tilt	Nagib
+	Defaults restored.	Zadani postav vraćeni.
+	Stop	Zaustavi
+	Create new set	Stvori novi skup
+	Technology Previews	Tehnološke pretpremijere
+	Create new layer	Stvori novi sloj
+	Group · {n} layer	Grupa · {n} sloj
+	General Blend	Opće stapanje
+	Advanced Blending	Napredno stapanje
+	RGB	RGB
+	Spot Channel	Kanal s punom bojom
+	Working Gray Plate	Radna siva ploča
+	HSL/Grayscale	HSL / skala siva
+	Tone Curve	Tonahlna krivulja
+	Split Toning	Podijeljeno toniranje
+	Lens Corrections	Ispravci leće
+	Camera Calibration	Kalibracija kamere
+	Snapshots	Snimke zaslona
+	Recovery	Oporavak
+	Fill Light	Pomoćno svjetlo
+	Convert to Grayscale	Pretvori u sivo tonove
+	Sharpness	Oštrina
+	Color Noise Reduction	Smanjenje šuma u boji
+	Luminance Smoothness	Glatkoća luminancije
+	Lens	Leća
+	ISO	ISO
+	Focal Length35mm	Žarišna duljina (35 mm)
+	Aspect Ratio	Omjer širine i visine
+	Time	Vrijeme
+	Enter description…	Unesite opis…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Industrijski standard
+	Uncoated CMYK	Premazani CMYK
+	Newspaper	Novinski papir
+	Working Spaces	Radni prostori
+	Color Management Policies	Pravila upravljanja bojama
+	Detect Faces	Otkrij lica
+	Localize Color Clusters	Lokaliziraj klastere boja
+	Duplicated selection name	Naziv duplicirane odabira
+	Operation	Operacija
+	New channel only	Samo novi kanal
+	Masked Areas	Maskirana područja
+	Selected Areas	Odabrana područja
+	Color indicates	Boja označava
+	Create Snapshot	Stvori snimku zaslona
+	Delete Snapshot	Izbriši snimku zaslona
+	New Snapshot	Nova snimka zaslona
+	Snapshot 1	Snimka zaslona 1
+	Step Forward	Korak naprijed
+	Step Backward	Korak natrag
+	Nonlinear History	Nelinearna povijest
+	Set New Snapshot as Default	Postavi novu snimku zaslona kao zadanu
+	Automatically Create First Snapshot	Automatski stvori prvu snimku zaslona
+	Automatically Create New Snapshot When Saving	Automatski stvori novu snimku zaslona pri spremanju
+	Show New Snapshot Dialog by Default	Zadani prikaz prozora Nove snimke zaslona
+	Clear History	Očisti povijest
+	Panel Options…	Mogućnosti ploče…
+	View menu	Izbornik Prikaz
+	Keep view in sync	Održi prikaz sinkroniziranim
+	{zoom}%	{zoom}%
+	Mouse Controls	Kontrole miša
+	Initial Direction of Stroke	Početni smjer poteza
+	Direction of Stroke	Smjer poteza
+	Humidity	Vlažnost
+	Auto Clean Brush	Automatsko čišćenje kista
+	Spacing:	Razmak:
+	New Layer from Brush	Novi sloj iz kista
+	New Brush	Novi kist
+	New Tool Preset	Nova predpostavka alata
+	Auto-Leading	Automatski prored
+	Scale Horizontally	Vodoravno skaliranje
+	Scale Vertically	Okomito skaliranje
+	Baseline Shift	Pomak osnovne crte
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac oštro
+	Mac Crisp	Mac definirano
+	Mac Strong	Mac snažno
+	Mac Smooth	Mac glatko
+	Superscript	Superskript
+	Subscript	Subskript
+	Ligature	Ligatura
+	Alternative	Alternativa
+	Ultra Light	Ultralako
+	Extra Light	Ekstralako
+	Semi Bold	Polupodebljano
+	Extra Bold	Ekstrapodebljano
+	Ultra Bold	Ultra podebljano
+	Condensed	Zbijeno
+	First Line Indent	Uvlaka prvog retka
+	Hanging Punctuation	Viseća interpunkcija
+	Roman Hanging Punctuation	Rimska viseća interpunkcija
+	Avoid Widows/Orphans	Izbjegavaj udovice/siročad
+	Compose	Sastavljanje
+	Adobe Single-line Composer	Adobe sastavljač za jedan redak
+	Adobe Every-line Composer	Adobe sastavljač za svaki redak
+	Word Spacing	Razmak između riječi
+	Letter Spacing	Razmak između slova
+	Glyph Scaling	Skaliranje glifova
+	Auto-leading %	Automatski prored %
+	Single Word Justification	Justifikacija jedne riječi
+	Justify	Poravnaj obostrano
+	Glyph	Glif
+	Alternates for Current Selection	Alternative za trenutni odabir
+	Digits	Znamenke
+	Path:	Staza:
+	Path to Illustrator…	Staza u Illustrator…
+	Clipping Path	Staza obrezivanja
+	New Path	Nova staza
+	Duplicate Path	Dupliciraj stazu
+	Auto-Hide	Automatsko skrivanje
+	X	X
+	Y	Y
+	Frame Sync	Sinkronizacija kadrova
+	Quick Sync	Brza sinkronizacija
+	Audio	Audio
+	Frame Duration	Trajanje kadra
+	Loop	Petlja
+	Split at Playhead	Podijeli na glavi reprodukcije
+	Flatten Frames Into Clips	Spoji kadrove u isječke
+	Flatten Frames Into Layers	Spoji kadrove u slojeve
+	Convert Frames > Video Layers	Pretvori kadrove > video slojevi
+	New Video Layer	Novi video sloj
+	New Video Group	Nova video grupa
+	Limit Playback	Ograniči reprodukciju
+	Enable Timeline Quick Config	Omogući brzo konfiguriranje vremenske trake
+	Set Start Timecode…	Postavi početni vremenski kod…
+	Timecode	Vremenski kod
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Trenutno vrijeme
+	Out	Kraj
+	In	Početak
+	Duration	Trajanje
+	Repeat	Ponovi
+	Play Once	Reproduciraj jednom
+	Info Options…	Mogućnosti informacija…
+	First Color Readout	Prvo očitavanje boje
+	Second Color Readout	Drugo očitavanje boje
+	Actual Color	Stvarna boja
+	Grayscale Slider	Klizač sivih tonova
+	Web Color	Web boja
+	HSB Color	HSB boja
+	Total Ink	Ukupna tinta
+	Opacity Mask	Maska neprozirnosti
+	Document Size	Veličina dokumenta
+	Timing	Vremenski raspored
+	Status Information	Informacije o statusu
+	Saved Multichannel	Spremljeni višebojni kanal
+	Mouse Coordinates	Koordinate miša
+	Ruler Units	Jedinice ravnila
+	Hide	Sakrij
+	Restore last viewed comp	Vrati zadnje prikazanu kompoziciju
+	Select All Layers	Odaberi sve slojeve
+	Keep proportions	Zadrži proporcije
+	Interpolation	Interpolacija
+	Caption	Natpis
+	Caption Credits	Zasluge za natpis
+	Keywords	Ključne riječi
+	Copyright Info URL	URL info o autorskim pravima
+	Copyright Status	Status autorskih prava
+	Copyrighted	Zaštićeno autorskim pravima
+	Public Domain	Javno dobro
+	Unknown	Nepoznato
+	Credit	Zasluge
+	Transmission Reference	Referenca prijenosa
+	Urgency	Hitnost
+	High	Visoka
+	Low	Niska
+	Category	Kategorija
+	Supplemental Categories	Dodatne kategorije
+	Object Name / Title	Naziv predmeta / Naslov
+	Date Created	Datum stvaranja
+	City	Grad
+	Province / State	Pokrajina / Država
+	Country	Zemlja
+	Byline	Autor
+	Byline Title	Zvanje autora
+	Phone	Telefon
+	Email	E-pošta
+	URLs	URL-ovi
+	Last Modified	Zadnja izmjena
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Model kamere
+	Camera Make	Proizvođač kamere
+	EXIF Version	EXIF verzija
+	Exposure Program	Program ekspozicije
+	Aperture	Otvor blende
+	Shutter Speed	Brzina zatvarača
+	Metering Mode	Način mjerenja svjetla
+	Light Source	Izvor svjetla
+	Flash	Bljeskalica
+	Lens Info	Informacije o leći
+	ISO Speed	ISO osjetljivost
+	Subject Distance	Udaljenost subjekta
+	DateTime Original	Izvorni datum i vrijeme
+	Create Date	Datum stvaranja
+	Modify Date	Datum izmjene
+	Raw Data	Sirovi podaci
+	Import…	Uvezi…
+	PDF Presentation…	PDF prezentacija…
+	Create Multiple Picture Packages	Stvori više paketa slika
+	Picture Package…	Paket slika…
+	Web Photo Gallery…	Web foto galerija…
+	Choose…	Odaberi…
+	Select Folder…	Odaberi mapu…
+	Override Action "Save" Commands	Nadjačaj naredbe akcije "Spremi"
+	Compatibility	Kompatibilnost
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Uključi ICC profil
+	Error File	Datoteka pogrešaka
+	Stop For Errors	Zaustavi kod pogrešaka
+	Log Errors To File	Zabilježi pogreške u datoteku
+	Errors	Pogreške
+	Settings	Postavke
+	Settings:	Postavke:
+	Working Space	Radni prostor
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Sivo:
+	Spot:	Puni ton:
+	Advanced Controls	Napredne kontrole
+	Desaturate Monitor Colors By	Desaturiraj boje monitora za
+	Blend RGB Colors Using Gamma 1.0	Pomiješaj RGB boje pomoću gamme 1,0
+	Profile Mismatches: Ask When Opening	Nepodudaranja profila: Pitaj prilikom otvaranja
+	Ask When Pasting	Pitaj prilikom lijepljenja
+	Missing Profiles: Ask When Opening	Nedostajući profili: Pitaj prilikom otvaranja
+	Embed profiles	Ugradi profile
+	Ask Before Saving Saved Embedded	Pitaj prije spremanja ugrađenog profila
+	Coerce to sRGB	Prisili u sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafika i web
+	Minimalistic	Minimalistički
+	Expand All Groups	Proširi sve grupe
+	Photo (2 × 3 in)	Foto (2 × 3 in)
+	Photo (4 × 6 in)	Foto (4 × 6 in)
+	Photo (5 × 7 in)	Foto (5 × 7 in)
+	Photo (8 × 10 in)	Foto (8 × 10 in)
+	Recent Items	Nedavne stavke
+	Delete Preset…	Izbriši predpostavku…
+	Preset Name:	Naziv predpostavke:
+	Width and Height	Širina i visina
+	Color Profile	Profil boje
+	Units	Jedinice
+	Create new count group	Stvori novu grupu brojanja
+	Adjustment Layer	Sloj prilagodbe
+	Drag to move the layer	Povucite za pomicanje slova
+	Go to Layer	Idi na sloj
+	After (X)	Nakon (X)
+	Current	Trenutačno
+	Reference point location	Položaj referentne točke
+	Toggle reference point	Uključi/isključi referentnu točku
+	Add Pins	Dodaj pribadače
+	Delete Pins	Izbriši pribadače
+	Rotate Auto	Automatska rotacija
+	Rotate Fixed	Fiksna rotacija
+	Select Plane	Odaberi ravninu
+	Measure	Mjeri
+	Heal	Retuširaj
+	Heal Off	Retuširanje isključeno
+	Heal On	Retuširanje uključeno
+	Heal Auto	Automatsko retuširanje
+	Blend	Miješanje
+	Brush Size	Veličina kista
+	Heal Color	Boja retuširanja
+	Result	Rezultat
+	Duplicate	Dupliciraj
+	Fast	Brzo
+	Accurate	Precizno
+	Add to	Dodaj u
+	Subtract from	Oduzmi od
+	Intersect with	Presijeci s
+	Capture Comp	Snimi kompoziciju
+	No Layer Comps	Nema kompozicija slojeva
+	Adobe PDF Presets…	Adobe PDF postavke…
+	3D…	3D…
+	Technology Previews…	Tehnološke pretpregledi…
+	Add a mask  (from the selection; ⌥ inverts)	Dodaj masku (iz odabira; ⌥ invertira)
+	Add to selection  (⇧)	Dodaj odabiru (⇧)
+	Airbrush: keeps painting while the pointer rests.	Zračni kist: nastavlja crtati dok pokazivač miruje.
+	Click the first point or press ↵ to close · Esc cancels	Kliknite prvu točku ili pritisnite ↵ za zatvaranje · Esc poništava
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Kliknite za dodavanje točke · povucite van ili ⌘/Ctrl-klik ili Delete za uklanjanje
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Kliknite za primjenu, ⌥-klik za uklanjanje prilagodbi, dvostruki klik za opcije stila
+	Click to zoom in  ·  ⌥-click to zoom out	Kliknite za uvećanje · ⌥-klik za smanjenje
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Klik: kut · Povlačenje: glatko · Klik prve točke: zatvori · ↩ dovrši · Esc poništi
+	Commit Perspective Warp (↩)	Primijeni iskrivljenje perspektive (↩)
+	Commit Puppet Warp (↩)	Primijeni iskrivljenje lutke (↩)
+	Commit any current edits (⌘↩)	Primijeni sve trenutačne izmjene (⌘↩)
+	Commit current crop operation  (↵)	Primijeni trenutačnu operaciju obrezivanja (↵)
+	Commit transform (↩)	Primijeni transformaciju (↩)
+	Commit warp (↩)	Primijeni iskrivljenje (↩)
+	Create a new layer  (⇧⌘N)	Stvori novi sloj (⇧⌘N)
+	Custom pattern	Prilagođeni uzorak
+	General Brushes	Opći kistovi
+	Grid  (⌘')	Mreža (⌘')
+	Intersect with selection  (⇧⌥)	Presijeci s odabirom (⇧⌥)
+	New document…     ⌘N	Novi dokument…     ⌘N
+	Open…     ⌘O	Otvori…     ⌘O
+	Rulers  (⌘R)	Ravnila (⌘R)
+	Search commands (⌘K)	Pretraži komande (⌘K)
+	Show Guides  (⌘;)	Prikaži vodiče (⌘;)
+	Subtract from selection  (⌥)	Oduzmi od odabira (⌥)
+	Uses the foreground and background colors.	Koristi boju pozadine i prednjeg plana.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigiraj   ↵ pokreni   esc zatvori
+	Adds grain to the soft edges of the brush tip.	Dodaje zrnatost mekim rubovima vrha kista.
+	Keeps the current texture when switching presets.	Zadržava trenutačnu teksturu pri promjeni predefiniranih postavki.
+	Watercolour look: lighter interior, darker rims.	Izgled akvarela: svjetlija unutrašnjost, tamniji rubovi.
+	Collapse group  (⌥-click: all groups)	Sažmi grupu (⌥-klik: sve grupe)
+	Expand group  (⌥-click: all groups)	Proširi grupu (⌥-klik: sve grupe)
+	Hide the layer's effects  (⌥-click: all layers)	Sakrij efekte sloja (⌥-klik: svi slojevi)
+	Show the layer's effects  (⌥-click: all layers)	Prikaži efekte sloja (⌥-klik: svi slojevi)
+cameraRaw	Blacks	Crni tonovi
+cameraRaw	Masking	Maskiranje
+cameraRaw	Luminance	Luminanca
+cameraRaw	Color	Boja
+cameraRaw	Vibrance	Živost
+cameraRaw	Color Grading	Gradacija boja
+cameraRaw	Global	Globalno
+cameraRaw	Hue	Nijansa
+cameraRaw	Luminance Detail	Detalji luminance
+cameraRaw	Color Detail	Detalji boje
+cameraRaw	Roughness	Hrapavost
+cameraRaw	Whites	Bijeli tonovi
+	Content-Aware Move Tool	Alat za premještanje na temelju sadržaja
+layerLabel	No Color	Bez boje
+	Preferences…	Postavke…
+	Actual Pixels	Stvarni pikseli
+	Clipping Mask	Maska za podrezivanje
+	Tool Options	Mogućnosti alata
+	Color Picker	Birač boja
+	Color Swatches	Uzorci boja
+	Linear Dodge	Linearno posvijetli
+	Preview Image	Pregled slike
+	Save As	Spremi kao
+	Remove All	Ukloni sve
+	Unlock	Otključaj
+	Enable	Uključi
+	Disable	Isključi
+	On	Uključeno
+	Clear Selection	Poništi odabir
+	Invert Selection	Invertiraj odabir
+	Select Inverse	Odaberi inverzno
+	Contract	Stegni
+	Sample Size	Veličina uzorka
+	Strength	Jačina
+	Gamma	Gama
+	Input	Ulaz
+	Input Levels	Ulazne razine
+	Output Levels	Izlazne razine
+	Layer Styles	Stilovi sloja
+	Blending Mode	Način miješanja
+	Fill Color	Boja ispune
+	Stroke Color	Boja obrisa
+	Stroke Width	Širina obrisa
+	Shadow	Sjena
+	Adjustment Layers	Slojevi prilagodbe
+	Text Layer	Tekstni sloj
+	Documents	Dokumenti
+	File Name	Naziv datoteke
+	File Format	Format datoteke
+	Compression	Kompresija
+	Artboards	Crtaće ploče
+	Snap to Grid	Uskladiti s mrežom
+	Full Screen	Cijeli zaslon
+	Fullscreen	Cijeli zaslon
+	Workspaces	Radni prostori
+	Show All	Prikaži sve
+	Hidden	Skriveno
+	Duplicate Layer	Dupliciraj sloj
+	Ungroup	Razgrupiraj
+	Lock Transparent Pixels	Zaključaj prozirne piksele
+	Lock Image Pixels	Zaključaj piksele slike
+	Lock Position	Zaključaj položaj
+	Lock All	Zaključaj sve
+	Show Rulers	Prikaži ravnila
+	Guide Layout…	Raspored vodiča…
+	Page Setup…	Postavljanje stranice…
+	Reset Preferences	Vrati izvorne postavke
+	Documentation	Dokumentacija
+	Check for Updates	Provjeri ažuriranja
+	Loading…	Učitavanje…
+	Processing…	Obrada…
+	Saving…	Spremanje…
+	Exporting…	Izvoz…
+	Please wait…	Pričekajte…
+	No selection	Nema odabira
+	No layers	Nema slojeva
+	No recent files	Nema nedavnih datoteka
+	Unsupported file format	Nepodržani format datoteke
+	Failed to open file	Otvaranje datoteke nije uspjelo
+	Failed to save file	Spremanje datoteke nije uspjelo
+	Operation canceled	Operacija je poništena
+	Changes have not been saved.	Izmjene nisu spremljene.
+	Are you sure?	Jeste li sigurni?
+	Discard Changes	Odbaci izmjene
+	Recent Files	Nedavne datoteke
+	Open File	Otvori datoteku
+	Save File	Spremi datoteku
+	Save Changes	Spremi izmjene
+	Rendering…	Icrtavanje…
+	Importing…	Uvoz…
+	Ready	Spremno
+	Failed	Neuspjelo
+	Warning	Upozorenje
+	Information	Informacija
+	Retry	Pokušaj ponovno
+	Continue	Nastavi
+	Skip	Preskoči
+	Resume	Nastavi
+	Reset All	Vrati sve na zadano
+	Defaults	Zadane postavke
+	Apply to All	Primijeni na sve
+	Confirm	Potvrdi
+	Finish	Završi
+	Back	Natrag
+	Next	Naprijed
+	Previous	Prethodno
+	More	Više
+	Less	Manje
+	Manual	Priručnik
+	Disabled	Onemogućeno
+	Locked	Zaključano
+	Unlocked	Otključano
+	Delete…	Izbriši…
+	Create…	Stvori…
+	Edit…	Uredi…
+	Change…	Promijeni…
+	Transformation	Transformacija
+	Scaling	Skaliranje
+	Canvas Size	Veličina platna
+	Percentage	Postotak
+	Degrees	Stupnjevi
+	Middle	Sredina
+	Diameter	Promjer
+	Intensity	Intenzitet
+	Sensitivity	Osjetljivost
+	Softness	Mekoća
+	Feather Radius	Radius perja
+	Library	Biblioteka
+	Layer Properties	Svojstva sloja
+	Groups	Grupe
+	Masks	Maske
+	Add Mask	Dodaj masku
+	Delete Mask	Izbriši masku
+	Invert Mask	Invertiraj masku
+	Enable Mask	Uključi masku
+	Disable Mask	Isključi masku
+	Apply Mask	Primijeni masku
+	Import Settings	Uvezi postavke
+	Export Settings	Izvezi postavke
+	Shortcut	Prečac
+	Shortcuts	Prečaci
+	Keyboard	Tipkovnica
+	Mouse	Miš
+	Tablet	Grafički tablet
+	Display	Zaslon
+	Panel	Ploča
+	Hide Grid	Sakrij mrežu
+	Fit to Window	Prilagodi prozoru
+	Live Preview	Pregled uživo
+	Before	Prije
+	After	Nakon
+	Compare	Usporedi
+	File Size	Veličina datoteke
+	Filename	Naziv datoteke
+	Folder	Mapa
+	Open Folder	Otvori mapu
+	Choose Folder	Odaberi mapu
+	Browse	Pregledavaj
+	Find	Pronađi
+	Replace	Zamijeni
+	Date	Datum
+	Learn More	Saznajte više
+	Report a Bug	Prijavi pogrešku
+	Updates	Ažuriranja
+	Update	Ažuriraj
+	Restart Required	Potreban je ponovni pokret
+	Restart	Ponovo pokreni
+	Quit	Zatvori
+	Quit PhotoSplice	Izađi iz PhotoSplice-a
+	Close Window	Zatvori prozor
+	New Window	Novi prozor
+	Open Image	Otvori sliku
+	Save Image	Spremi sliku
+	Export Image	Izvezi sliku
+	Import Image	Uvezi sliku
+	Export As	Izvezi kao
+	Export to	Izvezi u
+	Export Options	Mogućnosti izvoza
+	Import Options	Mogućnosti uvoza
+	No Selection	Nema odabira
+	No Document	Nema dokumenta
+	No Image	Nema slike
+	No Layers	Nema slojeva
+	No Results	Nema rezultata
+	No Results Found	Nema pronađenih rezultata
+	Nothing to Undo	Ništa za poništiti
+	Nothing to Redo	Ništa za ponoviti
+	Changes Saved	Promjene su spremljene
+	Unsaved Changes	Nespremljene promjene
+	Save before closing?	Želite li spremiti prije zatvaranja?
+	Are you sure you want to quit?	Jeste li sigurni da želite izaći?
+	The file could not be opened.	Datoteku nije moguće otvoriti.
+	The file could not be saved.	Datoteku nije moguće spremiti.
+	Unsupported format	Nepodržani format
+	Out of memory	Nedostaje memorije
+	Permission denied	Pristup odbijen
+	File not found	Datoteka nije pronađena
+	Operation failed	Operacija nije uspjela
+	Operation completed	Operacija je dovršena
+	Operation cancelled	Operacija je otkazana
+	Sharpen Amount	Količina izoštravanja
+	Sharpen Radius	Polumjer izoštravanja
+	Sharpen Detail	Detalji izoštravanja
+	Sharpen Masking	Maskiranje izoštravanja
+	Noise Luminance	Luminancija šuma
+	Noise Luminance Detail	Detalji luminancije šuma
+	Noise Color	Boja šuma
+	Noise Color Detail	Detalji boje šuma
+	Grain Amount	Količina zrna
+	Grain Size	Veličina zrna
+	Grain Roughness	Hrapavost zrna
+	Vignette Roundness	Zaobljenost vinjete
+	Vignette Feather	Mekoća vinjete
+	Vignette Highlights	Svijetli dijelovi vinjete
+	Vignette Style	Stil vinjete
+	Planes	Ravni
+	Plane	Ravan
+	Shadow Amount	Količina sjena
+	Shadow Tone	Ton sjena
+	Shadow Radius	Polumjer sjena
+	Highlight Amount	Količina svijetlih dijelova
+	Highlight Tone	Ton svijetlih dijelova
+	Highlight Radius	Polumjer svijetlih dijelova
+	Midtone	Srednji tonovi
+	Black Clip	Zatamnjenje crnih tonova
+	White Clip	Posvjetljenje bijelih tonova
+	Fuzziness	Tolerancija
+	Source Layer	Izvorni sloj
+	Neutralize	Neutraliziraj
+	Use Selection In Source	Koristi odabir u izvoru
+	Use Selection In Target	Koristi odabir u odredištu
+	Flame Type	Vrsta plamena
+	Randomize Length	Nasumična duljina
+	Interval	Interval
+	Adjust Interval For Loops	Prilagodi interval za petlje
+	Use Custom Color	Koristi prilagođenu boju
+	Flame Lines	Linije plamena
+	Flame Bottom Alignment	Poravnanje dna plamena
+	Flame Style	Stil plamena
+	Flame Shape	Oblik plamena
+	Randomize Shapes	Nasumični oblici
+	Frame	Okvir
+	Arrangement	Raspored
+	Thickness	Debljina
+	Vine Color	Boja vriježe
+	Flower Color	Boja cvijeta
+	Leaf Color	Boja lista
+	Base Tree Type	Osnovna vrsta drveta
+	Light Direction	Smjer svjetla
+	Leaves Amount	Količina lišća
+	Leaves Size	Veličina lišća
+	Branches Height	Visina grana
+	Branches Thickness	Debljina grana
+	Default Leaves	Zadani listovi
+	Leaves Color	Boja lišća
+	Custom Branch Color	Prilagođena boja grana
+	Branches Color	Boja grana
+	Flat Shading	Ravno sjenčanje
+	Date and Time	Datum i vrijeme
+	Scale Units	Jedinice skale
+	Scale Factor	Faktor skale
+	Area	Površina
+	Perimeter	Opseg
+	Circularity	Kružnost
+	Gray Value (Minimum)	Vrijednost sivoće (minimum)
+	Gray Value (Maximum)	Vrijednost sivoće (maksimum)
+	Gray Value (Mean)	Vrijednost sivoće (sredina)
+	Gray Value (Median)	Vrijednost sivoće (medijan)
+	Integrated Density	Integrirana gustoća
+	Length	Duljina
+	In Black	Ulazna crna
+	In White	Ulazna bijela
+	Out Black	Izlazna crna
+	Out White	Izlazna bijela
+	Tint Color	Boja nijanse
+	Stops	Točke prijelaza
+	Center X	Središte X
+	Center Y	Središte Y
+	Cell Size	Veličina ćelije
+	Generators	Generatori
+	Wavelength Min	Min. valna duljina
+	Wavelength Max	Maks. valna duljina
+	Amplitude Min	Min. amplituda
+	Amplitude Max	Maks. amplituda
+	Undefined Areas	Nedefinirana područja
+	Preserve	Zadrži
+	Max Radius	Maksimalni polumjer
+	Depth Mode	Način dubine
+	Solid Front Faces	Puna prednja lica
+	Mask Incomplete Blocks	Maskiraj nepotpune blokove
+	Stylization	Stilizacija
+	Cleanliness	Čistoća
+	Bristle Detail	Detalji čekinja
+	Lighting	Osvjetljenje
+	Shine	Sjaj
+	Max Offset	Maksimalni pomak
+	Map Document	Dokument karte
+	Map Path	Staza karte
+	Map Layer	Sloj karte
+	Ridges	Grebeni
+	Light Type	Vrsta svjetla
+	Light X	Svjetlo X
+	Light Y	Svjetlo Y
+	Light Z	Svjetlo Z
+	Target X	Cilj X
+	Target Y	Cilj Y
+	Hotspot	Vrhunac sjaja
+	Elevation	Elevacija
+	Ambient	Okolno svjetlo
+	Warmth	Toplina
+	Gloss	Sjajnost
+	Metallic	Metalno
+	Ambience	Ambijent
+	White Is High	Bijelo je visoko
+	Reduce Color Noise	Smanji šum u boji
+	Sharpen Details	Izobliči detalje
+	Remove Jpeg Artifact	Ukloni JPEG artefakte
+	Focal Distance	Udaljenost fokusa
+	Focus	Fokus
+	Transition	Prijelaz
+	Radius X	Polumjer X
+	Radius Y	Polumjer Y
+	Pins	Pribadače
+	Blur Angle	Kut zamućenja
+	Speed	Brzina
+	Taper	Suženje
+	Start X	Početak X
+	Start Y	Početak Y
+	End X	Kraj X
+	End Y	Kraj Y
+	Kernel	Jezgra
+	Input Mode	Način unosa
+	Row Order	Redoslijed redaka
+	Eliminate	Ukloni
+	Create By	Stvori prema
+	List	Popis
+	Pencil Width	Širina olovke
+	Stroke Pressure	Pritisak poteza
+	Paper Brightness	Svjetlina papira
+	Number Of Levels	Broj razina
+	Edge Simplicity	Jednostavnost rubova
+	Edge Fidelity	Vjernost rubova
+	Brush Detail	Detalji kista
+	Highlight Area	Područje svijetlih dijelova
+	Glow Size	Veličina sjaja
+	Glow Brightness	Svjetlina sjaja
+	Brush Type	Vrsta kista
+	Stroke Size	Veličina poteza
+	Stroke Detail	Detalji poteza
+	Highlight Strength	Jačina svijetlih dijelova
+	Smoothness	Glatkoća
+	Edge Thickness	Debljina ruba
+	Edge Intensity	Intenzitet ruba
+	Posterization	Posterizacija
+	Stroke Length	Duljina poteza
+	Relief	Relief
+	Definition	Definicija
+	Texture Coverage	Pokrivenost teksturom
+	Shadow Intensity	Intenzitet sjena
+	Edge Width	Širina ruba
+	Edge Brightness	Svjetlina ruba
+	Direction Balance	Ravnoteža smjera
+	Black Intensity	Intenzitet crne boje
+	White Intensity	Intenzitet bijele boje
+	Dark Intensity	Intenzitet tamnih tonova
+	Custom Pixel Aspect Ratio	Prilagođeni omjer slike piksela
+	32-bit Preview Options	Mogućnosti 32-bitnog pregleda
+	New Guide	Nova vodilica
+	Join the ArtCraft Discord	Pridružite se ArtCraft Discordu
+	Report an Issue	Prijavi problem
+	Load Files into Stack	Učitaj datoteke u složaj
+	Statistics	Statistika
+	Duplicate Layers	Dupliciraj slojeve
+	Edit Toolbar	Uredi alatnu traku
+	Import Brushes	Uvezi kistove
+	Load 3D LUT	Učitaj 3D LUT
+	New document	Novi dokument
+	Press keys	Pritisnite tipke
+	Rename Group	Preimenuj grupu
+	Rename Tool Preset	Preimenuj predefinirani alat
+	Search commands, tools and panels	Pretraži komande, alate i ploče
+	Slice Options	Mogućnosti odsječka
+	Rename Brush	Preimenuj kist
+	Opening	Otvaranje
+	Reading	Čitanje
+	Working	Rad u tijeku
+	Accented Edges	Naglašeni rubovi
+	Angled Strokes	Kutni potezi
+	Anisotropic	Anizotropno
+	Around Center	Oko središta
+	Artistic	Umjetnički
+	Bamboo	Bambus
+	Bas Relief	Reliefni reljef
+	Berries	Bobičasto voće
+	Blast	Eksplozija
+	Bleach Bypass	Izbjeljivanje (Bleach Bypass)
+	Blocks	Blokovi
+	Brick	Cigla
+	Brush Strokes	Potezi kistom
+	Burlap	Juta
+	Candle Light	Svijeća
+	Circle	Krug
+	Clumped	Grupirano
+	Coarse Dots	Gube točke
+	Colored Pencil	Obojena olovka
+	Contrasty	S izraženim kontrastom
+	Cool	Hladno
+	Craquelure	Pukotine (Craquelure)
+	Cross	Križ
+	Cross Process	Unakrsna obrada
+	Crosshatch	Unakrsni šrafirani uzorak
+	Cutout	Izrez
+	Daisies	Krasuljci
+	Dark Rough	Tamno grubo
+	Dark Strokes	Tamni potezi
+	Darken Only	Samo potamni
+	Day For Night	Dan za noć
+	Deep Blue	Duboka plava
+	Deep Emerald	Duboki smaragd
+	Deep Red	Duboka crvena
+	Deep Yellow	Duboka žuta
+	Dot	Točka
+	Double Line	Dvostruka linija
+	Draft	Skica
+	Dry Brush	Suhi kist
+	Duplication	Dupliciranje
+	Edge Extension	Proširenje ruba
+	Edge Only	Samo rub
+	Enlarged	Uvećano
+	Even Fields	Parna polja
+	Faded Film	Izblijedjeli film
+	Film Grain	Zrnatost filma
+	Fine	Fino
+	Fine Dots	Fine točke
+	Flat	Ravnog oblika
+	Fresco	Freska
+	From Left	S lijeve strane
+	From Right	S desne strane
+	Frosted	Matirano
+	Generic	Generično
+	Glass	Staklo
+	Glowing Edges	Svijetleći rubovi
+	Grainy Dots	Zrnaste točke
+	Hearts	Srca
+	Heptagon	Sedmougao
+	Hexagon	Šesterokut
+	Horizontal Only	Samo vodoravno
+	Infinite	Beskonačno
+	Ink Outlines	Crte tinte
+	Ivy	Bršljan
+	Left Diagonal	Lijeva dijagonala
+	Level Based	Temeljeno na razinama
+	Light Rough	Svijetlo grubo
+	Lighten Only	Samo posvijetli
+	Long Lines	Duge linije
+	Long Strokes	Dugi potezi
+	Lower	Niže
+	Medium Dots	Srednje točke
+	Medium Lines	Srednje linije
+	Medium Strokes	Srednji potezi
+	Mono Contrast	Mono kontrast
+	Mosaic Tiles	Mozaik pločice
+	Multiple Flames Along Path	Više plamenova duž putanje
+	Multiple Flames One Direction	Više plamenova u jednom smjeru
+	Multiple Flames Path Directions	Više plamenova u smjerovima putanje
+	Multiple Flames Various Length	Više plamenova različite duljine
+	Octagon	Osmerokut
+	Odd Fields	Neparna polja
+	One Flame Along Path	Jedan plamen duž putanje
+	Out From Center	Od središta prema van
+	Oval	Ovalno
+	Overlay Edge	Prekrij rub
+	Palette Knife	Paletni nož
+	Parallel	Paralelno
+	Patchwork	Mozaik krpica
+	Pentagon	Peterokut
+	Point	Točka
+	Pointed	Zašiljeno
+	Pond Ripples	Valovi na vodi
+	Pyramids	Piramide
+	Random	Slučajno
+	Right Diagonal	Desna dijagonala
+	Rope	Uže
+	Roses	Ruže
+	Sandstone	Pješčenjak
+	Scallops	Školjke
+	Sepia	Sepija
+	Short Lines	Kratke linije
+	Short Strokes	Kratki potezi
+	Simple	Jednostavno
+	Light Intensity	Intenzitet svjetla
+	Spray Radius	Polumjer spreja
+	Stroke Direction	Smjer poteza
+	Graininess	Zrnatost
+	Glow Amount	Količina sjaja
+	Clear Amount	Količina čistoće
+	Distortion	Izobličenje
+	Ripple Size	Veličina valova
+	Ripple Magnitude	Intenzitet valova
+	Charcoal Area	Područje ugljena
+	Chalk Area	Područje krede
+	Charcoal Thickness	Debljina ugljena
+	Light Dark Balance	Ravnoteža svijetlog i tamnog
+	Foreground Level	Razina prednjeg plana
+	Background Level	Razina pozadine
+	Pattern Type	Vrsta uzorka
+	Image Balance	Ravnoteža slike
+	Darkness	Tamnost
+	Fiber Length	Duljina vlakana
+	Crack Spacing	Razmak pukotina
+	Crack Depth	Dubina pukotina
+	Crack Brightness	Svjetlina pukotina
+	Grain Type	Vrsta zrna
+	Tile Size	Veličina pločice
+	Grout Width	Širina fuga
+	Lighten Grout	Posvijetli fuge
+	Square Size	Veličina kvadrata
+	Border Thickness	Debljina ruba
+	Correct Distortion	Ispravi izobličenje
+	Correct Vignette	Ispravi vinjetiranje
+	Correct C A	Ispravi kromatske aberacije
+	Auto Scale	Automatsko skaliranje
+	Red Cyan	Crvena/cijan
+	Blue Yellow	Plava/žuta
+	Vignette Amount	Količina vinjete
+	Vignette Midpoint	Središnja točka vinjete
+	Constraints	Ograničenja
+	Curve Highlights	Svijetli tonovi krivulje
+	Curve Lights	Svjetla krivulje
+	Curve Darks	Tamni tonovi krivulje
+	Curve Shadows	Sjene krivulje
+	Curve Splits	Podjele krivulje
+	Point Curve	Krivulja točaka
+	Point Curve Red	Krivulja točaka (crvena)
+	Point Curve Green	Krivulja točaka (zelena)
+	Point Curve Blue	Krivulja točaka (plava)
+	Hsl Hue	HSL nijansa
+	Hsl Sat	HSL zasićenost
+	Hsl Lum	HSL luminansa
+	Grade Shadows	Ocjenjivanje sjena
+	Grade Midtones	Ocjenjivanje srednjih tonova
+	Grade Highlights	Ocjenjivanje svijetlih tonova
+	Grade Global	Globalno ocjenjivanje
+	Grade Blending	Stapanje ocjenjivanja
+	Grade Balance	Ravnoteža ocjenjivanja
+	Sine	Sinus
+	Sketch	Skica
+	Snowflakes	Snježne pahulje
+	Sparkle	Iskrica
+	Spatter	Prskanje
+	Speckle	Točkice
+	Spin	Rotacija
+	Sprinkles	Mrvice
+	Squareness	Kvadratnost
+	Stagger	Pomak
+	Stained Glass	Vitraj
+	Star	Zvijezda
+	Stars	Zvijezde
+	Stippled	Točkasto
+	Stretch	Rastegni
+	Teal Orange	Tirkizno i narančasto
+	Tiny Lens	Mala leća
+	To Center	Prema središtu
+	Unaltered	Nepromijenjeno
+	Underpainting	Temeljni sloj boje
+	Underwater	Pod vodom
+	Upper	Gornje
+	Vertical Only	Samo okomito
+	Vine With Flowers	Lozica s cvjetovima
+	Vine With Leaves	Lozica s lišćem
+	Violent	Nasilno
+	Warm	Toplo
+	Watercolor	Akvarel
+	Waves	Valovi
+	Wide Blurry	Široko zamućeno
+	Wide Sharp	Široko oštro
+	Wrap	Prelomi
+	Zigzag	Cik-cak
+	Wetness	Vlažnost
+	AI Integrations	AI integracije
+	Add Noise	Dodaj šum
+	Apply Data Set	Primijeni skup podataka
+	Apply Image	Primijeni sliku
+	Arbitrary	Proizvoljno
+	Artboard from Group	Umjetnička ploča iz grupe
+	Artboard from Layers	Umjetnička ploča iz slojeva
+	Artboards to Files	Umjetničke ploče u datoteke
+	Artboards to PDF	Umjetničke ploče u PDF
+	Assign Profile	Dodijeli profil
+	At	Na
+	Auto-Align Layers	Automatski poravnaj slojeve
+	Auto-Blend Layers	Automatski spoji slojeve
+	Batch	Skupna obrada
+	Border	Rub
+	Box Blur	Kutno zamućenje
+	Calculations	Izračuni
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw filtar
+	Channel1	Kanal 1
+	Channel2	Kanal 2
+	Channel3	Kanal 3
+	Channel4	Kanal 4
+	Clone	Kloniraj
+	Color Decontaminate	Dekontaminacija boja
+	Color Halftone	Poluton u boji
+	Color Lookup Tables	Tablice traženja boja
+	Color Settings	Postavke boja
+	Color Table	Tablica boja
+	Conditional Mode Change	Uvjetna promjena načina rada
+	Content-Aware Fill	Ispuna prema sadržaju
+	Convert to Linked	Pretvori u povezano
+	Convert to Profile	Pretvori u profil
+	Crystallize	Kristaliziraj
+	Data	Podaci
+	Data Sets as Files	Skupovi podataka kao datoteke
+	De-Interlace	Ukloni isprepletenost
+	Define Brush Preset	Definiraj predložak kista
+	Define Custom Shape	Definiraj prilagođeni oblik
+	Define Pattern	Definiraj uzorak
+	Defringe	Ukloni obrub
+	Diffuse	Rasprši
+	Diffuse Glow	Raspršeni sjaj
+	Displace	Pomakni
+	Do you want to save you made to “{name}” before quitting?	Želite li spremiti promjene unesene u “{name}” prije izlaza?
+	Dust & Scratches	Prašina i ogrebotine
+	Export Contents	Izvezi sadržaj
+	Export Preferences	Postavke izvoza
+	Export/Import Presets	Izvezi/Uvezi predloške
+	Extrude	Izvuci
+	Fibers	Vlakna
+	Field Blur	Zamućenje polja
+	File Info	Informacije o datoteci
+	Filter Gallery	Galerija filtara
+	Find and Replace Text	Pronađi i zamijeni tekst
+	Fit Image	Prilagodi sliku
+	Flame	Plamen
+	Focus Area	Područje fokusa
+	Gaussian Blur	Gaussovsko zamućenje
+	Global Light	Globalno svjetlo
+	Group from Layers	Grupa iz slojeva
+	HDR Toning	HDR toniranje
+	High Pass	Visokofrekventni prolaz
+	Highlight	Svijetli tonovi
+	Image Processor	Procesor slika
+	Install Plug-in	Instaliraj dodatak
+	Interpret Footage	Tumači snimku
+	Iris Blur	Zamućenje irisa
+	Jag	Nazubljenje
+	Label	Oznaka
+	Layer Comps to Files	Kompozicije slojeva u datoteke
+	Layer Content Options	Mogućnosti sadržaja sloja
+	Layer From Background	Sloj iz pozadine
+	Layer from Background	Sloj iz pozadine
+	Layers to Files	Slojevi u datoteke
+	Legacy	Naslijeđeno
+	Lens Blur	Zamućenje leće
+	Lens Correction	Ispravak leće
+	Lens Flare	Bljesak leće
+	Lighting Effects	Svjetlosni efekti
+	Liquify	Ukapni
+	Lock Layers	Zaključaj slojeve
+	Lum	Lum
+	Match Color	Uskladite boju
+	Merge to HDR Pro	Spoji u HDR Pro
+	Mezzotint	Mezotinta
+	Mosaic	Mozaik
+	Motion Blur	Zamućenje u pokretu
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Izvorno povlačenje i ispuštanje datoteka još nije podržano na Waylandu. Koristite Datoteka › Otvori ili pokrenite PhotoSplice pod sustavom XWayland s `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Neonski sjaj
+	New Guide Layout	Novi izgled vodiča
+	New Video Layer from File	Novi video sloj iz datoteke
+	Ocean Ripple	Morski valovi
+	Oil Paint	Uljana boja
+	Open As	Otvori kao
+	Package	Paket
+	Paint Daubs	Boje u nanosima
+	Path Blur	Zamućenje putanje
+	Paths to Illustrator	Putanju u Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Okvir za sliku
+	Pinch	Stisni
+	Place Embedded	Umetni ugrađeno
+	Place Linked	Umetni povezano
+	Place Scale Marker	Umetni oznaku mjerila
+	Plastic Wrap	Plastični omot
+	Pointillize	Točkasta rasterizacija
+	Polar Coordinates	Polarne koordinate
+	Polar To Rectangular	Iz polarnih u pravokutne
+	Poster Edges	Rubovi postera
+	Preset Manager	Upravitelj predložaka
+	Profile	Profil
+	Radial Blur	Radijalno zamućenje
+	Raw Defaults	Zadane postavke za Raw
+	Rectangular To Polar	Iz pravokutnih u polarne
+	Reduce Noise	Smanji šum
+	Relink to File	Ponovo poveži s datotekom
+	Render Video	Prikaz videozapisa
+	Replace Color	Zamijeni boju
+	Replace Contents	Zamijeni sadržaj
+	Replace Footage	Zamijeni snimku
+	Resolve Missing Fonts	Riješi nedostajuće fontove
+	Ripple	Valovanje
+	Rough Pastels	Grubi pastel
+	Sat	Zasićenost
+	Save a Copy	Spremi kopiju
+	Save for Web (Legacy)	Spremi za web (naslijeđeno)
+	Scale Effects	Skaliraj efekte
+	Script Events Manager	Upravitelj događaja skripti
+	Search menus	Pretraži izbornike
+	Seed	Sjeme
+	Select and Mask	Odaberi i maskiraj
+	Set Measurement Scale	Postavi mjernu ljestvicu
+	Shadows/Highlights	Sjene/svjetline
+	Shape Blur	Zamućenje oblika
+	Shear	Kosa deformacija
+	Smart Blur	Pametno zamućenje
+	Smart Sharpen	Pametno izoštravanje
+	Smudge Stick	Štapić za razmazivanje
+	Solid Color	Jednobojno
+	Spherize	Sferiziraj
+	Spin Blur	Rotacijsko zamućenje
+	Spot	Točka
+	Sprayed Strokes	Raspršeni potezi
+	Strokes	Potezi
+	Sumi-e	Sumi-e
+	Surface Blur	Zamućenje površine
+	Texturizer	Teksturator
+	Tiles	Pločice
+	Tilt-Shift	Nagib i pomak
+	Trace Contour	Prati obris
+	Trap	Preklapanje boja
+	Tree	Stablo
+	Trim	Podreži
+	Turbulent	Turbulentno
+	Twirl	Vrtlog
+	Unsharp Mask	Maska neizoštravnosti
+	Use File › Open to open an image.	Upotrijebite Datoteka › Otvori za otvaranje slike.
+	Vanishing Point	Točka nestajanja
+	Variable Data Sets	Skupovi promjenjivih podataka
+	Video Frames to Layers	Videookviri u slojeve
+	WIA Support	WIA podrška
+	Warp Text	Savij tekst
+	Wind	Vjetar
+	ZigZag	Cik-cak
+	Vertical Type Tool	Okomiti alat za tekst
+	About {app}	O programu {app}
+	Hide {app}	Sakrij {app}
+	Quit {app}	Zatvori {app}
+	Services	Usluge
+	Hide Others	Sakrij ostale
+	Lut	LUT
+	Cooling L B B	Hlađenje LBB
+	Cooling80	Hlađenje 80
+	Cooling82	Hlađenje 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Filmski prime
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Zagrijavanje LBA
+	Warming81	Zagrijavanje 81
+	Warming85	Zagrijavanje 85
+	Good	Dobro
+	Best	Najbolje
+	Adjustment Properties	Svojstva prilagodbe
+	Default Foreground and Background Colors	Zadane boje prednjeg plana i pozadine
+	Move Layer	Pomakni sloj
+	Rectangular Selection	Pravokutni odabir
+	Reorder Layer	Preuredi sloj
+	Select Layer	Odaberi sloj
+	Set Colors	Postavi boje
+	Switch Foreground and Background Colors	Zamijeni boje prednjeg plana i pozadine
+	Target	Cilj
+	Make Work Path…	Napravi radnu putanju…
+	Create Vector Mask	Stvori vektorsku masku
+	Make Selection…	Napravi odabir…
+	Fill Path…	Ispuni putanju…
+	Clipping Path…	Obrezujuća putanja…
+	Free Transform Path	Slobodna transformacija putanje
+	Unite Shapes at Overlap	Ujedini oblike kod preklapanja
+	Subtract Shapes at Overlap	Oduzmi oblike kod preklapanja
+	Copy Fill	Kopiraj ispunu
+	Copy Complete Stroke	Kopiraj cijeli potez
+	Paste Fill	Zalijepi ispunu
+	Paste Complete Stroke	Zalijepi cijeli potez
+	Dark Gray	Tamnosiva
+	Medium Gray	Srednje siva
+	Select Custom Color…	Odaberi prilagođenu boju…
+	Color Picker (Custom Canvas Color)	Birač boja (prilagođena boja platna)
+	Duplicate Channel	Dupliciraj kanal
+	Delete Channel	Izbriši kanal
+	Rename Channel…	Preimenuj kanal…
+	Merge Spot Channel	Spoji spot kanal
+	Convert to Alpha Channel	Pretvori u alfa kanal
+	Exit Quick Mask	Izađi iz brze maske
+	New Channel…	Novi kanal…
+	New Spot Channel…	Novi spot kanal…
+	Split Channels	Podijeli kanale
+	Merge Channels…	Spoji kanale…
+	Color Indicates Masked Areas	Boja označava maskirana područja
+	Color Indicates Selected Areas	Boja označava odabrana područja
+	✓ Color Indicates Masked Areas	✓ Boja označava maskirana područja
+	✓ Color Indicates Selected Areas	✓ Boja označava odabrana područja
+	Up	Gore
+	To	Do
+	Shallow	Plitko
+	Deep	Duboko
+	Blend Interior Effects as Group	Kombiniraj unutarnje efekte kao grupu
+	Blend Clipped Layers as Group	Kombiniraj obrezane slojeve kao grupu
+	Transparency Shapes Layer	Oblici prozirnosti sloja
+	Layer Mask Hides Effects	Maska sloja sakriva efekte
+	Vector Mask Hides Effects	Vektorska maska sakriva efekte
+	General Blending	Opće stapanje
+	This Layer:	Ovaj sloj:
+	Underlying Layer:	Podložni sloj:
+	Nothing to paste: the clipboard holds no image	Nema ničega za lijepljenje: međuspremnik ne sadrži sliku
+	Preferences saved	Postavke spremljene
+	Invalid panel layout; restored the default dock	Nevažeći raspored ploča; vraćeno zadano sidrište
+	Preferences were reset: {error}	Postavke su resetirane: {error}
+	Recovered {name}	Oporavljeno: {name}
+	Couldn't save preferences: {error}. Retrying…	Nije uspjelo spremanje postavki: {error}. Pokušavam ponovno…
+	Autosave failed: {error}	Automatsko spremanje nije uspjelo: {error}
+	Exported presets to {path}	Predlošci izvezeni u {path}
+	Ran script {name}	Pokrenuta skripta {name}
+	Sent to the printer ({spooler})	Poslano na pisač ({spooler})
+	Printed to {path}	Ispisano u {path}
+	Exported {path} ({size})	Izvezeno {path} ({size})
+	Exported {path}	Izvezeno {path}
+	Added swatch {name}	Dodan uzorak {name}
+	Step {step} ({id}) failed: {error}	Korak {step} ({id}) nije uspio: {error}
+	Could not rename the action: {error}	Nije moguće preimenovati radnju: {error}
+	Action playback failed: {error}	Reprodukcija radnje nije uspjela: {error}
+	Clone source set at {x}, {y}	Izvor kloniranja postavljen na {x}, {y}
+	Color management: {error}	Upravljanje bojama: {error}
+	Opened {url}	Otvoreno {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Nema prilagođenog oblika \\"{name}\\": odaberite ga na traku opcija ili Prozor › Oblici
+	Saved a copy as {path}	Kopija spremljena kao {path}
+	Exported contents to {path}	Sadržaj izvezen u {path}
+	{label} is not available: {reason}	{label} nije dostupan: {reason}
+	Saved {path}; image assets: {n} in {dir}	Spremljeno {path}; slikovni resursi: {n} u {dir}
+	{message} (notes: {n}; {warning})	{message} (bilješke: {n}; {warning})
+	Preferences can't be saved	Postavke se ne mogu spremiti
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice pokušava ponovno; dok spremanje ne uspije, promjene postavki gube se pri zatvaranju.
+	GPU retry scheduled	Zakazan ponovni pokušaj GPU-a
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Spremite svoj rad i ponovno pokrenite PhotoSplice kako biste ponovno pokušali ubrzanje putem GPU-a. Procesor ostaje aktivan za renderiranje u ovoj sesiji.
+	GPU device was lost; using the CPU renderer.	Uređaj GPU je izgubljen; koristi se CPU renderiranje.
+	GPU error; using the CPU renderer.	GPU pogreška; koristi se CPU renderiranje.
+	Couldn't open {name}: {error}	Nije moguće otvoriti {name}: {error}
+	Toggle the Brush Settings panel	Uključi/isključi panel postavki kista
+	New Brush Preset	Novi predložak kista
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Raskini vezu
+	Link	Poveži
+	layer mask	maska sloja
+	vector mask	vektorska maska
+	Commit transform	Primijeni transformaciju
+	Cancel transform	Odustani od transformacije
+	Scroll menu up	Pomakni izbornik gore
+	Scroll menu down	Pomakni izbornik dolje
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Ovaj sloj teksta mora se rasterizirati prije nastavka. Tekst se više neće moći uređivati. Rasterizirati tekst?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Ovaj sloj oblika mora se rasterizirati prije nastavka. Više se neće moći uređivati kao oblik. Rasterizirati oblik?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Ovaj pametni objekt mora se rasterizirati prije nastavka. Njegov sadržaj se više neće moći uređivati. Rasterizirati pametni objekt?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Ovaj sloj ispune mora se rasterizirati prije nastavka. Sadržaj ispune se više neće moći uređivati. Rasterizirati sloj?
+	This layer must be rasterized before proceeding.	Ovaj sloj se mora rasterizirati prije nastavka.
+	Color Picker (Background Color)	Birač boja (boja pozadine)
+	Color Picker (Foreground Color)	Birač boja (boja prednjeg plana)
+	Adwaita (Light)	Adwaita (svijetla)
+	Adwaita (Dark)	Adwaita (tamna)
+	Breeze Light	Breeze svijetla
+	Breeze Dark	Breeze tamna
+	Solarized Dark	Solarized tamna
+	Open Recent is unavailable on the web	Otvaranje nedavnih stavki nije dostupno na webu
+	Graphics adapter: {adapter}	Grafička kartica: {adapter}
+	Backend: {backend} ({type})	Pozadinski sustav: {backend} ({type})
+	Driver: {driver}	Upravljački program: {driver}
+	GPU backend preference: {backend}	Željeni GPU pozadinski sustav: {backend}
+	Selected at launch: {backend}	Odabrano pri pokretanju: {backend}
+	Image compositor: {processor}	Sastavljač slika: {processor}
+	Fallback: {reason}	Rezervna opcija: {reason}
+	This session: {reason}	Ova sesija: {reason}
+	Window renderer: {renderer}	Renderiralo prozora: {renderer}
+	Software adapter	Softverska kartica
+	Graphics adapter	Grafička kartica
+	unknown	nepoznato
+	unknown type	nepoznata vrsta
+	auto	automatski
+	Platform: {os} {arch}	Platforma: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	prethodno čitanje je zadržano; posljednje ponovno čitanje nije uspjelo: {reason}
+	Monitor profile: {profile}	Profil monitora: {profile}
+	Display profiles: {reason}	Profili zaslona: {reason}
+	Monitor profile in use on {display}: {profile}	Profil monitora u upotrebi na {display}: {profile}
+	Monitor profile in use: {profile}	Profil monitora u upotrebi: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Platno se prikazuje kao sRGB. Odaberite profil monitora u Uredi › Postavke boja.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Platno na {display} prikazuje se kao sRGB. Odaberite profil monitora u Uredi › Postavke boja.
+	Display profile not used	Profil zaslona nije korišten
+	Monitor profile on {display} (main window): {profile}	Profil monitora na {display} (glavni prozor): {profile}
+	Monitor profile on {display}: {profile}	Profil monitora na {display}: {profile}
+	manual	ručno
+	fallback	rezervna opcija
+	Importing {what} from {file}…	Uvoz {what} iz {file}…
+	brushes	kistovi
+	gradients	prijelazi
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Uvezen {n} kist iz {file}|Uvezeno {n} kistova iz {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Uvezen {n} prijelaz iz {file}|Uvezeno {n} prijelaza iz {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Uvezen {n} uzorak iz {file}|Uvezeno {n} uzoraka iz {file}
+	Data Set: {name}  ({index}/{total})	Skup podataka: {name}  ({index}/{total})
+	(none)	(nijedno)
+navigator	Zoom	Zumiranje
+	Apply {option}: {state}	Primijeni {option}: {state}
+	on	uključeno
+	off	isključeno
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Ova prilagodba ({key}) zadržana je kako je uvezeno i još se ne može uređivati.
+	Join the ArtCraft Discord ({url})	Pridružite se ArtCraft Discordu ({url})
+	{index} of {total}	{index} od {total}
+	{shortcut} assigned.	Prečac {shortcut} dodijeljen.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	Prečac {shortcut} već koristi {commands} i bit će uklonjen odande kada kliknete U redu.
+	Object Finder	Tražitelj objekata
+	No object found there — drag a rectangle around it	Tamo nije pronađen nijedan objekt — povucite pravokutnik oko njega
+	Remove after each stroke	Ukloni nakon svakog poteza
+	Apply the removal ({key})	Primijeni uklanjanje ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Potezi za uklanjanje: {n} (Enter primjenjuje, Esc poništava)
+	Show home recent files	Prikaži nedavne datoteke na početnoj stranici
+	Clear Brush Controls	Očisti kontrole kista
+	Reset All Locked Settings	Vrati sve zaključane postavke na izvorno
+	Copy Texture to Other Tools	Kopiraj teksturu na druge alate
+	Load Actions…	Učitaj radnje…
+	Save Actions…	Spremi radnje…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Učitana {n} radnja iz {file}|Učitane {n} radnje iz {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} korak još nema ekvivalent u PhotoSpliceu|{n} koraka još nema ekvivalent u PhotoSpliceu
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Spremljena {n} radnja u {file}|Spremljene {n} radnje u {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Izostavljen {n} korak bez ekvivalenta u Photoshopu|Izostavljena {n} koraka bez ekvivalenta u Photoshopu
+	File Naming	Naziv datoteke
+	Starting serial	Početni serijski broj
+	Insert Stop…	Umetni zaustavljanje…
+	Save Set…	Spremi set…
+	Message:	Poruka:
+	Allow Continue	Dopusti nastavak
+	Show dialog during playback	Prikaži dijaloški okvir tijekom izvođenja
+	Select an action first	Prvo odaberite radnju
+	Action playback stopped	Izvođenje radnje zaustavljeno
+	Step {step} is waiting for its dialog	Korak {step} čeka svoj dijaloški okvir
+@plural	{n} action|{n} actions	{n} radnja|{n} radnji
+	Background (Default)	Pozadina (zadano)
+	Include All Subfolders	Uključi sve podmape
+	Auto Add/Delete	Automatsko dodavanje/brisanje
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Nemojte označavati i Zrcalna slika u Postavkama ispisa…: ta dva zrcaljenja se poništavaju.
+	Print Settings…	Postavke ispisa…
+	Remember to turn off the printer's own colour management in Print Settings…	Ne zaboravite isključiti upravljanje bojama pisača u Postavkama ispisa…
+	Sent to {printer}	Poslano na {printer}
+	set in Print Settings…	postavljeno u Postavkama ispisa…
+	ICO is limited to 256 × 256 pixels	ICO je ograničen na 256 × 256 piksela
+	Use the embedded profile ({profile})	Upotrijebi ugrađeni profil ({profile})
+	Convert to the working space ({profile})	Pretvori u radni prostor ({profile})
+	Remember this choice for future images	Zapamti ovaj odabir za buduće slike
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Ponovno uključite upit pomoću opcije Ask On Mismatch u Uredi › Postavke boje.
+	Button Mode	Način gumba
+	Button Mode On	Način gumba uključen
+	Darken Interface	Zatamni sučelje
+	Lighten Interface	Osvijetli sučelje
+	Technique	Tehnika
+	Chisel Hard	Tvrdo dlijeto
+	Chisel Soft	Meko dlijeto
+	Open color-less EXR as ACEScg	Otvori EXR datoteke bez boje kao ACEScg
+	Adobe-rgb-compat	Adobe RGB (kompatibilno)
+	Arc Lower	Donji luk
+	Arc Upper	Gornji luk
+	Arrows	Strelice
+	Ask On Mismatch	Pitaj pri nepodudaranju
+	Ask On Missing	Pitaj ako nedostaje
+	Ask On Paste	Pitaj pri lijepljenju
+	Based On	Temeljeno na
+	Basic Latin	Osnovna latinica
+	Bend	Savijanje
+	Blend Text Gamma	Gamma stapanja teksta
+	Bloat	Napuhavanje
+	Bpc	BPC
+	Coated-cmyk	Premazani CMYK
+	Convert	Pretvori
+	Currency	Valuta
+	Cyrillic	Ćirilica
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Povucite okvir za obrezivanje · povucite unutra za pomicanje · rubovi mijenjaju veličinu ({ratio} omjer, {centre} centar) · Razmaknica pomiče tijekom crtanja · {commit} potvrđuje · Esc poništava
+	Drag: draw freehand · Release on the start point: close	Povlačenje: crtanje slobodnom rukom · Otpuštanje na početnoj točki: zatvaranje
+	Forward Warp	Iskrivljavanje prema naprijed
+	Freeze Lasso	Zamrznuti lasso
+	Freeze Mask	Zamrzni masku
+	Gray-gamma-2.2	Siva gamma 2,2
+	Greek	Grčki
+	Horizontal Distortion	Vodoravna distorzija
+	Intent	Namjera
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Podrezivanje: Metrički, Optički ili vrijednost u 1/1000 em (Alt+←/→ na poziciji kursora)
+	Latin 1	Latin 1
+	Latin Extended-A	Proširena latinica A
+	Latin Extended-B	Proširena latinica B
+	Linear-srgb	Linearni sRGB
+	Mask Channel	Kanal maske
+	Mask None	Bez maske
+	Math Symbols	Matematički simboli
+	Monitor Profile	Profil monitora
+	Numbers	Brojevi
+	Pick Color From Image	Uzmi boju sa slike
+	Policy Cmyk	CMYK pravilo
+	Policy Gray	Pravilo za sivu boju
+	Policy Rgb	RGB pravilo
+	Prophoto-compat	ProPhoto RGB (kompatibilno)
+	Pucker	Skupljanje
+	Push Left	Gurni ulijevo
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstruiraj sve
+	Save Path	Spremi putanju
+	Sgray	sGray
+	Source Channel	Izvorni kanal
+	Source Invert	Invertiraj izvor
+	Source1 Channel	Kanal izvora 1
+	Source1 Invert	Invertiraj izvor 1
+	Source2 Channel	Kanal izvora 2
+	Source2 Invert	Invertiraj izvor 2
+	Temporary	Privremeno
+	Thaw Mask	Odmrzni masku
+	Twirl Clockwise	Vrtlog u smjeru kazaljke na satu
+	Twirl Counterclockwise	Vrtlog u suprotnom smjeru kazaljke na satu
+	Vertical Distortion	Okomita distorzija
+	Working Cmyk	Radni CMYK
+	Working Gray	Radna siva
+	Working Rgb	Radni RGB
+	blue	plava
+	gray	siva
+	green	zelena
+	none	nijedna
+	orange	narančasta
+	red	crvena
+	violet	ljubičasta
+	yellow	žuta
+	Export As: {name}	Izvezi kao: {name}
+	Color Sampler Tool	Alat Uzorkovač boje
+	Proof Setup…	Postavka probe…
+	Toggle Layer Mask Overlay	Uključi/isključi prekrivanje maske sloja
+	Increase Type Size	Povećaj veličinu teksta
+	Decrease Type Size	Smanji veličinu teksta
+	Increase Type Size by 10	Povećaj veličinu teksta za 10
+	Decrease Type Size by 10	Smanji veličinu teksta za 10
+	Target Composite Channel	Ciljani kompozitni kanal
+	Target Channel 3	Ciljani kanal 3
+	Target Channel 4	Ciljani kanal 4
+	Target Channel 5	Ciljani kanal 5
+	Target Channel 6	Ciljani kanal 6
+	Target Channel 7	Ciljani kanal 7
+	Target Channel 8	Ciljani kanal 8
+	Target Channel 9	Ciljani kanal 9
+	Fill with Foreground Color	Ispuni bojom prednjeg plana
+	Fill with Background Color	Ispuni bojom pozadine
+	Fill with Foreground Color, Preserve Transparency	Ispuni bojom prednjeg plana, očuvaj prozirnost
+	Fill with Background Color, Preserve Transparency	Ispuni bojom pozadine, očuvaj prozirnost
+	Decrease Brush Size	Smanji veličinu kista
+	Increase Brush Size	Povećaj veličinu kista
+	Decrease Brush Hardness	Smanji tvrdoću kista
+	Increase Brush Hardness	Povećaj tvrdoću kista
+	Space	Razmaknica
+	Hand Tool (hold)	Alat Ruka (drži)
+	Zoom In (hold, drag to scrub)	Povećaj (drži, povuci za kontinuirano zumiranje)
+	Zoom Out (hold)	Smanji (drži)
+	Erase with Brush or Pencil (hold)	Izbriši kistom ili olovkom (drži)
+	Author Title	Titula autora
+	Copyright Url	URL autorskih prava
+	Title	Naslov
+	Working-cmyk	Radni CMYK
+	Simulate Paper	Simuliraj papir
+	Warming Filter (85)	Filter za toplinu (85)
+	Cw	U smjeru kazaljke na satu
+	Ccw	Suprotno od smjera kazaljke na satu
+	Nearest	Najbliži susjed
+	R G B	R G B
+	W:	Š:
+	A:	A:
+	Pattern Fill…	Ispuna uzorkom…
+	Any	Bilo koji
+	Cmyk	CMYK
+	Dont Enlarge	Nemoj povećavati
+	Change Find	Zamijeni i pronađi
+	Case Sensitive	Razlikuj velika i mala slova
+	Whole Word	Cijela riječ
+	Forward	Naprijed
+	Checkerboard	Šahovnica
+	The document does not have an embedded colour profile. Working space: {working}.	Dokument nema ugrađeni profil boja. Radni prostor: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokument ima ugrađeni profil boja koji se ne podudara s radnim prostorom.\\nUgrađeni: {embedded}\\nRadni: {working}
+cameraRaw	Balance	Ravnoteža
+cameraRaw	Clarity	Jasnoća
+cameraRaw	Color Mixer	Mješač boja
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Krivulja
+cameraRaw	Dehaze	Ukloni maglu
+cameraRaw	Detail	Detalji
+cameraRaw	Effects	Efekti
+cameraRaw	Exposure	Ekspozicija
+cameraRaw	Feather	Mekoća ruba
+cameraRaw	Highlights	Svijetli dijelovi
+cameraRaw	Midpoint	Središnja točka
+cameraRaw	Midtones	Srednji tonovi
+cameraRaw	Radius	Polumjer
+cameraRaw	Roundness	Zaobljenost
+cameraRaw	Saturation	Zasićenost
+cameraRaw	Shadows	Sjene
+cameraRaw	Size	Veličina
+cameraRaw	Texture	Tekstura
+colorRange	Invert	Invertiraj
+document	Orientation	Orijentacija
+layerLabel	Magenta	Magenta
+layerLabel	Red	Crvena
+layers	Fill	Ispuna
+layers	Fill:	Ispuna:
+shape	Appearance	Izgled
+	Edit Selected Guides	Uredi odabrane vodiče
+	Clear Selected Guides	Ukloni odabrane vodiče
+	Delete this set	Izbriši ovaj set
+	New Set…	Novi set…
+	PhotoSplice Defaults	Zadane postavke za PhotoSplice
+	Save a list of these shortcuts as a web page	Spremi popis ovih prečaca kao web-stranicu
+	Save the changes to this set	Spremi promjene u ovom setu
+	Save these shortcuts as a .kys file	Spremi ove prečace kao .kys datoteku
+	Save these shortcuts as a new set	Spremi ove prečace kao novi set
+	Set deleted.	Set je izbrisan.
+	Set saved.	Set je spremljen.
+	Set:	Set:
+	Summarize…	Sažmi…
+	There are too many sets: delete one first.	Previše je setova: najprije izbrišite jedan.
+	set name	naziv seta
+	{set} (modified)	{set} (izmijenjeno)
+	Accept and Go to Conflict	Prihvati i idi na sukob
+	Changes undone.	Promjene su poništene.
+	Choose a new shortcut for this command, or leave it without one.	Odaberite novi prečac za ovu naredbu ili je ostavite bez njega.
+	Put this command's shortcuts back as they were	Vratite prečace ove naredbe na izvorne postavke
+	Take the shortcut from the other command and select it	Preuzmi prečac s druge naredbe i odaberi ga
+	Undo Changes	Poništi promjene
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} je rezervirano od strane sustava i ne može se dodijeliti.
+	Low-Latency Drawing (vsync off, applies at next launch)	Crtanje niske latencije (isključen vsync, primjenjuje se pri sljedećem pokretanju)
+	Free Transform is still being applied; try again when it has finished.	Slobodna transformacija se još uvijek primjenjuje; pokušajte ponovno kada završi.
+	The transform couldn't be applied.	Transformaciju nije moguće primijeniti.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Njezini slojevi trebaju {needed} GPU memorije; proračun im ostavlja {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Postavite memoriju GPU-a u Postavke › Performanse na vrijednost koju vaša grafička kartica može držati, najviše 3/8 njezine memorije. Automatski prati korištenje memorije, unutar četvrtine memorije ovog računala i 3/8 memorije kartice, te ne uračunava dokument protiv kartice čija je memorija poznata. Statusna traka prikazuje Puna memorija GPU-a dok ne stanu.
+	GPU Memory Full	Puna memorija GPU-a
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Slojevi trebaju {needed} GPU memorije i mogu držati {budget}, stoga uređivanja koja ponovno crtaju cijeli dokument to rade na CPU-u. Kliknite za postavljanje memorije GPU-a.
+	GPU memory budget: {budget}	Proračun memorije GPU-a: {budget}
+	This document's layers: {needed} of {budget} for layers	Slojevi ovog dokumenta: {needed} od {budget} za slojeve
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Slojevi ovog dokumenta trebaju {needed}, ali mogu držati {budget}: ponovno crtanje cijelog dokumenta koristi CPU
+	GPU Memory (MB, 0 = Automatic)	Memorija GPU-a (MB, 0 = Automatski)
+	2-Up	2 usporedno
+	4-Up	4 usporedno
+	Add another	Dodaj još jedan
+	Alt-drag a point to split it.	Pritisnite Alt i povucite točku da biste je podijelili.
+	Art Box	Okvir crteža
+	Auto Correction	Automatska korekcija
+	Auto Scale Image	Automatsko skaliranje slike
+	Bicubic Downsampling To	Bikubično smanjivanje uzorkovanja na
+	Bit Depth:	Dubina bita:
+	Black Color	Crna boja
+	Bleed Box	Okvir za iskrvarenje
+	Blue Primary	Plava primarna boja
+	Bounding Box	Granični okvir
+	Calibration	Kalibracija
+	Changes Allowed:	Dopuštene promjene:
+	Chromatic Aberration	Kromatska aberacija
+	Click a point to delete it	Kliknite na točku da biste je izbrisali
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Kliknite točku: kut · Povucite iz točke: glatko · Povucite ručicu: pomaknite je zasebno
+	Click a segment to add a point · Drag to move it	Kliknite segment da biste dodali točku · Povucite za pomicanje
+	Click to add a point, drag it off the graph or right-click to remove it	Kliknite za dodavanje točke, povucite je s grafikona ili kliknite desnom tipkom miša za uklanjanje
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klik: kut · Povlačenje: glatko ({alt}: šiljast vrh) · Klik na prvu točku: zatvaranje · {key} završetak
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klik: glatka točka · {alt}-klik: kut · Povucite točku da biste je pomaknuli · Klik na prvu točku: zatvaranje · {key} završetak
+	Color Handling:	Upravljanje bojama:
+	Colors:	Boje:
+	Compatibility:	Kompatibilnost:
+	Compression:	Kompresija:
+	Computing…	Izračunavanje…
+	Copies:	Kopije:
+	Create PDF Layers from Top-Level Layers	Stvori PDF slojeve iz slojeva najviše razine
+	Crop Box	Okvir za obrezivanje
+	Crop To:	Obreži na:
+	Dither:	Diteriranje:
+	Do Not Downsample	Nemoj smanjivati uzorkovanje
+	Document Open Password:	Lozinka za otvaranje dokumenta:
+	Downsampling:	Smanjivanje uzorkovanja:
+	Drag in the image with the Sampling Area tool to set the area.	Povucite unutar slike pomoću alata Područje uzorkovanja da biste postavili područje.
+	Drag to draw a path · {key} finish	Povucite za crtanje staze · {key} za završetak
+	Each page opens as one pixel layer, as in Photoshop.	Svaka se stranica otvara kao jedan rasterski sloj, kao u Photoshopu.
+	Editable Layers	Uredivi slojevi
+	Enable copying of text, images and other content	Omogući kopiranje teksta, slika i drugog sadržaja
+	Enable plaintext metadata	Omogući obične tekstualne metapodatke
+	Enable text access of screen reader devices for the visually impaired	Omogući pristupačnost teksta čitačima ekrana za slabovidne osobe
+	Enter a Document Open Password, or untick Require a password to open the document.	Unesite lozinku za otvaranje dokumenta ili poništite odabir stavke Zahtijevaj lozinku za otvaranje dokumenta.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Unesite lozinku dozvola ili poništite odabir stavke Upotrijebi lozinku za ograničavanje ispisa, uređivanja i drugih zadataka.
+	Export As: {n} layers	Izvezi kao: {n} slojeva
+	Exported {n} files	Izvezeno {n} datoteka
+	Fix Blue/Yellow Fringe	Ispravi plavi/žuti rub
+	Fix Green/Magenta Fringe	Ispravi zeleni/magenta rub
+	Fix Red/Cyan Fringe	Ispravi crveni/cijan rub
+	Geometric Distortion	Geometrijska distorzija
+	Geometry	Geometrija
+	Green Primary	Zelena primarna boja
+	H:	V:
+	Horizontal Perspective	Vodoravna perspektiva
+	Image Quality:	Kvaliteta slike:
+	Images	Slike
+	Import PDF	Uvezi PDF
+	Import Styles… (.asl)	Uvezi stilove… (.asl)
+	Indicates	Označava
+	Lens Model	Model objektiva
+	Lens profiles aren't available	Profili objektiva nisu dostupni
+	Matte:	Mat:
+	Media Box	Medijski okvir
+	Metadata:	Metapodaci:
+	No lens profile selected	Nije odabran profil objektiva
+	No styles (Window › Styles)	Nema stilova (Prozor › Stilovi)
+	Notices	Obavijesti
+	Open As:	Otvori kao:
+	Optics	Optika
+	Output To	Izlaz u
+	PDF/X files can't have passwords.	PDF/X datoteke ne mogu imati lozinke.
+	Page Options	Mogućnosti stranice
+	Pages	Stranice
+	Paper:	Papir:
+	Password	Lozinka
+	Percent:	Postotak:
+	Permissions Password:	Lozinka dozvola:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop i PhotoSplice ponovno otvaraju PDF s njegovim slojevima. Ostale aplikacije prikazuju njegovu stranicu.
+	Position:	Položaj:
+	Preserve Photoshop Editing Capabilities	Zadrži mogućnosti uređivanja u Photoshopu
+	Print Size:	Veličina ispisa:
+	Printer Profile:	Profil pisača:
+	Printer:	Pisač:
+	Printing Allowed:	Dopušten ispis:
+	Quality:	Kvaliteta:
+	Red Primary	Crvena primarna boja
+	Remove Distortion	Ukloni distorziju
+	Rendering Intent:	Namjera renderiranja:
+	Require a password to open the document	Zahtijevaj lozinku za otvaranje dokumenta
+	Reset all settings	Vrati sve postavke
+	Rust Crates	Rust biblioteke
+	Sampling Area Tool	Alat za područje uzorkovanja
+	Search Criteria	Kriteriji pretraživanja
+	Security	Sigurnost
+	Show Sampling Area	Prikaži područje uzorkovanja
+	Standard:	Standard:
+	Straighten Tool	Alat za ravnanje
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Tekst se otvara kao tekstni slojevi, vektorska umjetnost kao slojevi oblika, slike kao rasterski slojevi.
+	The Document Open Password and the Permissions Password can't be the same.	Lozinka za otvaranje dokumenta i lozinka dozvola ne mogu biti iste.
+	Third-Party Notices…	Obavijesti trećih strana…
+	This PDF has no images.	Ovaj PDF nema slika.
+	This PDF is password-protected. Enter its password to see its pages.	Ovaj PDF je zaštićen lozinkom. Unesite njegovu lozinku da biste vidjeli njegove stranice.
+	Trim Box	Okvir za obrezivanje
+	Units:	Jedinice:
+	Use a password to restrict printing, editing and other tasks	Upotrijebi lozinku za ograničavanje ispisa, uređivanja i drugih zadataka
+	Vertical Perspective	Okomita perspektiva
+	Vignette	Vinjeta
+	Web Snap:	Web poravnanje:
+	White Color	Bijela boja
+	fits what's on the page	odgovara sadržaju na stranici
+	for images above	za gornje slike
+	per page	po stranici
+	{n} colors	{n} boja
+	{n} of {count} images selected	Odabrano je {n} od {count} slika
+	{n} of {count} pages selected	Odabrano je {n} od {count} stranica
+	{n} quality	{n} kvaliteta
+	{n}% dither	{n}% raspršenja
+	{palette} palette	Paleta {palette}

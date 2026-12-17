@@ -73,7 +73,7 @@
 	Browse…	เรียกดู…
 	Reveal in Finder	เปิดเผยใน Finder
 	File Info…	ข้อมูลไฟล์…
-	Print…	Print…
+	Print…	พิมพ์…
 	Print One Copy	พิมพ์หนึ่งสำเนา
 	Exit	ออก
 	Undo	เลิกทำ
@@ -163,7 +163,7 @@
 	Settings…	การตั้งค่า…
 	Mode	โหมด
 	Bitmap	บิตแมป
-	Grayscale	Grayscale
+	Grayscale	ระดับสีเทา
 	Duotone	ดูโอโทน
 	Indexed Color	สีที่จัดทำดัชนี
 	RGB Color	สี RGB
@@ -258,7 +258,7 @@
 	Inner Shadow…	เงาภายใน…
 	Inner Glow…	ส่องแสงด้านใน…
 	Satin…	ซาติน…
-	Color Overlay…	Color Overlay…
+	Color Overlay…	การซ้อนทับสี…
 	Gradient Overlay…	ซ้อนไล่สี…
 	Pattern Overlay…	ซ้อนแพทเทิร์น…
 	Outer Glow…	ส่องแสงด้านนอก…
@@ -493,7 +493,7 @@
 	Median…	มัธยฐาน…
 	Reduce Noise…	ลดเสียงรบกวน…
 	Pixelate	ตัวกรอง Pixelate
-	Color Halftone…	Color Halftone…
+	Color Halftone…	ฮาล์ฟโทนสี…
 	Crystallize…	ตกผลึก…
 	Facet	ด้าน
 	Fragment	ส่วน
@@ -689,7 +689,7 @@
 	Split Warp Horizontally	แยก Warp ในแนวนอน
 	Split Warp Vertically	แยก Warp ในแนวตั้ง
 	Statistics…	สถิติ…
-@plural	{n} item|{n} items	{n} รายการ|{n} รายการ
+@plural	{n} item|{n} items	{n} รายการ
 	Auto	อัตโนมัติ
 	(print to the printer)	(พิมพ์ไปยังเครื่องพิมพ์)
 	+ Add variable	+ เพิ่มตัวแปร
@@ -1216,7 +1216,7 @@
 	Preview	ดูตัวอย่าง
 	Previous frame	เฟรมก่อนหน้า
 	Previous note	บันทึกก่อนหน้า
-	Print	Print
+	Print	พิมพ์
 	Printer	เครื่องพิมพ์
 	Printer Manages Colors	เครื่องพิมพ์จัดการสี
 	Printer Setup	การตั้งค่าเครื่องพิมพ์
@@ -1455,10 +1455,10 @@
 	Click to add text	คลิกเพื่อเพิ่มข้อความ
 	Click to fill similar colours	คลิกเพื่อเติมสีที่คล้ายกัน
 	Clone Stamp Tool	เครื่องมือแสตมป์โคลน
-	Color Burn	Color Burn
-	Color Dodge	Color Dodge
+	Color Burn	เบิร์นสี
+	Color Dodge	ดอดจ์สี
 	Color Dynamics	สีไดนามิค
-	Color Overlay	Color Overlay
+	Color Overlay	การซ้อนทับสี
 	Comic Book	หนังสือการ์ตูน
 	Conform	สอดคล้อง
 	Content-Aware Fill needs a selection on a pixel layer	Content-Aware Fill จำเป็นต้องเลือกบนเลเยอร์พิกเซล
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	การตั้งค่าเอกสารเปล่า ({n})
 	Constraints ({n})	ข้อจำกัด ({n})
 	Align {what}	จัดแนว {what}
-@plural	{n} Layer|{n} Layers	{n} ชั้น|{n} ชั้น
-@plural	Group · {n} layer|Group · {n} layers	กลุ่ม · {n} ชั้น|กลุ่ม · {n} ชั้น
+@plural	{n} Layer|{n} Layers	{n} ชั้น
+@plural	Group · {n} layer|Group · {n} layers	กลุ่ม · {n} ชั้น
 	Additional plugins folder	โฟลเดอร์ปลั๊กอินเพิ่มเติม
 	Adobe	อะโดบี
 	Adobe rgb	อะโดบี RGB
@@ -1832,9 +1832,9 @@
 	Zoom with trackpad pinch	ซูมด้วยการบีบแทร็กแพด
 	Pass Through	ผ่าน
 	Dissolve	ละลาย
-	Darker Color	Darker Color
+	Darker Color	สีที่เข้มกว่า
 	Linear Dodge (Add)	ลิเนียร์ดอดจ์ (เพิ่ม)
-	Lighter Color	Lighter Color
+	Lighter Color	สีที่อ่อนกว่า
 	Soft Light	แสงนุ่ม
 	Hard Light	แสงแข็ง
 	Vivid Light	แสงสด
@@ -1843,7 +1843,7 @@
 	Exclusion	ยกเว้น
 	Divide	หาร
 	Luminosity	ความสว่าง
-@plural	{n} sample|{n} samples	{n} ตัวอย่าง|{n} ตัวอย่าง
+@plural	{n} sample|{n} samples	{n} ตัวอย่าง
 	{added}, {removed} subtracted	{added}, {removed} ลบแล้ว
 	Adjustment Preview	ดูตัวอย่างการปรับ
 	Airbrush: keeps depositing paint while the pointer rests.	พู่กัน: คงการสะสมสีในขณะที่ตัวชี้วางอยู่
@@ -2064,3 +2064,2335 @@
 	Faster	เร็วกว่า
 	More Accurate	แม่นยำกว่า
 	Reset	รีเซ็ต
+	Channel Color	สีของแชนแนล
+	Color Indicates:	สีระบุ:
+	Solidity:	ความทึบ:
+	Ink Characteristics	ลักษณะของหมึก
+	Paper Width	ความกว้างกระดาษ
+	Paper Height	ความสูงกระดาษ
+	Columns	คอลัมน์
+	Rows	แถว
+	Number	จำนวน
+	Margin	ระยะขอบ
+	Top:	ด้านบน:
+	Left:	ด้านซ้าย:
+	Bottom:	ด้านล่าง:
+	Right:	ด้านขวา:
+	Target:	เป้าหมาย:
+	Selected Artboards	อาร์ตบอร์ดที่เลือก
+	Center Columns	จัดคอลัมน์ให้อยู่ตรงกลาง
+	Clear Existing Guides	ล้างเส้นไกด์ที่มีอยู่
+	Invalid guide layout	เค้าโครงเส้นไกด์ไม่ถูกต้อง
+	Leave empty for automatic size	เว้นว่างไว้สำหรับขนาดอัตโนมัติ
+	5 Columns, 3 Rows	5 คอลัมน์, 3 แถว
+	8 Columns	8 คอลัมน์
+	12 Columns	12 คอลัมน์
+	Selected	ที่เลือก
+	Scope	ขอบเขต
+	Top Left	บนซ้าย
+	Top Right	บนขวา
+	Bottom Left	ล่างซ้าย
+	Bottom Right	ล่างขวา
+	Open EXR Parts…	เปิดส่วน EXR…
+	Add beauty precomp from the AOVs	เพิ่มพรีคอมพ์ความงามจาก AOV
+	Remove from Recent	ลบออกจากรายการล่าสุด
+	Remove {name} from Recent	ลบ {name} ออกจากรายการล่าสุด
+	Minimize	ย่อ
+	Maximize	ขยาย
+	Restore	คืนค่า
+	{name} can't keep everything in this document	{name} ไม่สามารถเก็บทุกอย่างในเอกสารนี้ไว้ได้
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	เลือกรูปแบบที่เก็บรักษาไว้ได้ เช่น Photoshop (PSD) หรือบันทึกสำเนา
+	Source Files	ไฟล์ต้นฉบับ
+	Use:	ใช้:
+	Files	ไฟล์
+	Add Open Files	เพิ่มไฟล์ที่เปิดอยู่
+	Sort By Name	เรียงตามชื่อ
+	Attempt to Automatically Align Source Images	พยายามจัดตำแหน่งภาพต้นฉบับโดยอัตโนมัติ
+	Create Smart Object after Loading Layers	สร้างสมาร์ทออบเจกต์หลังจากโหลดเลเยอร์
+	Show in Explorer	แสดงใน Explorer
+	Show in Folder	แสดงในโฟลเดอร์
+	Add to Dictionary	เพิ่มลงในพจนานุกรม
+	No Spelling Suggestions	ไม่มีคำแนะนำการสะกดคำ
+	Delete and Fill Selection	ลบและเติมส่วนที่เลือก
+	Transform Again on a Copy	แปลงซ้ำบนสำเนา
+	Set horizontal skew	ตั้งค่าความเอียงแนวนอน
+	Set vertical skew	ตั้งค่าความเอียงแนวตั้ง
+	Background from Layer	พื้นหลัง จากเลเยอร์
+	Background From Layer	พื้นหลัง จากเลเยอร์
+	Use Global Light	ใช้แสงสากล
+	Choose Stack Mode:	เลือกโหมดสแต็ค:
+	Merge Group	รวมกลุ่ม
+	Select Layer Above	เลือกเลเยอร์ด้านบน
+	Select Layer Below	เลือกเลเยอร์ด้านล่าง
+	Select Top Layer	เลือกเลเยอร์บนสุด
+	Select Bottom Layer	เลือกเลเยอร์ล่างสุด
+	Add Layer Above to Selection	เพิ่มเลเยอร์ด้านบนลงในส่วนที่เลือก
+	Add Layer Below to Selection	เพิ่มเลเยอร์ด้านล่างลงในส่วนที่เลือก
+	Smart Radius	รัศมีอัจฉริยะ
+	Shift Edge	เลื่อนขอบ
+	Decontaminate	กำจัดสีปนเปื้อน
+	Output	เอาต์พุต
+	Refine Edge	ปรับปรุงขอบ
+	No pin selected	ไม่ได้เลือกหมุด
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	คลิกที่ภาพเพื่อเพิ่มหมุด; ลากหมุดเพื่อย้าย หรือลากวงแหวนเพื่อเปลี่ยนความเบลอ ปุ่ม Delete ใช้ลบหมุดที่เลือก
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	ลากที่จับบนเค้าโครงเพื่อปรับขนาดและหมุน, ลากสี่เหลี่ยมเพื่อทำมุมโค้ง และจุดด้านในเพื่อกำหนดจุดเริ่มต้นความเบลอ
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	ลากหมุดเพื่อย้ายแถบ หรือลากวงแหวนเพื่อเปลี่ยนความเบลอ ลากเส้นทึบเพื่อขยายแถบคมชัด, เส้นประเพื่อกำหนดการเปลี่ยนผ่าน และจุดเพื่อหมุน
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	ลากที่จับบนเค้าโครงเพื่อปรับขนาดและหมุน; วงแหวนกำหนดมุมความเบลอ
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	รีเซ็ตเครื่องมือ
+	Reset All Tools	รีเซ็ตเครื่องมือทั้งหมด
+	Reset all tools to their default settings?	ต้องการรีเซ็ตเครื่องมือทั้งหมดกลับเป็นค่าเริ่มต้นหรือไม่?
+	Pro Light Gray Theme	ธีมสีเทาอ่อน Pro
+	Pro Light Theme	ธีมสว่าง Pro
+	Adwaita Light Theme	ธีมสว่าง Adwaita
+	Adwaita Dark Theme	ธีมมืด Adwaita
+	Solarized dark	โซลาร์ไรซ์มืด
+	Solarized Dark Theme	ธีมโซลาร์ไรซ์มืด
+	Breeze dark	บรีซมืด
+	Breeze Dark Theme	ธีมบรีซมืด
+	Breeze light	บรีซสว่าง
+	Breeze Light Theme	ธีมบรีซสว่าง
+	Soft dark	ซอฟต์มืด
+	Soft light	ซอฟต์สว่าง
+	Soft Dark Theme	ธีมซอฟต์มืด
+	Soft Light Theme	ธีมซอฟต์สว่าง
+	PhotoSplice Website	เว็บไซต์ PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice บน GitHub
+	ArtCraft Website	เว็บไซต์ ArtCraft
+	Join the ArtCraft Discord…	เข้าร่วม Discord ของ ArtCraft…
+	Refine Strokes	ปรับแต่งฝีแปรง
+	All shortcuts reset to PhotoSplice defaults.	รีเซ็ตคีย์ลัดทั้งหมดเป็นค่าเริ่มต้นของ PhotoSplice แล้ว
+	Add Mask to Selection	เพิ่มมาสก์ไปยังส่วนที่เลือก
+	Subtract Mask from Selection	ลบมาสก์ออกจากส่วนที่เลือก
+	Intersect Mask with Selection	อินเตอร์เซกต์มาสก์กับส่วนที่เลือก
+	Custom background color	สีพื้นหลังกำหนดเอง
+	Save Settings…	บันทึกการตั้งค่า…
+	Load Settings…	โหลดการตั้งค่า…
+	Save these settings as a Camera Raw .xmp file	บันทึกการตั้งค่าเหล่านี้เป็นไฟล์ Camera Raw .xmp
+	Load settings from a Camera Raw .xmp file	โหลดการตั้งค่าจากไฟล์ Camera Raw .xmp
+	Loaded Camera Raw settings from {file}	โหลดการตั้งค่า Camera Raw จาก {file} แล้ว
+	Loaded Camera Raw settings from {file} ({n} not supported)	โหลดการตั้งค่า Camera Raw จาก {file} แล้ว ({n} ไม่รองรับ)
+	Automatic	อัตโนมัติ
+	Bicubic Smoother (enlargement)	Bicubic แบบเรียบเนียน (ขยายใหญ่)
+	Bicubic Sharper (reduction)	Bicubic แบบคมชัด (ย่อเล็ก)
+	Manage submitted jobs in the system print queue	จัดการงานที่ส่งไปยังคิวการพิมพ์ของระบบ
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	คลิก: มุม · ลาก: เรียบเนียน · {alt}+ลาก: แยกแฮนด์เดิล · คลิกหรือลากจุดแรก: ปิด · {key}: เสร็จสิ้น · Esc: ยกเลิก
+	Add Shortcut	เพิ่มคีย์ลัด
+	Delete layer ‘{name}’?	ต้องการลบเลเยอร์ '{name}' หรือไม่?
+	Delete {count} layers? {names}	ต้องการลบ {count} เลเยอร์หรือไม่? {names}
+	Delete layer?	ต้องการลบเลเยอร์หรือไม่?
+	The document is closed	เอกสารถูกปิดแล้ว
+	The document or selected layers changed. Please request deletion again.	เอกสารหรือเลเยอร์ที่เลือกมีการเปลี่ยนแปลง โปรดส่งคำขอลบอีกครั้ง
+	Missing delete command	ไม่พบคำสั่งลบ
+	Invalid delete command	คำสั่งลบไม่ถูกต้อง
+	Layer deleted, but confirmation preference could not be saved: {error}	ลบเลเยอร์แล้ว แต่ไม่สามารถบันทึกค่ากำหนดการยืนยันได้: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	การลากและวางไฟล์แบบเนทีฟไม่พร้อมใช้งาน
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	ยังไม่รองรับการลากและวางไฟล์แบบเนทีฟบน Wayland ใช้ เมนูไฟล์ › เปิด หรือคัดลอกรูปภาพในตัวจัดการไฟล์ของคุณแล้ววางด้วย {paste}
+	To drop files, start PhotoSplice under XWayland: `{command}`	หากต้องการวางไฟล์ ให้เริ่มการทำงาน PhotoSplice ภายใต้ XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	หรือตั้งค่า การตั้งค่า › ประสิทธิภาพ › เซิร์ฟเวอร์แสดงผล Linux เป็น X11: PhotoSplice จะเริ่มต้นภายใต้ XWayland เสมอ
+	Edit › Paste	แก้ไข › วาง
+	Use File › Open, or paste a copied image with {paste}.	ใช้ เมนูไฟล์ › เปิด หรือวางรูปภาพที่คัดลอกด้วย {paste}
+	Fill Screen	เติมเต็มหน้าจอ
+	Gradient Preset Options	ตัวเลือกพรีเซ็ตไล่ระดับสี
+	Import .GRD	นำเข้า .GRD
+	Choose a gradient file (.grd).	เลือกไฟล์ไล่ระดับสี (.grd)
+	Import brushes (.abr)	นำเข้าพู่กัน (.abr)
+	Join us on Discord	เข้าร่วม Discord กับเรา
+	Refine	ปรับปรุง
+	Remove Tool	เครื่องมือลบ
+	Import Shortcuts…	นำเข้าคีย์ลัด…
+	Load a keyboard shortcut set saved as .kys	โหลดชุดคีย์ลัดแป้นพิมพ์ที่บันทึกเป็น .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	นำเข้าคีย์ลัด {n} รายการจาก {file} แล้ว คลิก OK เพื่อเก็บไว้
+	{n} commands are not in PhotoSplice.	คำสั่ง {n} รายการไม่มีอยู่ใน PhotoSplice
+	Keyboard shortcuts imported	นำเข้าคีย์ลัดแป้นพิมพ์แล้ว
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	ชุดคีย์ลัดแป้นพิมพ์ {set} ของคุณกำลังใช้งานอยู่ที่นี่: มีคีย์ลัด {n} รายการที่ต่างจากค่าเริ่มต้น แก้ไข › คีย์ลัดแป้นพิมพ์ แสดงรายการเหล่านี้ รีเซ็ตทั้งหมดเป็นค่าเริ่มต้นเพื่อยกเลิก
+	Import keyboard shortcuts?	ต้องการนำเข้าคีย์ลัดแป้นพิมพ์หรือไม่?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice พบชุดคีย์ลัดแป้นพิมพ์ {set} ของคุณจากโปรแกรมแก้ไขภาพอื่นบนคอมพิวเตอร์เครื่องนี้: คีย์ลัด {n} รายการแตกต่างจากของ PhotoSplice ต้องการนำเข้าหรือไม่?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	แก้ไข › คีย์ลัดแป้นพิมพ์ › รีเซ็ตทั้งหมดเป็นค่าเริ่มต้น จะเป็นการยกเลิกการนำเข้า
+	Don't Import	ไม่ต้องนำเข้า
+	The keyboard shortcut set was not imported: {error}	ไม่ได้นำเข้าชุดคีย์ลัดแป้นพิมพ์: {error}
+	Symmetry Off	ปิดความสมมาตร
+	Location	ตำแหน่ง
+	Location:	ตำแหน่ง:
+	Slant	ความลาดเอียง
+	New Document With Mask	เอกสารใหม่พร้อมมาสก์
+	New Layer With Mask	เลเยอร์ใหม่พร้อมมาสก์
+	New Layer	เลเยอร์ใหม่
+	Save Preset…	บันทึกพรีเซ็ต…
+	Preset Name	ชื่อพรีเซ็ต
+	No saved presets yet.	ยังไม่มีพรีเซ็ตที่บันทึกไว้
+	ArtCraft	ArtCraft
+	Block	บล็อก
+	Default PhotoSplice Size	ขนาดเริ่มต้นของ PhotoSplice
+	Single Row Marquee Tool	เครื่องมือ Marquee แถวเดี่ยว
+	Single Column Marquee Tool	เครื่องมือ Marquee คอลัมน์เดี่ยว
+	Horizontal Type Mask Tool	เครื่องมือมาสก์ข้อความแนวนอน
+	Vertical Type Mask Tool	เครื่องมือมาสก์ข้อความแนวตั้ง
+	Could not use the move tool because the layer is locked.	ไม่สามารถใช้เครื่องมือย้ายได้เนื่องจากเลเยอร์ถูกล็อกอยู่
+	Could not complete the Free Transform command because the layer is locked.	ไม่สามารถทำคำสั่งแปลงอิสระให้เสร็จสมบูรณ์ได้เนื่องจากเลเยอร์ถูกล็อกอยู่
+	Direct Selection Tool	เครื่องมือเลือกโดยตรง
+	Add Anchor Point Tool	เครื่องมือเพิ่มจุดยึด
+	Delete Anchor Point Tool	เครื่องมือลบจุดยึด
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	คลิกที่ส่วนของเส้นเพื่อเพิ่มจุดยึด · {alt}+คลิกที่จุดยึดเพื่อลบออก
+	Click an anchor point to delete it · {alt}-click a segment to add one	คลิกที่จุดยึดเพื่อลบออก · {alt}+คลิกที่ส่วนของเส้นเพื่อเพิ่มจุดยึด
+	Convert Point Tool	เครื่องมือแปลงจุด
+	Pro (Light)	Pro (สว่าง)
+	Pro (Light Gray)	Pro (สีเทาอ่อน)
+	Rasterize Layers	แรสเตอร์ไลซ์เลเยอร์
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} x {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} ชั้น
+	Show canvas dots	แสดงจุดบนแคนวาส
+	Clip thumbnails to layer bounds	ครอบตัดภาพย่อตามขอบเขตเลเยอร์
+	Lossless	ไม่สูญเสียคุณภาพ
+	Low resolution previews	ตัวอย่างความละเอียดต่ำ
+	Open in camera raw	เปิดใน Camera Raw
+	Pro light	Pro สว่าง
+	Pro light gray	Pro สีเทาอ่อน
+	Enable animations	เปิดใช้งานภาพเคลื่อนไหว
+	Show highlight on rollover	แสดงไฮไลต์เมื่อวางเมาส์เหนือ
+	System title bar	แถบชื่อเรื่องของระบบ
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita มืด
+	Update the current brush with these settings	อัปเดตพู่กันปัจจุบันด้วยการตั้งค่าเหล่านี้
+	Import Brushes… (.abr or image)	นำเข้าพู่กัน… (.abr หรือรูปภาพ)
+	Import Brush from Image…	นำเข้าพู่กันจากรูปภาพ…
+	More documents	เอกสารเพิ่มเติม
+	Rasterize Layer Style	แรสเตอร์ไลซ์สไตล์เลเยอร์
+	New Brush Preset…	พรีเซ็ตพู่กันใหม่…
+	Capture Brush Size in Preset	บันทึกขนาดพู่กันในพรีเซ็ต
+	Include Tool Settings	รวมการตั้งค่าเครื่องมือด้วย
+	Include Color	รวมสีด้วย
+	Enter a name for the brush preset	ป้อนชื่อสำหรับพรีเซ็ตพู่กัน
+	A brush preset with this name already exists	มีพรีเซ็ตพู่กันชื่อนี้อยู่แล้ว
+	Brush Preset Options	ตัวเลือกพรีเซ็ตพู่กัน
+	Brush Name	ชื่อพู่กัน
+	Brush Stroke	ฝีแปรง
+	Brush Tip	หัวพู่กัน
+	Mixer Brush Tool	เครื่องมือพู่กันผสมสี
+	Color Replacement Tool	เครื่องมือแทนที่สี
+	Gradient Editor	เครื่องมือแก้ไขไล่ระดับสี
+	Gradient picker	ตัวเลือกไล่ระดับสี
+	Gradient stops	จุดหยุดการไล่ระดับสี
+	Save As Preset	บันทึกเป็นพรีเซ็ต
+	The gradient the Gradient tool paints with	การไล่ระดับสีที่เครื่องมือไล่ระดับสีใช้ทาสี
+	Adds the current gradient to the Gradients panel	เพิ่มการไล่ระดับสีปัจจุบันลงในพาเนลไล่ระดับสี
+	Linux display server	เซิร์ฟเวอร์แสดงผล Linux
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	เอกสาร “{name}” ไม่มีโปรไฟล์ {mode} ฝังอยู่
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	เอกสาร “{name}” มีโปรไฟล์สีฝังอยู่ซึ่งไม่ตรงกับพื้นที่ทำงาน {mode} ปัจจุบัน
+	Working: {working}	กำลังทำงาน: {working}
+	Developing {name}	กำลังพัฒนา {name}
+	Opened {name}	เปิด {name} แล้ว
+	Saved {name}	บันทึก {name} แล้ว
+	Saving {name}	กำลังบันทึก {name}
+	Saving {percent}	กำลังบันทึก {percent}
+	A save to {name} is still running; try again when it finishes	การบันทึกไปยัง {name} กำลังดำเนินการอยู่; โปรดลองอีกครั้งเมื่อเสร็จสิ้น
+	{label} is writing the file and can no longer be cancelled	{label} กำลังเขียนไฟล์และไม่สามารถยกเลิกได้
+	Color Range	ช่วงสี
+	Adaptive Wide Angle	มุมกว้างปรับตัวอัตโนมัติ
+	Chalk & Charcoal	ชอล์กและถ่าน
+	Charcoal	ถ่าน
+	Chrome	โครเมียม
+	Conté Crayon	ชอล์ก Conté
+	Graphic Pen	ปากกาขีดเขียน
+	Halftone Pattern	แพตเทิร์นฮาล์ฟโทน
+	Note Paper	กระดาษโน้ต
+	Photocopy	ถ่ายเอกสาร
+	Plaster	ปูนฉาบ
+	Reticulation	เรติคูเลชัน
+	Stamp	แสตมป์
+	Torn Edges	ขอบฉีก
+	Water Paper	กระดาษเปียก
+	Pencil	ดินสอ
+	Clone Stamp	โคลนแสตมป์
+	Dodge	หลบแสง
+	Burn	เผาแสง
+	Quick Selection	การเลือกด่วน
+	History Brush	พู่กันประวัติศาสตร์
+	Color Replacement	การแทนที่สี
+	New Group	กลุ่มใหม่
+	Layer Comp	คอมพ์เลเยอร์
+	Alpha	อัลฟา
+	Make	ผู้ผลิต
+	Model	รุ่น
+	F	F
+	Artist	ศิลปิน
+	Spot Color	สีพิเศษ
+	Roman	ปกติ
+	Bold Italic	ตัวหนาเอียง
+	Justification	การจัดแนวข้อความ
+	Symbols	สัญลักษณ์
+	Punctuation	เครื่องหมายวรรคตอน
+	Make Work Path	สร้างเส้นทางทำงาน
+	Make Selection	สร้างส่วนที่เลือก
+	Fill Path	เติมเส้นทาง
+	Stroke Path	สร้างโครงเส้นทาง
+	Delete Path	ลบเส้นทาง
+	W	ก
+	H	ส
+	Ruler	ไม้บรรทัด
+	New Layer Comp	คอมพ์เลเยอร์ใหม่
+	Duplicate Layer Comp	ทำสำเนาคอมพ์เลเยอร์
+	Rename Layer Comp	เปลี่ยนชื่อคอมพ์เลเยอร์
+	Apply Layer Comp	ใช้คอมพ์เลเยอร์
+	Update Layer Comp	อัปเดตคอมพ์เลเยอร์
+	Method	วิธี
+	Author	ผู้แต่ง
+	Software	ซอฟต์แวร์
+	Pencil Tool	เครื่องมือดินสอ
+	Pixel	พิกเซล
+	Adjustment	การปรับแต่ง
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	ลาก (ลาสโซ) หรือคลิกจุด (หลายเหลี่ยม) · {add} เพิ่ม · {sub} ลบ
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	ลากกรอบครอบตัด · ลากด้านในเพื่อย้าย · ปรับขนาดขอบ ({ratio} อัตราส่วน, {centre} จุดศูนย์กลาง) · กด Space เพื่อเลื่อนระหว่างวาด · ลูกศรขยับเล็กน้อย · X สลับแนว · {commit} ยืนยัน · Esc ยกเลิก
+	{mode} Color · {bits} bit	สี {mode} · {bits} บิต
+	Scrubby Zoom	ซูมแบบขัดถู
+	Auto Erase	ลบอัตโนมัติ
+	Color Adaptation	การปรับสี
+	Preserve Transparency	รักษามิติโปร่งใส
+	New Style…	สไตล์ใหม่…
+	shortcut	ทางลัด
+	Saved	บันทึกแล้ว
+	Arc	ส่วนโค้ง
+	Arch	โค้งมน
+	Bulge	ป่อง
+	Shell Lower	เปลือกหอยด้านล่าง
+	Shell Upper	เปลือกหอยด้านบน
+	Flag	ธง
+	Fish	ปลา
+	Wave	คลื่น
+	Rise	ขึ้นสูง
+	Inflate	พองออก
+	Twist	บิดเกลียว
+	Squeeze	บีบอัด
+	Mask	มาสก์
+	Channel	ช่องสี
+	Rectangle	สี่เหลี่ยมผืนผ้า
+	New Channel	ช่องใหม่
+	Save Selection	บันทึกส่วนที่เลือก
+	Load Selection	โหลดส่วนที่เลือก
+	Shadow Clipping Warning (U)	คำเตือนการตัดส่วนมืด (U)
+	Highlight Clipping Warning (O)	คำเตือนการตัดส่วนสว่าง (O)
+	Show Lab Color Readouts	แสดงค่าการอ่านสี Lab
+	Show Vectorscope	แสดงเวกเตอร์สโคป
+	Show Red at 3 o'clock	แสดงสีแดงที่ตำแหน่ง 3 นาฬิกา
+	Show Skin Tone Indicator	แสดงตัวบ่งชี้โทนสีผิว
+	Tone Histogram	ฮิสโตแกรมโทนสี
+	Show Selected Region	แสดงบริเวณที่เลือก
+cameraRaw	Light	แสง
+	Camera Raw Filter ({layer})	ฟิลเตอร์ Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	ไฮไลต์
+cameraRaw	Darks	เงา
+cameraRaw	Red	สีแดง
+cameraRaw	Orange	สีส้ม
+cameraRaw	Yellow	สีเหลือง
+cameraRaw	Green	สีเขียว
+cameraRaw	Aqua	สีฟ้าอมเขียว
+cameraRaw	Blue	สีน้ำเงิน
+cameraRaw	Purple	สีม่วงแดง
+cameraRaw	Magenta	สีมาเจนตา
+cameraRaw	Blending	การผสมสี
+cameraRaw	Tint	โทนสี
+cameraRaw	Temperature	อุณหภูมิสี
+cameraRaw	Amount	ปริมาณ
+	Patch Tool	เครื่องมือแพตช์
+	Transform On Drop	แปลงทันทีเมื่อปล่อย
+	Scale or rotate the moved area, then press {key}	ปรับขนาดหรือหมุนพื้นที่ที่ย้าย แล้วกด {key}
+	Now drag the selection onto another area	ตอนนี้ลากส่วนที่เลือกไปยังพื้นที่อื่น
+	No patterns	ไม่มีแพตเทิร์น
+	Enable {name}	เปิดใช้งาน {name}
+	Hold Alt while drawing for straight segments	กด Alt ค้างไว้ขณะวาดเพื่อสร้างส่วนตรง
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	ลากหรือคลิกจุดรูปหลายเหลี่ยม · กด Alt ค้างไว้ระหว่างใช้ลาสโซเพื่อสร้างส่วนตรง · {add} เพิ่ม · {sub} ก่อนวาดคือการลบ
+	Targa Options	ตัวเลือก Targa
+	24 bits/pixel	24 บิต/พิกเซล
+	32 bits/pixel	32 บิต/พิกเซล
+	Style {name} saved	บันทึกสไตล์ {name} แล้ว
+	Make Default	ตั้งเป็นค่าเริ่มต้น
+	Reset to Default	รีเซ็ตเป็นค่าเริ่มต้น
+	Full-resolution preview unavailable	ดูตัวอย่างความละเอียดเต็มไม่ได้
+	Magnetic Lasso Tool	เครื่องมือลาสโซแม่เหล็ก
+	Frequency	ความถี่
+	Use tablet pressure to change pen width	ใช้แรงกดแท็บเล็ตเพื่อเปลี่ยนความกว้างของปากกา
+	About	เกี่ยวกับ
+	Contributors	ผู้ร่วมพัฒนา
+	Models	รุ่นต่างๆ
+	Sort	เรียงลำดับ
+	Username	ชื่อผู้ใช้
+	Display name	ชื่อที่แสดง
+	Real name	ชื่อจริง
+	Reverse the order	สลับลำดับ
+	Grab bag	รายการเบ็ดเตล็ด
+	Table	ตาราง
+	Name (A–Z)	ชื่อ (A–Z)
+	Merged PRs	PR ที่รวมแล้ว
+	Commits	คอมมิต
+	Lines added	บรรทัดที่เพิ่ม
+	Lines deleted	บรรทัดที่ลบ
+	Line delta	ผลต่างบรรทัด
+	Binary assets added	สินทรัพย์ไบนารีที่เพิ่ม
+	Binary assets removed	สินทรัพย์ไบนารีที่ลบ
+	First commit	คอมมิตแรก
+	First	แรก
+	Last commit	คอมมิตล่าสุด
+	Last	ล่าสุด
+	Contributors: {contributors} · Commits: {commits}	ผู้ร่วมพัฒนา: {contributors} · คอมมิต: {commits}
+	No contributor data was built into this copy.	ไม่มีการคอมพิลข้อมูลผู้ร่วมพัฒนาลงในสำเนานี้
+	No model credits were built into this copy.	ไม่มีการคอมพิลเครดิตรุ่นลงในสำเนานี้
+	Company	บริษัท
+	Version	เวอร์ชัน
+	% of all commits	% ของคอมมิตทั้งหมด
+	Lines +/−	บรรทัด +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR, {commits} คอมมิต, +{added} / −{deleted} บรรทัด (Δ {delta}), +{binAdded} / −{binDeleted} สินทรัพย์ไบนารี, {first} – {last}
+	Blend If:	ผสมหาก:
+	Channels:	ช่องสี:
+	Knockout	ควักออก
+	Create new swatch	สร้างตัวอย่างสีใหม่
+	New Swatch…	ตัวอย่างสีใหม่…
+	New Swatch Group…	กลุ่มตัวอย่างสีใหม่…
+	Import Swatches…	นำเข้าตัวอย่างสี…
+	Replace Swatches…	แทนที่ตัวอย่างสี…
+	Export Swatches…	ส่งออกตัวอย่างสี…
+	Export Swatches for Exchange…	ส่งออกตัวอย่างสีสำหรับการแลกเปลี่ยน…
+	Reset Swatches	รีเซ็ตตัวอย่างสี
+	Add to Swatches	เพิ่มไปยังตัวอย่างสี
+	Apply At Canvas Bounds	ใช้ที่ขอบแคนวาส
+	Color Picker (Text Color)	เครื่องมือหยิบสี (สีข้อความ)
+	Color Picker ({name})	เครื่องมือหยิบสี ({name})
+	Color Picker (Fill Color)	เครื่องมือหยิบสี (สีเติม)
+	Fill color	สีเติม
+	Color Picker (Stroke Color)	เครื่องมือหยิบสี (สีเส้นขอบ)
+	Stroke color	สีเส้นขอบ
+	Pick screen color	เลือกสีจากหน้าจอ
+	Sample a pixel anywhere on the screen	ตัวอย่างพิกเซลทุกจุดบนหน้าจอ
+	Click to pick · Esc to cancel	คลิกเพื่อเลือก · กด Esc เพื่อยกเลิก
+	Pick a screen pixel or press Esc to cancel	เลือกพิกเซลหน้าจอหรือกด Esc เพื่อยกเลิก
+	Scroll to zoom	เลื่อนเพื่อซูม
+	Drag to pan · Scroll to zoom · Double-click to fit	ลากเพื่อเลื่อน · เลื่อนเพื่อซูม · ดับเบิลคลิกเพื่อพอดีหน้าจอ
+	Show/Hide All Panels	แสดง/ซ่อนแผงทั้งหมด
+	Show/Hide Panels	แสดง/ซ่อนแผง
+	Could not open	ไม่สามารถเปิดได้
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: เส้นทางไม่ใช่ยูนิโค้ดที่ถูกต้อง โปรดเปลี่ยนชื่อไฟล์แล้วเปิดอีกครั้ง
+	Contents:	เนื้อหา:
+	Custom Pattern:	แพตเทิร์นกำหนดเอง:
+	Foreground Color	สีพื้นหน้า
+	Color…	สี…
+	50% Gray	สีเทา 50%
+	{size} (was {old})	{size} (จากเดิม {old})
+	Cone	กรวย
+	Cone (Inverted)	กรวย (กลับด้าน)
+	Domed	โดม
+	Domed (Inverted)	โดม (กลับด้าน)
+	Diagonal (Descending)	แนวทแยง (ลดหลั่น)
+	Contour Editor	เครื่องมือแก้ไขคอนทัวร์
+	Anti-aliased	ลบรอยหยัก
+	Corner	มุม
+	Gloss Contour	คอนทัวร์ความเงา
+	Contour	คอนทัวร์
+	Cone - Inverted	กรวย - กลับด้าน
+	Cove - Deep	เวิ้งอ่าว - ลึก
+	Cove - Shallow	เวิ้งอ่าว - ตื้น
+	Half Round	ครึ่งวงกลม
+	Ring	วงแหวน
+	Ring - Double	วงแหวน - คู่
+	Rolling Slope - Descending	ความลาดชันแบบกลม - ลดหลั่น
+	Rounded Steps	ขั้นบันไดโค้งมน
+	Sawtooth 1	ฟันเลื่อย 1
+	Red Eye Tool	เครื่องมือตาแดง
+	Red Eye	ตาแดง
+	Pupil Size	ขนาดรูม่านตา
+	Darken Amount	ปริมาณการทำให้มืด
+	Click a red pupil to neutralize it	คลิกที่รูม่านตาแดงเพื่อแก้ไข
+	open source	โอเพนซอร์ส
+	…and {n} more	…และอื่นๆ อีก {n}
+	Eyedroppers:	หลอดดูดสี:
+	Set Black Point	ตั้งค่าจุดดำ
+	Set Neutral Gray Point	ตั้งค่าจุดสีเทากลาง
+	Set White Point	ตั้งค่าจุดขาว
+	Unavailable in this color mode	ไม่สามารถใช้งานได้ในโหมดสีนี้
+	Selection Preview:	ตัวอย่างส่วนที่เลือก:
+	Black Matte	แมตต์สีดำ
+	White Matte	แมตต์สีขาว
+	Seafoam	ซีโฟม
+	Indigo	คราม
+	Fuchsia	ฟุกเซีย
+	Violet	ไวโอเล็ต
+	Large document: redrawing on the CPU	เอกสารขนาดใหญ่: กำลังวาดใหม่บน CPU
+	Redrawing	กำลังวาดใหม่
+	This redraw took {seconds} s on the CPU.	การวาดใหม่นี้ใช้เวลา {seconds} วินาทีบน CPU
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	การแก้ไขที่เปลี่ยนแปลงเอกสารทั้งหมด เช่น โหมดการผสม ความทึบ หรือการมองเห็นของเลเยอร์ จะวาดใหม่ทั้งหมด
+	The GPU compositor wasn't used: {reason}	ไม่ได้ใช้คอมโพสิเตอร์ GPU: {reason}
+fontWeight	Thin	บางเฉียบ
+fontWeight	ExtraLight	บางพิเศษ
+fontWeight	Light	บาง
+fontWeight	Regular	ปกติ
+fontWeight	Medium	ปานกลาง
+fontWeight	SemiBold	กึ่งหนา
+fontWeight	Bold	หนา
+fontWeight	ExtraBold	หนาพิเศษ
+fontWeight	Black	ทึบหนา
+fontWeight	Italic	ตัวเอียง
+	Pattern Stamp Tool	เครื่องมือแสตมป์แพตเทิร์น
+	Pattern Stamp	แสตมป์แพตเทิร์น
+	Impressionist	อิมเพรสชันนิสต์
+	Rotate View	หมุนมุมมอง
+	Rotate View Tool	เครื่องมือหมุนมุมมอง
+	Reset View	รีเซ็ตมุมมอง
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	ลากรอบจุดศูนย์กลางเพื่อหมุนมุมมอง  ·  Shift จำกัดมุมที่ 15°
+	Dual Axis	สองแกน
+	Diagonal	แนวทแยง
+	Transform Symmetry	แปลงสมметริ
+	Point Sample	ตัวอย่างแบบจุด
+	3 by 3 Average	ค่าเฉลี่ย 3 × 3
+	5 by 5 Average	ค่าเฉลี่ย 5 × 5
+	11 by 11 Average	ค่าเฉลี่ย 11 × 11
+	31 by 31 Average	ค่าเฉลี่ย 31 × 31
+	51 by 51 Average	ค่าเฉลี่ย 51 × 51
+	101 by 101 Average	ค่าเฉลี่ย 101 × 101
+	Sample Size:	ขนาดตัวอย่าง:
+	All Layers No Adjustments	ทุกเลเยอร์โดยไม่มีการปรับแต่ง
+	Current & Below No Adjustments	เลเยอร์ปัจจุบันและด้านล่างโดยไม่มีการปรับแต่ง
+	Show Sampling Ring	แสดงวงแหวนสุ่มตัวอย่าง
+	Out of gamut for printing: click for the nearest printable colour	นอกขอบเขตสีสำหรับพิมพ์: คลิกเพื่อดูสีที่พิมพ์ได้ใกล้เคียงที่สุด
+	Not a web colour: click for the nearest web colour	ไม่ใช่สีเว็บ: คลิกเพื่อดูสีเว็บที่ใกล้เคียงที่สุด
+	Color to Alpha…	สีเป็นอัลฟา…
+	Transparency Threshold	เกณฑ์ความโปร่งใส
+	Opacity Threshold	เกณฑ์ความทึบ
+	PhotoSplice — Screen Color Picker	PhotoSplice — เครื่องมือเลือกสีจากหน้าจอ
+	Rasterize svg groups deeper than	แรสเตอร์ไลซ์กลุ่ม SVG ที่ลึกกว่า
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 ปิดใช้งานเกณฑ์นี้ กลุ่ม SVG ที่ซ้อนกันลึกกว่า 100 ระดับจะถูกแรสเตอร์ไลซ์เสมอ
+	Rule of Thirds	กฎสามส่วน
+	Triangle	สามเหลี่ยม
+	Golden Ratio	สัดส่วนทองคำ
+	Golden Spiral	เกลียวทองคำ
+	Auto Show Overlay	แสดงการซ้อนทับอัตโนมัติ
+	Always Show Overlay	แสดงการซ้อนทับเสมอ
+	Never Show Overlay	ไม่แสดงการซ้อนทับเลย
+	Cycle Overlay	วนรอบการซ้อนทับ
+	Cycle Orientation	วนรอบการวางแนว
+	Set the overlay options for the Crop tool	ตั้งค่าตัวเลือกการซ้อนทับสำหรับเครื่องมือครอบตัด
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-click ไปที่เดสก์ท็อป ซึ่งย้ายหน้าต่างด้วย Alt-drag ตั้งค่าคีย์ย้ายหน้าต่างเป็น Super หรือล็อก Alt ใน หน้าต่าง › คีย์ตัวปรับแต่ง
+	Color Picker (Layer Style Color)	เครื่องมือเลือกสี (สีสไตล์เลเยอร์)
+	Auto Hide Notifications	ซ่อนการแจ้งเตือนอัตโนมัติ
+	Notification Duration (seconds)	ระยะเวลาการแจ้งเตือน (วินาที)
+	Bundle Arrow-Key Nudges	รวมกลุ่มการขยับด้วยปุ่มลูกศร
+	Nudge Bundle Pause (ms)	ระยะหยุดชั่วคราวในการรวมกลุ่มการขยับ (มิลลิวินาที)
+	Appearance Mode	โหมดรูปลักษณ์
+	Dark Theme	ธีมมืด
+	Light Theme	ธีมสว่าง
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	โหมดรูปลักษณ์ถัดไป
+	Sync with system	ซิงค์กับระบบ
+	Active	ใช้งานอยู่
+	Color Picker (Solid Color)	เครื่องมือเลือกสี (สีทึบ)
+	Straighten the image by drawing a line on it	1รดตรงภาพโดยวาดเส้นบนภาพ
+	Set additional Crop options	ตั้งค่าตัวเลือกการครอบตัดเพิ่มเติม
+	Show Cropped Area	แสดงพื้นที่ที่ถูกครอบตัด
+	Enable Crop Shield	เปิดใช้งานโล่ครอบตัด
+	Match Canvas	ตรงกับผืนผ้าใบ
+	Auto Adjust Opacity	ปรับความทึบอัตโนมัติ
+	Crop Shield color	สีของโล่ครอบตัด
+	Color Picker (Crop Shield Color)	เครื่องมือเลือกสี (สีของโล่ครอบตัด)
+	From Center	จากตรงกลาง
+	Link radii	เชื่อมโยงรัศมี
+	Star Ratio:	สัดส่วนดาว:
+	Create Rectangle	สร้างสี่เหลี่ยมผืนผ้า
+	Create Ellipse	สร้างวงรี
+	Create Triangle	สร้างสามเหลี่ยม
+	Create Polygon	สร้างรูปหลายเหลี่ยม
+	Pressure curve	เส้นโค้งความดัน
+	Click to add a point, right-click to remove	คลิกเพื่อเพิ่มจุด คลิก右เพื่อลบ
+	Some brush presets could not be loaded	ไม่สามารถโหลดพรีเซ็ตพู่กันบางรายการได้
+	Retry saving presets	ลองบันทึกพรีเซ็ตอีกครั้ง
+	Brush preset changes are not saved: {error}	การเปลี่ยนแปลงพรีเซ็ตพู่กันไม่ถูกบันทึก: {error}
+	Keep this tab open to retain your brushes.	เปิดแท็บนี้ไว้เพื่อเก็บพู่กันของคุณ
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	พื้นที่เก็บข้อมูลของเบราว์เซอร์ไม่พร้อมใช้งาน พู่กันใช้ได้เฉพาะในเซสชันนี้ เปิดแท็บนี้ไว้เพื่อเก็บรักษาไว้
+	Saving brush presets… Keep this tab open until saving finishes.	กำลังบันทึกพรีเซ็ตพู่กัน… เปิดแท็บนี้ไว้จนกว่าการบันทึกจะเสร็จสิ้น
+	Reflect	สะท้อน
+	Glow	เรืองแสง
+	Negation	การปฏิเสธ
+	XOR	XOR
+	Color Burn (Paint.NET)	เบิร์นสี (Paint.NET)
+	Color Dodge (Paint.NET)	ดอดج์สี (Paint.NET)
+	Stroke Options	ตัวเลือกเส้นโครงร่าง
+	Solid	เส้นทึบ
+	Dashed	เส้นประ
+	Dotted	เส้นจุด
+	Alignment	การจัด렬
+	Caps	ปลายเส้น
+	Butt / Flat	ตัดตรง / แบน
+	Corners	มุม
+	Miter	ตัดเฉียง
+	Round	กลม
+	Bevel	ลบมุม
+	Miter limit	ขีดจำกัดการตัดเฉียง
+	Dashed line	เส้นประ
+	Dash	ขีดประ
+	Gap	ช่องว่าง
+	Dash / gap lengths × stroke width	ความยาวขีด / ช่องว่าง × ความกว้างเส้นโครงร่าง
+	Add pair	เพิ่มคู่
+	Remove pair	ลบคู่
+	Dash offset	ระยะชดเชยเส้นประ
+	Open paths use centered strokes	เส้นทางที่เปิดอยู่ใช้เส้นโครงร่างแบบจัดกึ่งกลาง
+	Use finite lengths and a positive pattern total	ใช้ความยาวจำกัดและผลรวมลวดลายเป็นบวก
+	No subject found — try Object Selection or the Lasso	ไม่พบวัตถุ — ลองใช้การเลือกวัตถุหรือบ่วงบาศ
+	Quick Selection found nothing there	การเลือกด่วนไม่พบสิ่งใดที่นั่น
+	Object Selection found nothing there — try a tighter rectangle	การเลือกวัตถุไม่พบสิ่งใดที่นั่น — ลองใช้สี่เหลี่ยมที่แคบลง
+	No subject found — try a rectangle around the object	ไม่พบวัตถุ — ลองวาดสี่เหลี่ยมรอบวัตถุ
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	คลิกจุดแรกหรือกด {key} เพื่อปิด · {del} ลบจุด · Esc ยกเลิก
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	คลิกแล้วลากไปตามขอบ · คลิกเพื่อตรึงจุด · {alt}-click สำหรับส่วนที่เป็นเส้นตรง · ดับเบิลคลิกเพื่อปิด
+	Follows only edges this close to the pointer ([ and ] change it)	ติดตามเฉพาะขอบที่อยู่ใกล้ตัวชี้ระยะนี้ ([ และ ] เปลี่ยนค่า)
+	Higher values follow only edges that contrast sharply with their surroundings	ค่าที่สูงขึ้นจะติดตามเฉพาะขอบที่มีความตัดกันสูงกับสภาพแวดล้อมโดยรอบ
+	How often fastening points are placed by themselves	ความถี่ในการวางจุดตรึงโดยอัตโนมัติ
+	Appearance Settings…	การตั้งค่ารูปลักษณ์…
+	Add to favorites	เพิ่มลงในรายการโปรด
+	Remove from favorites	นำออกจากรายการโปรด
+	Camera Data	ข้อมูลกล้อง
+cameraData	Make	ผู้ผลิต
+cameraData	Model	รุ่น
+cameraData	Date Taken	วันที่ถ่าย
+cameraData	Exposure	ความเร็วชัตเตอร์
+cameraData	F-Stop	ค่ารูรับแสง
+cameraData	ISO Speed	ความไวแสง ISO
+cameraData	Focal Length	ทางยาวโฟกัส
+cameraData	Focal Length (35 mm)	ทางยาวโฟกัส (35 มม.)
+cameraData	Lens	เลนส์
+	Activate Panel	เปิดใช้งานแผง
+	Change Panel Group	เปลี่ยนกลุ่มแผง
+	Change Panel Layout	เปลี่ยนเค้าโครงแผง
+	Close Panel	ปิดแผง
+	Dock Panel	เทียบท่าแผง
+	Float Panel	ลอยแผง
+	Move Panel	ย้ายแผง
+	Group with	จัดกลุ่มกับ
+	Panel menu	เมนูแผง
+	Resize panel window	ปรับขนาดหน้าต่างแผง
+	Resize panels	ปรับขนาดแผง
+	Use Classic Mode	ใช้โหมดคลาสสิก
+	Auto Center Preview	จัดกึ่งกลางตัวอย่างอัตโนมัติ
+	Next Document	เอกสารถัดไป
+	Previous Document	เอกสารก่อนหน้า
+	W x H x Resolution	กว้าง × สูง × ความละเอียด
+	Front Image	ภาพด้านหน้า
+	Frame Tool	เครื่องมือกรอบรูป
+	Create a new rectangular frame	สร้างกรอบรูปสี่เหลี่ยมผืนผ้าใหม่
+	Create a new elliptical frame	สร้างกรอบรูปวงรีใหม่
+	Include in playback	รวมในการเล่นซ้ำ
+	Perspective Crop Tool	เครื่องมือครอบตัดมุมมองเปอร์สเปกทีฟ
+	Show Grid	แสดงเส้นตาราง
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	ลากกล่องหรือคลิกสี่มุม · ลากมุมไปที่ขอบของรูปทรงที่เอียง · {commit} ยืนยัน · Esc ยกเลิก
+	Artboard Tool	เครื่องมืออาร์ตบอร์ด
+	Make Portrait	ทำให้เป็นแนวตั้ง
+	Make Landscape	ทำให้เป็นแนวนอน
+	Add New Artboard	เพิ่มอาร์ตบอร์ดใหม่
+	Freeform Pen Tool	เครื่องมือปากกาอิสระ
+	Curvature Pen Tool	เครื่องมือปากกาโค้ง
+	Curve Fit:	การปรับเส้นโค้ง:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	ลาก: วาดด้วยมือเปล่า · {alt}-click: ส่วนเส้นตรง · ปล่อยที่จุดเริ่มต้น: ปิดเส้นทาง
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	คลิก: จุดราบรื่น · ดับเบิลคลิก: มุม · ลากจุด: ย้าย · คลิกจุดแรก: ปิด · {key} เสร็จสิ้น
+	New Crop Preset…	พรีเซ็ตการครอบตัดใหม่…
+	Delete Crop Preset…	ลบพรีเซ็ตการครอบตัด…
+	Select the crop presets to delete:	เลือกพรีเซ็ตการครอบตัดที่จะลบ:
+	Select the crop presets to delete	เลือกพรีเซ็ตการครอบตัดที่จะลบ
+	Enter a name for the crop preset	ป้อนชื่อสำหรับพรีเซ็ตการครอบตัด
+	There is no crop size or ratio to save	ไม่มีขนาดหรือสัดส่วนการครอบตัดให้บันทึก
+	Scale:	มาตราส่วน:
+	Snap to Origin	ยึดติดกับจุดเริ่มต้น
+	Search settings…	ค้นหาการตั้งค่า…
+	No matching settings	ไม่พบการตั้งค่าที่ตรงกัน
+	Loading fonts…	กำลังโหลดฟอนต์…
+	Response curve	เส้นโค้งการตอบสนอง
+	Tool	เครื่องมือ
+	Simulate Pressure	จำลองความดัน
+	Stroke Path…	สร้างเส้นโครงร่างจากเส้นทาง…
+	Background Eraser	ยางลบพื้นหลัง
+	Healing Brush	พู่กันซ่อมแซม
+	Spot Healing Brush	พู่กันซ่อมแซมเฉพาะจุด
+	Smudge	นิ้วมือเกลี่ยสี
+	Sponge	ฟองน้ำ
+	Amount:	ปริมาณ:
+	Protect:	ปกป้อง:
+	Protect skin tones	ปกป้องโทนสีผิว
+	Edit points to modify the curve	แก้ไขจุดเพื่อปรับเปลี่ยนเส้นโค้ง
+	Draw to modify the curve	วาดเพื่อปรับเปลี่ยนเส้นโค้ง
+curves	Smooth	เรียบ
+	Smooth the curve values	ทำให้ค่าเส้นโค้งราบรื่นขึ้น
+	Drag to draw the curve · {key}-click draws a straight line	ลากเพื่อวาดเส้นโค้ง · {key}-click วาดเส้นตรง
+	Edit Plane	แก้ไขระนาบ
+	Create Plane	สร้างระนาบ
+	Grid Size:	ขนาดเส้นตาราง:
+	Vanishing Point: click four corners to create a plane	จุดหนีศูนย์: คลิกสี่มุมเพื่อสร้างระนาบ
+	Vanishing Point is not active	จุดหนีศูนย์ไม่アク티브
+	Apply Vanishing Point ({key})	ใช้จุดหนีศูนย์ ({key})
+	Fix the red plane first: its corners must form a convex quad	แก้ไขระนาบสีแดงก่อน: มุมของมันต้องสร้างเป็นรูปสี่เหลี่ยมขนมเปียกปูนนูน
+	Onion Skin	กระดาษไขหัวหอม
+	Marching Ants	เส้นประวิ่ง
+	On Black	บนพื้นหลังสีดำ
+	On White	บนพื้นหลังสีขาว
+	On Layers	บนเลเยอร์
+	Show Edge	แสดงขอบ
+	Show Original	แสดงต้นฉบับ
+	F cycles the views; hold X to see the image	F สลับมุมมอง กด X ค้างไว้เพื่อดูภาพ
+	Refine Edge Brush (R)	พู่กันปรับแต่งขอบ (R)
+	Expand Detection Area	ขยายพื้นที่ตรวจจับ
+	Restore Original Edge	คืนค่าขอบเดิม
+	Paint over hair or fur on the image; Alt paints the other mode	ระบายทับเส้นผมหรือขนบนภาพ Alt ระบายในโหมดตรงข้าม
+	Clear Brush Strokes	ล้างรอยพู่กัน
+	Show rulers	แสดงไม้บรรทัด
+	Presentation	การนำเสนอ
+	Click to place · Alt-click or drag off-canvas to remove	คลิกเพื่อวาง · Alt-click หรือลากออกนอกผืนผ้าใบเพื่อลบ
+	No document open	ไม่มีเอกสารเปิดอยู่
+	{n} of {max} sample points	จุดตัวอย่างที่ {n} จาก {max} จุด
+	Emulsion Down	อิมัลชันลงด้านล่าง
+	Functions	ฟังก์ชัน
+	Print Resolution:	ความละเอียดในการพิมพ์:
+	Use Previous Layer to Create Clipping Mask	ใช้เลเยอร์ก่อนหน้าเพื่อสร้างหน้ากากตัดภาพ
+	Fill with {mode}-neutral color (white)	เติมด้วยสีกลางของ {mode} (สีขาว)
+	Fill with {mode}-neutral color (black)	เติมด้วยสีกลางของ {mode} (สีดำ)
+	Fill with {mode}-neutral color (50% gray)	เติมด้วยสีกลางของ {mode} (สีเทา 50%)
+	(No neutral color exists for {mode} mode.)	(ไม่มีสีกลางสำหรับโหมด {mode})
+	Apply mask to layer before removing?	ต้องการใช้หน้ากากกับเลเยอร์ก่อนนำออกหรือไม่
+	The layer or its mask changed. Drag the mask onto the Trash again.	เลเยอร์หรือหน้ากากมีการเปลี่ยนแปลง ลากหน้ากากลงถังขยะอีกครั้ง
+	Delete the vector mask?	ต้องการลบหน้ากากเวกเตอร์หรือไม่
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	ส่งออกตัวอย่างสี {n} รายการไปยัง {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	นำเข้าพู่กัน {n} รายการจาก {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	นำเข้าตัวอย่างสี {n} รายการจาก {file}
+@plural	Played {n} step|Played {n} steps	เล่นซ้ำ {n} ขั้นตอน
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	อัปเดตวัตถุอัจฉริยะที่เชื่อมโยงซึ่งมีการเปลี่ยนแปลงบนดิสก์ {n} รายการ
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	บันทึกสำหรับเว็บ: {n} ไฟล์
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	เลเยอร์ {n} เลเยอร์ที่บันทึกโดยคอมโพสิตนี้ถูกลบแล้ว อัปเดตคอมโพสิตหรือล้างคำเตือน
+@plural	{n} plane|{n} planes	ระนาบ {n} ระนาบ
+@plural	{n} preset|{n} presets	พรีเซ็ต {n} รายการ
+@plural	{n} sample point removed|{n} sample points removed	ลบจุดตัวอย่าง {n} จุดแล้ว
+@plural	{n} slice|{n} slices	ส่วน {n} ส่วน
+@plural	{n} step|{n} steps	ขั้นตอน {n} ขั้นตอน
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (คำเตือนพรีเซ็ตพู่กันเพิ่มอีก {n} รายการ)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} พร้อมคำเตือน {n} รายการ
+	Light Blue	สีฟ้าอ่อน
+	Light Red	สีแดงอ่อน
+	Medium Blue	สีฟ้าปานกลาง
+	Light Gray	สีเทาอ่อน
+	No	ไม่ใช่
+	Yes	ใช่
+	Delete Smart Filters	ลบฟิลเตอร์อัจฉริยะ
+	Enable Smart Filters	เปิดใช้งานฟิลเตอร์อัจฉริยะ
+	New Layer…	เลเยอร์ใหม่…
+	Delete Layer…	ลบเลเยอร์…
+	Select Similar Colors	เลือกสีที่คล้ายกัน
+	New Selection	การเลือกใหม่
+	Canvas rotation	การหมุนผืนผ้าใบ
+	Extensions	ส่วนขยาย
+	Libraries	ไลบรารี
+	3D	3D
+	Toolbars	แถบเครื่องมือ
+	Wand	ไม้กายสิทธิ์
+	Healing	การซ่อมแซม
+	Pen	พู่กัน
+	Hand	มือ
+	Sampler	เครื่องมือตัวอย่างสี
+	Note tool	เครื่องมือบันทึกย่อ
+	Magnetic Lasso	บ่วงบาศแม่เหล็ก
+	Art History Brush	พู่กันประวัติศิลป์
+	Spot Healing	แก้ไขเฉพาะจุด
+	Perspective Crop	ครอบตัดตามมุมมอง
+	Dodge/Burn	หลบแสง/เผาแสง
+	Dynamics	ความ dinámica (ไดนามิก)
+	Tilt	ความเอียง
+	Defaults restored.	คืนค่าเริ่มต้นแล้ว
+	Stop	หยุด
+	Create new set	สร้างชุดใหม่
+	Technology Previews	ตัวอย่างเทคโนโลยี
+	Create new layer	สร้างเลเยอร์ใหม่
+	Group · {n} layer	กลุ่ม · เลเยอร์ {n}
+	General Blend	การผสมทั่วไป
+	Advanced Blending	การผสมขั้นสูง
+	RGB	RGB
+	Spot Channel	ช่องสปอต
+	Working Gray Plate	แม่พิมพ์สีเทาในการทำงาน
+	HSL/Grayscale	HSL/ระดับสีเทา
+	Tone Curve	เส้นโค้งโทนสี
+	Split Toning	การปรับแต่งโทนสีแยก
+	Lens Corrections	การแก้ไขเลนส์
+	Camera Calibration	การปรับเทียบกล้อง
+	Snapshots	ภาพถ่ายย่อส่วน
+	Recovery	การกู้คืน
+	Fill Light	แสงเติม
+	Convert to Grayscale	แปลงเป็นระดับสีเทา
+	Sharpness	ความคมชัด
+	Color Noise Reduction	การลดสัญญาณรบกวนสี
+	Luminance Smoothness	ความเนียนของความสว่าง
+	Lens	เลนส์
+	ISO	ISO
+	Focal Length35mm	ทางยาวโฟกัส 35 มม.
+	Aspect Ratio	สัดส่วนภาพ
+	Time	เวลา
+	Enter description…	ป้อนคำอธิบาย…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	มาตรฐานอุตสาหกรรม
+	Uncoated CMYK	CMYK แบบไม่เคลือบผิว
+	Newspaper	กระดาษหนังสือพิมพ์
+	Working Spaces	พื้นที่ทำงาน
+	Color Management Policies	นโยบายการจัดการสี
+	Detect Faces	ตรวจจับใบหน้า
+	Localize Color Clusters	จัดกลุ่มคลัสเตอร์สีเฉพาะที่
+	Duplicated selection name	ชื่อส่วนที่เลือกซ้ำ
+	Operation	การดำเนินการ
+	New channel only	ช่องใหม่เท่านั้น
+	Masked Areas	พื้นที่ที่ถูกมาสก์
+	Selected Areas	พื้นที่ที่เลือก
+	Color indicates	สีแสดงถึง
+	Create Snapshot	สร้างภาพถ่ายย่อส่วน
+	Delete Snapshot	ลบภาพถ่ายย่อส่วน
+	New Snapshot	ภาพถ่ายย่อส่วนใหม่
+	Snapshot 1	ภาพถ่ายย่อส่วน 1
+	Step Forward	ทำซ้ำขั้นตอนเดิม
+	Step Backward	ย้อนกลับหนึ่งขั้นตอน
+	Nonlinear History	ประวัติที่ไม่เป็นเชิงเส้น
+	Set New Snapshot as Default	ตั้งภาพถ่ายย่อส่วนใหม่เป็นค่าเริ่มต้น
+	Automatically Create First Snapshot	สร้างภาพถ่ายย่อส่วนแรกโดยอัตโนมัติ
+	Automatically Create New Snapshot When Saving	สร้างภาพถ่ายย่อส่วนใหม่โดยอัตโนมัติเมื่อบันทึก
+	Show New Snapshot Dialog by Default	แสดงกล่องโต้ตอบภาพถ่ายย่อส่วนใหม่เป็นค่าเริ่มต้น
+	Clear History	ล้างประวัติ
+	Panel Options…	ตัวเลือกแผง…
+	View menu	เมนูมุมมอง
+	Keep view in sync	ซิงค์มุมมองให้อยู่ในสถานะเดียวกัน
+	{zoom}%	{zoom}%
+	Mouse Controls	การควบคุมด้วยเมาส์
+	Initial Direction of Stroke	ทิศทางเริ่มต้นของการลากเส้น
+	Direction of Stroke	ทิศทางของการลากเส้น
+	Humidity	ความชื้น
+	Auto Clean Brush	ทำความสะอาดพู่กันอัตโนมัติ
+	Spacing:	ระยะห่าง:
+	New Layer from Brush	เลเยอร์ใหม่จากพู่กัน
+	New Brush	พู่กันใหม่
+	New Tool Preset	ค่าพรีเซ็ตเครื่องมือใหม่
+	Auto-Leading	การเว้นบรรทัดอัตโนมัติ
+	Scale Horizontally	ปรับขนาดแนวนอน
+	Scale Vertically	ปรับขนาดแนวตั้ง
+	Baseline Shift	เลื่อนเส้นฐาน
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac แบบคมชัด
+	Mac Crisp	Mac แบบชัดเจน
+	Mac Strong	Mac แบบเข้ม
+	Mac Smooth	Mac แบบนุ่มนวล
+	Superscript	ตัวยก
+	Subscript	ตัวห้อย
+	Ligature	 ligature (ตัวควบ)
+	Alternative	ทางเลือก
+	Ultra Light	บางพิเศษ
+	Extra Light	บางมาก
+	Semi Bold	หนาปานกลาง
+	Extra Bold	หนามาก
+	Ultra Bold	หนาสุดๆ
+	Condensed	แบบแคบ
+	First Line Indent	เยื้องบรรทัดแรก
+	Hanging Punctuation	เครื่องหมายวรรคตอนยื่นออกนอกขอบ
+	Roman Hanging Punctuation	เครื่องหมายวรรคตอนโรมันยื่นออกนอกขอบ
+	Avoid Widows/Orphans	หลีกเลี่ยงบรรทัดเดียวโดดๆ
+	Compose	การจัดเรียงข้อความ
+	Adobe Single-line Composer	เครื่องมือจัดเรียงบรรทัดเดี่ยวของ Adobe
+	Adobe Every-line Composer	เครื่องมือจัดเรียงทุกบรรทัดของ Adobe
+	Word Spacing	ระยะห่างระหว่างคำ
+	Letter Spacing	ระยะห่างระหว่างตัวอักษร
+	Glyph Scaling	การปรับขนาดรูปอักษร
+	Auto-leading %	เปอร์เซ็นต์การเว้นบรรทัดอัตโนมัติ
+	Single Word Justification	การจัดชิดเต็มแนวสำหรับคำเดี่ยว
+	Justify	จัดชิดเต็มแนว
+	Glyph	รูปอักษร (Glif)
+	Alternates for Current Selection	ตัวเลือกสำรองสำหรับส่วนที่เลือกปัจจุบัน
+	Digits	ตัวเลข
+	Path:	เส้นทาง:
+	Path to Illustrator…	เส้นทางไปยัง Illustrator…
+	Clipping Path	เส้นทางตัดภาพ
+	New Path	เส้นทางใหม่
+	Duplicate Path	ทำสำเนาเส้นทาง
+	Auto-Hide	ซ่อนอัตโนมัติ
+	X	X
+	Y	Y
+	Frame Sync	ซิงค์เฟรม
+	Quick Sync	ซิงค์ด่วน
+	Audio	เสียง
+	Frame Duration	ระยะเวลาเฟรม
+	Loop	วนซ้ำ
+	Split at Playhead	แบ่งที่หัวอ่าน
+	Flatten Frames Into Clips	รวมเฟรมเป็นคลิป
+	Flatten Frames Into Layers	รวมเฟรมเป็นเลเยอร์
+	Convert Frames > Video Layers	แปลงเฟรม > เลเยอร์วิดีโอ
+	New Video Layer	เลเยอร์วิดีโอใหม่
+	New Video Group	กลุ่มวิดีโอใหม่
+	Limit Playback	จำกัดการเล่น
+	Enable Timeline Quick Config	เปิดใช้งานการกำหนดค่าด่วนของไทม์ไลน์
+	Set Start Timecode…	ตั้งค่ารหัสเวลาเริ่มต้น…
+	Timecode	รหัสเวลา (Timecode)
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	เวลาปัจจุบัน
+	Out	ออก
+	In	เข้า
+	Duration	ระยะเวลา
+	Repeat	ทำซ้ำ
+	Play Once	เล่นครั้งเดียว
+	Info Options…	ตัวเลือกข้อมูล…
+	First Color Readout	การอ่านค่าสีแรก
+	Second Color Readout	การอ่านค่าสีที่สอง
+	Actual Color	สีจริง
+	Grayscale Slider	แถบเลื่อนระดับสีเทา
+	Web Color	สีเว็บ
+	HSB Color	สี HSB
+	Total Ink	ปริมาณหมึกรวม
+	Opacity Mask	มาสก์ความทึบ
+	Document Size	ขนาดเอกสาร
+	Timing	จังหวะเวลา
+	Status Information	ข้อมูลสถานะ
+	Saved Multichannel	บันทึกแบบหลายช่องสัญญาณแล้ว
+	Mouse Coordinates	พิกัดเมาส์
+	Ruler Units	หน่วยไม้บรรทัด
+	Hide	ซ่อน
+	Restore last viewed comp	คืนค่าองค์ประกอบภาพที่ดูล่าสุด
+	Select All Layers	เลือกเลเยอร์ทั้งหมด
+	Keep proportions	รักษาสัดส่วน
+	Interpolation	การแทรกสอดพิกเซล
+	Caption	คำอธิบายภาพ
+	Caption Credits	เครดิตคำอธิบายภาพ
+	Keywords	คำสำคัญ
+	Copyright Info URL	URL ข้อมูลลิขสิทธิ์
+	Copyright Status	สถานะลิขสิทธิ์
+	Copyrighted	มีลิขสิทธิ์
+	Public Domain	สาธารณสมบัติ
+	Unknown	ไม่ทราบ
+	Credit	เครดิต
+	Transmission Reference	ข้อมูลอ้างอิงการส่งสัญญาณ
+	Urgency	ความเร่งด่วน
+	High	สูง
+	Low	ต่ำ
+	Category	หมวดหมู่
+	Supplemental Categories	หมวดหมู่เพิ่มเติม
+	Object Name / Title	ชื่อวัตถุ / หัวข้อ
+	Date Created	วันที่สร้าง
+	City	เมือง
+	Province / State	จังหวัด / รัฐ
+	Country	ประเทศ
+	Byline	ชื่อผู้เขียน
+	Byline Title	ตำแหน่งผู้เขียน
+	Phone	โทรศัพท์
+	Email	อีเมล
+	URLs	URL
+	Last Modified	แก้ไขล่าสุด
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	รุ่นกล้อง
+	Camera Make	ผู้ผลิตกล้อง
+	EXIF Version	เวอร์ชัน EXIF
+	Exposure Program	โปรแกรมการรับแสง
+	Aperture	รูรับแสง
+	Shutter Speed	ความเร็วชัตเตอร์
+	Metering Mode	โหมดการวัดแสง
+	Light Source	แหล่งกำเนิดแสง
+	Flash	แฟลช
+	Lens Info	ข้อมูลเลนส์
+	ISO Speed	ความไวแสง ISO
+	Subject Distance	ระยะห่างถึงวัตถุ
+	DateTime Original	วันที่และเวลาดั้งเดิม
+	Create Date	วันที่สร้าง
+	Modify Date	วันที่แก้ไข
+	Raw Data	ข้อมูลดิบ
+	Import…	นำเข้า…
+	PDF Presentation…	งานนำเสนอ PDF…
+	Create Multiple Picture Packages	สร้างชุดภาพถ่ายหลายชุด
+	Picture Package…	ชุดภาพถ่าย…
+	Web Photo Gallery…	แกลเลอรีภาพถ่ายบนเว็บ…
+	Choose…	เลือก…
+	Select Folder…	เลือกโฟลเดอร์…
+	Override Action "Save" Commands	แทนที่คำสั่ง "บันทึก" ของการกระทำ
+	Compatibility	ความเข้ากันได้
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	รวมโปรไฟล์ ICC
+	Error File	ไฟล์ข้อผิดพลาด
+	Stop For Errors	หยุดเมื่อเกิดข้อผิดพลาด
+	Log Errors To File	บันทึกข้อผิดพลาดลงในไฟล์
+	Errors	ข้อผิดพลาด
+	Settings	การตั้งค่า
+	Settings:	การตั้งค่า:
+	Working Space	พื้นที่ทำงาน
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	สีเทา:
+	Spot:	สปอต:
+	Advanced Controls	การควบคุมขั้นสูง
+	Desaturate Monitor Colors By	ลดความอิ่มตัวของสีจอภาพลงเป็นจำนวน
+	Blend RGB Colors Using Gamma 1.0	ผสมสี RGB โดยใช้แกมมา 1.0
+	Profile Mismatches: Ask When Opening	โปรไฟล์ไม่ตรงกัน: ถามเมื่อเปิด
+	Ask When Pasting	ถามเมื่อวาง
+	Missing Profiles: Ask When Opening	โปรไฟล์ที่หายไป: ถามเมื่อเปิด
+	Embed profiles	ฝังโปรไฟล์
+	Ask Before Saving Saved Embedded	ถามก่อนบันทึกโปรไฟล์ฝังตัว
+	Coerce to sRGB	บังคับเป็น sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	กราฟิกและเว็บ
+	Minimalistic	แบบมินิมอล
+	Expand All Groups	ขยายทุกกลุ่ม
+	Photo (2 × 3 in)	รูปถ่าย (2 × 3 นิ้ว)
+	Photo (4 × 6 in)	รูปถ่าย (4 × 6 นิ้ว)
+	Photo (5 × 7 in)	รูปถ่าย (5 × 7 นิ้ว)
+	Photo (8 × 10 in)	รูปถ่าย (8 × 10 นิ้ว)
+	Recent Items	รายการล่าสุด
+	Delete Preset…	ลบค่าพรีเซ็ต…
+	Preset Name:	ชื่อพรีเซ็ต:
+	Width and Height	ความกว้างและความสูง
+	Color Profile	โปรไฟล์สี
+	Units	หน่วย
+	Create new count group	สร้างกลุ่มนับใหม่
+	Adjustment Layer	เลเยอร์ปรับแต่ง
+	Drag to move the layer	ลากเพื่อย้ายเลเยอร์
+	Go to Layer	ไปที่เลเยอร์
+	After (X)	หลัง (X)
+	Current	ปัจจุบัน
+	Reference point location	ตำแหน่งจุดอ้างอิง
+	Toggle reference point	สลับจุดอ้างอิง
+	Add Pins	เพิ่มพิน
+	Delete Pins	ลบพิน
+	Rotate Auto	หมุนอัตโนมัติ
+	Rotate Fixed	หมุนแบบกำหนดเอง
+	Select Plane	เลือก ะนาบ
+	Measure	วัด
+	Heal	ซ่อมแซม
+	Heal Off	ปิดการซ่อมแซม
+	Heal On	เปิดการซ่อมแซม
+	Heal Auto	ซ่อมแซมอัตโนมัติ
+	Blend	ผสม
+	Brush Size	ขนาดพู่กัน
+	Heal Color	สีซ่อมแซม
+	Result	ผลลัพธ์
+	Duplicate	ทำซ้ำ
+	Fast	เร็ว
+	Accurate	แม่นยำ
+	Add to	เพิ่มไปยัง
+	Subtract from	ลบออกจาก
+	Intersect with	ตัดกันกับ
+	Capture Comp	จับภาพองค์ประกอบ
+	No Layer Comps	ไม่มีคอมพ์เลเยอร์
+	Adobe PDF Presets…	พรีเซ็ต Adobe PDF…
+	3D…	3D…
+	Technology Previews…	ตัวอย่างเทคโนโลยี…
+	Add a mask  (from the selection; ⌥ inverts)	เพิ่มหน้ากาก (จากการเลือก; ⌥ กลับด้าน)
+	Add to selection  (⇧)	เพิ่มไปยังส่วนที่เลือก (⇧)
+	Airbrush: keeps painting while the pointer rests.	แอร์บรัช: วาดภาพต่อในขณะที่ตัวชี้หยุดนิ่ง
+	Click the first point or press ↵ to close · Esc cancels	คลิกจุดแรกหรือกด ↵ เพื่อปิด · Esc ยกเลิก
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	คลิกเพื่อเพิ่มจุด · ลากออกหรือ ⌘/Ctrl-คลิกหรือ Delete เพื่อลบ
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	คลิกเพื่อใช้, ⌥-คลิกเพื่อล้างค่าทับ, ดับเบิลคลิกสำหรับตัวเลือกสไตล์
+	Click to zoom in  ·  ⌥-click to zoom out	คลิกเพื่อซูมเข้า · ⌥-คลิกเพื่อซูมออก
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	คลิก: มุม · ลาก: เรียบ · คลิกจุดแรก: ปิด · ↩ เสร็จสิ้น · Esc ยกเลิก
+	Commit Perspective Warp (↩)	ยืนยันการดัดมุมมอง (↩)
+	Commit Puppet Warp (↩)	ยืนยันการดัดหุ่นเชิด (↩)
+	Commit any current edits (⌘↩)	ยืนยันการแก้ไขปัจจุบันทั้งหมด (⌘↩)
+	Commit current crop operation  (↵)	ยืนยันการครอบตัดปัจจุบัน (↵)
+	Commit transform (↩)	ยืนยันการแปลง (↩)
+	Commit warp (↩)	ยืนยันการบิดเบือน (↩)
+	Create a new layer  (⇧⌘N)	สร้างเลเยอร์ใหม่ (⇧⌘N)
+	Custom pattern	แพทเทิร์นกำหนดเอง
+	General Brushes	พู่กันทั่วไป
+	Grid  (⌘')	ตารางกริด (⌘')
+	Intersect with selection  (⇧⌥)	ตัดกันกับส่วนที่เลือก (⇧⌥)
+	New document…     ⌘N	เอกสารใหม่…     ⌘N
+	Open…     ⌘O	เปิด…     ⌘O
+	Rulers  (⌘R)	ไม้บรรทัด (⌘R)
+	Search commands (⌘K)	ค้นหาคำสั่ง (⌘K)
+	Show Guides  (⌘;)	แสดงเส้นไกด์ (⌘;)
+	Subtract from selection  (⌥)	ลบออกจากส่วนที่เลือก (⌥)
+	Uses the foreground and background colors.	ใช้สีพื้นหน้าและสีพื้นหลัง
+	↑↓ navigate   ↵ run   esc close	↑↓ นำทาง   ↵ เรียกใช้   esc ปิด
+	Adds grain to the soft edges of the brush tip.	เพิ่มเกรนให้กับขอบที่นุ่มของหัวพู่กัน
+	Keeps the current texture when switching presets.	รักษาเทกเจอร์ปัจจุบันเมื่อเปลี่ยนพรีเซ็ต
+	Watercolour look: lighter interior, darker rims.	ลุคสีน้ำ: ด้านในสว่างกว่า ขอบเข้มกว่า
+	Collapse group  (⌥-click: all groups)	ยุบกลุ่ม (⌥-คลิก: ทุกกลุ่ม)
+	Expand group  (⌥-click: all groups)	ขยายกลุ่ม (⌥-คลิก: ทุกกลุ่ม)
+	Hide the layer's effects  (⌥-click: all layers)	ซ่อนเอฟเฟกต์ของเลเยอร์ (⌥-คลิก: ทุกเลเยอร์)
+	Show the layer's effects  (⌥-click: all layers)	แสดงเอฟเฟกต์ของเลเยอร์ (⌥-คลิก: ทุกเลเยอร์)
+cameraRaw	Blacks	สีดำ
+cameraRaw	Masking	การทำมาสก์
+cameraRaw	Luminance	ความสว่าง
+cameraRaw	Color	สี
+cameraRaw	Vibrance	ความสดของสี
+cameraRaw	Color Grading	การเกรดสี
+cameraRaw	Global	ทั่วโลก
+cameraRaw	Hue	โทนสี
+cameraRaw	Luminance Detail	รายละเอียดความสว่าง
+cameraRaw	Color Detail	รายละเอียดสี
+cameraRaw	Roughness	ความหยาบ
+cameraRaw	Whites	สีขาว
+	Content-Aware Move Tool	เครื่องมือย้ายตามเนื้อหา
+layerLabel	No Color	ไม่มีสี
+	Preferences…	การตั้งค่า…
+	Actual Pixels	พิกเซลจริง
+	Clipping Mask	มาสก์ตัดคลิป
+	Tool Options	ตัวเลือกเครื่องมือ
+	Color Picker	เครื่องมือดูดสี
+	Color Swatches	ตัวอย่างสี
+	Linear Dodge	หลบสีเชิงเส้น
+	Preview Image	ดูตัวอย่างรูปภาพ
+	Save As	บันทึกเป็น
+	Remove All	ลบทั้งหมด
+	Unlock	ปลดล็อก
+	Enable	เปิดใช้งาน
+	Disable	ปิดใช้งาน
+	On	เปิด
+	Clear Selection	ล้างส่วนที่เลือก
+	Invert Selection	สลับส่วนที่เลือก
+	Select Inverse	เลือกส่วนกลับกัน
+	Contract	หด
+	Sample Size	ขนาดตัวอย่าง
+	Strength	ความเข้ม
+	Gamma	แกมมา
+	Input	อินพุต
+	Input Levels	ระดับอินพุต
+	Output Levels	ระดับเอาต์พุต
+	Layer Styles	สไตล์เลเยอร์
+	Blending Mode	โหมดการผสม
+	Fill Color	สีเติม
+	Stroke Color	สีเส้นขอบ
+	Stroke Width	ความหนาเส้นขอบ
+	Shadow	เงา
+	Adjustment Layers	เลเยอร์ปรับแต่ง
+	Text Layer	เลเยอร์ข้อความ
+	Documents	เอกสาร
+	File Name	ชื่อไฟล์
+	File Format	รูปแบบไฟล์
+	Compression	การบีบอัด
+	Artboards	อาร์ตบอร์ด
+	Snap to Grid	จัดแนวกับตารางกริด
+	Full Screen	เต็มหน้าจอ
+	Fullscreen	เต็มหน้าจอ
+	Workspaces	พื้นที่ทำงาน
+	Show All	แสดงทั้งหมด
+	Hidden	ซ่อนอยู่
+	Duplicate Layer	ทำซ้ำเลเยอร์
+	Ungroup	ยกเลิกกลุ่ม
+	Lock Transparent Pixels	ล็อกพิกเซลโปร่งใส
+	Lock Image Pixels	ล็อกพิกเซลรูปภาพ
+	Lock Position	ล็อกตำแหน่ง
+	Lock All	ล็อกทั้งหมด
+	Show Rulers	แสดงไม้บรรทัด
+	Guide Layout…	เค้าโครงไกด์…
+	Page Setup…	ตั้งค่าหน้ากระดาษ…
+	Reset Preferences	รีเซ็ตการตั้งค่า
+	Documentation	คู่มือการใช้งาน
+	Check for Updates	ตรวจสอบการอัปเดต
+	Loading…	กำลังโหลด…
+	Processing…	กำลังประมวลผล…
+	Saving…	กำลังบันทึก…
+	Exporting…	กำลังส่งออก…
+	Please wait…	โปรดรอ…
+	No selection	ไม่มีส่วนที่เลือก
+	No layers	ไม่มีเลเยอร์
+	No recent files	ไม่มีไฟล์ล่าสุด
+	Unsupported file format	รูปแบบไฟล์ที่ไม่รองรับ
+	Failed to open file	ไม่สามารถเปิดไฟล์ได้
+	Failed to save file	ไม่สามารถบันทึกไฟล์ได้
+	Operation canceled	ยกเลิกการทำงานแล้ว
+	Changes have not been saved.	การเปลี่ยนแปลงยังไม่ถูกบันทึก
+	Are you sure?	คุณแน่ใจหรือไม่?
+	Discard Changes	ละทิ้งการเปลี่ยนแปลง
+	Recent Files	ไฟล์ล่าสุด
+	Open File	เปิดไฟล์
+	Save File	บันทึกไฟล์
+	Save Changes	บันทึกการเปลี่ยนแปลง
+	Rendering…	กำลังเรนเดอร์…
+	Importing…	กำลังนำเข้า…
+	Ready	พร้อม
+	Failed	ไม่สำเร็จ
+	Warning	คำเตือน
+	Information	ข้อมูล
+	Retry	ลองอีกครั้ง
+	Continue	ดำเนินการต่อ
+	Skip	ข้าม
+	Resume	1185
+	Reset All	รีเซ็ตทั้งหมด
+	Defaults	ค่าเริ่มต้น
+	Apply to All	ปรับใช้กับทั้งหมด
+	Confirm	ยืนยัน
+	Finish	เสร็จสิ้น
+	Back	ย้อนกลับ
+	Next	ถัดไป
+	Previous	ก่อนหน้า
+	More	เพิ่มเติม
+	Less	น้อยลง
+	Manual	คู่มือ
+	Disabled	ปิดการใช้งาน
+	Locked	ล็อกแล้ว
+	Unlocked	ปลดล็อกแล้ว
+	Delete…	ลบ…
+	Create…	สร้าง…
+	Edit…	แก้ไข…
+	Change…	เปลี่ยน…
+	Transformation	การแปลง
+	Scaling	การปรับขนาด
+	Canvas Size	ขนาดแคนวาส
+	Percentage	เปอร์เซ็นต์
+	Degrees	องศา
+	Middle	กึ่งกลาง
+	Diameter	เส้นผ่านศูนย์กลาง
+	Intensity	ความเข้ม
+	Sensitivity	ความไว
+	Softness	ความนุ่มนวล
+	Feather Radius	รัศมีการขนนก
+	Library	คลังภาพ
+	Layer Properties	คุณสมบัติเลเยอร์
+	Groups	กลุ่ม
+	Masks	มาสก์
+	Add Mask	เพิ่มมาสก์
+	Delete Mask	ลบมาสก์
+	Invert Mask	สลับมาสก์
+	Enable Mask	เปิดใช้งานมาสก์
+	Disable Mask	ปิดใช้งานมาสก์
+	Apply Mask	ใช้มาสก์
+	Import Settings	นำเข้าการตั้งค่า
+	Export Settings	ส่งออกการตั้งค่า
+	Shortcut	ทางลัด
+	Shortcuts	ทางลัด
+	Keyboard	แป้นพิมพ์
+	Mouse	เมาส์
+	Tablet	แท็บเล็ต
+	Display	จอแสดงผล
+	Panel	แผง
+	Hide Grid	ซ่อนตารางกริด
+	Fit to Window	พอดีกับหน้าต่าง
+	Live Preview	ดูตัวอย่างสด
+	Before	ก่อน
+	After	หลัง
+	Compare	เปรียบเทียบ
+	File Size	ขนาดไฟล์
+	Filename	ชื่อไฟล์
+	Folder	โฟลเดอร์
+	Open Folder	เปิดโฟลเดอร์
+	Choose Folder	เลือกโฟลเดอร์
+	Browse	เรียกดู
+	Find	ค้นหา
+	Replace	แทนที่
+	Date	วันที่
+	Learn More	เรียนรู้เพิ่มเติม
+	Report a Bug	รายงานข้อบกพร่อง
+	Updates	อัปเดต
+	Update	อัปเดต
+	Restart Required	ต้องรีสตาร์ท
+	Restart	รีสตาร์ท
+	Quit	ออก
+	Quit PhotoSplice	ออกจาก PhotoSplice
+	Close Window	ปิดหน้าต่าง
+	New Window	หน้าต่างใหม่
+	Open Image	เปิดรูปภาพ
+	Save Image	บันทึกรูปภาพ
+	Export Image	ส่งออกรูปภาพ
+	Import Image	นำเข้ารูปภาพ
+	Export As	ส่งออกเป็น
+	Export to	ส่งออกไปยัง
+	Export Options	ตัวเลือกการส่งออก
+	Import Options	ตัวเลือกการนำเข้า
+	No Selection	ไม่มีส่วนที่เลือก
+	No Document	ไม่มีเอกสาร
+	No Image	ไม่มีรูปภาพ
+	No Layers	ไม่มีเลเยอร์
+	No Results	ไม่พบผลลัพธ์
+	No Results Found	ไม่พบผลลัพธ์
+	Nothing to Undo	ไม่มีอะไรให้เลิกทำ
+	Nothing to Redo	ไม่มีอะไรให้ทำซ้ำ
+	Changes Saved	บันทึกการเปลี่ยนแปลงแล้ว
+	Unsaved Changes	การเปลี่ยนแปลงที่ยังไม่ได้บันทึก
+	Save before closing?	บันทึกก่อนปิดหรือไม่
+	Are you sure you want to quit?	คุณแน่ใจหรือไม่ว่าต้องการออก
+	The file could not be opened.	ไม่สามารถเปิดไฟล์ได้
+	The file could not be saved.	ไม่สามารถบันทึกไฟล์ได้
+	Unsupported format	รูปแบบไม่รองรับ
+	Out of memory	หน่วยความจำไม่เพียงพอ
+	Permission denied	ปฏิเสธสิทธิ์
+	File not found	ไม่พบไฟล์
+	Operation failed	การดำเนินการล้มเหลว
+	Operation completed	การดำเนินการเสร็จสมบูรณ์
+	Operation cancelled	ยกเลิกการดำเนินการแล้ว
+	Sharpen Amount	ระดับความคมชัด
+	Sharpen Radius	รัศมีคมชัด
+	Sharpen Detail	รายละเอียดความคมชัด
+	Sharpen Masking	การมาสก์ความคมชัด
+	Noise Luminance	ความสว่างนอยส์
+	Noise Luminance Detail	รายละเอียดความสว่างนอยส์
+	Noise Color	สีนอยส์
+	Noise Color Detail	รายละเอียดสีนอยส์
+	Grain Amount	ระดับเกรดฟิล์ม
+	Grain Size	ขนาดเกรดฟิล์ม
+	Grain Roughness	ความหยาบเกรดฟิล์ม
+	Vignette Roundness	ความมนขอบมืด
+	Vignette Feather	ความฟุ้งขอบมืด
+	Vignette Highlights	ไฮไลต์ขอบมืด
+	Vignette Style	สไตล์ขอบมืด
+	Planes	ระนาบ
+	Plane	ระนาบ
+	Shadow Amount	ระดับเงา
+	Shadow Tone	โทนเงา
+	Shadow Radius	รัศมีเงา
+	Highlight Amount	ระดับไฮไลต์
+	Highlight Tone	โทนไฮไลต์
+	Highlight Radius	รัศมีไฮไลต์
+	Midtone	โทนกลาง
+	Black Clip	ตัดส่วนมืด
+	White Clip	ตัดส่วนสว่าง
+	Fuzziness	ความฟุ้งกระจาย
+	Source Layer	เลเยอร์ต้นทาง
+	Neutralize	ทำให้เป็นกลาง
+	Use Selection In Source	ใช้ส่วนที่เลือกในต้นทาง
+	Use Selection In Target	ใช้ส่วนที่เลือกในปลายทาง
+	Flame Type	ประเภทเปลวไฟ
+	Randomize Length	สุ่มความยาว
+	Interval	ช่วงเวลา
+	Adjust Interval For Loops	ปรับช่วงเวลาสำหรับลูป
+	Use Custom Color	ใช้สีที่กำหนดเอง
+	Flame Lines	เส้นเปลวไฟ
+	Flame Bottom Alignment	การจัดแนวฐานเปลวไฟ
+	Flame Style	สไตล์เปลวไฟ
+	Flame Shape	รูปร่างเปลวไฟ
+	Randomize Shapes	สุ่มรูปร่าง
+	Frame	กรอบ
+	Arrangement	การจัดวาง
+	Thickness	ความหนา
+	Vine Color	สีเถาวัลย์
+	Flower Color	สีดอกไม้
+	Leaf Color	สีใบไม้
+	Base Tree Type	ประเภทต้นไม้ฐาน
+	Light Direction	ทิศทางแสง
+	Leaves Amount	ปริมาณใบไม้
+	Leaves Size	ขนาดใบไม้
+	Branches Height	ความสูงกิ่งก้าน
+	Branches Thickness	ความหนากิ่งก้าน
+	Default Leaves	ใบไม้เริ่มต้น
+	Leaves Color	สีใบไม้
+	Custom Branch Color	สีกิ่งก้านกำหนดเอง
+	Branches Color	สีกิ่งก้าน
+	Flat Shading	การแรเงาแบบแบน
+	Date and Time	วันที่และเวลา
+	Scale Units	หน่วยสเกล
+	Scale Factor	ตัวคูณสเกล
+	Area	พื้นที่
+	Perimeter	เส้นรอบรูป
+	Circularity	ความกลม
+	Gray Value (Minimum)	ค่าสีเทา (ต่ำสุด)
+	Gray Value (Maximum)	ค่าสีเทา (สูงสุด)
+	Gray Value (Mean)	ค่าสีเทา (ค่าเฉลี่ย)
+	Gray Value (Median)	ค่าสีเทา (มัธยฐาน)
+	Integrated Density	ความหนาแน่นรวม
+	Length	ความยาว
+	In Black	สีดำขาเข้า
+	In White	สีขาวขาเข้า
+	Out Black	สีดำขาออก
+	Out White	สีขาวขาออก
+	Tint Color	สีแต่งแต้ม
+	Stops	จุดสีไล่ระดับ
+	Center X	จุดศูนย์กลาง X
+	Center Y	จุดศูนย์กลาง Y
+	Cell Size	ขนาดเซลล์
+	Generators	ตัวสร้าง
+	Wavelength Min	ความยาวคลื่นต่ำสุด
+	Wavelength Max	ความยาวคลื่นสูงสุด
+	Amplitude Min	แอมพลิจูดต่ำสุด
+	Amplitude Max	แอมพลิจูดสูงสุด
+	Undefined Areas	พื้นที่ที่ไม่ได้กำหนด
+	Preserve	คงไว้
+	Max Radius	รัศมีสูงสุด
+	Depth Mode	โหมดความลึก
+	Solid Front Faces	พื้นผิวด้านหน้าทึบ
+	Mask Incomplete Blocks	มาสก์บล็อกที่ไม่สมบูรณ์
+	Stylization	การสร้างรูปแบบศิลปะ
+	Cleanliness	ความสะอาด
+	Bristle Detail	รายละเอียดขนแปรง
+	Lighting	การจัดแสง
+	Shine	ความเงางาม
+	Max Offset	ออฟเซ็ตสูงสุด
+	Map Document	เอกสารแผนที่
+	Map Path	เส้นทางไฟล์แผนที่
+	Map Layer	เลเยอร์แผนที่
+	Ridges	สันเขา
+	Light Type	ประเภทแสง
+	Light X	แสง X
+	Light Y	แสง Y
+	Light Z	แสง Z
+	Target X	เป้าหมาย X
+	Target Y	เป้าหมาย Y
+	Hotspot	จุดฮอตสปอต
+	Elevation	ความสูงเงย
+	Ambient	แสงรอบทิศทาง
+	Warmth	ความอุ่นของสี
+	Gloss	ความมันเงา
+	Metallic	ความเป็นโลหะ
+	Ambience	บรรยากาศแสง
+	White Is High	สีขาวนูนสูง
+	Reduce Color Noise	ลดนอยส์สี
+	Sharpen Details	เพิ่มความคมชัดรายละเอียด
+	Remove Jpeg Artifact	ลบสิ่งแปลกปลอม JPEG
+	Focal Distance	ระยะโฟกัส
+	Focus	โฟกัส
+	Transition	การเปลี่ยนผ่าน
+	Radius X	รัศมี X
+	Radius Y	รัศมี Y
+	Pins	พิน
+	Blur Angle	มุมเบลอ
+	Speed	ความเร็ว
+	Taper	เรียวปลาย
+	Start X	จุดเริ่มต้น X
+	Start Y	จุดเริ่มต้น Y
+	End X	จุดสิ้นสุด X
+	End Y	จุดสิ้นสุด Y
+	Kernel	เคอร์เนล
+	Input Mode	โหมดอินพุต
+	Row Order	ลำดับแถว
+	Eliminate	กำจัด
+	Create By	สร้างโดย
+	List	รายการ
+	Pencil Width	ความกว้างดินสอ
+	Stroke Pressure	แรงกดเส้นวาด
+	Paper Brightness	ความสว่างกระดาษ
+	Number Of Levels	จำนวนระดับ
+	Edge Simplicity	ความเรียบง่ายของขอบ
+	Edge Fidelity	ความแม่นยำของขอบ
+	Brush Detail	รายละเอียดพู่กัน
+	Highlight Area	พื้นที่ไฮไลต์
+	Glow Size	ขนาดเรืองแสง
+	Glow Brightness	ความสว่างเรืองแสง
+	Brush Type	ประเภทพู่กัน
+	Stroke Size	ขนาดเส้นวาด
+	Stroke Detail	รายละเอียดเส้นวาด
+	Highlight Strength	ความเข้มไฮไลต์
+	Smoothness	ความเรียบเนียน
+	Edge Thickness	ความหนาขอบ
+	Edge Intensity	ความเข้มขอบ
+	Posterization	การทำโพสเทอร์ไรઝ
+	Stroke Length	ความยาวเส้นวาด
+	Relief	การนูนต่ำ
+	Definition	ความคมชัดนิยาม
+	Texture Coverage	การครอบคลุมพื้นผิว
+	Shadow Intensity	ความเข้มเงา
+	Edge Width	ความกว้างขอบ
+	Edge Brightness	ความสว่างขอบ
+	Direction Balance	สมดุลทิศทาง
+	Black Intensity	ความเข้มสีดำ
+	White Intensity	ความเข้มสีขาว
+	Dark Intensity	ความเข้มส่วนมืด
+	Custom Pixel Aspect Ratio	สัดส่วนพิกเซลกำหนดเอง
+	32-bit Preview Options	ตัวเลือกตัวอย่าง 32 บิต
+	New Guide	ไกด์ใหม่
+	Join the ArtCraft Discord	เข้าร่วม Discord ของ ArtCraft
+	Report an Issue	รายงานปัญหา
+	Load Files into Stack	โหลดไฟล์ลงในสแตก
+	Statistics	สถิติ
+	Duplicate Layers	ทำซ้ำเลเยอร์
+	Edit Toolbar	แก้ไขแถบเครื่องมือ
+	Import Brushes	นำเข้าพู่กัน
+	Load 3D LUT	โหลด 3D LUT
+	New document	เอกสารใหม่
+	Press keys	กดปุ่ม
+	Rename Group	เปลี่ยนชื่อกลุ่ม
+	Rename Tool Preset	เปลี่ยนชื่อพรีเซ็ตเครื่องมือ
+	Search commands, tools and panels	ค้นหาคำสั่ง เครื่องมือ และแผงควบคุม
+	Slice Options	ตัวเลือกส่วนแบ่งภาพ
+	Rename Brush	เปลี่ยนชื่อพู่กัน
+	Opening	กำลังเปิด
+	Reading	กำลังอ่าน
+	Working	กำลังทำงาน
+	Accented Edges	ขอบเน้นย้ำ
+	Angled Strokes	ลายเส้นเอียง
+	Anisotropic	แอนไอโซโทรปิก
+	Around Center	รอบจุดศูนย์กลาง
+	Artistic	แนวศิลปะ
+	Bamboo	ไผ่
+	Bas Relief	ภาพนูนต่ำ
+	Berries	ผลเบอร์รี่
+	Blast	ระเบิด
+	Bleach Bypass	บลีชไบพาส
+	Blocks	บล็อก
+	Brick	อิฐ
+	Brush Strokes	ลายเส้นพู่กัน
+	Burlap	ผ้ากระสอบ
+	Candle Light	แสงเทียน
+	Circle	วงกลม
+	Clumped	เกาะกลุ่ม
+	Coarse Dots	จุดหยาบ
+	Colored Pencil	ดินสอสี
+	Contrasty	เน้นความต่างสี
+	Cool	โทนเย็น
+	Craquelure	รอยแตกลายงา
+	Cross	กากบาท
+	Cross Process	ครอสโปรเซส
+	Crosshatch	ลายเส้นไขว้
+	Cutout	ตัดออก
+	Daisies	ดอกเดซี่
+	Dark Rough	หยาบเข้ม
+	Dark Strokes	เส้นเข้ม
+	Darken Only	มืดลงเท่านั้น
+	Day For Night	กลางวันเป็นกลางคืน
+	Deep Blue	สีน้ำเงินเข้ม
+	Deep Emerald	สีมรกตเข้ม
+	Deep Red	สีแดงเข้ม
+	Deep Yellow	สีเหลืองเข้ม
+	Dot	จุด
+	Double Line	เส้นคู่
+	Draft	ฉบับร่าง
+	Dry Brush	พู่กันแห้ง
+	Duplication	การทำซ้ำ
+	Edge Extension	การขยายขอบ
+	Edge Only	เฉพาะขอบ
+	Enlarged	ขยายใหญ่
+	Even Fields	ช่องคู่
+	Faded Film	ฟิล์มซีด
+	Film Grain	เกรนฟิล์ม
+	Fine	ละเอียด
+	Fine Dots	จุดละเอียด
+	Flat	แบน
+	Fresco	เฟรสโก
+	From Left	จากซ้าย
+	From Right	จากขวา
+	Frosted	ฝ้า
+	Generic	ทั่วไป
+	Glass	กระจก
+	Glowing Edges	ขอบเรืองแสง
+	Grainy Dots	จุดมีเกรน
+	Hearts	รูปหัวใจ
+	Heptagon	รูปเจ็ดเหลี่ยม
+	Hexagon	รูปหกเหลี่ยม
+	Horizontal Only	แนวนอนเท่านั้น
+	Infinite	ไม่จำกัด
+	Ink Outlines	เส้นโครงหมึก
+	Ivy	ไม้เลื้อย
+	Left Diagonal	แนวทแยงซ้าย
+	Level Based	อิงตามระดับ
+	Light Rough	หยาบอ่อน
+	Lighten Only	สว่างขึ้นเท่านั้น
+	Long Lines	เส้นยาว
+	Long Strokes	เส้นยาว
+	Lower	ด้านล่าง
+	Medium Dots	จุดขนาดกลาง
+	Medium Lines	เส้นขนาดกลาง
+	Medium Strokes	เส้นขนาดกลาง
+	Mono Contrast	คอนทราสต์โมโนโครม
+	Mosaic Tiles	กระเบื้องโมเสก
+	Multiple Flames Along Path	เปลวไฟหลายดวงตามแนวทาง
+	Multiple Flames One Direction	เปลวไฟหลายดวงไปในทิศทางเดียว
+	Multiple Flames Path Directions	เปลวไฟหลายดวงตามทิศทางแนวทาง
+	Multiple Flames Various Length	เปลวไฟหลายดวงความยาวต่างกัน
+	Octagon	รูปแปดเหลี่ยม
+	Odd Fields	ช่องคี่
+	One Flame Along Path	เปลวไฟหนึ่งดวงตามแนวทาง
+	Out From Center	ออกจากศูนย์กลาง
+	Oval	วงรี
+	Overlay Edge	ซ้อนทับขอบ
+	Palette Knife	เกรียงทาสี
+	Parallel	ขนาน
+	Patchwork	แพทช์เวิร์ก
+	Pentagon	รูปห้าเหลี่ยม
+	Point	จุด
+	Pointed	มีปลายแหลม
+	Pond Ripples	ระลอกคลื่นน้ำ
+	Pyramids	พีระมิด
+	Random	สุ่ม
+	Right Diagonal	แนวทแยงขวา
+	Rope	เชือก
+	Roses	กุหลาบ
+	Sandstone	หินทราย
+	Scallops	ลายเปลือกหอย
+	Sepia	ซีเปีย
+	Short Lines	เส้นสั้น
+	Short Strokes	เส้นสั้น
+	Simple	เรียบง่าย
+	Light Intensity	ความเข้มแสง
+	Spray Radius	รัศมีการสเปรย์
+	Stroke Direction	ทิศทางเส้น
+	Graininess	ความมีเกรน
+	Glow Amount	ปริมาณความเรืองแสง
+	Clear Amount	ปริมาณความใส
+	Distortion	ความผิดเพี้ยน
+	Ripple Size	ขนาดคลื่น
+	Ripple Magnitude	ความรุนแรงคลื่น
+	Charcoal Area	พื้นที่ถ่านชาร์โคล
+	Chalk Area	พื้นที่ช็อก
+	Charcoal Thickness	ความหนาถ่านชาร์โคล
+	Light Dark Balance	สมดุลสว่าง-มืด
+	Foreground Level	ระดับพื้นหน้า
+	Background Level	ระดับพื้นหลัง
+	Pattern Type	ประเภทแพตเทิร์น
+	Image Balance	สมดุลภาพ
+	Darkness	ความมืด
+	Fiber Length	ความยาวเส้นใย
+	Crack Spacing	ระยะห่างรอยแตกร้าว
+	Crack Depth	ความลึกรอยแตกร้าว
+	Crack Brightness	ความสว่างรอยแตกร้าว
+	Grain Type	ประเภทเกรน
+	Tile Size	ขนาดกระเบื้อง
+	Grout Width	ความกว้างยาแนว
+	Lighten Grout	ยาแนวสว่าง
+	Square Size	ขนาดสี่เหลี่ยม
+	Border Thickness	ความหนาขอบ
+	Correct Distortion	แก้ไขความผิดเพี้ยน
+	Correct Vignette	แก้ไขขอบมืด
+	Correct C A	แก้ไขความคลาดเคลื่อนสี
+	Auto Scale	ปรับขนาดอัตโนมัติ
+	Red Cyan	แดง/ฟ้า
+	Blue Yellow	น้ำเงิน/เหลือง
+	Vignette Amount	ปริมาณขอบมืด
+	Vignette Midpoint	จุดกึ่งกลางขอบมืด
+	Constraints	ข้อจำกัด
+	Curve Highlights	ไฮไลต์เส้นโค้ง
+	Curve Lights	แสงเส้นโค้ง
+	Curve Darks	ส่วนมืดเส้นโค้ง
+	Curve Shadows	เงาเส้นโค้ง
+	Curve Splits	การแยกเส้นโค้ง
+	Point Curve	เส้นโค้งจุด
+	Point Curve Red	เส้นโค้งจุด (สีแดง)
+	Point Curve Green	เส้นโค้งจุด (สีเขียว)
+	Point Curve Blue	เส้นโค้งจุด (สีน้ำเงิน)
+	Hsl Hue	โทนสี HSL
+	Hsl Sat	ความอิ่มตัว HSL
+	Hsl Lum	ความสว่าง HSL
+	Grade Shadows	เกรดเงา
+	Grade Midtones	เกรดโทนกลาง
+	Grade Highlights	เกรดไฮไลต์
+	Grade Global	เกรดทั่วภาพ
+	Grade Blending	การผสมเกรดสี
+	Grade Balance	สมดุลเกรดสี
+	Sine	ไซน์
+	Sketch	ร่างภาพ
+	Snowflakes	เกล็ดหิมะ
+	Sparkle	ประกายระยิบระยับ
+	Spatter	กระเซ็น
+	Speckle	จุดกระ
+	Spin	หมุน
+	Sprinkles	ละออง
+	Squareness	ความเหลี่ยม
+	Stagger	เหลื่อมกัน
+	Stained Glass	กระจกสี
+	Star	ดาว
+	Stars	ดวงดาว
+	Stippled	จุดประ
+	Stretch	ยืด
+	Teal Orange	ฟ้าอมเขียวและส้ม
+	Tiny Lens	เลนส์จิ๋ว
+	To Center	ไปที่ศูนย์กลาง
+	Unaltered	ไม่เปลี่ยนแปลง
+	Underpainting	การวาดภาพพื้นหลัง
+	Underwater	ใต้น้ำ
+	Upper	ด้านบน
+	Vertical Only	แนวตั้งเท่านั้น
+	Vine With Flowers	เถาวัลย์มีดอกไม้
+	Vine With Leaves	เถาวัลย์มีใบไม้
+	Violent	รุนแรง
+	Warm	อบอุ่น
+	Watercolor	สีน้ำ
+	Waves	คลื่น
+	Wide Blurry	เบลอกว้าง
+	Wide Sharp	คมชัดกว้าง
+	Wrap	วนรอบ
+	Zigzag	ซิกแซก
+	Wetness	ความเปียก
+	AI Integrations	การบูรณาการ AI
+	Add Noise	เพิ่มสัญญาณรบกวน
+	Apply Data Set	ใช้ชุดข้อมูล
+	Apply Image	ใช้ภาพ
+	Arbitrary	กำหนดเอง
+	Artboard from Group	อาร์ตบอร์ดจากกลุ่ม
+	Artboard from Layers	อาร์ตบอร์ดจากเลเยอร์
+	Artboards to Files	อาร์ตบอร์ดเป็นไฟล์
+	Artboards to PDF	อาร์ตบอร์ดเป็น PDF
+	Assign Profile	กำหนดโปรไฟล์
+	At	ที่
+	Auto-Align Layers	จัดเรียงเลเยอร์อัตโนมัติ
+	Auto-Blend Layers	ผสมเลเยอร์อัตโนมัติ
+	Batch	แบบชุด
+	Border	เส้นขอบ
+	Box Blur	เบลอแบบกล่อง
+	Calculations	การคำนวณ
+	Camera Raw	Camera Raw
+	Camera Raw Filter	ฟิลเตอร์ Camera Raw
+	Channel1	ช่อง 1
+	Channel2	ช่อง 2
+	Channel3	ช่อง 3
+	Channel4	ช่อง 4
+	Clone	โคลน
+	Color Decontaminate	กำจัดสีปนเปื้อน
+	Color Halftone	ฮาล์ฟโทนสี
+	Color Lookup Tables	ตารางค้นหาสี
+	Color Settings	การตั้งค่าสี
+	Color Table	ตารางสี
+	Conditional Mode Change	เปลี่ยนโหมดตามเงื่อนไข
+	Content-Aware Fill	เติมเต็มตามเนื้อหา
+	Convert to Linked	แปลงเป็นแบบเชื่อมโยง
+	Convert to Profile	แปลงเป็นโปรไฟล์
+	Crystallize	ทำให้เป็นผลึก
+	Data	ข้อมูล
+	Data Sets as Files	ชุดข้อมูลเป็นไฟล์
+	De-Interlace	ยกเลิกการสลับบรรทัด
+	Define Brush Preset	กำหนดค่าพู่กันล่วงหน้า
+	Define Custom Shape	กำหนดรูปร่างเอง
+	Define Pattern	กำหนดแพตเทิร์น
+	Defringe	ลบขอบสี
+	Diffuse	กระจายแสง
+	Diffuse Glow	แสงเรืองกระจาย
+	Displace	การแทนที่
+	Do you want to save you made to “{name}” before quitting?	คุณต้องการบันทึกการเปลี่ยนแปลงใน “{name}” ก่อนออกหรือไม่?
+	Dust & Scratches	ฝุ่นและรอยขีดข่วน
+	Export Contents	ส่งออกเนื้อหา
+	Export Preferences	ส่งออกการตั้งค่า
+	Export/Import Presets	ส่งออก/นำเข้าค่าที่ตั้งไว้ล่วงหน้า
+	Extrude	ทำนูน 3 มิติ
+	Fibers	เส้นใย
+	Field Blur	เบลอแบบฟิลด์
+	File Info	ข้อมูลไฟล์
+	Filter Gallery	คลังฟิลเตอร์
+	Find and Replace Text	ค้นหาและแทนที่ข้อความ
+	Fit Image	ปรับพอดีภาพ
+	Flame	เปลวไฟ
+	Focus Area	พื้นที่โฟกัส
+	Gaussian Blur	เบลอแบบเกาส์
+	Global Light	แสงส่วนรวม
+	Group from Layers	จัดกลุ่มจากเลเยอร์
+	HDR Toning	ปรับโทน HDR
+	High Pass	ไฮพาส
+	Highlight	ไฮไลต์
+	Image Processor	ตัวประมวลผลภาพ
+	Install Plug-in	ติดตั้งปลั๊กอิน
+	Interpret Footage	ตีความฟุตเทจ
+	Iris Blur	เบลอแบบไอริส
+	Jag	หยัก
+	Label	ป้ายกำกับ
+	Layer Comps to Files	คอมโพสิชันเลเยอร์เป็นไฟล์
+	Layer Content Options	ตัวเลือกเนื้อหาเลเยอร์
+	Layer From Background	เลเยอร์จากพื้นหลัง
+	Layer from Background	เลเยอร์จากพื้นหลัง
+	Layers to Files	เลเยอร์เป็นไฟล์
+	Legacy	ดั้งเดิม
+	Lens Blur	เบลอเลนส์
+	Lens Correction	แก้ไขเลนส์
+	Lens Flare	แสงแฟลร์ของเลนส์
+	Lighting Effects	เอฟเฟกต์แสง
+	Liquify	ลิควิดาย
+	Lock Layers	ล็อกเลเยอร์
+	Lum	ความสว่าง
+	Match Color	จับคู่สี
+	Merge to HDR Pro	รวมเป็น HDR Pro
+	Mezzotint	เมซโซทินต์
+	Mosaic	โมเสก
+	Motion Blur	เบลอการเคลื่อนไหว
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	ยังไม่รองรับการลากและวางไฟล์แบบเนทีฟบน Wayland ใช้ ไฟล์ › เปิด หรือรัน PhotoSplice บน XWayland ด้วย `WAYLAND_DISPLAY= photosplice`
+	Neon Glow	เรืองแสงนีออน
+	New Guide Layout	เค้าโครงเส้นไกด์ใหม่
+	New Video Layer from File	เลเยอร์วิดีโอใหม่จากไฟล์
+	Ocean Ripple	ระลอกคลื่นมหาสมุทร
+	Oil Paint	ภาพสีน้ำมัน
+	Open As	เปิดเป็น
+	Package	แพ็กเกจ
+	Paint Daubs	รอยพู่กัน
+	Path Blur	เบลอตามเส้นทาง
+	Paths to Illustrator	เส้นทางไป Illustrator
+	Photomerge	โฟโตเมิร์จ
+	Picture Frame	กรอบรูป
+	Pinch	หยิก
+	Place Embedded	วางแบบฝัง
+	Place Linked	วางแบบเชื่อมโยง
+	Place Scale Marker	วางเครื่องหมายมาตราส่วน
+	Plastic Wrap	พลาสติกห่อ
+	Pointillize	ทำเป็นจุดภาพ
+	Polar Coordinates	พิกัดขั้วโลก
+	Polar To Rectangular	จากขั้วโลกเป็นสี่เหลี่ยมผืนผ้า
+	Poster Edges	ขอบโปสเตอร์
+	Preset Manager	ตัวจัดการพรีเซ็ต
+	Profile	โปรไฟล์
+	Radial Blur	เบลอรัศมี
+	Raw Defaults	ค่าเริ่มต้น Raw
+	Rectangular To Polar	จากสี่เหลี่ยมผืนผ้าเป็นขั้วโลก
+	Reduce Noise	ลดสัญญาณรบกวน
+	Relink to File	เชื่อมโยงไปยังไฟล์ใหม่
+	Render Video	เรนเดอร์วิดีโอ
+	Replace Color	แทนที่สี
+	Replace Contents	แทนที่เนื้อหา
+	Replace Footage	แทนที่ฟุตเทจ
+	Resolve Missing Fonts	แก้ปัญหาฟอนต์ที่ขาดหาย
+	Ripple	ระลอกคลื่น
+	Rough Pastels	พาสเทลหยาบ
+	Sat	ความอิ่มตัว
+	Save a Copy	บันทึกสำเนา
+	Save for Web (Legacy)	บันทึกสำหรับเว็บ (เดิม)
+	Scale Effects	ปรับขนาดเอฟเฟกต์
+	Script Events Manager	ตัวจัดการเหตุการณ์สคริปต์
+	Search menus	ค้นหาเมนู
+	Seed	เมล็ดพันธุ์
+	Select and Mask	เลือกและมาสก์
+	Set Measurement Scale	ตั้งค่ามาตราส่วนการวัด
+	Shadows/Highlights	เงา/ไฮไลต์
+	Shape Blur	เบลอรูปทรง
+	Shear	เอียง
+	Smart Blur	เบลออัจฉริยะ
+	Smart Sharpen	คมชัดอัจฉริยะ
+	Smudge Stick	แท่งรอยป้าย
+	Solid Color	สีทึบ
+	Spherize	ทำเป็นทรงกลม
+	Spin Blur	เบลอหมุน
+	Spot	จุด
+	Sprayed Strokes	รอยสเปรย์
+	Strokes	รอยพู่กัน
+	Sumi-e	ซูมิเอะ
+	Surface Blur	เบลอพื้นผิว
+	Texturizer	ทำพื้นผิว
+	Tiles	กระเบื้อง
+	Tilt-Shift	ทิลต์ชิฟต์
+	Trace Contour	ติดตาม轮廓
+	Trap	แทรป
+	Tree	ต้นไม้
+	Trim	ตัดขอบ
+	Turbulent	ปั่นป่วน
+	Twirl	หมุนวน
+	Unsharp Mask	อันชาร์ปมาสก์
+	Use File › Open to open an image.	ใช้ ไฟล์ › เปิด เพื่อเปิดรูปภาพ
+	Vanishing Point	จุดลับตา
+	Variable Data Sets	ชุดข้อมูลตัวแปร
+	Video Frames to Layers	เฟรมวิดีโอเป็นเลเยอร์
+	WIA Support	รองรับ WIA
+	Warp Text	ดัดข้อความ
+	Wind	ลม
+	ZigZag	ซิกแซก
+	Vertical Type Tool	เครื่องมือพิมพ์แนวตั้ง
+	About {app}	เกี่ยวกับ {app}
+	Hide {app}	ซ่อน {app}
+	Quit {app}	ออกจาก {app}
+	Services	บริการ
+	Hide Others	ซ่อนรายการอื่น
+	Lut	LUT
+	Cooling L B B	ฟิลเตอร์เย็น (LBB)
+	Cooling80	ฟิลเตอร์เย็น (80)
+	Cooling82	ฟิลเตอร์เย็น (82)
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	เลนส์ไพรม์ภาพยนตร์
+	Prime105	ไพรม์ 105 มม.
+	Prime35	ไพรม์ 35 มม.
+	Rgb	RGB
+	Warming L B A	ฟิลเตอร์อุ่น (LBA)
+	Warming81	ฟิลเตอร์อุ่น (81)
+	Warming85	ฟิลเตอร์อุ่น (85)
+	Good	ดี
+	Best	ดีที่สุด
+	Adjustment Properties	คุณสมบัติการปรับแต่ง
+	Default Foreground and Background Colors	สีพื้นหน้าและสีพื้นหลังเริ่มต้น
+	Move Layer	ย้ายเลเยอร์
+	Rectangular Selection	การเลือกรูปสี่เหลี่ยมผืนผ้า
+	Reorder Layer	จัดเรียงเลเยอร์ใหม่
+	Select Layer	เลือกเลเยอร์
+	Set Colors	กำหนดสี
+	Switch Foreground and Background Colors	สลับสีพื้นหน้าและสีพื้นหลัง
+	Target	เป้าหมาย
+	Make Work Path…	สร้างเส้นทางทำงาน…
+	Create Vector Mask	สร้างมาสก์เวกเตอร์
+	Make Selection…	สร้างการเลือก…
+	Fill Path…	เติมเส้นทาง…
+	Clipping Path…	เส้นทางตัด…
+	Free Transform Path	แปลงเส้นทางอย่างอิสระ
+	Unite Shapes at Overlap	รวมรูปทรงที่ทับซ้อนกัน
+	Subtract Shapes at Overlap	ลบรูปทรงที่ทับซ้อนกัน
+	Copy Fill	คัดลอกการเติม
+	Copy Complete Stroke	คัดลอกเส้นขอบทั้งหมด
+	Paste Fill	วางการเติม
+	Paste Complete Stroke	วางเส้นขอบทั้งหมด
+	Dark Gray	สีเทาเข้ม
+	Medium Gray	สีเทากลาง
+	Select Custom Color…	เลือกสีที่กำหนดเอง…
+	Color Picker (Custom Canvas Color)	เครื่องมือเลือกสี (สีแคนวาสกำหนดเอง)
+	Duplicate Channel	ทำซ้ำช่อง
+	Delete Channel	ลบช่อง
+	Rename Channel…	เปลี่ยนชื่อช่อง…
+	Merge Spot Channel	รวมช่องสปอต
+	Convert to Alpha Channel	แปลงเป็นช่องอัลฟา
+	Exit Quick Mask	ออกจากการซ่อนด่วน
+	New Channel…	ช่องใหม่…
+	New Spot Channel…	ช่องสปอตใหม่…
+	Split Channels	แยกช่อง
+	Merge Channels…	รวมช่อง…
+	Color Indicates Masked Areas	สีระบุพื้นที่ที่ถูกมาสก์
+	Color Indicates Selected Areas	สีระบุพื้นที่ที่เลือก
+	✓ Color Indicates Masked Areas	✓ สีระบุพื้นที่ที่ถูกมาสก์
+	✓ Color Indicates Selected Areas	✓ สีระบุพื้นที่ที่เลือก
+	Up	ขึ้น
+	To	ถึง
+	Shallow	ตื้น
+	Deep	ลึก
+	Blend Interior Effects as Group	ผสานเอฟเฟกต์ภายในเป็นกลุ่ม
+	Blend Clipped Layers as Group	ผสานเลเยอร์ที่ถูกตัดเป็นกลุ่ม
+	Transparency Shapes Layer	ความโปร่งใสสร้างรูปร่างเลเยอร์
+	Layer Mask Hides Effects	มาสก์เลเยอร์ซ่อนเอฟเฟกต์
+	Vector Mask Hides Effects	มาสก์เวกเตอร์ซ่อนเอฟเฟกต์
+	General Blending	การผสมทั่วไป
+	This Layer:	เลเยอร์นี้:
+	Underlying Layer:	เลเยอร์เบื้องล่าง:
+	Nothing to paste: the clipboard holds no image	ไม่มีอะไรให้วาง คลิปบอร์ดไม่มีรูปภาพ
+	Preferences saved	บันทึกการตั้งค่าแล้ว
+	Invalid panel layout; restored the default dock	เค้าโครงแผงไม่ถูกต้อง คืนค่าด็อกเริ่มต้นแล้ว
+	Preferences were reset: {error}	การตั้งค่าถูกรีเซ็ต: {error}
+	Recovered {name}	กู้คืน {name} แล้ว
+	Couldn't save preferences: {error}. Retrying…	ไม่สามารถบันทึกการตั้งค่า: {error} กำลังลองใหม่…
+	Autosave failed: {error}	การบันทึกอัตโนมัติล้มเหลว: {error}
+	Exported presets to {path}	ส่งออกพรีเซ็ตไปยัง {path} แล้ว
+	Ran script {name}	รันสคริปต์ {name} แล้ว
+	Sent to the printer ({spooler})	ส่งไปยังเครื่องพิมพ์แล้ว ({spooler})
+	Printed to {path}	พิมพ์ไปยัง {path} แล้ว
+	Exported {path} ({size})	ส่งออก {path} แล้ว ({size})
+	Exported {path}	ส่งออก {path} แล้ว
+	Added swatch {name}	เพิ่มตัวอย่างสี {name} แล้ว
+	Step {step} ({id}) failed: {error}	ขั้นตอน {step} ({id}) ล้มเหลว: {error}
+	Could not rename the action: {error}	ไม่สามารถเปลี่ยนชื่อการกระทำ: {error}
+	Action playback failed: {error}	การเล่นการกระทำล้มเหลว: {error}
+	Clone source set at {x}, {y}	ตั้งค่าแหล่งที่มาโคลนที่ {x}, {y}
+	Color management: {error}	การจัดการสี: {error}
+	Opened {url}	เปิด {url} แล้ว
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	ไม่มีรูปทรงกำหนดเอง \\"{name}\\": เลือกรูปทรงในแถบตัวเลือกหรือหน้าต่าง › รูปทรง
+	Saved a copy as {path}	บันทึกสำเนาเป็น {path} แล้ว
+	Exported contents to {path}	ส่งออกเนื้อหาไปยัง {path} แล้ว
+	{label} is not available: {reason}	{label} ไม่พร้อมใช้งาน: {reason}
+	Saved {path}; image assets: {n} in {dir}	บันทึก {path} แล้ว; ทรัพยากรภาพ: {n} ใน {dir}
+	{message} (notes: {n}; {warning})	{message} (บันทึก: {n}; {warning})
+	Preferences can't be saved	ไม่สามารถบันทึกการตั้งค่าได้
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice จะพยายามใหม่; จนกว่าการบันทึกจะสำเร็จ การเปลี่ยนแปลงการตั้งค่าจะสูญหายเมื่อปิดโปรแกรม
+	GPU retry scheduled	กำหนดการลอง GPU ใหม่แล้ว
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	บันทึกงานของคุณและรีสตาร์ท PhotoSplice เพื่อลองเร่งความเร็วด้วย GPU อีกครั้ง การเรนเดอร์ด้วย CPU จะยังคงทำงานอยู่สำหรับเซสชันนี้
+	GPU device was lost; using the CPU renderer.	สูญเสียอุปกรณ์ GPU; กำลังใช้ตัวเรนเดอร์ CPU
+	GPU error; using the CPU renderer.	ข้อผิดพลาด GPU; กำลังใช้ตัวเรนเดอร์ CPU
+	Couldn't open {name}: {error}	ไม่สามารถเปิด {name}: {error}
+	Toggle the Brush Settings panel	สลับการแสดงแผงการตั้งค่าพู่กัน
+	New Brush Preset	พรีเซ็ตพู่กันใหม่
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	ยกเลิกการเชื่อมโยง
+	Link	เชื่อมโยง
+	layer mask	มาสก์เลเยอร์
+	vector mask	มาสก์เวกเตอร์
+	Commit transform	ยืนยันการแปลง
+	Cancel transform	ยกเลิกการแปลง
+	Scroll menu up	เลื่อนเมนูขึ้น
+	Scroll menu down	เลื่อนเมนูลง
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	ต้อง rasterize เลเยอร์ข้อความนี้ก่อนดำเนินการต่อ ข้อความจะไม่สามารถแก้ไขได้อีกต่อไป ต้องการ rasterize ข้อความหรือไม่
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	ต้อง rasterize เลเยอร์รูปร่างนี้ก่อนดำเนินการต่อ จะไม่สามารถแก้ไขเป็นรูปร่างได้อีกต่อไป ต้องการ rasterize รูปร่างหรือไม่
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	ต้อง rasterize Smart Object นี้ก่อนดำเนินการต่อ เนื้อหาจะไม่สามารถแก้ไขได้อีกต่อไป ต้องการ rasterize Smart Object หรือไม่
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	ต้อง rasterize เลเยอร์เติมนี้ก่อนดำเนินการต่อ เนื้อหาการเติมจะไม่สามารถแก้ไขได้อีกต่อไป ต้องการ rasterize เลเยอร์หรือไม่
+	This layer must be rasterized before proceeding.	ต้อง rasterize เลเยอร์นี้ก่อนดำเนินการต่อ
+	Color Picker (Background Color)	เครื่องมือเลือกสี (สีพื้นหลัง)
+	Color Picker (Foreground Color)	เครื่องมือเลือกสี (สีพื้นหน้า)
+	Adwaita (Light)	Adwaita (สว่าง)
+	Adwaita (Dark)	Adwaita (มืด)
+	Breeze Light	Breeze สว่าง
+	Breeze Dark	Breeze มืด
+	Solarized Dark	Solarized มืด
+	Open Recent is unavailable on the web	การเปิดรายการล่าสุดไม่สามารถใช้งานได้บนเว็บ
+	Graphics adapter: {adapter}	อะแดปเตอร์กราฟิก: {adapter}
+	Backend: {backend} ({type})	แบ็กเอนด์: {backend} ({type})
+	Driver: {driver}	ไดรเวอร์: {driver}
+	GPU backend preference: {backend}	การตั้งค่าแบ็กเอนด์ GPU: {backend}
+	Selected at launch: {backend}	เลือกเมื่อเริ่มต้น: {backend}
+	Image compositor: {processor}	ตัวคอมโพสิตภาพ: {processor}
+	Fallback: {reason}	สำรอง: {reason}
+	This session: {reason}	เซสชันนี้: {reason}
+	Window renderer: {renderer}	ตัวเรนเดอร์หน้าต่าง: {renderer}
+	Software adapter	อะแดปเตอร์ซอฟต์แวร์
+	Graphics adapter	อะแดปเตอร์กราฟิก
+	unknown	ไม่ทราบ
+	unknown type	ประเภทที่ไม่รู้จัก
+	auto	อัตโนมัติ
+	Platform: {os} {arch}	แพลตฟอร์ม: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	คงการอ่านก่อนหน้าไว้; การอ่านซ้ำครั้งล่าสุดล้มเหลว: {reason}
+	Monitor profile: {profile}	โปรไฟล์จอภาพ: {profile}
+	Display profiles: {reason}	โปรไฟล์การแสดงผล: {reason}
+	Monitor profile in use on {display}: {profile}	โปรไฟล์จอภาพที่ใช้งานอยู่บน {display}: {profile}
+	Monitor profile in use: {profile}	โปรไฟล์จอภาพที่ใช้งานอยู่: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	แคนวาสแสดงเป็น sRGB เลือกโปรไฟล์จอภาพใน แก้ไข › การตั้งค่าสี
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	แคนวาสบน {display} แสดงเป็น sRGB เลือกโปรไฟล์จอภาพใน แก้ไข › การตั้งค่าสี
+	Display profile not used	ไม่ได้ใช้โปรไฟล์การแสดงผล
+	Monitor profile on {display} (main window): {profile}	โปรไฟล์จอภาพบน {display} (หน้าต่างหลัก): {profile}
+	Monitor profile on {display}: {profile}	โปรไฟล์จอภาพบน {display}: {profile}
+	manual	ด้วยตนเอง
+	fallback	สำรอง
+	Importing {what} from {file}…	กำลังนำเข้า {what} จาก {file}…
+	brushes	พู่กัน
+	gradients	การไล่ระดับสี
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	นำเข้าพู่กัน {n} อันจาก {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	นำเข้าการไล่ระดับสี {n} รายการจาก {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	นำเข้าแพตเทิร์น {n} แบบจาก {file}
+	Data Set: {name}  ({index}/{total})	ชุดข้อมูล: {name} ({index}/{total})
+	(none)	(ไม่มี)
+navigator	Zoom	ซูม
+	Apply {option}: {state}	ใช้ {option}: {state}
+	on	เปิด
+	off	ปิด
+	This adjustment ({key}) is kept as imported and can't be edited yet.	การปรับแต่งนี้ ({key}) ถูกเก็บรักษาตามที่นำเข้าและยังไม่สามารถแก้ไขได้
+	Join the ArtCraft Discord ({url})	เข้าร่วม Discord ของ ArtCraft ({url})
+	{index} of {total}	{index} จาก {total}
+	{shortcut} assigned.	กำหนด {shortcut} แล้ว
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} กำลังถูกใช้งานโดย {commands} และจะถูกลบออกเมื่อคุณคลิก ตกลง
+	Object Finder	เครื่องมือค้นหาวัตถุ
+	No object found there — drag a rectangle around it	ไม่พบวัตถุที่นั่น — ลากสี่เหลี่ยมรอบวัตถุ
+	Remove after each stroke	ลบออกหลังแต่ละช่วงชัก
+	Apply the removal ({key})	ใช้การลบ ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	ช่วงชักที่ต้องลบ: {n} (กด Enter เพื่อใช้, กด Esc เพื่อยกเลิก)
+	Show home recent files	แสดงไฟล์ล่าสุดในหน้าแรก
+	Clear Brush Controls	ล้างค่าการควบคุมพู่กัน
+	Reset All Locked Settings	รีเซ็ตการตั้งค่าที่ล็อกไว้ทั้งหมด
+	Copy Texture to Other Tools	คัดลอกเท็กซ์เจอร์ไปยังเครื่องมืออื่น
+	Load Actions…	โหลดแอ็กชัน…
+	Save Actions…	บันทึกแอ็กชัน…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	โหลดแอ็กชัน {n} รายการจาก {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} ขั้นตอนยังไม่มีคำสั่งที่เทียบเท่าใน PhotoSplice
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	บันทึกแอ็กชัน {n} รายการไปยัง {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	ละเว้น {n} ขั้นตอนที่ไม่มีคำสั่งเทียบเท่าใน Photoshop
+	File Naming	การตั้งชื่อไฟล์
+	Starting serial	หมายเลขเริ่มต้น
+	Insert Stop…	แทรกการหยุดพัก…
+	Save Set…	บันทึกชุด…
+	Message:	ข้อความ:
+	Allow Continue	อนุญาตให้ดำเนินการต่อ
+	Show dialog during playback	แสดงกล่องโต้ตอบระหว่างการเล่นซ้ำ
+	Select an action first	โปรดเลือกแอ็กชันก่อน
+	Action playback stopped	หยุดการเล่นซ้ำแอ็กชันแล้ว
+	Step {step} is waiting for its dialog	ขั้นตอน {step} กำลังรอโต้ตอบ
+@plural	{n} action|{n} actions	แอ็กชัน {n} รายการ
+	Background (Default)	พื้นหลัง (ค่าเริ่มต้น)
+	Include All Subfolders	รวมโฟลเดอร์ย่อยทั้งหมด
+	Auto Add/Delete	เพิ่ม/ลบอัตโนมัติ
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	อย่าทำเครื่องหมายที่ กลับด้านภาพ ใน ตั้งค่าการพิมพ์… ด้วย: การพลิกทั้งสองจะหักล้างกัน
+	Print Settings…	ตั้งค่าการพิมพ์…
+	Remember to turn off the printer's own colour management in Print Settings…	อย่าลืมปิดการจัดการสีของเครื่องพิมพ์เองใน ตั้งค่าการพิมพ์…
+	Sent to {printer}	ส่งไปยัง {printer} แล้ว
+	set in Print Settings…	ตั้งค่าใน ตั้งค่าการพิมพ์…
+	ICO is limited to 256 × 256 pixels	ICO จำกัดขนาดไว้ที่ 256 × 256 พิกเซล
+	Use the embedded profile ({profile})	ใช้โปรไฟล์ที่ฝังอยู่ ({profile})
+	Convert to the working space ({profile})	แปลงเป็นพื้นที่ทำงาน ({profile})
+	Remember this choice for future images	จำตัวเลือกนี้ไว้สำหรับภาพในอนาคต
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	เปิดการเตือนซ้ำด้วย ถามเมื่อไม่ตรงกัน ใน แก้ไข › ตั้งค่าสี
+	Button Mode	โหมดปุ่ม
+	Button Mode On	เปิดโหมดปุ่ม
+	Darken Interface	ทำให้ส่วนติดต่อมืดลง
+	Lighten Interface	ทำให้ส่วนติดต่อสว่างขึ้น
+	Technique	เทคนิค
+	Chisel Hard	สลักคม
+	Chisel Soft	สลักนุ่ม
+	Open color-less EXR as ACEScg	เปิด EXR ไร้สีเป็น ACEScg
+	Adobe-rgb-compat	Adobe RGB (เข้ากันได้)
+	Arc Lower	ส่วนโค้งด้านล่าง
+	Arc Upper	ส่วนโค้งด้านบน
+	Arrows	ลูกศร
+	Ask On Mismatch	ถามเมื่อไม่ตรงกัน
+	Ask On Missing	ถามเมื่อไม่มี
+	Ask On Paste	ถามเมื่อวาง
+	Based On	อิงตาม
+	Basic Latin	ละตินพื้นฐาน
+	Bend	ความโค้ง
+	Blend Text Gamma	แกมมาการผสมข้อความ
+	Bloat	พองออก
+	Bpc	ชดเชยจุดดำ
+	Coated-cmyk	CMYK ชนิดเคลือบผิว
+	Convert	แปลง
+	Currency	สกุลเงิน
+	Cyrillic	ซีริลลิก
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	ลากกรอบครอบตัด · ลากด้านในเพื่อย้าย · ขอบปรับขนาด (อัตราส่วน {ratio}, ศูนย์กลาง {centre}) · กด Space ค้างไว้เพื่อย้ายขณะวาด · {commit} ยืนยัน · กด Esc เพื่อยกเลิก
+	Drag: draw freehand · Release on the start point: close	ลาก: วาดแบบอิสระ · ปล่อยที่จุดเริ่มต้น: ปิด
+	Forward Warp	บิดเบือนไปข้างหน้า
+	Freeze Lasso	บล็อกด้วยบ่วงบาศ
+	Freeze Mask	ล็อกมาสก์
+	Gray-gamma-2.2	เทาแกมมา 2.2
+	Greek	กรีก
+	Horizontal Distortion	การบิดเบือนแนวนอน
+	Intent	ความตั้งใจ
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	การจัดระยะตัวอักษร: เมตริก, ออปติคัล หรือค่าใน 1/1000 em (Alt+←/→ ที่ตำแหน่งเคอร์เซอร์)
+	Latin 1	ละติน 1
+	Latin Extended-A	ละตินส่วนขยาย A
+	Latin Extended-B	ละตินส่วนขยาย B
+	Linear-srgb	sRGB เชิงเส้น
+	Mask Channel	ช่องมาสก์
+	Mask None	ไม่มีมาสก์
+	Math Symbols	สัญลักษณ์ทางคณิตศาสตร์
+	Monitor Profile	โปรไฟล์จอภาพ
+	Numbers	ตัวเลข
+	Pick Color From Image	หยิบสีจากภาพ
+	Policy Cmyk	นโยบาย CMYK
+	Policy Gray	นโยบายสีเทา
+	Policy Rgb	นโยบาย RGB
+	Prophoto-compat	ProPhoto RGB (เข้ากันได้)
+	Pucker	จีบ
+	Push Left	ดันไปทางซ้าย
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	สร้างใหม่ทั้งหมด
+	Save Path	บันทึกเส้นทาง
+	Sgray	sGray
+	Source Channel	ช่องต้นทาง
+	Source Invert	กลับด้านต้นทาง
+	Source1 Channel	ช่องต้นทาง 1
+	Source1 Invert	กลับด้านต้นทาง 1
+	Source2 Channel	ช่องต้นทาง 2
+	Source2 Invert	กลับด้านต้นทาง 2
+	Temporary	ชั่วคราว
+	Thaw Mask	ปลดล็อกมาสก์
+	Twirl Clockwise	หมุนวนตามเข็มนาฬิกา
+	Twirl Counterclockwise	หมุนวนทวนเข็มนาฬิกา
+	Vertical Distortion	การบิดเบือนแนวตั้ง
+	Working Cmyk	CMYK ของงาน
+	Working Gray	สีเทาของงาน
+	Working Rgb	RGB ของงาน
+	blue	สีน้ำเงิน
+	gray	สีเทา
+	green	สีเขียว
+	none	ไม่มี
+	orange	สีส้ม
+	red	สีแดง
+	violet	สีม่วง
+	yellow	สีเหลือง
+	Export As: {name}	ส่งออกเป็น: {name}
+	Color Sampler Tool	เครื่องมือตัวอย่างสี
+	Proof Setup…	ตั้งค่าการพิสูจน์อักษร…
+	Toggle Layer Mask Overlay	สลับการแสดงโอเวอร์เลย์มาสก์เลเยอร์
+	Increase Type Size	เพิ่มขนาดตัวอักษร
+	Decrease Type Size	ลดขนาดตัวอักษร
+	Increase Type Size by 10	เพิ่มขนาดตัวอักษร 10 หน่วย
+	Decrease Type Size by 10	ลดขนาดตัวอักษร 10 หน่วย
+	Target Composite Channel	ช่องคอมโพสิตเป้าหมาย
+	Target Channel 3	ช่องเป้าหมาย 3
+	Target Channel 4	ช่องเป้าหมาย 4
+	Target Channel 5	ช่องเป้าหมาย 5
+	Target Channel 6	ช่องเป้าหมาย 6
+	Target Channel 7	ช่องเป้าหมาย 7
+	Target Channel 8	ช่องเป้าหมาย 8
+	Target Channel 9	ช่องเป้าหมาย 9
+	Fill with Foreground Color	เติมด้วยสีพื้นหน้า
+	Fill with Background Color	เติมด้วยสีพื้นหลัง
+	Fill with Foreground Color, Preserve Transparency	เติมด้วยสีพื้นหน้า คงความโปร่งใส
+	Fill with Background Color, Preserve Transparency	เติมด้วยสีพื้นหลัง คงความโปร่งใส
+	Decrease Brush Size	ลดขนาดพู่กัน
+	Increase Brush Size	เพิ่มขนาดพู่กัน
+	Decrease Brush Hardness	ลดความแข็งของพู่กัน
+	Increase Brush Hardness	เพิ่มความแข็งของพู่กัน
+	Space	เว้นวรรค
+	Hand Tool (hold)	เครื่องมือมือ (กดค้าง)
+	Zoom In (hold, drag to scrub)	ซูมเข้า (กดค้าง ลากเพื่อปรับต่อเนื่อง)
+	Zoom Out (hold)	ซูมออก (กดค้าง)
+	Erase with Brush or Pencil (hold)	ลบด้วยพู่กันหรือดินสอ (กดค้าง)
+	Author Title	ตำแหน่งผู้เขียน
+	Copyright Url	URL ลิขสิทธิ์
+	Title	ชื่อเรื่อง
+	Working-cmyk	CMYK ของงาน
+	Simulate Paper	จำลองกระดาษ
+	Warming Filter (85)	ฟิลเตอร์โทนอุ่น (85)
+	Cw	ตามเข็มนาฬิกา
+	Ccw	ทวนเข็มนาฬิกา
+	Nearest	ใกล้ที่สุด
+	R G B	RGB
+	W:	ก:
+	A:	ส:
+	Pattern Fill…	เติมแพตเทิร์น…
+	Any	ใดๆ
+	Cmyk	CMYK
+	Dont Enlarge	ไม่ต้องขยาย
+	Change Find	เปลี่ยนแล้วค้นหา
+	Case Sensitive	ตัวพิมพ์ใหญ่-เล็กตรงกัน
+	Whole Word	ทั้งคำ
+	Forward	ไปข้างหน้า
+	Checkerboard	ตารางหมากรุก
+	The document does not have an embedded colour profile. Working space: {working}.	เอกสารไม่มีโปรไฟล์สีที่ฝังอยู่ พื้นที่ทำงาน: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	เอกสารมีโปรไฟล์สีที่ฝังอยู่ซึ่งไม่ตรงกับพื้นที่ทำงาน\\nฝังอยู่: {embedded}\\nพื้นที่ทำงาน: {working}
+cameraRaw	Balance	สมดุล
+cameraRaw	Clarity	ความชัดเจน
+cameraRaw	Color Mixer	มิกเซอร์สี
+cameraRaw	Contrast	ความต่างระดับสี
+cameraRaw	Curve	เส้นโค้ง
+cameraRaw	Dehaze	ลดหมอกควัน
+cameraRaw	Detail	รายละเอียด
+cameraRaw	Effects	เอฟเฟกต์
+cameraRaw	Exposure	การรับแสง
+cameraRaw	Feather	ความฟุ้ง
+cameraRaw	Highlights	ไฮไลต์
+cameraRaw	Midpoint	จุดกึ่งกลาง
+cameraRaw	Midtones	โทนสีกลาง
+cameraRaw	Radius	รัศมี
+cameraRaw	Roundness	ความมน
+cameraRaw	Saturation	ความอิ่มตัวสี
+cameraRaw	Shadows	เงา
+cameraRaw	Size	ขนาด
+cameraRaw	Texture	เท็กซ์เจอร์
+colorRange	Invert	กลับด้าน
+document	Orientation	การวางแนว
+layerLabel	Magenta	สีม่วงแดง
+layerLabel	Red	สีแดง
+layers	Fill	เติม
+layers	Fill:	เติม:
+shape	Appearance	ลักษณะปรากฏ
+	Edit Selected Guides	แก้ไขเส้นไกด์ที่เลือก
+	Clear Selected Guides	ล้างเส้นไกด์ที่เลือก
+	Delete this set	ลบชุดนี้
+	New Set…	ชุดใหม่…
+	PhotoSplice Defaults	ค่าเริ่มต้น PhotoSplice
+	Save a list of these shortcuts as a web page	บันทึกรายการทางลัดเหล่านี้เป็นหน้าเว็บ
+	Save the changes to this set	บันทึกการเปลี่ยนแปลงลงในชุดนี้
+	Save these shortcuts as a .kys file	บันทึกทางลัดเหล่านี้เป็นไฟล์ .kys
+	Save these shortcuts as a new set	บันทึกทางลัดเหล่านี้เป็นชุดใหม่
+	Set deleted.	ลบชุดแล้ว
+	Set saved.	บันทึกชุดแล้ว
+	Set:	ชุด:
+	Summarize…	สรุป…
+	There are too many sets: delete one first.	มีชุดมากเกินไป: โปรดลบออกหนึ่งชุดก่อน
+	set name	ชื่อชุด
+	{set} (modified)	{set} (แก้ไขแล้ว)
+	Accept and Go to Conflict	ยอมรับและไปที่ข้อขัดแย้ง
+	Changes undone.	เลิกทำความเปลี่ยนแปลงแล้ว
+	Choose a new shortcut for this command, or leave it without one.	เลือกทางลัดใหม่สำหรับคำสั่งนี้ หรือปล่อยว่างไว้
+	Put this command's shortcuts back as they were	คืนค่าทางลัดของคำสั่งนี้กลับเป็นแบบเดิม
+	Take the shortcut from the other command and select it	นำทางลัดมาจากคำสั่งอื่นและเลือกคำสั่งนั้น
+	Undo Changes	เลิกทำความเปลี่ยนแปลง
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} ถูกสงวนไว้โดยระบบและไม่สามารถกำหนดได้
+	Low-Latency Drawing (vsync off, applies at next launch)	การวาดภาพความหน่วงต่ำ (ปิด vsync มีผลในการเปิดครั้งถัดไป)
+	Free Transform is still being applied; try again when it has finished.	การแปลงเสรีภาพยังคงดำเนินการอยู่ ลองอีกครั้งเมื่อเสร็จสิ้น
+	The transform couldn't be applied.	ไม่สามารถใช้การแปลงนี้ได้
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	เลเยอร์ต้องการหน่วยความจำ GPU {needed}; งบประมาณเหลือ {budget}
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	ตั้งค่าหน่วยความจำ GPU ใน การตั้งค่า › ประสิทธิภาพ ตามที่การ์ดจอของคุณรองรับ สูงสุด 3/8 ของหน่วยความจำทั้งหมด ค่าอัตโนมัติจะอิงตามการใช้งานหน่วยความจำ ภายใน 1/4 ของหน่วยความจำคอมพิวเตอร์และ 3/8 ของการ์ดจอ และจะไม่นับเอกสารเทียบกับการ์ดจอที่ทราบขนาดหน่วยความจำ แถบสถานะจะแสดง หน่วยความจำ GPU เต็ม จนกว่าจะพอดี
+	GPU Memory Full	หน่วยความจำ GPU เต็ม
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	เลเยอร์ต้องการหน่วยความจำ GPU {needed} และอาจรองรับ {budget} ดังนั้นการแก้ไขที่วาดเอกสารใหม่ทั้งหมดจะทำบน CPU คลิกเพื่อตั้งค่าหน่วยความจำ GPU
+	GPU memory budget: {budget}	งบประมาณหน่วยความจำ GPU: {budget}
+	This document's layers: {needed} of {budget} for layers	เลเยอร์ของเอกสารนี้: {needed} จาก {budget} สำหรับเลเยอร์
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	เลเยอร์ของเอกสารนี้ต้องการ {needed} แต่รองรับได้ {budget}: การวาดหน้าเอกสารใหม่ทั้งหมดใช้ CPU
+	GPU Memory (MB, 0 = Automatic)	หน่วยความจำ GPU (MB, 0 = อัตโนมัติ)
+	2-Up	2 มุมมอง
+	4-Up	4 มุมมอง
+	Add another	เพิ่มรายการอื่น
+	Alt-drag a point to split it.	Alt + ลากจุดเพื่อแยกจุดออก
+	Art Box	กรอบงานศิลป์
+	Auto Correction	การแก้ไขอัตโนมัติ
+	Auto Scale Image	ปรับขนาดภาพอัตโนมัติ
+	Bicubic Downsampling To	การลดความละเอียดแบบ Bicubic เป็น
+	Bit Depth:	ความลึกบิต:
+	Black Color	สีดำ
+	Bleed Box	กรอบตัดตก
+	Blue Primary	แม่สีน้ำเงิน
+	Bounding Box	กรอบขอบเขต
+	Calibration	การปรับเทียบสี
+	Changes Allowed:	การเปลี่ยนแปลงที่อนุญาต:
+	Chromatic Aberration	ความคลาดเคลื่อนสี (Chromatic Aberration)
+	Click a point to delete it	คลิกที่จุดเพื่อลบออก
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	คลิกจุด: มุม · ลากจากจุด: เรียบ · ลากที่จุดจับ: ย้ายตำแหน่งอิสระ
+	Click a segment to add a point · Drag to move it	คลิกที่ส่วนเส้นเพื่อเพิ่มจุด · ลากเพื่อย้ายตำแหน่ง
+	Click to add a point, drag it off the graph or right-click to remove it	คลิกเพื่อเพิ่มจุด, ลากออกจากกราฟ หรือคลิกขวาเพื่อลบออก
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	คลิก: มุม · ลาก: เรียบ ({alt}: จุดหักมุม) · คลิกจุดแรก: ปิดเส้น · {key} เสร็จสิ้น
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	คลิก: จุดเรียบ · กด {alt} ค้างไว้แล้วคลิก: จุดหักมุม · ลากจุดเพื่อย้ายตำแหน่ง · คลิกจุดแรก: ปิดเส้น · {key} เสร็จสิ้น
+	Color Handling:	การจัดการสี:
+	Colors:	สี:
+	Compatibility:	ความเข้ากันได้:
+	Compression:	การบีบอัด:
+	Computing…	กำลังคำนวณ…
+	Copies:	สำเนา:
+	Create PDF Layers from Top-Level Layers	สร้างเลเยอร์ PDF จากเลเยอร์ระดับบนสุด
+	Crop Box	กรอบครอบตัด
+	Crop To:	ครอบตัดเป็น:
+	Dither:	เดทเทอร์ (Dither):
+	Do Not Downsample	ไม่ลดความละเอียด
+	Document Open Password:	รหัสผ่านเปิดเอกสาร:
+	Downsampling:	การลดความละเอียด:
+	Drag in the image with the Sampling Area tool to set the area.	ลากบนภาพด้วยเครื่องมือพื้นที่ตัวอย่างเพื่อกำหนดพื้นที่
+	Drag to draw a path · {key} finish	ลากเพื่อวาดเส้นทาง · {key} เสร็จสิ้น
+	Each page opens as one pixel layer, as in Photoshop.	แต่ละหน้าจะเปิดเป็นเลเยอร์พิกเซลหนึ่งเลเยอร์ เช่นเดียวกับใน Photoshop
+	Editable Layers	เลเยอร์ที่แก้ไขได้
+	Enable copying of text, images and other content	อนุญาตให้คัดลอกข้อความ รูปภาพ และเนื้อหาอื่นๆ
+	Enable plaintext metadata	เปิดใช้งานเมทาดาต้าแบบข้อความธรรมดา
+	Enable text access of screen reader devices for the visually impaired	เปิดใช้งานการเข้าถึงข้อความสำหรับอุปกรณ์โปรแกรมอ่านหน้าจอสำหรับผู้มีความบกพร่องทางสายตา
+	Enter a Document Open Password, or untick Require a password to open the document.	ป้อนรหัสผ่านเปิดเอกสาร หรือยกเลิกการเลือก "ต้องใช้รหัสผ่านเพื่อเปิดเอกสาร"
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	ป้อนรหัสผ่านสิทธิ์ หรือยกเลิกการเลือก "ใช้รหัสผ่านเพื่อจำกัดการพิมพ์ การแก้ไข และงานอื่นๆ"
+	Export As: {n} layers	ส่งออกเป็น: {n} เลเยอร์
+	Exported {n} files	ส่งออก {n} ไฟล์แล้ว
+	Fix Blue/Yellow Fringe	แก้ไขขอบสีฟ้า/เหลือง
+	Fix Green/Magenta Fringe	แก้ไขขอบสีเขียว/ม่วงแดง
+	Fix Red/Cyan Fringe	แก้ไขขอบสีแดง/ฟ้า
+	Geometric Distortion	ความผิดเพี้ยนทางเรขาคณิต
+	Geometry	เรขาคณิต
+	Green Primary	แม่สีเขียว
+	H:	H:
+	Horizontal Perspective	มุมมองแนวนอน
+	Image Quality:	คุณภาพภาพ:
+	Images	รูปภาพ
+	Import PDF	นำเข้า PDF
+	Import Styles… (.asl)	นำเข้าสไตล์… (.asl)
+	Indicates	ระบุ
+	Lens Model	รุ่นเลนส์
+	Lens profiles aren't available	ไม่มีโปรไฟล์เลนส์ให้บริการ
+	Matte:	แบบมัตต์ (Matte):
+	Media Box	กรอบสื่อ (Media Box)
+	Metadata:	เมทาดาต้า:
+	No lens profile selected	ไม่ได้เลือกโปรไฟล์เลนส์
+	No styles (Window › Styles)	ไม่มีสไตล์ (หน้าต่าง › สไตล์)
+	Notices	ประกาศทางกฎหมาย
+	Open As:	เปิดเป็น:
+	Optics	ออปติก
+	Output To	ส่งออกไปยัง
+	PDF/X files can't have passwords.	ไฟล์ PDF/X ไม่สามารถตั้งรหัสผ่านได้
+	Page Options	ตัวเลือกหน้ากระดาษ
+	Pages	หน้า
+	Paper:	กระดาษ:
+	Password	รหัสผ่าน
+	Percent:	เปอร์เซ็นต์:
+	Permissions Password:	รหัสผ่านสิทธิ์:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop และ PhotoSplice จะเปิด PDF พร้อมเลเยอร์เดิม แอปพลิเคชันอื่นจะแสดงเป็นหน้ากระดาษ
+	Position:	ตำแหน่ง:
+	Preserve Photoshop Editing Capabilities	คงความสามารถในการแก้ไขแบบ Photoshop
+	Print Size:	ขนาดพิมพ์:
+	Printer Profile:	โปรไฟล์เครื่องพิมพ์:
+	Printer:	เครื่องพิมพ์:
+	Printing Allowed:	การพิมพ์ที่อนุญาต:
+	Quality:	คุณภาพ:
+	Red Primary	แม่สีแดง
+	Remove Distortion	ลบความผิดเพี้ยน
+	Rendering Intent:	เจตนาการเรนเดอร์ (Rendering Intent):
+	Require a password to open the document	ต้องใช้รหัสผ่านเพื่อเปิดเอกสาร
+	Reset all settings	รีเซ็ตการตั้งค่าทั้งหมด
+	Rust Crates	Rust Crates
+	Sampling Area Tool	เครื่องมือพื้นที่ตัวอย่าง
+	Search Criteria	เกณฑ์การค้นหา
+	Security	ความปลอดภัย
+	Show Sampling Area	แสดงพื้นที่ตัวอย่าง
+	Standard:	มาตรฐาน:
+	Straighten Tool	เครื่องมือจัดแนวเส้นตรง
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	ข้อความจะเปิดเป็นเลเยอร์ประเภทข้อความ, เวกเตอร์เป็นเลเยอร์รูปร่าง, และภาพเป็นเลเยอร์พิกเซล
+	The Document Open Password and the Permissions Password can't be the same.	รหัสผ่านเปิดเอกสารและรหัสผ่านสิทธิ์ต้องไม่เหมือนกัน
+	Third-Party Notices…	ประกาศบุคคลที่สาม…
+	This PDF has no images.	PDF นี้ไม่มีรูปภาพ
+	This PDF is password-protected. Enter its password to see its pages.	PDF นี้มีการป้องกันด้วยรหัสผ่าน ป้อนรหัสผ่านเพื่อดูหน้าเอกสาร
+	Trim Box	กรอบตัดตก (Trim Box)
+	Units:	หน่วย:
+	Use a password to restrict printing, editing and other tasks	ใช้รหัสผ่านเพื่อจำกัดการพิมพ์ การแก้ไข และงานอื่นๆ
+	Vertical Perspective	มุมมองแนวตั้ง
+	Vignette	ขอบมืด (Vignette)
+	Web Snap:	จับคู่สีเว็บ (Web Snap):
+	White Color	สีขาว
+	fits what's on the page	พอดีกับเนื้อหาบนหน้ากระดาษ
+	for images above	สำหรับรูปภาพด้านบน
+	per page	ต่อหน้า
+	{n} colors	{n} สี
+	{n} of {count} images selected	เลือกรูปภาพแล้ว {n} จาก {count} รูป
+	{n} of {count} pages selected	เลือกหน้าแล้ว {n} จาก {count} หน้า
+	{n} quality	คุณภาพ {n}
+	{n}% dither	เดทเทอร์ {n}%
+	{palette} palette	พาเลตต์ {palette}

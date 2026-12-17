@@ -62,7 +62,7 @@
 	Fit Image…	התאם תמונה…
 	Lens Correction…	תיקון עדשות…
 	Merge to HDR Pro…	מיזוג ל-HDR Pro…
-	Photomerge…	Photomerge…
+	Photomerge…	מיזוג צילומים…
 	Scripts	סקריפטים
 	Image Processor…	מעבד תמונה…
 	Delete All Empty Layers	מחק את כל השכבות הריקות
@@ -73,7 +73,7 @@
 	Browse…	עיין…
 	Reveal in Finder	חשוף ב-Finder
 	File Info…	מידע קובץ…
-	Print…	Print…
+	Print…	הדפסה…
 	Print One Copy	הדפס עותק אחד
 	Exit	יציאה
 	Undo	בטל
@@ -163,7 +163,7 @@
 	Settings…	הגדרות…
 	Mode	מצב
 	Bitmap	מפת סיביות
-	Grayscale	Grayscale
+	Grayscale	גווני אפור
 	Duotone	דואוטון
 	Indexed Color	צבע עם אינדקס
 	RGB Color	צבע RGB
@@ -493,7 +493,7 @@
 	Median…	חציון…
 	Reduce Noise…	הפחת רעש…
 	Pixelate	פקסל
-	Color Halftone…	Color Halftone…
+	Color Halftone…	חצי-טון צבע…
 	Crystallize…	להתגבש…
 	Facet	פן
 	Fragment	קטע
@@ -521,12 +521,12 @@
 	Extrude…	להוציא…
 	Find Edges	מצא קצוות
 	Oil Paint…	צבע נגיעה…
-	Solarize	Solarize
+	Solarize	סולריזציה
 	Tiles…	אריחים…
 	Trace Contour…	עקוב אחר קו מתאר…
 	Wind…	רוח…
 	Video	וידאו
-	De-Interlace…	De-Interlace…
+	De-Interlace…	ביטול שזירה…
 	NTSC Colors	צבעי NTSC
 	Other	אחר
 	Maximum…	מקסימום…
@@ -586,7 +586,7 @@
 	Slices	פרוסות
 	Notes	הערות
 	Pixel Grid	רשת פיקסלים
-	Pixel Art	Pixel Art
+	Pixel Art	אמנות פיקסלים
 	Pixel Art Preview	תצוגה מקדימה של Pixel Art
 	Pattern Preview	תצוגה מקדימה של דפוס
 	Brush Preview	תצוגה מקדימה של מברשת
@@ -720,7 +720,7 @@
 	Align left edges	יישור לקצוות השמאליים
 	Align right edges	יישור לקצוות ימניים
 	Aligned	מיושר
-	All Caps	All Caps
+	All Caps	כל האותיות רישיות
 	All Slices	כל הפרוסות
 	All User Slices	כל פרוסות המשתמש
 	All shortcuts reset to Photoshop defaults.	כל קיצורי הדרך מאופסים לברירות המחדל של Photoshop
@@ -759,7 +759,7 @@
 	Before (Y)	לפני (Y)
 	Begin recording	התחל להקליט
 	Bend:	לכופף:
-	Bicubic	Bicubic
+	Bicubic	ביקובי
 	Bicubic (smooth gradients)	Bicubic (הדרגות חלקות)
 	Bilinear	ביליניארית
 	Black	שחור
@@ -837,7 +837,7 @@
 	Colorize	צבע
 	Colors	צבעים
 	Commit Perspective Warp ({key})	ביצוע עיוות פרספקטיבה ({key})
-	Commit Puppet Warp ({key})	Commit Puppet Warp ({key})
+	Commit Puppet Warp ({key})	בצע עיוות בובה ({key})
 	Commit any current edits ({key})	בצע כל עריכה נוכחית ({key})
 	Commit current crop operation  ({key})	בצע פעולת חיתוך נוכחית ({key})
 	Commit transform ({key})	בצע טרנספורמציה ({key})
@@ -966,8 +966,8 @@
 	Exposure:	חשיפה:
 	Eyedropper	טפטפת
 	Factor:	גורם:
-	Faux Bold	Faux Bold
-	Faux Italic	Faux Italic
+	Faux Bold	מודגש מדומה
+	Faux Italic	נטוי מדומה
 	Feather	נוצה
 	Fewer Points	פחות נקודות
 	File Settings	הגדרות קובץ
@@ -989,9 +989,9 @@
 	Fixed Size	גודל קבוע
 	Flip	הפוך
 	Flip X	היפוך X
-	Flip X Jitter	Flip X Jitter
+	Flip X Jitter	רעד היפוך ב-X
 	Flip Y	הפוך את Y
-	Flip Y Jitter	Flip Y Jitter
+	Flip Y Jitter	רעד היפוך ב-Y
 	Flow	זרימה
 	Flow Jitter	ריצוד זרימה
 	Focal Length	אורך מוקד
@@ -1216,7 +1216,7 @@
 	Preview	תצוגה מקדימה
 	Previous frame	מסגרת קודמת
 	Previous note	הערה קודמת
-	Print	Print
+	Print	הדפסה
 	Printer	מדפסת
 	Printer Manages Colors	מדפסת מנהלת צבעים
 	Printer Setup	הגדרת מדפסת
@@ -1363,7 +1363,7 @@
 	Switch between free transform and warp modes	מעבר בין מצבי טרנספורמציה חופשית ומצב עיוות
 	Switch theme	החלף נושא
 	Temperature	טמפרטורה
-	Tetrahedral	Tetrahedral
+	Tetrahedral	טטרהדראלי
 	Text Position:	מיקום טקסט:
 	Texture	מרקם
 	Texture Each Tip	מרקם כל טיפ
@@ -1374,9 +1374,9 @@
 	Tilt Y	הטיה Y
 	Tint	גוון
 	Toggle count group visibility	החלף מצב של ספירת נראות קבוצתית
-	Toggle text orientation	Toggle text orientation
+	Toggle text orientation	החלף כיוון טקסט
 	Tolerance	סבילות
-	Tolerance:	Tolerance:
+	Tolerance:	סובלנות:
 	Tone:	טון:
 	Toolbar	סרגל כלים
 	Top	עליון
@@ -1388,11 +1388,11 @@
 	Trilinear	תלת ליניארי
 	Type Styles	סוג סגנונות
 	Type:	סוג:
-	Underline	Underline
+	Underline	קו תחתון
 	Untitled	ללא שם
 	Untitled-1	ללא שם-1
 	Update layer comp (visibility, position and appearance)	עדכון שכבות (נראות, מיקום ומראה)
-	Use Default	Use Default
+	Use Default	השתמש בברירת המחדל
 	Use Legacy	השתמש בישן
 	Use Measurement Scale	השתמש בסולם מדידה
 	Use the embedded profile (instead of the working space)	השתמש בפרופיל המוטבע (במקום בחלל העבודה)
@@ -1400,17 +1400,17 @@
 	Vertical scale	קנה מידה אנכי
 	Vibrance	חיוניות
 	View Options	הצג אפשרויות
-	Vignetting	Vignetting
+	Vignetting	החשכת פינות
 	Violet, Orange	ויולט, כתום
 	Visibility	נראות
 	Visible	גלוי
-	Warp:	Warp:
-	Web Snap	Web Snap
+	Warp:	עיוות:
+	Web Snap	הצמדה לווב
 	Weight	משקל
 	Weight:	משקל:
 	White	לבן
-	White Balance: As Shot	White Balance: As Shot
-	Whites	Whites
+	White Balance: As Shot	איזון ללבן: כמוצולם
+	Whites	בהירים
 	Width	רוחב
 	Width:	רוחב:
 	Work Path	נתיב עבודה
@@ -1427,9 +1427,9 @@
 	new	חדש
 	{name} options	אפשרויות {name}
 	↑↓ navigate   {key} run   esc close	↑↓ נווט {key} הרץ esc close
-	Version {version}	Version {version}
+	Version {version}	גרסה {version}
 	New Document	מסמך חדש
-	Error	Error
+	Error	שגיאה
 	Command	פקודה
 	Adjustment layers have nothing to transform	לשכבות התאמה אין מה לשנות
 	Altitude	גובה
@@ -1438,29 +1438,29 @@
 	Aqua	אקווה
 	Art & Illustration	אמנות ואיור
 	Background Eraser Tool	כלי מחק רקע
-	Bevel & Emboss	Bevel & Emboss
+	Bevel & Emboss	הקצעה והבלטה
 	Blend Mode	סגנון ערבוב
 	Blues	בלוז
 	Blur Tool	כלי עירפול
-	Bold	Bold
+	Bold	מודגש
 	Brush	מברשת
 	Brush Pose	תנוחת מברשת
-	Brush Tip Shape	Brush Tip Shape
+	Brush Tip Shape	צורת קצה המברשת
 	Brush Tool	כלי מברשת
 	Build-up	הצטברות
 	Burn Tool	כלי שריפה
 	Centimeters	סנטימטרים
 	Choke	חנק
-	Classic	Classic
-	Click to add text	Click to add text
+	Classic	קלאסי
+	Click to add text	לחץ להוספת טקסט
 	Click to fill similar colours	לחץ כדי למלא צבעים דומים
-	Clone Stamp Tool	Clone Stamp Tool
+	Clone Stamp Tool	כלי חותמת שיבוט
 	Color Burn	כיסוי צבע
 	Color Dodge	כיסוי צבע
 	Color Dynamics	דינמיקות צבע
 	Color Overlay	כיסוי צבע
-	Comic Book	Comic Book
-	Conform	Conform
+	Comic Book	חוברת קומיקס
+	Conform	התאם
 	Content-Aware Fill needs a selection on a pixel layer	Content-Aware Fill צריך בחירה בשכבת פיקסל
 	Could not transform: the layer is empty	לא ניתן לשנות: השכבה ריקה
 	Could not use Perspective Warp: the layer is empty	לא ניתן להשתמש ב-Perspective Warp: השכבה ריקה
@@ -1468,18 +1468,18 @@
 	Could not use Puppet Warp: the layer is empty	לא ניתן להשתמש ב-Puppet Warp: השכבה ריקה
 	Crop Tool	כלי גזירה
 	Crosswise	לרוחב
-	Current Tool	Current Tool
-	Custom Shape Tool	Custom Shape Tool
-	Cyans	Cyans
-	Default Photoshop Size	Default Photoshop Size
+	Current Tool	כלי נוכחי
+	Custom Shape Tool	כלי צורה מותאמת אישית
+	Cyans	ציאן
+	Default Photoshop Size	גודל Photoshop ברירת מחדל
 	Delete Workspace	מחק סביבת עבודה
 	Diamond	צורת יהלום
 	Dimensions:	מידות:
 	Direction	כיוון
 	Distance	מרחק
-	Document Dimensions	Document Dimensions
-	Document Profile	Document Profile
-	Document Sizes	Document Sizes
+	Document Dimensions	ממדי המסמך
+	Document Profile	פרופיל המסמך
+	Document Sizes	גדלים של מסמך
 	Dodge Tool	כלי הבהרה
 	Down	מטה
 	Drag to draw a gradient	גרור כדי לצייר שיפוע
@@ -1512,7 +1512,7 @@
 	Hard Mix	כיסוי קשה
 	Healing Brush Tool	כלי מברשת איחוי
 	Highlights from:	דגשים מ:
-	History Brush Tool	History Brush Tool
+	History Brush Tool	כלי מברשת ההיסטוריה
 	Horizontal Type Tool	כלי סוג אופקי
 	Image Size:	גודל תמונה:
 	Inches	אינצ'ים
@@ -1526,9 +1526,9 @@
 	Landscape, 6 x 4	נוף, 6 x 4
 	Landscape, 7 x 5	נוף, 7 x 5
 	Lasso	לאסו
-	Lasso Tool	Lasso Tool
+	Lasso Tool	כלי לאסו
 	Layer Count	ספירת שכבות
-	Layer Knocks Out Drop Shadow	Layer Knocks Out Drop Shadow
+	Layer Knocks Out Drop Shadow	השכבה מחוררת צל הטלה
 	Legal	חוקי
 	Letter	מכתב
 	Light	קל
@@ -1536,42 +1536,42 @@
 	Linear	קווי
 	Linear Burn	כיסוי צבע לינארי
 	Linear Height	גובה ליניארי
-	Link with Layer	Link with Layer
+	Link with Layer	קשר עם שכבה
 	Lorem Ipsum	לורם איפסום
 	Magentas	מגנטים
 	Magic Eraser Tool	כלי מחק קסם
 	Magic Wand Tool	כלי שרביט קסמים
 	Marquee	מרקיזה
-	Mean:	Mean:
-	Measurement Scale	Measurement Scale
-	Measurement Scale Marker	Measurement Scale Marker
+	Mean:	ממוצע:
+	Measurement Scale	קנה מידה למדידה
+	Measurement Scale Marker	סמן קנה מידה למדידה
 	Millimeters	מילימטרים
 	Mobile	נייד
 	Move Tool	כלי הזזה
 	Multiply	כפל
-	My Brushes	My Brushes
-	Neutrals	Neutrals
+	My Brushes	המברשות שלי
+	Neutrals	נייטרליים
 	New Workspace	סביבת עבודה חדשה
-	Note Tool	Note Tool
-	Object Selection Tool	Object Selection Tool
+	Note Tool	כלי הערה
+	Object Selection Tool	כלי בחירת עצמים
 	Off	כבוי
 	Open	פתח
 	Orange	כתום
-	Original Ratio	Original Ratio
-	Out Of Gamut	Out Of Gamut
+	Original Ratio	יחס מקורי
+	Out Of Gamut	מחוץ לטווח הצבעים
 	Outer Bevel	שיקוע חיצוני
 	Outer Glow	זוהר חיצוני
 	Overlay	כיסוי
 	Paint Bucket Tool	כלי דלי צבע
-	Paints from the document's opening state	Paints from the document's opening state
-	Path Selection Tool	Path Selection Tool
+	Paints from the document's opening state	צובע ממצב פתיחת המסמך
+	Path Selection Tool	כלי בחירת נתיב
 	Pattern Overlay	כיסוי תבנית
 	Pen Pressure	לחץ בעט
-	Pen Tilt	Pen Tilt
-	Pen Tool	Pen Tool
+	Pen Tilt	הטיית עט
+	Pen Tool	כלי עט
 	Photo	תמונה
-	PhotoSplice website	PhotoSplice website
-	Picas	Picas
+	PhotoSplice website	אתר PhotoSplice
+	Picas	פיקה
 	Pillow Emboss	הבלטת כרית
 	Pixel Replacement	החלפת פיקסל
 	Pixels	פיקסלים
@@ -1587,10 +1587,10 @@
 	Pro (Medium Gray)	פרו (אפור בינוני)
 	Protect Texture	הגן על מרקם
 	Purple	סגול
-	Quick Mask	Quick Mask
+	Quick Mask	מסכה מהירה
 	Quick Selection Tool	כלי בחירה מהירה
 	Radial	מחוגי
-	Rasterize Layer	Rasterize Layer
+	Rasterize Layer	הפוך שכבה לרסטר
 	Ratio	יחס
 	Recent	אחרונים
 	Rectangle Tool	כלי מלבן
@@ -1598,18 +1598,18 @@
 	Reds	אדומים
 	Reflected	משתקף
 	Sample: foreground colour	דוגמה: צבע קדמי
-	Sampled Colors	Sampled Colors
+	Sampled Colors	צבעים דגומים
 	Satin	סאטן
 	Save Pixel Aspect Ratio	שמור את יחס גובה-רוחב פיקסל
 	Scattering	פיזור
 	Scratch Sizes	מידות שריטות
-	Select Data Points	Select Data Points
+	Select Data Points	בחר נקודות נתונים
 	Selection	בחירה
 	SemiBold	חצי מודגש
-	Shadows up to:	Shadows up to:
+	Shadows up to:	צללים עד:
 	Shape Dynamics	דינמיקת צורות
 	Sharpen Tool	כלי חידוד
-	Show Extras Options	Show Extras Options
+	Show Extras Options	הצג אפשרויות נוספות
 	Slice Select Tool	כלי בחירת פריסה
 	Slice Tool	כלי פריסה
 	Smart Filters	מסננים חכמים
@@ -1621,95 +1621,95 @@
 	Sponge Tool	כלי ספוג
 	Spot Healing Brush Tool	כלי מברשת איחוי כתמים
 	Spread	פרוס
-	Square, 12 x 12	Square, 12 x 12
-	Square, 5 x 5	Square, 5 x 5
-	Std Dev:	Std Dev:
-	Studio (Dark)	Studio (Dark)
-	Studio (Light)	Studio (Light)
+	Square, 12 x 12	ריבוע, 12 על 12
+	Square, 5 x 5	ריבוע, 5 על 5
+	Std Dev:	סטיית תקן:
+	Studio (Dark)	סטודיו (כהה)
+	Studio (Light)	סטודיו (בהיר)
 	Stylus Wheel	גלגל סטיילוס
 	Subtract	הבדל
-	Tabloid	Tabloid
-	Text Replacement	Text Replacement
+	Tabloid	טבלואיד
+	Text Replacement	החלפת טקסט
 	Thin	רזה
 	Traditional (72.27 points/inch)	מסורתי (72.27 נקודות/אינץ')
 	Transfer	העברה
-	Triangle Tool	Triangle Tool
+	Triangle Tool	כלי משולש
 	Unsaved changes	שינויים שלא נשמרו
 	Uses the foreground and background colours.	משתמש בצבעי החזית והרקע
 	Web	אינטרנט
-	Web Large	Web Large
+	Web Large	ווב גדול
 	Web Minimum	מינימום אינטרנט
 	Web Most Common	האינטרנט הנפוץ ביותר
 	WebP (lossless)	WebP (ללא הפסד)
-	Wet Edges	Wet Edges
+	Wet Edges	קצוות רטובים
 	Yellows	צהובים
 	Zoom Tool	זכוכית מגדלת
 	{name} Properties	{name} מאפיינים
 	Revert “{name}” to the last saved version? Your changes will be lost.	האם להחזיר את "{name}" לגרסה האחרונה שנשמרה? השינויים שלך יאבדו
-	Do you want to save the changes you made to “{name}” before quitting?	Do you want to save the changes you made to “{name}” before quitting?
-	Do you want to save the changes you made to “{name}” before closing?	Do you want to save the changes you made to “{name}” before closing?
-	Doc: {flat}/{layered}	Doc: {flat}/{layered}
-	Scratch: {size}	Scratch: {size}
-	Untagged {mode}	Untagged {mode}
+	Do you want to save the changes you made to “{name}” before quitting?	האם ברצונך לשמור את השינויים שבוצעו ב-“{name}” לפני היציאה?
+	Do you want to save the changes you made to “{name}” before closing?	האם ברצונך לשמור את השינויים שבוצעו ב-“{name}” לפני הסגירה?
+	Doc: {flat}/{layered}	מסמך: {flat}/{layered}
+	Scratch: {size}	דיסק זמני: {size}
+	Untagged {mode}	{mode} ללא תגית
 	{w} px x {h} px ({ppi} ppi)	{w} px x {h} px ({ppi} ppi)
 	Resolution: {dpi} pixels/inch	רזולוציה: {dpi} פיקסלים/אינץ'
 	Doc: {w} × {h} px	Doc: {w} × {h} px
 	Frame {current} / {total}	מסגרת {current} / {total}
-	Count: {n}	Count: {n}
-	BLANK DOCUMENT PRESETS ({n})	BLANK DOCUMENT PRESETS ({n})
+	Count: {n}	ספירה: {n}
+	BLANK DOCUMENT PRESETS ({n})	הגדרות מראש למסמך ריק ({n})
 	Constraints ({n})	אילוצים ({n})
 	Align {what}	יישר את {what}
 @plural	{n} Layer|{n} Layers	{n} שכבה|{n} שכבות
 @plural	Group · {n} layer|Group · {n} layers	קבוצה · {n} שכבה|קבוצה · {n} שכבות
-	Additional plugins folder	Additional plugins folder
+	Additional plugins folder	תיקיית תוספים נוספת
 	Adobe	אדובי
 	Adobe rgb	Adobe rgb
-	Allow agent control	Allow agent control
+	Allow agent control	אפשר שליטת סוכן
 	Allow scripts to connect	אפשר לסקריפטים להתחבר
-	Always	Always
-	Always create smart objects when placing	Always create smart objects when placing
-	Animated zoom	Animated zoom
-	Apply auto tone	Apply auto tone
+	Always	תמיד
+	Always create smart objects when placing	צור תמיד אובייקטים חכמים בעת מיקום
+	Animated zoom	זום מונפש
+	Apply auto tone	החל גוון אוטומטי
 	Ask	תשאל
-	Ask before saving layered tiff	Ask before saving layered tiff
+	Ask before saving layered tiff	שאל לפני שמירת TIFF מרובד
 	Auto collapse icon panels	כיווץ אוטומטי של לוחות סמלים
 	Auto show hidden panels	הצג אוטומטית לוחות נסתרים
-	Auto show home screen	Auto show home screen
+	Auto show home screen	הצג אוטומטית את מסך הבית
 	Autosave	שמירה אוטומטית
 	Autosave minutes	שמירה אוטומטית של דקות
 	Beep when done	ביפ בסיום
-	Bicubic automatic	Bicubic automatic
+	Bicubic automatic	ביקובי אוטומטי
 	Bicubic sharper	ביקיובי (חד יותר)
 	Bicubic smoother	מחליק Bicubic
-	Bit depth	Bit depth
+	Bit depth	עומק סיביות
 	Brush preview color	צבע תצוגה מקדימה של מברשת
-	Cache levels	Cache levels
-	Cache tile size	Cache tile size
-	Camera Raw Defaults	Camera Raw Defaults
+	Cache levels	רמות מטמון
+	Cache tile size	גודל אריח מטמון
+	Camera Raw Defaults	ברירות מחדל של Camera Raw
 	Canvas border	גבול בד
-	Canvas color	Canvas color
-	Canvas custom color	Canvas custom color
+	Canvas color	צבע קנבס
+	Canvas custom color	צבע קנבס מותאם אישית
 	Color picker	בוחר צבע
 	Color space	מרחב צבע
-	Column width	Column width
+	Column width	רוחב עמודה
 	Concise	תמציתי
-	Control port	Control port
+	Control port	יציאת בקרה
 	Convert to srgb	Convert to srgb
 	Cursors	סמנים
-	Custom dark	Custom dark
+	Custom dark	כהה מותאם אישית
 	Custom light	אור מותאם אישית
 	Dark	כהה
 	Dark gray	אפור כהה
 	Dashed lines	קווים מקווקווים
 	Destination	יעד
-	Detailed	Detailed
-	Disks	Disks
+	Detailed	מפורט
+	Disks	כוננים
 	Display p3	Display p3
 	Double click layer mask launches select and mask	מסיכת שכבה בלחיצה כפולה מפעילה בחירה ומסיכה
 	Drop shadow	הטל צל
-	Dynamic color sliders	Dynamic color sliders
+	Dynamic color sliders	מחווני צבע דינמיים
 	East asian	מזרח אסיה
-	Effect cache mb	Effect cache mb
+	Effect cache mb	מטמון אפקטים ב-MB
 	Enable flick panning	אפשר תנועת תנועת סיבובים
 	Enable floating document window docking	אפשר עגינה של חלון מסמכים צף
 	Enable narrow options bar	אפשר סרגל אפשרויות צר
@@ -1718,9 +1718,9 @@
 	Export clipboard	ייצוא לוח
 	Extra large	גדול במיוחד
 	File Handling	טיפול בקבצים
-	File path	File path
+	File path	נתיב קובץ
 	Fill new type layers with placeholder	מלא שכבות סוג חדש עם מציין מיקום
-	Font preview	Font preview
+	Font preview	תצוגה מקדימה של גופן
 	Full size tip	טיפ בגודל מלא
 	Gamut warning color	צבע אזהרת סולם
 	Gamut warning opacity	אטימות אזהרה בסולם הדרגות
@@ -1803,7 +1803,7 @@
 	Smart guide color	צבע מדריך חכם
 	Smart quotes	ציטוטים חכמים
 	Snap vector tools and transforms to pixel grid	הצמד כלים וקטוריים והפיכה לרשת פיקסלים
-	Srgb	Srgb
+	Srgb	sRGB
 	Standard	סטנדרטי
 	Studio	סטודיו
 	Studio light	אור סטודיו
@@ -2064,3 +2064,2335 @@
 	Faster	מהיר יותר
 	More Accurate	מדויק יותר
 	Reset	אפס
+	Channel Color	צבע ערוץ
+	Color Indicates:	הצבע מציין:
+	Solidity:	מוצקות:
+	Ink Characteristics	מאפייני דיו
+	Paper Width	רוחב נייר
+	Paper Height	גובה נייר
+	Columns	עמודות
+	Rows	שורות
+	Number	מספר
+	Margin	שוליים
+	Top:	עליון:
+	Left:	שמאל:
+	Bottom:	תחתון:
+	Right:	ימין:
+	Target:	יעד:
+	Selected Artboards	לוחות יצירה נבחרים
+	Center Columns	מרכז עמודות
+	Clear Existing Guides	נקה קווי עזר קיימים
+	Invalid guide layout	פריסת קווי עזר לא חוקית
+	Leave empty for automatic size	השאר ריק עבור גודל אוטומטי
+	5 Columns, 3 Rows	5 עמודות, 3 שורות
+	8 Columns	8 עמודות
+	12 Columns	12 עמודות
+	Selected	נבחר
+	Scope	היקף
+	Top Left	שמאל למעלה
+	Top Right	ימין למעלה
+	Bottom Left	שמאל למטה
+	Bottom Right	ימין למטה
+	Open EXR Parts…	פתח חלקי EXR…
+	Add beauty precomp from the AOVs	הוסף קומפוזיציה מקדימה של Beauty מ-AOVs
+	Remove from Recent	הסר מהאחרונים
+	Remove {name} from Recent	הסר את {name} מהאחרונים
+	Minimize	מזער
+	Maximize	הגדל
+	Restore	שחזר
+	{name} can't keep everything in this document	{name} לא יכול לשמור הכל במסמך זה
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	בחר פורמט ששומר זאת, כגון Photoshop (PSD), או שמור עותק.
+	Source Files	קבצי מקור
+	Use:	השתמש ב:
+	Files	קבצים
+	Add Open Files	הוסף קבצים פתוחים
+	Sort By Name	מיין לפי שם
+	Attempt to Automatically Align Source Images	נסה ליישר אוטומטית תמונות מקור
+	Create Smart Object after Loading Layers	צור אובייקט חכם לאחר טעינת שכבות
+	Show in Explorer	הצג בסייר הקבצים
+	Show in Folder	הצג בתיקייה
+	Add to Dictionary	הוסף למילון
+	No Spelling Suggestions	אין הצעות איות
+	Delete and Fill Selection	מחק ומלא בחירה
+	Transform Again on a Copy	המר שוב על עותק
+	Set horizontal skew	הגדר הטיה אופקית
+	Set vertical skew	הגדר הטיה אנכית
+	Background from Layer	רקע משכבה
+	Background From Layer	רקע משכבה
+	Use Global Light	השתמש בתאורה גלובלית
+	Choose Stack Mode:	בחר מצב ערימה:
+	Merge Group	מיזוג קבוצה
+	Select Layer Above	בחר שכבה מעל
+	Select Layer Below	בחר שכבה מתחת
+	Select Top Layer	בחר שכבה עליונה
+	Select Bottom Layer	בחר שכבה תחתונה
+	Add Layer Above to Selection	הוסף שכבה מעל לבחירה
+	Add Layer Below to Selection	הוסף שכבה מתחת לבחירה
+	Smart Radius	רדיוס חכם
+	Shift Edge	הזוז קצה
+	Decontaminate	נטרל זיהום
+	Output	פלט
+	Refine Edge	דייק קצה
+	No pin selected	לא נבחרה סיכה
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	לחץ על התמונה כדי להוסיף סיכה; גרור סיכה כדי להזיז אותה, או את הטבעת שלה כדי לשנות את טשטوشה. Delete מסיר את הסיכה שנבחרה.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	גרור את הידיות במתאר כדי לשנות את גודלו ולסובב אותו, את הריבוע כדי לעגל את פינותיו, ואת הנקודות בפנים כדי לקבוע היכן מתחיל הטשטוש.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	גרור את הסיכה כדי להזיז את הרצועה, או את הטבעת שלה כדי לשנות את הטשטוש. גרור את הקווים המלאים כדי להרחיב את הרצועה החדה, את הקווים המקוטעים כדי להגדיר את המעבר, ואת הנקודות כדי לסובב אותה.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	גרור את הידיות במתאר כדי לשנות את גודלו ולסובב אותו; הטבעת קובעת את זווית הטשטוש.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	אפס כלי
+	Reset All Tools	אפס את כל הכלים
+	Reset all tools to their default settings?	לאפס את כל הכלים להגדרות ברירת המחדל שלהם?
+	Pro Light Gray Theme	ערכת נושא אפור בהיר Pro
+	Pro Light Theme	ערכת נושא בהירה Pro
+	Adwaita Light Theme	ערכת נושא בהירה Adwaita
+	Adwaita Dark Theme	ערכת נושא כהה Adwaita
+	Solarized dark	Solarized כהה
+	Solarized Dark Theme	ערכת נושא כהה Solarized
+	Breeze dark	Breeze כהה
+	Breeze Dark Theme	ערכת נושא כהה Breeze
+	Breeze light	Breeze בהיר
+	Breeze Light Theme	ערכת נושא בהירה Breeze
+	Soft dark	רך כהה
+	Soft light	רך בהיר
+	Soft Dark Theme	ערכת נושא כהה רכה
+	Soft Light Theme	ערכת נושא בהירה רכה
+	PhotoSplice Website	אתר PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice ב-GitHub
+	ArtCraft Website	אתר ArtCraft
+	Join the ArtCraft Discord…	הצטרף לשרת ה-Discord של ArtCraft…
+	Refine Strokes	דייק משיכות
+	All shortcuts reset to PhotoSplice defaults.	כל קיצורי הדרך אופסו לברירות המחדל של PhotoSplice.
+	Add Mask to Selection	הוסף מסכה לבחירה
+	Subtract Mask from Selection	החסר מסכה מהבחירה
+	Intersect Mask with Selection	הצלב מסכה עם בחירה
+	Custom background color	צבע רקע מותאם אישית
+	Save Settings…	שמור הגדרות…
+	Load Settings…	טען הגדרות…
+	Save these settings as a Camera Raw .xmp file	שמור הגדרות אלו כקובץ .xmp של Camera Raw
+	Load settings from a Camera Raw .xmp file	טען הגדרות מקובץ .xmp של Camera Raw
+	Loaded Camera Raw settings from {file}	הגדרות Camera Raw נטענו מ-{file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	הגדרות Camera Raw נטענו מ-{file} (הגדרות {n} אינן נתמכות)
+	Automatic	אוטומטי
+	Bicubic Smoother (enlargement)	ביקובי חלק יותר (הגדלה)
+	Bicubic Sharper (reduction)	ביקובי חד יותר (הקטנה)
+	Manage submitted jobs in the system print queue	נהל עבודות שנשלחו בתור ההדפסה של המערכת
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	לחץ: פינה · גרור: חלק · {alt}-גרור: שבר ידית · לחץ או גרור נקודה ראשונה: סגור · {key} סיום · Esc ביטול
+	Add Shortcut	הוסף קיצור דרך
+	Delete layer ‘{name}’?	למחוק את השכבה ‘{name}’?
+	Delete {count} layers? {names}	למחוק {count} שכבות? {names}
+	Delete layer?	למחוק שכבה?
+	The document is closed	המסמך סגור
+	The document or selected layers changed. Please request deletion again.	המסמך או השכבות שנבחרו השתנו. בקש מחדש את המחיקה.
+	Missing delete command	פקודת מחיקה חסרה
+	Invalid delete command	פקודת מחיקה לא חוקית
+	Layer deleted, but confirmation preference could not be saved: {error}	השכבה נמחקה, אך לא ניתן היה לשמור את העדפת האישור: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	גרירה ושחרור קבצים מקומית אינה זמינה
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	גרירה ושחרור קבצים מקומית אינה נתמכת עדיין ב-Wayland. השתמש ב-קובץ › פתח, או העתק את התמונה במנהל הקבצים והדבק אותה באמצעות {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	כדי לשחרר קבצים, הפעל את PhotoSplice תחת XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	לחלופין, הגדר העדפות › ביצועים › שרת תצוגה של Linux ל-X11: ואז PhotoSplice יתחיל תמיד תחת XWayland.
+	Edit › Paste	עריכה › הדבקה
+	Use File › Open, or paste a copied image with {paste}.	השתמש בקובץ › פתח, או הדבק תמונה שהועתקה באמצעות {paste}.
+	Fill Screen	התאם למסך
+	Gradient Preset Options	אפשרויות הגדרת מעבר הדרגתי מראש
+	Import .GRD	ייבוא .GRD
+	Choose a gradient file (.grd).	בחר קובץ מעבר הדרגתי (.grd).
+	Import brushes (.abr)	ייבוא מברשות (.abr)
+	Join us on Discord	הצטרף אלינו ב-Discord
+	Refine	עצב מחדש
+	Remove Tool	כלי הסרה
+	Import Shortcuts…	ייבוא קיצורי דרך…
+	Load a keyboard shortcut set saved as .kys	טען ערכת קיצורי מקשים שנשמרה כ-.kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	יובאו {n} קיצורי דרך מ-{file}. לחץ על אישור כדי לשמור אותם.
+	{n} commands are not in PhotoSplice.	{n} פקודות אינן נמצאות ב-PhotoSplice.
+	Keyboard shortcuts imported	קיצורי המקשים יובאו
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	ערכת קיצורי המקשים {set} שלך בשימוש כאן: {n} קיצורי דרך שונים מהברירות המחדל. עריכה › קיצורי מקשים מציגה אותם; איפוס הכל לברירות המחדל מבטל פעולה זו.
+	Import keyboard shortcuts?	ייבוא קיצורי מקשים?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice מצא את ערכת קיצורי המקשים {set} שלך מעורך תמונות אחר במחשב זה: {n} מהקיצורים שלה שונים מאלה של PhotoSplice. לייבא אותם?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	עריכה › קיצורי מקשים › איפוס הכל לברירות המחדל מבטל לייבוא.
+	Don't Import	אל תייבא
+	The keyboard shortcut set was not imported: {error}	ערכת קיצורי המקשים לא יובאה: {error}
+	Symmetry Off	סימטריה כבויה
+	Location	מיקום
+	Location:	מיקום:
+	Slant	נטייה
+	New Document With Mask	מסמך חדש עם מסכה
+	New Layer With Mask	שכבה חדשה עם מסכה
+	New Layer	שכבה חדשה
+	Save Preset…	שמור הגדרה מראש…
+	Preset Name	שם ההגדרה מראש
+	No saved presets yet.	אין עדיין הגדרות מראש שמורות.
+	ArtCraft	ArtCraft
+	Block	בלוק
+	Default PhotoSplice Size	גודל PhotoSplice ברירת מחדל
+	Single Row Marquee Tool	כלי בחירת שורה יחידה
+	Single Column Marquee Tool	כלי בחירת עמודה יחידה
+	Horizontal Type Mask Tool	כלי מסכת טקסט אופקי
+	Vertical Type Mask Tool	כלי מסכת טקסט אנכי
+	Could not use the move tool because the layer is locked.	לא ניתן להשתמש בכלי ההעברה מפני שהשכבה נעולה.
+	Could not complete the Free Transform command because the layer is locked.	לא ניתן להשלים את פקודת ההמרה החופשית מפני שהשכבה נעולה.
+	Direct Selection Tool	כלי בחירה ישירה
+	Add Anchor Point Tool	כלי הוספת נקודת עיגון
+	Delete Anchor Point Tool	כלי מחיקת נקודת עיגון
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	לחץ על מקטע כדי להוסיף נקודת עיגון · {alt}-לחץ על עוגן כדי למחוק אותו
+	Click an anchor point to delete it · {alt}-click a segment to add one	לחץ על נקודת עיגון כדי למחוק אותה · {alt}-לחץ על מקטע כדי להוסיף אחד
+	Convert Point Tool	כלי המרת נקודה
+	Pro (Light)	Pro (בהיר)
+	Pro (Light Gray)	Pro (אפור בהיר)
+	Rasterize Layers	הפוך שכבות לרסטר
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	שכבה {n}|{n} שכבות
+	Show canvas dots	הצג נקודות בד ציור
+	Clip thumbnails to layer bounds	חתוך מיניאטורות לגבולות השכבה
+	Lossless	ללא אובדן נתונים
+	Low resolution previews	תצוגות מקדימות ברזולוציה נמוכה
+	Open in camera raw	פתח ב-Camera Raw
+	Pro light	Pro בהיר
+	Pro light gray	Pro אפור בהיר
+	Enable animations	הפעל אנימציות
+	Show highlight on rollover	הצג הדגשה במעבר עכבר
+	System title bar	כותרת חלון מערכת
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita כהה
+	Update the current brush with these settings	עדכן את המברשת הנוכحية עם הגדרות אלה
+	Import Brushes… (.abr or image)	ייבוא מברשות… (.abr או תמונה)
+	Import Brush from Image…	ייבוא מברשת מתמונה…
+	More documents	מסמכים נוספים
+	Rasterize Layer Style	הפוך סגנון שכבה לרסטר
+	New Brush Preset…	הגדרת מראש חדשה למברשת…
+	Capture Brush Size in Preset	לכוד גודל מברשת בהגדרה מראש
+	Include Tool Settings	כלול הגדרות כלי
+	Include Color	כלול צבע
+	Enter a name for the brush preset	הזן שם להגדרת המברשת מראש
+	A brush preset with this name already exists	כבר קיים הגדרת מראש למברשת בשם זה
+	Brush Preset Options	אפשרויות הגדרת מראש למברשת
+	Brush Name	שם המברשת
+	Brush Stroke	משיכת מברשת
+	Brush Tip	קצה מברשת
+	Mixer Brush Tool	כלי מברשת ערבוב
+	Color Replacement Tool	כלי החלפת צבע
+	Gradient Editor	עורך מעבר הדרגתי
+	Gradient picker	בורר מעבר הדרגתי
+	Gradient stops	נקודות מעבר הדרגתי
+	Save As Preset	שמור כהגדרה מראש
+	The gradient the Gradient tool paints with	מעבר ההדרגתי שבו כלי המעבר ההדרגתי מצייר
+	Adds the current gradient to the Gradients panel	מוסיף את מעבר ההדרגתי הנוכחי לפאנל מעברי ההדרגתי
+	Linux display server	שרת תצוגה של Linux
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	למסמך “{name}” אין פרופיל {mode} משובץ.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	למסמך “{name}” יש פרופיל צבע משובץ שאינו תואם למרחב העבודה הנוכחי של {mode}.
+	Working: {working}	עבודה: {working}
+	Developing {name}	מפתח את {name}
+	Opened {name}	נפתח {name}
+	Saved {name}	נשמר {name}
+	Saving {name}	שומר את {name}
+	Saving {percent}	שומר {percent}
+	A save to {name} is still running; try again when it finishes	השמירה אל {name} עדיין פועלת; נסה שוב כאשר תסתיים
+	{label} is writing the file and can no longer be cancelled	{label} כותב את הקובץ ולא ניתן לבטל זאת עוד
+	Color Range	טווח צבעים
+	Adaptive Wide Angle	עדשה רחבה אדפטיבית
+	Chalk & Charcoal	גיר ופחם
+	Charcoal	פחם
+	Chrome	כרום
+	Conté Crayon	גיר Conté
+	Graphic Pen	עט גרפי
+	Halftone Pattern	תבנית חצי-טון
+	Note Paper	נייר פתקים
+	Photocopy	צילום מסמכים
+	Plaster	טיח
+	Reticulation	רטיקולציה
+	Stamp	חותמת
+	Torn Edges	קצוות קעים
+	Water Paper	נייר מים
+	Pencil	עיפרון
+	Clone Stamp	חותמת שיבוט
+	Dodge	הבהרה
+	Burn	הכהה
+	Quick Selection	בחירה מהירה
+	History Brush	מברשת היסטוריה
+	Color Replacement	החלפת צבע
+	New Group	קבוצה חדשה
+	Layer Comp	קומפוזיציית שכבות
+	Alpha	אלפא
+	Make	יצרן
+	Model	דגם
+	F	F
+	Artist	אמן
+	Spot Color	צבע ספוט
+	Roman	רגיל
+	Bold Italic	מודגש נטוי
+	Justification	יישור
+	Symbols	סמלים
+	Punctuation	סימני פיסוק
+	Make Work Path	צור נתיב עבודה
+	Make Selection	צור בחירה
+	Fill Path	מלא נתיב
+	Stroke Path	צור קו מתאר לנתיב
+	Delete Path	מחק נתיב
+	W	ר
+	H	ג
+	Ruler	סרגל
+	New Layer Comp	קומפוזיציית שכבות חדשה
+	Duplicate Layer Comp	שכפל קומפוזיציית שכבות
+	Rename Layer Comp	שנה את שם קומפוזיציית השכבות
+	Apply Layer Comp	החל קומפוזיציית שכבות
+	Update Layer Comp	עדכן קומפוזיציית שכבות
+	Method	שיטה
+	Author	מחבר
+	Software	תוכנה
+	Pencil Tool	כלי עיפרון
+	Pixel	פיקסל
+	Adjustment	התאמה
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	גרור (לאסו) או לחץ על נקודות (פוליגונלי) · {add} הוסף · {sub} הסרה
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	גרור תיבת חיתוך · גרור פנימה כדי להזיז · קצוות משנים גודל (יחס {ratio}, מרכז {centre}) · רווח מזיז בזמן ציור · חיצים דוחפים · X מחליף כיוון · {commit} מאשר · Esc מבטל
+	{mode} Color · {bits} bit	צבע {mode} · {bits} סיביות
+	Scrubby Zoom	זום מהיר
+	Auto Erase	מחיקה אוטומטית
+	Color Adaptation	התאמת צבע
+	Preserve Transparency	שמור על שקיפות
+	New Style…	סגנון חדש…
+	shortcut	קיצור דרך
+	Saved	נשמר
+	Arc	קשת
+	Arch	קשת תחתונה
+	Bulge	בלון
+	Shell Lower	מעטפת תחתונה
+	Shell Upper	מעטפת עליונה
+	Flag	דגל
+	Fish	דג
+	Wave	גל
+	Rise	עלייה
+	Inflate	ניפוח
+	Twist	פיתול
+	Squeeze	דחיסה
+	Mask	מסכה
+	Channel	ערוץ
+	Rectangle	מלבן
+	New Channel	ערוץ חדש
+	Save Selection	שמור בחירה
+	Load Selection	טען בחירה
+	Shadow Clipping Warning (U)	אזהרת גזירת צללים (U)
+	Highlight Clipping Warning (O)	אזהרת גזירת אורות (O)
+	Show Lab Color Readouts	הצג קריאות צבע Lab
+	Show Vectorscope	הצג וקטורסקופ
+	Show Red at 3 o'clock	הצג אדום בשעה 3
+	Show Skin Tone Indicator	הצג מחוון גוון עור
+	Tone Histogram	היסטוגرام גוונים
+	Show Selected Region	הצג אזור נבחר
+cameraRaw	Light	אור
+	Camera Raw Filter ({layer})	מסנן Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	אורות
+cameraRaw	Darks	כהים
+cameraRaw	Red	אדום
+cameraRaw	Orange	כתום
+cameraRaw	Yellow	צהוב
+cameraRaw	Green	ירוק
+cameraRaw	Aqua	אקווה
+cameraRaw	Blue	כחול
+cameraRaw	Purple	סגול
+cameraRaw	Magenta	מגנטה
+cameraRaw	Blending	מיזוג
+cameraRaw	Tint	גוון
+cameraRaw	Temperature	טמפרטורה
+cameraRaw	Amount	כמות
+	Patch Tool	כלי טלאי
+	Transform On Drop	החל טרנספורמציה בשחרור
+	Scale or rotate the moved area, then press {key}	שנה את גודל האזור המועבר או סובב אותו, ואז לחץ על {key}
+	Now drag the selection onto another area	כעת גרור את הבחירה לאזור אחר
+	No patterns	אין תבניות
+	Enable {name}	הפעל את {name}
+	Hold Alt while drawing for straight segments	החזק את מקש Alt בזמן ציור עבור קטעים ישרים
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	גרור או לחץ על נקודות מצולע · החזק את Alt במהלך לאסו עבור קטעים ישרים · {add} הוספה · {sub} לפני ציור מפחיתה
+	Targa Options	אפשרויות Targa
+	24 bits/pixel	24 סיביות/פיקסל
+	32 bits/pixel	32 סיביות/פיקסל
+	Style {name} saved	הסגנון {name} נשמר
+	Make Default	הגדר כברירת מחדל
+	Reset to Default	אפס לברירת מחדל
+	Full-resolution preview unavailable	תצוגה מקדימה ברזולוציה מלאה אינה זמינה
+	Magnetic Lasso Tool	כלי לאסו מגנטי
+	Frequency	תדירות
+	Use tablet pressure to change pen width	השתמש בלחץ הטאבלט כדי לשנות את רוחב העט
+	About	אודות
+	Contributors	תורמים
+	Models	מודלים
+	Sort	מיון
+	Username	שם משתמש
+	Display name	שם לתצוגה
+	Real name	שם אמיתי
+	Reverse the order	הפוך את הסדר
+	Grab bag	אוסף שונות
+	Table	טבלה
+	Name (A–Z)	שם (A–Z)
+	Merged PRs	PRs מאוחדים
+	Commits	קומיטים
+	Lines added	שורות שנוספו
+	Lines deleted	שורות שנמחקו
+	Line delta	הפרש שורות
+	Binary assets added	נכסים בינאריים שנוספו
+	Binary assets removed	נכסים בינאריים שהוסרו
+	First commit	קמיט ראשון
+	First	ראשון
+	Last commit	קמיט אחרון
+	Last	אחרון
+	Contributors: {contributors} · Commits: {commits}	תורמים: {contributors} · קומיטים: {commits}
+	No contributor data was built into this copy.	נתוני תורמים לא נבנו לתוך עותק זה.
+	No model credits were built into this copy.	קרדיטים למודלים לא נבנו לתוך עותק זה.
+	Company	חברה
+	Version	גרסה
+	% of all commits	% מכלל ה-commits
+	Lines +/−	שורות +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} שורות (Δ {delta}), +{binAdded} / −{binDeleted} נכסים בינאריים, {first} – {last}
+	Blend If:	מזג אם:
+	Channels:	ערוצים:
+	Knockout	הוצאה (Knockout)
+	Create new swatch	צור דגימת צבע חדשה
+	New Swatch…	דגימת צבע חדשה…
+	New Swatch Group…	קבוצת דגימות צבע חדשה…
+	Import Swatches…	ייבוא דגימות צבע…
+	Replace Swatches…	החלפת דגימות צבע…
+	Export Swatches…	ייצוא דגימות צבע…
+	Export Swatches for Exchange…	ייצוא דגימות צבע להחלפה…
+	Reset Swatches	איפוס דגימות צבע
+	Add to Swatches	הוסף לדגימות צבע
+	Apply At Canvas Bounds	החל על גבולות הבד
+	Color Picker (Text Color)	בורר צבעים (צבע טקסט)
+	Color Picker ({name})	בורר צבעים ({name})
+	Color Picker (Fill Color)	בורר צבעים (צבע מילוי)
+	Fill color	צבע מילוי
+	Color Picker (Stroke Color)	בורר צבעים (צבע קו מתאר)
+	Stroke color	צבע קו מתאר
+	Pick screen color	בחר צבע מהמסך
+	Sample a pixel anywhere on the screen	דגימת פיקסל בכל מקום במסך
+	Click to pick · Esc to cancel	לחץ לבחירה · Esc לביטול
+	Pick a screen pixel or press Esc to cancel	בחר פיקסל מסך או לחץ על Esc לביטול
+	Scroll to zoom	גלול לקירוב/הרחק
+	Drag to pan · Scroll to zoom · Double-click to fit	גרור לגליلة · גلול לקירוב/הרחק · לחץ פעמיים להתאמה
+	Show/Hide All Panels	הצג/הסתר את כל הלוחות
+	Show/Hide Panels	הצג/הסתר לוחות
+	Could not open	לא ניתן לפתוח
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: הנתיב אינו Unicode תקיני; שנת את שמי הקובץ ופתח אותו מחדש.
+	Contents:	תוכן:
+	Custom Pattern:	תבנית מותאמת אישית:
+	Foreground Color	צבע קדמי
+	Color…	צבע…
+	50% Gray	אפור 50%
+	{size} (was {old})	{size} (היה {old})
+	Cone	חónus
+	Cone (Inverted)	חónus (הפוך)
+	Domed	כיפתי
+	Domed (Inverted)	כיפתי (הפוך)
+	Diagonal (Descending)	אלכסוני (יורד)
+	Contour Editor	עורך קונטור
+	Anti-aliased	החלקה (Anti-aliased)
+	Corner	פינה
+	Gloss Contour	קונטור ברק
+	Contour	קונטור
+	Cone - Inverted	חónus - הפוך
+	Cove - Deep	מפרץ - עמוק
+	Cove - Shallow	מפרץ - רדוד
+	Half Round	חצי עגול
+	Ring	טבעת
+	Ring - Double	טבעת - כפולה
+	Rolling Slope - Descending	מדרון מתגלגל - יורד
+	Rounded Steps	צעדים מעוגלים
+	Sawtooth 1	שן מסור 1
+	Red Eye Tool	כלי עיניים אדומות
+	Red Eye	עיניים אדומות
+	Pupil Size	גודל אישון
+	Darken Amount	כמות השחרה
+	Click a red pupil to neutralize it	לחץ על אישון אדום כדי לנטרל אותו
+	open source	קוד פתוח
+	…and {n} more	…ועוד {n}
+	Eyedroppers:	טפטפות:
+	Set Black Point	הגדר נקודה שחורה
+	Set Neutral Gray Point	הגדר נקודת אפור ניטרלי
+	Set White Point	הגדר נקודה לבנה
+	Unavailable in this color mode	לא זמין במצב צבע זה
+	Selection Preview:	תצוגה מקדימה של בחירה:
+	Black Matte	מסגרת שחורה
+	White Matte	מסגרת לבנה
+	Seafoam	קצף ים
+	Indigo	אינדיגו
+	Fuchsia	פוקסיה
+	Violet	סגול
+	Large document: redrawing on the CPU	מסמך גדול: מציור מחדש על המעבד (CPU)
+	Redrawing	מצייר מחדש
+	This redraw took {seconds} s on the CPU.	ציור מחדש זה ארך {seconds} שניות במעבד (CPU).
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	עריכות המשנות את כל המסמך, כגון מצב מיזוג, אטימות או נראות של שכבה, מציירות אותו מחדש בשלמותו.
+	The GPU compositor wasn't used: {reason}	קומפוזיטור ה-GPU לא בשימוש: {reason}
+fontWeight	Thin	דקיק
+fontWeight	ExtraLight	דקיק במיוחד
+fontWeight	Light	קל
+fontWeight	Regular	רגיל
+fontWeight	Medium	בינוני
+fontWeight	SemiBold	חצי-מודגש
+fontWeight	Bold	מודגש
+fontWeight	ExtraBold	מודגש במיוחד
+fontWeight	Black	שחور
+fontWeight	Italic	נטוי
+	Pattern Stamp Tool	כלי חותמת תבנית
+	Pattern Stamp	חותמת תבנית
+	Impressionist	אימפרסיוניסטי
+	Rotate View	סובב תצוגה
+	Rotate View Tool	כלי סיבוב תצוגה
+	Reset View	אפס תצוגה
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	גרור סביב המרכז כדי לסובב את התצוגה  ·  Shift מגביל ל-15°
+	Dual Axis	ציר כפול
+	Diagonal	אלכסוני
+	Transform Symmetry	המר סימטריה
+	Point Sample	דגימת נקודה
+	3 by 3 Average	ממוצע 3 על 3
+	5 by 5 Average	ממוצע 5 על 5
+	11 by 11 Average	ממוצע 11 על 11
+	31 by 31 Average	ממוצע 31 על 31
+	51 by 51 Average	ממוצע 51 על 51
+	101 by 101 Average	ממוצע 101 על 101
+	Sample Size:	גודל דגימה:
+	All Layers No Adjustments	כל השכבות ללא התאמות
+	Current & Below No Adjustments	נוכחי ותחתון ללא התאמות
+	Show Sampling Ring	הצג טבעת דגימה
+	Out of gamut for printing: click for the nearest printable colour	מחוץ לגม של ההדפסה: לחץ לצבע הניתן להדפסה הקרוב ביותר
+	Not a web colour: click for the nearest web colour	לא צבע רשת: לחץ לצבע הרשת הקרוב ביותר
+	Color to Alpha…	צבע לאלפא…
+	Transparency Threshold	סף שקיפות
+	Opacity Threshold	סף אטימות
+	PhotoSplice — Screen Color Picker	PhotoSplice — בורר צבע מסך
+	Rasterize svg groups deeper than	רסטר קבוצות SVG עמוקות יותר מ-
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 מבטל סף זה; קבוצות SVG המקוננות לעומק של מעל 100 רמות תמיד עוברות רסטריזציה.
+	Rule of Thirds	חוק השלישים
+	Triangle	משולש
+	Golden Ratio	יחס הזהב
+	Golden Spiral	ספירלת הזהב
+	Auto Show Overlay	הצג שכבת-על אוטומטית
+	Always Show Overlay	הצג תמיד שכבת-על
+	Never Show Overlay	לעולם אל תצג שכבת-על
+	Cycle Overlay	החלף שכבת-על
+	Cycle Orientation	החלף כיוון
+	Set the overlay options for the Crop tool	הגדר אפשרויות שכבת-על עבור כלי החיתוך
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	הלחיצה עם Alt עברה لشולחן העבודה, המזיז חלונות בגרירת Alt. הגדר את מקש הזזת החלונות שלו ל-Super, או נעול את Alt תחת חלון › מקשי משج.
+	Color Picker (Layer Style Color)	בורר צבעים (צבע סגנון שכבה)
+	Auto Hide Notifications	הסתר התראות באופן אוטומטי
+	Notification Duration (seconds)	משך התראה (שניות)
+	Bundle Arrow-Key Nudges	קבץ דחיפות מקשי חיצים
+	Nudge Bundle Pause (ms)	השהיית קיבוץ דחיפות (מילישניות)
+	Appearance Mode	מצב מראה
+	Dark Theme	ערכת נושא כהה
+	Light Theme	ערכת נושא בהירה
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	מצב המראה הבא
+	Sync with system	סנכרן עם המערכת
+	Active	פעיל
+	Color Picker (Solid Color)	בורר צבעים (צבע אחיד)
+	Straighten the image by drawing a line on it	יישר את התמונה על ידי ציור קו עליה
+	Set additional Crop options	הגדר אפשרויות חיתוך נוספות
+	Show Cropped Area	הצג אזור חתוך
+	Enable Crop Shield	הפעל מגן חיתוך
+	Match Canvas	התאם לבד
+	Auto Adjust Opacity	התאם אטימות אוטומטית
+	Crop Shield color	צבע מגן חיתוך
+	Color Picker (Crop Shield Color)	בורר צבעים (צבע מגן חיתוך)
+	From Center	מהמרכז
+	Link radii	קשר רדיוסים
+	Star Ratio:	יחס כוכב:
+	Create Rectangle	צור מלבן
+	Create Ellipse	צור אליפסה
+	Create Triangle	צור משולש
+	Create Polygon	צור פוליגון
+	Pressure curve	עקומת לחץ
+	Click to add a point, right-click to remove	לחץ כדי להוסיף נקודה, לחץ קליק ימני להסרה
+	Some brush presets could not be loaded	לא היה ניתן לטעון חלק מקבוצות המברשות הקבועות מראש
+	Retry saving presets	נסה שוב לשמור הגדרות מראש
+	Brush preset changes are not saved: {error}	שינויי מברשת קבועים מראש אינם נשמרים: {error}
+	Keep this tab open to retain your brushes.	שמור לשונית זו פתוחה כדי לשמור את המברשות שלך.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	אחסון הדפדפן אינו זמין; המברשות תקפות לסשן זה בלבד. שמור לשונית זו פתוחה כדי לשמור אותן.
+	Saving brush presets… Keep this tab open until saving finishes.	שומר מברשות קבועות מראש… השאר לשונית זו פתוחה עד לסיום השמירה.
+	Reflect	השתקפות
+	Glow	זוהר
+	Negation	שלילה
+	XOR	XOR
+	Color Burn (Paint.NET)	צריבת צבע (Paint.NET)
+	Color Dodge (Paint.NET)	הימנעות צבע (Paint.NET)
+	Stroke Options	אפשרויות קו מתאר
+	Solid	אחיד
+	Dashed	מקווקו
+	Dotted	מנוקد
+	Alignment	יישור
+	Caps	קצוות
+	Butt / Flat	שטוח / קטום
+	Corners	פינות
+	Miter	חוד (Miter)
+	Round	עגול
+	Bevel	משופע
+	Miter limit	גבול חוד
+	Dashed line	קו מקوוקو
+	Dash	מקף
+	Gap	רווח
+	Dash / gap lengths × stroke width	אורכי מקף / רווח × רוחב קו
+	Add pair	הוסף זוג
+	Remove pair	הסר זוג
+	Dash offset	הסטת מקף
+	Open paths use centered strokes	נתיבים פתוחים משתמשים בקווים מרוכזים
+	Use finite lengths and a positive pattern total	השתמש באורכים סופיים ובסכום תבנית חיובי
+	No subject found — try Object Selection or the Lasso	לא נמצא נושא — נסה בחירת אובייקט או לאסו
+	Quick Selection found nothing there	בחירה מהירה לא מצאה דבר שם
+	Object Selection found nothing there — try a tighter rectangle	בחירת אובייקט לא מצאה דבר שם — נסה מלבן צמוד יותר
+	No subject found — try a rectangle around the object	לא נמצא נושא — נסה מלבן סביב האובייקט
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	לחץ על הנקודה הראשונה או לחץ על {key} לסגירה · {del} מסיר נקודה · Esc מבטל
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	לחץ ואז משוך לאורך קצה · לחץ כדי לקבע נקודה · קליק-{alt} עבור קטע ישר · לחץ פעמיים לסגירה
+	Follows only edges this close to the pointer ([ and ] change it)	עוקב רק אחר קצוות קרובים למצביע זה ([ ו-] משנים זאת)
+	Higher values follow only edges that contrast sharply with their surroundings	ערכים גבוהים יותר עוקבים רק אחר קצוות בניגוד חד לסביבתם
+	How often fastening points are placed by themselves	באיזו תדירות נקודות קיבוע ממוקמות מעצמן
+	Appearance Settings…	הגדרות מראה…
+	Add to favorites	הוסף למועדפים
+	Remove from favorites	הסר ממועדפים
+	Camera Data	נתוני מצלמה
+cameraData	Make	יצרן
+cameraData	Model	דגם
+cameraData	Date Taken	תאריך צילום
+cameraData	Exposure	חשיפה
+cameraData	F-Stop	פתח צמצם
+cameraData	ISO Speed	מהירות ISO
+cameraData	Focal Length	אורך מוקד
+cameraData	Focal Length (35 mm)	אורך מוקד (35 מ"מ)
+cameraData	Lens	עדשה
+	Activate Panel	הפעל לוח
+	Change Panel Group	שנה קבוצת לוחות
+	Change Panel Layout	שנה פריסת לוחות
+	Close Panel	סגור לוח
+	Dock Panel	עגן לוח
+	Float Panel	הפוך לוח לצף
+	Move Panel	הזז לוח
+	Group with	קבוצה עם
+	Panel menu	תפריט לוח
+	Resize panel window	שנה גודל חלון לוח
+	Resize panels	שנה גודל לוחות
+	Use Classic Mode	השתמש במצב קלאסי
+	Auto Center Preview	מרכז תצוגה מקדימה אוטומטית
+	Next Document	המסמך הבא
+	Previous Document	המסמך הקודם
+	W x H x Resolution	רוחב x גובה x רזולוציה
+	Front Image	תמונה קדמית
+	Frame Tool	כלי מסגרת
+	Create a new rectangular frame	צור מסגרת מלבנית חדשה
+	Create a new elliptical frame	צור מסגרת אליפטית חדשה
+	Include in playback	כלול בהפעלה
+	Perspective Crop Tool	כלי חיתוך פרספקטיבה
+	Show Grid	הצג רשת
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	גרור תיבה או לחץ על ארבע פינות · גרור את הפינות אל קצוות צורה מוטה · {commit} מאשר · Esc מבטל
+	Artboard Tool	כלי משטח יצירה
+	Make Portrait	הפוך לפורترייט
+	Make Landscape	הפוך ללנדסקייפ
+	Add New Artboard	הוסף משטח יצירה חדש
+	Freeform Pen Tool	כלי עט חופשי
+	Curvature Pen Tool	כלי עט עקמומיות
+	Curve Fit:	התאמת עקומה:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	גרור: צייר ביד חופשית · קליק-{alt}: קטע ישר · שחרר בנקודה הראשונה: סגור
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	לחץ: נקודה חלקה · לחץ פעמיים: פינה · גרור נקודה: הזז · לחץ על הנקודה הראשונה: סגור · {key} סיים
+	New Crop Preset…	הגדרה קבועה חדשה לחיתוך…
+	Delete Crop Preset…	מחק הגדרה קבועה לחיתוך…
+	Select the crop presets to delete:	בחר את ההגדרות הקבועות לחיתוך שברצונך למחוק:
+	Select the crop presets to delete	בחר את ההגדרות הקבועות לחיתוך שברצונך למחוק
+	Enter a name for the crop preset	הזן שם עבור ההגדרה הקבועה לחיתוך
+	There is no crop size or ratio to save	אין גודל או יחס חיתוך לשמירה
+	Scale:	קנה מידה:
+	Snap to Origin	הצמד למקור
+	Search settings…	חפש הגדרות…
+	No matching settings	אין הגדרות תואמות
+	Loading fonts…	טוען גופנים…
+	Response curve	עקומת תגובה
+	Tool	כלי
+	Simulate Pressure	דמה לחץ
+	Stroke Path…	החלת משיכה על נתיב…
+	Background Eraser	מחקע רקע
+	Healing Brush	מברשת תיקון
+	Spot Healing Brush	מפסלת תיקון מהיר
+	Smudge	מרחה
+	Sponge	ספוג
+	Amount:	כמות:
+	Protect:	הגן:
+	Protect skin tones	הגן על גווני עור
+	Edit points to modify the curve	ערוך נקודות לשינוי העקומה
+	Draw to modify the curve	צייר לשינוי העקומה
+curves	Smooth	החלקה
+	Smooth the curve values	החלק את ערכי העקומה
+	Drag to draw the curve · {key}-click draws a straight line	גרור לציור העקומה · {key}-קליק מצייר קו ישר
+	Edit Plane	ערוך מישור
+	Create Plane	צור מישור
+	Grid Size:	גודל רשת:
+	Vanishing Point: click four corners to create a plane	נקודת מגוז: לחץ על ארבע פינות כדי ליצור מישור
+	Vanishing Point is not active	נקודת המגוז אינה פעילה
+	Apply Vanishing Point ({key})	החל נקודת מגוז ({key})
+	Fix the red plane first: its corners must form a convex quad	תקן תחילה את המישור האדום: הפינות שלו חייבות ליצור מרובע קמור
+	Onion Skin	שכבת בצל
+	Marching Ants	נמלים צועדות
+	On Black	על גבי שחור
+	On White	על גבי לבן
+	On Layers	על גבי שכבות
+	Show Edge	הצג קצה
+	Show Original	הצג מקור
+	F cycles the views; hold X to see the image	F עובר בין התצוגות; החזק את X כדי לראות את התמונה
+	Refine Edge Brush (R)	מברשת שיפור קצוות (R)
+	Expand Detection Area	הרחב את אזור הזיהוי
+	Restore Original Edge	שחזר קצה מקורי
+	Paint over hair or fur on the image; Alt paints the other mode	צבע על שיער או פרווה בתמונה; Alt צובע במצב השני
+	Clear Brush Strokes	נקה משיכות מברשת
+	Show rulers	הצג סרגלים
+	Presentation	הצגה
+	Click to place · Alt-click or drag off-canvas to remove	לחץ למיקום · Alt-קליק או גרור מחוץ לקנבס להסרה
+	No document open	אין מסמך פתוח
+	{n} of {max} sample points	{n} מתוך {max} נקודות דגימה
+	Emulsion Down	אמולסיה למטה
+	Functions	פונקציות
+	Print Resolution:	רזולוציית הדפסה:
+	Use Previous Layer to Create Clipping Mask	השתמש בשכבה הקודמת ליצירת מסכת חיתוך
+	Fill with {mode}-neutral color (white)	מלא בצבע ניטרלי של {mode} (לבן)
+	Fill with {mode}-neutral color (black)	מלא בצבע ניטרלי של {mode} (שחור)
+	Fill with {mode}-neutral color (50% gray)	מלא בצבע ניטרלי של {mode} (אפור 50%)
+	(No neutral color exists for {mode} mode.)	(לא קיים צבע ניטרלי עבור מצב {mode}.)
+	Apply mask to layer before removing?	להחיל את המסכה על השכבה לפני הסרה?
+	The layer or its mask changed. Drag the mask onto the Trash again.	השכבה או המסכה שלה השתנו. גרור את המסכה אל פח האשפה שוב.
+	Delete the vector mask?	למחוק את המסכה הווקטורית?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	יצוא דוגמת צבע {n} אל {file}|יצוא {n} דוגמאות צבע אל {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	יובא מברשת {n} מתוך {group}|יובאו {n} מברשות מתוך {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	יובאה דוגמת צבע {n} מתוך {file}|יובאו {n} דוגמאות צבע מתוך {file}
+@plural	Played {n} step|Played {n} steps	הופעל שלב {n}|הופעלו {n} שלבים
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	עודכן אובייקט חכם מקושר {n} ששונה בדיסק|עודכנו {n} אובייקטים חכמים מקושרים ששונים בדיסק
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	נשמר עבור האינטרנט: קובץ {n}|נשמר עבור האינטרנט: {n} קבצים
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	שכבה {n} שהוקלטה על ידי קומפוזיציה זו נמחקה. עדכן את הקומפוזיציה או נקה את האזהרה.|{n} שכבות שהוקלטו על ידי קומפוזיציה זו נמחקו. עדכן את הקומפוזיציה או נקה את האזהרה.
+@plural	{n} plane|{n} planes	מישור {n}|{n} מישורים
+@plural	{n} preset|{n} presets	הגדרה קבועה {n}|{n} הגדרות קבועות
+@plural	{n} sample point removed|{n} sample points removed	נקודת דגימה {n} הוסרה|{n} נקודות דגימה הוסרו
+@plural	{n} slice|{n} slices	חלק {n}|{n} חלקים
+@plural	{n} step|{n} steps	שלב {n}|{n} שלבים
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (אזהרת הגדרת מברשת קבועה נוספת {n}|{warning} (+{n} אזהרות נוספות על הגדרות מברשת קבועות)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} עם אזהרה {n}|{what} עם {n} אזהרות
+	Light Blue	כחול בהיר
+	Light Red	אדום בהיר
+	Medium Blue	כחול בינוני
+	Light Gray	אפור בהיר
+	No	לא
+	Yes	כן
+	Delete Smart Filters	מחק מסננים חכמים
+	Enable Smart Filters	הפעל מסננים חכמים
+	New Layer…	שכבה חדשה…
+	Delete Layer…	מחק שכבה…
+	Select Similar Colors	בחר צבעים דומים
+	New Selection	בחירה חדשה
+	Canvas rotation	סיבוב קנבס
+	Extensions	תוספות
+	Libraries	ספריות
+	3D	תלת-ממד
+	Toolbars	סרגלי כלים
+	Wand	שרביט
+	Healing	תיקון
+	Pen	עט
+	Hand	יד
+	Sampler	דוגם
+	Note tool	כלי הערה
+	Magnetic Lasso	לאסו מגנטי
+	Art History Brush	מברשת היסטוריית אמנות
+	Spot Healing	תיקון מהיר
+	Perspective Crop	חיתוך פרספקטיבה
+	Dodge/Burn	הבהרה/הכהה
+	Dynamics	דינמיקה
+	Tilt	הטיה
+	Defaults restored.	הברירות המחדל שחזרו.
+	Stop	עצור
+	Create new set	צור קבוצה חדשה
+	Technology Previews	תצוגות מקדימות טכנולוגיות
+	Create new layer	צור שכבה חדשה
+	Group · {n} layer	קבוצה · שכבה {n}
+	General Blend	מיזוג כללי
+	Advanced Blending	מיזוג מתקדם
+	RGB	RGB
+	Spot Channel	ערוץ ספוט
+	Working Gray Plate	פלטת אפור עובדת
+	HSL/Grayscale	HSL/סולם אפור
+	Tone Curve	עקומת גוונים
+	Split Toning	פיצול גוונים
+	Lens Corrections	תיקוני עדשה
+	Camera Calibration	כיול מצלמה
+	Snapshots	תמונות מצב
+	Recovery	שחזור
+	Fill Light	תאורת מילוי
+	Convert to Grayscale	המר לסולם אפור
+	Sharpness	חדות
+	Color Noise Reduction	הפחתת רעש צבע
+	Luminance Smoothness	חלקות בהירות
+	Lens	עדשה
+	ISO	ISO
+	Focal Length35mm	אורך מוקד 35 מ"מ
+	Aspect Ratio	יחס גובה-רוחב
+	Time	זמן
+	Enter description…	הזן תיאור…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	תקן תעשייתי
+	Uncoated CMYK	CMYK לא מצופה
+	Newspaper	עיתון
+	Working Spaces	חלונות עבודה
+	Color Management Policies	מדיניות ניהול צבע
+	Detect Faces	זהה פנים
+	Localize Color Clusters	אותר אשכולות צבע
+	Duplicated selection name	שם בחירה כפול
+	Operation	פעולה
+	New channel only	ערוץ חדש בלבד
+	Masked Areas	אזורים מסומנים במסכה
+	Selected Areas	אזורים נבחרים
+	Color indicates	הצבע מציין
+	Create Snapshot	צור תמונת מצב
+	Delete Snapshot	מחק תמונת מצב
+	New Snapshot	תמונת מצב חדשה
+	Snapshot 1	תמונת מצב 1
+	Step Forward	צעד קדימה
+	Step Backward	צעד אחורה
+	Nonlinear History	היסטוריה לא ליניארית
+	Set New Snapshot as Default	הגדר תמונת מצב חדשה כברירת מחדל
+	Automatically Create First Snapshot	צור אוטומטית תמונת מצב ראשונה
+	Automatically Create New Snapshot When Saving	צור אוטומטית תמונת מצב חדשה בעת שמירה
+	Show New Snapshot Dialog by Default	הצג כברירת מחדל את תיבת הדו-שיח של תמונת מצב חדשה
+	Clear History	נקה היסטוריה
+	Panel Options…	אפשרויות פאנל…
+	View menu	תפריט תצוגה
+	Keep view in sync	שמור על תצוגה מסונכרנת
+	{zoom}%	{zoom}%
+	Mouse Controls	בקרות עכבר
+	Initial Direction of Stroke	כיוון התחלתי של המשיכה
+	Direction of Stroke	כיוון המשיכה
+	Humidity	לחות
+	Auto Clean Brush	ניקוי מברשת אוטומטי
+	Spacing:	ריווח:
+	New Layer from Brush	שכבה חדשה ממברשת
+	New Brush	מברשת חדשה
+	New Tool Preset	הגדרה קבועה חדשה לכלי
+	Auto-Leading	ריווח אוטומטי
+	Scale Horizontally	קנה מידה אופקי
+	Scale Vertically	קנה מידה אנכי
+	Baseline Shift	הסטת קו הבסיס
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac חד
+	Mac Crisp	Mac ברור
+	Mac Strong	Mac חזק
+	Mac Smooth	Mac חלק
+	Superscript	כתב עילי
+	Subscript	כתב תחתי
+	Ligature	ליגטורה
+	Alternative	חלופה
+	Ultra Light	קל במיוחד
+	Extra Light	קל מאוד
+	Semi Bold	חצי מודגש
+	Extra Bold	מודגש מאוד
+	Ultra Bold	מודגש במיוחד
+	Condensed	דחוס
+	First Line Indent	כניסת שורה ראשונה
+	Hanging Punctuation	פיסוק תלוי
+	Roman Hanging Punctuation	פיסוק תלוי לטיני
+	Avoid Widows/Orphans	הימנע משורות אלמנות/יתומות
+	Compose	הרכב
+	Adobe Single-line Composer	מלחין שורה אחת של Adobe
+	Adobe Every-line Composer	מלחין כל שורה של Adobe
+	Word Spacing	ריווח מילים
+	Letter Spacing	ריווח אותיות
+	Glyph Scaling	קנה מידה של גליפים
+	Auto-leading %	ריווח אוטומטי %
+	Single Word Justification	צידוק מילה יחידה
+	Justify	ישר
+	Glyph	גליף
+	Alternates for Current Selection	חלופות לבחירה הנוכחית
+	Digits	ספרות
+	Path:	נתיב:
+	Path to Illustrator…	נתיב ל-Illustrator…
+	Clipping Path	נתיב חיתוך
+	New Path	נתיב חדש
+	Duplicate Path	שכפל נתיב
+	Auto-Hide	הסתר אוטומטית
+	X	X
+	Y	Y
+	Frame Sync	סנכרון פריימים
+	Quick Sync	סנכרון מהיר
+	Audio	אודיו
+	Frame Duration	משך פריים
+	Loop	לולאה
+	Split at Playhead	פצל בראש הפלייבק
+	Flatten Frames Into Clips	מזג פריימים לקליפים
+	Flatten Frames Into Layers	מזג פריימים לשכבות
+	Convert Frames > Video Layers	המר פריימים > שכבות וידאו
+	New Video Layer	שכבת וידאו חדשה
+	New Video Group	קבוצת וידאו חדשה
+	Limit Playback	הגבל הפעלה
+	Enable Timeline Quick Config	הפעל תצורה מהירה של ציר הזמן
+	Set Start Timecode…	הגדר קוד זמן התחלתי…
+	Timecode	קוד זמן
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	זמן נוכחי
+	Out	סיום
+	In	התחלה
+	Duration	משך
+	Repeat	חזור
+	Play Once	הפעל פעם אחת
+	Info Options…	אפשרויות מידע…
+	First Color Readout	קריאת צבע ראשונה
+	Second Color Readout	קריאת צבע שנייה
+	Actual Color	צבע בפועל
+	Grayscale Slider	מחוון גווני אפור
+	Web Color	צבע ווב
+	HSB Color	צבע HSB
+	Total Ink	סך כל הדיו
+	Opacity Mask	מסכת אטימות
+	Document Size	גודל מסמך
+	Timing	תזמון
+	Status Information	פרטי מצב
+	Saved Multichannel	רב-ערוצי שמור
+	Mouse Coordinates	קואורדינטות עכבר
+	Ruler Units	יחידות סרגל
+	Hide	הסתר
+	Restore last viewed comp	שחזור קומפוזיציה צפייה אחרונה
+	Select All Layers	בחר את כל השכבות
+	Keep proportions	שמור פרופורציות
+	Interpolation	אינטרפולציה
+	Caption	כיתוב
+	Caption Credits	קרדיטים לכיתוב
+	Keywords	מילות מפתח
+	Copyright Info URL	כתובת אתר לפרטי זכויות יוצרים
+	Copyright Status	מצב זכויות יוצרים
+	Copyrighted	מוגן בזכויות יוצרים
+	Public Domain	נחلات הציבור
+	Unknown	לא ידוע
+	Credit	קרדיט
+	Transmission Reference	סימוכין לשידור
+	Urgency	דחיפות
+	High	גבוהה
+	Low	נמוכה
+	Category	קטגוריה
+	Supplemental Categories	קטגוריות נוספות
+	Object Name / Title	שם אובייקט / כותרת
+	Date Created	תאריך יצירה
+	City	עיר
+	Province / State	מחוז / מדינה
+	Country	מדינה
+	Byline	מחבר
+	Byline Title	תואר מחבר
+	Phone	טלפון
+	Email	אימייל
+	URLs	כתובות אתר
+	Last Modified	שינוי אחרון
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	דגם מצלמה
+	Camera Make	יצרן מצלמה
+	EXIF Version	גרסת EXIF
+	Exposure Program	תוכנית חשיפה
+	Aperture	מפתח צמצם
+	Shutter Speed	מהירות תריס
+	Metering Mode	מצב מדידה
+	Light Source	מקור אור
+	Flash	פלאש
+	Lens Info	פרטי עדשה
+	ISO Speed	רגישות ISO
+	Subject Distance	מרחק נושא
+	DateTime Original	תאריך ושעה מקוריים
+	Create Date	תאריך יצירה
+	Modify Date	תאריך שינוי
+	Raw Data	נתונים גולמיים
+	Import…	ייבוא…
+	PDF Presentation…	צגת PDF…
+	Create Multiple Picture Packages	יצירת חבילות תמונות מרובות
+	Picture Package…	חבילת תמונות…
+	Web Photo Gallery…	גלריית תמונות לווב…
+	Choose…	בחר…
+	Select Folder…	בחר תיקייה…
+	Override Action "Save" Commands	החלף פקודות "שמור" של פעולה
+	Compatibility	תאימות
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	כלול פרופיל ICC
+	Error File	קובץ שגיאות
+	Stop For Errors	עצור במקרה של שגיאות
+	Log Errors To File	שמור שגיאות בקובץ יומן
+	Errors	שגיאות
+	Settings	הגדרות
+	Settings:	הגדרות:
+	Working Space	מרחב עבודה
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	אפור:
+	Spot:	צבע פנטון:
+	Advanced Controls	פקדים מתקדמים
+	Desaturate Monitor Colors By	הפחת רוויית צבעי צג ב-
+	Blend RGB Colors Using Gamma 1.0	ערבב צבעי RGB באמצעות גاما 1.0
+	Profile Mismatches: Ask When Opening	אי התאמת פרופילים: שאל בעת פתיחה
+	Ask When Pasting	שאל בעת הדבקה
+	Missing Profiles: Ask When Opening	פרופילים חסרים: שאל בעת פתיחה
+	Embed profiles	הטמע פרופילים
+	Ask Before Saving Saved Embedded	שאל לפני שמירת פרופיל מוטמע
+	Coerce to sRGB	המר בכוח ל-sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	גרפיקה וווב
+	Minimalistic	מינימליסטי
+	Expand All Groups	הרحب את כל הקבוצות
+	Photo (2 × 3 in)	תמונה (2 × 3 אינץ')
+	Photo (4 × 6 in)	תמונה (4 × 6 אינץ')
+	Photo (5 × 7 in)	תמונה (5 × 7 אינץ')
+	Photo (8 × 10 in)	תמונה (8 × 10 אינץ')
+	Recent Items	פריטים אחרונים
+	Delete Preset…	מחק הגדרה מראש…
+	Preset Name:	שם הגדרה מראש:
+	Width and Height	רוחב וגובה
+	Color Profile	פרופיל צבע
+	Units	יחידות
+	Create new count group	צור קבוצת ספירה חדשה
+	Adjustment Layer	שכבת התאמה
+	Drag to move the layer	גרור להעברת השכבה
+	Go to Layer	עבור לשכבה
+	After (X)	אחרי (X)
+	Current	נוכחי
+	Reference point location	מיקום נקודת ייחוס
+	Toggle reference point	החלף מצב נקודת ייחוס
+	Add Pins	הוסף סיכות
+	Delete Pins	מחק סיכות
+	Rotate Auto	סיבוב אוטומטי
+	Rotate Fixed	סיבוב קבוע
+	Select Plane	בחר מישור
+	Measure	מדוד
+	Heal	תיקון
+	Heal Off	תיקון כבוי
+	Heal On	תיקון פועל
+	Heal Auto	תיקון אוטומטי
+	Blend	מיזוג
+	Brush Size	גודל מברשת
+	Heal Color	צבע תיקון
+	Result	תוצאה
+	Duplicate	שכפל
+	Fast	מהיר
+	Accurate	מדויק
+	Add to	הוסף אל
+	Subtract from	החסר מ-
+	Intersect with	חתוך עם
+	Capture Comp	לכוד קומפוזיציה
+	No Layer Comps	אין קומפוזיציות שכבה
+	Adobe PDF Presets…	הגדרות מראש של Adobe PDF…
+	3D…	תלת-מימד…
+	Technology Previews…	תצוגות מקדימות טכנולוגיות…
+	Add a mask  (from the selection; ⌥ inverts)	הוסף מסכה (מהבחירה; ⌥ הופך)
+	Add to selection  (⇧)	הוסף לבחירה (⇧)
+	Airbrush: keeps painting while the pointer rests.	אอร์אבראש: ממשיך לצבוע בזמן שהסמן במנוחה.
+	Click the first point or press ↵ to close · Esc cancels	לחץ על הנקודה הראשונה או הקש על ↵ לסגירה · Esc לביטול
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	לחץ כדי להוסיף נקודה · גרור החוצה או ⌘/Ctrl-לחיצה או Delete להסרה
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	לחץ להحלה, ⌥-לחיצה לניקוי דחיות, לחיצה כפולה לאפשרויות סגנון
+	Click to zoom in  ·  ⌥-click to zoom out	לחץ כדי לקרב · ⌥-לחיצה כדי להרחיק
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	לחץ: פינה · גרור: חלק · לחץ על נקודה ראשונה: סגור · ↩ סיום · Esc ביטול
+	Commit Perspective Warp (↩)	בצע עיוות פרספקטיבה (↩)
+	Commit Puppet Warp (↩)	בצע עיוות בובה (↩)
+	Commit any current edits (⌘↩)	בצע שינויים נוכחיים (⌘↩)
+	Commit current crop operation  (↵)	בצע פעולת חיתוך נוכחית (↵)
+	Commit transform (↩)	בצע המרה (↩)
+	Commit warp (↩)	בצע עיוות (↩)
+	Create a new layer  (⇧⌘N)	צור שכבה חדשה (⇧⌘N)
+	Custom pattern	דוגמה מותאمة אישית
+	General Brushes	מברשות כלליות
+	Grid  (⌘')	רשת (⌘')
+	Intersect with selection  (⇧⌥)	חתוך עם בחירה (⇧⌥)
+	New document…     ⌘N	מסמך חדש…     ⌘N
+	Open…     ⌘O	פתח…     ⌘O
+	Rulers  (⌘R)	סרגלים (⌘R)
+	Search commands (⌘K)	חפש פקודות (⌘K)
+	Show Guides  (⌘;)	הצג מדריכים (⌘;)
+	Subtract from selection  (⌥)	החסר מהבחירה (⌥)
+	Uses the foreground and background colors.	משתמש בצבעי החזית והרקע.
+	↑↓ navigate   ↵ run   esc close	↑↓ נווט   ↵ הפעל   esc סגור
+	Adds grain to the soft edges of the brush tip.	מוסיף גרגרים לקצוות הרכים של קצה המברשת.
+	Keeps the current texture when switching presets.	שומר על הטקסטורה הנוכחית בעת מעבר בין הגדרות מראש.
+	Watercolour look: lighter interior, darker rims.	מראה צבעי מים: פנים בהיר יותר, שוליים כהים יותר.
+	Collapse group  (⌥-click: all groups)	כווץ קבוצה (⌥-לחיצה: כל הקבוצות)
+	Expand group  (⌥-click: all groups)	הרحب קבוצה (⌥-לחיצה: כל הקבוצות)
+	Hide the layer's effects  (⌥-click: all layers)	הסתר את אפקטים של השכבה (⌥-לחיצה: כל השכבות)
+	Show the layer's effects  (⌥-click: all layers)	הצג את אפקטים של השכבה (⌥-לחיצה: כל השכבות)
+cameraRaw	Blacks	שחורים
+cameraRaw	Masking	הסתרת מסכה
+cameraRaw	Luminance	לומיננס
+cameraRaw	Color	צבע
+cameraRaw	Vibrance	חיות צבע
+cameraRaw	Color Grading	דירוג צבע
+cameraRaw	Global	כללי
+cameraRaw	Hue	גוון
+cameraRaw	Luminance Detail	פירוט לומיננס
+cameraRaw	Color Detail	פירוט צבע
+cameraRaw	Roughness	חיספוס
+cameraRaw	Whites	לבנים
+	Content-Aware Move Tool	כלי הזזה מבוסס תוכן
+layerLabel	No Color	ללא צבע
+	Preferences…	הגדרות…
+	Actual Pixels	פיקסלים בפועל
+	Clipping Mask	מסכת גזירה
+	Tool Options	אפשרויות כלי
+	Color Picker	בורר צבעים
+	Color Swatches	דגימות צבע
+	Linear Dodge	הבהרה לינארית
+	Preview Image	תצוגה מקדימה של תמונה
+	Save As	שמור בשם
+	Remove All	הסר הכל
+	Unlock	בטל נעילה
+	Enable	הפעל
+	Disable	השבת
+	On	פעיל
+	Clear Selection	נקה בחירה
+	Invert Selection	הפוך בחירה
+	Select Inverse	בחר הפוך
+	Contract	כווץ
+	Sample Size	גודל דגימה
+	Strength	עוצמה
+	Gamma	גاما
+	Input	קלט
+	Input Levels	רמות קלט
+	Output Levels	רמות פלט
+	Layer Styles	סגנונות שכבה
+	Blending Mode	מצב מיזוג
+	Fill Color	צבע מילוי
+	Stroke Color	צבע קו מתאר
+	Stroke Width	עובי קו מתאר
+	Shadow	צל
+	Adjustment Layers	שכבות התאמה
+	Text Layer	שכבת טקסט
+	Documents	מסמכים
+	File Name	שם קובץ
+	File Format	פורמט קובץ
+	Compression	דחיסות
+	Artboards	לוחות ציור
+	Snap to Grid	הצמד לרשת
+	Full Screen	מסך מלא
+	Fullscreen	מסך מלא
+	Workspaces	מרחבי עבודה
+	Show All	הצג הכל
+	Hidden	מוסתר
+	Duplicate Layer	שכפל שכבה
+	Ungroup	בטל קיבוץ
+	Lock Transparent Pixels	נעל פיקסלים שקופים
+	Lock Image Pixels	נעל פיקסלים של תמונה
+	Lock Position	נעל מיקום
+	Lock All	נעל הכל
+	Show Rulers	הצג סרגלים
+	Guide Layout…	פריסת מדריכים…
+	Page Setup…	הגדרת עמוד…
+	Reset Preferences	איפוס העדפות
+	Documentation	תיעוד
+	Check for Updates	בדוק עדכונים
+	Loading…	טעינה…
+	Processing…	מעבד…
+	Saving…	שומר…
+	Exporting…	מייצא…
+	Please wait…	נא להמתין…
+	No selection	אין בחירה
+	No layers	אין שכבות
+	No recent files	אין קבצים אחרונים
+	Unsupported file format	פורמט קובץ אינו נתמך
+	Failed to open file	פתיחת הקובץ נכשלה
+	Failed to save file	שמירת הקובץ נכשלה
+	Operation canceled	הפעולה בוטלה
+	Changes have not been saved.	השינויים לא נשמרו.
+	Are you sure?	האם אתה בטוח?
+	Discard Changes	התעלם משינויים
+	Recent Files	קבצים אחרונים
+	Open File	פתיחת קובץ
+	Save File	שמירת קובץ
+	Save Changes	שמור שינויים
+	Rendering…	רינדור…
+	Importing…	ייבוא…
+	Ready	מוכן
+	Failed	נכשל
+	Warning	אזהרה
+	Information	מידע
+	Retry	נסה שוב
+	Continue	המשך
+	Skip	דלג
+	Resume	המשך
+	Reset All	איפוס הכל
+	Defaults	ברירות מחדל
+	Apply to All	החל על הכל
+	Confirm	אישור
+	Finish	סיום
+	Back	הקודם
+	Next	הבא
+	Previous	קודם
+	More	עוד
+	Less	פחות
+	Manual	ידני
+	Disabled	מושבת
+	Locked	נעול
+	Unlocked	לא נעול
+	Delete…	מחיקה…
+	Create…	יצירה…
+	Edit…	עריכה…
+	Change…	שינוי…
+	Transformation	טרנספורמציה
+	Scaling	שינוי גודל
+	Canvas Size	גודל קנבס
+	Percentage	אחוז
+	Degrees	מעלות
+	Middle	מרכז
+	Diameter	קוטר
+	Intensity	עוצמה
+	Sensitivity	רגישות
+	Softness	רכות
+	Feather Radius	רדיוס נוצה
+	Library	ספרייה
+	Layer Properties	מאפייני שכבה
+	Groups	קבוצות
+	Masks	מסכות
+	Add Mask	הוסף מסכה
+	Delete Mask	מחק מסכה
+	Invert Mask	הפוך מסכה
+	Enable Mask	הפעל מסכה
+	Disable Mask	השבת מסכה
+	Apply Mask	החל מסכה
+	Import Settings	ייבוא הגדרות
+	Export Settings	ייצוא הגדרות
+	Shortcut	קיצור דרך
+	Shortcuts	קיצורי דרך
+	Keyboard	מקלדת
+	Mouse	עכבר
+	Tablet	לוח גרפי
+	Display	צג
+	Panel	לוח
+	Hide Grid	הסתר רשת
+	Fit to Window	התאם לחלון
+	Live Preview	תצוגה מקדימה חיה
+	Before	לפני
+	After	אחרי
+	Compare	השווה
+	File Size	גודל קובץ
+	Filename	שם קובץ
+	Folder	תיקייה
+	Open Folder	פתח תיקייה
+	Choose Folder	בחר תיקייה
+	Browse	עיון
+	Find	מצא
+	Replace	החלף
+	Date	תאריך
+	Learn More	למד עוד
+	Report a Bug	דווח על באג
+	Updates	עדכונים
+	Update	עדכן
+	Restart Required	נדרש הפעלה מחדש
+	Restart	הפעל מחדש
+	Quit	יציאה
+	Quit PhotoSplice	צא מ-PhotoSplice
+	Close Window	סגור חלון
+	New Window	חלון חדש
+	Open Image	פתח תמונה
+	Save Image	שמור תמונה
+	Export Image	ייצא תמונה
+	Import Image	ייבא תמונה
+	Export As	ייצא בשם
+	Export to	ייצא אל
+	Export Options	אפשרויות ייצוא
+	Import Options	אפשרויות ייבוא
+	No Selection	אין בחירה
+	No Document	אין מסמך
+	No Image	אין תמונה
+	No Layers	אין שכבות
+	No Results	אין תוצאות
+	No Results Found	לא נמצאו תוצאות
+	Nothing to Undo	אין מה לבטל
+	Nothing to Redo	אין מה לבצע שוב
+	Changes Saved	השינויים נשמרו
+	Unsaved Changes	שינויים שלא נשמרו
+	Save before closing?	לשמור לפני הסגירה?
+	Are you sure you want to quit?	האם אתה בטוח שברצונך לצאת?
+	The file could not be opened.	לא ניתן היה לפתוח את הקובץ.
+	The file could not be saved.	לא ניתן היה לשמור את הקובץ.
+	Unsupported format	פורמט אינו נתמך
+	Out of memory	זיכרון אזל
+	Permission denied	הגישה נדחתה
+	File not found	הקובץ לא נמצא
+	Operation failed	הפעולה נכשלה
+	Operation completed	הפעולה הושלמה
+	Operation cancelled	הפעולה בוטלה
+	Sharpen Amount	כמות חידוד
+	Sharpen Radius	רדיוס חידוד
+	Sharpen Detail	פרט חידוד
+	Sharpen Masking	מסכת חידוד
+	Noise Luminance	רעש לומיננס
+	Noise Luminance Detail	פרט לומיננס רעש
+	Noise Color	רעש צבע
+	Noise Color Detail	פרט צבע רעש
+	Grain Amount	כמות גרגרים
+	Grain Size	גודל גרגרים
+	Grain Roughness	חיספוס גרגרים
+	Vignette Roundness	עגלגלות וינייט
+	Vignette Feather	ריכוך וינייט
+	Vignette Highlights	אזורים בהירים בווינייט
+	Vignette Style	סגנון וינייט
+	Planes	מישורים
+	Plane	מישור
+	Shadow Amount	כמות צללים
+	Shadow Tone	גוון צללים
+	Shadow Radius	רדיוס צללים
+	Highlight Amount	כמות אזורים בהירים
+	Highlight Tone	גוון אזורים בהירים
+	Highlight Radius	רדיוס אזורים בהירים
+	Midtone	גווני ביניים
+	Black Clip	חיתוך שחורים
+	White Clip	חיתוך לבנים
+	Fuzziness	טשטוש
+	Source Layer	שכבת מקור
+	Neutralize	נטרל
+	Use Selection In Source	השתמש בבחירה במקור
+	Use Selection In Target	השתמש בבחירה ביעד
+	Flame Type	סוג להבה
+	Randomize Length	אורך אקראי
+	Interval	מרווח
+	Adjust Interval For Loops	התאם מרווח עבור לופים
+	Use Custom Color	השתמש בצבע מותאם אישית
+	Flame Lines	קוי להבה
+	Flame Bottom Alignment	יישור תחתית להבה
+	Flame Style	סגנון להבה
+	Flame Shape	צורת להבה
+	Randomize Shapes	צורות אקראיות
+	Frame	מסגרת
+	Arrangement	סידור
+	Thickness	עובי
+	Vine Color	צבע מטפס
+	Flower Color	צבע פרחים
+	Leaf Color	צבע עלים
+	Base Tree Type	סוג עץ בסיס
+	Light Direction	כיוון תאורה
+	Leaves Amount	כמות עלים
+	Leaves Size	גודל עלים
+	Branches Height	גובה ענפים
+	Branches Thickness	עובי ענפים
+	Default Leaves	עלים ברירת מחדל
+	Leaves Color	צבע עלים
+	Custom Branch Color	צבע ענף מותאם אישית
+	Branches Color	צבע ענפים
+	Flat Shading	הצללה שטוחה
+	Date and Time	תאריך ושעה
+	Scale Units	יחידות בקנה מידה
+	Scale Factor	גורם בקנה מידה
+	Area	שטח
+	Perimeter	היקף
+	Circularity	עגלגלות
+	Gray Value (Minimum)	ערך אפור (מינימום)
+	Gray Value (Maximum)	ערך אפור (מקסימום)
+	Gray Value (Mean)	ערך אפור (ממוצע)
+	Gray Value (Median)	ערך אפור (חציוני)
+	Integrated Density	צפיפות משולבת
+	Length	אורך
+	In Black	שחור קלט
+	In White	לבן קלט
+	Out Black	שחור פלט
+	Out White	לבן פלט
+	Tint Color	צבע גוון
+	Stops	נקודות מעבר
+	Center X	מרכז X
+	Center Y	מרכז Y
+	Cell Size	גודל תא
+	Generators	מחוללים
+	Wavelength Min	אורך גל מינימלי
+	Wavelength Max	אורך גל מקסימלי
+	Amplitude Min	משרעת מינימלית
+	Amplitude Max	משרעת מקסימלית
+	Undefined Areas	אזורים לא מוגדרים
+	Preserve	שמור
+	Max Radius	רדיוס מקסימלי
+	Depth Mode	מצבי עומק
+	Solid Front Faces	פאות קדמיות מלאות
+	Mask Incomplete Blocks	מסכת בלוקים חלקיים
+	Stylization	סגנונות
+	Cleanliness	ניקיון
+	Bristle Detail	פרטי זיפים
+	Lighting	תאורה
+	Shine	ברק
+	Max Offset	הזזה מקסימלית
+	Map Document	מסמך מפה
+	Map Path	נתיב מפה
+	Map Layer	שכבת מפה
+	Ridges	רכסים
+	Light Type	סוג אור
+	Light X	אור X
+	Light Y	אור Y
+	Light Z	אור Z
+	Target X	יעד X
+	Target Y	יעד Y
+	Hotspot	נקודה חמה
+	Elevation	הגבהה
+	Ambient	סביבה
+	Warmth	חמימות
+	Gloss	ברק
+	Metallic	מתכתי
+	Ambience	אווירה
+	White Is High	לבן גבוה
+	Reduce Color Noise	הפחת רעש צבע
+	Sharpen Details	חדד פרטים
+	Remove Jpeg Artifact	הסر ארטיפקטים של JPEG
+	Focal Distance	מרחק מוקד
+	Focus	מיקוד
+	Transition	מעבר
+	Radius X	רדיוס X
+	Radius Y	רדיוס Y
+	Pins	סיכות
+	Blur Angle	זווית טשטוש
+	Speed	מהירות
+	Taper	היצרות
+	Start X	התחלה X
+	Start Y	התחלה Y
+	End X	סיום X
+	End Y	סיום Y
+	Kernel	גרעין
+	Input Mode	מצב קלט
+	Row Order	סדר שורות
+	Eliminate	סלק
+	Create By	צור על ידי
+	List	רשימה
+	Pencil Width	רוחב עיפרון
+	Stroke Pressure	לחץ משיכה
+	Paper Brightness	בהירות נייר
+	Number Of Levels	מספר רמות
+	Edge Simplicity	פשטות קצוות
+	Edge Fidelity	נאמנות קצוות
+	Brush Detail	פירוט מברשת
+	Highlight Area	אזור הדגשה
+	Glow Size	גודל זוהר
+	Glow Brightness	בהירות זוהר
+	Brush Type	סוג מברשת
+	Stroke Size	גודל משיכה
+	Stroke Detail	פירוט משיכה
+	Highlight Strength	עוצמת הדגשה
+	Smoothness	חלקות
+	Edge Thickness	עובי קצוות
+	Edge Intensity	עוצמת קצוות
+	Posterization	פוסטריזציה
+	Stroke Length	אורך משיכה
+	Relief	בליטה
+	Definition	הגדרה
+	Texture Coverage	כיסוי טקסטורה
+	Shadow Intensity	עוצמת צلالים
+	Edge Width	רוחב קצוות
+	Edge Brightness	בהירות קצוות
+	Direction Balance	איזון כיוון
+	Black Intensity	עוצמת שחור
+	White Intensity	עוצמת לבן
+	Dark Intensity	עוצמת כהים
+	Custom Pixel Aspect Ratio	יחס גובה-רוחב של פיקסלים בהתאמה אישית
+	32-bit Preview Options	אפשרויות תצוגה מקדימה של 32 סיביות
+	New Guide	קו עזר חדש
+	Join the ArtCraft Discord	הצטרף ל-Discord של ArtCraft
+	Report an Issue	דווח על בעיה
+	Load Files into Stack	טענה קבצים לערימה
+	Statistics	סטטיסטיקה
+	Duplicate Layers	שכפול שכבות
+	Edit Toolbar	ערוך סרגל כלים
+	Import Brushes	ייבא מברשות
+	Load 3D LUT	טען LUT תלת-ממדי
+	New document	מסמך חדש
+	Press keys	לחץ על מקשים
+	Rename Group	שנה את שם הקבוצה
+	Rename Tool Preset	שנה את שם ההגדרה המוקדמת של הכלי
+	Search commands, tools and panels	חפש פקודות, כלים ולוחות
+	Slice Options	אפשרויות פרוסה
+	Rename Brush	שנה את שם המברשת
+	Opening	פתיחה
+	Reading	קריאה
+	Working	עיבוד
+	Accented Edges	קצוות מודגשים
+	Angled Strokes	משיכות זוויתיות
+	Anisotropic	אניזוטropי
+	Around Center	סביב המרכז
+	Artistic	אמנותי
+	Bamboo	במבוק
+	Bas Relief	תבליט נמוך
+	Berries	פירות יער
+	Blast	פיצוץ
+	Bleach Bypass	Bleach Bypass
+	Blocks	בלוקים
+	Brick	לבנה
+	Brush Strokes	משיכות מברשת
+	Burlap	יוטה
+	Candle Light	אור נר
+	Circle	מעגל
+	Clumped	מקבץ
+	Coarse Dots	נקודות גסות
+	Colored Pencil	עיפרון צבעוני
+	Contrasty	בעל ניגודיות
+	Cool	קר
+	Craquelure	סדקים
+	Cross	צלב
+	Cross Process	תהליך צולב
+	Crosshatch	שתי וערב
+	Cutout	גזירה
+	Daisies	חרציות
+	Dark Rough	מחוספס כהה
+	Dark Strokes	משיכות כהות
+	Darken Only	הכהה בלבד
+	Day For Night	יום עבור לילה
+	Deep Blue	כחול עמוק
+	Deep Emerald	אזמרגד עמוק
+	Deep Red	אדום עמוק
+	Deep Yellow	צהוב עמוק
+	Dot	נקודה
+	Double Line	קו כפול
+	Draft	טיוטה
+	Dry Brush	מברשת יבשה
+	Duplication	שכפול
+	Edge Extension	הארכת קצוות
+	Edge Only	קצוות בלבד
+	Enlarged	מוגדל
+	Even Fields	שדות זוגיים
+	Faded Film	סרט דהוי
+	Film Grain	גרעין סרט צילום
+	Fine	עדין
+	Fine Dots	נקודות עדינות
+	Flat	שטוח
+	Fresco	פרסקו
+	From Left	מצד שמאל
+	From Right	מצד ימין
+	Frosted	חלבי
+	Generic	כללי
+	Glass	זכוכית
+	Glowing Edges	קצוות זוהרים
+	Grainy Dots	נקודות גרגיריות
+	Hearts	לבבות
+	Heptagon	שבעוני
+	Hexagon	מששוני
+	Horizontal Only	אופקי בלבד
+	Infinite	אינסופי
+	Ink Outlines	מתוארים בדיו
+	Ivy	קיסوس
+	Left Diagonal	אלכסון שמאלי
+	Level Based	מבוסס רמות
+	Light Rough	מחוספס בהיר
+	Lighten Only	הבהר בלבד
+	Long Lines	קווים ארוכים
+	Long Strokes	משיכות ארוכות
+	Lower	תחתון
+	Medium Dots	נקודות בינוניות
+	Medium Lines	קווים בינוניים
+	Medium Strokes	משיכות בינוניות
+	Mono Contrast	ניגודיות מונוכרומטית
+	Mosaic Tiles	אריחי פסיפס
+	Multiple Flames Along Path	להבות מרובות לאורך הנתיב
+	Multiple Flames One Direction	להבות מרובות בכיוון אחד
+	Multiple Flames Path Directions	להבות מרובות בכיווני הנתיב
+	Multiple Flames Various Length	להבות מרובות באורכים שונים
+	Octagon	שמיניות
+	Odd Fields	שדות אי-זוגיים
+	One Flame Along Path	להבה אחת לאורך הנתיב
+	Out From Center	מהמרכז החוצה
+	Oval	סגלגל
+	Overlay Edge	ה疊 קצוות
+	Palette Knife	סכין פالتה
+	Parallel	מקביל
+	Patchwork	פאץ'-וורק
+	Pentagon	מחומש
+	Point	נקודה
+	Pointed	מחודד
+	Pond Ripples	אדוות בריכה
+	Pyramids	פירמידות
+	Random	אקראי
+	Right Diagonal	אלכסון ימני
+	Rope	חבל
+	Roses	ורדים
+	Sandstone	אבן חול
+	Scallops	צדפים
+	Sepia	ספיה
+	Short Lines	קווים קצרים
+	Short Strokes	משיכות קצרות
+	Simple	פשוט
+	Light Intensity	עוצמת אור
+	Spray Radius	רדיוס התזה
+	Stroke Direction	כיוון משיכה
+	Graininess	גרגיריות
+	Glow Amount	כמות זוהר
+	Clear Amount	כמות ניקוי
+	Distortion	עיוות
+	Ripple Size	גודל אדווה
+	Ripple Magnitude	עוצמת אדווה
+	Charcoal Area	אזור פחم
+	Chalk Area	אזור גיר
+	Charcoal Thickness	עובי פחם
+	Light Dark Balance	איזון בהיר/כהה
+	Foreground Level	רמת קדמה
+	Background Level	רמת רקע
+	Pattern Type	סוג דפוס
+	Image Balance	איזון תמונה
+	Darkness	חשיכה
+	Fiber Length	אורך סיבים
+	Crack Spacing	מרווח סדקים
+	Crack Depth	עומק סדקים
+	Crack Brightness	בהירות סדקים
+	Grain Type	סוג גרעין
+	Tile Size	גודל אריח
+	Grout Width	רוחב רובה
+	Lighten Grout	הבהר רובה
+	Square Size	גודל ריבוע
+	Border Thickness	עובי גבול
+	Correct Distortion	תקן עיוות
+	Correct Vignette	תקן וינייט
+	Correct C A	תקן סטייה כרומטית
+	Auto Scale	התאמה אוטומטית של קנה מידה
+	Red Cyan	אדום-ציאן
+	Blue Yellow	כחול-צהוב
+	Vignette Amount	כמות וינייט
+	Vignette Midpoint	נקודת אמצע של וינייט
+	Constraints	אילוצים
+	Curve Highlights	הדגשות עקומה
+	Curve Lights	אורות עקומה
+	Curve Darks	כהים עקומה
+	Curve Shadows	צלליות עקומה
+	Curve Splits	פיצולי עקומה
+	Point Curve	עקומת נקודות
+	Point Curve Red	עקומת נקודות אדום
+	Point Curve Green	עקומת נקודות ירוק
+	Point Curve Blue	עקומת נקודות כחול
+	Hsl Hue	גוון HSL
+	Hsl Sat	רוויה HSL
+	Hsl Lum	בהירות HSL
+	Grade Shadows	דרג צללים
+	Grade Midtones	דרג טווח ביניים
+	Grade Highlights	דרג הדגשות
+	Grade Global	דרג גלובלי
+	Grade Blending	מיזוג דירוג
+	Grade Balance	איזון דירוג
+	Sine	סינוס
+	Sketch	סקיצה
+	Snowflakes	פיות שלג
+	Sparkle	נצנוץ
+	Spatter	התזה
+	Speckle	מנומר
+	Spin	סיבוב
+	Sprinkles	סוכריות פיזור
+	Squareness	ריבועיות
+	Stagger	הזזה מדורגת
+	Stained Glass	ויטראז'
+	Star	כוכב
+	Stars	כוכבים
+	Stippled	מנוקד
+	Stretch	מתוח
+	Teal Orange	ירוק-כחלחל וכתום
+	Tiny Lens	עדשה זעירה
+	To Center	אל המרכז
+	Unaltered	ללא שינוי
+	Underpainting	צביעת בסיס
+	Underwater	מתחת למים
+	Upper	עליון
+	Vertical Only	אנכי בלבד
+	Vine With Flowers	גפן עם פרחים
+	Vine With Leaves	גפן עם עלים
+	Violent	עז
+	Warm	חם
+	Watercolor	צבעי מים
+	Waves	גלים
+	Wide Blurry	רחב ומטושטش
+	Wide Sharp	רחב וחד
+	Wrap	גלישת טקסט
+	Zigzag	זיגזג
+	Wetness	רטיבות
+	AI Integrations	שילובי בינה מלאכותית
+	Add Noise	הוסף רעש
+	Apply Data Set	החל ערכת נתונים
+	Apply Image	החל תמונה
+	Arbitrary	מותאם אישית
+	Artboard from Group	לוח יצירה מקבוצה
+	Artboard from Layers	לוח יצירה משכבות
+	Artboards to Files	לוחות יצירה לקבצים
+	Artboards to PDF	לוחות יצירה ל-PDF
+	Assign Profile	הקצה פרופיל
+	At	ב-
+	Auto-Align Layers	יישר שכבות אוטומטית
+	Auto-Blend Layers	שלב שכבות אוטומטית
+	Batch	אצווה
+	Border	מסגרת
+	Box Blur	טשטוש תיבה
+	Calculations	חישובים
+	Camera Raw	Camera Raw
+	Camera Raw Filter	מסנן Camera Raw
+	Channel1	ערוץ 1
+	Channel2	ערוץ 2
+	Channel3	ערוץ 3
+	Channel4	ערוץ 4
+	Clone	שכפל
+	Color Decontaminate	ניקוי זליגת צבע
+	Color Halftone	חצאי גוונים צבעוניים
+	Color Lookup Tables	טבלאות חיפוש צבע
+	Color Settings	הגדרות צבע
+	Color Table	טבלת צבעים
+	Conditional Mode Change	שינוי מצב מותנה
+	Content-Aware Fill	מילוי על בסיס תוכן
+	Convert to Linked	המר לאובייקט מקושר
+	Convert to Profile	המר לפרופיל
+	Crystallize	הפוך לגבישי
+	Data	נתונים
+	Data Sets as Files	ערכות נתונים כקבצים
+	De-Interlace	בטל שזירת שורות
+	Define Brush Preset	הגדר הגדרות קבועות מראש של מברשת
+	Define Custom Shape	הגדר צורה מותאמת אישית
+	Define Pattern	הגדר דוגמה
+	Defringe	הסר שולות צבע
+	Diffuse	פזר
+	Diffuse Glow	זוהר מבוזר
+	Displace	הסתح
+	Do you want to save you made to “{name}” before quitting?	האם ברצונך לשמור את השינויים שביצעת ב-“{name}” לפני היציאה?
+	Dust & Scratches	אבק ושריטות
+	Export Contents	ייצא תוכן
+	Export Preferences	ייצא העדפות
+	Export/Import Presets	ייצא/ייבא הגדרות קבועות מראש
+	Extrude	בצע שחול
+	Fibers	סיבים
+	Field Blur	טשטוש שדה
+	File Info	פרטי קובץ
+	Filter Gallery	גלריית מסננים
+	Find and Replace Text	מצא והחלף טקסט
+	Fit Image	התאם תמונה
+	Flame	להבה
+	Focus Area	אזור מיקוד
+	Gaussian Blur	טשטוש גאוס    ani
+	Global Light	תאורה גלובלית
+	Group from Layers	קבוצה משכבות
+	HDR Toning	התאמת גווני HDR
+	High Pass	מסנן מעבר גבוה
+	Highlight	אזורים מוארים
+	Image Processor	מעבד תמונות
+	Install Plug-in	התקן תוסף
+	Interpret Footage	פרש חומר גלם
+	Iris Blur	טשטוש קשתית
+	Jag	שן מסור
+	Label	תווית
+	Layer Comps to Files	מצבי שכבה לקבצים
+	Layer Content Options	אפשרויות תוכן שכבה
+	Layer From Background	שכבה מרקע
+	Layer from Background	שכבה מרקע
+	Layers to Files	שכבות לקבצים
+	Legacy	ישן
+	Lens Blur	טשטוש עדשה
+	Lens Correction	תיקון עדשה
+	Lens Flare	החזר עדשה
+	Lighting Effects	אפקטי תאורה
+	Liquify	הזלה
+	Lock Layers	נעל שכבות
+	Lum	הארה
+	Match Color	התאם צבע
+	Merge to HDR Pro	מיזוג ל-HDR Pro
+	Mezzotint	חצי צבעון
+	Mosaic	פסיפס
+	Motion Blur	טשטוש תנועה
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	גרייה ושחרור קבצים מקומיים אינם נתמכים עדיין ב-Wayland. השתמש ב-File › Open, או הפעל את PhotoSplice תחת XWayland עם `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	זוהר ניאon
+	New Guide Layout	פריסת מדריכים חדשה
+	New Video Layer from File	שכבת וידאו חדשה מקובץ
+	Ocean Ripple	גלי אוקיינוס
+	Oil Paint	ציור שמן
+	Open As	פתח כ-
+	Package	ארז חבילה
+	Paint Daubs	כתמי צבע
+	Path Blur	טשטוש נתיב
+	Paths to Illustrator	נתיבים ל-Illustrator
+	Photomerge	Photomerge
+	Picture Frame	מסגרת תמונה
+	Pinch	צביטה
+	Place Embedded	הכנס משובץ
+	Place Linked	הכנס מקושר
+	Place Scale Marker	הכנס סמן בקנה מידה
+	Plastic Wrap	עטיפת פלסטיק
+	Pointillize	נקודות
+	Polar Coordinates	קואורדינטות קוטביות
+	Polar To Rectangular	מקוטבי למלבני
+	Poster Edges	קצוות פוסטר
+	Preset Manager	מנהל הגדרות קבועות מראש
+	Profile	פרופיל
+	Radial Blur	טשטוש רדיאלי
+	Raw Defaults	ברירות מחדל של Raw
+	Rectangular To Polar	ממלבני לקוטבי
+	Reduce Noise	הפחת רעש
+	Relink to File	קישור מחדש לקובץ
+	Render Video	יצירת סרטון
+	Replace Color	החלף צבע
+	Replace Contents	החלף תוכן
+	Replace Footage	החלף חומר גלם
+	Resolve Missing Fonts	פתור גופנים חסרים
+	Ripple	אדווה
+	Rough Pastels	פסטל גס
+	Sat	רוויה
+	Save a Copy	שמור עותק
+	Save for Web (Legacy)	שמור עבור האינטרנט (ישן)
+	Scale Effects	שנה קנה מידה לאפקטים
+	Script Events Manager	מנהל אירועי סקריפט
+	Search menus	חפש בתפריטים
+	Seed	גרעין אקראי
+	Select and Mask	בחר והסתר במסכה
+	Set Measurement Scale	הגדר קנה מידה מדידה
+	Shadows/Highlights	צללים/אזורים מוארים
+	Shape Blur	טשטוש צורה
+	Shear	גזירה
+	Smart Blur	טשטוש חכם
+	Smart Sharpen	חדות חכמה
+	Smudge Stick	מקל טשטוש
+	Solid Color	צבע אחיד
+	Spherize	הפוך לכדור
+	Spin Blur	טשטוש סיבוב
+	Spot	זרקור
+	Sprayed Strokes	משיכות מכחול מרוססות
+	Strokes	משיכות מכחול
+	Sumi-e	סומי-אי
+	Surface Blur	טשטוש משטח
+	Texturizer	יוצר מרקם
+	Tiles	אריחים
+	Tilt-Shift	הטיה-הזזה
+	Trace Contour	עקוב אחר קו מתאר
+	Trap	טרפינג
+	Tree	עץ
+	Trim	גזום
+	Turbulent	טורבולנטי
+	Twirl	סחרור
+	Unsharp Mask	מסכת חדות
+	Use File › Open to open an image.	השתמש ב-File › Open כדי לפתוח תמונה.
+	Vanishing Point	נקודת מגוז
+	Variable Data Sets	ערכות נתונים משתנות
+	Video Frames to Layers	פריימים של וידאו לשכבות
+	WIA Support	תמיכת WIA
+	Warp Text	עוות טקסט
+	Wind	רוח
+	ZigZag	זיגזג
+	Vertical Type Tool	כלי טקסט אנכי
+	About {app}	אודות {app}
+	Hide {app}	הסתר את {app}
+	Quit {app}	צא מ-{app}
+	Services	שירותים
+	Hide Others	הסתר אחרים
+	Lut	LUT
+	Cooling L B B	קירור (LBB)
+	Cooling80	קירור 80
+	Cooling82	קירור 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	עדשת פריים קולנועית
+	Prime105	פריים 105 מ"מ
+	Prime35	פריים 35 מ"מ
+	Rgb	RGB
+	Warming L B A	חימום (LBA)
+	Warming81	חימום 81
+	Warming85	חימום 85
+	Good	טוב
+	Best	מיטבי
+	Adjustment Properties	מאפייני התאמה
+	Default Foreground and Background Colors	צבעי חזית רקע ברירת מחדל
+	Move Layer	הזוז שכבה
+	Rectangular Selection	בחירה מלבנית
+	Reorder Layer	סדר שכבה מחדש
+	Select Layer	בחר שכבה
+	Set Colors	הגדר צבעים
+	Switch Foreground and Background Colors	החלף בין צבע חזית ורקע
+	Target	יעד
+	Make Work Path…	צור נתיב עבודה…
+	Create Vector Mask	צור מסכה וקטורית
+	Make Selection…	צור בחירה…
+	Fill Path…	מלא נתיב…
+	Clipping Path…	נתיב חיתוך…
+	Free Transform Path	המרת נתיב חופשית
+	Unite Shapes at Overlap	אחד צורות בחפיפה
+	Subtract Shapes at Overlap	החסר צורות בחפיפה
+	Copy Fill	העתק מילוי
+	Copy Complete Stroke	העתק קו מכחול מלא
+	Paste Fill	הדבק מילוי
+	Paste Complete Stroke	הדבק קו מכחול מלא
+	Dark Gray	אפור כהה
+	Medium Gray	אפור בינוני
+	Select Custom Color…	בחר צבע מותאם אישית…
+	Color Picker (Custom Canvas Color)	בורר צבעים (צבע בד מותאם אישית)
+	Duplicate Channel	שכפל ערוץ
+	Delete Channel	מחק ערוץ
+	Rename Channel…	שנה שם ערוץ…
+	Merge Spot Channel	אחד ערוץ צבע מיוחד
+	Convert to Alpha Channel	המר לערוץ אלפא
+	Exit Quick Mask	צא ממסכה מהירה
+	New Channel…	ערוץ חדש…
+	New Spot Channel…	ערוץ צבע מיוחד חדש…
+	Split Channels	פצל ערוצים
+	Merge Channels…	אחד ערוצים…
+	Color Indicates Masked Areas	הצבע מציין אזורים ממוסכים
+	Color Indicates Selected Areas	הצבע מציין אזורים נבחרים
+	✓ Color Indicates Masked Areas	✓ הצבע מציין אזורים ממוסכים
+	✓ Color Indicates Selected Areas	✓ הצבע מציין אזורים נבחרים
+	Up	למעלה
+	To	אל
+	Shallow	רדוד
+	Deep	עמוק
+	Blend Interior Effects as Group	שלב אפקטים פנימיים כקבוצה
+	Blend Clipped Layers as Group	שלב שכבות מנוסרות כקבוצה
+	Transparency Shapes Layer	שכבת צורות שקיפות
+	Layer Mask Hides Effects	מסכת שכבה מסתירה אפקטים
+	Vector Mask Hides Effects	מסכה וקטורית מסתירה אפקטים
+	General Blending	מיזוג כללי
+	This Layer:	שכבה זו:
+	Underlying Layer:	שכבה תחתona:
+	Nothing to paste: the clipboard holds no image	אין מה להדביק: לוח העריכה אינו מכיל תמונה
+	Preferences saved	ההעדפות נשמרו
+	Invalid panel layout; restored the default dock	פריסת לוחות לא תקינה; שחזור עגינת ברירת המחדל
+	Preferences were reset: {error}	ההעדפות אופסו: {error}
+	Recovered {name}	שחזור {name} בוצע
+	Couldn't save preferences: {error}. Retrying…	שמירת ההעדפות נכשלה: {error}. מנסה שוב…
+	Autosave failed: {error}	השמירה האוטומטית נכשלה: {error}
+	Exported presets to {path}	קבוצות ההגדרות מיוצאות אל {path}
+	Ran script {name}	הסקריפט {name} הופעל
+	Sent to the printer ({spooler})	נשלח למדפסת ({spooler})
+	Printed to {path}	הודפס אל {path}
+	Exported {path} ({size})	יוצא אל {path} ({size})
+	Exported {path}	יוצא אל {path}
+	Added swatch {name}	דגימת הצבע {name} נוספה
+	Step {step} ({id}) failed: {error}	השלב {step} ({id}) נכשל: {error}
+	Could not rename the action: {error}	לא ניתן לשנות את שם הפעולה: {error}
+	Action playback failed: {error}	הפעלת הפעולה נכשלה: {error}
+	Clone source set at {x}, {y}	מקור השיבוט הוגדר ב-{x}, {y}
+	Color management: {error}	ניהול צבע: {error}
+	Opened {url}	הכתובת {url} נפתחה
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	אין צורה מותאמת אישית "{name}": בחר אחת בסרטיית האפשרויות או תחת חלון › צורות
+	Saved a copy as {path}	עותק נשمر בשם {path}
+	Exported contents to {path}	התוכן יוצא אל {path}
+	{label} is not available: {reason}	הפריט {label} אינו זמין: {reason}
+	Saved {path}; image assets: {n} in {dir}	נשמר אל {path}; משאבי תמונה: {n} בתוך {dir}
+	{message} (notes: {n}; {warning})	{message} (הערות: {n}; {warning})
+	Preferences can't be saved	לא ניתן לשמור את ההעדפות
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice מנסה שוב; עד שהשמירה תצליח, השינויים בהעדפות יאבדו עם הסגירה.
+	GPU retry scheduled	תוזמן ניסיון חוזר ל-GPU
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	שמור את עבודתך והפעל מחדש את PhotoSplice כדי לנסות שוב את האצת ה-GPU. עיבוד ה-CPU נותר פעיל עבור הפעלה זו.
+	GPU device was lost; using the CPU renderer.	התקן ה-GPU אבד; משתמש במעבד ה-CPU.
+	GPU error; using the CPU renderer.	שגיאת GPU; משתמש במעבד ה-CPU.
+	Couldn't open {name}: {error}	לא ניתן לפתוח את {name}: {error}
+	Toggle the Brush Settings panel	הצג/הסתר את לוח הגדרות המברשת
+	New Brush Preset	קבוצת מברשת חדשה
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	בטל קישור
+	Link	קשר
+	layer mask	מסכת שכבה
+	vector mask	מסכה וקטורית
+	Commit transform	בצע טرנספורמציה
+	Cancel transform	בטל טרנספורמציה
+	Scroll menu up	גלול תפריט למעלה
+	Scroll menu down	גלול תפריט למטה
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	יש לרستر את שכבת הטקסט הזו לפני ההמשך. הטקסט לא יתן עוד לעריכה. האם לרستر את הטקסט?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	יש לרستر את שכבת הצורה הזו לפני ההמשך. היא לא תהיה עוד ניתנת לעריכה כצורה. האם לרستر את הצורה?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	יש לרستر אובייקט חכם זה לפני ההמשך. תוכנו לא יהיה עוד בר-עריכה. האם לרستر את האובייקט החכם?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	יש לרستر את שכבת המילוי הזו לפני ההמשך. תוכן המילוי שלה לא יהיה עוד בר-עריכה. האם לרستر את השכבה?
+	This layer must be rasterized before proceeding.	יש לרستر שכבה זו לפני ההמשך.
+	Color Picker (Background Color)	בורר צבעים (צבע רקע)
+	Color Picker (Foreground Color)	בורר צבעים (צבע קדמה)
+	Adwaita (Light)	Adwaita (בהיר)
+	Adwaita (Dark)	Adwaita (כהה)
+	Breeze Light	Breeze בהיר
+	Breeze Dark	Breeze כהה
+	Solarized Dark	סולარიזד כהה
+	Open Recent is unavailable on the web	פקודת "פתח פריטים אחרונים" אינה זמינה באינטרנט
+	Graphics adapter: {adapter}	מתאם גרפי: {adapter}
+	Backend: {backend} ({type})	מנגנון ביצוע (Backend): {backend} ({type})
+	Driver: {driver}	מנהל התקן (Driver): {driver}
+	GPU backend preference: {backend}	עדיפת מנגנון GPU: {backend}
+	Selected at launch: {backend}	נבחר בהפעלה: {backend}
+	Image compositor: {processor}	מלחין תמונות: {processor}
+	Fallback: {reason}	גיבוי (Fallback): {reason}
+	This session: {reason}	הפעלה זו: {reason}
+	Window renderer: {renderer}	מעבד חלונות: {renderer}
+	Software adapter	מתאם תוכנה
+	Graphics adapter	מתאם גרפי
+	unknown	לא ידוע
+	unknown type	סוג לא ידוע
+	auto	אוטומטי
+	Platform: {os} {arch}	פלטפורמה: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	הקריאה הקודמת נשמרה; הקריאה החוזרת האחרונה נכשלה: {reason}
+	Monitor profile: {profile}	פרופיל צג: {profile}
+	Display profiles: {reason}	פרופילי תצוגה: {reason}
+	Monitor profile in use on {display}: {profile}	פרופיל הצג בשימוש על {display}: {profile}
+	Monitor profile in use: {profile}	פרופיל הצג בשימוש: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	הבד מוצג כ-sRGB. בחר פרופיל צג תחת עריכה › הגדרות צבע.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	הבד על {display} מוצג כ-sRGB. בחר פרופיל צג תחת עריכה › הגדרות צבע.
+	Display profile not used	פרופיל התצוגה אינו בשימוש
+	Monitor profile on {display} (main window): {profile}	פרופיל צג על {display} (חלון ראשי): {profile}
+	Monitor profile on {display}: {profile}	פרופיל צג על {display}: {profile}
+	manual	ידני
+	fallback	חלופי
+	Importing {what} from {file}…	מייבא את {what} מתוך {file}…
+	brushes	מברשות
+	gradients	מעברי צבע
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	יובא מברשת {n} מתוך {file}|יובאו {n} מברשות מתוך {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	יובא מעבר צבע {n} מתוך {file}|יובאו {n} מעברי צבע מתוך {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	יובא דפוס {n} מתוך {file}|יובאו {n} דפוסים מתוך {file}
+	Data Set: {name}  ({index}/{total})	ערכת נתונים: {name}  ({index}/{total})
+	(none)	(ללא)
+navigator	Zoom	זום
+	Apply {option}: {state}	החל את {option}: {state}
+	on	מופעל
+	off	כבוי
+	This adjustment ({key}) is kept as imported and can't be edited yet.	התאמה זו ({key}) נשמרת כפי שיובאה ולא ניתן לערוך אותה עדיין.
+	Join the ArtCraft Discord ({url})	הצטרף לשרת הדיסקורד של ArtCraft ({url})
+	{index} of {total}	{index} מתוך {total}
+	{shortcut} assigned.	קיצור הדרך {shortcut} הוקצה.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	קיצור הדרך {shortcut} כבר בשימוש על ידי {commands} ויוסר ממנו כאשר תלחץ על אישור.
+	Object Finder	מאית אובייקטים
+	No object found there — drag a rectangle around it	לא נמצא אובייקט שם — גרור מלבן סביבו
+	Remove after each stroke	הסר לאחר כל משיכה
+	Apply the removal ({key})	החל את ההסרה ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	משיכות להסרה: {n} (Enter מיישם, Esc מבטל)
+	Show home recent files	הצג קבצים אחרונים במסך הבית
+	Clear Brush Controls	נקה פקדי מברשת
+	Reset All Locked Settings	אפס את כל ההגדרות הנעולות
+	Copy Texture to Other Tools	העתק טקסטורה לכלים אחרים
+	Load Actions…	טען פעולות…
+	Save Actions…	שמור פעולות…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	נטענה פעולה {n} מתוך {file}|נטענו {n} פעולות מתוך {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	לשלב {n} אין עדיין מקביל ב-PhotoSplice|ל-{n} שלבים אין עדיין מקביל ב-PhotoSplice
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	נשמרה פעולה {n} אל {file}|נשמרו {n} פעולות אל {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	הושמט שלב {n} חסר מקביל ב-Photoshop|הושמטו {n} שלבים חסרי מקביל ב-Photoshop
+	File Naming	מתן שמות לקבצים
+	Starting serial	מספר סידורי התחלתי
+	Insert Stop…	הוסף עצירה…
+	Save Set…	שמור סט…
+	Message:	הודעה:
+	Allow Continue	אפשר המשך
+	Show dialog during playback	הצג תיבת דו-שיח במהלך ההפעלה
+	Select an action first	בחר פעולה תחילה
+	Action playback stopped	הפעלת הפעולה הופסקה
+	Step {step} is waiting for its dialog	השלב {step} ממתין לתיבת הדו-שיח שלו
+@plural	{n} action|{n} actions	פעולה {n}|{n} פעולות
+	Background (Default)	רקע (ברירת מחדל)
+	Include All Subfolders	כלול את כל תיקיות המשנה
+	Auto Add/Delete	הוספה/מחיקה אוטומטית
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	אל תסמן גם את "תמונת מראה" בהגדרות ההדפסה: שתי ההיפוכים מבטלים זה את זה.
+	Print Settings…	הגדרות הדפסה…
+	Remember to turn off the printer's own colour management in Print Settings…	זכור לכבות את ניהול הצבע של המדפסת עצמה בהגדרות ההדפסה…
+	Sent to {printer}	נשלח אל {printer}
+	set in Print Settings…	מוגדר בהגדרות ההדפסה…
+	ICO is limited to 256 × 256 pixels	קובצי ICO מוגבלים ל-256 × 256 פיקסלים
+	Use the embedded profile ({profile})	השתמש בפרופיל המוטמע ({profile})
+	Convert to the working space ({profile})	המר למרחב העבודה ({profile})
+	Remember this choice for future images	זכור בחירה זו עבור תמונות עתידיות
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	הפעל מחדש את ההודעה באמצעות "שאל במקרה של אי-התאמה" תחת עריכה › הגדרות צבע.
+	Button Mode	מצב לחצנים
+	Button Mode On	מצב לחצנים מופעל
+	Darken Interface	הכהה ממשק
+	Lighten Interface	הבהр ממשק
+	Technique	טכניקה
+	Chisel Hard	גילוף קשיח
+	Chisel Soft	גילוף רך
+	Open color-less EXR as ACEScg	פתח קובצי EXR ללא צבע כ-ACEScg
+	Adobe-rgb-compat	Adobe RGB (תואם)
+	Arc Lower	קשת תחתונה
+	Arc Upper	קשת עליונה
+	Arrows	חיצים
+	Ask On Mismatch	שאל במקרה של אי-התאמה
+	Ask On Missing	שאל במקרה של חוסר
+	Ask On Paste	שאל בעת הדבקה
+	Based On	מבוסס על
+	Basic Latin	לטיני בסיסי
+	Bend	כיפוף
+	Blend Text Gamma	מזג גמא טקסט
+	Bloat	נפיחות
+	Bpc	פיצוי נקודה שחורה
+	Coated-cmyk	CMYK מצופה
+	Convert	המר
+	Currency	מטבעות
+	Cyrillic	קיריلي (Cyrillic)
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	גרור תיבת חיתוך · גרור בפנים כדי להזיז · הקצוות משנים גודל (יחס {ratio}, מרכז {centre}) · מקש רווח מזיז בזמן הציור · {commit} מאשר · Esc מבטל
+	Drag: draw freehand · Release on the start point: close	גרור: צייר ביד חופשית · שחרר בנקודה הראשונה: סגור
+	Forward Warp	עיוות קדימה
+	Freeze Lasso	לאו הקפאה
+	Freeze Mask	מסכת הקפאה
+	Gray-gamma-2.2	אפור גמא 2.2
+	Greek	יוונית
+	Horizontal Distortion	עיוות אופקי
+	Intent	כוונה
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	ריווח אותיות (Kerning): מטריקה, אופטי או ערך ב-1/1000 em (Alt+←/→ בסמן)
+	Latin 1	לטיני 1
+	Latin Extended-A	לטיני מורחב-A
+	Latin Extended-B	לטיני מורחב-B
+	Linear-srgb	sRGB לינארי
+	Mask Channel	ערוץ מסכה
+	Mask None	ללא מסכה
+	Math Symbols	סימנים מתמטיים
+	Monitor Profile	פרופיל צג
+	Numbers	מספרים
+	Pick Color From Image	בחר צבע מהתמונה
+	Policy Cmyk	מדיניות CMYK
+	Policy Gray	מדיניות אפור
+	Policy Rgb	מדיניות RGB
+	Prophoto-compat	ProPhoto RGB (תואם)
+	Pucker	כיווץ
+	Push Left	דחוף שמאלה
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	שחזר הכל
+	Save Path	שמור נתיב
+	Sgray	sGray
+	Source Channel	ערוץ מקור
+	Source Invert	הפוך מקור
+	Source1 Channel	ערוץ מקור 1
+	Source1 Invert	הפוך מקור 1
+	Source2 Channel	ערוץ מקור 2
+	Source2 Invert	הפוך מקור 2
+	Temporary	זמני
+	Thaw Mask	הפשר מסכה
+	Twirl Clockwise	סחרור עם כיוון השעון
+	Twirl Counterclockwise	סחרור נגד כיוון השעון
+	Vertical Distortion	עיוות אנכי
+	Working Cmyk	CMYK עבודה
+	Working Gray	אפור עבודה
+	Working Rgb	RGB עבודה
+	blue	כחול
+	gray	אפור
+	green	ירוק
+	none	ללא
+	orange	כתום
+	red	אדום
+	violet	סגול
+	yellow	צהוב
+	Export As: {name}	ייצא בשם: {name}
+	Color Sampler Tool	כלי דגימת צבע
+	Proof Setup…	הגדרת תצוגה מקדימה…
+	Toggle Layer Mask Overlay	הצג/הסתר שכבת כיסוי מסכה
+	Increase Type Size	הגדל גודל טקסט
+	Decrease Type Size	הקטן גודל טקסט
+	Increase Type Size by 10	הגדל גודל טקסט ב-10
+	Decrease Type Size by 10	הקטן גודל טקסט ב-10
+	Target Composite Channel	ערוץ מרוכב יעד
+	Target Channel 3	ערוץ יעד 3
+	Target Channel 4	ערוץ יעד 4
+	Target Channel 5	ערוץ יעד 5
+	Target Channel 6	ערוץ יעד 6
+	Target Channel 7	ערוץ יעד 7
+	Target Channel 8	ערוץ יעד 8
+	Target Channel 9	ערוץ יעד 9
+	Fill with Foreground Color	מלא בצבע קדמה
+	Fill with Background Color	מלא בצבע רקע
+	Fill with Foreground Color, Preserve Transparency	מלא בצבע קדמה, שמור שקיפות
+	Fill with Background Color, Preserve Transparency	מלא בצבע רקע, שמור שקיפות
+	Decrease Brush Size	הקטן גודל מברשת
+	Increase Brush Size	הגדל גודל מברשת
+	Decrease Brush Hardness	הקטן קשיות מברשת
+	Increase Brush Hardness	הגדל קשיות מברשת
+	Space	רווח
+	Hand Tool (hold)	כלי היד (החזק)
+	Zoom In (hold, drag to scrub)	הגדל (החזק, גרור לגלילה רציפה)
+	Zoom Out (hold)	התרחק (החזק)
+	Erase with Brush or Pencil (hold)	מחיקה באמצעות מברשת או עיפרון (לחיצה ממושכת)
+	Author Title	כותרת המחבר
+	Copyright Url	כתובת URL של זכויות יוצרים
+	Title	כותרת
+	Working-cmyk	CMYK לעבודה
+	Simulate Paper	הדמיית נייר
+	Warming Filter (85)	מסנן חימום (85)
+	Cw	בכיוון השעון
+	Ccw	נגד כיוון השעון
+	Nearest	הקרוב ביותר
+	R G B	R G B
+	W:	ר:
+	A:	א:
+	Pattern Fill…	מילוי דוגמה…
+	Any	כלשהו
+	Cmyk	Cmyk
+	Dont Enlarge	אל תגדיל
+	Change Find	שנה ומצא
+	Case Sensitive	התאמת רישיות
+	Whole Word	מילה שלמה
+	Forward	קדימה
+	Checkerboard	לוח שחמט
+	The document does not have an embedded colour profile. Working space: {working}.	למסמך אין פרופיל צבע מוטמע. מרחב עבודה: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	למסמך יש פרופיל צבע מוטמע שאינו תואם למרחב העבודה.\\nמוטמע: {embedded}\\nעבודה: {working}
+cameraRaw	Balance	איזון
+cameraRaw	Clarity	בהירות
+cameraRaw	Color Mixer	מערבל צבעים
+cameraRaw	Contrast	ניגודיות
+cameraRaw	Curve	עקומה
+cameraRaw	Dehaze	הסרת אובך
+cameraRaw	Detail	פרט
+cameraRaw	Effects	אפקטים
+cameraRaw	Exposure	חשיפה
+cameraRaw	Feather	נוצות
+cameraRaw	Highlights	אזורים מוארים
+cameraRaw	Midpoint	נקודת אמצע
+cameraRaw	Midtones	גווני ביניים
+cameraRaw	Radius	רדיוס
+cameraRaw	Roundness	עגלגלות
+cameraRaw	Saturation	רוויה
+cameraRaw	Shadows	צללים
+cameraRaw	Size	גודל
+cameraRaw	Texture	מרקם
+colorRange	Invert	היפוך
+document	Orientation	כיוון
+layerLabel	Magenta	מגנטה
+layerLabel	Red	אדום
+layers	Fill	מילוי
+layers	Fill:	מילוי:
+shape	Appearance	מראה
+	Edit Selected Guides	עריכת קווים מנחים נבחרים
+	Clear Selected Guides	ניקוי קווים מנחים נבחרים
+	Delete this set	מחק סט זה
+	New Set…	סט חדש…
+	PhotoSplice Defaults	ברירות המחדל של PhotoSplice
+	Save a list of these shortcuts as a web page	שמור רשימה של קיצורים אלה כדף אינטרנט
+	Save the changes to this set	שמור את השינויים בסט זה
+	Save these shortcuts as a .kys file	שמור קיצורים אלה כקובץ .kys
+	Save these shortcuts as a new set	שמור קיצורים אלה כסט חדש
+	Set deleted.	הסט נמחק.
+	Set saved.	הסט נשמר.
+	Set:	סט:
+	Summarize…	סכם…
+	There are too many sets: delete one first.	יש יותר מדי סטטים: מחק אחד קודם.
+	set name	שם סט
+	{set} (modified)	{set} (שונה)
+	Accept and Go to Conflict	קבל ועבור להתנגשות
+	Changes undone.	השינויים בוטלו.
+	Choose a new shortcut for this command, or leave it without one.	בחר קיצור חדש עבור פקודה זו, או השאר אותה ללא קיצור.
+	Put this command's shortcuts back as they were	החזר את הקיצורים של פקודה זו למצבם הקודם
+	Take the shortcut from the other command and select it	קח את הקיצור מהפקודה האחרת ובחר אותו
+	Undo Changes	בטל שינויים
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} שמור על ידי המערכת ולא ניתן להקצאה.
+	Low-Latency Drawing (vsync off, applies at next launch)	ציור בשיהוי נמוך (vsync כבוי, חל בהפעלה הבאה)
+	Free Transform is still being applied; try again when it has finished.	הטרנספורמציה החופשית עדיין מיושמת; נסה שוב כאשר תסתיים.
+	The transform couldn't be applied.	לא ניתן היה ליישם את הטרנספורמציה.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	השכבות שלהן נדרש {needed} של זיכרון GPU; התקציב מותיר להן {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	הגדר את זיכרון ה-GPU תחת העדפות › ביצועים למה שכרטיס המסך שלך יכול להכיל, לכל היותר 3/8 מהזיכרון שלו. מצב אוטומטי עוקב אחר שימוש בזיכרון, במסגרת רבע מזיכרון מחשב זה ו-3/8 מזיכרון כטיס המסך, ואינו מחשב את המסמך מול כרטיס שזיכרון ידוע. שורת המצב מציגה זיכרון GPU מלא כל עוד הם אינם נכנסים.
+	GPU Memory Full	זיכרון GPU מלא
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	השכבות דרושות {needed} של זיכרון GPU ויכולות להכיל {budget}, כך ששינויים המציירים מחדש את המסמך כולו עושים זאת ב-CPU. לחץ כדי להגדיר זיכרון GPU.
+	GPU memory budget: {budget}	תקציב זיכרון GPU: {budget}
+	This document's layers: {needed} of {budget} for layers	השכבות של מסמך זה: {needed} מתוך {budget} עבור שכבות
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	השכבות של מסמך זה דורשות {needed} אך עשויות להכיל {budget}: ציורים מחדש של המסמך כולו משתמשים ב-CPU
+	GPU Memory (MB, 0 = Automatic)	זיכרון GPU (ב-MB,‏ 0 = אוטומטי)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	הוסף נוסף
+	Alt-drag a point to split it.	Alt-גרור נקודה כדי לפצל אותה.
+	Art Box	תיבת אמנות
+	Auto Correction	תיקון אוטומטי
+	Auto Scale Image	שינוי קנה מידה אוטומטי לתמונה
+	Bicubic Downsampling To	דגימה מחדש ביקובית אל
+	Bit Depth:	עומק סיביות:
+	Black Color	צבע שחור
+	Bleed Box	תיבת גלישה
+	Blue Primary	צבע יסוד כחול
+	Bounding Box	תיבת תיחוום
+	Calibration	כיול
+	Changes Allowed:	שינויים מותרים:
+	Chromatic Aberration	אברציה כרומטית
+	Click a point to delete it	לחץ על נקודה כדי למחוק אותה
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	לחץ על נקודה: פינה · גרור מנקודה: חלק · גרור ידית: הזז אותה לבד
+	Click a segment to add a point · Drag to move it	לחץ על מקטע כדי להוסיף נקודה · גרור כדי להזיז אותו
+	Click to add a point, drag it off the graph or right-click to remove it	לחץ כדי להוסיף נקודה, גרור אותה מחוץ לגרף או לחץ לחיצה ימנית כדי להסיר אותה
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	לחץ: פינה · גרור: חלק ({alt}: פינת חידוד) · לחץ על נקודה ראשונה: סגירה · {key} סיום
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	לחץ: נקודה חלקה · {alt}-לחץ: פינה · גרור נקודה כדי להזיז אותה · לחץ על נקודה ראשונה: סגירה · {key} סיום
+	Color Handling:	טיפול בצבעים:
+	Colors:	צבעים:
+	Compatibility:	תאימות:
+	Compression:	דחיסה:
+	Computing…	מחשב…
+	Copies:	עותקים:
+	Create PDF Layers from Top-Level Layers	צור שכבות PDF משכבות ברמה עליונה
+	Crop Box	תיבת חיתוך
+	Crop To:	חתוך אל:
+	Dither:	דיתור:
+	Do Not Downsample	אל תבצע דגימה מחדש
+	Document Open Password:	סיסמת פתיחת מסמך:
+	Downsampling:	דגימה מחדש:
+	Drag in the image with the Sampling Area tool to set the area.	גרור בתמונה באמצעות כלי אזור הדגימה כדי להגדיר את האזור.
+	Drag to draw a path · {key} finish	גרור כדי לצייר נתיב · {key} סיום
+	Each page opens as one pixel layer, as in Photoshop.	כל עמוד נפתח כשכבת פיקסלים אחת, כמו ב-Photoshop.
+	Editable Layers	שכבות הניתנות לעריכה
+	Enable copying of text, images and other content	אפשר העתקת טקסט, תמונות ותוכן אחר
+	Enable plaintext metadata	אפשר מטא-דאטה בטקסט פשוט
+	Enable text access of screen reader devices for the visually impaired	אפשר גישת טקסט של התקני קורא מסך עבור לקויי ראייה
+	Enter a Document Open Password, or untick Require a password to open the document.	הזן סיסמת פתיחת מסמך, או בטל את הסימון של דרושה סיסמה לפתיחת המסמך.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	הזן סיסמת הרשאות, או בטל את הסימון של השתמש בסיסמה כדי להגביל הדפסה, עריכה ומשימות אחרות.
+	Export As: {n} layers	ייצא בשם: {n} שכבות
+	Exported {n} files	יוצאו {n} קבצים
+	Fix Blue/Yellow Fringe	תקן שוליים כחולים/צהובים
+	Fix Green/Magenta Fringe	תקן שוליים ירוקים/מגנטה
+	Fix Red/Cyan Fringe	תקן שוליים אדומים/ציאן
+	Geometric Distortion	עיוות גיאומטרי
+	Geometry	גיאומטריה
+	Green Primary	צבע יסוד ירוק
+	H:	ג:
+	Horizontal Perspective	פרספקטיבה אופקית
+	Image Quality:	איכות תמונה:
+	Images	תמונות
+	Import PDF	ייבוא PDF
+	Import Styles… (.asl)	ייבוא סגנונות… (.asl)
+	Indicates	מציין
+	Lens Model	דגם עדשה
+	Lens profiles aren't available	פרופילי עדשה אינם זמינים
+	Matte:	מט:
+	Media Box	תיבת מדיה
+	Metadata:	מטא-דאטה:
+	No lens profile selected	לא נבחר פרופיל עדשה
+	No styles (Window › Styles)	אין סגנונות (חלון › סגנונות)
+	Notices	הודעות
+	Open As:	פתח בשם:
+	Optics	אופטיקה
+	Output To	פלט אל
+	PDF/X files can't have passwords.	קבצי PDF/X אינם יכולים לכלול סיסמאות.
+	Page Options	אפשרויות עמוד
+	Pages	עמודים
+	Paper:	נייר:
+	Password	סיסמה
+	Percent:	אחוז:
+	Permissions Password:	סיסמת הרשאות:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop ו-PhotoSplice פותחים מחדש את ה-PDF עם השכבות שלו. יישומים אחרים מציגים את העמוד שלו.
+	Position:	מיקום:
+	Preserve Photoshop Editing Capabilities	שמור על יכולות העריכה של Photoshop
+	Print Size:	גודל הדפסה:
+	Printer Profile:	פרופיל מדפסת:
+	Printer:	מדפסת:
+	Printing Allowed:	הדפסה מותרת:
+	Quality:	איכות:
+	Red Primary	צבע יסוד אדום
+	Remove Distortion	הסר עיוות
+	Rendering Intent:	כווונת עיבוד:
+	Require a password to open the document	דרוש סיסמה לפתיחת המסמך
+	Reset all settings	אפס את כל ההגדרות
+	Rust Crates	ספריות Rust
+	Sampling Area Tool	כלי אזור דגימה
+	Search Criteria	קריטריוני חיפוש
+	Security	אבטחה
+	Show Sampling Area	הצג אזור דגימה
+	Standard:	תקן:
+	Straighten Tool	כלי יישור
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	טקסט נפתח כשכבות סוג, יצירות וקטוריות כשכבות צורה, תמונות כשכבות פיקסלים.
+	The Document Open Password and the Permissions Password can't be the same.	סיסמת פתיחת המסמך וסיסמת ההרשאות אינן יכולות להיות זהות.
+	Third-Party Notices…	הודעות צד שלישי…
+	This PDF has no images.	ל-PDF זה אין תמונות.
+	This PDF is password-protected. Enter its password to see its pages.	PDF זה מוגן בסיסמה. הזן את הסיסמה שלו כדי לראות את עמודיו.
+	Trim Box	תיבת חיתוך גזירה
+	Units:	יחידות:
+	Use a password to restrict printing, editing and other tasks	השתמש בסיסמה כדי להגביל הדפסה, עריכה ומשימות אחרות
+	Vertical Perspective	פרספקטיבה אנכית
+	Vignette	וינט·ייט
+	Web Snap:	הצמדה לווב:
+	White Color	צבע לבן
+	fits what's on the page	מתאים למה שמוצג בעמוד
+	for images above	עבור תמונות למעלה
+	per page	לכל עמוד
+	{n} colors	{n} צבעים
+	{n} of {count} images selected	{n} מתוך {count} תמונות נבחרו
+	{n} of {count} pages selected	{n} מתוך {count} עמודים נבחרו
+	{n} quality	איכות {n}
+	{n}% dither	דיתור {n}%
+	{palette} palette	לוח צבעים {palette}
