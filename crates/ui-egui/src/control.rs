@@ -1517,9 +1517,9 @@ mod tests {
     }
 
     #[test]
-    fn layer_style_picker_control_is_refused_while_the_dialog_edits_colours_in_place() {
-        // PhotoSplice's Layer Style dialog edits its colours in place: a separate Color Picker
-        // bound to it is refused, without opening anything or touching the dialog.
+    fn layer_style_picker_control_refuses_gradient_endpoints() {
+        // A gradient's end colours are stops, not colour fields: a Color Picker bound to them is
+        // refused, without opening anything or touching the dialog.
         let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
         let ctx = egui::Context::default();
         app.run("file.new", json!({"width":16,"height":16})).unwrap();
@@ -1529,7 +1529,7 @@ mod tests {
         for field in ["from", "to"] {
             let reply = call(&mut app, &ctx, "ui.dialog.open", json!({"kind":"colorPicker","parent":parent,"effect":"fx1","field":field}));
             assert_eq!(reply["ok"], false, "{reply}");
-            assert!(reply["error"].as_str().is_some_and(|e| e.starts_with("unsupported")), "{reply}");
+            assert!(reply["error"].as_str().is_some_and(|e| e.contains("is not a colour")), "{reply}");
             assert_eq!(app.ui.dialogs.len(), 1);
         }
         assert_eq!(app.ui.dialogs[0].fields, before);

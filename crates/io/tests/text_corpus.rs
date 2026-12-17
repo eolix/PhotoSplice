@@ -217,3 +217,76 @@ fn created_text_layer_roundtrips_through_psd() {
     assert_eq!(bt.transform, t.transform);
     assert!(bt.cache.as_ref().is_some_and(|c| c.content_bounds().width() > 10));
 }
+
+/// A type layer added to a document whose `Txt2` an older Reference wrote (named keys only) has
+/// the block written again in the current form, and the layer kept as it was keeps its object's
+/// layout, carried across: Reference draws it from that as it did, where laying it out again
+/// darkens an old file's type (psd-tools text.psd, Reference CS5: 561 pixels → 0 in Reference
+/// 2022). A layout that doesn't convert is laid out again.
+#[test]
+fn an_older_txt2_is_converted_keeping_unedited_layouts() {
+    use photosplice_color::{ColorMode, SampleType};
+    use photosplice_doc::{Document, Size, TextLayer};
+    use photosplice_text::engine_data::{self as ed, Value as E};
+    let layer = |text: &str, x: f64| {
+        let mut t = TextLayer {
+            text: text.into(),
+            font_family: "Inter".into(),
+            size_pt: 12.0,
+            transform: photosplice_geom::Affine::translate(x, 30.0),
+            ..Default::default()
+        };
+        t.sync_summary();
+        photosplice_text::TextEngine::new().render_layer(&mut t, 72.0, photosplice_color::PixelFormat::RGBA8);
+        photosplice_doc::Layer::new(text, LayerContent::Text(t))
+    };
+    let mut doc = Document::new("t", Size::new(200, 80), ColorMode::Rgb, SampleType::U8);
+    doc.layers.push(layer("Kept", 10.0));
+    // Saved and reopened: the layer's `TySh` as a file holds it; then the document's `Txt2`
+    // replaced by an older one describing it (one object, its layout one line of glyphs).
+    let saved = photosplice_io::export(&doc, "t.psd", &Default::default()).unwrap().bytes;
+    let mut doc = photosplice_io::import("t.psd", &saved).unwrap().document;
+    let view = "/View << /Frames [ << /Resource 0 >> ] /RenderedData << /RunArray [ << /RunData << /LineCount 1 >> /Length 5 >> ] >> \
+        /Strikes [ << /StreamTag /PathSelectGroupCharacter /Transform << /Origin [ 0.0 0.0 ] >> /Bounds [ 0.0 0.0 0.0 0.0 ] /ChildProcession 0 \
+        /Children [ << /StreamTag /FrameStrike /Frame 0 /Transform << /Origin [ 0.0 0.0 ] >> /Bounds [ 0.0 0.0 0.0 0.0 ] /ChildProcession 2 \
+        /Children [ << /StreamTag /LineStrike /Baseline 0.0 /SelectionAscent -9.0 /SelectionDescent 3.0 /Transform << /Origin [ 0.0 0.0 ] >> \
+        /Bounds [ 0.0 -9.0 0.0 3.0 ] /ChildProcession 1 /Children [ << /StreamTag /GlyphStrike /Bounds [ 0.0 -9.0 24.0 3.0 ] /Glyphs [ 4 5 6 7 ] \
+        /GlyphAdjustments << /Data [ << >> ] /RunLengths [ 5 ] >> /EndsInCR true >> ] >> ] >> ] >> ] >>";
+    let legacy = format!(
+        "/DocumentResources << /FontSet << /Resources [ << /Resource << /StreamTag /CoolTypeFont /Identifier << /Name (Inter-Regular) /Type 1 >> >> >> ] >> >> \
+         /DocumentObjects << /TextObjects [ << /Model << /Text (Kept\r) >> {view} >> ] >>"
+    );
+    let block = |doc: &mut Document, data: Vec<u8>| match doc.metadata.psd_global_blocks.iter_mut().find(|b| &b.1 == b"Txt2") {
+        Some(b) => b.2 = std::sync::Arc::new(data),
+        None => doc.metadata.psd_global_blocks.push((*b"8BIM", *b"Txt2", std::sync::Arc::new(data))),
+    };
+    block(&mut doc, legacy.clone().into_bytes());
+    let want = photosplice_text::psd::legacy_layout(ed::parse(format!("<< {view} >>").as_bytes()).unwrap().get("View").unwrap()).unwrap();
+    // Unedited: the older block is written as it is.
+    let txt2_of = |bytes: &[u8]| {
+        let file = photosplice_psd::PsdFile::from_bytes(bytes).unwrap();
+        photosplice_text::psd::parse_txt2(&file.global_blocks.iter().find(|b| &b.key == b"Txt2").unwrap().data).unwrap()
+    };
+    let same = photosplice_io::export(&doc, "t.psd", &Default::default()).unwrap().bytes;
+    assert!(txt2_of(&same).path(&["DocumentObjects", "TextObjects"]).is_some());
+    // A layer added: the current form, the kept object with its layout, the new one laid out
+    // afresh.
+    let mut added = doc.clone();
+    added.layers.push(layer("Added", 100.0));
+    let t = txt2_of(&photosplice_io::export(&added, "t.psd", &Default::default()).unwrap().bytes);
+    assert!(t.path(&["DocumentObjects"]).is_none());
+    let objects = t.path(&["1", "1"]).and_then(E::as_array).unwrap();
+    let text = |o: &E| o.path(&["0", "0"]).and_then(E::as_str).unwrap().to_string();
+    assert_eq!(objects.iter().map(text).collect::<Vec<_>>(), ["Kept\r", "Added\r"]);
+    assert_eq!(objects[0].get("1"), Some(&want));
+    assert_ne!(objects[1].get("1"), Some(&want));
+    // A layout that doesn't convert (another kind of strike) isn't carried: the kept layer is
+    // laid out again too.
+    let mut odd = added.clone();
+    block(&mut odd, legacy.replace("/StreamTag /FrameStrike", "/StreamTag /PathStrike").into_bytes());
+    let t = txt2_of(&photosplice_io::export(&odd, "t.psd", &Default::default()).unwrap().bytes);
+    let objects = t.path(&["1", "1"]).and_then(E::as_array).unwrap();
+    let has_lines = |o: &E| String::from_utf8_lossy(&ed::write(o.get("1").unwrap())).contains("/L");
+    assert!(objects.len() == 2 && !objects.iter().any(has_lines));
+    assert!(has_lines(&E::Dict(vec![("1".into(), want.clone())])));
+}

@@ -416,6 +416,16 @@ impl Ctx<'_> {
         }
         let name = l.name.clone();
         l.mask = self.record_mask(rec, &name);
+        // The mask's rectangle as Reference kept it (psd-tools posterize_16bits: the whole
+        // canvas, black around a white column).
+        if l.mask.is_some() {
+            let r = match selected_real_mask(rec) {
+                Some(real) => Some(real.rect),
+                None => rec.layer_mask().map(|m| m.rect),
+            };
+            let held = l.mask.as_ref().map_or(Rect::EMPTY, |m| m.surface.content_bounds());
+            l.psd_mask_rect = r.filter(|r| !r.is_empty()).map(|r| (Rect::new(r.left, r.top, r.right, r.bottom), held));
+        }
     }
 
     fn layer_from_record(&mut self, rec: &LayerRecord) -> Layer {
@@ -583,10 +593,17 @@ impl Ctx<'_> {
             LayerContent::Raster(self.record_surface(rec, &name))
         };
         let rendered = matches!(content, LayerContent::Shape(_) | LayerContent::Text(_) | LayerContent::Smart(_));
+        let raster = matches!(content, LayerContent::Raster(_));
         let mut l = Layer::new(name, content);
         l.psd_blocks = blocks;
         l.fill_cache = fill_cache;
         self.apply_common(&mut l, rec, None);
+        // A pixel layer's rectangle as Reference kept it, transparent margin and all (psd-tools
+        // 2layers: 8, 4 to 93, 50 around pixels from 43, 7).
+        if raster && !rec.rect.is_empty() {
+            let r = rec.rect;
+            l.psd_rect = l.surface().map(|s| (Rect::new(r.left, r.top, r.right, r.bottom), s.content_bounds()));
+        }
         // Mask flag bit 3: the user mask was rendered from vector data. For
         // shape/text/smart layers the cached pixels already include that
         // coverage, so applying it again would double-mask.

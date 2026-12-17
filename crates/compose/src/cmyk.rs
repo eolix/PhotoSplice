@@ -599,8 +599,60 @@ fn plain(l: &Layer, clipped: &[Layer], backdrop: &mut CBuf, cx: &Ctx) {
     }
     let opacity = l.opacity * l.fill_opacity;
     match &l.content {
+        // A pass-through group below 100 % fill of plain layers: each child's blend mixed towards
+        // it laid Normal by the group's isolated alpha, then the whole by opacity × fill and the
+        // mask, as on the RGB compositor (`passthrough_fill_mixes`).
+        LayerContent::Group(g) if crate::passthrough_fill_mixes(l, clipped, photosplice_color::ColorMode::Cmyk) => {
+            let before = backdrop.px.clone();
+            let mut m = CBuf { rect, px: backdrop.px.clone() };
+            let mut iso_a = vec![0.0f32; m.px.len()];
+            for c in g.children.iter().filter(|c| c.visible) {
+                let mut p = CBuf { rect, px: m.px.clone() };
+                layer(c, &[], &mut p, cx);
+                // The child alone: its content with its masks, at its opacity × fill.
+                let Some(mut alone) = content(c, rect, cx) else { continue };
+                for s in &mut alone.px {
+                    s[4] *= c.opacity * c.fill_opacity;
+                }
+                let shares = !crate::passthrough_fill_plain(c.blend);
+                for (((mp, pp), sp), ia) in m.px.iter_mut().zip(&p.px).zip(&alone.px).zip(iso_a.iter_mut()) {
+                    *ia = *ia + sp[4] - *ia * sp[4];
+                    let w = if shares { crate::passthrough_fill_share(*ia) } else { 0.0 };
+                    // The child laid Normal over the running result, premultiplied.
+                    let n: [f32; 4] = std::array::from_fn(|k| sp[k] * sp[4] + mp[k] * mp[4] * (1.0 - sp[4]));
+                    let na = sp[4] + mp[4] * (1.0 - sp[4]);
+                    let a = pp[4] * (1.0 - w) + na * w;
+                    *mp = if a > 0.0 {
+                        let mut o = [0.0; 5];
+                        for k in 0..4 {
+                            o[k] = (pp[k] * pp[4] * (1.0 - w) + n[k] * w) / a;
+                        }
+                        o[4] = a;
+                        o
+                    } else {
+                        [0.0; 5]
+                    };
+                }
+            }
+            let mv = crate::mask_vals(l, rect, cx);
+            for (i, (p, (a, b))) in backdrop.px.iter_mut().zip(before.iter().zip(&m.px)).enumerate() {
+                let k = opacity * crate::mask_k(&mv, i);
+                let (wa, wb) = (a[4] * (1.0 - k), b[4] * k);
+                let alpha = wa + wb;
+                *p = if alpha > 0.0 {
+                    let mut o = [0.0; 5];
+                    for c in 0..4 {
+                        o[c] = (a[c] * wa + b[c] * wb) / alpha;
+                    }
+                    o[4] = alpha;
+                    o
+                } else {
+                    [0.0; 5]
+                };
+            }
+        }
         // Pass-through groups composite their children straight into the backdrop; below 100 %
-        // fill they render isolated, like Normal (the arm below).
+        // fill one not mixed above renders isolated, like Normal (the arm below).
         LayerContent::Group(g) if l.blend == BlendMode::PassThrough && l.fill_opacity >= 1.0 && !crate::effects::has_effects(l) => {
             let needs_mix = opacity < 1.0 || l.mask.is_some() || l.vector_mask.is_some();
             let before = needs_mix.then(|| backdrop.px.clone());
@@ -965,6 +1017,17 @@ fn blend_into(backdrop: &mut CBuf, src: &CBuf, mode: BlendMode, opacity: f32) {
 pub(crate) fn blend(mode: BlendMode, b: &Px, s: &Px) -> [f32; 4] {
     if mode.is_separable() {
         return std::array::from_fn(|c| crate::psblend::blend_channel(mode, b[c], s[c]));
+    }
+    // Darker / Lighter Color take one colour whole, by the luminance of its C, M and Y
+    // complements darkened by its K complement ([`crate::psblend::pick_lum`]); equal keeps the
+    // backdrop. Reference kit 72 (16384 random CMYK pairs): 0.13 % picked otherwise, all within a
+    // level and a quarter of a tie; picking C, M, Y and K apart mixed half of them, and the
+    // luminance of the profile's screen colour misses 8 %.
+    if matches!(mode, BlendMode::DarkerColor | BlendMode::LighterColor) {
+        let lum = |p: &Px| crate::psblend::pick_lum([p[0] * p[3], p[1] * p[3], p[2] * p[3]]);
+        let source = if mode == BlendMode::DarkerColor { lum(s) < lum(b) } else { lum(s) > lum(b) };
+        let p = if source { s } else { b };
+        return [p[0], p[1], p[2], p[3]];
     }
     let cmy = crate::psblend::blend_rgb(mode, [b[0], b[1], b[2]], [s[0], s[1], s[2]]);
     let k = crate::psblend::blend_rgb(mode, [b[3]; 3], [s[3]; 3])[0];
@@ -1471,5 +1534,69 @@ mod tests {
         let mut d = doc([0.2, 0.8, 0.9, 0.1]);
         d.layers.push(sc(false, 0, [-30.0, 0.0, 0.0, 0.0]));
         assert!((inks_at(&d, 0)[0] - 0.092).abs() < 0.002, "{:?}", inks_at(&d, 0));
+    }
+
+    /// A pass-through group below 100 % fill mixes each child's blend towards it laid Normal by
+    /// the group's isolated alpha, then comes in by fill, as on the RGB compositor (Reference kit
+    /// 71: 42 CMYK groups in seven modes at fills of 25, 47 and 75 % within 4 of 255 on screen,
+    /// where rendering them isolated was up to 240 off).
+    #[test]
+    fn pass_through_groups_below_full_fill_mix_blend_and_normal() {
+        let (base, top, alpha, fill) = ([0.1, 0.9, 0.8, 0.0], [0.9, 0.2, 0.0, 0.0], 0.5f32, 0.5f32);
+        let mut d = doc(base);
+        let mut t = Layer::raster("top", d.pixel_format());
+        if let Some(s) = t.surface_mut() {
+            s.fill_rect(Rect::new(0, 0, 4, 1), &[top[0], top[1], top[2], top[3], alpha]);
+        }
+        t.blend = BlendMode::Multiply;
+        let mut g = Layer::group("g", vec![t]);
+        (g.blend, g.fill_opacity) = (BlendMode::PassThrough, fill);
+        d.layers.push(g);
+        // By hand, in the compositor's complements: P the child's blend, N the child laid Normal,
+        // mixed by (1 − a) / (2 − a) (all opaque here), then the group's fill.
+        let px = |i: [f32; 4], a: f32| [1.0 - i[0], 1.0 - i[1], 1.0 - i[2], 1.0 - i[3], a];
+        let (b, s) = (px(base, 1.0), px(top, alpha));
+        let (p, n) = (composite_px(BlendMode::Multiply, b, s, 1.0), composite_px(BlendMode::Normal, b, s, 1.0));
+        let w = crate::passthrough_fill_share(alpha);
+        let want: [f32; 4] = std::array::from_fn(|c| {
+            let m = p[c] * (1.0 - w) + n[c] * w;
+            1.0 - (b[c] * (1.0 - fill) + m * fill)
+        });
+        assert!(close(inks_at(&d, 0), want), "{:?} vs {want:?}", inks_at(&d, 0));
+        // Isolated (the old rendering) is something else.
+        let iso = {
+            let g = composite_px(BlendMode::Multiply, px([0.0; 4], 0.0), s, 1.0);
+            composite_px(BlendMode::Normal, b, g, fill)
+        };
+        assert!(!close(inks_at(&d, 0), inks(&iso)));
+    }
+
+    /// Darker / Lighter Color take one colour whole, by the luminance of its C, M, Y
+    /// complements darkened by K's (Reference kit 72): picking K apart from C, M and Y mixed
+    /// the two colours.
+    #[test]
+    fn colour_picks_take_one_cmyk_colour_whole() {
+        let cases: [([u8; 4], [u8; 4], bool, bool); 3] = [
+            // (bottom, top, Darker Color takes the top, Lighter Color takes the top)
+            ([60, 175, 62, 214], [43, 196, 63, 147], false, true),
+            ([200, 25, 111, 145], [219, 52, 171, 19], false, true),
+            ([71, 157, 146, 129], [11, 27, 250, 229], true, false),
+        ];
+        let f = |c: [u8; 4]| c.map(|v| f32::from(v) / 255.0);
+        for (bottom, top, darker_top, lighter_top) in cases {
+            for (mode, takes_top) in [(BlendMode::DarkerColor, darker_top), (BlendMode::LighterColor, lighter_top)] {
+                let mut d = doc_at(f(bottom), SampleType::U8);
+                let mut t = Layer::raster("top", d.pixel_format());
+                if let Some(s) = t.surface_mut() {
+                    let i = f(top);
+                    s.fill_rect(Rect::new(0, 0, 4, 1), &[i[0], i[1], i[2], i[3], 1.0]);
+                }
+                t.blend = mode;
+                d.layers.push(t);
+                let want = if takes_top { f(top) } else { f(bottom) };
+                let got = inks_at(&d, 0);
+                assert!(got.iter().zip(want).all(|(a, b)| (a - b).abs() < 0.003), "{mode:?} {bottom:?} {top:?}: {got:?}");
+            }
+        }
     }
 }

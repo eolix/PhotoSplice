@@ -57,6 +57,7 @@ const F_COVER_MIX: u32 = 2097152u; // lerp: A towards B by C's alpha (emboss hal
 const F_ROUND8: u32 = 4194304u;  // layer result: opaque colour rounded to 8-bit levels (compose::quantize_opaque)
 const F_ROUND16: u32 = 8388608u; // layer result: opaque colour rounded to 16-bit (32768) levels
 const F_MAP_MIX: u32 = 16777216u; // lerp: an inside stroke part B over the layer A by its band (C: the shape)
+const F_DEEP: u32 = 67108864u; // 16-bit document: Darker / Lighter Color in 32768 levels (psblend::pick_lum)
 const F_SHARE_MIX: u32 = 33554432u; // lerp: A towards B by (1 - c) / (2 - c), c = C's alpha (compose::passthrough_fill_share)
 
 @group(0) @binding(0) var<uniform> chunk: Chunk;
@@ -298,10 +299,15 @@ fn preserve_luminosity_8bit(f: vec3<f32>, c: vec3<f32>) -> vec3<f32> {
     }
     return o / 255.0;
 }
-// Darker / Lighter Color's luminance (psblend::pick_lum): 8-bit levels by 15-bit weights, rounded
-// to a whole level, halves up. On-grid colours sum exactly (below 2^24 in f32); a colour between
-// levels keeps its fraction.
+// Darker / Lighter Color's luminance (psblend::pick_lum): the document's levels by 15-bit weights,
+// rounded to a whole level, halves up. 8 bits: on-grid colours sum exactly (below 2^24 in f32), a
+// colour between levels keeps its fraction. 16 bits: each channel rounded to 32768 levels, summed
+// in integers (past f32's exact range).
 fn pick_lum(c: vec3<f32>) -> f32 {
+    if ((op.flags & F_DEEP) != 0u) {
+        let q = vec3<u32>(round(clamp(c, vec3(0.0), vec3(1.0)) * 32768.0));
+        return f32((q.x * 9830u + q.y * 19334u + q.z * 3604u + 16384u) >> 15u);
+    }
     let l = clamp(c, vec3(0.0), vec3(1.0)) * 255.0;
     let r = round(l);
     let w = vec3(9830.0, 19334.0, 3604.0);

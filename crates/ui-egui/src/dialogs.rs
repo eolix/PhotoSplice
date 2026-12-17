@@ -677,6 +677,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 DialogKind::Command if crate::crop_presets::owns(&fields) => crate::crop_presets::body(app, ui, &mut fields),
                 DialogKind::Command if crate::variables_ui::owns(&fields) => crate::variables_ui::body(app, ui, &mut fields),
                 DialogKind::Command if crate::file_ui::owns(&fields) => crate::file_ui::body(app, ui, &mut fields),
+                DialogKind::Command if crate::contour_editor::owns(&fields) => crate::contour_editor::body(app, ui, &mut fields, d.id),
                 // The Color Picker draws its own OK / Cancel, top right as in Photoshop.
                 DialogKind::Command if crate::color_picker_ui::owns(&fields) => {
                     // CMYK values are the document's CMYK profile's, else the working CMYK's.
@@ -939,6 +940,7 @@ pub fn confirm(app: &mut PhotospliceApp, id: u64) -> Result<Value, String> {
         DialogKind::Command if crate::crop_presets::owns(&d.fields) => crate::crop_presets::confirm(app, &d.fields),
         DialogKind::Command if crate::variables_ui::owns(&d.fields) => crate::variables_ui::confirm(app, &d.fields),
         DialogKind::Command if crate::file_ui::owns(&d.fields) => crate::file_ui::confirm(app, &d.fields),
+        DialogKind::Command if crate::contour_editor::owns(&d.fields) => crate::contour_editor::confirm(app, &d.fields),
         DialogKind::Command if crate::new_guide_ui::owns(&d.fields) => crate::new_guide_ui::confirm(app, &d.fields),
         DialogKind::Command if crate::color_picker_ui::owns(&d.fields) => {
             let cmyk = photosplice_engine::working_cmyk::values_space(&app.session);

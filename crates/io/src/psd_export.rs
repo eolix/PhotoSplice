@@ -181,6 +181,13 @@ impl TextSync {
             return Some(data.to_vec());
         }
         let pristine = photosplice_text::psd::parse_txt2(data)?;
+        // An older Reference's block (named keys only) is written again in the current form, its
+        // kept objects' layouts carried across ([`Self::fresh_txt2`]): Reference lays an edited
+        // older object out as it did then, lighter than its own edit of the same file, which
+        // converts the block (psd-tools pen-text.psd, Reference 2022).
+        if photosplice_text::psd::convertible_legacy_objects(&pristine).is_some() {
+            return None;
+        }
         let mut txt2 = pristine.clone();
         for e in &self.edits {
             let original = e.original.as_deref()?;
@@ -215,7 +222,10 @@ impl TextSync {
         if self.layers == 0 || self.written.is_empty() {
             return None;
         }
+        let previous = previous.and_then(photosplice_text::psd::parse_txt2);
         let mut renumbered: Vec<((usize, usize), &photosplice_doc::TextLayer, Vec<u8>)> = Vec::new();
+        // Per object: the layout of the older object it was read from, for a layer kept as it was.
+        let mut layouts: Vec<Option<photosplice_text::engine_data::Value>> = Vec::new();
         // Records come in the order the layers were written: the next one is tried first.
         let mut next = 0usize;
         for (ri, r) in records.iter().enumerate() {
@@ -224,16 +234,31 @@ impl TextSync {
                 let same = |w: &[u8]| b.data.get(..w.len()) == Some(w) && b.data.get(w.len()..).is_some_and(|pad| pad.len() < 4 && pad.iter().all(|x| *x == 0));
                 let at = (next..self.written.len()).chain(0..next).find(|i| self.written.get(*i).is_some_and(|(_, w)| same(w)))?;
                 next = at + 1;
-                let (layer, _) = self.written.get(at)?;
+                let (layer, w) = self.written.get(at)?;
                 let index = i64::try_from(renumbered.len()).ok()?;
                 let mut data = photosplice_text::psd::set_text_index(&b.data, index)?;
                 data.resize(data.len().next_multiple_of(4), 0);
+                // An older Reference's object keeps its layout for a layer neither edited nor
+                // added: Reference draws it from that as it did, where laying it out again
+                // darkens an old file's type (psd-tools text.psd: 561 pixels → 0).
+                let kept = !self.edits.iter().any(|e| e.written == *w) && !self.appends.iter().any(|a| a.written == *w);
+                let layout = previous.as_ref().filter(|_| kept).and_then(|p| {
+                    let i = usize::try_from(photosplice_text::psd::text_index(w)?).ok()?;
+                    photosplice_text::psd::legacy_object_layout(p, i, &layer.text)
+                });
+                layouts.push(layout);
                 renumbered.push(((ri, bi), layer, data));
             }
         }
         let objects: Vec<(&photosplice_doc::TextLayer, &[u8])> = renumbered.iter().map(|(_, l, w)| (*l, w.as_slice())).collect();
-        let previous = previous.and_then(photosplice_text::psd::parse_txt2);
-        let txt2 = photosplice_text::psd::new_txt2(&objects, previous.as_ref(), &mut font_details)?;
+        let mut txt2 = photosplice_text::psd::new_txt2(&objects, previous.as_ref(), &mut font_details)?;
+        if let Some(photosplice_text::engine_data::Value::Array(objs)) = txt2.get_mut("1").and_then(|d| d.get_mut("1")) {
+            for (o, layout) in objs.iter_mut().zip(layouts) {
+                if let Some(l) = layout {
+                    o.set("1", l);
+                }
+            }
+        }
         for ((ri, bi), _, w) in renumbered {
             if let Some(b) = records.get_mut(ri).and_then(|r| r.blocks.get_mut(bi)) {
                 b.data = w;
@@ -608,7 +633,7 @@ impl Ex {
     /// Channel data of a layer's pixels. A `background` candidate whose pixels are opaque over
     /// exactly the canvas is written as Photoshop's Background, with no transparency channel.
     /// Conversion warnings are returned, not pushed.
-    fn pixel_channels(&self, s: &Surface, name: &str, background: bool) -> (PsdRect, Vec<ChannelData>, Vec<String>) {
+    fn pixel_channels(&self, s: &Surface, name: &str, background: bool, kept: Option<(photosplice_geom::Rect, photosplice_geom::Rect)>) -> (PsdRect, Vec<ChannelData>, Vec<String>) {
         let mut warnings = Vec::new();
         let s = if s.format() != self.fmt {
             warnings.push(format!("layer \"{name}\": pixels converted from {:?} to {:?}", s.format(), self.fmt));
@@ -620,6 +645,9 @@ impl Ex {
         if r.is_empty() {
             return (PsdRect::default(), self.empty_channels(), warnings);
         }
+        // The rectangle the layer was read with, while its pixels' bounds are still the ones it
+        // was read with (`Layer::psd_rect`).
+        let r = kept.filter(|(k, held)| *held == r && k.contains_rect(&r)).map_or(r, |(k, _)| k);
         // The interleaved gather is the sequential pass for full-canvas layers, so it runs
         // in row bands on all cores and the band results concatenate in order.
         let row_len = r.width() as usize;
@@ -656,10 +684,13 @@ impl Ex {
         (to_psd_rect(r), ch, warnings)
     }
 
-    fn mask(&self, m: &LayerMask, vector: Option<(f32, f32)>) -> (MaskData, Option<ChannelData>) {
+    fn mask(&self, m: &LayerMask, vector: Option<(f32, f32)>, kept: Option<(photosplice_geom::Rect, photosplice_geom::Rect)>) -> (MaskData, Option<ChannelData>) {
         let s = if m.surface.format() != self.mask_fmt { m.surface.convert(self.mask_fmt) } else { m.surface.clone() };
         let default = s.default_pixel().first().copied().unwrap_or(0.0);
         let r = s.content_bounds();
+        // The rectangle the mask was read with, while what it holds is still what it held
+        // (`Layer::psd_mask_rect`).
+        let r = kept.filter(|(k, held)| *held == r && (r.is_empty() || k.contains_rect(&r))).map_or(r, |(k, _)| k);
         let (w, h) = (r.width() as usize, r.height() as usize);
         let plane = if r.is_empty() { Vec::new() } else { deinterleave(&s.to_interleaved(r), 1, self.mask_fmt.sample, &[false]).remove(0) };
         let mut flags = 0u8;
@@ -706,7 +737,7 @@ impl Ex {
     fn record(&mut self, l: &Layer, extra: Vec<TaggedBlock>, pixels: Option<&Surface>) -> LayerRecord {
         let id = self.layer_id(l);
         let (rect, mut channels, warnings) = match pixels {
-            Some(s) => self.pixel_channels(s, &l.name, self.background == Some(l.id)),
+            Some(s) => self.pixel_channels(s, &l.name, self.background == Some(l.id), l.psd_rect),
             None => (PsdRect::default(), self.empty_channels(), Vec::new()),
         };
         self.warnings.extend(warnings);
@@ -718,7 +749,7 @@ impl Ex {
             _ => l.vector_mask.as_ref().map(|vm| (vm.density, vm.feather)),
         };
         if let Some(m) = &l.mask {
-            let (md, ch) = self.mask(m, vector);
+            let (md, ch) = self.mask(m, vector, l.psd_mask_rect);
             mask = md;
             channels.extend(ch);
         } else if let Some(parameters) = mask_parameters(None, vector) {

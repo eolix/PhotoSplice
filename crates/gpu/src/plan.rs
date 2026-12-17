@@ -504,6 +504,9 @@ pub const F_MAP_MIX: u32 = 16777216;
 /// Lerp: A towards B by `compose::passthrough_fill_share` of C's alpha, premultiplied (a child of
 /// a pass-through group below 100% Fill: its blend towards it laid Normal).
 pub const F_SHARE_MIX: u32 = 33554432;
+/// A 16-bit document: Darker / Lighter Color compare in Reference's 32768 levels
+/// (`photosplice_compose::psblend::pick_lum`).
+pub const F_DEEP: u32 = 67108864;
 
 /// A layer's Blend If ranges for `F_BLEND_IF`: Gray, then the colour channels, each as
 /// [this layer, underlying layer]; every range as two floats, `black low × 256 + black high` and
@@ -584,6 +587,9 @@ impl<'a> Planner<'a> {
         }
         if self.cx.depth == photosplice_color::SampleType::F32 {
             pass.flags |= F_HDR;
+        }
+        if self.cx.depth == photosplice_color::SampleType::U16 {
+            pass.flags |= F_DEEP;
         }
         let (a, b, c, d) = (pass.a, pass.b, pass.c, pass.d);
         self.passes.push(pass);
