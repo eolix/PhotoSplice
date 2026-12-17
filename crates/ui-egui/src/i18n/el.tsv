@@ -46,7 +46,7 @@
 	Layer Comps to Files…	Επίπεδο Comps σε αρχεία…
 	Color Lookup Tables…	Πίνακες αναζήτησης χρωμάτων…
 	Data Sets as Files…	Σύνολα δεδομένων ως αρχεία…
-	Paths to Illustrator…	Paths to Illustrator…
+	Paths to Illustrator…	Διαδρομές προς Illustrator…
 	Render Video…	Απόδοση βίντεο…
 	Generate	Δημιουργία
 	Image Assets	Στοιχεία εικόνας
@@ -73,7 +73,7 @@
 	Browse…	Περιήγηση…
 	Reveal in Finder	Αποκάλυψη στο Finder
 	File Info…	Πληροφορίες αρχείου…
-	Print…	Print…
+	Print…	Εκτύπωση…
 	Print One Copy	Εκτύπωση ενός αντιγράφου
 	Exit	Έξοδος
 	Undo	Αναίρεση
@@ -163,7 +163,7 @@
 	Settings…	Ρυθμίσεις…
 	Mode	Κατάσταση
 	Bitmap	Bitmap
-	Grayscale	Grayscale
+	Grayscale	Κλίμακα του γκρι
 	Duotone	Διχρωμία
 	Indexed Color	Χρώμα ευρετηρίου
 	RGB Color	Χρώμα RGB
@@ -195,7 +195,7 @@
 	Gradient Map…	Τονική διαβάθμιση…
 	Selective Color…	Επιλεγμένο χρώμα…
 	Shadows/Highlights…	Σκιές/Στόκες…
-	HDR Toning…	HDR Toning…
+	HDR Toning…	Τονικότητα HDR…
 	Desaturate	Αποκορεσμός
 	Match Color…	Ταίριασμα χρώματος…
 	Replace Color…	Αντικατάσταση χρώματος…
@@ -232,9 +232,9 @@
 	Layer…	Επίπεδο…
 	Group…	Ομάδα…
 	Group from Layers…	Ομάδα από τα επίπεδα…
-	Artboard…	Artboard…
+	Artboard…	Σχεδιαστικό πλαίσιο…
 	Artboard from Group…	Artboard από την ομάδα…
-	Artboard from Layers…	Artboard from Layers…
+	Artboard from Layers…	Σχεδιαστικό πλαίσιο από επίπεδα…
 	Layer via Copy	Επίπεδο μέσω αντιγραφή
 	Layer via Cut	Επίπεδο μέσω αποκοπής
 	Layer From Background…	Επίπεδο από το φόντο…
@@ -243,7 +243,7 @@
 	New Type Layer	Νέο επίπεδο τύπου
 	New Fill Layer	Νέο επίπεδο γεμίσματος
 	New Adjustment Layer	Νέο επίπεδο ρύθμισης
-	New Layer Based Slice	New Layer Based Slice
+	New Layer Based Slice	Νέα φέτα με βάση το επίπεδο
 	New Smart Object via Copy	Νέο Έξυπνο Αντικείμενο μέσω Αντιγραφής
 	New Blank Video Layer	Νέο κενό επίπεδο βίντεο
 	New Video Layer from File…	Νέο επίπεδο βίντεο από το αρχείο…
@@ -330,9 +330,9 @@
 	Duplicate Frame	Διπλότυπο πλαίσιο
 	Frame from Layers	Πλαίσιο από Layers
 	Video Frames to Layers…	Κορνίζες βίντεο σε επίπεδα…
-	Rasterize	Rasterize
+	Rasterize	Ραστεροποίηση
 	Rasterize Type	Τύπος Rasterize
-	Rasterize Type Layer	Rasterize Type Layer
+	Rasterize Type Layer	Ραστεροποίηση επιπέδου κειμένου
 	Rasterize Shape	Ραστεροποίηση σχήματος
 	New Guide Layout…	Νέα διάταξη οδηγού…
 	New Guides From Shape	Νέοι οδηγοί από το σχήμα
@@ -398,7 +398,7 @@
 	Strong	Δυνατός
 	Smooth	Ομαλοποίηση
 	Windows LCD	Windows LCD
-	Windows	Windows
+	Windows	Παράθυρα
 	Orientation	Προσανατολισμός
 	Horizontal	Οριζόντια
 	Vertical	Κάθετη
@@ -430,7 +430,7 @@
 	Small	Μικρό
 	Medium	Μεσαίο
 	Large	Μεγάλο
-	Extra Large	Extra Large
+	Extra Large	Πολύ μεγάλο
 	Huge	Τεράστια
 	Load Default Type Styles	Φόρτωση προεπιλεγμένων τύπων στυλ
 	Save Default Type Styles	Αποθήκευση προεπιλεγμένων στυλ τύπων
@@ -457,13 +457,13 @@
 	Last Filter	Τελευταίο φίλτρο
 	Filter Gallery…	Συλλογή φίλτρων…
 	Adaptive Wide Angle…	Προσαρμοζόμενη ευρυγώνια…
-	Camera Raw Filter…	Camera Raw Filter…
+	Camera Raw Filter…	Φίλτρο Camera Raw…
 	Liquify…	Ρευστοποίηση…
 	Vanishing Point…	Σημείο φυγής…
 	Blur	Θολούρα
-	Blur Gallery	Blur Gallery
+	Blur Gallery	Συλλογή θολώματος
 	Field Blur…	Θάμπωμα πεδίου…
-	Iris Blur…	Iris Blur…
+	Iris Blur…	Θόλωση ίριδας…
 	Tilt-Shift…	Tilt-Shift…
 	Path Blur…	Θάμπωμα μονοπατιού…
 	Spin Blur…	Θάμπωμα περιστροφής…
@@ -499,7 +499,7 @@
 	Fragment	Τμήμα
 	Mezzotint…	Τρόπος χαλκογραφίας…
 	Mosaic…	Μωσαϊκό…
-	Pointillize…	Pointillize…
+	Pointillize…	Πουαντιγισμός…
 	Render	Απόδοση
 	Clouds	Σύννεφα
 	Difference Clouds	Σύννεφα διαφοράς
@@ -521,12 +521,12 @@
 	Extrude…	Εξώθηση…
 	Find Edges	Εύρεση άκρων
 	Oil Paint…	Ελαιοχρωματισμός…
-	Solarize	Solarize
+	Solarize	Ηλιοποίηση
 	Tiles…	Πλακάκια…
-	Trace Contour…	Trace Contour…
+	Trace Contour…	Ανίχνευση περιγράμματος…
 	Wind…	Άνεμος…
 	Video	Βίντεο
-	De-Interlace…	De-Interlace…
+	De-Interlace…	Αποπλέξη…
 	NTSC Colors	Χρώματα NTSC
 	Other	Άλλο
 	Maximum…	Μέγιστο…
@@ -543,7 +543,7 @@
 	Working Black Plate	Μαύρη πλάκα εργασίας
 	Working CMY Plate	Πλάκα εργασίας CMY
 	Legacy Macintosh RGB	Παλαιού τύπου Macintosh RGB
-	Internet Standard RGB	Internet Standard RGB
+	Internet Standard RGB	Τυπικό RGB Διαδικτύου
 	Monitor RGB	Οθόνη RGB
 	Color Blindness — Protanopia-type	Αχρωματοψία — τύπου Protanopia
 	Color Blindness — Deuteranopia-type	Αχρωματοψία — τύπου δευτερανωπίας
@@ -687,7 +687,7 @@
 	Shape	Σχήμα
 	Split Warp Crosswise	Διαίρεση στημόνι σταυρωτά
 	Split Warp Horizontally	Διαίρεση στημόνι οριζόντια
-	Split Warp Vertically	Split Warp Vertically
+	Split Warp Vertically	Διαχωρισμός στρέβλωσης κατακόρυφα
 	Statistics…	Στατιστικά…
 @plural	{n} item|{n} items	{n} στοιχείο|{n} είδη
 	Auto	Αυτόματο
@@ -836,8 +836,8 @@
 	Color:	Χρώμα:
 	Colorize	Χρωματίστε
 	Colors	Χρώματα
-	Commit Perspective Warp ({key})	Commit Perspective Warp ({key})
-	Commit Puppet Warp ({key})	Commit Puppet Warp ({key})
+	Commit Perspective Warp ({key})	Οριστικοποίηση στρέβλωσης προοπτικής ({key})
+	Commit Puppet Warp ({key})	Οριστικοποίηση στρέβλωσης μαριονέτας ({key})
 	Commit any current edits ({key})	Πραγματοποιήστε τυχόν τρέχουσες αλλαγές ({key})
 	Commit current crop operation  ({key})	Δέσμευση τρέχουσας λειτουργίας περικοπής ({key})
 	Commit transform ({key})	Δέσμευση μετασχηματισμού ({key})
@@ -880,7 +880,7 @@
 	Create new style (from the selected type)	Δημιουργία νέου στυλ (από τον επιλεγμένο τύπο)
 	Create new style from the selected layer	Δημιουργήστε νέο στυλ από το επιλεγμένο επίπεδο
 	Create new tool preset	Δημιουργία νέας προεπιλογής εργαλείου
-	Crop Factor	Crop Factor
+	Crop Factor	Συντελεστής περικοπής
 	Ctrl	Ctrl
 	Current & Below	Παρόν και προηγούμενο
 	Current Layer	Παρόν επίπεδο
@@ -922,7 +922,7 @@
 	Density	Πυκνότητα
 	Density:	Πυκνότητα:
 	Depth	Βάθος
-	Depth Jitter	Depth Jitter
+	Depth Jitter	Μεταβολή βάθους
 	Description	Περιγραφή
 	Deselect All	Καταργήστε την επιλογή όλων
 	Detail	Λεπτομέρεια
@@ -966,8 +966,8 @@
 	Exposure:	Έκθεση:
 	Eyedropper	Σταγονόμετρο
 	Factor:	Παράγοντας:
-	Faux Bold	Faux Bold
-	Faux Italic	Faux Italic
+	Faux Bold	Ψευδής έντονη γραφή
+	Faux Italic	Ψευδής πλάγια γραφή
 	Feather	Άμβλυνση
 	Fewer Points	Λιγότεροι Πόντοι
 	File Settings	Ρυθμίσεις αρχείου
@@ -981,19 +981,19 @@
 	Filter:	Φίλτρο:
 	Finger Painting	Ζωγραφική με τα δάχτυλα
 	Fisheye	Fisheye
-	Fit	Fit
-	Fit Screen	Fit Screen
-	Fit in View	Fit in View
+	Fit	Προσαρμογή
+	Fit Screen	Προσαρμογή στην οθόνη
+	Fit in View	Προσαρμογή στην προβολή
 	Fixed	Διορθώθηκε
 	Fixed Ratio	Σταθερή αναλογία
 	Fixed Size	Σταθερό μέγεθος
 	Flip	Αναστροφή
 	Flip X	Αναστροφή X
-	Flip X Jitter	Flip X Jitter
-	Flip Y	Flip Y
-	Flip Y Jitter	Flip Y Jitter
+	Flip X Jitter	Μεταβολή αναστροφής X
+	Flip Y	Αναστροφή Y
+	Flip Y Jitter	Μεταβολή αναστροφής Y
 	Flow	Ροή
-	Flow Jitter	Flow Jitter
+	Flow Jitter	Μεταβολή ροής
 	Focal Length	Εστιακό μήκος
 	Font	Γραμματοσειρά
 	Font Size:	Μέγεθος γραμματοσειράς:
@@ -1057,7 +1057,7 @@
 	Justify last centered	Δικαιολογήστε το τελευταίο κέντρο
 	Justify last left	Δικαιολογήστε το τελευταίο αριστερό
 	Justify last right	Δικαιολογήστε το τελευταίο δικαίωμα
-	Kerning	Kerning
+	Kerning	Κέρνινγκ
 	Keyboard Shortcuts	Συντομεύσεις πληκτρολογίου
 	Keyboard Shortcuts and Menus	Συντομεύσεις πληκτρολογίου και μενού
 	Kind	ευγενικό
@@ -1193,7 +1193,7 @@
 	PhotoSplice — an open-source, native image editor written in Rust.	PhotoSplice — ένα πρόγραμμα επεξεργασίας εικόνων ανοιχτού κώδικα, εγγενές γραμμένο σε Rust
 	Pin Depth:	Βάθος καρφίτσας:
 	Pixel Length:	Μήκος pixel:
-	Pixels/Centimeter	Pixels/Centimeter
+	Pixels/Centimeter	Pixel/Εκατοστό
 	Pixels/Inch	Pixel/ίντσα
 	Pixels:	Pixel:
 	Play	Παίξτε
@@ -1201,7 +1201,7 @@
 	Portrait	Κατακόρυφα
 	Position	Θέση
 	Position and Size	Θέση και μέγεθος
-	Posterize	Posterize
+	Posterize	Ποστεροποίηση
 	Preserve Details	Διατήρηση λεπτομερειών
 	Preserve Luminosity	Διατήρηση φωτεινότητας
 	Preset	Προκαθορισμένη
@@ -1333,11 +1333,11 @@
 	Size Jitter	Μέγεθος τρέμουλο
 	Size:	Μέγεθος:
 	Slice Options…	Επιλογές slice…
-	Slices From Guides	Slices From Guides
+	Slices From Guides	Τμήματα από οδηγούς
 	Slices are locked (View › Lock Slices)	Οι φέτες είναι κλειδωμένες (Προβολή › Φέτες κλειδώματος)
 	Small Caps	Μικρά Καπέλα
 	Smoothing	Εξομάλυνση
-	Space After	Space After
+	Space After	Διάστημα μετά
 	Space Before	Διάστημα Πριν
 	Spacing	Απόσταση
 	Spell check complete.	Ο ορθογραφικός έλεγχος ολοκληρώθηκε
@@ -1347,7 +1347,7 @@
 	Straighten	Ευθυγράμμιση
 	Straighten Layer	Αποστρέβλωση επίπεδο
 	Strength:	Δύναμη:
-	Strikethrough	Strikethrough
+	Strikethrough	Διαγραμμένη
 	Stroke	Περίγραμμα
 	Stroke Catch-up	Εγκεφαλικό Catch-up
 	Stroke:	Εγκεφαλικό:
@@ -1405,7 +1405,7 @@
 	Visibility	Ορατότητα
 	Visible	Ορατό
 	Warp:	Στραβώνω:
-	Web Snap	Web Snap
+	Web Snap	Προσαρμογή στο Web
 	Weight	Βάρος
 	Weight:	Βάρος:
 	White	Λευκό
@@ -1454,7 +1454,7 @@
 	Classic	Κλασικό
 	Click to add text	Κάντε κλικ για να προσθέσετε κείμενο
 	Click to fill similar colours	Κάντε κλικ για να συμπληρώσετε παρόμοια χρώματα
-	Clone Stamp Tool	Clone Stamp Tool
+	Clone Stamp Tool	Εργαλείο Σφραγίδα κλωνοποίησης
 	Color Burn	Κάψιμο χρώματος
 	Color Dodge	Φωτισμός χρώματος
 	Color Dynamics	Δυναμικό χρώμα
@@ -1512,7 +1512,7 @@
 	Hard Mix	Σκληρή μείξη
 	Healing Brush Tool	Πινέλο διόρθωσης
 	Highlights from:	Σημαντικά σημεία από:
-	History Brush Tool	History Brush Tool
+	History Brush Tool	Εργαλείο Πινέλο ιστορικού
 	Horizontal Type Tool	Εργαλείο οριζόντιου τύπου
 	Image Size:	Μέγεθος εικόνας:
 	Inches	Ίντσες
@@ -1526,9 +1526,9 @@
 	Landscape, 6 x 4	Τοπίο, 6 x 4
 	Landscape, 7 x 5	Τοπίο, 7 x 5
 	Lasso	Λάσο
-	Lasso Tool	Lasso Tool
+	Lasso Tool	Εργαλείο Λάσο
 	Layer Count	Καταμέτρηση επιπέδων
-	Layer Knocks Out Drop Shadow	Layer Knocks Out Drop Shadow
+	Layer Knocks Out Drop Shadow	Το επίπεδο αποκόπτει την πίσω σκιά
 	Legal	Νομική
 	Letter	Επιστολή
 	Light	Ελαφρύ
@@ -1539,9 +1539,9 @@
 	Link with Layer	Σύνδεση με Επίπεδο
 	Lorem Ipsum	Lorem Ipsum
 	Magentas	Ματζέντας
-	Magic Eraser Tool	Magic Eraser Tool
+	Magic Eraser Tool	Εργαλείο Μαγική γόμα
 	Magic Wand Tool	Εργαλείο μαγικό ραβδί
-	Marquee	Marquee
+	Marquee	Πλαίσιο επιλογής
 	Mean:	Μέσος όρος:
 	Measurement Scale	Κλίμακα μέτρησης
 	Measurement Scale Marker	Δείκτης κλίμακας μέτρησης
@@ -1590,7 +1590,7 @@
 	Quick Mask	Γρήγορη μάσκα
 	Quick Selection Tool	Εργαλείο γρήγορης επιλογής
 	Radial	Ακτινικό
-	Rasterize Layer	Rasterize Layer
+	Rasterize Layer	Ραστεροποίηση επιπέδου
 	Ratio	Αναλογία
 	Recent	Πρόσφατα
 	Rectangle Tool	Ορθογώνιο εργαλείο
@@ -1623,7 +1623,7 @@
 	Spread	Άπλωμα
 	Square, 12 x 12	Τετράγωνο, 12 x 12
 	Square, 5 x 5	Τετράγωνο, 5 x 5
-	Std Dev:	Std Dev:
+	Std Dev:	Τυπ. απόκλ.:
 	Studio (Dark)	Στούντιο (Σκοτεινό)
 	Studio (Light)	Στούντιο (Φως)
 	Stylus Wheel	Τροχός γραφίδας
@@ -1637,8 +1637,8 @@
 	Unsaved changes	Μη αποθηκευμένες αλλαγές
 	Uses the foreground and background colours.	Χρησιμοποιεί τα χρώματα του προσκηνίου και του φόντου
 	Web	Web
-	Web Large	Web Large
-	Web Minimum	Web Minimum
+	Web Large	Μεγάλο Web
+	Web Minimum	Ελάχιστο Web
 	Web Most Common	Web Πιο συνηθισμένο
 	WebP (lossless)	WebP (χωρίς απώλειες)
 	Wet Edges	Υγρές άκρες
@@ -1649,7 +1649,7 @@
 	Do you want to save the changes you made to “{name}” before quitting?	Θέλετε να αποθηκεύσετε τις αλλαγές που κάνατε στο "{name}" πριν κλείσετε;
 	Do you want to save the changes you made to “{name}” before closing?	Θέλετε να αποθηκεύσετε τις αλλαγές που κάνατε στο "{name}" πριν το κλείσετε;
 	Doc: {flat}/{layered}	Έγγραφο: {flat}/{layered}
-	Scratch: {size}	Scratch: {size}
+	Scratch: {size}	Πρόχειρος δίσκος: {size}
 	Untagged {mode}	Χωρίς ετικέτα {mode}
 	{w} px x {h} px ({ppi} ppi)	{w} px x {h} px ({ppi} ppi)
 	Resolution: {dpi} pixels/inch	Ανάλυση: {dpi} pixel/ίντσα
@@ -1763,7 +1763,7 @@
 	Normal tip	Κανονική συμβουλή
 	Open as smart object	Ανοίξτε ως έξυπνο αντικείμενο
 	Open documents as tabs	Ανοίξτε έγγραφα ως καρτέλες
-	Overscroll	Overscroll
+	Overscroll	Υπερκύλιση
 	Performance	Απόδοση
 	Png	Png
 	Point size	Μέγεθος πόντων
@@ -1916,7 +1916,7 @@
 	Mixer Brush	Βούρτσα μίξερ
 	Wet	Υγρό
 	Mix	Ανακατεύουμε
-	Wetness Jitter	Wetness Jitter
+	Wetness Jitter	Μεταβολή υγρασίας
 	Mix Jitter	Ανακατέψτε το Jitter
 	Show the layer mask as an overlay	Εμφάνιση της μάσκας στρώματος ως επικάλυψη
 	Toggle visibility	Εναλλαγή ορατότητας
@@ -1944,7 +1944,7 @@
 	Delete vector mask	Διαγραφή διανυσματικής μάσκας
 	CPU (no GPU acceleration)	CPU (χωρίς επιτάχυνση GPU)
 	DirectX 12	DirectX 12
-	GPU backend	GPU backend
+	GPU backend	Backend GPU
 	Metal	μέταλλο
 	OpenGL	OpenGL
 	Use tablet pressure	Χρησιμοποιήστε πίεση δισκίου
@@ -3914,3 +3914,487 @@ curves	Smooth	Εξομάλυνση
 	Specular Highlights	Κατοπτρικές φωτεινές περιοχές
 	Faster	Ταχύτερο
 	More Accurate	Πιο ακριβές
+	Delete and Fill Selection	Διαγραφή και γέμισμα επιλογής
+	F	F
+	3D	3D
+	Pen	Πένα
+	Hand	Mano
+	Sampler	Δειγματολήπτης
+	Perspective Crop	Περικοπή προοπτικής
+	RGB	RGB
+	ISO	ISO
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	{zoom}%	{zoom}%
+	Mac LCD	LCD Mac
+	Mac Sharp	Ευκρινές Mac
+	Mac Crisp	Καθαρό Mac
+	Mac Strong	Έντονο Mac
+	Mac Smooth	Ομαλό Mac
+	Adobe Single-line Composer	Συνθέτης μίας γραμμής Adobe
+	Adobe Every-line Composer	Συνθέτης κάθε γραμμής Adobe
+	X	X
+	Y	Y
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	URLs	URL
+	GPS	GPS
+	Mac OS	Mac OS
+	Unix	Unix
+	RGB:	RGB:
+	CMYK:	CMYK:
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Photo (2 × 3 in)	Φωτογραφία (2 × 3 in)
+	Photo (4 × 6 in)	Φωτογραφία (4 × 6 in)
+	Photo (5 × 7 in)	Φωτογραφία (5 × 7 in)
+	Photo (8 × 10 in)	Φωτογραφία (8 × 10 in)
+layerLabel	No Color	Χωρίς χρώμα
+	Lut	LUT
+	Cooling L B B	Ψυχρό φίλτρο (LBB)
+	Cooling80	Ψυχρό φίλτρο (80)
+	Cooling82	Ψυχρό φίλτρο (82)
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Κινηματογραφικός φακός Prime
+	Prime105	Prime 105 mm
+	Prime35	Prime 35 mm
+	Rgb	RGB
+	Warming L B A	Θερμό φίλτρο (LBA)
+	Warming81	Θερμό φίλτρο (81)
+	Warming85	Θερμό φίλτρο (85)
+	Good	Καλό
+	Best	Καλύτερο
+	Adjustment Properties	Ιδιότητες προσαρμογής
+	Default Foreground and Background Colors	Προεπιλεγμένα χρώματα προσκηνίου και φόντου
+	Move Layer	Μετακίνηση επιπέδου
+	Rectangular Selection	Ορθογώνια επιλογή
+	Reorder Layer	Αναδιάταξη επιπέδου
+	Select Layer	Επιλογή επιπέδου
+	Set Colors	Oρισμός χρωμάτων
+	Switch Foreground and Background Colors	Εναλλαγή χρωμάτων προσκηνίου και φόντου
+	Target	Στόχος
+	Make Work Path…	Δημιουργία διαδρομής εργασίας…
+	Create Vector Mask	Δημιουργία διανυσματικής μάσκας
+	Make Selection…	Δημιουργία επιλογής…
+	Fill Path…	Γέμισμα διαδρομής…
+	Clipping Path…	Διαδρομή αποκοπής…
+	Free Transform Path	Ελεύθερος μετασχηματισμός διαδρομής
+	Unite Shapes at Overlap	Ένωση σχημάτων στην επικάλυψη
+	Subtract Shapes at Overlap	Αφαίρεση σχημάτων στην επικάλυψη
+	Copy Fill	Αντιγραφή γεμίσματος
+	Copy Complete Stroke	Αντιγραφή πλήρους περιγράμματος
+	Paste Fill	Επικόλληση γεμίσματος
+	Paste Complete Stroke	Επικόλληση πλήρους περιγράμματος
+	Dark Gray	Σκοτεινό γκρι
+	Medium Gray	Μεσαίο γκρι
+	Select Custom Color…	Επιλογή προσαρμοσμένου χρώματος…
+	Color Picker (Custom Canvas Color)	Επιλογέας χρώματος (Προσαρμοσμένο χρώμα καμβά)
+	Duplicate Channel	Διπλασιασμός καναλιού
+	Delete Channel	Διαγραφή καναλιού
+	Rename Channel…	Μετονομασία καναλιού…
+	Merge Spot Channel	Συγχώνευση καναλιού ειδικού χρώματος
+	Convert to Alpha Channel	Μετατροπή σε κανάλι άλφα
+	Exit Quick Mask	Έξοδος από γρήγορη μάσκα
+	New Channel…	Νέο κανάλι…
+	New Spot Channel…	Νέο κανάλι ειδικού χρώματος…
+	Split Channels	Διαχωρισμός καναλιών
+	Merge Channels…	Συγχώνευση καναλιών…
+	Color Indicates Masked Areas	Το χρώμα υποδεικνύει περιοχές με μάσκα
+	Color Indicates Selected Areas	Το χρώμα υποδεικνύει επιλεγμένες περιοχές
+	✓ Color Indicates Masked Areas	✓ Το χρώμα υποδεικνύει περιοχές με μάσκα
+	✓ Color Indicates Selected Areas	✓ Το χρώμα υποδεικνύει επιλεγμένες περιοχές
+	Up	Επάνω
+	To	Σε
+	Shallow	Επιφανειακός
+	Deep	Βαθύς
+	Blend Interior Effects as Group	Ανάμειξη εσωτερικών εφέ ως ομάδα
+	Blend Clipped Layers as Group	Ανάμειξη αποκομμένων επιπέδων ως ομάδα
+	Transparency Shapes Layer	Το επίπεδο διαφανειών σχηματίζει
+	Layer Mask Hides Effects	Η μάσκα επιπέδου κρύβει τα εφέ
+	Vector Mask Hides Effects	Η διανυσματική μάσκα κρύβει τα εφέ
+	General Blending	Γενική ανάμειξη
+	This Layer:	Αυτό το επίπεδο:
+	Underlying Layer:	Υποκείμενο επίπεδο:
+	Nothing to paste: the clipboard holds no image	Τίποτα προς επικόλληση: το πρόχειρο δεν περιέχει εικόνα
+	Preferences saved	Οι προτιμήσεις αποθηκεύτηκαν
+	Invalid panel layout; restored the default dock	Μη έγκυρη διάταξη πάνελ· επαναφέρθηκε η προεπιλεγμένη διάταξη
+	Preferences were reset: {error}	Οι προτιμήσεις επανήρχονται: {error}
+	Recovered {name}	Ανακτήθηκε το {name}
+	Couldn't save preferences: {error}. Retrying…	Αδυναμία αποθήκευσης προτιμήσεων: {error}. Γίνεται νέα προσπάθεια…
+	Autosave failed: {error}	Η αυτόματη αποθήκευση απέτυχε: {error}
+	Exported presets to {path}	Τα προκαθορισμένα εξήχθησαν στο {path}
+	Ran script {name}	Εκτελέστηκε το σενάριο {name}
+	Sent to the printer ({spooler})	Απεστάλη στον εκτυπωτή ({spooler})
+	Printed to {path}	Εκτυπώθηκε στο {path}
+	Exported {path} ({size})	Εξήχθη το {path} ({size})
+	Exported {path}	Εξήχθη το {path}
+	Added swatch {name}	Προστέθηκε δείγμα {name}
+	Step {step} ({id}) failed: {error}	Το βήμα {step} ({id}) απέτυχε: {error}
+	Could not rename the action: {error}	Αδυναμία μετονομασίας της ενέργειας: {error}
+	Action playback failed: {error}	Η αναπαραγωγή ενέργειας απέτυχε: {error}
+	Clone source set at {x}, {y}	Η πηγή κλωνοποίησης ορίστηκε σε {x}, {y}
+	Color management: {error}	Διαχείριση χρωμάτων: {error}
+	Opened {url}	Άνοιξε το {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Κανένα προσαρμοσμένο σχήμα "{name}": επιλέξτε ένα στη γραμμή επιλογών ή στο Παράθυρο › Σχήματα
+	Saved a copy as {path}	Αποθηκεύτηκε αντίγραφο ως {path}
+	Exported contents to {path}	Το περιεχόμενο εξήχθη στο {path}
+	{label} is not available: {reason}	Το {label} δεν είναι διαθέσιμο: {reason}
+	Saved {path}; image assets: {n} in {dir}	Αποθηκεύτηκε στο {path}· στοιχεία εικόνας: {n} στο {dir}
+	{message} (notes: {n}; {warning})	{message} (σημειώσεις: {n}; {warning})
+	Preferences can't be saved	Δεν είναι δυνατή η αποθήκευση των προτιμήσεων
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	Το PhotoSplice συνεχίζει τις προσπάθειες· μέχρι να επιτύχει μια αποθήκευση, οι αλλαγές προτιμήσεων θα χαθούν κατά το κλείσιμο.
+	GPU retry scheduled	Προγραμματίστηκε νέα προσπάθεια GPU
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Αποθηκεύστε την εργασία σας και επανεκκινήστε το PhotoSplice για να δοκιμάσετε ξανά την επιτάχυνση GPU. Η απόδοση CPU παραμένει ενεργή για αυτή τη συνεδρία.
+	GPU device was lost; using the CPU renderer.	Η συσκευή GPU χάθηκε· χρησιμοποιείται ο αποδότης CPU.
+	GPU error; using the CPU renderer.	Σφάλμα GPU· χρησιμοποιείται ο αποδότης CPU.
+	Couldn't open {name}: {error}	Αδυναμία ανοίγματος του {name}: {error}
+	Toggle the Brush Settings panel	Εναλλαγή του πίνακα Ρυθμίσεις πινέλου
+	New Brush Preset	Νέα προεπιλογή πινέλου
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Αποσύνδεση
+	Link	Σύνδεση
+	layer mask	μάσκα επιπέδου
+	vector mask	διανυσματική μάσκα
+	Commit transform	Οριστικοποίηση μετασχηματισμού
+	Cancel transform	Ακύρωση μετασχηματισμού
+	Scroll menu up	Κύλιση μενού προς τα επάνω
+	Scroll menu down	Κύλιση μενού προς τα κάτω
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Αυτό το επίπεδο κειμένου πρέπει να ραστεροποιηθεί πριν προχωρήσετε. Το κείμενο δεν θα είναι πλέον επεξεργάσιμο. Να ραστεροποιηθεί το κείμενο;
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Αυτό το επίπεδο σχήματος πρέπει να ραστεροποιηθεί πριν προχωρήσετε. Δεν θα είναι πλέον επεξεργάσιμο ως σχήμα. Να ραστεροποιηθεί το σχήμα;
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Αυτό το Smart Object πρέπει να ραστεροποιηθεί πριν προχωρήσετε. Τα περιεχόμενά του δεν θα είναι πλέον επεξεργάσιμα. Να ραστεροποιηθεί το Smart Object;
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Αυτό το επίπεδο γεμίσματος πρέπει να ραστεροποιηθεί πριν προχωρήσετε. Το περιεχόμενο γεμίσματος δεν θα είναι πλέον επεξεργάσιμο. Να ραστεροποιηθεί το επίπεδο;
+	This layer must be rasterized before proceeding.	Αυτό το επίπεδο πρέπει να ραστεροποιηθεί πριν προχωρήσετε.
+	Color Picker (Background Color)	Επιλογέας χρώματος (Χρώμα φόντου)
+	Color Picker (Foreground Color)	Επιλογέας χρώματος (Χρώμα προσκηνίου)
+	Adwaita (Light)	Adwaita (Φωτεινό)
+	Adwaita (Dark)	Adwaita (Σκοτεινό)
+	Breeze Light	Breeze (Ανοιχτόχρωμο)
+	Breeze Dark	Breeze (Σκοτεινό)
+	Solarized Dark	Solarized (Σκοτεινό)
+	Open Recent is unavailable on the web	Το "Άνοιγμα πρόσφατων" δεν είναι διαθέσιμο στον Ιστό
+	Graphics adapter: {adapter}	Προσαρμογέας γραφικών: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Πρόγραμμα οδήγησης: {driver}
+	GPU backend preference: {backend}	Προτίμηση backend GPU: {backend}
+	Selected at launch: {backend}	Επιλογή κατά την εκκίνηση: {backend}
+	Image compositor: {processor}	Συνθέτης εικόνας: {processor}
+	Fallback: {reason}	Εναλλακτική λύση: {reason}
+	This session: {reason}	Αυτή η συνεδρία: {reason}
+	Window renderer: {renderer}	Renderer παραθύρου: {renderer}
+	Software adapter	Προσαρμογέας λογισμικού
+	Graphics adapter	Προσαρμογέας γραφικών
+	unknown	άγνωστο
+	unknown type	άγνωστος τύπος
+	auto	αυτόματο
+	Platform: {os} {arch}	Πλατφόρμα: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	διατηρήθηκε η προηγούμενη ανάγνωση· η τελευταία επανανάγνωση απέτυχε: {reason}
+	Monitor profile: {profile}	Προφίλ οθόνης: {profile}
+	Display profiles: {reason}	Προφίλ οθόνης: {reason}
+	Monitor profile in use on {display}: {profile}	Προφίλ οθόνης σε χρήση στο {display}: {profile}
+	Monitor profile in use: {profile}	Προφίλ οθόνης σε χρήση: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Ο καμβάς εμφανίζεται ως sRGB. Επιλέξτε προφίλ οθόνης στο Επεξεργασία › Ρυθμίσεις χρώματος.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Ο καμβάς στο {display} εμφανίζεται ως sRGB. Επιλέξτε προφίλ οθόνης στο Επεξεργασία › Ρυθμίσεις χρώματος.
+	Display profile not used	Το προφίλ οθόνης δεν χρησιμοποιείται
+	Monitor profile on {display} (main window): {profile}	Προφίλ οθόνης στο {display} (κύριο παράθυρο): {profile}
+	Monitor profile on {display}: {profile}	Προφίλ οθόνης στο {display}: {profile}
+	manual	χειροκίνητα
+	fallback	εναλλακτική λύση
+	Importing {what} from {file}…	Εισαγωγή {what} από {file}…
+	brushes	πινέλα
+	gradients	διαβαθμίσεις
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Εισήχθη {n} πινέλο από το {file}|Εισήχθησαν {n} πινέλα από το {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Εισήχθη {n} διαβάθμιση από το {file}|Εισήχθησαν {n} διαβαθμίσεις από το {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Εισήχθη {n} μοτίβο από το {file}|Εισήχθησαν {n} μοτίβα από το {file}
+	Data Set: {name}  ({index}/{total})	Σύνολο δεδομένων: {name}  ({index}/{total})
+	(none)	(κανένα)
+navigator	Zoom	Ζουμ
+	Apply {option}: {state}	Εφαρμογή {option}: {state}
+	on	ενεργό
+	off	ανενεργό
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Αυτή η ρύθμιση ({key}) διατηρείται όπως εισήχθη και δεν μπορεί να τροποποιηθεί ακόμη.
+	Join the ArtCraft Discord ({url})	Γίνετε μέλος στο Discord του ArtCraft ({url})
+	{index} of {total}	{index} από {total}
+	{shortcut} assigned.	Η συντόμευση {shortcut} ανατέθηκε.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	Η συντόμευση {shortcut} χρησιμοποιείται ήδη από {commands} και θα αφαιρεθεί από αυτήν όταν κάνετε κλικ στο OK.
+	Adobe-rgb-compat	Adobe RGB (συμβατό)
+	Arc Lower	Κάτω τόξο
+	Arc Upper	Άνω τόξο
+	Arrows	Βέλη
+	Ask On Mismatch	Ερώτηση σε περίπτωση μη αντιστοιχίας
+	Ask On Missing	Ερώτηση σε περίπτωση απουσίας
+	Ask On Paste	Ερώτηση κατά την επικόλληση
+	Based On	Βασισμένο σε
+	Basic Latin	Βασικό Λατινικό
+	Bend	Καμπυλότητα
+	Blend Text Gamma	Gamma μείξης κειμένου
+	Bloat	Δόγκωση
+	Bpc	Αντιστάθμιση μαύρου σημείου
+	Coated-cmyk	Επίστρωσης CMYK
+	Convert	Μετατροπή
+	Currency	Νόμισμα
+	Cyrillic	Κυριλλικό
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Σύρετε ένα πλαίσιο περικοπής · σύρετε μέσα για μετακίνηση · τα άκρα αλλάζουν μέγεθος (αναλογία {ratio}, κέντρο {centre}) · Το πλήκτρο Space μετακινεί κατά τη σχεδίαση · {commit} επιβεβαίωση · Esc ακύρωση
+	Drag: draw freehand · Release on the start point: close	Σύρετε: σχεδίαση με το χέρι · Αφήστε στο σημείο εκκίνησης: κλείσιμο
+	Forward Warp	Προώθηση στρέβλωσης
+	Freeze Lasso	Πάγωμα λάσο
+	Freeze Mask	Πάγωμα μάσκας
+	Gray-gamma-2.2	Γκρι gamma 2.2
+	Greek	Ελληνικά
+	Horizontal Distortion	Οριζόντια παραμόρφωση
+	Intent	Απόδοση
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Κερνγκ (Kerning): Μετρική, Οπτική ή τιμή σε 1/1000 em (Alt+←/→ στον δρομέα)
+	Latin 1	Λατινικά 1
+	Latin Extended-A	Λατινικά Εκτεταμένα-Α
+	Latin Extended-B	Λατινικά Εκτεταμένα-Β
+	Linear-srgb	Γραμμικό sRGB
+	Mask Channel	Κανάλι μάσκας
+	Mask None	Χωρίς μάσκα
+	Math Symbols	Μαθηματικά σύμβολα
+	Monitor Profile	Προφίλ οθόνης
+	Numbers	Αριθμοί
+	Pick Color From Image	Επιλογή χρώματος από την εικόνα
+	Policy Cmyk	Πολιτική CMYK
+	Policy Gray	Πολιτική γκρι
+	Policy Rgb	Πολιτική RGB
+	Prophoto-compat	ProPhoto RGB (συμβατό)
+	Pucker	Σούρωμα
+	Push Left	Ωθήσεις αριστερά
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Ανακατασκευή όλων
+	Save Path	Αποθήκευση διαδρομής
+	Sgray	sGray
+	Source Channel	Κανάλι πηγής
+	Source Invert	Αντιστροφή πηγής
+	Source1 Channel	Κανάλι πηγής 1
+	Source1 Invert	Αντιστροφή πηγής 1
+	Source2 Channel	Κανάλι πηγής 2
+	Source2 Invert	Αντιστροφή πηγής 2
+	Temporary	Προσωρινά
+	Thaw Mask	Ξεπάγωμα μάσκας
+	Twirl Clockwise	Περιστροφή δεξιόστροφα
+	Twirl Counterclockwise	Περιστροφή αριστερόστροφα
+	Vertical Distortion	Κατακόρυφη παραμόρφωση
+	Working Cmyk	CMYK εργασίας
+	Working Gray	Γκρι εργασίας
+	Working Rgb	RGB εργασίας
+	blue	μπλε
+	gray	γκρι
+	green	πράσινο
+	none	κανένα
+	orange	πορτοκαλί
+	red	κόκκινο
+	violet	μωβ
+	yellow	κίτρινο
+	Export As: {name}	Εξαγωγή ως: {name}
+	Color Sampler Tool	Εργαλείο δειγματολήπτη χρώματος
+	Proof Setup…	Ρύθμιση δοκιμίου…
+	Toggle Layer Mask Overlay	Εναλλαγή επικάλυψης μάσκας επιπέδου
+	Increase Type Size	Αύξηση μεγέθους κειμένου
+	Decrease Type Size	Μείωση μεγέθους κειμένου
+	Increase Type Size by 10	Αύξηση μεγέθους κειμένου κατά 10
+	Decrease Type Size by 10	Μείωση μεγέθους κειμένου κατά 10
+	Target Composite Channel	Σύνθετο κανάλι προορισμού
+	Target Channel 3	Κανάλι προορισμού 3
+	Target Channel 4	Κανάλι προορισμού 4
+	Target Channel 5	Κανάλι προορισμού 5
+	Target Channel 6	Κανάλι προορισμού 6
+	Target Channel 7	Κανάλι προορισμού 7
+	Target Channel 8	Κανάλι προορισμού 8
+	Target Channel 9	Κανάλι προορισμού 9
+	Fill with Foreground Color	Γέμισμα με χρώμα προσκηνίου
+	Fill with Background Color	Γέμισμα με χρώμα φόντου
+	Fill with Foreground Color, Preserve Transparency	Γέμισμα με χρώμα προσκηνίου, διατήρηση διαφάνειας
+	Fill with Background Color, Preserve Transparency	Γέμισμα με χρώμα φόντου, διατήρηση διαφάνειας
+	Decrease Brush Size	Μείωση μεγέθους πινέλου
+	Increase Brush Size	Αύξηση μεγέθους πινέλου
+	Decrease Brush Hardness	Μείωση σκληρότητας πινέλου
+	Increase Brush Hardness	Αύξηση σκληρότητας πινέλου
+	Space	Space
+	Hand Tool (hold)	Εργαλείο χεριού (κρατήστε πατημένο)
+	Zoom In (hold, drag to scrub)	Μεγέθυνση (κρατήστε πατημένο, σύρετε για συνεχή κύλιση)
+	Zoom Out (hold)	Σμίκρυνση (κρατήστε πατημένο)
+	Erase with Brush or Pencil (hold)	Σβήσιμο με πινέλο ή μολύβι (κρατήστε πατημένο)
+	Author Title	Τίτλος συγγραφέα
+	Copyright Url	URL copyright
+	Title	Τίτλος
+	Working-cmyk	Working-cmyk
+	Simulate Paper	Προσομοίωση χαρτιού
+	Warming Filter (85)	Θερμό φίλτρο (85)
+	Cw	Δεξιόστροφα
+	Ccw	Αριστερόστροφα
+	Nearest	Πλησιέστερο
+	R G B	R G B
+	W:	Π:
+	A:	A:
+	Pattern Fill…	Γέμισμα μοτίβου…
+	Any	Οποιοδήποτε
+	Cmyk	CMYK
+	Dont Enlarge	Να μην γίνει μεγέθυνση
+	Change Find	Αλλαγή και εύρεση
+	Case Sensitive	Διάκριση πεζών/κεφαλαίων
+	Whole Word	Ολόκληρη λέξη
+	Forward	Προς τα εμπρός
+	Checkerboard	Σκακιέρα
+	The document does not have an embedded colour profile. Working space: {working}.	Το έγγραφο δεν διαθέτει ενσωματωμένο χρωματικό προφίλ. Χώρος εργασίας: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Το έγγραφο διαθέτει ενσωματωμένο χρωματικό προφίλ που δεν ταιριάζει με τον χώρο εργασίας.\\nΕνσωματωμένο: {embedded}\\nΕργασίας: {working}
+cameraRaw	Balance	Ισορροπία
+cameraRaw	Clarity	Ευκρίνεια
+cameraRaw	Color Mixer	Μίξερ χρωμάτων
+cameraRaw	Contrast	Αντίθεση
+cameraRaw	Curve	Καμπύλη
+cameraRaw	Dehaze	Αφαίρεση θολότητας
+cameraRaw	Detail	Λεπτομέρεια
+cameraRaw	Effects	Εφέ
+cameraRaw	Exposure	Έκθεση
+cameraRaw	Feather	Απαλότητα
+cameraRaw	Highlights	Φωτεινά σημεία
+cameraRaw	Midpoint	Σημείο μέσης
+cameraRaw	Midtones	Μεσαίοι τόνοι
+cameraRaw	Radius	Ακτίνα
+cameraRaw	Roundness	Στρογγυλότητα
+cameraRaw	Saturation	Κορεσμός
+cameraRaw	Shadows	Σκιές
+cameraRaw	Size	Μέγεθος
+cameraRaw	Texture	Υφή
+colorRange	Invert	Αντιστροφή
+document	Orientation	Προσανατολισμός
+layerLabel	Magenta	Magenta
+layerLabel	Red	Κόκκινο
+layers	Fill	Γέμισμα
+layers	Fill:	Γέμισμα:
+shape	Appearance	Εμφάνιση
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Προσθήκη άλλου
+	Alt-drag a point to split it.	Alt-σύρσιμο σημείου για διαίρεσή του.
+	Art Box	Πλαίσιο τέχνης
+	Auto Correction	Αυτόματη διόρθωση
+	Auto Scale Image	Αυτόματη κλίμακα εικόνας
+	Bicubic Downsampling To	Bicubic υποδειγματοληψία σε
+	Bit Depth:	Βάθος bit:
+	Black Color	Μαύρο χρώμα
+	Bleed Box	Πλαίσιο κοπής περιθωρίων
+	Blue Primary	Μπλε πρωτεύον
+	Bounding Box	Πλαίσιο οριοθέτησης
+	Calibration	Βαθμονόμηση
+	Changes Allowed:	Επιτρεπόμενες αλλαγές:
+	Chromatic Aberration	Χρωματική εκτροπή
+	Click a point to delete it	Κάντε κλικ σε ένα σημείο για να το διαγράψετε
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Κάντε κλικ σε σημείο: γωνία · Σύρετε από σημείο: ομαλό · Σύρετε λαβή: μετακίνηση μόνο της λαβής
+	Click a segment to add a point · Drag to move it	Κάντε κλικ σε τμήμα για προσθήκη σημείου · Σύρετε για μετακίνηση
+	Click to add a point, drag it off the graph or right-click to remove it	Κάντε κλικ για προσθήκη σημείου, σύρετέ το έξω από το γράφημα ή κάντε δεξί κλικ για αφαίρεση
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Κλικ: γωνία · Σύρεση: ομαλό ({alt}: αιχμή) · Κλικ στο πρώτο σημείο: κλείσιμο · {key} ολοκλήρωση
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Κλικ: ομαλό σημείο · {alt}-κλικ: γωνία · Σύρετε σημείο για μετακίνηση · Κλικ στο πρώτο σημείο: κλείσιμο · {key} ολοκλήρωση
+	Color Handling:	Διαχείριση χρωμάτων:
+	Colors:	Χρώματα:
+	Compatibility:	Συμβατότητα:
+	Compression:	Συμπίεση:
+	Computing…	Υπολογισμός…
+	Copies:	Αντίγραφα:
+	Create PDF Layers from Top-Level Layers	Δημιουργία επιπέδων PDF από επίπεδα κορυφαίου επιπέδου
+	Crop Box	Πλαίσιο περικοπής
+	Crop To:	Περικοπή σε:
+	Dither:	Διαβάθμιση (Dither):
+	Do Not Downsample	Χωρίς υποδειγματοληψία
+	Document Open Password:	Κωδικός πρόσβασης ανοίγματος εγγράφου:
+	Downsampling:	Υποδειγματοληψία:
+	Drag in the image with the Sampling Area tool to set the area.	Σύρετε στην εικόνα με το εργαλείο Περιοχή δειγματοληψίας για να ορίσετε την περιοχή.
+	Drag to draw a path · {key} finish	Σύρετε για σχεδίαση διαδρομής · {key} ολοκλήρωση
+	Each page opens as one pixel layer, as in Photoshop.	Κάθε σελίδα ανοίγει ως ένα επίπεδο εικονοστοιχείων, όπως στο Photoshop.
+	Editable Layers	Επεξεργάσιμα επίπεδα
+	Enable copying of text, images and other content	Ενεργοποίηση αντιγραφής κειμένου, εικόνων και άλλου περιεχομένου
+	Enable plaintext metadata	Ενεργοποίηση μεταδεδομένων απλού κειμένου
+	Enable text access of screen reader devices for the visually impaired	Ενεργοποίηση πρόσβασης κειμένου από συσκευές ανάγνωσης οθόνης για άτομα με προβλήματα όρασης
+	Enter a Document Open Password, or untick Require a password to open the document.	Εισαγάγετε έναν κωδικό πρόσβασης ανοίγματος εγγράφου ή καταργήστε την επιλογή Απαιτείται κωδικός πρόσβασης για το άνοιγμα του εγγράφου.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Εισαγάγετε έναν κωδικό πρόσβασης δικαιωμάτων ή καταργήστε την επιλογή Χρήση κωδικού πρόσβασης για περιορισμό εκτύπωσης, επεξεργασίας και άλλων εργασιών.
+	Export As: {n} layers	Εξαγωγή ως: {n} επίπεδα
+	Exported {n} files	Εξήχθησαν {n} αρχεία
+	Fix Blue/Yellow Fringe	Διόρθωση μπλε/κίτρινου περιθωρίου
+	Fix Green/Magenta Fringe	Διόρθωση πράσινου/magenta περιθωρίου
+	Fix Red/Cyan Fringe	Διόρθωση κόκκινου/cyan περιθωρίου
+	Geometric Distortion	Γεωμετρική παραμόρφωση
+	Geometry	Γεωμετρία
+	Green Primary	Πράσινο πρωτεύον
+	H:	Y:
+	Horizontal Perspective	Οριζόντια Προοπτική
+	Image Quality:	Ποιότητα εικόνας:
+	Images	Εικόνες
+	Import PDF	Εισαγωγή PDF
+	Import Styles… (.asl)	Εισαγωγή στυλ… (.asl)
+	Indicates	Υποδεικνύει
+	Lens Model	Montέλο φακού
+	Lens profiles aren't available	Τα προφίλ φακού δεν είναι διαθέσιμα
+	Matte:	Ματ:
+	Media Box	Πλαίσιο πολυμέσων
+	Metadata:	Μεταδεδομένα:
+	No lens profile selected	Δεν έχει επιλεγεί προφίλ φακού
+	No styles (Window › Styles)	Χωρίς στυλ (Παράθυρο › Στυλ)
+	Notices	Ειδοποιήσεις
+	Open As:	Άνοιγμα ως:
+	Optics	Οπτικά στοιχεία
+	Output To	Έξοδος σε
+	PDF/X files can't have passwords.	Τα αρχεία PDF/X δεν μπορούν να έχουν κωδικούς πρόσβασης.
+	Page Options	Επιλογές σελίδας
+	Pages	Σελίδες
+	Paper:	Χαρτί:
+	Password	Κωδικός πρόσβασης
+	Percent:	Ποσοστό:
+	Permissions Password:	Κωδικός πρόσβασης δικαιωμάτων:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Το Photoshop και το PhotoSplice ανοίγουν ξανά το PDF με τα επίπεδά του. Άλλες εφαρμογές εμφανίζουν τη σελίδα του.
+	Position:	Θέση:
+	Preserve Photoshop Editing Capabilities	Διατήρηση δυνατοτήτων επεξεργασίας Photoshop
+	Print Size:	Μέγεθος εκτύπωσης:
+	Printer Profile:	Προφίλ εκτυπωτή:
+	Printer:	Εκτυπωτής:
+	Printing Allowed:	Επιτρεπόμενη εκτύπωση:
+	Quality:	Ποιότητα:
+	Red Primary	Κόκκινο πρωτεύον
+	Remove Distortion	Αφαίρεση παραμόρφωσης
+	Rendering Intent:	Πρόθεση απόδοσησης:
+	Require a password to open the document	Απαιτείται κωδικός πρόσβασης για το άνοιγμα του εγγράφου
+	Reset all settings	Επαναφορά όλων των ρυθμίσεων
+	Rust Crates	Rust Crates
+	Sampling Area Tool	Εργαλείο περιοχής δειγματοληψίας
+	Search Criteria	Κριτήρια αναζήτησης
+	Security	Ασφάλεια
+	Show Sampling Area	Εμφάνιση περιοχής δειγματοληψίας
+	Standard:	Πρότυπο:
+	Straighten Tool	Εργαλείο ευθυγράμμισης
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Το κείμενο ανοίγει ως επίπεδα τύπου, τα διανυσματικά έργα ως επίπεδα σχήματος, οι εικόνες ως επίπεδα pixel.
+	The Document Open Password and the Permissions Password can't be the same.	Ο κωδικός πρόσβασης ανοίγματος εγγράφου και ο κωδικός πρόσβασης δικαιωμάτων δεν μπορούν να είναι ίδιοι.
+	Third-Party Notices…	Ειδοποιήσεις τρίτων…
+	This PDF has no images.	Αυτό το PDF δεν περιέχει εικόνες.
+	This PDF is password-protected. Enter its password to see its pages.	Αυτό το PDF προστατεύεται με κωδικό πρόσβασης. Εισαγάγετε τον κωδικό πρόσβασής του για να δείτε τις σελίδες του.
+	Trim Box	Πλαίσιο κοπής
+	Units:	Monάδες:
+	Use a password to restrict printing, editing and other tasks	Χρήση κωδικού πρόσβασης για περιορισμό εκτύπωσης, επεξεργασίας και άλλων εργασιών
+	Vertical Perspective	Κάθετη προοπτική
+	Vignette	Βινιέτα
+	Web Snap:	Web Snap:
+	White Color	Λευκό χρώμα
+	fits what's on the page	ταιριάζει με το περιεχόμενο της σελίδας
+	for images above	για εικόνες παραπάνω
+	per page	ανά σελίδα
+	{n} colors	{n} χρώματα
+	{n} of {count} images selected	επιλέχθηκε {n} από {count} εικόνες
+	{n} of {count} pages selected	επιλέχθηκε {n} από {count} σελίδες
+	{n} quality	{n} ποιότητα
+	{n}% dither	{n}% dither
+	{palette} palette	παλέτα {palette}

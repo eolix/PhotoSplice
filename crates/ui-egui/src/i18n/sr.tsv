@@ -73,7 +73,7 @@
 	Browse…	Прегледај…
 	Reveal in Finder	Откриј у Финдеру
 	File Info…	Информације о датотеци…
-	Print…	Print…
+	Print…	Штампај…
 	Print One Copy	Штампајте једну копију
 	Exit	Излаз
 	Undo	Поништи
@@ -163,7 +163,7 @@
 	Settings…	Подешавања…
 	Mode	Начин
 	Bitmap	Битмап
-	Grayscale	Grayscale
+	Grayscale	Нијансе сиве
 	Duotone	Дуотоне
 	Indexed Color	Индексирана боја
 	RGB Color	РГБ боја
@@ -689,7 +689,7 @@
 	Split Warp Horizontally	Хоризонтално поделите деформацију
 	Split Warp Vertically	Вертикално поделите деформацију
 	Statistics…	Статистика…
-@plural	{n} item|{n} items	{n} ставка|{n} ставке
+@plural	{n} item|{n} items	{n} ставка|{n} ставке|{n} ставки
 	Auto	Ауто
 	(print to the printer)	(штампајте на штампачу)
 	+ Add variable	+ Додај променљиву
@@ -1216,7 +1216,7 @@
 	Preview	Преглед
 	Previous frame	Претходни кадар
 	Previous note	Претходна напомена
-	Print	Print
+	Print	Штампај
 	Printer	Штампач
 	Printer Manages Colors	Штампач управља бојама
 	Printer Setup	Подешавање штампача
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	ПОДЕШАВАЊА ПРАЗНИХ ДОКУМЕНТА ({n})
 	Constraints ({n})	Ограничења ({n})
 	Align {what}	Поравнај {what}
-@plural	{n} Layer|{n} Layers	{n} слој|{n} слоја
-@plural	Group · {n} layer|Group · {n} layers	Група · {n} слој|Група · {n} слоја
+@plural	{n} Layer|{n} Layers	{n} слој|{n} слоја|{n} слојева
+@plural	Group · {n} layer|Group · {n} layers	Група · {n} слој|Група · {n} слоја|Група · {n} слојева
 	Additional plugins folder	Фасцикла додатних додатака
 	Adobe	Адобе
 	Adobe rgb	Адобе ргб
@@ -1843,7 +1843,7 @@
 	Exclusion	Изузеће
 	Divide	Дељење
 	Luminosity	Блиставост
-@plural	{n} sample|{n} samples	{n} узорак|{n} узорка
+@plural	{n} sample|{n} samples	{n} узорак|{n} узорка|{n} узорака
 	{added}, {removed} subtracted	{added}, {removed} одузето
 	Adjustment Preview	Преглед подешавања
 	Airbrush: keeps depositing paint while the pointer rests.	Аирбрусх: наставља наношење боје док је показивач у мировању
@@ -2307,7 +2307,7 @@
 	Color Noise Reduction	Smanjenje šuma boje
 	Luminance Smoothness	Glatkoća luminanse
 	Make	Proizvođač
-	Model	Model
+	Model	Модел
 	Lens	Objektiv
 	F	F
 	ISO	ISO
@@ -2540,7 +2540,7 @@
 	RGB:	RGB:
 	CMYK:	CMYK:
 	Gray:	Siva:
-	Spot:	Spot:
+	Spot:	Потка:
 	Advanced Controls	Napredne kontrole
 	Desaturate Monitor Colors By	Smanji zasićenost boja monitora za
 	Blend RGB Colors Using Gamma 1.0	Stapaj RGB boje pomoću game 1.0
@@ -2830,7 +2830,7 @@ cameraRaw	Blending	Stapanje
 	Black Matte	Crna podloga
 	White Matte	Bela podloga
 	Seafoam	Morska pena
-	Indigo	Indigo
+	Indigo	Индиго
 	Fuchsia	Fuksija
 	Violet	Ljubičasta
 	Large document: redrawing on the CPU	Veliki dokument: ponovno iscrtavanje procesorom
@@ -3236,9 +3236,9 @@ layerLabel	No Color	Bez boje
 	Shortcuts	Prečice
 	Keyboard	Tastatura
 	Mouse	Miš
-	Tablet	Tablet
+	Tablet	Таблет
 	Display	Ekran
-	Panel	Panel
+	Panel	Панел
 	Hide Grid	Sakrij mrežu
 	Fit to Window	Uklopi u prozor
 	Live Preview	Pregled uživo
@@ -3326,7 +3326,7 @@ layerLabel	No Color	Bez boje
 	Use Selection In Target	Koristi selekciju u cilju
 	Flame Type	Vrsta plamena
 	Randomize Length	Nasumična dužina
-	Interval	Interval
+	Interval	Интервал
 	Adjust Interval For Loops	Prilagodi interval za petlje
 	Use Custom Color	Koristi prilagođenu boju
 	Flame Lines	Linije plamena
@@ -3567,7 +3567,7 @@ layerLabel	No Color	Bez boje
 	Odd Fields	Neparni poluslikovi
 	One Flame Along Path	Jedan plamen duž putanje
 	Out From Center	Od centra ka spolja
-	Oval	Oval
+	Oval	Овал
 	Overlay Edge	Ivica preklopa
 	Palette Knife	Slikarska špahtla
 	Parallel	Paralelno
@@ -4222,3 +4222,187 @@ shape	Appearance	Izgled
 	Specular Highlights	Spekularni odsjaji
 	Faster	Brže
 	More Accurate	Preciznije
+	Import Brushes… (.abr or image)	Увези четкице… (.abr или слика)
+	Import Brush from Image…	Увези четкицу из слике…
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Увезен {n} узорак из датотеке {file}|Увезена {n} узорка из датотеке {file}|Увезено {n} узорака из датотеке {file}
+	Starting serial	Почетна серија
+	Based On	Засновано на
+	Bend	Савијање
+	Horizontal Distortion	Хоризонтална изобличења
+	Mask Channel	Канал маске
+	R g b	R g b
+	Source Channel	Изворни канал
+	Source Invert	Инвертуј извор
+	Source1 Channel	Изворни канал 1
+	Source1 Invert	Инвертуј извор 1
+	Source2 Channel	Изворни канал 2
+	Source2 Invert	Инвертуј извор 2
+	Vertical Distortion	Вертикална изобличења
+	Export As: {name}	Извези као: {name}
+	Color Sampler Tool	Алат за узорковање боје
+	Proof Setup…	Подешавање проба…
+	Toggle Layer Mask Overlay	Прикажи/сакриј прекривач маске слоја
+	Increase Type Size	Повећај величину текста
+	Decrease Type Size	Смањи величину текста
+	Increase Type Size by 10	Повећај величину текста за 10
+	Decrease Type Size by 10	Смањи величину текста за 10
+	Target Composite Channel	Циљни композитни канал
+	Target Channel 3	Циљни канал 3
+	Target Channel 4	Циљни канал 4
+	Target Channel 5	Циљни канал 5
+	Target Channel 6	Циљни канал 6
+	Target Channel 7	Циљни канал 7
+	Target Channel 8	Циљни канал 8
+	Target Channel 9	Циљни канал 9
+	Fill with Foreground Color	Испуни бојом предњег плана
+	Fill with Background Color	Испуни бојом позадине
+	Fill with Foreground Color, Preserve Transparency	Испуни бојом предњег плана, сачувај транспарентност
+	Fill with Background Color, Preserve Transparency	Испуни бојом позадине, сачувај транспарентност
+	Decrease Brush Size	Смањи величину четкице
+	Increase Brush Size	Повећај величину четкице
+	Decrease Brush Hardness	Смањи тврдоћу четкице
+	Increase Brush Hardness	Повећај тврдоћу четкице
+	Space	Размак
+	Hand Tool (hold)	Алат рука (задржи)
+	Zoom In (hold, drag to scrub)	Увећај (задржи, превуци за клизање)
+	Zoom Out (hold)	Умањи (задржи)
+	Erase with Brush or Pencil (hold)	Обриши четкицом или оловком (задржи)
+	Author Title	Титула аутора
+	Copyright Url	URL ауторских права
+	Title	Наслов
+	Working-cmyk	Радни CMYK
+	Simulate Paper	Симулирај папир
+	Warming Filter (85)	Филтер за топле боје (85)
+	Cw	У смеру казаљке на сату
+	Ccw	Супротно смеру казаљке на сату
+	Nearest	Најближи
+	R G B	R G B
+	W:	Ш:
+	A:	А:
+	Pattern Fill…	Испуна узорком…
+	Any	Било који
+	Cmyk	Cmyk
+	Dont Enlarge	Не увећавај
+	Change Find	Промени и нађи
+	Case Sensitive	Разликуј велика и мала слова
+	Whole Word	Цела реч
+	Forward	Напред
+	Checkerboard	Шаховница
+	2-Up	2 екрана
+	4-Up	4 екрана
+	Add another	Додај још
+	Alt-drag a point to split it.	Превуците уз Alt да бисте раздвојили тачку.
+	Art Box	Оквир цртежа
+	Auto Correction	Аутоматска корекција
+	Auto Scale Image	Аутоматски скалирај слику
+	Bicubic Downsampling To	Бикубично узорковање нанизу у
+	Bit Depth:	Дубина битова:
+	Black Color	Црна боја
+	Bleed Box	Оквир за одсецање
+	Blue Primary	Плава примарна боја
+	Bounding Box	Ограничавајући оквир
+	Calibration	Калибрација
+	Changes Allowed:	Дозвољене промене:
+	Chromatic Aberration	Хроматска аберација
+	Click a point to delete it	Кликните на тачку да бисте је обрисали
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Кликните на тачку: ћошак · Превуците из тачке: глатко · Превуците ручицу: померите је самостално
+	Click a segment to add a point · Drag to move it	Кликните на сегмент да додате тачку · Превуците да је поместите
+	Click to add a point, drag it off the graph or right-click to remove it	Кликните да додате тачку, превуците је ван графикона или кликните десним дугметом да је уклоните
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Клик: ћошак · Превлачење: глатко ({alt}: прелом) · Клик на прву тачку: затвори · {key} заврши
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Клик: глатка тачка · {alt}-клик: ћошак · Превуците тачку да је поместите · Клик на прву тачку: затвори · {key} заврши
+	Color Handling:	Управљање бојама:
+	Colors:	Боје:
+	Compatibility:	Компатибилност:
+	Compression:	Компресија:
+	Computing…	Израчунавање…
+	Copies:	Копије:
+	Create PDF Layers from Top-Level Layers	Креирај PDF слојеве од слојева највишег нивоа
+	Crop Box	Оквир за исецање
+	Crop To:	Исеци на:
+	Dither:	Дитеринг:
+	Do Not Downsample	Немој смањивати резолуцију
+	Document Open Password:	Лозинка за отварање документа:
+	Downsampling:	Смањење резолуције:
+	Drag in the image with the Sampling Area tool to set the area.	Превуците слику алатом за узорковање да бисте подесили област.
+	Drag to draw a path · {key} finish	Превуците да нацртате путању · {key} заврши
+	Each page opens as one pixel layer, as in Photoshop.	Свака страница се отвара као један пикселски слој, као у програму Photoshop.
+	Editable Layers	Слојеви који се могу уређивати
+	Enable copying of text, images and other content	Омогући копирање текста, слика и другог садржаја
+	Enable plaintext metadata	Омогући метаподатке у обичном тексту
+	Enable text access of screen reader devices for the visually impaired	Омогући приступ тексту чирачима екрана за слабовиде
+	Enter a Document Open Password, or untick Require a password to open the document.	Унесите лозинку за отварање документа или опозовите избор ставке Захтевај лозинку за отварање документа.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Унесите лозинку за дозволе или опозовите избор ставке Користи лозинку за ограничење штампања, уређивања и других задатака.
+	Export As: {n} layers	Извези као: {n} слојева
+	Exported {n} files	Извезено {n} датотека
+	Fix Blue/Yellow Fringe	Уклони плави/жути руб
+	Fix Green/Magenta Fringe	Уклони зелени/магента руб
+	Fix Red/Cyan Fringe	Уклони црвени/цијан руб
+	Geometric Distortion	Геометријска изобличења
+	Geometry	Геометрија
+	Green Primary	Зелена примарна боја
+	H:	В:
+	Horizontal Perspective	Хоризонтална перспектива
+	Image Quality:	Квалитет слике:
+	Images	Слике
+	Import PDF	Увези PDF
+	Import Styles… (.asl)	Увези стилове… (.asl)
+	Indicates	Означава
+	Lens Model	Модел сочива
+	Lens profiles aren't available	Профили сочива нису доступни
+	Matte:	Мат:
+	Media Box	Оквир медија
+	Metadata:	Метаподаци:
+	No lens profile selected	Није изабран профил сочива
+	No styles (Window › Styles)	Нема стилова (Прозор › Стилови)
+	Notices	Напомене
+	Open As:	Отвори као:
+	Optics	Оптика
+	Output To	Излаз у
+	PDF/X files can't have passwords.	PDF/X датотеке не могу имати лозинке.
+	Page Options	Опције странице
+	Pages	Странице
+	Paper:	Папир:
+	Password	Лозинка
+	Percent:	Проценат:
+	Permissions Password:	Лозинка за дозволе:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop и PhotoSplice поново отварају PDF са његовим слојевима. Друге апликације приказују његову страницу.
+	Position:	Положај:
+	Preserve Photoshop Editing Capabilities	Сачувај могућности уређивања програма Photoshop
+	Print Size:	Величина штампе:
+	Printer Profile:	Профил штампача:
+	Printer:	Штампач:
+	Printing Allowed:	Дозвољено штампање:
+	Quality:	Квалитет:
+	Red Primary	Црвена примарна боја
+	Remove Distortion	Уклони изобличења
+	Rendering Intent:	Начин рендеровања:
+	Require a password to open the document	Захтевај лозинку за отварање документа
+	Reset all settings	Ресетуј сва подешавања
+	Rust Crates	Rust пакети
+	Sampling Area Tool	Алат за област узорковања
+	Search Criteria	Критеријуми претраге
+	Security	Безбедност
+	Show Sampling Area	Прикажи област узорковања
+	Standard:	Стандард:
+	Straighten Tool	Алат за поравнање
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Текст се отвара као слојеви текста, векторска графика као слојеви облика, слике као пикселски слојеви.
+	The Document Open Password and the Permissions Password can't be the same.	Лозинка за отварање документа и лозинка за дозволе не могу бити исте.
+	Third-Party Notices…	Напомене трећих страна…
+	This PDF has no images.	Овај PDF нема слика.
+	This PDF is password-protected. Enter its password to see its pages.	Овај PDF је заштићен лозинком. Унесите лозинку да бисте видели његове странице.
+	Trim Box	Оквир за обрезивање
+	Units:	Јединице:
+	Use a password to restrict printing, editing and other tasks	Користи лозинку за ограничење штампања, уређивања и других задатака
+	Vertical Perspective	Вертикална перспектива
+	Vignette	Вињета
+	Web Snap:	Веб поравнање:
+	White Color	Бела боја
+	fits what's on the page	одговара садржају на страници
+	for images above	за слике изнад
+	per page	по страници
+	{n} colors	{n} боја
+	{n} of {count} images selected	{n} од {count} слика изабрано
+	{n} of {count} pages selected	{n} од {count} страница изабрано
+	{n} quality	{n} квалитет
+	{n}% dither	{n}% дитеринга
+	{palette} palette	{palette} палета

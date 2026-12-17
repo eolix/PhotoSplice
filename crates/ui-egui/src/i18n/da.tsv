@@ -2064,3 +2064,2335 @@
 	Faster	Hurtigere
 	More Accurate	Mere nøjagtig
 	Reset	Nulstil
+	Channel Color	Kanalfarve
+	Color Indicates:	Farven indikerer:
+	Solidity:	Soliditet:
+	Ink Characteristics	Farvekarakteristika
+	Paper Width	Papirbredde
+	Paper Height	Papirhøjde
+	Columns	Kolonner
+	Rows	Rækker
+	Number	Nummer
+	Margin	Margin
+	Top:	Øverst:
+	Left:	Venstre:
+	Bottom:	Nederst:
+	Right:	Højre:
+	Target:	Mål:
+	Selected Artboards	Valgte artboards
+	Center Columns	Centrer kolonner
+	Clear Existing Guides	Ryd eksisterende hjælpelinjer
+	Invalid guide layout	Ugyldigt layout for hjælpelinjer
+	Leave empty for automatic size	Efterlad tom for automatisk størrelse
+	5 Columns, 3 Rows	5 kolonner, 3 rækker
+	8 Columns	8 kolonner
+	12 Columns	12 kolonner
+	Selected	Valgte
+	Scope	Omfang
+	Top Left	Øverst til venstre
+	Top Right	Øverst til højre
+	Bottom Left	Nederst til venstre
+	Bottom Right	Nederst til højre
+	Open EXR Parts…	Åbn EXR-dele…
+	Add beauty precomp from the AOVs	Tilføj beauty-precomp fra AOV'erne
+	Remove from Recent	Fjern fra seneste
+	Remove {name} from Recent	Fjern {name} fra seneste
+	Minimize	Minimer
+	Maximize	Maksimer
+	Restore	Gendan
+	{name} can't keep everything in this document	{name} kan ikke beholde alt i dette dokument
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Vælg et format, der beholder det, f.eks. Photoshop (PSD), eller gem en kopi.
+	Source Files	Kkildefiler
+	Use:	Brug:
+	Files	Filer
+	Add Open Files	Tilføj åbne filer
+	Sort By Name	Sorter efter navn
+	Attempt to Automatically Align Source Images	Forsøg at justere kildebilleder automatisk
+	Create Smart Object after Loading Layers	Opret smartobjekt efter indlæsning af lag
+	Show in Explorer	Vis i Stifinder
+	Show in Folder	Vis i mappe
+	Add to Dictionary	Tilføj til ordbog
+	No Spelling Suggestions	Ingen staveforslag
+	Delete and Fill Selection	Slet og udfyld markering
+	Transform Again on a Copy	Transformer igen på en kopi
+	Set horizontal skew	Indstil vandret skævhed
+	Set vertical skew	Indstil lodret skævhed
+	Background from Layer	Baggrund fra lag
+	Background From Layer	Baggrund fra lag
+	Use Global Light	Brug globalt lys
+	Choose Stack Mode:	Vælg staktilstand:
+	Merge Group	Flet gruppe
+	Select Layer Above	Vælg lag ovenfor
+	Select Layer Below	Vælg lag nedenfor
+	Select Top Layer	Vælg øverste lag
+	Select Bottom Layer	Vælg nederste lag
+	Add Layer Above to Selection	Tilføj lag ovenfor til markering
+	Add Layer Below to Selection	Tilføj lag nedenfor til markering
+	Smart Radius	Smart radius
+	Shift Edge	Skift kant
+	Decontaminate	Dekontaminer
+	Output	Output
+	Refine Edge	Finjuster kant
+	No pin selected	Ingen nål valgt
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Klik på billedet for at tilføje en nål; træk i en nål for at flytte den eller dens ring for at ændre sløringen. Slet fjerner den valgte nål.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Træk i håndtagene på omridset for at ændre størrelse og rotere det, kvadratet for at afrunde hjørnerne og prikkerne indeni for at indstille, hvor sløringen begynder.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Træk i nålen for at flytte båndet eller dens ring for at ændre sløringen. Træk i de fuldt optrukne linjer for at udvide det skarpe bånd, de stiplede linjer for at indstille overgangen og prikkerne for at rotere det.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Træk i håndtagene på omridset for at ændre størrelse og rotere det; ringen indstiller sløringsvinklen.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Nulstil værktøj
+	Reset All Tools	Nulstil alle værktøjer
+	Reset all tools to their default settings?	Vil du nulstille alle værktøjer til deres standardindstillinger?
+	Pro Light Gray Theme	Pro lys grå-tema
+	Pro Light Theme	Pro lyst tema
+	Adwaita Light Theme	Adwaita lyst tema
+	Adwaita Dark Theme	Adwaita mørkt tema
+	Solarized dark	Solarized mørk
+	Solarized Dark Theme	Solarized mørkt tema
+	Breeze dark	Breeze mørk
+	Breeze Dark Theme	Breeze mørkt tema
+	Breeze light	Breeze lys
+	Breeze Light Theme	Breeze lyst tema
+	Soft dark	Blødt mørk
+	Soft light	Blødt lys
+	Soft Dark Theme	Blødt mørkt tema
+	Soft Light Theme	Blødt lyst tema
+	PhotoSplice Website	PhotoSplice-hjemmeside
+	PhotoSplice on GitHub	PhotoSplice på GitHub
+	ArtCraft Website	ArtCraft-hjemmeside
+	Join the ArtCraft Discord…	Deltag i ArtCrafts Discord…
+	Refine Strokes	Finjuster penselstrøg
+	All shortcuts reset to PhotoSplice defaults.	Alle genveje er nulstillet til PhotoSplice-standarder.
+	Add Mask to Selection	Tilføj maske til markering
+	Subtract Mask from Selection	Fratræk maske fra markering
+	Intersect Mask with Selection	Gennemtræng maske med markering
+	Custom background color	Brugerdefineret baggrundsfarve
+	Save Settings…	Gem indstillinger…
+	Load Settings…	Indlæs indstillinger…
+	Save these settings as a Camera Raw .xmp file	Gem disse indstillinger som en Camera Raw .xmp-fil
+	Load settings from a Camera Raw .xmp file	Indlæs indstillinger fra en Camera Raw .xmp-fil
+	Loaded Camera Raw settings from {file}	Indlæste Camera Raw-indstillinger fra {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Indlæste Camera Raw-indstillinger fra {file} ({n} ikke understøttet)
+	Automatic	Automatisk
+	Bicubic Smoother (enlargement)	Bikubisk blødere (forstørrelse)
+	Bicubic Sharper (reduction)	Bikubisk skarpere (reduktion)
+	Manage submitted jobs in the system print queue	Håndter indsendte job i systemets udskriftskø
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Klik: hjørne · Træk: blød · {alt}-træk: bryd håndtag · Klik eller træk på første punkt: luk · {key}: afsluttet · Esc: annuller
+	Add Shortcut	Tilføj genvej
+	Delete layer ‘{name}’?	Vil du slette laget '{name}'?
+	Delete {count} layers? {names}	Vil du slette {count} lag? {names}
+	Delete layer?	Vil du slette laget?
+	The document is closed	Dokumentet er lukket
+	The document or selected layers changed. Please request deletion again.	Dokumentet eller de valgte lag er ændret. Anmod om sletning igen.
+	Missing delete command	Manglende slettekommando
+	Invalid delete command	Ugyldig slettekommando
+	Layer deleted, but confirmation preference could not be saved: {error}	Lag slettet, men bekræftelsespræferencen kunne ikke gemmes: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Inuit filtræk-og-slip er utilgængelig
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Inuit filtræk-og-slip understøttes ikke på Wayland endnu. Brug Fil › Åbn, eller kopier billedet i din filhåndtering og indsæt det med {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	Start PhotoSplice under XWayland for at slippe filer: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Eller indstil Indstillinger › Ydeevne › Linux-displayserver til X11: PhotoSplice starter derefter altid under XWayland.
+	Edit › Paste	Rediger › Indsæt
+	Use File › Open, or paste a copied image with {paste}.	Brug Fil › Åbn, eller indsæt et kopieret billede med {paste}.
+	Fill Screen	Fyld skærm
+	Gradient Preset Options	Indstillinger for overgangsforudindstilling
+	Import .GRD	Importer .GRD
+	Choose a gradient file (.grd).	Vælg en overgangsfil (.grd).
+	Import brushes (.abr)	Importer pensler (.abr)
+	Join us on Discord	Deltag på vores Discord
+	Refine	Finjuster
+	Remove Tool	Fjern-værktøj
+	Import Shortcuts…	Importer genveje…
+	Load a keyboard shortcut set saved as .kys	Indlæs et tastaturgenvejssæt gemt som .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Importerede {n} genveje fra {file}. Klik på OK for at beholde dem.
+	{n} commands are not in PhotoSplice.	{n} kommandoer findes ikke i PhotoSplice.
+	Keyboard shortcuts imported	Tastaturgenveje importeret
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Dit tastaturgenvejssæt {set} er i brug her: {n} genveje afviger fra standarderne. Rediger › Tastaturgenveje viser dem; Nulstil alle til standarder omrokerer dette.
+	Import keyboard shortcuts?	Vil du importere tastaturgenveje?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice fandt dit tastaturgenvejssæt {set} fra et andet billedredigeringsprogram på denne computer: {n} af dens genveje afviger fra PhotoSplices. Vil du importere det?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Rediger › Tastaturgenveje › Nulstil alle til standarder fortryder en import.
+	Don't Import	Importer ikke
+	The keyboard shortcut set was not imported: {error}	Tastaturgenvejssættet blev ikke importeret: {error}
+	Symmetry Off	Symmetri deaktiveret
+	Location	Placering
+	Location:	Placering:
+	Slant	Hældning
+	New Document With Mask	Nyt dokument med maske
+	New Layer With Mask	Nyt lag med maske
+	New Layer	Nyt lag
+	Save Preset…	Gem forudindstilling…
+	Preset Name	Navn på forudindstilling
+	No saved presets yet.	Ingen gemte forudindstillinger endnu.
+	ArtCraft	ArtCraft
+	Block	Blok
+	Default PhotoSplice Size	Standard PhotoSplice-størrelse
+	Single Row Marquee Tool	Markeringsværktøj til enkelt række
+	Single Column Marquee Tool	Markeringsværktøj til enkelt kolonne
+	Horizontal Type Mask Tool	Værktøj til vandret tekstmaske
+	Vertical Type Mask Tool	Værktøj til lodret tekstmaske
+	Could not use the move tool because the layer is locked.	Kunne ikke bruge flytteværktøjet, fordi laget er låst.
+	Could not complete the Free Transform command because the layer is locked.	Kunne ikke fuldføre kommandoen Fri transformation, fordi laget er låst.
+	Direct Selection Tool	Direkte markeringsværktøj
+	Add Anchor Point Tool	Værktøj til tilføjelse af ankerpunkt
+	Delete Anchor Point Tool	Værktøj til sletning af ankerpunkt
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Klik på et segment for at tilføje et ankerpunkt · {alt}-klik på et anker for at slette det
+	Click an anchor point to delete it · {alt}-click a segment to add one	Klik på et ankerpunkt for at slette det · {alt}-klik på et segment for at tilføje et
+	Convert Point Tool	Værktøj til konvertering af punkt
+	Pro (Light)	Pro (lys)
+	Pro (Light Gray)	Pro (lys grå)
+	Rasterize Layers	Rasteriser lag
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} x {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} lag|{n} lag
+	Show canvas dots	Vis lærredsprikker
+	Clip thumbnails to layer bounds	Beskær miniaturer til laggrænser
+	Lossless	Tabsfri
+	Low resolution previews	Forhåndsvisninger i lav opløsning
+	Open in camera raw	Åbn i Camera Raw
+	Pro light	Pro lys
+	Pro light gray	Pro lys grå
+	Enable animations	Aktivér animationer
+	Show highlight on rollover	Vis fremhævning ved hold over
+	System title bar	Systemets titellinje
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita mørk
+	Update the current brush with these settings	Opdater den aktuelle pensel med disse indstillinger
+	Import Brushes… (.abr or image)	Importer pensler… (.abr eller billede)
+	Import Brush from Image…	Importer pensel fra billede…
+	More documents	Flere dokumenter
+	Rasterize Layer Style	Rasteriser lagtypografi
+	New Brush Preset…	Ny penselforudindstilling…
+	Capture Brush Size in Preset	Gem penselstørrelse i forudindstilling
+	Include Tool Settings	Inkluder værktøjsindstillinger
+	Include Color	Inkluder farve
+	Enter a name for the brush preset	Indtast et navn til penselforudindstillingen
+	A brush preset with this name already exists	En penselforudindstilling med dette navn findes allerede
+	Brush Preset Options	Indstillinger for penselforudindstilling
+	Brush Name	Penselnavn
+	Brush Stroke	Penselstrøg
+	Brush Tip	Penselspids
+	Mixer Brush Tool	Blandepenselværktøj
+	Color Replacement Tool	Farveudskiftningsværktøj
+	Gradient Editor	Overgangsredigering
+	Gradient picker	Overgangsvælger
+	Gradient stops	Overgangsstoppunkter
+	Save As Preset	Gem som forudindstilling
+	The gradient the Gradient tool paints with	Den overgang, som overgangsværktøjet maler med
+	Adds the current gradient to the Gradients panel	Tilføjer den aktuelle overgang til overgangspanelet
+	Linux display server	Linux-displayserver
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Dokumentet «{name}» har ikke en indlejret {mode}-profil.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Dokumentet «{name}» har en indlejret farveprofil, der ikke matcher det aktuelle {mode}-arbejdsrum.
+	Working: {working}	Arbejder: {working}
+	Developing {name}	Udvikler {name}
+	Opened {name}	Åbnede {name}
+	Saved {name}	Gemte {name}
+	Saving {name}	Gemmer {name}
+	Saving {percent}	Gemmer {percent}
+	A save to {name} is still running; try again when it finishes	En lagring til {name} kører stadig; prøv igen, når den er færdig
+	{label} is writing the file and can no longer be cancelled	{label} skriver filen og kan ikke længere annulleres
+	Color Range	Farveinterval
+	Adaptive Wide Angle	Adaptiv vidvinkel
+	Chalk & Charcoal	Kridt og kul
+	Charcoal	Kul
+	Chrome	Krom
+	Conté Crayon	Conté-stift
+	Graphic Pen	Grafisk pen
+	Halftone Pattern	Rastermønster
+	Note Paper	Notatpapir
+	Photocopy	Fotokopi
+	Plaster	Gips
+	Reticulation	Reticulation
+	Stamp	Stempel
+	Torn Edges	Rivne kanter
+	Water Paper	Vandpapir
+	Pencil	Blyant
+	Clone Stamp	Kloningsstempel
+	Dodge	Lysn
+	Burn	Mørkn
+	Quick Selection	Hurtig markering
+	History Brush	Historikpensel
+	Color Replacement	Farveudskiftning
+	New Group	Ny gruppe
+	Layer Comp	Lagkomposition
+	Alpha	Alfa
+	Make	Mærke
+	Model	Model
+	F	F
+	Artist	Kunstner
+	Spot Color	Dekorationsfarve
+	Roman	Normal
+	Bold Italic	Fed kursiv
+	Justification	Justering
+	Symbols	Symboler
+	Punctuation	Tegnzetning
+	Make Work Path	Opret arbejdssti
+	Make Selection	Opret markering
+	Fill Path	Udfyld sti
+	Stroke Path	Indram sti
+	Delete Path	Slet sti
+	W	B
+	H	H
+	Ruler	Lineal
+	New Layer Comp	Ny lagkomposition
+	Duplicate Layer Comp	Duplikér lagkomposition
+	Rename Layer Comp	Omdøb lagkomposition
+	Apply Layer Comp	Anvend lagkomposition
+	Update Layer Comp	Opdater lagkomposition
+	Method	Metode
+	Author	Forfatter
+	Software	Software
+	Pencil Tool	Blyantværktøj
+	Pixel	Pixel
+	Adjustment	Justering
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Træk (lasso) eller klik på punkter (polygon) · {add} tilføj · {sub} fratræk
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Træk en udtagningsramme · træk indeni for at flytte · kanterne ændrer størrelse ({ratio} forhold, {centre} midte) · Mellemrum flytter under tegning · pile skyder · X ombytter orientering · {commit} fuldfører · Esc annullerer
+	{mode} Color · {bits} bit	{mode}-farve · {bits} bit
+	Scrubby Zoom	Scrubby Zoom
+	Auto Erase	Auto-slet
+	Color Adaptation	Farvetilpasning
+	Preserve Transparency	Bevar gennemsigtighed
+	New Style…	Ny stil…
+	shortcut	genvej
+	Saved	Gemt
+	Arc	Bue
+	Arch	Kvælning
+	Bulge	Udbuling
+	Shell Lower	Skal nedre
+	Shell Upper	Skal øvre
+	Flag	Flag
+	Fish	Fisk
+	Wave	Bølge
+	Rise	Stigning
+	Inflate	Pust op
+	Twist	Tvist
+	Squeeze	Sammentrykning
+	Mask	Maske
+	Channel	Kanal
+	Rectangle	Rektangel
+	New Channel	Ny kanal
+	Save Selection	Gem markering
+	Load Selection	Indlæs markering
+	Shadow Clipping Warning (U)	Advarsel om klipning af skygger (U)
+	Highlight Clipping Warning (O)	Advarsel om klipning af højlys (O)
+	Show Lab Color Readouts	Vis Lab-farveaflæsninger
+	Show Vectorscope	Vis vectorscope
+	Show Red at 3 o'clock	Vis rød kl. 3
+	Show Skin Tone Indicator	Vis hudtoneindikator
+	Tone Histogram	Tonehistogram
+	Show Selected Region	Vis markeret område
+cameraRaw	Light	Lys
+	Camera Raw Filter ({layer})	Camera Raw-filter ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Lyse toner
+cameraRaw	Darks	Mørke toner
+cameraRaw	Red	Rød
+cameraRaw	Orange	Orange
+cameraRaw	Yellow	Gul
+cameraRaw	Green	Grøn
+cameraRaw	Aqua	Aqua
+cameraRaw	Blue	Blå
+cameraRaw	Purple	Lilla
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Blanding
+cameraRaw	Tint	Farvetone
+cameraRaw	Temperature	Farvetemperatur
+cameraRaw	Amount	Mængde
+	Patch Tool	Lappe-værktøj
+	Transform On Drop	Transformér ved slip
+	Scale or rotate the moved area, then press {key}	Skaler eller rotér det flyttede område, og tryk derefter på {key}
+	Now drag the selection onto another area	Træk nu markeringen over på et andet område
+	No patterns	Ingen mønstre
+	Enable {name}	Aktivér {name}
+	Hold Alt while drawing for straight segments	Hold Alt nede under tegning for lige segmenter
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Træk eller klik på polygonpunkter · hold Alt nede under lasso for lige segmenter · {add} tilføj · {sub} før tegning fratrækker
+	Targa Options	Targa-indstillinger
+	24 bits/pixel	24 bit/pixel
+	32 bits/pixel	32 bit/pixel
+	Style {name} saved	Stil {name} gemt
+	Make Default	Gør til standard
+	Reset to Default	Nulstil til standard
+	Full-resolution preview unavailable	Forhåndsvisning i fuld opløsning ikke tilgængelig
+	Magnetic Lasso Tool	Magnetisk lassoværktøj
+	Frequency	Frekvens
+	Use tablet pressure to change pen width	Brug tablet-tryk til at ændre penbredde
+	About	Om
+	Contributors	Bidragydere
+	Models	Modeller
+	Sort	Sortér
+	Username	Brugernavn
+	Display name	Visningsnavn
+	Real name	Rigtige navn
+	Reverse the order	Vend rækkefølgen om
+	Grab bag	Blandet samling
+	Table	Tabel
+	Name (A–Z)	Navn (A–Z)
+	Merged PRs	Flettede PR'er
+	Commits	Commits
+	Lines added	Tilføjede linjer
+	Lines deleted	Slettede linjer
+	Line delta	Linjedelta
+	Binary assets added	Tilføjede binære aktiver
+	Binary assets removed	Fjernede binære aktiver
+	First commit	Første commit
+	First	Første
+	Last commit	Sidste commit
+	Last	Sidste
+	Contributors: {contributors} · Commits: {commits}	Bidragydere: {contributors} · Commits: {commits}
+	No contributor data was built into this copy.	Ingen bidragyderdata blev indbygget i denne kopi.
+	No model credits were built into this copy.	Ingen modelkreditter blev indbygget i denne kopi.
+	Company	Virksomhed
+	Version	Version
+	% of all commits	% af alle commits
+	Lines +/−	Linjer +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR'er, {commits} commits, +{added} / −{deleted} linjer (Δ {delta}), +{binAdded} / −{binDeleted} binære aktiver, {first} – {last}
+	Blend If:	Blend hvis:
+	Channels:	Kanaler:
+	Knockout	Udstansning
+	Create new swatch	Opret ny farveprøve
+	New Swatch…	Ny farveprøve…
+	New Swatch Group…	Ny farveprøvegruppe…
+	Import Swatches…	Importér farveprøver…
+	Replace Swatches…	Erstat farveprøver…
+	Export Swatches…	Eksportér farveprøver…
+	Export Swatches for Exchange…	Eksportér farveprøver til udveksling…
+	Reset Swatches	Nulstil farveprøver
+	Add to Swatches	Tilføj til farveprøver
+	Apply At Canvas Bounds	Anvend ved lærredets grænser
+	Color Picker (Text Color)	Farvevælger (tekstfarve)
+	Color Picker ({name})	Farvevælger ({name})
+	Color Picker (Fill Color)	Farvevælger (fyldfarve)
+	Fill color	Fyldfarve
+	Color Picker (Stroke Color)	Farvevælger (stregfarve)
+	Stroke color	Stregfarve
+	Pick screen color	Vælg skærmfarve
+	Sample a pixel anywhere on the screen	Prøvetag en pixel hvor som helst på skærmen
+	Click to pick · Esc to cancel	Klik for at vælge · Esc for at annullere
+	Pick a screen pixel or press Esc to cancel	Vælg en skærmpixel eller tryk på Esc for at annullere
+	Scroll to zoom	Rul for at zoome
+	Drag to pan · Scroll to zoom · Double-click to fit	Træk for at panorere · Rul for at zoome · Dobbeltklik for at tilpasse
+	Show/Hide All Panels	Vis/skjul alle paneler
+	Show/Hide Panels	Vis/skjul paneler
+	Could not open	Kunne ikke åbne
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: stien er ikke gyldig Unicode; omdøb filen, og åbn den igen.
+	Contents:	Indhold:
+	Custom Pattern:	Brugerdefineret mønster:
+	Foreground Color	Forgrundsfarve
+	Color…	Farve…
+	50% Gray	50% grå
+	{size} (was {old})	{size} (var {old})
+	Cone	Kegle
+	Cone (Inverted)	Kegle (inverteret)
+	Domed	Kuppelformet
+	Domed (Inverted)	Kuppelformet (inverteret)
+	Diagonal (Descending)	Diagonalt (faldende)
+	Contour Editor	Kontureditor
+	Anti-aliased	Med kantudjævning
+	Corner	Hjørne
+	Gloss Contour	Glanskontur
+	Contour	Kontur
+	Cone - Inverted	Kegle – inverteret
+	Cove - Deep	Hul – dyb
+	Cove - Shallow	Hul – lavartet
+	Half Round	Halvrund
+	Ring	Ring
+	Ring - Double	Ring – dobbelt
+	Rolling Slope - Descending	Rullende skråning – faldende
+	Rounded Steps	Afrundede trin
+	Sawtooth 1	Savtakket 1
+	Red Eye Tool	Røde øjne-værktøj
+	Red Eye	Røde øjne
+	Pupil Size	Pupilstørrelse
+	Darken Amount	Mørkningsmængde
+	Click a red pupil to neutralize it	Klik på en rød pupil for at neutralisere den
+	open source	open source
+	…and {n} more	…og {n} mere
+	Eyedroppers:	Pipetter:
+	Set Black Point	Indstil sortpunkt
+	Set Neutral Gray Point	Indstil neutralt gråpunkt
+	Set White Point	Indstil hvidpunkt
+	Unavailable in this color mode	Ikke tilgængelig i denne farvetilstand
+	Selection Preview:	Markeringens forhåndsvisning:
+	Black Matte	Sort matte
+	White Matte	Hvid matte
+	Seafoam	Søskum
+	Indigo	Indigo
+	Fuchsia	Fuksia
+	Violet	Violet
+	Large document: redrawing on the CPU	Stort dokument: gentegner på CPU'en
+	Redrawing	Gentegner
+	This redraw took {seconds} s on the CPU.	Denne gentegning tog {seconds} s på CPU'en.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Ændringer, der ændrer hele dokumentet, f.eks. et lags blandingstilstand, uigennemsigtighed eller synlighed, gentegner det hele.
+	The GPU compositor wasn't used: {reason}	GPU-kompositoreren blev ikke brugt: {reason}
+fontWeight	Thin	Tynd
+fontWeight	ExtraLight	Ekstralet
+fontWeight	Light	Let
+fontWeight	Regular	Almindelig
+fontWeight	Medium	Medium
+fontWeight	SemiBold	Halvfed
+fontWeight	Bold	Fed
+fontWeight	ExtraBold	Ekstrafed
+fontWeight	Black	Sort
+fontWeight	Italic	Kursiv
+	Pattern Stamp Tool	Mønsterstempelværktøj
+	Pattern Stamp	Mønsterstempel
+	Impressionist	Impressionistisk
+	Rotate View	Rotér visning
+	Rotate View Tool	Værktøj til rotation af visning
+	Reset View	Nulstil visning
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Træk omkring midten for at rotere visningen  ·  Shift begrænser til 15°
+	Dual Axis	Dobbelt akse
+	Diagonal	Diagonal
+	Transform Symmetry	Transformér symmetri
+	Point Sample	Punktprøve
+	3 by 3 Average	3 × 3 gennemsnit
+	5 by 5 Average	5 × 5 gennemsnit
+	11 by 11 Average	11 × 11 gennemsnit
+	31 by 31 Average	31 × 31 gennemsnit
+	51 by 51 Average	51 × 51 gennemsnit
+	101 by 101 Average	101 × 101 gennemsnit
+	Sample Size:	Prøvestørrelse:
+	All Layers No Adjustments	Alle lag uden justeringer
+	Current & Below No Adjustments	Aktuelle & nedenstående uden justeringer
+	Show Sampling Ring	Vis prøvetagningsring
+	Out of gamut for printing: click for the nearest printable colour	Uden for trykfarverum: klik for den nærmeste printbare farve
+	Not a web colour: click for the nearest web colour	Ikke en webfarve: klik for den nærmeste webfarve
+	Color to Alpha…	Farve til alfa…
+	Transparency Threshold	Gennemsigtighedstærskel
+	Opacity Threshold	Uigennemsigtighedstærskel
+	PhotoSplice — Screen Color Picker	PhotoSplice — Skærmfarvevælger
+	Rasterize svg groups deeper than	Rasterisér SVG-grupper dybere end
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 slår denne tærskel fra; SVG-grupper, der er indlejret dybere end 100 niveauer, rasteriseres altid.
+	Rule of Thirds	Tredjedelsreglen
+	Triangle	Trekant
+	Golden Ratio	Gyldne snit
+	Golden Spiral	Gylden spiral
+	Auto Show Overlay	Vis automatisk overlejring
+	Always Show Overlay	Vis altid overlejring
+	Never Show Overlay	Vis aldrig overlejring
+	Cycle Overlay	Skift overlejring
+	Cycle Orientation	Skift orientering
+	Set the overlay options for the Crop tool	Indstil overlejringsindstillinger for beskjæringsværktøjet
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-klik gik til skrivebordet, som flytter vinduer med Alt-træk. Indstil vinduesflyttetasten til Super, eller fastgør Alt i Vindue › Modifikatortaster.
+	Color Picker (Layer Style Color)	Farvevælger (lagstilfarve)
+	Auto Hide Notifications	Skjul meddelelser automatisk
+	Notification Duration (seconds)	Meddelelsens varighed (sekunder)
+	Bundle Arrow-Key Nudges	Gruppér piletasts-skub
+	Nudge Bundle Pause (ms)	Pause for skubgruppering (ms)
+	Appearance Mode	Udseendestilstand
+	Dark Theme	Mørkt tema
+	Light Theme	Lyst tema
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Næste udseendestilstand
+	Sync with system	Synkroniser med systemet
+	Active	Aktiv
+	Color Picker (Solid Color)	Farvevælger (ensfarvet)
+	Straighten the image by drawing a line on it	Gendan billedet ved at tegne en linje på det
+	Set additional Crop options	Indstil yderligere beskjæringsindstillinger
+	Show Cropped Area	Vis beskjåret område
+	Enable Crop Shield	Aktivér beskjæringsskærm
+	Match Canvas	Match lærred
+	Auto Adjust Opacity	Justér uigennemsigtighed automatisk
+	Crop Shield color	Beskjæringsskærmens farve
+	Color Picker (Crop Shield Color)	Farvevælger (beskjæringsskærmens farve)
+	From Center	Fra midten
+	Link radii	Kobl radiuser
+	Star Ratio:	Stjerneforhold:
+	Create Rectangle	Opret rektangel
+	Create Ellipse	Opret ellipse
+	Create Triangle	Opret trekant
+	Create Polygon	Opret polygon
+	Pressure curve	Trykkurve
+	Click to add a point, right-click to remove	Klik for at tilføje et punkt, højreklik for at fjerne
+	Some brush presets could not be loaded	Nogle penselindstillinger kunne ikke indlæses
+	Retry saving presets	Prøv at gemme indstillinger igen
+	Brush preset changes are not saved: {error}	Ændringer i penselindstillinger gemmes ikke: {error}
+	Keep this tab open to retain your brushes.	Hold denne fane åben for at beholde dine pensler.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Browserlager er utilgængeligt; pensler gælder kun for denne session. Hold denne fane åben for at beholde dem.
+	Saving brush presets… Keep this tab open until saving finishes.	Gemmer penselindstillinger… Hold denne fane åben, indtil gemningen er fuldført.
+	Reflect	Refleksion
+	Glow	Glød
+	Negation	Negation
+	XOR	XOR
+	Color Burn (Paint.NET)	Farvebrænding (Paint.NET)
+	Color Dodge (Paint.NET)	Farveafdækning (Paint.NET)
+	Stroke Options	Strejkeindstillinger
+	Solid	Fuldtendt
+	Dashed	Stiplet
+	Dotted	Prikket
+	Alignment	Justering
+	Caps	Endestykker
+	Butt / Flat	Lige / Flad
+	Corners	Hjørner
+	Miter	Geringshjørne
+	Round	Afrundet
+	Bevel	Skråkant
+	Miter limit	Geringsgrænse
+	Dashed line	Stiplet linje
+	Dash	Streg
+	Gap	Mellemrum
+	Dash / gap lengths × stroke width	Streg- / mellemrumslængder × stregbredde
+	Add pair	Tilføj par
+	Remove pair	Fjern par
+	Dash offset	Stregforskydning
+	Open paths use centered strokes	Åbne kurver bruger centrerede streger
+	Use finite lengths and a positive pattern total	Brug endelige længder og en positiv mønstertotal
+	No subject found — try Object Selection or the Lasso	Intet motiv fundet — prøv Objektvalg eller Lasso
+	Quick Selection found nothing there	Hurtig markering fandt intet der
+	Object Selection found nothing there — try a tighter rectangle	Objektvalg fandt intet der — prøv et strammere rektangel
+	No subject found — try a rectangle around the object	Intet motiv fundet — prøv et rektangel omkring objektet
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Klik på det første punkt eller tryk på {key} for at lukke · {del} fjerner et punkt · Esc annullerer
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Klik, og bevæg dig derefter langs en kant · klik for at fastgøre et punkt · {alt}-klik for et lige segment · dobbeltklik for at lukke
+	Follows only edges this close to the pointer ([ and ] change it)	Følger kun kanter, der er så tæt på markøren ([ og ] ændrer det)
+	Higher values follow only edges that contrast sharply with their surroundings	Højere værdier følger kun kanter, der står i stærk kontrast til deres omgivelser
+	How often fastening points are placed by themselves	Hvor ofte fastgørelsespunkter placeres af sig selv
+	Appearance Settings…	Udseendeindstillinger…
+	Add to favorites	Tilføj til favoritter
+	Remove from favorites	Fjern fra favoritter
+	Camera Data	Kameradata
+cameraData	Make	Mærke
+cameraData	Model	Model
+cameraData	Date Taken	Optagelsesdato
+cameraData	Exposure	Eksponering
+cameraData	F-Stop	Blændetall
+cameraData	ISO Speed	ISO-følsomhed
+cameraData	Focal Length	Brændvidde
+cameraData	Focal Length (35 mm)	Brændvidde (35 mm)
+cameraData	Lens	Objektiv
+	Activate Panel	Aktivér panel
+	Change Panel Group	Skift panelgruppe
+	Change Panel Layout	Skift panellayout
+	Close Panel	Luk panel
+	Dock Panel	Dok panel
+	Float Panel	Flydende panel
+	Move Panel	Flyt panel
+	Group with	Gruppér med
+	Panel menu	Panelmenu
+	Resize panel window	Tilpas størrelse på panelvindue
+	Resize panels	Tilpas størrelse på paneler
+	Use Classic Mode	Brug klassisk tilstand
+	Auto Center Preview	Centrer forhåndsvisning automatisk
+	Next Document	Næste dokument
+	Previous Document	Forrige dokument
+	W x H x Resolution	B x H x Opløsning
+	Front Image	Forreste billede
+	Frame Tool	Rammeløsning
+	Create a new rectangular frame	Opret en ny rektangulær ramme
+	Create a new elliptical frame	Opret en ny elliptisk ramme
+	Include in playback	Inkluder i afspilning
+	Perspective Crop Tool	Perspektivbeskjæringsværktøj
+	Show Grid	Vis gitter
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Træk en boks eller klik på fire hjørner · træk hjørnerne til kanterne af en skæv form · {commit} gennemfører · Esc annullerer
+	Artboard Tool	Tegnebræt-værktøj
+	Make Portrait	Gør stående
+	Make Landscape	Gør liggende
+	Add New Artboard	Tilføj nyt tegnebræt
+	Freeform Pen Tool	Frihåndspensel-værktøj
+	Curvature Pen Tool	Krummende pen-værktøj
+	Curve Fit:	Kurvetilpasning:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Træk: tegn frihånd · {alt}-klik: lige segment · Slip på startpunktet: luk
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Klik: glat punkt · Dobbeltklik: hjørne · Træk et punkt: flyt · Klik på første punkt: luk · {key} afslut
+	New Crop Preset…	Ny beskjæringsindstilling…
+	Delete Crop Preset…	Slet beskjæringsindstilling…
+	Select the crop presets to delete:	Vælg de beskjæringsindstillinger, der skal slettes:
+	Select the crop presets to delete	Vælg de beskjæringsindstillinger, der skal slettes
+	Enter a name for the crop preset	Indtast et navn til beskjæringsindstillingen
+	There is no crop size or ratio to save	Der er ingen beskjæringsstørrelse eller -forhold at gemme
+	Scale:	Skala:
+	Snap to Origin	Fastgør til oprindelse
+	Search settings…	Søg i indstillinger…
+	No matching settings	Ingen matchende indstillinger
+	Loading fonts…	Indlæser skrifttyper…
+	Response curve	Svar kurve
+	Tool	Værktøj
+	Simulate Pressure	Simuler tryk
+	Stroke Path…	Strengkurve…
+	Background Eraser	Baggrundsviskelæder
+	Healing Brush	Returpensel
+	Spot Healing Brush	Pletreturpensel
+	Smudge	Udtværing
+	Sponge	Svamp
+	Amount:	Mængde:
+	Protect:	Beskyt:
+	Protect skin tones	Beskyt hudtoner
+	Edit points to modify the curve	Rediger punkter for at ændre kurven
+	Draw to modify the curve	Tegn for at ændre kurven
+curves	Smooth	Glat
+	Smooth the curve values	Glat kurveværdierne ud
+	Drag to draw the curve · {key}-click draws a straight line	Træk for at tegne kurven · {key}-klik tegner en ret linje
+	Edit Plane	Rediger plan
+	Create Plane	Opret plan
+	Grid Size:	Gitterstørrelse:
+	Vanishing Point: click four corners to create a plane	Forsvindingspunkt: klik på fire hjørner for at oprette et plan
+	Vanishing Point is not active	Forsvindingspunkt er ikke aktivt
+	Apply Vanishing Point ({key})	Anvend forsvindingspunkt ({key})
+	Fix the red plane first: its corners must form a convex quad	Ret det røde plan først: dets hjørner skal danne en konveks firkant
+	Onion Skin	Løgstivelse
+	Marching Ants	Marcherende myrer
+	On Black	På sort
+	On White	På hvid
+	On Layers	På lag
+	Show Edge	Vis kant
+	Show Original	Vis oprindelige
+	F cycles the views; hold X to see the image	F skifter mellem visningerne; hold X nede for at se billedet
+	Refine Edge Brush (R)	Forbedre kant-pensel (R)
+	Expand Detection Area	Udvid registreringsområde
+	Restore Original Edge	Gendan oprindelig kant
+	Paint over hair or fur on the image; Alt paints the other mode	Mal over hår eller pels på billedet; Alt maler i den anden tilstand
+	Clear Brush Strokes	Ryd penselstrøg
+	Show rulers	Vis linealer
+	Presentation	Præsentation
+	Click to place · Alt-click or drag off-canvas to remove	Klik for at placere · Alt-klik eller træk uden for lærredet for at fjerne
+	No document open	Intet dokument åbent
+	{n} of {max} sample points	{n} af {max} prøvepunkter
+	Emulsion Down	Emulsion nedad
+	Functions	Funktioner
+	Print Resolution:	Udskriftsopløsning:
+	Use Previous Layer to Create Clipping Mask	Brug forrige lag til at oprette en klippemaske
+	Fill with {mode}-neutral color (white)	Fyld med {mode}-neutral farve (hvid)
+	Fill with {mode}-neutral color (black)	Fyld med {mode}-neutral farve (sort)
+	Fill with {mode}-neutral color (50% gray)	Fyld med {mode}-neutral farve (50 % grå)
+	(No neutral color exists for {mode} mode.)	(Der findes ingen neutral farve for {mode}-tilstand.)
+	Apply mask to layer before removing?	Vil du anvende maske på lag før fjernelse?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Laget eller dets maske er ændret. Træk masken til papirkurven igen.
+	Delete the vector mask?	Vil du slette vektormasken?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Eksporterede {n} farveprøve til {file}|Eksporterede {n} farveprøver til {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Importerede {n} pensel fra {group}|Importerede {n} pensler fra {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Importerede {n} farveprøve fra {file}|Importerede {n} farveprøver fra {file}
+@plural	Played {n} step|Played {n} steps	Afspillede {n} trin|Afspillede {n} trin
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Opdaterede {n} linkede intelligente objekt ændret på disk|Opdaterede {n} linkede intelligente objekter ændret på disk
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Gemt til web: {n} fil|Gemt til web: {n} filer
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} lag optaget af denne sammensætning blev slettet. Opdater sammensætningen, eller ryd advarslen.|{n} lag optaget af denne sammensætning blev slettet. Opdater sammensætningen, eller ryd advarslerne.
+@plural	{n} plane|{n} planes	{n} plan|{n} planer
+@plural	{n} preset|{n} presets	{n} forudindstilling|{n} forudindstillinger
+@plural	{n} sample point removed|{n} sample points removed	{n} prøvepunkt fjernet|{n} prøvepunkter fjernet
+@plural	{n} slice|{n} slices	{n} udskæring|{n} udskæringer
+@plural	{n} step|{n} steps	{n} trin|{n} trin
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} yderligere advarsel om penselindstilling)|{warning} (+{n} yderligere advarsler om penselindstillinger)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} med {n} advarsel|{what} med {n} advarsler
+	Light Blue	Lyseblå
+	Light Red	Lyserød
+	Medium Blue	Mellemblå
+	Light Gray	Lysegrå
+	No	Nej
+	Yes	Ja
+	Delete Smart Filters	Slet intelligente filtre
+	Enable Smart Filters	Aktivér intelligente filtre
+	New Layer…	Nyt lag…
+	Delete Layer…	Slet lag…
+	Select Similar Colors	Vælg lignende farver
+	New Selection	Ny markering
+	Canvas rotation	Lærredsrotation
+	Extensions	Udvidelser
+	Libraries	Biblioteker
+	3D	3D
+	Toolbars	Værktøjslinjer
+	Wand	Tylvark
+	Healing	Udbedring
+	Pen	Pen
+	Hand	Hånd
+	Sampler	Prøvetager
+	Note tool	Noteværktøj
+	Magnetic Lasso	Magnetisk lasso
+	Art History Brush	Kunsthistorisk pensel
+	Spot Healing	Pletretur
+	Perspective Crop	Perspektivbeskjæring
+	Dodge/Burn	Afdækning/brænding
+	Dynamics	Dynamik
+	Tilt	Hældning
+	Defaults restored.	Standardindstillinger gendannet.
+	Stop	Stop
+	Create new set	Opret nyt sæt
+	Technology Previews	Teknologiforhåndsvisninger
+	Create new layer	Opret nyt lag
+	Group · {n} layer	Gruppe · {n} lag
+	General Blend	Generel blanding
+	Advanced Blending	Avanceret blanding
+	RGB	RGB
+	Spot Channel	Spotkanal
+	Working Gray Plate	Arbejdende grå plade
+	HSL/Grayscale	HSL/Gråtone
+	Tone Curve	Tone-kurve
+	Split Toning	Opdelt tonetone
+	Lens Corrections	Objektivkorrektioner
+	Camera Calibration	Kamerakalibrering
+	Snapshots	Øjebliksbilleder
+	Recovery	Gendannelse
+	Fill Light	Opfyldningslys
+	Convert to Grayscale	Konverter til gråtoner
+	Sharpness	Skarphed
+	Color Noise Reduction	Farvestøjreduktion
+	Luminance Smoothness	Luminansjævnhed
+	Lens	Objektiv
+	ISO	ISO
+	Focal Length35mm	Brændvidde (35 mm)
+	Aspect Ratio	Billedformat
+	Time	Tid
+	Enter description…	Indtast beskrivelse…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Brancbestandard
+	Uncoated CMYK	Ubestrøget CMYK
+	Newspaper	Avispapir
+	Working Spaces	Arbejdsrum
+	Color Management Policies	Farvestyringspolitikker
+	Detect Faces	Registrer ansigter
+	Localize Color Clusters	Lokaliser farveklustre
+	Duplicated selection name	Navn på duplikeret markering
+	Operation	Handling
+	New channel only	Kun ny kanal
+	Masked Areas	Maskerede områder
+	Selected Areas	Valgte områder
+	Color indicates	Farven indikerer
+	Create Snapshot	Opret øjebliksbillede
+	Delete Snapshot	Slet øjebliksbillede
+	New Snapshot	Nyt øjebliksbillede
+	Snapshot 1	Øjebliksbillede 1
+	Step Forward	Gå fremad
+	Step Backward	Gå tilbage
+	Nonlinear History	Ikke-lineær historik
+	Set New Snapshot as Default	Brug nyt øjebliksbillede som standard
+	Automatically Create First Snapshot	Opret automatisk første øjebliksbillede
+	Automatically Create New Snapshot When Saving	Opret automatisk nyt øjebliksbillede ved gemning
+	Show New Snapshot Dialog by Default	Vis som standard dialogboksen for nyt øjebliksbillede
+	Clear History	Ryd historik
+	Panel Options…	Panelindstillinger…
+	View menu	Visningsmenu
+	Keep view in sync	Hold visning synkroniseret
+	{zoom}%	{zoom}%
+	Mouse Controls	Musekontroller
+	Initial Direction of Stroke	Startretning for penselstrøg
+	Direction of Stroke	Retning for penselstrøg
+	Humidity	Luftfugtighed
+	Auto Clean Brush	Rengør pensel automatisk
+	Spacing:	Mellemrum:
+	New Layer from Brush	Nyt lag fra pensel
+	New Brush	Ny pensel
+	New Tool Preset	Ny værktøjsforudindstilling
+	Auto-Leading	Auto-linjeafstand
+	Scale Horizontally	Skaler vandret
+	Scale Vertically	Skaler lodret
+	Baseline Shift	Grundlinjeforskydning
+	Mac LCD	Mac-LCD
+	Mac Sharp	Mac-skarp
+	Mac Crisp	Mac-defineret
+	Mac Strong	Mac-kraftig
+	Mac Smooth	Mac-blød
+	Superscript	Hævet skrift
+	Subscript	Sænket skrift
+	Ligature	Ligatur
+	Alternative	Alternativ
+	Ultra Light	Ultralet
+	Extra Light	Ekstralet
+	Semi Bold	Halvfed
+	Extra Bold	Ekstrafed
+	Ultra Bold	Ultrafed
+	Condensed	Kondenseret
+	First Line Indent	Første linjes indrykning
+	Hanging Punctuation	Hængende punktum og komma
+	Roman Hanging Punctuation	Romersk hængende punktum og komma
+	Avoid Widows/Orphans	Undgå skøger og ludere
+	Compose	Sætning
+	Adobe Single-line Composer	Adobe-sammensætter til en enkelt linje
+	Adobe Every-line Composer	Adobe-sammensætter til alle linjer
+	Word Spacing	OrdMellemrum
+	Letter Spacing	Tegnmellemrum
+	Glyph Scaling	Skalering af glyffer
+	Auto-leading %	Auto-linjeafstand %
+	Single Word Justification	Justering af enkelt ord
+	Justify	Juster
+	Glyph	Glyf
+	Alternates for Current Selection	Alternativer til det aktuelle valg
+	Digits	Cifre
+	Path:	Sti:
+	Path to Illustrator…	Sti til Illustrator…
+	Clipping Path	Beskæringssti
+	New Path	Ny sti
+	Duplicate Path	Dupliker sti
+	Auto-Hide	Skjul automatisk
+	X	X
+	Y	Y
+	Frame Sync	Billedsynkronisering
+	Quick Sync	Hurtig synkronisering
+	Audio	Lyd
+	Frame Duration	Billedvarighed
+	Loop	Gentag
+	Split at Playhead	Afspil én gang
+	Flatten Frames Into Clips	Reducer billeder til klip
+	Flatten Frames Into Layers	Reducer billeder til lag
+	Convert Frames > Video Layers	Konverter billeder > videolag
+	New Video Layer	Nyt videolag
+	New Video Group	Ny videogruppe
+	Limit Playback	Begræns afspilning
+	Enable Timeline Quick Config	Aktivér hurtig konfiguration af tidslinje
+	Set Start Timecode…	Angiv starttidskode…
+	Timecode	Tidskode
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Aktuel tid
+	Out	Ud
+	In	Ind
+	Duration	Varighed
+	Repeat	Gentag
+	Play Once	Afspil én gang
+	Info Options…	Oplysningsindstillinger…
+	First Color Readout	Første farveaflæsning
+	Second Color Readout	Anden farveaflæsning
+	Actual Color	Faktisk farve
+	Grayscale Slider	Gråtoneskyder
+	Web Color	Webfarve
+	HSB Color	HSB-farve
+	Total Ink	Samlet farvevæde
+	Opacity Mask	Gennemsigtighedsmaske
+	Document Size	Dokumentstørrelse
+	Timing	Tidspunkt
+	Status Information	Statusoplysninger
+	Saved Multichannel	Gemt multikanal
+	Mouse Coordinates	Musekoordinater
+	Ruler Units	Linealenheder
+	Hide	Skjul
+	Restore last viewed comp	Gendan sidst viste sammensætning
+	Select All Layers	Vælg alle lag
+	Keep proportions	Behold proportioner
+	Interpolation	Interpolering
+	Caption	Billedtekst
+	Caption Credits	Billedtekstforfattere
+	Keywords	Nøgleord
+	Copyright Info URL	URL til oplysninger om ophavsret
+	Copyright Status	Ophavsretsstatus
+	Copyrighted	Ophavsretsbeskyttet
+	Public Domain	Offentlig ejendom
+	Unknown	Ukendt
+	Credit	Kreditering
+	Transmission Reference	Overførselsreference
+	Urgency	Hastegrad
+	High	Høj
+	Low	Lav
+	Category	Kategori
+	Supplemental Categories	Supplerende kategorier
+	Object Name / Title	Objektnavn / titel
+	Date Created	Oprettelsesdato
+	City	By
+	Province / State	Provins / stat
+	Country	Land
+	Byline	Forfatter
+	Byline Title	Forfattertitel
+	Phone	Telefon
+	Email	E-mail
+	URLs	URL'er
+	Last Modified	Senest ændret
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Kameramodel
+	Camera Make	Kameraproducent
+	EXIF Version	EXIF-version
+	Exposure Program	Eksponeringsprogram
+	Aperture	Blænde
+	Shutter Speed	Lukkerhastighed
+	Metering Mode	Måletilstand
+	Light Source	Lyskilde
+	Flash	Blitz
+	Lens Info	Objektivinfo
+	ISO Speed	ISO-hastighed
+	Subject Distance	Emneafstand
+	DateTime Original	Oprindelig dato og klokkeslæt
+	Create Date	Oprettelsesdato
+	Modify Date	Ændringsdato
+	Raw Data	Rådata
+	Import…	Importér…
+	PDF Presentation…	PDF-præsentation…
+	Create Multiple Picture Packages	Opret flere billedpakker
+	Picture Package…	Billedpakke…
+	Web Photo Gallery…	Webfotogalleri…
+	Choose…	Vælg…
+	Select Folder…	Vælg mappe…
+	Override Action "Save" Commands	Tilsidesæt handlingernes \\"Gem\\"-kommandoer
+	Compatibility	Kompatibilitet
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Inkluder ICC-profil
+	Error File	Fejlfil
+	Stop For Errors	Stop ved fejl
+	Log Errors To File	Log fejl til fil
+	Errors	Fejl
+	Settings	Indstillinger
+	Settings:	Indstillinger:
+	Working Space	Arbejdsrum
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Grå:
+	Spot:	Dekorativ farve:
+	Advanced Controls	Avancerede kontroller
+	Desaturate Monitor Colors By	Desaturér skærmfarver med
+	Blend RGB Colors Using Gamma 1.0	Bland RGB-farver ved hjælp af gamma 1,0
+	Profile Mismatches: Ask When Opening	Profiluoverensstemmelser: Spørg ved åbning
+	Ask When Pasting	Spørg ved indsættelse
+	Missing Profiles: Ask When Opening	Manglende profiler: Spørg ved åbning
+	Embed profiles	Indlejr profiler
+	Ask Before Saving Saved Embedded	Spørg før gemning af indlejret profil
+	Coerce to sRGB	Tving til sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafik og web
+	Minimalistic	Minimalistisk
+	Expand All Groups	Udvid alle grupper
+	Photo (2 × 3 in)	Foto (2 × 3 tommer)
+	Photo (4 × 6 in)	Foto (4 × 6 tommer)
+	Photo (5 × 7 in)	Foto (5 × 7 tommer)
+	Photo (8 × 10 in)	Foto (8 × 10 tommer)
+	Recent Items	Seneste elementer
+	Delete Preset…	Slet forudindstilling…
+	Preset Name:	Forudindstillet navn:
+	Width and Height	Bredde og højde
+	Color Profile	Farveprofil
+	Units	Enheder
+	Create new count group	Opret ny tællergruppe
+	Adjustment Layer	Justeringslag
+	Drag to move the layer	Træk for at flytte laget
+	Go to Layer	Gå til lag
+	After (X)	Efter (X)
+	Current	Aktuel
+	Reference point location	Referencepunktets placering
+	Toggle reference point	Skift referencepunkt
+	Add Pins	Tilføj nåle
+	Delete Pins	Slet nåle
+	Rotate Auto	Rotér automatisk
+	Rotate Fixed	Rotér fast
+	Select Plane	Vælg plan
+	Measure	Mål
+	Heal	Retud
+	Heal Off	Retud fra
+	Heal On	Retud til
+	Heal Auto	Retud automatisk
+	Blend	Blanding
+	Brush Size	Penselstørrelse
+	Heal Color	Retud farve
+	Result	Resultat
+	Duplicate	Duplikér
+	Fast	Hurtig
+	Accurate	Nøjagtig
+	Add to	Tilføj til
+	Subtract from	Træk fra
+	Intersect with	Gennemskær med
+	Capture Comp	Tag komposition
+	No Layer Comps	Ingen lagkompositioner
+	Adobe PDF Presets…	Adobe PDF-forudindstillinger…
+	3D…	3D…
+	Technology Previews…	Teknologiforhåndsvisninger…
+	Add a mask  (from the selection; ⌥ inverts)	Tilføj en maske (fra markeringen; ⌥ inverterer)
+	Add to selection  (⇧)	Tilføj til markering (⇧)
+	Airbrush: keeps painting while the pointer rests.	Airbrush: fortsætter med at male, mens markøren hviler.
+	Click the first point or press ↵ to close · Esc cancels	Klik på det første punkt eller tryk på ↵ for at lukke · Esc annullerer
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Klik for at tilføje et punkt · træk væk eller ⌘/Ctrl-klik eller Slet for at fjerne
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Klik for at anvende, ⌥-klik for at rydde tilsidesættelser, dobbeltklik for typografiindstillinger
+	Click to zoom in  ·  ⌥-click to zoom out	Klik for at zoome ind · ⌥-klik for at zoome ud
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Klik: hjørne · Træk: blød · Klik på første punkt: luk · ↩ afslut · Esc annuller
+	Commit Perspective Warp (↩)	Udfør perspektivforvrængning (↩)
+	Commit Puppet Warp (↩)	Udfør marionetforvrængning (↩)
+	Commit any current edits (⌘↩)	Udfør aktuelle redigeringer (⌘↩)
+	Commit current crop operation  (↵)	Udfør aktuel beskjæringshandling (↵)
+	Commit transform (↩)	Udfør transformering (↩)
+	Commit warp (↩)	Udfør forvrængning (↩)
+	Create a new layer  (⇧⌘N)	Opret et nyt lag (⇧⌘N)
+	Custom pattern	Brugerdefineret mønster
+	General Brushes	Generelle pensler
+	Grid  (⌘')	Gitter (⌘')
+	Intersect with selection  (⇧⌥)	Gennemskær med markering (⇧⌥)
+	New document…     ⌘N	Nyt dokument… ⌘N
+	Open…     ⌘O	Åbn… ⌘O
+	Rulers  (⌘R)	Linealer (⌘R)
+	Search commands (⌘K)	Søg efter kommandoer (⌘K)
+	Show Guides  (⌘;)	Vis guider (⌘;)
+	Subtract from selection  (⌥)	Træk fra markering (⌥)
+	Uses the foreground and background colors.	Bruger for- og baggrundsfarver.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigér ↵ kør esc luk
+	Adds grain to the soft edges of the brush tip.	Tilføjer korn til penselspidsens bløde kanter.
+	Keeps the current texture when switching presets.	Beholder den aktuelle tekstur ved skift af forudindstillinger.
+	Watercolour look: lighter interior, darker rims.	Aquarel-look: lysere indre, mørkere kanter.
+	Collapse group  (⌥-click: all groups)	Skjul gruppe (⌥-klik: alle grupper)
+	Expand group  (⌥-click: all groups)	Udvid gruppe (⌥-klik: alle grupper)
+	Hide the layer's effects  (⌥-click: all layers)	Skjul lagets effekter (⌥-klik: alle lag)
+	Show the layer's effects  (⌥-click: all layers)	Vis lagets effekter (⌥-klik: alle lag)
+cameraRaw	Blacks	Sorttoner
+cameraRaw	Masking	Maskering
+cameraRaw	Luminance	Luminans
+cameraRaw	Color	Farve
+cameraRaw	Vibrance	Vivade
+cameraRaw	Color Grading	Farvejustering
+cameraRaw	Global	Global
+cameraRaw	Hue	Nuance
+cameraRaw	Luminance Detail	Luminansdetalje
+cameraRaw	Color Detail	Farvedetalje
+cameraRaw	Roughness	Ruhed
+cameraRaw	Whites	Hvidtoner
+	Content-Aware Move Tool	Indholdsbevidst flytteværktøj
+layerLabel	No Color	Ingen farve
+	Preferences…	Indstillinger…
+	Actual Pixels	Faktiske pixels
+	Clipping Mask	Klipningsmaske
+	Tool Options	Værktøjsindstillinger
+	Color Picker	Farvevælger
+	Color Swatches	Farveprøver
+	Linear Dodge	Lineært afblænding
+	Preview Image	Billedforhåndsvisning
+	Save As	Gem som
+	Remove All	Fjern alle
+	Unlock	Lås op
+	Enable	Aktivér
+	Disable	Deaktivér
+	On	Til
+	Clear Selection	Ryd markering
+	Invert Selection	Inverter markering
+	Select Inverse	Vælg omvendt
+	Contract	Kontraher
+	Sample Size	Udtagsstørrelse
+	Strength	Styrke
+	Gamma	Gamma
+	Input	Input
+	Input Levels	Inputniveauer
+	Output Levels	Outputniveauer
+	Layer Styles	Lagtypografier
+	Blending Mode	Blandingstilstand
+	Fill Color	Fyldfarve
+	Stroke Color	Kantfarve
+	Stroke Width	Kantbredde
+	Shadow	Skygge
+	Adjustment Layers	Justeringslag
+	Text Layer	Tekstlag
+	Documents	Dokumenter
+	File Name	Filnavn
+	File Format	Filformat
+	Compression	Kompression
+	Artboards	Tegnebrætter
+	Snap to Grid	Fastgør til gitter
+	Full Screen	Fuld skærm
+	Fullscreen	Fuldskærm
+	Workspaces	Arbejdsområder
+	Show All	Vis alle
+	Hidden	Skjult
+	Duplicate Layer	Duplikér lag
+	Ungroup	Ophæv gruppering
+	Lock Transparent Pixels	Lås gennemsigtige pixels
+	Lock Image Pixels	Lås billedpixels
+	Lock Position	Lås placering
+	Lock All	Lås alt
+	Show Rulers	Vis linealer
+	Guide Layout…	Guidelayout…
+	Page Setup…	Udskriftsopsætning…
+	Reset Preferences	Nulstil indstillinger
+	Documentation	Dokumentation
+	Check for Updates	Søg efter opdateringer
+	Loading…	Indlæser…
+	Processing…	Behandler…
+	Saving…	Gemmer…
+	Exporting…	Eksporterer…
+	Please wait…	Vent venligst…
+	No selection	Ingen markering
+	No layers	Ingen lag
+	No recent files	Ingen seneste filer
+	Unsupported file format	Ikke-understøttet filformat
+	Failed to open file	Kunne ikke åbne fil
+	Failed to save file	Kunne ikke gemme fil
+	Operation canceled	Handling annulleret
+	Changes have not been saved.	Ændringer er ikke blevet gemt.
+	Are you sure?	Er du sikker?
+	Discard Changes	Kassér ændringer
+	Recent Files	Seneste filer
+	Open File	Åbn fil
+	Save File	Gem fil
+	Save Changes	Gem ændringer
+	Rendering…	Gengiver…
+	Importing…	Importerer…
+	Ready	Klar
+	Failed	Mislykkedes
+	Warning	Advarsel
+	Information	Information
+	Retry	Prøv igen
+	Continue	Fortsæt
+	Skip	Spring over
+	Resume	Genoptag
+	Reset All	Nulstil alt
+	Defaults	Standardindstillinger
+	Apply to All	Anvend på alle
+	Confirm	Bekræft
+	Finish	Udfør
+	Back	Tilbage
+	Next	Næste
+	Previous	Forrige
+	More	Mere
+	Less	Mindre
+	Manual	Manuel
+	Disabled	Deaktiveret
+	Locked	Låst
+	Unlocked	Låst op
+	Delete…	Slet…
+	Create…	Opret…
+	Edit…	Redigér…
+	Change…	Skift…
+	Transformation	Transformering
+	Scaling	Skalering
+	Canvas Size	Lærredsstørrelse
+	Percentage	Procentdel
+	Degrees	Grader
+	Middle	Midten
+	Diameter	Diameter
+	Intensity	Intensitet
+	Sensitivity	Følsomhed
+	Softness	Blødhed
+	Feather Radius	Udtyndingsradius
+	Library	Bibliotek
+	Layer Properties	Lagegenskaber
+	Groups	Grupper
+	Masks	Masker
+	Add Mask	Tilføj maske
+	Delete Mask	Slet maske
+	Invert Mask	Inverter maske
+	Enable Mask	Aktivér maske
+	Disable Mask	Deaktivér maske
+	Apply Mask	Anvend maske
+	Import Settings	Importér indstillinger
+	Export Settings	Eksportér indstillinger
+	Shortcut	Genvej
+	Shortcuts	Genveje
+	Keyboard	Tastatur
+	Mouse	Mus
+	Tablet	Tabellet
+	Display	Skærm
+	Panel	Panel
+	Hide Grid	Skjul gitter
+	Fit to Window	Tilpas til vindue
+	Live Preview	Realtidsforhåndsvisning
+	Before	Før
+	After	Efter
+	Compare	Sammenlign
+	File Size	Filstørrelse
+	Filename	Filnavn
+	Folder	Mappe
+	Open Folder	Åbn mappe
+	Choose Folder	Vælg mappe
+	Browse	Gennemse
+	Find	Find
+	Replace	Erstat
+	Date	Dato
+	Learn More	Få mere at vide
+	Report a Bug	Rapporter en fejl
+	Updates	Opdateringer
+	Update	Opdater
+	Restart Required	Genstart påkrævet
+	Restart	Genstart
+	Quit	Afslut
+	Quit PhotoSplice	Afslut PhotoSplice
+	Close Window	Luk vindue
+	New Window	Ny vindue
+	Open Image	Åbn billede
+	Save Image	Gem billede
+	Export Image	Eksportér billede
+	Import Image	Importér billede
+	Export As	Eksportér som
+	Export to	Eksportér til
+	Export Options	Eksportindstillinger
+	Import Options	Importindstillinger
+	No Selection	Ingen markering
+	No Document	Intet dokument
+	No Image	Intet billede
+	No Layers	Ingen lag
+	No Results	Ingen resultater
+	No Results Found	Ingen resultater fundet
+	Nothing to Undo	Intet at fortryde
+	Nothing to Redo	Intet at omgøre
+	Changes Saved	Ændringer gemt
+	Unsaved Changes	Ugemte ændringer
+	Save before closing?	Vil du gemme, før du lukker?
+	Are you sure you want to quit?	Er du sikker på, at du vil afslutte?
+	The file could not be opened.	Filen kunne ikke åbnes.
+	The file could not be saved.	Filen kunne ikke gemmes.
+	Unsupported format	Ikke-understøttet format
+	Out of memory	Ikke mere hukommelse
+	Permission denied	Adgang nægtet
+	File not found	Fil ikke fundet
+	Operation failed	Handlingen mislykkedes
+	Operation completed	Handling fuldført
+	Operation cancelled	Handling annulleret
+	Sharpen Amount	Skarphedsmængde
+	Sharpen Radius	Skarphedsradius
+	Sharpen Detail	Skarphedsdetalje
+	Sharpen Masking	Skarphedsmaskering
+	Noise Luminance	Luminansstøj
+	Noise Luminance Detail	Detalje for luminansstøj
+	Noise Color	Farvestøj
+	Noise Color Detail	Farvestøjsdetalje
+	Grain Amount	Kornmængde
+	Grain Size	Kornstørrelse
+	Grain Roughness	Kornruhed
+	Vignette Roundness	Vignetteringsrundhed
+	Vignette Feather	Vignetteringsudtoning
+	Vignette Highlights	Vignetteringshøjlys
+	Vignette Style	Vignetteringsstil
+	Planes	Planer
+	Plane	Plan
+	Shadow Amount	Skyggemængde
+	Shadow Tone	Skyggetone
+	Shadow Radius	Skyggeradius
+	Highlight Amount	Højlysmængde
+	Highlight Tone	Højlystone
+	Highlight Radius	Højlysradius
+	Midtone	Mellemtone
+	Black Clip	Sortklip
+	White Clip	Hvidklip
+	Fuzziness	Tolerance
+	Source Layer	Kildelag
+	Neutralize	Neutraliser
+	Use Selection In Source	Brug markering i kilde
+	Use Selection In Target	Brug markering i mål
+	Flame Type	Flammetype
+	Randomize Length	Tilfældig længde
+	Interval	Interval
+	Adjust Interval For Loops	Juster interval for løkker
+	Use Custom Color	Brug brugerdefineret farve
+	Flame Lines	Flammelinjer
+	Flame Bottom Alignment	Bundjustering af flamme
+	Flame Style	Flammestil
+	Flame Shape	Flammeform
+	Randomize Shapes	Tilfældige former
+	Frame	Ramme
+	Arrangement	Placering
+	Thickness	Tykkelse
+	Vine Color	Rankefarve
+	Flower Color	Blomsterfarve
+	Leaf Color	Bladfarve
+	Base Tree Type	Træbasistype
+	Light Direction	Lysretning
+	Leaves Amount	Bladmængde
+	Leaves Size	Bladstørrelse
+	Branches Height	Grenhøjde
+	Branches Thickness	Grentykkelse
+	Default Leaves	Standardblade
+	Leaves Color	Bladfarve
+	Custom Branch Color	Brugerdefineret grenfarve
+	Branches Color	Grenfarve
+	Flat Shading	Flad skygning
+	Date and Time	Dato og klokkeslæt
+	Scale Units	Skalaenheder
+	Scale Factor	Skaleringsfaktor
+	Area	Område
+	Perimeter	Omkreds
+	Circularity	Cirkularitet
+	Gray Value (Minimum)	Gråværdi (minimum)
+	Gray Value (Maximum)	Gråværdi (maksimum)
+	Gray Value (Mean)	Gråværdi (middel)
+	Gray Value (Median)	Gråværdi (median)
+	Integrated Density	Integreret densitet
+	Length	Længde
+	In Black	Sort (input)
+	In White	Hvid (input)
+	Out Black	Sort (output)
+	Out White	Hvid (output)
+	Tint Color	Farvetone
+	Stops	Farvestop
+	Center X	Centrum X
+	Center Y	Centrum Y
+	Cell Size	Cellestørrelse
+	Generators	Generatorer
+	Wavelength Min	Bølgelængde min.
+	Wavelength Max	Bølgelængde maks.
+	Amplitude Min	Amplitude min.
+	Amplitude Max	Amplitude maks.
+	Undefined Areas	Udefinerede områder
+	Preserve	Bevar
+	Max Radius	Maks. radius
+	Depth Mode	Dybdetilstand
+	Solid Front Faces	Solide forsideflader
+	Mask Incomplete Blocks	Maskér ufuldstændige blokke
+	Stylization	Stilisering
+	Cleanliness	Renhed
+	Bristle Detail	Børstedetalje
+	Lighting	Belysning
+	Shine	Skin
+	Max Offset	Maks. forskydning
+	Map Document	Kortdokument
+	Map Path	Kortsti
+	Map Layer	Kortlag
+	Ridges	Kamme
+	Light Type	Lystype
+	Light X	Lys X
+	Light Y	Lys Y
+	Light Z	Lys Z
+	Target X	Mål X
+	Target Y	Mål Y
+	Hotspot	Hotspot
+	Elevation	Elevation
+	Ambient	Omgivende lys
+	Warmth	Varme
+	Gloss	Glans
+	Metallic	Metallisk
+	Ambience	Omgivende lys
+	White Is High	Hvid er i relief
+	Reduce Color Noise	Reducer farvestøj
+	Sharpen Details	Skærp detaljer
+	Remove Jpeg Artifact	Fjern JPEG-artefakt
+	Focal Distance	Fokusafstand
+	Focus	Fokus
+	Transition	Overgang
+	Radius X	Radius X
+	Radius Y	Radius Y
+	Pins	Knappenåle
+	Blur Angle	Sløringsvinkel
+	Speed	Hastighed
+	Taper	Tilspidsning
+	Start X	Start X
+	Start Y	Start Y
+	End X	Slut X
+	End Y	Slut Y
+	Kernel	Kerne
+	Input Mode	Input-tilstand
+	Row Order	Rækkefølge
+	Eliminate	Eliminer
+	Create By	Opret med
+	List	Liste
+	Pencil Width	Blyantsbredde
+	Stroke Pressure	Stregtryk
+	Paper Brightness	Papirlysstyrke
+	Number Of Levels	Antal niveauer
+	Edge Simplicity	Kantethed
+	Edge Fidelity	Kanttroskab
+	Brush Detail	Penseldetalje
+	Highlight Area	Højlysområde
+	Glow Size	Glødstørrelse
+	Glow Brightness	Glødelysstyrke
+	Brush Type	Penseltype
+	Stroke Size	Stregstørrelse
+	Stroke Detail	Stregdetalje
+	Highlight Strength	Højlysstyrke
+	Smoothness	Glathed
+	Edge Thickness	Kanttykkelse
+	Edge Intensity	Kantintensitet
+	Posterization	Posterisering
+	Stroke Length	Streglængde
+	Relief	Relief
+	Definition	Definition
+	Texture Coverage	Teksturdækning
+	Shadow Intensity	Skyggeintensitet
+	Edge Width	Kantbredde
+	Edge Brightness	Kantlysstyrke
+	Direction Balance	Retningsbalance
+	Black Intensity	Sortintensitet
+	White Intensity	Hvidintensitet
+	Dark Intensity	Mørkeintensitet
+	Custom Pixel Aspect Ratio	Brugerdefinerede pixelaspektforhold
+	32-bit Preview Options	32-bit eksempelindstillinger
+	New Guide	Ny hjælpelinje
+	Join the ArtCraft Discord	Deltag i ArtCrafts Discord
+	Report an Issue	Rapporter et problem
+	Load Files into Stack	Indlæs filer i stak
+	Statistics	Statistik
+	Duplicate Layers	Dupliker lag
+	Edit Toolbar	Rediger værktøjslinje
+	Import Brushes	Importer pensler
+	Load 3D LUT	Indlæs 3D LUT
+	New document	Nyt dokument
+	Press keys	Tryk på taster
+	Rename Group	Omdøb gruppe
+	Rename Tool Preset	Omdøb forudindstilling af værktøj
+	Search commands, tools and panels	Søg efter kommandoer, værktøjer og paneler
+	Slice Options	Snitindstillinger
+	Rename Brush	Omdøb pensel
+	Opening	Åbner
+	Reading	Læser
+	Working	Arbejder
+	Accented Edges	Fremhævede kanter
+	Angled Strokes	Vinklede streger
+	Anisotropic	Anisotropisk
+	Around Center	Omkring midte
+	Artistic	Kunstnerisk
+	Bamboo	Bambus
+	Bas Relief	Basrelief
+	Berries	Bær
+	Blast	Eksplosion
+	Bleach Bypass	Bleach Bypass
+	Blocks	Blokke
+	Brick	Mursten
+	Brush Strokes	Penselstrøg
+	Burlap	Sækkenet
+	Candle Light	Stearinlys
+	Circle	Cirkel
+	Clumped	Klumpet
+	Coarse Dots	Grovprikker
+	Colored Pencil	Farveblyant
+	Contrasty	Kontrastrig
+	Cool	Kølig
+	Craquelure	Krakelering
+	Cross	Kors
+	Cross Process	Krydsprocessering
+	Crosshatch	Krydsstreger
+	Cutout	Udsnit
+	Daisies	Tusindfryd
+	Dark Rough	Mørk og ru
+	Dark Strokes	Mørke strøg
+	Darken Only	Kun mørkere
+	Day For Night	Dag til nat
+	Deep Blue	Dybblå
+	Deep Emerald	Dyb smaragdgrøn
+	Deep Red	Dybrød
+	Deep Yellow	Dyb gul
+	Dot	Prik
+	Double Line	Dobbelt linje
+	Draft	Kladde
+	Dry Brush	Tør pensel
+	Duplication	Duplikering
+	Edge Extension	Kantudvidelse
+	Edge Only	Kun kanter
+	Enlarged	Forstørret
+	Even Fields	Lige felter
+	Faded Film	Falmet film
+	Film Grain	Filmkorn
+	Fine	Fin
+	Fine Dots	Fine prikker
+	Flat	Flad
+	Fresco	Fresco
+	From Left	Fra venstre
+	From Right	Fra højre
+	Frosted	Frostet
+	Generic	Generisk
+	Glass	Glas
+	Glowing Edges	Glødende kanter
+	Grainy Dots	Grynede prikker
+	Hearts	Hjerter
+	Heptagon	Syvkant
+	Hexagon	Sekskant
+	Horizontal Only	Kun vandret
+	Infinite	Uendelig
+	Ink Outlines	Blækomrids
+	Ivy	Efetranke
+	Left Diagonal	Venstre diagonal
+	Level Based	Niveau-baseret
+	Light Rough	Lyst ru
+	Lighten Only	Kun lysnende
+	Long Lines	Lange linjer
+	Long Strokes	Lange strøg
+	Lower	Nederste
+	Medium Dots	Mellemstore prikker
+	Medium Lines	Mellemstore linjer
+	Medium Strokes	Mellemstore strøg
+	Mono Contrast	Monokrom kontrast
+	Mosaic Tiles	Mosaikfliser
+	Multiple Flames Along Path	Flere flammer langs sti
+	Multiple Flames One Direction	Flere flammer i én retning
+	Multiple Flames Path Directions	Flere flammer i stiens retninger
+	Multiple Flames Various Length	Flere flammer af varierende længde
+	Octagon	Ottekant
+	Odd Fields	Ulige felter
+	One Flame Along Path	Én flamme langs sti
+	Out From Center	Udefra og ind mod midten
+	Oval	Oval
+	Overlay Edge	Overlejringskant
+	Palette Knife	Paletkniv
+	Parallel	Parallel
+	Patchwork	Patchwork
+	Pentagon	Femkant
+	Point	Punkt
+	Pointed	Spids
+	Pond Ripples	Damkrusninger
+	Pyramids	Pyramider
+	Random	Tilfældig
+	Right Diagonal	Højre diagonal
+	Rope	Reb
+	Roses	Roser
+	Sandstone	Sandsten
+	Scallops	Kamlinger
+	Sepia	Sepia
+	Short Lines	Korte linjer
+	Short Strokes	Korte strøg
+	Simple	Enkel
+	Light Intensity	Lysintensitet
+	Spray Radius	Sprøjteradius
+	Stroke Direction	Strøgrettelse
+	Graininess	Grynethed
+	Glow Amount	Glødemængde
+	Clear Amount	Klar mængde
+	Distortion	Forvrængning
+	Ripple Size	Krusningsstørrelse
+	Ripple Magnitude	Krusningsstyrke
+	Charcoal Area	Kulområde
+	Chalk Area	Kridtområde
+	Charcoal Thickness	Kulstykkelse
+	Light Dark Balance	Lys/mørk-balance
+	Foreground Level	Forgrundsniveau
+	Background Level	Baggrundsniveau
+	Pattern Type	Mønstertype
+	Image Balance	Billedbalance
+	Darkness	Mørkhed
+	Fiber Length	Fiberlængde
+	Crack Spacing	Revneafstand
+	Crack Depth	Revnedybde
+	Crack Brightness	Revnelysstyrke
+	Grain Type	Korntype
+	Tile Size	Flisestørrelse
+	Grout Width	Fugebredde
+	Lighten Grout	Lysn fuge
+	Square Size	Kvadratstørrelse
+	Border Thickness	Kanttykkelse
+	Correct Distortion	Korrigér forvrængning
+	Correct Vignette	Korrigér vignettering
+	Correct C A	Korrigér kromatisk aberration
+	Auto Scale	Automatisk skalering
+	Red Cyan	Rød/cyan
+	Blue Yellow	Blå/gul
+	Vignette Amount	Vignetteringsmængde
+	Vignette Midpoint	Vignetteringsmidtpunkt
+	Constraints	Begrænsninger
+	Curve Highlights	Kurvehøjdepunkter
+	Curve Lights	Kurvelys
+	Curve Darks	Kurvemørke
+	Curve Shadows	Kurveskygger
+	Curve Splits	Kurveopdelinger
+	Point Curve	Punktkurve
+	Point Curve Red	Punktkurve (rød)
+	Point Curve Green	Punktkurve (grøn)
+	Point Curve Blue	Punktkurve (blå)
+	Hsl Hue	HSL-farvetone
+	Hsl Sat	HSL-mætning
+	Hsl Lum	HSL-luminans
+	Grade Shadows	Gradér skygger
+	Grade Midtones	Gradér mellemtoner
+	Grade Highlights	Gradér højdepunkter
+	Grade Global	Gradér globalt
+	Grade Blending	Gradueringsblanding
+	Grade Balance	Gradueringsbalance
+	Sine	Sinus
+	Sketch	Skitse
+	Snowflakes	Snefnug
+	Sparkle	Glimt
+	Spatter	Sprøjt
+	Speckle	Prikket
+	Spin	Rotation
+	Sprinkles	Drys
+	Squareness	Kvadratisk form
+	Stagger	Forskydning
+	Stained Glass	Glasmosaik
+	Star	Stjerne
+	Stars	Stjerner
+	Stippled	Prikket
+	Stretch	Stræk
+	Teal Orange	Blågrøn og orange
+	Tiny Lens	Lille linse
+	To Center	Mod midten
+	Unaltered	Uændret
+	Underpainting	Underforsegling
+	Underwater	Undervands
+	Upper	Øverste
+	Vertical Only	Kun lodret
+	Vine With Flowers	Rampicant med blomster
+	Vine With Leaves	Rampicant med blade
+	Violent	Voldsom
+	Warm	Varm
+	Watercolor	Aquarel
+	Waves	Bølger
+	Wide Blurry	Bred sløret
+	Wide Sharp	Bred skarp
+	Wrap	Ombryd
+	Zigzag	Zigzag
+	Wetness	Vådhed
+	AI Integrations	AI-integrationer
+	Add Noise	Tilføj støj
+	Apply Data Set	Anvend datasæt
+	Apply Image	Anvend billede
+	Arbitrary	Vilkårlig
+	Artboard from Group	Tegneflade fra gruppe
+	Artboard from Layers	Tegneflade fra lag
+	Artboards to Files	Tegneflader til filer
+	Artboards to PDF	Tegneflader til PDF
+	Assign Profile	Tildel profil
+	At	Ved
+	Auto-Align Layers	Auto-juster lag
+	Auto-Blend Layers	Auto-blend lag
+	Batch	Batch
+	Border	Kant
+	Box Blur	Bokssløring
+	Calculations	Beregninger
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw-filter
+	Channel1	Kanal 1
+	Channel2	Kanal 2
+	Channel3	Kanal 3
+	Channel4	Kanal 4
+	Clone	Klon
+	Color Decontaminate	Dekontaminér farve
+	Color Halftone	Farve-rastertredeling
+	Color Lookup Tables	Farveopslagstabeller
+	Color Settings	Farveindstillinger
+	Color Table	Farvetabel
+	Conditional Mode Change	Betinget tilstandsskift
+	Content-Aware Fill	Indholdsreagerende udfyldning
+	Convert to Linked	Konverter til linket
+	Convert to Profile	Konverter til profil
+	Crystallize	Krystalliser
+	Data	Data
+	Data Sets as Files	Datasæt som filer
+	De-Interlace	Deinterlace
+	Define Brush Preset	Definer penselstandard
+	Define Custom Shape	Definer brugerdefineret form
+	Define Pattern	Definer mønster
+	Defringe	Fjern frynser
+	Diffuse	Diffunder
+	Diffuse Glow	Diffus glød
+	Displace	Forskyd
+	Do you want to save you made to “{name}” before quitting?	Vil du gemme de ændringer, du har foretaget i “{name}”, før du afslutter?
+	Dust & Scratches	Støv og ridser
+	Export Contents	Eksportér indhold
+	Export Preferences	Eksportér præferencer
+	Export/Import Presets	Eksportér/importér forudindstillinger
+	Extrude	Ekstruder
+	Fibers	Fibre
+	Field Blur	Feltstøring
+	File Info	Filinfo
+	Filter Gallery	Filtergalleri
+	Find and Replace Text	Find og erstatt tekst
+	Fit Image	Tilpas billede
+	Flame	Flamme
+	Focus Area	Fokusområde
+	Gaussian Blur	Gausisk sløring
+	Global Light	Globalt lys
+	Group from Layers	Gruppe fra lag
+	HDR Toning	HDR-toning
+	High Pass	Højpas
+	Highlight	Højdepunkt
+	Image Processor	Billedbehandler
+	Install Plug-in	Installer plug-in
+	Interpret Footage	Fortolk optagelse
+	Iris Blur	Blændesløring
+	Jag	Taket
+	Label	Etiket
+	Layer Comps to Files	Lagkompositioner til filer
+	Layer Content Options	Lagindholdsindstillinger
+	Layer From Background	Lag fra baggrund
+	Layer from Background	Lag fra baggrund
+	Layers to Files	Lag til filer
+	Legacy	Legacy
+	Lens Blur	Linsesløring
+	Lens Correction	Objektivkorrektion
+	Lens Flare	Linsens refleks
+	Lighting Effects	Belysningseffekter
+	Liquify	Vrid
+	Lock Layers	Lås lag
+	Lum	Lum
+	Match Color	Match farve
+	Merge to HDR Pro	Flet til HDR Pro
+	Mezzotint	Mezzotinte
+	Mosaic	Mosaik
+	Motion Blur	Bevægelsessløring
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Inaktivt, men filtrering og understøttelse af indfødt fil-træk-og-slip understøttes ikke på Wayland endnu. Brug Fil › Åbn, eller kør PhotoSplice under XWayland med `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Neonglød
+	New Guide Layout	Nyt guidelayout
+	New Video Layer from File	Nyt videolag fra fil
+	Ocean Ripple	Oceankrusning
+	Oil Paint	Oliemaleri
+	Open As	Åbn som
+	Package	Pakke
+	Paint Daubs	Malerklatter
+	Path Blur	Stisløring
+	Paths to Illustrator	Stier til Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Billedramme
+	Pinch	Knivskub
+	Place Embedded	Placer integreret
+	Place Linked	Placer linket
+	Place Scale Marker	Placer skalamarkør
+	Plastic Wrap	Plastikomslag
+	Pointillize	Pointillisme
+	Polar Coordinates	Polære koordinater
+	Polar To Rectangular	Polære til rektangulære
+	Poster Edges	Plakatkanter
+	Preset Manager	Forindstillingshåndtering
+	Profile	Profil
+	Radial Blur	Radial sløring
+	Raw Defaults	Raw-standarder
+	Rectangular To Polar	Rektangulære til polære
+	Reduce Noise	Reducer støj
+	Relink to File	Genknyt til fil
+	Render Video	Generer video
+	Replace Color	Erstat farve
+	Replace Contents	Erstat indhold
+	Replace Footage	Erstat materiale
+	Resolve Missing Fonts	Find manglende skrifttyper
+	Ripple	Krusning
+	Rough Pastels	Grov pastel
+	Sat	Mæt.
+	Save a Copy	Gem en kopi
+	Save for Web (Legacy)	Gem til web (forældet)
+	Scale Effects	Skaler effekter
+	Script Events Manager	Håndtering af scripthændelser
+	Search menus	Søg i menuer
+	Seed	Startværdi
+	Select and Mask	Markér og maskér
+	Set Measurement Scale	Angiv målestok
+	Shadows/Highlights	Skygger/højlys
+	Shape Blur	Formsløring
+	Shear	Forskyd
+	Smart Blur	Smart sløring
+	Smart Sharpen	Smart skarphed
+	Smudge Stick	Smudge Stick
+	Solid Color	Ensfarvet
+	Spherize	Sfærisér
+	Spin Blur	Rotationssløring
+	Spot	Spot
+	Sprayed Strokes	Sprayede penselstrøg
+	Strokes	Penselstrøg
+	Sumi-e	Sumi-e
+	Surface Blur	Overfladesløring
+	Texturizer	Teksturering
+	Tiles	Fliser
+	Tilt-Shift	Tilt-shift
+	Trace Contour	Spor kontur
+	Trap	Trap
+	Tree	Træ
+	Trim	Beskær
+	Turbulent	Turbulent
+	Twirl	Virvel
+	Unsharp Mask	Uskarp maske
+	Use File › Open to open an image.	Brug Fil › Åbn for at åbne et billede.
+	Vanishing Point	Forsvindingspunkt
+	Variable Data Sets	Variable datasæt
+	Video Frames to Layers	Videobilleder til lag
+	WIA Support	WIA-understøttelse
+	Warp Text	Fordrej tekst
+	Wind	Vind
+	ZigZag	Zigzag
+	Vertical Type Tool	Lodret tekstværktøj
+	About {app}	Om {app}
+	Hide {app}	Skjul {app}
+	Quit {app}	Afslut {app}
+	Services	Tjenester
+	Hide Others	Skjul andre
+	Lut	LUT
+	Cooling L B B	Kølende L B B
+	Cooling80	Kølende 80
+	Cooling82	Kølende 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Film-prime
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Varmende L B A
+	Warming81	Varmende 81
+	Warming85	Varmende 85
+	Good	God
+	Best	Bedst
+	Adjustment Properties	Justeringsegenskaber
+	Default Foreground and Background Colors	Standard forgrunds- og baggrundsfarver
+	Move Layer	Flyt lag
+	Rectangular Selection	Rektangulær markering
+	Reorder Layer	Omordn lag
+	Select Layer	Vælg lag
+	Set Colors	Angiv farver
+	Switch Foreground and Background Colors	Skift forgrunds- og baggrundsfarver
+	Target	Mål
+	Make Work Path…	Opret arbejdssti…
+	Create Vector Mask	Opret vektormaske
+	Make Selection…	Opret markering…
+	Fill Path…	Fyld sti…
+	Clipping Path…	Beskæringssti…
+	Free Transform Path	Frit transformer sti
+	Unite Shapes at Overlap	Foren former ved overlap
+	Subtract Shapes at Overlap	Fratræk former ved overlap
+	Copy Fill	Kopier fyld
+	Copy Complete Stroke	Kopier komplet penselstrøg
+	Paste Fill	Indsæt fyld
+	Paste Complete Stroke	Indsæt komplet penselstrøg
+	Dark Gray	Mørkegrå
+	Medium Gray	Mellemgrå
+	Select Custom Color…	Vælg brugerdefineret farve…
+	Color Picker (Custom Canvas Color)	Farvevælger (brugerdefineret lærredsfarve)
+	Duplicate Channel	Dupliker kanal
+	Delete Channel	Slet kanal
+	Rename Channel…	Omdøb kanal…
+	Merge Spot Channel	Flet pletkanal
+	Convert to Alpha Channel	Konverter til alfakanal
+	Exit Quick Mask	Afslut hurtigmaske
+	New Channel…	Ny kanal…
+	New Spot Channel…	Ny pletkanal…
+	Split Channels	Opdel kanaler
+	Merge Channels…	Flet kanaler…
+	Color Indicates Masked Areas	Farven angiver maskerede områder
+	Color Indicates Selected Areas	Farven angiver markerede områder
+	✓ Color Indicates Masked Areas	✓ Farven angiver maskerede områder
+	✓ Color Indicates Selected Areas	✓ Farven angiver markerede områder
+	Up	Op
+	To	Til
+	Shallow	Flad
+	Deep	Dyb
+	Blend Interior Effects as Group	Bland indvendige effekter som gruppe
+	Blend Clipped Layers as Group	Bland klippede lag som gruppe
+	Transparency Shapes Layer	Gennemsigtighed former lag
+	Layer Mask Hides Effects	Lagmaske skjuler effekter
+	Vector Mask Hides Effects	Vektormaske skjuler effekter
+	General Blending	Generel blanding
+	This Layer:	Dette lag:
+	Underlying Layer:	Underliggende lag:
+	Nothing to paste: the clipboard holds no image	Intet at indsætte: udklipsholderen indeholder intet billede
+	Preferences saved	Indstillinger gemt
+	Invalid panel layout; restored the default dock	Ugyldigt panellayout; gendannede standarddocken
+	Preferences were reset: {error}	Indstillingerne blev nulstillet: {error}
+	Recovered {name}	Gendannede {name}
+	Couldn't save preferences: {error}. Retrying…	Kunne ikke gemme indstillinger: {error}. Prøver igen…
+	Autosave failed: {error}	Automatisk gemning mislykkedes: {error}
+	Exported presets to {path}	Eksporterede forindstillinger til {path}
+	Ran script {name}	Kørte script {name}
+	Sent to the printer ({spooler})	Sendt til printeren ({spooler})
+	Printed to {path}	Udskrevet til {path}
+	Exported {path} ({size})	Eksporterede {path} ({size})
+	Exported {path}	Eksporterede {path}
+	Added swatch {name}	Tilføjede farveprøve {name}
+	Step {step} ({id}) failed: {error}	Trin {step} ({id}) mislykkedes: {error}
+	Could not rename the action: {error}	Kunne ikke omdøbe handlingen: {error}
+	Action playback failed: {error}	Afspilning af handling mislykkedes: {error}
+	Clone source set at {x}, {y}	Klonkilde indstillet ved {x}, {y}
+	Color management: {error}	Farvestyring: {error}
+	Opened {url}	Åbnede {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Ingen brugerdefineret form \\"{name}\\": vælg en i indstillingslinjen eller Vindue › Former
+	Saved a copy as {path}	Gemte en kopi som {path}
+	Exported contents to {path}	Eksporterede indhold til {path}
+	{label} is not available: {reason}	{label} er ikke tilgængelig: {reason}
+	Saved {path}; image assets: {n} in {dir}	Gemte {path}; billedresurser: {n} i {dir}
+	{message} (notes: {n}; {warning})	{message} (noter: {n}; {warning})
+	Preferences can't be saved	Indstillinger kan ikke gemmes
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice forsøger igen; indtil en gemning lykkes, tabes ændringer i indstillinger, når programmet lukkes.
+	GPU retry scheduled	GPU-forsøg planlagt
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Gem dit arbejde, og genstart PhotoSplice for at prøve GPU-acceleration igen. CPU-rendering forbliver aktiv i denne session.
+	GPU device was lost; using the CPU renderer.	GPU-enhed gik tabt; bruger CPU-renderer.
+	GPU error; using the CPU renderer.	GPU-fejl; bruger CPU-renderer.
+	Couldn't open {name}: {error}	Kunne ikke åbne {name}: {error}
+	Toggle the Brush Settings panel	Slå panelet Penselindstillinger til/fra
+	New Brush Preset	Ny penselforindstilling
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Ophæv kæde
+	Link	Kæde
+	layer mask	lagmaske
+	vector mask	vektormaske
+	Commit transform	Udfør transformation
+	Cancel transform	Annuller transformation
+	Scroll menu up	Rul menu op
+	Scroll menu down	Rul menu ned
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Dette tekstlag skal rasteriseres, før du fortsætter. Teksten kan ikke længere redigeres. Vil du rasterisere teksten?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Dette formlag skal rasteriseres, før du fortsætter. Det kan ikke længere redigeres som en form. Vil du rasterisere formen?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Dette intelligente objekt skal rasteriseres, før du fortsætter. Indholdet kan ikke længere redigeres. Vil du rasterisere det intelligente objekt?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Dette fyldlag skal rasteriseres, før du fortsætter. Fyldindholdet kan ikke længere redigeres. Vil du rasterisere laget?
+	This layer must be rasterized before proceeding.	Dette lag skal rasteriseres, før du fortsætter.
+	Color Picker (Background Color)	Farvevælger (baggrundsfarve)
+	Color Picker (Foreground Color)	Farvevælger (forgrundsfarve)
+	Adwaita (Light)	Adwaita (lys)
+	Adwaita (Dark)	Adwaita (mørk)
+	Breeze Light	Breeze lys
+	Breeze Dark	Breeze mørk
+	Solarized Dark	Solarized mørk
+	Open Recent is unavailable on the web	Åbn seneste er ikke tilgængelig på nettet
+	Graphics adapter: {adapter}	Grafikkort: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Driver: {driver}
+	GPU backend preference: {backend}	Foretræk GPU-backend: {backend}
+	Selected at launch: {backend}	Valgt ved start: {backend}
+	Image compositor: {processor}	Billedkompositor: {processor}
+	Fallback: {reason}	Tilbagefald: {reason}
+	This session: {reason}	Denne session: {reason}
+	Window renderer: {renderer}	Vinduesrenderer: {renderer}
+	Software adapter	Softwareadapter
+	Graphics adapter	Grafikkort
+	unknown	ukendt
+	unknown type	ukendt type
+	auto	automatisk
+	Platform: {os} {arch}	Platform: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	forrige aflæsning bevaret; den seneste genlæsning mislykkedes: {reason}
+	Monitor profile: {profile}	Skærmprofil: {profile}
+	Display profiles: {reason}	Skærmprofiler: {reason}
+	Monitor profile in use on {display}: {profile}	Skærmprofil i brug på {display}: {profile}
+	Monitor profile in use: {profile}	Skærmprofil i brug: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Lærredet vises som sRGB. Vælg en skærmprofil i Rediger › Farveindstillinger.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Lærredet på {display} vises som sRGB. Vælg en skærmprofil i Rediger › Farveindstillinger.
+	Display profile not used	Skærmprofil ikke i brug
+	Monitor profile on {display} (main window): {profile}	Skærmprofil på {display} (hovedvindue): {profile}
+	Monitor profile on {display}: {profile}	Skærmprofil på {display}: {profile}
+	manual	manuel
+	fallback	tilbagefald
+	Importing {what} from {file}…	Importerer {what} fra {file}…
+	brushes	pensler
+	gradients	overgange
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Importerede {n} pensel fra {file}|Importerede {n} pensler fra {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Importerede {n} overgang fra {file}|Importerede {n} overgange fra {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Importerede {n} mønster fra {file}|Importerede {n} mønstre fra {file}
+	Data Set: {name}  ({index}/{total})	Datasæt: {name}  ({index}/{total})
+	(none)	(ingen)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Anvend {option}: {state}
+	on	til
+	off	fra
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Denne justering ({key}) bevares som importeret og kan ikke redigeres endnu.
+	Join the ArtCraft Discord ({url})	Deltag i ArtCrafts Discord ({url})
+	{index} of {total}	{index} af {total}
+	{shortcut} assigned.	{shortcut} tildelt.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} er allerede i brug af {commands} og vil blive fjernet derfra, når du klikker på OK.
+	Object Finder	Objektsøger
+	No object found there — drag a rectangle around it	Ingen objekt fundet der — træk et rektangel omkring det
+	Remove after each stroke	Fjern efter hvert penselstrøg
+	Apply the removal ({key})	Anvend fjernelsen ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Penselstrøg der skal fjernes: {n} (Enter anvender, Esc annullerer)
+	Show home recent files	Vis seneste filer på startsiden
+	Clear Brush Controls	Ryd penselkontroller
+	Reset All Locked Settings	Nulstil alle låste indstillinger
+	Copy Texture to Other Tools	Kopier tekstur til andre værktøjer
+	Load Actions…	Indlæs handlinger…
+	Save Actions…	Gem handlinger…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Indlæste {n} handling fra {file}|Indlæste {n} handlinger fra {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} trin har ikke nogen PhotoSplice-ækvivalent endnu|{n} trin har ikke nogen PhotoSplice-ækvivalent endnu
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Gemte {n} handling til {file}|Gemte {n} handlinger til {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} trin uden Photoshop-ækvivalent udeladt|{n} trin uden Photoshop-ækvivalent udeladt
+	File Naming	Filnavngivning
+	Starting serial	Start-serienummer
+	Insert Stop…	Indsæt stop…
+	Save Set…	Gem sæt…
+	Message:	Meddelelse:
+	Allow Continue	Tillad fortsættelse
+	Show dialog during playback	Vis dialogboks under afspilning
+	Select an action first	Vælg en handling først
+	Action playback stopped	Handlingsafspilning stoppet
+	Step {step} is waiting for its dialog	Trin {step} venter på sin dialogboks
+@plural	{n} action|{n} actions	{n} handling|{n} handlinger
+	Background (Default)	Baggrund (standard)
+	Include All Subfolders	Inkluder alle undermapper
+	Auto Add/Delete	Tilføj/slet automatisk
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Markér ikke også Spejlvendt i udskriftsindstillinger…: de to vendinger ophæver hinanden.
+	Print Settings…	Udskriftsindstillinger…
+	Remember to turn off the printer's own colour management in Print Settings…	Husk at slå printerens egen farvestyring fra i udskriftsindstillinger…
+	Sent to {printer}	Sendt til {printer}
+	set in Print Settings…	angivet i udskriftsindstillinger…
+	ICO is limited to 256 × 256 pixels	ICO er begrænset til 256 × 256 pixel
+	Use the embedded profile ({profile})	Brug den indlejrede profil ({profile})
+	Convert to the working space ({profile})	Konverter til arbejdsrum ({profile})
+	Remember this choice for future images	Husk dette valg til fremtidige billeder
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Slå meddelelsen til igen med Spørg ved uoverensstemmelse i Rediger › Farveindstillinger.
+	Button Mode	Knaptilstand
+	Button Mode On	Knaptilstand til
+	Darken Interface	Gør grænsefladen mørkere
+	Lighten Interface	Gør grænsefladen lysere
+	Technique	Teknik
+	Chisel Hard	Hård mejsel
+	Chisel Soft	Blød mejsel
+	Open color-less EXR as ACEScg	Åbn farveløse EXR-filer som ACEScg
+	Adobe-rgb-compat	Adobe RGB (kompatibel)
+	Arc Lower	Bue nederst
+	Arc Upper	Bue øverst
+	Arrows	Pile
+	Ask On Mismatch	Spørg ved uoverensstemmelse
+	Ask On Missing	Spørg ved manglende
+	Ask On Paste	Spørg ved indsættelse
+	Based On	Baseret på
+	Basic Latin	Grundlæggende latin
+	Bend	Bøjning
+	Blend Text Gamma	Tekstblandingsgamma
+	Bloat	Udvid
+	Bpc	Sortpunktskompensering
+	Coated-cmyk	Bestrøget CMYK
+	Convert	Konverter
+	Currency	Valuta
+	Cyrillic	Kyrillisk
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Træk en beskæringsramme · træk indenfor for at flytte · kanter ændrer størrelse ({ratio} forhold, {centre} midte) · Mellemrum flytter under tegning · {commit} gennemfører · Esc annullerer
+	Drag: draw freehand · Release on the start point: close	Træk: tegn frihånd · Slip på startpunktet: luk
+	Forward Warp	Fremadrettet fordrejning
+	Freeze Lasso	Frys lasso
+	Freeze Mask	Frys maske
+	Gray-gamma-2.2	Grå gamma 2,2
+	Greek	Græsk
+	Horizontal Distortion	Vandret forvrængning
+	Intent	Gengivelsesform
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Knibning: Metrisk, Optisk eller en værdi i 1/1000 em (Alt+←/→ ved markøren)
+	Latin 1	Latin 1
+	Latin Extended-A	Latin udvidet-A
+	Latin Extended-B	Latin udvidet-B
+	Linear-srgb	Lineær sRGB
+	Mask Channel	Maskekanal
+	Mask None	Ingen maske
+	Math Symbols	Matematiske symboler
+	Monitor Profile	Skærmprofil
+	Numbers	Tal
+	Pick Color From Image	Hent farve fra billede
+	Policy Cmyk	CMYK-politik
+	Policy Gray	Grå-politik
+	Policy Rgb	RGB-politik
+	Prophoto-compat	ProPhoto RGB (kompatibel)
+	Pucker	Snør sammen
+	Push Left	Skub til venstre
+	R g b	R G B
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstruer alt
+	Save Path	Gem kurve
+	Sgray	sGray
+	Source Channel	Kildekanal
+	Source Invert	Inverter kilde
+	Source1 Channel	Kilde 1-kanal
+	Source1 Invert	Inverter kilde 1
+	Source2 Channel	Kilde 2-kanal
+	Source2 Invert	Inverter kilde 2
+	Temporary	Midlertidig
+	Thaw Mask	Tø maske op
+	Twirl Clockwise	Vrid med uret
+	Twirl Counterclockwise	Vrid mod uret
+	Vertical Distortion	Lodret forvrængning
+	Working Cmyk	Arbejds-CMYK
+	Working Gray	Arbejdsgrå
+	Working Rgb	Arbejds-RGB
+	blue	blå
+	gray	grå
+	green	grøn
+	none	ingen
+	orange	orange
+	red	rød
+	violet	lilla
+	yellow	gul
+	Export As: {name}	Eksporter som: {name}
+	Color Sampler Tool	Farveprøvetagningsværktøj
+	Proof Setup…	Prøveopsætning…
+	Toggle Layer Mask Overlay	Slå lagmaske-overlay til/fra
+	Increase Type Size	Forøg skriftstørrelse
+	Decrease Type Size	Formindsk skriftstørrelse
+	Increase Type Size by 10	Forøg skriftstørrelse med 10
+	Decrease Type Size by 10	Formindsk skriftstørrelse med 10
+	Target Composite Channel	Mål sammensat kanal
+	Target Channel 3	Målkanal 3
+	Target Channel 4	Målkanal 4
+	Target Channel 5	Målkanal 5
+	Target Channel 6	Målkanal 6
+	Target Channel 7	Målkanal 7
+	Target Channel 8	Målkanal 8
+	Target Channel 9	Målkanal 9
+	Fill with Foreground Color	Fyld med forgrundsfarve
+	Fill with Background Color	Fyld med baggrundsfarve
+	Fill with Foreground Color, Preserve Transparency	Fyld med forgrundsfarve, bevar gennemsigtighed
+	Fill with Background Color, Preserve Transparency	Fyld med baggrundsfarve, bevar gennemsigtighed
+	Decrease Brush Size	Formindsk penselstørrelse
+	Increase Brush Size	Forøg penselstørrelse
+	Decrease Brush Hardness	Formindsk penselhårdhed
+	Increase Brush Hardness	Forøg penselhårdhed
+	Space	Mellemrum
+	Hand Tool (hold)	Håndværktøj (hold nede)
+	Zoom In (hold, drag to scrub)	Zoom ind (hold nede, træk for hurtig zoom)
+	Zoom Out (hold)	Zoom ud (hold nede)
+	Erase with Brush or Pencil (hold)	Slet med pensel eller blyant (hold nede)
+	Author Title	Forfattertitel
+	Copyright Url	Copyright-URL
+	Title	Titel
+	Working-cmyk	Arbejds-CMYK
+	Simulate Paper	Simuler papir
+	Warming Filter (85)	Varmefilter (85)
+	Cw	Med uret
+	Ccw	Mod uret
+	Nearest	Nærmeste
+	R G B	R G B
+	W:	B:
+	A:	A:
+	Pattern Fill…	Mønsterfyld…
+	Any	Enhver
+	Cmyk	CMYK
+	Dont Enlarge	Forstør ikke
+	Change Find	Skift og find
+	Case Sensitive	Forskel på store og små bogstaver
+	Whole Word	Hele ord
+	Forward	Fremad
+	Checkerboard	Ternet mønster
+	The document does not have an embedded colour profile. Working space: {working}.	Dokumentet har ikke en indlejret farveprofil. Arbejdsrum: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokumentet har en indlejret farveprofil, der ikke matcher arbejdsrummet.\\nIndlejret: {embedded}\\nArbejdsrum: {working}
+cameraRaw	Balance	Balance
+cameraRaw	Clarity	Klarhed
+cameraRaw	Color Mixer	Farveblander
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Kurve
+cameraRaw	Dehaze	Fjern dis
+cameraRaw	Detail	Detalje
+cameraRaw	Effects	Effekter
+cameraRaw	Exposure	Eksponering
+cameraRaw	Feather	Fjer
+cameraRaw	Highlights	Højlys
+cameraRaw	Midpoint	Midtpunkt
+cameraRaw	Midtones	Mellemtoner
+cameraRaw	Radius	Radius
+cameraRaw	Roundness	Rundehed
+cameraRaw	Saturation	Mætning
+cameraRaw	Shadows	Skygger
+cameraRaw	Size	Størrelse
+cameraRaw	Texture	Tekstur
+colorRange	Invert	Inverter
+document	Orientation	Retning
+layerLabel	Magenta	Magenta
+layerLabel	Red	Rød
+layers	Fill	Fyld
+layers	Fill:	Fyld:
+shape	Appearance	Udseende
+	Edit Selected Guides	Rediger valgte hjælpelinjer
+	Clear Selected Guides	Ryd valgte hjælpelinjer
+	Delete this set	Slet dette sæt
+	New Set…	Nyt sæt…
+	PhotoSplice Defaults	PhotoSplice-standarder
+	Save a list of these shortcuts as a web page	Gem en liste over disse genveje som en webside
+	Save the changes to this set	Gem ændringerne i dette sæt
+	Save these shortcuts as a .kys file	Gem disse genveje som en .kys-fil
+	Save these shortcuts as a new set	Gem disse genveje som et nyt sæt
+	Set deleted.	Sæt slettet.
+	Set saved.	Sæt gemt.
+	Set:	Sæt:
+	Summarize…	Opsummer…
+	There are too many sets: delete one first.	Der er for mange sæt: slet et først.
+	set name	sætnavn
+	{set} (modified)	{set} (ændret)
+	Accept and Go to Conflict	Accepter og gå til konflikt
+	Changes undone.	Ændringer fortrudt.
+	Choose a new shortcut for this command, or leave it without one.	Vælg en ny genvej til denne kommando, eller lad den være uden.
+	Put this command's shortcuts back as they were	Sæt denne kommandos genveje tilbage som de var
+	Take the shortcut from the other command and select it	Tag genvejen fra den anden kommando og vælg den
+	Undo Changes	Fortryd ændringer
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} er reserveret af systemet og kan ikke tildeles.
+	Low-Latency Drawing (vsync off, applies at next launch)	Tegning med lav latens (vsync slået fra, træder i kraft ved næste start)
+	Free Transform is still being applied; try again when it has finished.	Frit transformering anvendes stadig; prøv igen, når den er færdig.
+	The transform couldn't be applied.	Transformeringen kunne ikke anvendes.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Dens lag kræver {needed} GPU-hukommelse; budgettet efterlader dem {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Indstil GPU-hukommelse i Indstillinger › Ydelse til hvad dit grafikkort kan rumme, højst 3/8 af dets hukommelse. Automatisk følger Hukommelsesforbrug, inden for en fjerdedel af denne computers hukommelse og 3/8 af kortets, og tæller ikke dokumentet med mod et kort, hvis hukommelse er kendt. Statuslinjen viser GPU-hukommelse fuld, mens de ikke kan være der.
+	GPU Memory Full	GPU-hukommelse fuld
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Lagene kræver {needed} GPU-hukommelse og kan rumme {budget}, så redigeringer, der genindtegner hele dokumentet, gør det på CPU'en. Klik for at indstille GPU-hukommelse.
+	GPU memory budget: {budget}	GPU-hukommelsesbudget: {budget}
+	This document's layers: {needed} of {budget} for layers	Dette dokuments lag: {needed} af {budget} til lag
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Dette dokuments lag kræver {needed}, men kan rumme {budget}: genindtegninger af hele dokumentet bruger CPU'en
+	GPU Memory (MB, 0 = Automatic)	GPU-hukommelse (MB, 0 = Automatisk)
+	2-Up	2 op
+	4-Up	4 op
+	Add another	Tilføj en til
+	Alt-drag a point to split it.	Alt-træk et punkt for at opdele det.
+	Art Box	Billedramme
+	Auto Correction	Automatisk korrektion
+	Auto Scale Image	Skaler billede automatisk
+	Bicubic Downsampling To	Bikubisk nedsampling til
+	Bit Depth:	Bitdybde:
+	Black Color	Sort farve
+	Bleed Box	Blødningsramme
+	Blue Primary	Blå primærfarve
+	Bounding Box	Afgrænsningsramme
+	Calibration	Kalibrering
+	Changes Allowed:	Tilladte ændringer:
+	Chromatic Aberration	Kromatisk aberration
+	Click a point to delete it	Klik på et punkt for at slette det
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klik på et punkt: hjørne · Træk fra et punkt: glat · Træk i et håndtag: flyt det alene
+	Click a segment to add a point · Drag to move it	Klik på et segment for at tilføje et punkt · Træk for at flytte det
+	Click to add a point, drag it off the graph or right-click to remove it	Klik for at tilføje et punkt, træk det væk fra grafen eller højreklik for at fjerne det
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klik: hjørne · Træk: glat ({alt}: spids) · Klik på første punkt: luk · {key} afslut
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klik: glat punkt · {alt}-klik: hjørne · Træk et punkt for at flytte det · Klik på første punkt: luk · {key} afslut
+	Color Handling:	Farvehåndtering:
+	Colors:	Farver:
+	Compatibility:	Kompatibilitet:
+	Compression:	Komprimering:
+	Computing…	Beregner…
+	Copies:	Kopier:
+	Create PDF Layers from Top-Level Layers	Opret PDF-lag fra øverste lag
+	Crop Box	Beskæringsramme
+	Crop To:	Beskær til:
+	Dither:	Ditering:
+	Do Not Downsample	Nedskaler ikke
+	Document Open Password:	Adgangskode til åbning af dokument:
+	Downsampling:	Nedsampling:
+	Drag in the image with the Sampling Area tool to set the area.	Træk i billedet med prøvetagningsområdeværktøjet for at indstille området.
+	Drag to draw a path · {key} finish	Træk for at tegne en kurve · {key} afslut
+	Each page opens as one pixel layer, as in Photoshop.	Hver side åbnes som ét pixel-lag, som i Photoshop.
+	Editable Layers	Redigerbare lag
+	Enable copying of text, images and other content	Tillad kopiering af tekst, billeder og andet indhold
+	Enable plaintext metadata	Tillad almindelig tekst-metadata
+	Enable text access of screen reader devices for the visually impaired	Tillad tekstadgang for skærmlæsere for synshandicappede
+	Enter a Document Open Password, or untick Require a password to open the document.	Indtast en adgangskode til åbning af dokument, eller fjern markeringen i Kræv adgangskode for at åbne dokumentet.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Indtast en tilladelsesadgangskode, eller fjern markeringen i Brug adgangskode til at begrænse udskrivning, redigering og andre opgaver.
+	Export As: {n} layers	Eksportér som: {n} lag
+	Exported {n} files	Eksporterede {n} filer
+	Fix Blue/Yellow Fringe	Ret blå/gul kromatisk aberration
+	Fix Green/Magenta Fringe	Ret grøn/magenta kromatisk aberration
+	Fix Red/Cyan Fringe	Ret rød/cyan kromatisk aberration
+	Geometric Distortion	Geometrisk forvrængning
+	Geometry	Geometri
+	Green Primary	Grøn primærfarve
+	H:	H:
+	Horizontal Perspective	Vandret perspektiv
+	Image Quality:	Billedkvalitet:
+	Images	Billeder
+	Import PDF	Importér PDF
+	Import Styles… (.asl)	Importér typografier… (.asl)
+	Indicates	Angiver
+	Lens Model	Objektivmodel
+	Lens profiles aren't available	Objektivprofiler er ikke tilgængelige
+	Matte:	Matte:
+	Media Box	Medieboks
+	Metadata:	Metadata:
+	No lens profile selected	Ingen objektivprofil valgt
+	No styles (Window › Styles)	Ingen typografier (Vindue › Typografier)
+	Notices	Bemærkninger
+	Open As:	Åbn som:
+	Optics	Optik
+	Output To	Gem som / Output til
+	PDF/X files can't have passwords.	PDF/X-filer kan ikke have adgangskoder.
+	Page Options	Sideindstillinger
+	Pages	Sider
+	Paper:	Papir:
+	Password	Adgangskode
+	Percent:	Procent:
+	Permissions Password:	Tilladelsesadgangskode:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop og PhotoSplice genåbner PDF-filen med dens lag. Andre programmer viser dens side.
+	Position:	Position:
+	Preserve Photoshop Editing Capabilities	Bevar Photoshop-redigeringsfunktioner
+	Print Size:	Udskriftsstørrelse:
+	Printer Profile:	Printerprofil:
+	Printer:	Printer:
+	Printing Allowed:	Udskrivning tilladt:
+	Quality:	Kvalitet:
+	Red Primary	Rød primærfarve
+	Remove Distortion	Fjern forvrængning
+	Rendering Intent:	Gengivelsesmetode:
+	Require a password to open the document	Kræv adgangskode for at åbne dokumentet
+	Reset all settings	Nulstil alle indstillinger
+	Rust Crates	Rust-biblioteker
+	Sampling Area Tool	Prøvetagningsværktøj
+	Search Criteria	Søgekriterier
+	Security	Sikkerhed
+	Show Sampling Area	Vis prøvetagningsområde
+	Standard:	Standard:
+	Straighten Tool	Opretningsværktøj
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Tekst åbnes som typelag, vektorgrafik som formlag, billeder som pixel-lag.
+	The Document Open Password and the Permissions Password can't be the same.	Dokumentets åbningsadgangskode og tilladelsesadgangskoden må ikke være ens.
+	Third-Party Notices…	Tredjepartsmeddelelser…
+	This PDF has no images.	Denne PDF indeholder ingen billeder.
+	This PDF is password-protected. Enter its password to see its pages.	Denne PDF er adgangskodebeskyttet. Indtast dens adgangskode for at se dens sider.
+	Trim Box	Beskæringsboks
+	Units:	Enheder:
+	Use a password to restrict printing, editing and other tasks	Brug adgangskode til at begrænse udskrivning, redigering og andre opgaver
+	Vertical Perspective	Lodret perspektiv
+	Vignette	Vignettering
+	Web Snap:	Internettet-snap:
+	White Color	Hvid farve
+	fits what's on the page	tilpasser til sidens indhold
+	for images above	for billeder ovenfor
+	per page	pr. side
+	{n} colors	{n} farver
+	{n} of {count} images selected	{n} af {count} billeder valgt
+	{n} of {count} pages selected	{n} af {count} sider valgt
+	{n} quality	{n} kvalitet
+	{n}% dither	{n}% dithering
+	{palette} palette	{palette}-palet

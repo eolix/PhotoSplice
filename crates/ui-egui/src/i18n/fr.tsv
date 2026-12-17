@@ -3200,3 +3200,1203 @@ curves	Smooth	Lisser
 	Monochromatic	Monochromatique
 	Faster	Plus rapide
 	More Accurate	Plus précis
+cameraRaw	Red	Rouge
+cameraRaw	Orange	Orange
+cameraRaw	Yellow	Jaune
+cameraRaw	Green	Vert
+cameraRaw	Aqua	Aqua
+cameraRaw	Blue	Bleu
+cameraRaw	Purple	Pourpre
+cameraRaw	Magenta	Magenta
+cameraRaw	Temperature	Température
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Exporté {n} échantillon vers {file}|Exporté {n} échantillons vers {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Importé {n} pinceau depuis {group}|Importé {n} pinceaux depuis {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Importé {n} échantillon depuis {file}|Importé {n} échantillons depuis {file}
+@plural	Played {n} step|Played {n} steps	Exécuté {n} étape|Exécuté {n} étapes
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Mis à jour {n} objet dynamique lié modifié sur le disque|Mis à jour {n} objets dynamiques liés modifiés sur le disque
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Enregistré pour le Web : {n} fichier|Enregistré pour le Web : {n} fichiers
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} calque enregistré par cette composition a été supprimé. Mettez à jour la composition ou effacez l'avertissement.|{n} calques enregistrés par cette composition ont été supprimés. Mettez à jour la composition ou effacez l'avertissement.
+@plural	{n} plane|{n} planes	{n} plan|{n} plans
+@plural	{n} preset|{n} presets	{n} préréglage|{n} préréglages
+@plural	{n} sample point removed|{n} sample points removed	{n} point d'échantillonnage supprimé|{n} points d'échantillonnage supprimés
+@plural	{n} slice|{n} slices	{n} tranche|{n} tranches
+@plural	{n} step|{n} steps	{n} étape|{n} étapes
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} autre avertissement de préréglage de pinceau)|{warning} (+{n} autres avertissements de préréglage de pinceau)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} avec {n} avertissement|{what} avec {n} avertissements
+cameraRaw	Luminance	Luminance
+cameraRaw	Color	Couleur
+cameraRaw	Vibrance	Vivacité
+cameraRaw	Color Grading	Étalonnage des couleurs
+cameraRaw	Global	Global
+cameraRaw	Hue	Teinte
+cameraRaw	Luminance Detail	Détail de luminance
+cameraRaw	Color Detail	Détail des couleurs
+cameraRaw	Roughness	Rugosité
+cameraRaw	Whites	Blancs
+layerLabel	No Color	Aucune couleur
+	Preferences…	Préférences…
+	Actual Pixels	Pixels réels
+	Clipping Mask	Masque d'écrêtage
+	Tool Options	Options d'outil
+	Color Picker	Sélecteur de couleur
+	Color Swatches	Nuancier
+	Linear Dodge	Densité linéaire +
+	Preview Image	Aperçu de l'image
+	Save As	Enregistrer sous
+	Remove All	Tout supprimer
+	Unlock	Déverrouiller
+	Enable	Activer
+	Disable	Désactiver
+	On	Activé
+	Clear Selection	Désélectionner
+	Invert Selection	Inverser la sélection
+	Select Inverse	Inverser la sélection
+	Contract	Contracter
+	Sample Size	Taille de l'échantillon
+	Strength	Force
+	Gamma	Gamma
+	Input	Entrée
+	Input Levels	Niveaux d'entrée
+	Output Levels	Niveaux de sortie
+	Layer Styles	Styles de calque
+	Blending Mode	Mode de fusion
+	Fill Color	Couleur de remplissage
+	Stroke Color	Couleur de contour
+	Stroke Width	Épaisseur de contour
+	Shadow	Ombre
+	Adjustment Layers	Calques de réglage
+	Text Layer	Calque de texte
+	Documents	Documents
+	File Name	Nom du fichier
+	File Format	Format de fichier
+	Compression	Compression
+	Artboards	Plans de travail
+	Snap to Grid	Ancrer sur la grille
+	Full Screen	Plein écran
+	Fullscreen	Plein écran
+	Workspaces	Espaces de travail
+	Show All	Tout afficher
+	Hidden	Masqué
+	Duplicate Layer	Dupliquer le calque
+	Ungroup	Dissocier
+	Lock Transparent Pixels	Verrouiller les pixels transparents
+	Lock Image Pixels	Verrouiller les pixels de l'image
+	Lock Position	Verrouiller la position
+	Lock All	Tout verrouiller
+	Show Rulers	Afficher les règles
+	Guide Layout…	Mise en page des guides…
+	Page Setup…	Format de page…
+	Reset Preferences	Réinitialiser les préférences
+	Documentation	Documentation
+	Check for Updates	Rechercher des mises à jour
+	Loading…	Chargement…
+	Processing…	Traitement…
+	Saving…	Enregistrement…
+	Exporting…	Exportation…
+	Please wait…	Veuillez patienter…
+	No selection	Aucune sélection
+	No layers	Aucun calque
+	No recent files	Aucun fichier récent
+	Unsupported file format	Format de fichier non pris en charge
+	Failed to open file	Échec de l'ouverture du fichier
+	Failed to save file	Échec de l'enregistrement du fichier
+	Operation canceled	Opération annulée
+	Changes have not been saved.	Les modifications n'ont pas été enregistrées.
+	Are you sure?	Êtes-vous sûr ?
+	Discard Changes	Ignorer les modifications
+	Recent Files	Fichiers récents
+	Open File	Ouvrir le fichier
+	Save File	Enregistrer le fichier
+	Save Changes	Enregistrer les modifications
+	Rendering…	Rendu…
+	Importing…	Importation…
+	Ready	Prêt
+	Failed	Échec
+	Warning	Avertissement
+	Information	Informations
+	Retry	Réessayer
+	Continue	Continuer
+	Skip	Ignorer
+	Resume	Reprendre
+	Reset All	Tout réinitialiser
+	Defaults	Par défaut
+	Apply to All	Appliquer à tout
+	Confirm	Confirmer
+	Finish	Terminer
+	Back	Retour
+	Next	Suivant
+	Previous	Précédent
+	More	Plus
+	Less	Moins
+	Manual	Manuel
+	Disabled	Désactivé
+	Locked	Verrouillé
+	Unlocked	Déverrouillé
+	Delete…	Supprimer…
+	Create…	Créer…
+	Edit…	Modifier…
+	Change…	Changer…
+	Transformation	Transformation
+	Scaling	Mise à l'échelle
+	Canvas Size	Taille de la zone de travail
+	Percentage	Pourcentage
+	Degrees	Degrés
+	Middle	Centre
+	Diameter	Diamètre
+	Intensity	Intensité
+	Sensitivity	Sensibilité
+	Softness	Douceur
+	Feather Radius	Rayon de contour progressif
+	Library	Bibliothèque
+	Layer Properties	Propriétés du calque
+	Groups	Groupes
+	Masks	Masques
+	Add Mask	Ajouter un masque
+	Delete Mask	Supprimer le masque
+	Invert Mask	Inverser le masque
+	Enable Mask	Activer le masque
+	Disable Mask	Désactiver le masque
+	Apply Mask	Appliquer le masque
+	Import Settings	Importer les paramètres
+	Export Settings	Exporter les paramètres
+	Shortcut	Raccourci
+	Shortcuts	Raccourcis
+	Keyboard	Clavier
+	Mouse	Souris
+	Tablet	Tablette
+	Display	Affichage
+	Panel	Panneau
+	Hide Grid	Masquer la grille
+	Fit to Window	Adapter à la fenêtre
+	Live Preview	Aperçu en direct
+	Before	Avant
+	After	Après
+	Compare	Comparer
+	File Size	Taille du fichier
+	Filename	Nom du fichier
+	Open Folder	Ouvrir le dossier
+	Choose Folder	Choisir le dossier
+	Browse	Parcourir
+	Find	Rechercher
+	Replace	Remplacer
+	Date	Date
+	Learn More	En savoir plus
+	Report a Bug	Signaler un bug
+	Updates	Mises à jour
+	Update	Mettre à jour
+	Restart Required	Redémarrage requis
+	Restart	Redémarrer
+	Quit	Quitter
+	Quit PhotoSplice	Quitter PhotoSplice
+	Close Window	Fermer la fenêtre
+	New Window	Nouvelle fenêtre
+	Open Image	Ouvrir l'image
+	Save Image	Enregistrer l'image
+	Export Image	Exporter l'image
+	Import Image	Importer l'image
+	Export As	Exporter sous
+	Export to	Exporter vers
+	Export Options	Options d'exportation
+	Import Options	Options d'importation
+	No Selection	Aucune sélection
+	No Document	Aucun document
+	No Image	Aucune image
+	No Layers	Aucun calque
+	No Results	Aucun résultat
+	No Results Found	Aucun résultat trouvé
+	Nothing to Undo	Rien à annuler
+	Nothing to Redo	Rien à rétablir
+	Changes Saved	Modifications enregistrées
+	Unsaved Changes	Modifications non enregistrées
+	Save before closing?	Enregistrer avant de fermer ?
+	Are you sure you want to quit?	Voulez-vous vraiment quitter ?
+	The file could not be opened.	Impossible d'ouvrir le fichier.
+	The file could not be saved.	Impossible d'enregistrer le fichier.
+	Unsupported format	Format non pris en charge
+	Out of memory	Mémoire insuffisante
+	Permission denied	Accès refusé
+	File not found	Fichier introuvable
+	Operation failed	Échec de l'opération
+	Operation completed	Opération terminée
+	Operation cancelled	Opération annulée
+	Sharpen Amount	Quantité de netteté
+	Sharpen Radius	Rayon de netteté
+	Sharpen Detail	Détail de netteté
+	Sharpen Masking	Masquage de netteté
+	Noise Luminance	Réduction du bruit de luminance
+	Noise Luminance Detail	Détail du bruit de luminance
+	Noise Color	Réduction du bruit de couleur
+	Noise Color Detail	Détail du bruit de couleur
+	Grain Amount	Quantité de grain
+	Grain Size	Taille du grain
+	Grain Roughness	Rugosité du grain
+	Vignette Roundness	Arrondi de la vignette
+	Vignette Feather	Contour progressif de la vignette
+	Vignette Highlights	Hautes lumières de la vignette
+	Vignette Style	Style de vignette
+	Planes	Plans
+	Plane	Plan
+	Shadow Amount	Quantité d'ombres
+	Shadow Tone	Ton des ombres
+	Shadow Radius	Rayon des ombres
+	Highlight Amount	Quantité de hautes lumières
+	Highlight Tone	Ton des hautes lumières
+	Highlight Radius	Rayon des hautes lumières
+	Midtone	Tons moyens
+	Black Clip	Seuil des noirs
+	White Clip	Seuil des blancs
+	Fuzziness	Tolérance
+	Source Layer	Calque source
+	Neutralize	Neutraliser
+	Use Selection In Source	Utiliser la sélection dans la source
+	Use Selection In Target	Utiliser la sélection dans la cible
+	Flame Type	Type de flamme
+	Randomize Length	Longueur aléatoire
+	Interval	Intervalle
+	Adjust Interval For Loops	Ajuster l'intervalle pour les boucles
+	Use Custom Color	Utiliser une couleur personnalisée
+	Flame Lines	Lignes de flamme
+	Flame Bottom Alignment	Alignement de la base de la flamme
+	Flame Style	Style de flamme
+	Flame Shape	Forme de flamme
+	Randomize Shapes	Formes aléatoires
+	Frame	Cadre
+	Arrangement	Disposition
+	Thickness	Épaisseur
+	Vine Color	Couleur de la vigne
+	Flower Color	Couleur des fleurs
+	Leaf Color	Couleur des feuilles
+	Base Tree Type	Type d'arbre de base
+	Light Direction	Direction de la lumière
+	Leaves Amount	Quantité de feuilles
+	Leaves Size	Taille des feuilles
+	Branches Height	Hauteur des branches
+	Branches Thickness	Épaisseur des branches
+	Default Leaves	Feuilles par défaut
+	Leaves Color	Couleur des feuilles
+	Custom Branch Color	Couleur de branche personnalisée
+	Branches Color	Couleur des branches
+	Flat Shading	Ombrage plat
+	Date and Time	Date et heure
+	Scale Units	Unités d'échelle
+	Scale Factor	Facteur d'échelle
+	Area	Zone
+	Perimeter	Périmètre
+	Circularity	Circularité
+	Gray Value (Minimum)	Valeur de gris (minimum)
+	Gray Value (Maximum)	Valeur de gris (maximum)
+	Gray Value (Mean)	Valeur de gris (moyenne)
+	Gray Value (Median)	Valeur de gris (médiane)
+	Integrated Density	Densité intégrée
+	Length	Longueur
+	In Black	Noir en entrée
+	In White	Blanc en entrée
+	Out Black	Noir en sortie
+	Out White	Blanc en sortie
+	Tint Color	Couleur de teinte
+	Stops	Repères
+	Center X	Centre X
+	Center Y	Centre Y
+	Cell Size	Taille de cellule
+	Generators	Générateurs
+	Wavelength Min	Longueur d'onde min.
+	Wavelength Max	Longueur d'onde max.
+	Amplitude Min	Amplitude min.
+	Amplitude Max	Amplitude max.
+	Undefined Areas	Zones indéfinies
+	Preserve	Conserver
+	Max Radius	Rayon maximum
+	Depth Mode	Mode de profondeur
+	Solid Front Faces	Faces avant pleines
+	Mask Incomplete Blocks	Masquer les blocs incomplets
+	Stylization	Stylisation
+	Cleanliness	Propreté
+	Bristle Detail	Détail des poils
+	Lighting	Éclairage
+	Shine	Brillance
+	Max Offset	Décalage maximal
+	Map Document	Document de carte
+	Map Path	Chemin de la carte
+	Map Layer	Calque de carte
+	Ridges	Crêtes
+	Light Type	Type de lumière
+	Light X	Lumière X
+	Light Y	Lumière Y
+	Light Z	Lumière Z
+	Target X	Cible X
+	Target Y	Cible Y
+	Hotspot	Point chaud
+	Elevation	Élévation
+	Ambient	Ambiante
+	Warmth	Chaleur
+	Gloss	Lustre
+	Metallic	Métallique
+	Ambience	Ambiance
+	White Is High	Le blanc est haut
+	Reduce Color Noise	Réduire le bruit de couleur
+	Sharpen Details	Accentuer les détails
+	Remove Jpeg Artifact	Supprimer les artefacts JPEG
+	Focal Distance	Distance focale
+	Focus	Mise au point
+	Transition	Transition
+	Radius X	Rayon X
+	Radius Y	Rayon Y
+	Pins	Repères
+	Speed	Vitesse
+	Taper	Effilement
+	Start X	Début X
+	Start Y	Début Y
+	End X	Fin X
+	End Y	Fin Y
+	Kernel	Noyau
+	Input Mode	Mode d'entrée
+	Row Order	Ordre des lignes
+	Eliminate	Éliminer
+	Create By	Créer par
+	List	Liste
+	Pencil Width	Largeur du crayon
+	Stroke Pressure	Pression du tracé
+	Paper Brightness	Luminosité du papier
+	Number Of Levels	Nombre de niveaux
+	Edge Simplicity	Simplicité des bords
+	Edge Fidelity	Fidélité des bords
+	Brush Detail	Détail du pinceau
+	Highlight Area	Zone de hautes lumières
+	Glow Size	Taille de la lueur
+	Glow Brightness	Luminosité de la lueur
+	Brush Type	Type de pinceau
+	Stroke Size	Taille du tracé
+	Stroke Detail	Détail du tracé
+	Highlight Strength	Intensité des hautes lumières
+	Smoothness	Finition lisse
+	Edge Thickness	Épaisseur des bords
+	Edge Intensity	Intensité des bords
+	Posterization	Postérisation
+	Stroke Length	Longueur du tracé
+	Relief	Relief
+	Definition	Définition
+	Texture Coverage	Couverture de texture
+	Shadow Intensity	Intensité des ombres
+	Edge Width	Largeur des bords
+	Edge Brightness	Luminosité des bords
+	Direction Balance	Équilibre de direction
+	Black Intensity	Intensité du noir
+	White Intensity	Intensité du blanc
+	Dark Intensity	Intensité des tons sombres
+	Custom Pixel Aspect Ratio	Format d'pixel personnalisé
+	32-bit Preview Options	Options d'aperçu 32 bits
+	New Guide	Nouvelle repère
+	Join the ArtCraft Discord	Rejoindre le Discord ArtCraft
+	Report an Issue	Signaler un problème
+	Load Files into Stack	Charger les fichiers dans une pile
+	Statistics	Statistiques
+	Duplicate Layers	Dupliquer les calques
+	Edit Toolbar	Modifier la barre d'outils
+	Import Brushes	Importer des pinceaux
+	Load 3D LUT	Charger une LUT 3D
+	New document	Nouveau document
+	Press keys	Appuyer sur les touches
+	Rename Group	Renommer le groupe
+	Rename Tool Preset	Renommer le paramètre prédéfini d'outil
+	Search commands, tools and panels	Rechercher des commandes, outils et panneaux
+	Slice Options	Options de tranche
+	Rename Brush	Renommer le pinceau
+	Opening	Ouverture
+	Reading	Lecture
+	Working	Traitement
+	Accented Edges	Bords accentués
+	Angled Strokes	Tracés inclinés
+	Anisotropic	Anisotrope
+	Around Center	Autour du centre
+	Artistic	Artistique
+	Bamboo	Bambou
+	Bas Relief	Bassorilief
+	Berries	Baies
+	Blast	Explosion
+	Bleach Bypass	Bleach Bypass
+	Blocks	Blocs
+	Brick	Brique
+	Brush Strokes	Tracés au pinceau
+	Burlap	Toile de jute
+	Candle Light	Lumière de bougie
+	Circle	Cercle
+	Clumped	Grouppé
+	Coarse Dots	Gros points
+	Colored Pencil	Crayon de couleur
+	Contrasty	Contrasté
+	Cool	Froid
+	Craquelure	Craquelure
+	Cross	Croix
+	Cross Process	Traitement croisé
+	Crosshatch	Tratteggio
+	Cutout	Rognage
+	Daisies	Marguerites
+	Dark Rough	Rugueux foncé
+	Dark Strokes	Tracés sombres
+	Darken Only	Assombrir seulement
+	Day For Night	Nuit américaine
+	Deep Blue	Bleu profond
+	Deep Emerald	Émeraude profonde
+	Deep Red	Rouge profond
+	Deep Yellow	Jaune profond
+	Dot	Point
+	Double Line	Ligne double
+	Draft	Brouillon
+	Dry Brush	Pinceau sec
+	Duplication	Duplication
+	Edge Extension	Extension des bords
+	Edge Only	Bords uniquement
+	Enlarged	Agrandit
+	Even Fields	Champs pairs
+	Faded Film	Film vieilli
+	Film Grain	Grain de film
+	Fine	Fin
+	Fine Dots	Petits points
+	Flat	Plat
+	Fresco	Fresque
+	From Left	De gauche
+	From Right	De droite
+	Frosted	Givré
+	Generic	Générique
+	Glass	Verre
+	Glowing Edges	Bords lumineux
+	Grainy Dots	Points granululeux
+	Hearts	Cœurs
+	Heptagon	Heptagone
+	Hexagon	Hexagone
+	Horizontal Only	Horizontal uniquement
+	Infinite	Infini
+	Ink Outlines	Contours à l'encre
+	Ivy	Lierre
+	Left Diagonal	Diagonale gauche
+	Level Based	Basé sur les niveaux
+	Light Rough	Rugueux clair
+	Lighten Only	Éclaircir seulement
+	Long Lines	Lignes longues
+	Long Strokes	Tracés longs
+	Lower	Inférieur
+	Medium Dots	Points moyens
+	Medium Lines	Lignes moyennes
+	Medium Strokes	Tracés moyens
+	Mono Contrast	Contraste mono
+	Mosaic Tiles	Carreaux de mosaïque
+	Multiple Flames Along Path	Plusieurs flammes le long du tracé
+	Multiple Flames One Direction	Plusieurs flammes dans une direction
+	Multiple Flames Path Directions	Plusieurs flammes selon la direction du tracé
+	Multiple Flames Various Length	Plusieurs flammes de longueur variable
+	Octagon	Octogone
+	Odd Fields	Champs impairs
+	One Flame Along Path	Une flamme le long du tracé
+	Out From Center	Du centre vers l'extérieur
+	Oval	Ovale
+	Overlay Edge	Superposer les bords
+	Palette Knife	Couteau à palette
+	Parallel	Parallèle
+	Patchwork	Patchwork
+	Pentagon	Pentagone
+	Point	Point
+	Pointed	Pointu
+	Pond Ripples	Rides d'eau
+	Pyramids	Pyramides
+	Right Diagonal	Diagonale droite
+	Rope	Corde
+	Roses	Roses
+	Sandstone	Grès
+	Scallops	Coquilles Saint-Jacques
+	Sepia	Sépia
+	Short Lines	Lignes courtes
+	Short Strokes	Tracés courts
+	Simple	Simple
+	Light Intensity	Intensité lumineuse
+	Spray Radius	Rayon de pulvérisation
+	Stroke Direction	Direction du tracé
+	Graininess	Granulosité
+	Glow Amount	Intensité du halo
+	Clear Amount	Zone claire
+	Distortion	Distorsion
+	Ripple Size	Taille des ondulations
+	Ripple Magnitude	Amplitude des ondulations
+	Charcoal Area	Zone de fusain
+	Chalk Area	Zone de craie
+	Charcoal Thickness	Épaisseur du fusain
+	Light Dark Balance	Équilibre clairs/foncés
+	Foreground Level	Niveau du premier plan
+	Background Level	Niveau d'arrière-plan
+	Pattern Type	Type de motif
+	Image Balance	Équilibre de l'image
+	Darkness	Obscurité
+	Fiber Length	Longueur des fibres
+	Crack Spacing	Espacement des fissures
+	Crack Depth	Profondeur des fissures
+	Crack Brightness	Luminosité des fissures
+	Grain Type	Type de grain
+	Tile Size	Taille des carreaux
+	Grout Width	Largeur des joints
+	Lighten Grout	Éclaircir les joints
+	Square Size	Taille des carrés
+	Border Thickness	Épaisseur de bordure
+	Correct Distortion	Corriger la distorsion
+	Correct Vignette	Corriger le vignettage
+	Correct C A	Corriger l'aberration chromatique
+	Auto Scale	Mise à l'échelle automatique
+	Red Cyan	Rouge/cyan
+	Blue Yellow	Bleu/jaune
+	Vignette Amount	Intensité du vignettage
+	Vignette Midpoint	Point médian du vignettage
+	Constraints	Contraintes
+	Curve Highlights	Hautes lumières de la courbe
+	Curve Lights	Tons clairs de la courbe
+	Curve Darks	Tons sombres de la courbe
+	Curve Shadows	Ombres de la courbe
+	Curve Splits	Divisions de la courbe
+	Point Curve	Courbe des points
+	Point Curve Red	Courbe des points (rouge)
+	Point Curve Green	Courbe des points (verte)
+	Point Curve Blue	Courbe des points (bleue)
+	Hsl Hue	Teinte HSL
+	Hsl Sat	Saturation HSL
+	Hsl Lum	Luminance HSL
+	Grade Shadows	Nuance des ombres
+	Grade Midtones	Nuance des tons moyens
+	Grade Highlights	Nuance des hautes lumières
+	Grade Global	Nuance globale
+	Grade Blending	Fusion de la nuance
+	Grade Balance	Équilibre de la nuance
+	Sine	Sinusoïde
+	Sketch	Esquisse
+	Snowflakes	Flocons de neige
+	Sparkle	Scintillement
+	Spatter	Éclaboussure
+	Speckle	Mouché
+	Spin	Rotation
+	Sprinkles	Paillettes
+	Squareness	Carré
+	Stagger	Décalage
+	Stained Glass	Vitrail
+	Star	Étoile
+	Stars	Étoiles
+	Stippled	Pointillé
+	Stretch	Étirer
+	Teal Orange	Teal et Orange
+	Tiny Lens	Mini-objectif
+	To Center	Vers le centre
+	Unaltered	Inaltéré
+	Underpainting	Gros-œuvre
+	Underwater	Sous-marin
+	Upper	Supérieur
+	Vertical Only	Vertical uniquement
+	Vine With Flowers	Rampicant avec fleurs
+	Vine With Leaves	Rampicant avec feuilles
+	Violent	Violent
+	Warm	Chaud
+	Watercolor	Aquarelle
+	Waves	Vagues
+	Wide Blurry	Grand flou
+	Wide Sharp	Grand net
+	Wrap	Boucler
+	Zigzag	Zigzag
+	Wetness	Humidité
+	AI Integrations	Intégrations IA
+	Add Noise	Ajouter du bruit
+	Apply Data Set	Appliquer le jeu de données
+	Apply Image	Appliquer une image
+	Arbitrary	Personnalisé
+	Artboard from Group	Plan de travail à partir du groupe
+	Artboard from Layers	Plan de travail à partir des calques
+	Artboards to Files	Plans de travail vers des fichiers
+	Artboards to PDF	Plans de travail en PDF
+	Assign Profile	Assigner un profil
+	At	À
+	Auto-Align Layers	Aligner automatiquement les calques
+	Auto-Blend Layers	Fusionner automatiquement les calques
+	Batch	Traitement par lot
+	Border	Bordure
+	Box Blur	Flou boîte
+	Calculations	Calculs
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Filtre Camera Raw
+	Channel1	Canal 1
+	Channel2	Canal 2
+	Channel3	Canal 3
+	Channel4	Canal 4
+	Clone	Cloner
+	Color Decontaminate	Décontaminer les couleurs
+	Color Halftone	Trame demi-teinte couleur
+	Color Lookup Tables	Tables de correspondance de couleurs
+	Color Settings	Paramètres de couleur
+	Color Table	Table de couleurs
+	Conditional Mode Change	Changement de mode conditionnel
+	Convert to Linked	Convertir en objet lié
+	Convert to Profile	Convertir en profil
+	Crystallize	Cristalliser
+	Data	Données
+	Data Sets as Files	Jeux de données en tant que fichiers
+	De-Interlace	Désentrelacer
+	Define Brush Preset	Définir la forme de pinceau prédéfinie
+	Define Custom Shape	Définir une forme personnalisée
+	Define Pattern	Définir un motif
+	Defringe	Éliminer les franges
+	Diffuse	Diffuser
+	Diffuse Glow	Halo diffus
+	Displace	Déplacer
+	Do you want to save you made to “{name}” before quitting?	Voulez-vous enregistrer les modifications apportées à “{name}” avant de quitter ?
+	Dust & Scratches	Poussière et rayures
+	Export Contents	Exporter le contenu
+	Export Preferences	Préférences d'exportation
+	Export/Import Presets	Exporter/Importer des présélections
+	Extrude	Extruder
+	Fibers	Fibres
+	Field Blur	Flou de champ
+	File Info	Informations sur le fichier
+	Filter Gallery	Galerie de filtres
+	Find and Replace Text	Rechercher et remplacer du texte
+	Fit Image	Adapter l'image
+	Flame	Flamme
+	Focus Area	Zone de mise au point
+	Gaussian Blur	Flou gaussien
+	Global Light	Éclairage global
+	Group from Layers	Grouper à partir des calques
+	HDR Toning	Virage HDR
+	High Pass	Passe-haut
+	Highlight	Lumière intense
+	Image Processor	Processeur d'images
+	Install Plug-in	Installer le module externe
+	Interpret Footage	Interpréter le métrage
+	Iris Blur	Flou de diaphragme
+	Jag	Dentelé
+	Label	Étiquette
+	Layer Comps to Files	Compositions de calques en fichiers
+	Layer Content Options	Options de contenu du calque
+	Layer From Background	Calque à partir de l'arrière-plan
+	Layer from Background	Calque à partir de l'arrière-plan
+	Layers to Files	Calques en fichiers
+	Legacy	Antérieur
+	Lens Blur	Flou d'objectif
+	Lens Correction	Correction de l'objectif
+	Lens Flare	Lueur d'objectif
+	Lighting Effects	Effets d'éclairage
+	Liquify	Fluidifier
+	Lock Layers	Verrouiller les calques
+	Lum	Lum
+	Match Color	Assortir la couleur
+	Merge to HDR Pro	Fusionner vers HDR Pro
+	Mezzotint	Mezzotinte
+	Mosaic	Mosaïque
+	Motion Blur	Flou cinétique
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Le glisser-déposer natif de fichiers n'est pas encore pris en charge sur Wayland. Utilisez Fichier › Ouvrir ou exécutez PhotoSplice sous XWayland avec `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Lueur néon
+	New Guide Layout	Nouvelle disposition de repères
+	New Video Layer from File	Nouveau calque vidéo à partir d'un fichier
+	Ocean Ripple	Ondulation océanique
+	Oil Paint	Peinture à l'huile
+	Open As	Ouvrir sous
+	Package	Empaqueter
+	Paint Daubs	Touches de pinceau
+	Path Blur	Flou de tracé
+	Paths to Illustrator	Tracés vers Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Cadre d'image
+	Pinch	Pincement
+	Place Embedded	Placer l'élément incorporé
+	Place Linked	Placer l'élément lié
+	Place Scale Marker	Placer le marqueur d'échelle
+	Plastic Wrap	Emballage plastique
+	Pointillize	Pointillisme
+	Polar Coordinates	Coordonnées polaires
+	Polar To Rectangular	De polaires à rectangulaires
+	Poster Edges	Bords de poster
+	Preset Manager	Gestionnaire de présélections
+	Profile	Profil
+	Radial Blur	Flou radial
+	Raw Defaults	Paramètres par défaut Raw
+	Rectangular To Polar	De rectangulaires à polaires
+	Reduce Noise	Réduire le bruit
+	Relink to File	Relier au fichier
+	Render Video	Rendre la vidéo
+	Replace Color	Remplacer la couleur
+	Replace Contents	Remplacer le contenu
+	Replace Footage	Remplacer le métrage
+	Resolve Missing Fonts	Résoudre les polices manquantes
+	Ripple	Ondulation
+	Rough Pastels	Pastels estompés
+	Sat	Sat
+	Save a Copy	Enregistrer une copie
+	Save for Web (Legacy)	Enregistrer pour le Web (hérité)
+	Scale Effects	Mettre à l'échelle les effets
+	Script Events Manager	Gestionnaire d'événements de script
+	Search menus	Rechercher dans les menus
+	Seed	Graine
+	Select and Mask	Sélectionner et masquer
+	Set Measurement Scale	Définir l'échelle de mesure
+	Shadows/Highlights	Ombres/Hautes lumières
+	Shape Blur	Flou de forme
+	Shear	Inclinaison
+	Smart Blur	Flou intelligent
+	Smart Sharpen	Plus net intelligent
+	Smudge Stick	Bâtonnet d'estompage
+	Solid Color	Couleur unie
+	Spherize	Sphérisation
+	Spin Blur	Flou de rotation
+	Spot	Point lumineux
+	Sprayed Strokes	Tracés pulvérisés
+	Strokes	Tracés
+	Sumi-e	Sumi-e
+	Surface Blur	Flou de surface
+	Texturizer	Texturant
+	Tiles	Carreaux
+	Tilt-Shift	Décentrage
+	Trace Contour	Tracer le contour
+	Trap	Piège
+	Tree	Arbre
+	Trim	Rogner
+	Turbulent	Turbulent
+	Twirl	Tourbillon
+	Unsharp Mask	Masque flou
+	Use File › Open to open an image.	Utiliser Fichier › Ouvrir pour ouvrir une image.
+	Vanishing Point	Point de fuite
+	Variable Data Sets	Jeux de données variables
+	Video Frames to Layers	Cadres vidéo vers calques
+	WIA Support	Prise en charge WIA
+	Warp Text	Déformation du texte
+	Wind	Vent
+	ZigZag	Zigzag
+	Vertical Type Tool	Outil Texte vertical
+	About {app}	À propos de {app}
+	Hide {app}	Masquer {app}
+	Quit {app}	Quitter {app}
+	Services	Services
+	Hide Others	Masquer les autres
+	Lut	LUT
+	Cooling L B B	Filtre refroidissant (LBB)
+	Cooling80	Filtre refroidissant (80)
+	Cooling82	Filtre refroidissant (82)
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Focale fixe cinématographique
+	Prime105	Focale fixe 105 mm
+	Prime35	Focale fixe 35 mm
+	Rgb	RGB
+	Warming L B A	Filtre réchauffant (LBA)
+	Warming81	Filtre réchauffant (81)
+	Warming85	Filtre réchauffant (85)
+	Good	Bonne
+	Best	Optimale
+	Adjustment Properties	Propriétés de réglage
+	Default Foreground and Background Colors	Couleurs de premier plan et d'arrière-plan par défaut
+	Move Layer	Déplacer le calque
+	Rectangular Selection	Sélection rectangulaire
+	Reorder Layer	Réordonner le calque
+	Select Layer	Sélectionner le calque
+	Set Colors	Définir les couleurs
+	Switch Foreground and Background Colors	Permuter les couleurs de premier plan et d'arrière-plan
+	Target	Cible
+	Make Work Path…	Créer un tracé de travail…
+	Create Vector Mask	Créer un masque vectoriel
+	Make Selection…	Créer une sélection…
+	Fill Path…	Remplir le tracé…
+	Clipping Path…	Tracé de détourage…
+	Free Transform Path	Transformation libre du tracé
+	Unite Shapes at Overlap	Unir les formes au niveau du chevauchement
+	Subtract Shapes at Overlap	Soustraire les formes au niveau du chevauchement
+	Copy Fill	Copier le remplissage
+	Copy Complete Stroke	Copier le contour complet
+	Paste Fill	Coller le remplissage
+	Paste Complete Stroke	Coller le contour complet
+	Dark Gray	Gris foncé
+	Medium Gray	Gris moyen
+	Select Custom Color…	Sélectionner une couleur personnalisée…
+	Color Picker (Custom Canvas Color)	Sélecteur de couleur (couleur de plan de travail personnalisée)
+	Duplicate Channel	Dupliquer le canal
+	Delete Channel	Supprimer le canal
+	Rename Channel…	Renommer le canal…
+	Merge Spot Channel	Fusionner le canal ton direct
+	Convert to Alpha Channel	Convertir en canal alpha
+	Exit Quick Mask	Quitter le masque rapide
+	New Channel…	Nouveau canal…
+	New Spot Channel…	Nouveau canal ton direct…
+	Split Channels	Scinder les canaux
+	Merge Channels…	Fusionner les canaux…
+	Color Indicates Masked Areas	La couleur indique les zones masquées
+	Color Indicates Selected Areas	La couleur indique les zones sélectionnées
+	✓ Color Indicates Masked Areas	✓ La couleur indique les zones masquées
+	✓ Color Indicates Selected Areas	✓ La couleur indique les zones sélectionnées
+	Up	Haut
+	To	Vers
+	Shallow	Peu profond
+	Deep	Profond
+	Blend Interior Effects as Group	Fusionner les effets intérieurs en tant que groupe
+	Blend Clipped Layers as Group	Fusionner les calques écrêtés en tant que groupe
+	Transparency Shapes Layer	La transparence façonne le calque
+	Layer Mask Hides Effects	Le masque de calque masque les effets
+	Vector Mask Hides Effects	Le masque vectoriel masque les effets
+	General Blending	Fusion générale
+	This Layer:	Ce calque :
+	Underlying Layer:	Calque sous-jacent :
+	Nothing to paste: the clipboard holds no image	Rien à coller : le Presse-papiers ne contient aucune image
+	Preferences saved	Préférences enregistrées
+	Invalid panel layout; restored the default dock	Disposition des panneaux non valide ; ancrage par défaut restauré
+	Preferences were reset: {error}	Les préférences ont été réinitialisées : {error}
+	Recovered {name}	{name} récupéré
+	Couldn't save preferences: {error}. Retrying…	Impossible d'enregistrer les préférences : {error}. Nouvelle tentative…
+	Autosave failed: {error}	Échec de la sauvegarde automatique : {error}
+	Exported presets to {path}	Préréglages exportés vers {path}
+	Ran script {name}	Script {name} exécuté
+	Sent to the printer ({spooler})	Envoyé à l'imprimante ({spooler})
+	Printed to {path}	Imprimé vers {path}
+	Exported {path} ({size})	{path} exporté ({size})
+	Exported {path}	{path} exporté
+	Added swatch {name}	Échantillon {name} ajouté
+	Step {step} ({id}) failed: {error}	Échec de l'étape {step} ({id}) : {error}
+	Could not rename the action: {error}	Impossible de renommer l'action : {error}
+	Action playback failed: {error}	Échec de la lecture de l'action : {error}
+	Clone source set at {x}, {y}	Source du clone définie en {x}, {y}
+	Color management: {error}	Gestion des couleurs : {error}
+	Opened {url}	{url} ouvert
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Aucune forme personnalisée \\"{name}\\" : sélectionnez-en une dans la barre d'options ou dans Fenêtre › Formes
+	Saved a copy as {path}	Copie enregistrée sous {path}
+	Exported contents to {path}	Contenu exporté vers {path}
+	{label} is not available: {reason}	{label} n'est pas disponible : {reason}
+	Saved {path}; image assets: {n} in {dir}	{path} enregistré ; ressources d'image : {n} dans {dir}
+	{message} (notes: {n}; {warning})	{message} (notes : {n} ; {warning})
+	Preferences can't be saved	Impossible d'enregistrer les préférences
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice continue d'essayer ; tant qu'un enregistrement ne réussit pas, les modifications des préférences sont perdues à la fermeture.
+	GPU retry scheduled	Nouvelle tentative GPU programmée
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Enregistrez votre travail et redémarrez PhotoSplice pour réessayer l'accélération GPU. Le rendu CPU reste actif pour cette session.
+	GPU device was lost; using the CPU renderer.	Périphérique GPU perdu ; utilisation du moteur de rendu CPU.
+	GPU error; using the CPU renderer.	Erreur GPU ; utilisation du moteur de rendu CPU.
+	Couldn't open {name}: {error}	Impossible d'ouvrir {name} : {error}
+	Toggle the Brush Settings panel	Afficher/masquer le panneau Paramètres de pinceau
+	New Brush Preset	Nouveau préréglage de pinceau
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Délier
+	Link	Lier
+	layer mask	masque de calque
+	vector mask	masque vectoriel
+	Commit transform	Valider la transformation
+	Cancel transform	Annuler la transformation
+	Scroll menu up	Faire défiler le menu vers le haut
+	Scroll menu down	Faire défiler le menu vers le bas
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Ce calque de texte doit être rasterisé avant de continuer. Son texte ne sera plus modifiable. Rasteriser le texte ?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Ce calque de forme doit être rasterisé avant de continuer. Il ne sera plus modifiable en tant que forme. Rasteriser la forme ?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Cet objet dynamique doit être rasterisé avant de continuer. Son contenu ne sera plus modifiable. Rasteriser l'objet dynamique ?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Ce calque de remplissage doit être rasterisé avant de continuer. Son contenu de remplissage ne sera plus modifiable. Rasteriser le calque ?
+	This layer must be rasterized before proceeding.	Ce calque doit être rasterisé avant de continuer.
+	Color Picker (Background Color)	Sélecteur de couleur (couleur d'arrière-plan)
+	Color Picker (Foreground Color)	Sélecteur de couleur (couleur de premier plan)
+	Adwaita (Light)	Adwaita (clair)
+	Adwaita (Dark)	Adwaita (sombre)
+	Breeze Light	Breeze clair
+	Breeze Dark	Breeze sombre
+	Solarized Dark	Solarized sombre
+	Open Recent is unavailable on the web	Ouvrir des éléments récents n'est pas disponible sur le Web
+	Graphics adapter: {adapter}	Carte graphique : {adapter}
+	Backend: {backend} ({type})	Moteur : {backend} ({type})
+	Driver: {driver}	Pilote : {driver}
+	GPU backend preference: {backend}	Préférence de moteur GPU : {backend}
+	Selected at launch: {backend}	Sélectionné au démarrage : {backend}
+	Image compositor: {processor}	Diffuseur d'image : {processor}
+	Fallback: {reason}	Solution de repli : {reason}
+	This session: {reason}	Cette session : {reason}
+	Window renderer: {renderer}	Moteur de rendu de fenêtre : {renderer}
+	Software adapter	Carte logicielle
+	Graphics adapter	Carte graphique
+	unknown	inconnu
+	unknown type	type inconnu
+	auto	automatique
+	Platform: {os} {arch}	Plate-forme : {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	lecture précédente conservée ; la dernière relecture a échoué : {reason}
+	Monitor profile: {profile}	Profil du moniteur : {profile}
+	Display profiles: {reason}	Profils d'affichage : {reason}
+	Monitor profile in use on {display}: {profile}	Profil de moniteur utilisé sur {display} : {profile}
+	Monitor profile in use: {profile}	Profil de moniteur utilisé : {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Le plan de travail est affiché en sRGB. Choisissez un profil de moniteur dans Édition › Paramètres de couleur.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Le plan de travail sur {display} est affiché en sRGB. Choisissez un profil de moniteur dans Édition › Paramètres de couleur.
+	Display profile not used	Profil d'affichage non utilisé
+	Monitor profile on {display} (main window): {profile}	Profil de moniteur sur {display} (fenêtre principale) : {profile}
+	Monitor profile on {display}: {profile}	Profil de moniteur sur {display} : {profile}
+	manual	manuel
+	fallback	solution de repli
+	Importing {what} from {file}…	Importation de {what} depuis {file}…
+	brushes	pinceaux
+	gradients	dégradés
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{n} pinceau importé depuis {file}|{n} pinceaux importés depuis {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{n} dégradé importé depuis {file}|{n} dégradés importés depuis {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{n} motif importé depuis {file}|{n} motifs importés depuis {file}
+	Data Set: {name}  ({index}/{total})	Jeu de données : {name}  ({index}/{total})
+	(none)	(aucun)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Appliquer {option} : {state}
+	on	activé
+	off	désactivé
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Ce réglage ({key}) est conservé tel qu'importé et ne peut pas encore être modifié.
+	Join the ArtCraft Discord ({url})	Rejoignez le Discord d'ArtCraft ({url})
+	{index} of {total}	{index} sur {total}
+	{shortcut} assigned.	{shortcut} attribué.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} est déjà utilisé par {commands} et en sera supprimé lorsque vous cliquerez sur OK.
+	Adobe-rgb-compat	Adobe RGB (compatible)
+	Arc Lower	Arc inférieur
+	Arc Upper	Arc supérieur
+	Arrows	Flèches
+	Ask On Mismatch	Demander en cas de non-concordance
+	Ask On Missing	Demander en cas d'absence
+	Ask On Paste	Demander lors du collage
+	Based On	Basé sur
+	Basic Latin	Latin de base
+	Bend	Courbure
+	Blend Text Gamma	Gamma de fusion du texte
+	Bloat	Embonpoint
+	Bpc	Compensation du point noir
+	Coated-cmyk	CMYK couché
+	Convert	Convertir
+	Currency	Devises
+	Cyrillic	Cyrillique
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Faites glisser un cadre de recadrage · faites glisser à l'intérieur pour déplacer · les bords redimensionnent (proportion {ratio}, centre {centre}) · Espace déplace pendant le dessin · {commit} valide · Échap annule
+	Drag: draw freehand · Release on the start point: close	Glisser : dessiner à main levée · Relâcher sur le point de départ : fermer
+	Forward Warp	Déformation avant
+	Freeze Lasso	Geler la zone (lasso)
+	Freeze Mask	Geler le masque
+	Gray-gamma-2.2	Gris gamma 2,2
+	Greek	Grec
+	Horizontal Distortion	Distorsion horizontale
+	Intent	Rendu
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Crenatura : métrique, optique ou une valeur en 1/1000 em (Alt+←/→ au curseur)
+	Latin 1	Latin 1
+	Latin Extended-A	Latin étendu A
+	Latin Extended-B	Latin étendu B
+	Linear-srgb	sRGB linéaire
+	Mask Channel	Canal du masque
+	Mask None	Aucun masque
+	Math Symbols	Symboles mathématiques
+	Monitor Profile	Profil du moniteur
+	Numbers	Nombres
+	Pick Color From Image	Prélever une couleur de l'image
+	Policy Cmyk	Règle CMYK
+	Policy Gray	Règle gris
+	Policy Rgb	Règle RGB
+	Prophoto-compat	ProPhoto RGB (compatible)
+	Pucker	Pincement
+	Push Left	Pousser vers la gauche
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Tout reconstruire
+	Save Path	Enregistrer le tracé
+	Sgray	sGray
+	Source Channel	Canal source
+	Source Invert	Inverser la source
+	Source1 Channel	Canal source 1
+	Source1 Invert	Inverser la source 1
+	Source2 Channel	Canal source 2
+	Source2 Invert	Inverser la source 2
+	Temporary	Temporaires
+	Thaw Mask	Dégeler le masque
+	Twirl Clockwise	Tourbillon horaire
+	Twirl Counterclockwise	Tourbillon anti-horaire
+	Vertical Distortion	Distorsion verticale
+	Working Cmyk	CMYK de travail
+	Working Gray	Gris de travail
+	Working Rgb	RGB de travail
+	blue	bleu
+	gray	gris
+	green	vert
+	none	aucun
+	orange	orange
+	red	rouge
+	violet	violet
+	yellow	jaune
+	Export As: {name}	Exporter sous : {name}
+	Color Sampler Tool	Outil Échantillonneur de couleur
+	Proof Setup…	Configuration de l’épreuve…
+	Toggle Layer Mask Overlay	Afficher/masquer le masque de fusion
+	Increase Type Size	Augmenter la taille du texte
+	Decrease Type Size	Réduire la taille du texte
+	Increase Type Size by 10	Augmenter la taille du texte de 10
+	Decrease Type Size by 10	Réduire la taille du texte de 10
+	Target Composite Channel	Sélectionner le canal composite
+	Target Channel 3	Sélectionner le canal 3
+	Target Channel 4	Sélectionner le canal 4
+	Target Channel 5	Sélectionner le canal 5
+	Target Channel 6	Sélectionner le canal 6
+	Target Channel 7	Sélectionner le canal 7
+	Target Channel 8	Sélectionner le canal 8
+	Target Channel 9	Sélectionner le canal 9
+	Fill with Foreground Color	Remplir avec la couleur de premier plan
+	Fill with Background Color	Remplir avec la couleur d’arrière-plan
+	Fill with Foreground Color, Preserve Transparency	Remplir avec la couleur de premier plan, conserver la transparence
+	Fill with Background Color, Preserve Transparency	Remplir avec la couleur d’arrière-plan, conserver la transparence
+	Decrease Brush Size	Réduire la taille du pinceau
+	Increase Brush Size	Augmenter la taille du pinceau
+	Decrease Brush Hardness	Réduire la dureté du pinceau
+	Increase Brush Hardness	Augmenter la dureté du pinceau
+	Space	Barre d’espace
+	Hand Tool (hold)	Outil Main (maintenir)
+	Zoom In (hold, drag to scrub)	Zoom avant (maintenir, glisser pour le zoom continu)
+	Zoom Out (hold)	Zoom arrière (maintenir)
+	Erase with Brush or Pencil (hold)	Effacer avec le pinceau ou le crayon (maintenir)
+	Author Title	Titre de l’auteur
+	Copyright Url	URL de copyright
+	Title	Titre
+	Working-cmyk	CMJN de travail
+	Simulate Paper	Simuler le papier
+	Warming Filter (85)	Filtre réchauffant (85)
+	Cw	Horaire
+	Ccw	Antihoraire
+	Nearest	Au plus proche
+	R G B	RVB
+	W:	L :
+	A:	A :
+	Pattern Fill…	Remplissage de motif…
+	Any	N’importe lequel
+	Cmyk	CMJN
+	Dont Enlarge	Ne pas agrandir
+	Change Find	Remplacer et rechercher
+	Case Sensitive	Respecter la casse
+	Whole Word	Mot entier
+	Forward	Suivant
+	Checkerboard	Damier
+	The document does not have an embedded colour profile. Working space: {working}.	Le document ne possède pas de profil colorimétrique incorporé. Espace de travail : {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Le document possède un profil colorimétrique incorporé qui ne correspond pas à l’espace de travail.\\nIncorporé : {embedded}\\nDe travail : {working}
+cameraRaw	Balance	Balance
+cameraRaw	Clarity	Clarté
+cameraRaw	Color Mixer	Mélangeur de couleurs
+cameraRaw	Contrast	Contraste
+cameraRaw	Curve	Courbe
+cameraRaw	Dehaze	Correction de la brume
+cameraRaw	Detail	Détail
+cameraRaw	Effects	Effets
+cameraRaw	Exposure	Esposition
+cameraRaw	Feather	Adoucissement
+cameraRaw	Highlights	Hautes lumières
+cameraRaw	Midpoint	Point médian
+cameraRaw	Midtones	Tons moyens
+cameraRaw	Radius	Rayon
+cameraRaw	Roundness	Arrondi
+cameraRaw	Saturation	Saturation
+cameraRaw	Shadows	Ombres
+cameraRaw	Size	Taille
+cameraRaw	Texture	Texture
+colorRange	Invert	Inverser
+document	Orientation	Orientation
+layerLabel	Magenta	Magenta
+layerLabel	Red	Rouge
+layers	Fill	Remplissage
+layers	Fill:	Remplissage :
+shape	Appearance	Apparence
+	2-Up	2 pages
+	4-Up	4 pages
+	Add another	Ajouter un autre
+	Alt-drag a point to split it.	Alt + Glisser un point pour le diviser.
+	Art Box	Box Art
+	Auto Correction	Correction automatique
+	Auto Scale Image	Mise à l’échelle automatique de l’image
+	Bicubic Downsampling To	Rééchantillonnage bicubique vers
+	Bit Depth:	Profondeur de bits :
+	Black Color	Couleur noire
+	Bleed Box	Box de débordement
+	Blue Primary	Primaire bleu
+	Bounding Box	Boîte englobante
+	Calibration	Étalonnage
+	Changes Allowed:	Modifications autorisées :
+	Chromatic Aberration	Aberration chromatique
+	Click a point to delete it	Cliquer sur un point pour le supprimer
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Cliquer sur un point : coin · Glisser depuis un point : lisser · Glisser une poignée : la déplacer seule
+	Click a segment to add a point · Drag to move it	Cliquer sur un segment pour ajouter un point · Glisser pour le déplacer
+	Click to add a point, drag it off the graph or right-click to remove it	Cliquer pour ajouter un point, le glisser hors du graphique ou faire un clic droit pour le supprimer
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Clic : coin · Glisser : lisse ({alt} : point de rebroussement) · Cliquer sur le premier point : fermer · {key} terminer
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Clic : point lissé · {alt} + Clic : coin · Glisser un point pour le déplacer · Cliquer sur le premier point : fermer · {key} terminer
+	Color Handling:	Gestion des couleurs :
+	Colors:	Couleurs :
+	Compatibility:	Compatibilité :
+	Compression:	Compression :
+	Computing…	Calcul en cours…
+	Copies:	Copies :
+	Create PDF Layers from Top-Level Layers	Créer des calques PDF à partir des calques de niveau supérieur
+	Crop Box	Box de rognage
+	Crop To:	Rogner vers :
+	Dither:	Trame :
+	Do Not Downsample	Ne pas rééchantillonner
+	Document Open Password:	Mot de passe d’ouverture du document :
+	Downsampling:	Rééchantillonnage :
+	Drag in the image with the Sampling Area tool to set the area.	Glisser dans l’image avec l’outil Zone d’échantillonnage pour définir la zone.
+	Drag to draw a path · {key} finish	Glisser pour dessiner un tracé · {key} terminer
+	Each page opens as one pixel layer, as in Photoshop.	Chaque page s’ouvre sous forme de calque de pixels, comme dans Photoshop.
+	Editable Layers	Calques modifiables
+	Enable copying of text, images and other content	Autoriser la copie de texte, d’images et d’autres contenus
+	Enable plaintext metadata	Activer les métadonnées en texte brut
+	Enable text access of screen reader devices for the visually impaired	Activer l’accès au texte pour les lecteurs d’écran destinés aux malvoyants
+	Enter a Document Open Password, or untick Require a password to open the document.	Saisir un mot de passe d’ouverture du document, ou désactiver Exiger un mot de passe pour ouvrir le document.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Saisir un mot de passe d’autorisations, ou désactiver Utiliser un mot de passe pour restreindre l’impression, la modification et d’autres tâches.
+	Export As: {n} layers	Exporter sous : {n} calques
+	Exported {n} files	{n} fichiers exportés
+	Fix Blue/Yellow Fringe	Corriger la frange bleu/jaune
+	Fix Green/Magenta Fringe	Corriger la frange vert/magenta
+	Fix Red/Cyan Fringe	Corriger la frange rouge/cyan
+	Geometric Distortion	Distorsion géométrique
+	Geometry	Géométrie
+	Green Primary	Primaire vert
+	H:	H :
+	Horizontal Perspective	Perspective horizontale
+	Image Quality:	Qualité de l’image :
+	Images	Images
+	Import PDF	Importer un PDF
+	Import Styles… (.asl)	Importer des styles… (.asl)
+	Indicates	Indique
+	Lens Model	Modèle d’objectif
+	Lens profiles aren't available	Profils d’objectifs non disponibles
+	Matte:	Cache :
+	Media Box	Box média
+	Metadata:	Métadonnées :
+	No lens profile selected	Aucun profil d’objectif sélectionné
+	No styles (Window › Styles)	Aucun style (Fenêtre › Styles)
+	Notices	Mentions légales
+	Open As:	Ouvrir sous :
+	Optics	Optique
+	Output To	Sortie vers
+	PDF/X files can't have passwords.	Les fichiers PDF/X ne peuvent pas comporter de mot de passe.
+	Page Options	Options de page
+	Pages	Pages
+	Paper:	Papier :
+	Password	Mot de passe
+	Percent:	Pourcentage :
+	Permissions Password:	Mot de passe des autorisations :
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop et PhotoSplice rouvrent le PDF avec ses calques. Les autres applications affichent sa page.
+	Position:	Position :
+	Preserve Photoshop Editing Capabilities	Préserver les fonctionnalités de modification Photoshop
+	Print Size:	Taille d’impression :
+	Printer Profile:	Profil d’imprimante :
+	Printer:	Imprimante :
+	Printing Allowed:	Impression autorisée :
+	Quality:	Qualité :
+	Red Primary	Primaire rouge
+	Remove Distortion	Supprimer la distorsion
+	Rendering Intent:	Option de rendu :
+	Require a password to open the document	Exiger un mot de passe pour ouvrir le document
+	Reset all settings	Réinitialiser tous les réglages
+	Rust Crates	Bibliothèques Rust
+	Sampling Area Tool	Outil Zone d’échantillonnage
+	Search Criteria	Critères de recherche
+	Security	Sécurité
+	Show Sampling Area	Afficher la zone d’échantillonnage
+	Standard:	Standard :
+	Straighten Tool	Outil Redresser
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Le texte s’ouvre en tant que calques de texte, l’art vectoriel en calques de formes, les images en calques de pixels.
+	The Document Open Password and the Permissions Password can't be the same.	Le mot de passe d’ouverture du document et le mot de passe des autorisations ne peuvent pas être identiques.
+	Third-Party Notices…	Mentions de tiers…
+	This PDF has no images.	Ce PDF ne contient aucune image.
+	This PDF is password-protected. Enter its password to see its pages.	Ce PDF est protégé par mot de passe. Saisissez son mot de passe pour afficher ses pages.
+	Trim Box	Box de coupe
+	Units:	Unités :
+	Use a password to restrict printing, editing and other tasks	Utiliser un mot de passe pour restreindre l’impression, la modification et d’autres tâches
+	Vertical Perspective	Perspective verticale
+	Vignette	Vignettage
+	Web Snap:	Ajustement Web :
+	White Color	Couleur blanche
+	fits what's on the page	s’adapte au contenu de la page
+	for images above	pour les images ci-dessus
+	per page	par page
+	{n} colors	{n} couleurs
+	{n} of {count} images selected	{n} sur {count} images sélectionnées
+	{n} of {count} pages selected	{n} sur {count} pages sélectionnées
+	{n} quality	{n} de qualité
+	{n}% dither	{n}% de trame
+	{palette} palette	Palette {palette}

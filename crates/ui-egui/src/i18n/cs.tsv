@@ -689,7 +689,7 @@
 	Split Warp Horizontally	Rozdělit Warp vodorovně
 	Split Warp Vertically	Rozdělit Warp vertikálně
 	Statistics…	Statistiky…
-@plural	{n} item|{n} items	{n} položka|{n} položky
+@plural	{n} item|{n} items	{n} položka|{n} položky|{n} položek
 	Auto	Auto
 	(print to the printer)	(tisk na tiskárně)
 	+ Add variable	+ Přidat proměnnou
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	PŘEDVOLBY PRÁZDNÝCH DOKUMENTŮ ({n})
 	Constraints ({n})	Omezení ({n})
 	Align {what}	Zarovnat {what}
-@plural	{n} Layer|{n} Layers	{n} vrstva|{n} vrstvy
-@plural	Group · {n} layer|Group · {n} layers	Skupina · {n} vrstva|Skupina · {n} vrstvy
+@plural	{n} Layer|{n} Layers	{n} vrstva|{n} vrstvy|{n} vrstev
+@plural	Group · {n} layer|Group · {n} layers	Skupina · {n} vrstva|Skupina · {n} vrstvy|Skupina · {n} vrstev
 	Additional plugins folder	Další složka pluginů
 	Adobe	Adobe
 	Adobe rgb	Adobe rgb
@@ -1843,7 +1843,7 @@
 	Exclusion	Vyloučit
 	Divide	Rozdělit
 	Luminosity	Světlost
-@plural	{n} sample|{n} samples	{n} vzorek|{n} vzorky
+@plural	{n} sample|{n} samples	{n} vzorek|{n} vzorky|{n} vzorků
 	{added}, {removed} subtracted	{added}, {removed} odečteno
 	Adjustment Preview	Náhled úpravy
 	Airbrush: keeps depositing paint while the pointer rests.	Airbrush: Udržuje nanášení barvy, když je ukazatel v klidu
@@ -3772,3 +3772,634 @@ navigator	Zoom	Zvětšení
 	Specular Highlights	Zrcadlová světla
 	Faster	Rychlejší
 	More Accurate	Přesnější
+	Clone Stamp	Klonovací razítko
+	Dodge	Zesvětlit
+	Burn	Ztmavit
+	History Brush	Historický štětec
+	Tool	Nástroj
+	Sponge	Gubka
+	Delete Smart Filters	Odstranit chytré filtry
+	Enable Smart Filters	Povolit chytré filtry
+	Delete Layer…	Odstranit vrstvu…
+	Select Similar Colors	Vybrat podobné barvy
+	New Selection	Nový výběr
+	Canvas rotation	Otočení plátna
+	Note tool	Nástroj Poznámka
+	Art History Brush	Umělecký historický štětec
+	Dodge/Burn	Zesvětlit/Ztmavit
+	Defaults restored.	Výchozí hodnoty obnoveny.
+	Create new set	Vytvořit novou sadu
+	Technology Previews	Technologické náhledy
+	Create new layer	Vytvořit novou vrstvu
+	General Blend	Obecný míchací režim
+	Spot Channel	Přímý kanál
+	Working Gray Plate	Pracovní šedá deska
+	HSL/Grayscale	HSL / Stupně šedi
+	Split Toning	Rozdělené tónování
+	Lens Corrections	Korekce objektivu
+	Fill Light	Prosvětlit stíny
+	Convert to Grayscale	Převést na stupně šedi
+	Color Noise Reduction	Redukce barevného šumu
+	Luminance Smoothness	Jemnost jasu
+	Aspect Ratio	Poměr stran
+	Enter description…	Zadejte popis…
+	ColorSync	ColorSync
+	ACES	ACES
+	Industry Standard	Průmyslový standard
+	Uncoated CMYK	Nekřídový CMYK
+	Newspaper	Novinový papír
+	Working Spaces	Pracovní prostory
+	Color Management Policies	Zásady správy barev
+	Detect Faces	Detekovat tváře
+	Localize Color Clusters	Lokalizovat shluky barev
+	Duplicated selection name	Název duplikovaného výběru
+	New channel only	Pouze nový kanál
+	Create Snapshot	Vytvořit snímek
+	Delete Snapshot	Odstranit snímek
+	New Snapshot	Nový snímek
+	Snapshot 1	Snímek 1
+	Step Forward	Krok vpřed
+	Nonlinear History	Nelineární historie
+	Set New Snapshot as Default	Nastavit nový snímek jako výchozí
+	Automatically Create First Snapshot	Automaticky vytvořit první snímek
+	Automatically Create New Snapshot When Saving	Automaticky vytvořit nový snímek při uložení
+	Show New Snapshot Dialog by Default	Ve výchozím nastavení zobrazit dialog Nový snímek
+	Clear History	Vymazat historii
+	Panel Options…	Možnosti panelu…
+	View menu	Nabídka Zobrazit
+	Keep view in sync	Zachovat synchronizaci zobrazení
+	{zoom}%	{zoom}%
+	Mouse Controls	Ovládání myší
+	Initial Direction of Stroke	Počáteční směr tahu
+	Direction of Stroke	Směr tahu
+	Humidity	Vlhkost
+	Auto Clean Brush	Automatické čištění štětce
+	Spacing:	Rozestupy:
+	New Layer from Brush	Nová vrstva z štětce
+	New Brush	Nový štětec
+	New Tool Preset	Nová předvolba nástroje
+	Auto-Leading	Automatické prokladání
+	Scale Horizontally	Horizontálně škálovat
+	Scale Vertically	Vertikálně škálovat
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac Ostrý
+	Mac Crisp	Mac Jemný
+	Mac Strong	Mac Silný
+	Mac Smooth	Mac Hladký
+	Superscript	Horní index
+	Subscript	Dolní index
+	Ultra Light	Ultra tenký
+	Ultra Bold	Ultra tučný
+	Hanging Punctuation	Visící interpunkce
+	Roman Hanging Punctuation	Římská visící interpunkce
+	Avoid Widows/Orphans	Zamezit řádkům vdova/sirotek
+	Adobe Single-line Composer	Jednořádkový sazeč Adobe
+	Adobe Every-line Composer	Víceřádkový sazeč Adobe
+	Word Spacing	Mezislovní mezery
+	Glyph Scaling	Škálování glyfů
+	Auto-leading %	Automatické prokladání %
+	Single Word Justification	Zarovnání jednoho slova
+	Alternates for Current Selection	Alternativy pro aktuální výběr
+	Path:	Cesta:
+	Path to Illustrator…	Cesta do aplikace Illustrator…
+	New Path	Nová cesta
+	Auto-Hide	Automaticky skrýt
+	Frame Sync	Synchronizace snímků
+	Quick Sync	Rychlá synchronizace
+	Audio	Zvuk
+	Frame Duration	Doba trvání snímku
+	Split at Playhead	Rozdělit u přehrávací hlavy
+	Flatten Frames Into Clips	Sjednotit snímky do klipů
+	Flatten Frames Into Layers	Sjednotit snímky do vrstev
+	Convert Frames > Video Layers	Převést snímky > Video vrstvy
+	New Video Layer	Nová video vrstva
+	New Video Group	Nová video skupina
+	Limit Playback	Omezení přehrávání
+	Enable Timeline Quick Config	Povolit rychlé nastavení časové osy
+	Set Start Timecode…	Nastavit počáteční časový kód…
+	Timecode	Časový kód
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Aktuální čas
+	Play Once	Přehrát jednou
+	Info Options…	Možnosti informací…
+	First Color Readout	První načtení barvy
+	Second Color Readout	Druhé načtení barvy
+	Actual Color	Skutečná barva
+	Grayscale Slider	Posuvník stupňů šedi
+	Web Color	Webová barva
+	HSB Color	Barva HSB
+	Total Ink	Celková barva inkoustu
+	Opacity Mask	Maska krytí
+	Document Size	Velikost dokumentu
+	Status Information	Stavové informace
+	Saved Multichannel	Uložené vícekrokové
+	Mouse Coordinates	Souřadnice myši
+	Ruler Units	Jednotky pravítka
+	Restore last viewed comp	Obnovit poslední zobrazenou kompozici
+	Keep proportions	Zachovat proporce
+	Caption Credits	Autorská práva popisku
+	Copyright Info URL	URL informací o autorských právech
+	Credit	Kredit
+	Transmission Reference	Přenosový odkaz
+	Urgency	Naléhavost
+	Supplemental Categories	Doplňkové kategorie
+	Object Name / Title	Název objektu / Titulek
+	Date Created	Datum vytvoření
+	City	Město
+	Province / State	Provincie / Stát
+	Country	Země
+	Byline	Autor
+	Byline Title	Titul autora
+	Email	E-mail
+	URLs	URL adresy
+	Last Modified	Naposledy změněno
+	GPS	GPS
+	Camera Model	Model fotoaparátu
+	Camera Make	Výrobce fotoaparátu
+	EXIF Version	Verze EXIF
+	Exposure Program	Expoziční program
+	Shutter Speed	Čas závěrky
+	Metering Mode	Režim měření
+	Lens Info	Informace o objektivu
+	Subject Distance	Vzdálenost předmětu
+	DateTime Original	Původní datum a čas
+	Create Date	Datum vytvoření
+	Modify Date	Datum úpravy
+	Import…	Importovat…
+	PDF Presentation…	Prezentace PDF…
+	Create Multiple Picture Packages	Vytvořit více obrazových balíčků
+	Picture Package…	Obrazový balíček…
+	Web Photo Gallery…	Webová fotogalerie…
+	Choose…	Vybrat…
+	Select Folder…	Vybrat složku…
+	Override Action "Save" Commands	Nahradit příkazy akce „Uložit“
+	Mac OS	Mac OS
+	Include ICC Profile	Zahrnout ICC profil
+	Error File	Chybový soubor
+	Stop For Errors	Zastavit při chybách
+	Log Errors To File	Zaznamenat chyby do souboru
+	Settings:	Nastavení:
+	Working Space	Pracovní prostor
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Šedá:
+	Spot:	Přímá barva:
+	Advanced Controls	Pokročilé ovládací prvky
+	Desaturate Monitor Colors By	Desaturovat barvy monitoru o
+	Blend RGB Colors Using Gamma 1.0	Míchat RGB barvy pomocí gamy 1,0
+	Profile Mismatches: Ask When Opening	Nesoulad profilů: Pizdat se při otevření
+	Ask When Pasting	Zeptat se při vkládání
+	Missing Profiles: Ask When Opening	Chybějící profily: Zeptat se při otevření
+	Embed profiles	Vložit profily
+	Ask Before Saving Saved Embedded	Zeptat se před uložením vloženého profilu
+	Coerce to sRGB	Vynutit sRGB
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Minimalistic	Minimalistický
+	Expand All Groups	Rozbalit všechny skupiny
+	Photo (2 × 3 in)	Fotografie (2 × 3 palce)
+	Photo (4 × 6 in)	Fotografie (4 × 6 palců)
+	Photo (5 × 7 in)	Fotografie (5 × 7 palců)
+	Photo (8 × 10 in)	Fotografie (8 × 10 palců)
+	Recent Items	Nedávné položky
+	Delete Preset…	Odstranit předvolbu…
+	Preset Name:	Název předvolby:
+	Width and Height	Šířka a výška
+	Create new count group	Vytvořit novou skupinu počtu
+	Adjustment Layer	Upravit vrstvu
+	Drag to move the layer	Přetažením přesunete vrstvu
+	Go to Layer	Přejít na vrstvu
+	After (X)	Po (X)
+	Reference point location	Umístění referenčního bodu
+	Toggle reference point	Přepnout referenční bod
+	Add Pins	Přidat špendlíky
+	Delete Pins	Odstranit špendlíky
+	Rotate Auto	Automatické otočení
+	Rotate Fixed	Pevné otočení
+	Select Plane	Vybrat rovinu
+	Heal Off	Retuš vypnuta
+	Heal On	Retuš zapnuta
+	Heal Auto	Automatická retuš
+	Heal Color	Barva retuše
+	Subtract from	Odečíst od
+	Intersect with	Průnik s
+	Capture Comp	Zachytit kompozici
+	No Layer Comps	Žádné kompozice vrstev
+	Adobe PDF Presets…	Předvolby Adobe PDF…
+	3D…	3D…
+	Technology Previews…	Technologické náhledy…
+	Add a mask  (from the selection; ⌥ inverts)	Přidat masku (z výběru; ⌥ invertuje)
+	Add to selection  (⇧)	Přidat k výběru (⇧)
+	Airbrush: keeps painting while the pointer rests.	Airbrush: maluje i při zastavení ukazatele.
+	Click the first point or press ↵ to close · Esc cancels	Klepněte na první bod nebo stiskněte ↵ pro zavření · Esc zruší
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Klepnutím přidáte bod · přetažením pryč, ⌘/Ctrl-kliknutím nebo Delete odstraníte
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Klepnutím použijete, ⌥-kliknutím vymažete úpravy, dvojitým klepnutím otevřete Možnosti stylu
+	Click to zoom in  ·  ⌥-click to zoom out	Klepnutím přiblížíte · ⌥-klepnutím oddálíte
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Klepnutí: roh · Přetažení: hladké · Klepnutí na první bod: zavřít · ↩ dokončit · Esc zrušit
+	Commit Perspective Warp (↩)	Potvrdit perspektivní zkreslení (↩)
+	Commit Puppet Warp (↩)	Potvrdit loutkové pokřivení (↩)
+	Commit any current edits (⌘↩)	Potvrdit aktuální úpravy (⌘↩)
+	Commit current crop operation  (↵)	Potvrdit aktuální oříznutí (↵)
+	Commit transform (↩)	Potvrdit transformaci (↩)
+	Commit warp (↩)	Potvrdit pokřivení (↩)
+	Create a new layer  (⇧⌘N)	Vytvořit novou vrstvu (⇧⌘N)
+	Custom pattern	Vlastní vzorek
+	General Brushes	Obecné štětce
+	Grid  (⌘')	Mřížka (⌘')
+	Intersect with selection  (⇧⌥)	Průnik s výběrem (⇧⌥)
+	Open…     ⌘O	Otevřít…     ⌘O
+	Rulers  (⌘R)	Pravítka  (⌘R)
+	Search commands (⌘K)	Hledat příkazy (⌘K)
+	Show Guides  (⌘;)	Zobrazit vodítka  (⌘;)
+	Subtract from selection  (⌥)	Odebrat z výběru  (⌥)
+	Uses the foreground and background colors.	Použije barvu popředí a pozadí.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigovat   ↵ spustit   esc zavřít
+	Adds grain to the soft edges of the brush tip.	Přidá zrnitost k měkkým okrajům špičky štětce.
+	Keeps the current texture when switching presets.	Zachová aktuální texturu při přepínání předvoleb.
+	Watercolour look: lighter interior, darker rims.	Vzhled akvarelu: světlejší vnitřek, tmavší okraje.
+	Collapse group  (⌥-click: all groups)	Sbalit skupinu  (⌥-kliknutí: všechny skupiny)
+	Expand group  (⌥-click: all groups)	Rozbalit skupinu  (⌥-kliknutí: všechny skupiny)
+	Hide the layer's effects  (⌥-click: all layers)	Skrýt efekty vrstvy  (⌥-kliknutí: všechny vrstvy)
+	Show the layer's effects  (⌥-click: all layers)	Zobrazit efekty vrstvy  (⌥-kliknutí: všechny vrstvy)
+	Preferences…	Předvolby…
+	Clipping Mask	Ořezová maska
+	Invert Selection	Invertovat výběr
+	Input Levels	Vstupní úrovně
+	Layer Styles	Styly vrstvy
+	Blending Mode	Režim krytí
+	File Format	Formát souboru
+	Snap to Grid	Přichytit k mřížce
+	Lock Transparent Pixels	Uzamknout průhledné pixely
+	Lock Image Pixels	Uzamknout obrazové pixely
+	Lock Position	Uzamknout pozici
+	Lock All	Uzamknout vše
+	Show Rulers	Zobrazit pravítka
+	Guide Layout…	Rozvržení vodítek…
+	Page Setup…	Nastavení stránky…
+	Check for Updates	Zkontrolovat aktualizace
+	Loading…	Načítání…
+	Processing…	Zpracování…
+	Saving…	Ukládání…
+	Exporting…	Exportování…
+	Please wait…	Počkejte prosím…
+	No selection	Žádný výběr
+	No layers	Žádné vrstvy
+	No recent files	Žádné nedávné soubory
+	Unsupported file format	Nepodporovaný formát souboru
+	Failed to open file	Nepodařilo se otevřít soubor
+	Failed to save file	Nepodařilo se uložit soubor
+	Operation canceled	Operace zrušena
+	Changes have not been saved.	Změny nebyly uloženy.
+	Are you sure?	Opravdu?
+	Discard Changes	Zahodit změny
+	Save Changes	Uložit změny
+	Rendering…	Renderování…
+	Importing…	Importování…
+	Apply to All	Použít na všechno
+	Delete…	Odstranit…
+	Create…	Vytvořit…
+	Edit…	Upravit…
+	Change…	Změnit…
+	Sensitivity	Citlivost
+	Feather Radius	Poloměr prolnutí
+	Add Mask	Přidat masku
+	Delete Mask	Odstranit masku
+	Enable Mask	Aktivovat masku
+	Disable Mask	Deaktivovat masku
+	Import Settings	Importovat nastavení
+	Hide Grid	Skrýt mřížku
+	Fit to Window	Přizpůsobit oknu
+	Live Preview	Živý náhled
+	File Size	Velikost souboru
+	Choose Folder	Vybrat složku
+	Learn More	Další informace
+	Report a Bug	Nahlásit chybu
+	Restart Required	Vyžadován restart
+	New Window	Nové okno
+	Open Image	Otevřít obrázek
+	Save Image	Uložit obrázek
+	Export Image	Exportovat obrázek
+	Import Image	Importovat obrázek
+	Export to	Exportovat do
+	Import Options	Možnosti importu
+	No Selection	Žádný výběr
+	No Layers	Žádné vrstvy
+	No Results	Žádné výsledky
+	No Results Found	Nenalezeny žádné výsledky
+	Nothing to Undo	Nic k vrácení zpět
+	Nothing to Redo	Nic k opakování
+	Changes Saved	Změny uloženy
+	Unsaved Changes	Neuložené změny
+	Save before closing?	Uložit před zavřením?
+	Are you sure you want to quit?	Opravdu chcete skončit?
+	The file could not be opened.	Soubor se nepodařilo otevřít.
+	The file could not be saved.	Soubor se nepodařilo uložit.
+	Unsupported format	Nepodporovaný formát
+	File not found	Soubor nenalezen
+	Operation failed	Operace selhala
+	Operation completed	Operace dokončena
+	Operation cancelled	Operace zrušena
+	Custom Pixel Aspect Ratio	Vlastní poměr stran pixelů
+	Join the ArtCraft Discord	Připojit se k Discordu ArtCraft
+	Report an Issue	Nahlásit problém
+	Load Files into Stack	Načíst soubory do zásobníku
+	Edit Toolbar	Upravit panel nástrojů
+	Load 3D LUT	Načíst 3D LUT
+	Press keys	Stiskněte klávesy
+	Rename Tool Preset	Přejmenovat předvolbu nástroje
+	Search commands, tools and panels	Hledat příkazy, nástroje a panely
+	AI Integrations	Integrace AI
+	Artboards to Files	Kreslicí plochy do souborů
+	Artboards to PDF	Kreslicí plochy do PDF
+	Data Sets as Files	Datové sady jako soubory
+	Do you want to save you made to “{name}” before quitting?	Chcete před ukončením uložit změny provedené v položce „{name}“?
+	Find and Replace Text	Najít a nahradit text
+	Group from Layers	Skupina z vrstev
+	Install Plug-in	Nainstalovat zásuvný modul
+	Layer Comps to Files	Kompozice vrstev do souborů
+	Layer from Background	Vrstvy z pozadí
+	Layers to Files	Vrstvy do souborů
+	Merge to HDR Pro	Sloučit do HDR Pro
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Nativní přetahování souborů ještě není na Waylandu podporováno. Použijte Soubor › Otevřít nebo spusťte PhotoSplice pod XWaylandem pomocí `WAYLAND_DISPLAY= photosplice`.
+	Paths to Illustrator	Cesty do Illustratoru
+	Save a Copy	Uložit kopii
+	Use File › Open to open an image.	Pro otevření obrázku použijte Soubor › Otevřít.
+	WIA Support	Podpora WIA
+	Adobe-rgb-compat	Adobe RGB (kompatibilní)
+	Arc Lower	Oblouk dolů
+	Arc Upper	Oblouk nahoru
+	Arrows	Šipky
+	Ask On Mismatch	Zeptat se při nesouladu
+	Ask On Missing	Zeptat se při chybějícím
+	Ask On Paste	Zeptat se při vložení
+	Based On	Založeno na
+	Basic Latin	Základní latina
+	Bend	Prohnutí
+	Blend Text Gamma	Gamma pro splývání textu
+	Bloat	Nafouknutí
+	Bpc	Kompenzace černého bodu
+	Coated-cmyk	Křídový CMYK
+	Convert	Převést
+	Currency	Měny
+	Cyrillic	Cyrilice
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Tažením vytvořte ořezový rámeček · tažením uvnitř přesuňte · okraje mění velikost (poměr {ratio}, střed {centre}) · Mezerník posouvá během kreslení · {commit} potvrzuje · Esc zruší
+	Drag: draw freehand · Release on the start point: close	Tažení: kreslení od ruky · Pustit na počátečním bodě: zavřít
+	Forward Warp	Pokročilé zkreslení vpřed
+	Freeze Lasso	Zmrazit lasem
+	Freeze Mask	Zmrazit masku
+	Gray-gamma-2.2	Šedá gama 2,2
+	Greek	Řečtina
+	Horizontal Distortion	Horizontální zkreslení
+	Intent	Záměr
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Proklad: Metrika, Optika nebo hodnota v 1/1000 em (Alt+←/→ na pozici kurzoru)
+	Latin 1	Latina 1
+	Latin Extended-A	Rozšířená latina A
+	Latin Extended-B	Rozšířená latina B
+	Linear-srgb	Lineární sRGB
+	Mask Channel	Kanál masky
+	Mask None	Bez masky
+	Math Symbols	Matematické symboly
+	Monitor Profile	Profil monitoru
+	Numbers	Čísla
+	Pick Color From Image	Vybrat barvu z obrázku
+	Policy Cmyk	Zásada CMYK
+	Policy Gray	Zásada šedé
+	Policy Rgb	Zásada RGB
+	Prophoto-compat	ProPhoto RGB (kompatibilní)
+	Pucker	Vrásnění
+	Push Left	Posunout doleva
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstruovat vše
+	Save Path	Uložit cestu
+	Sgray	sGray
+	Source Channel	Zdrojový kanál
+	Source Invert	Invertovat zdroj
+	Source1 Channel	Kanál zdroje 1
+	Source1 Invert	Invertovat zdroj 1
+	Source2 Channel	Kanál zdroje 2
+	Source2 Invert	Invertovat zdroj 2
+	Temporary	Dočasné
+	Thaw Mask	Rozmrazit masku
+	Twirl Clockwise	Vortikální vír po směru hodinových ručiček
+	Twirl Counterclockwise	Vortikální vír proti směru hodinových ručiček
+	Vertical Distortion	Vertikální zkreslení
+	Working Cmyk	Pracovní CMYK
+	Working Gray	Pracovní šedá
+	Working Rgb	Pracovní RGB
+	blue	modrá
+	gray	šedá
+	green	zelená
+	none	žádná
+	orange	oranžová
+	red	červená
+	violet	fialová
+	yellow	žlutá
+	Export As: {name}	Exportovat jako: {name}
+	Color Sampler Tool	Nástroj Vzorník barev
+	Proof Setup…	Nastavení nátlaku…
+	Toggle Layer Mask Overlay	Přepnout překrytí masky vrstvy
+	Increase Type Size	Zvětšit velikost textu
+	Decrease Type Size	Zmenšit velikost textu
+	Increase Type Size by 10	Zvětšit velikost textu o 10
+	Decrease Type Size by 10	Zmenšit velikost textu o 10
+	Target Composite Channel	Cílový složený kanál
+	Target Channel 3	Cílový kanál 3
+	Target Channel 4	Cílový kanál 4
+	Target Channel 5	Cílový kanál 5
+	Target Channel 6	Cílový kanál 6
+	Target Channel 7	Cílový kanál 7
+	Target Channel 8	Cílový kanál 8
+	Target Channel 9	Cílový kanál 9
+	Fill with Foreground Color	Vyplnit barvou popředí
+	Fill with Background Color	Vyplnit barvou pozadí
+	Fill with Foreground Color, Preserve Transparency	Vyplnit barvou popředí, zachovat průhlednost
+	Fill with Background Color, Preserve Transparency	Vyplnit barvou pozadí, zachovat průhlednost
+	Decrease Brush Size	Zmenšit velikost štětce
+	Increase Brush Size	Zvětšit velikost štětce
+	Decrease Brush Hardness	Zmenšit tvrdost štětce
+	Increase Brush Hardness	Zvětšit tvrdost štětce
+	Space	Mezerník
+	Hand Tool (hold)	Nástroj Ruka (podržet)
+	Zoom In (hold, drag to scrub)	Přiblížit (podržet, tažením provést zoom)
+	Zoom Out (hold)	Oddálit (podržet)
+	Erase with Brush or Pencil (hold)	Vymazat štětcem nebo tužkou (podržet)
+	Author Title	Titul autora
+	Copyright Url	URL autorských práv
+	Title	Název
+	Working-cmyk	Pracovní CMYK
+	Simulate Paper	Simulovat papír
+	Warming Filter (85)	Teplý filtr (85)
+	Cw	Po směru hodinových ručiček
+	Ccw	Proti směru hodinových ručiček
+	Nearest	Nejbližší
+	R G B	RGB
+	W:	Š:
+	A:	A:
+	Pattern Fill…	Výplň vzorkem…
+	Any	Libovolný
+	Cmyk	CMYK
+	Dont Enlarge	Nezvětšovat
+	Change Find	Změnit a najít
+	Case Sensitive	Rozlišovat velikost písmen
+	Whole Word	Celá slova
+	Forward	Vpřed
+	Checkerboard	Šachovnice
+	The document does not have an embedded colour profile. Working space: {working}.	Dokument neobsahuje vložený barevný profil. Pracovní prostor: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokument obsahuje vložený barevný profil, který neodpovídá pracovnímu prostoru.\\nVložený: {embedded}\\nPracovní: {working}
+cameraRaw	Balance	Vyvážení
+cameraRaw	Clarity	Zřetelnost
+cameraRaw	Color Mixer	Směšovač barev
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Křivka
+cameraRaw	Dehaze	Odstranit opar
+cameraRaw	Detail	Detail
+cameraRaw	Effects	Efekty
+cameraRaw	Exposure	Expozice
+cameraRaw	Feather	Rostlinné vlákno
+cameraRaw	Highlights	Světla
+cameraRaw	Midpoint	Středový bod
+cameraRaw	Midtones	Střední tóny
+cameraRaw	Radius	Poloměr
+cameraRaw	Roundness	Zaoblení
+cameraRaw	Saturation	Sytost
+cameraRaw	Shadows	Stíny
+cameraRaw	Size	Velikost
+cameraRaw	Texture	Textura
+colorRange	Invert	Invertovat
+document	Orientation	Orientace
+layerLabel	Magenta	Magenta
+layerLabel	Red	Červená
+layers	Fill	Výplň
+layers	Fill:	Výplň:
+shape	Appearance	Vzhled
+	2-Up	Dva pohledy (2-Up)
+	4-Up	Čtyři pohledy (4-Up)
+	Add another	Přidat další
+	Alt-drag a point to split it.	Stisknutím klávesy Alt a tažením za bod jej rozdělíte.
+	Art Box	Rám uměleckého díla
+	Auto Correction	Automatická korekce
+	Auto Scale Image	Automaticky škálovat obrázek
+	Bicubic Downsampling To	Bikubické zmenšování na
+	Bit Depth:	Barevných hloubka:
+	Black Color	Černá barva
+	Bleed Box	Rám pro přetahování přes okraj
+	Blue Primary	Modrá primární barva
+	Bounding Box	Ohraničující rámeček
+	Calibration	Kalibrace
+	Changes Allowed:	Povolené změny:
+	Chromatic Aberration	Chromaická aberace
+	Click a point to delete it	Kliknutím na bod jej odstraníte
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Kliknutí na bod: roh · Tažení z bodu: hladký · Tažení za držadlo: posunout samostatně
+	Click a segment to add a point · Drag to move it	Kliknutím na segment přidáte bod · Tažením jej přesunete
+	Click to add a point, drag it off the graph or right-click to remove it	Kliknutím přidáte bod, přetáhněte jej mimo graf nebo jej odstraňte kliknutím pravým tlačítkem myši
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Kliknutí: roh · Tažení: hladký ({alt}: ostrý hrot) · Kliknutí na první bod: zavřít · {key} dokončit
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Kliknutí: hladký bod · {alt}-kliknutí: roh · Tažením za bod jej přesunete · Kliknutí na první bod: zavřít · {key} dokončit
+	Color Handling:	Zpracování barev:
+	Colors:	Barvy:
+	Compatibility:	Kompatibilita:
+	Compression:	Komprese:
+	Computing…	Počítá se…
+	Copies:	Kopie:
+	Create PDF Layers from Top-Level Layers	Vytvořit vrstvy PDF z vrstev nejvyšší úrovně
+	Crop Box	Ořezový rámeček
+	Crop To:	Oříznout na:
+	Dither:	Rozptyl (Dither):
+	Do Not Downsample	Nezmenšovat vzorkování
+	Document Open Password:	Heslo pro otevření dokumentu:
+	Downsampling:	Zmenšování vzorkování:
+	Drag in the image with the Sampling Area tool to set the area.	Přetáhněte v obraze nástrojem Oblast vzorkování a nastavte oblast.
+	Drag to draw a path · {key} finish	Tažením nakreslíte cestu · {key} dokončit
+	Each page opens as one pixel layer, as in Photoshop.	Každá stránka se otevře jako jedna obrazová vrstva, stejně jako ve Photoshopu.
+	Editable Layers	Upravitelné vrstvy
+	Enable copying of text, images and other content	Povolit kopírování textu, obrázků a dalšího obsahu
+	Enable plaintext metadata	Povolit metadata v prostém textu
+	Enable text access of screen reader devices for the visually impaired	Povolit přístup k textu pro čtečky obrazovky pro zrakově postižené
+	Enter a Document Open Password, or untick Require a password to open the document.	Zadejte heslo pro otevření dokumentu nebo zrušte zaškrtnutí políčka Vyžadovat heslo pro otevření dokumentu.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Zadejte heslo oprávnění nebo zrušte zaškrtnutí políčka Použít heslo k omezení tiskových, úpravkových a dalších úloh.
+	Export As: {n} layers	Exportovat jako: {n} vrstev
+	Exported {n} files	Exportováno {n} souborů
+	Fix Blue/Yellow Fringe	Opravit modrý/žlutý okraj
+	Fix Green/Magenta Fringe	Opravit zelený/magenta okraj
+	Fix Red/Cyan Fringe	Opravit červený/kyanový okraj
+	Geometric Distortion	Geometrické skreslení
+	Geometry	Geometrie
+	Green Primary	Zelená primární barva
+	H:	V:
+	Horizontal Perspective	Horizontální perspektiva
+	Image Quality:	Kvalita obrázku:
+	Images	Obrázky
+	Import PDF	Importovat PDF
+	Import Styles… (.asl)	Importovat styly… (.asl)
+	Indicates	Indikuje
+	Lens Model	Model objektivu
+	Lens profiles aren't available	Profily objektivu nejsou k dispozici
+	Matte:	Maska pozadí (Matte):
+	Media Box	Rám média
+	Metadata:	Metadata:
+	No lens profile selected	Není vybrán žádný profil objektivu
+	No styles (Window › Styles)	Žádné styly (Okno › Styly)
+	Notices	Poznámky
+	Open As:	Otevřít jako:
+	Optics	Optika
+	Output To	Výstup do
+	PDF/X files can't have passwords.	Soubory PDF/X nemohou mít hesla.
+	Page Options	Možnosti stránky
+	Pages	Stránky
+	Paper:	Papír:
+	Password	Heslo
+	Percent:	Procenta:
+	Permissions Password:	Heslo oprávnění:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop a PhotoSplice znovu otevřou PDF s jeho vrstvami. Ostatní aplikace zobrazí jeho stránku.
+	Position:	Pozice:
+	Preserve Photoshop Editing Capabilities	Zachovat možnosti úprav ve Photoshopu
+	Print Size:	Velikost tisku:
+	Printer Profile:	Profil tiskárny:
+	Printer:	Tiskárna:
+	Printing Allowed:	Povoleno tisknout:
+	Quality:	Kvalita:
+	Red Primary	Červená primární barva
+	Remove Distortion	Odstranit zkreslení
+	Rendering Intent:	Způsob převodu (Rendering Intent):
+	Require a password to open the document	Pro otevření dokumentu vyžadovat heslo
+	Reset all settings	Obnovit všechna nastavení
+	Rust Crates	Rustové komponenty (Crates)
+	Sampling Area Tool	Nástroj Oblast vzorkování
+	Search Criteria	Kritéria vyhledávání
+	Security	Zabezpečení
+	Show Sampling Area	Zobrazit oblast vzorkování
+	Standard:	Standard:
+	Straighten Tool	Nástroj pro narovnání
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Text se otevře jako textové vrstvy, vektorová grafika jako vrstvy tvarů, obrázky jako obrazové vrstvy.
+	The Document Open Password and the Permissions Password can't be the same.	Heslo pro otevření dokumentu a heslo oprávnění se nesmí shodovat.
+	Third-Party Notices…	Upozornění třetích stran…
+	This PDF has no images.	Tento dokument PDF neobsahuje žádné obrázky.
+	This PDF is password-protected. Enter its password to see its pages.	Tento dokument PDF je chráněn heslem. Zadejte heslo pro zobrazení jeho stránek.
+	Trim Box	Ořezový rámeček (Trim Box)
+	Units:	Jednotky:
+	Use a password to restrict printing, editing and other tasks	Použít heslo k omezení tisku, úprav a dalších úkolů
+	Vertical Perspective	Vertikální perspektiva
+	Vignette	Vinětace
+	Web Snap:	Přichycení k webu:
+	White Color	Bílá barva
+	fits what's on the page	odpovídá obsahu stránky
+	for images above	pro obrázky výše
+	per page	za stránku
+	{n} colors	{n} barev
+	{n} of {count} images selected	{n} z {count} vybraných obrázků
+	{n} of {count} pages selected	{n} z {count} vybraných stránek
+	{n} quality	{n} kvalita
+	{n}% dither	{n}% rozptyl (dither)
+	{palette} palette	paleta {palette}

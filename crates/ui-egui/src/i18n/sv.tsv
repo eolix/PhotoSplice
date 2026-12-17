@@ -2064,3 +2064,2335 @@
 	Faster	Snabbare
 	More Accurate	Mer exakt
 	Reset	Återställ
+	Channel Color	Kanalhuvudfärg
+	Color Indicates:	Färgen indikerar:
+	Solidity:	Soliditet:
+	Ink Characteristics	Bläckegenskaper
+	Paper Width	Pappersbredd
+	Paper Height	Pappershöjd
+	Columns	Kolumner
+	Rows	Rader
+	Number	Nummer
+	Margin	Marginal
+	Top:	Överkant:
+	Left:	Vänster:
+	Bottom:	Underkant:
+	Right:	Höger:
+	Target:	Mål:
+	Selected Artboards	Valda ritytor
+	Center Columns	Centrera kolumner
+	Clear Existing Guides	Rensa befintliga stödlinjer
+	Invalid guide layout	Ogiltig stödlinjelayout
+	Leave empty for automatic size	Lämna tomt för automatisk storlek
+	5 Columns, 3 Rows	5 kolumner, 3 rader
+	8 Columns	8 kolumner
+	12 Columns	12 kolumner
+	Selected	Valda
+	Scope	Omfattning
+	Top Left	Över vänster
+	Top Right	Över höger
+	Bottom Left	Under vänster
+	Bottom Right	Under höger
+	Open EXR Parts…	Öppna EXR-delar…
+	Add beauty precomp from the AOVs	Lägg till skönhetsförkomposition från AOV:er
+	Remove from Recent	Ta bort från Senaste
+	Remove {name} from Recent	Ta bort {name} från Senaste
+	Minimize	Minimera
+	Maximize	Maximera
+	Restore	Återställ
+	{name} can't keep everything in this document	{name} kan inte behålla allt i det här dokumentet
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Välj ett format som behåller det, till exempel Photoshop (PSD), eller spara en kopia.
+	Source Files	Källfiler
+	Use:	Använd:
+	Files	Filer
+	Add Open Files	Lägg till öppna filer
+	Sort By Name	Sortera efter namn
+	Attempt to Automatically Align Source Images	Försök att justera källbilder automatiskt
+	Create Smart Object after Loading Layers	Skapa smart objekt efter inläsning av lager
+	Show in Explorer	Visa i Utforskaren
+	Show in Folder	Visa i mapp
+	Add to Dictionary	Lägg till i ordlista
+	No Spelling Suggestions	Inga stavningsförslag
+	Delete and Fill Selection	Ta bort och fyll markering
+	Transform Again on a Copy	Transformera igen på en kopia
+	Set horizontal skew	Ställ in horisontell snedställning
+	Set vertical skew	Ställ in vertikal snedställning
+	Background from Layer	Bakgrund från lager
+	Background From Layer	Bakgrund från lager
+	Use Global Light	Använd globalt ljus
+	Choose Stack Mode:	Välj stapelläge:
+	Merge Group	Slå ihop grupp
+	Select Layer Above	Välj lager ovanför
+	Select Layer Below	Välj lager nedanför
+	Select Top Layer	Välj det översta lagret
+	Select Bottom Layer	Välj det nedersta lagret
+	Add Layer Above to Selection	Lägg till lager ovanför i markering
+	Add Layer Below to Selection	Lägg till lager nedanför i markering
+	Smart Radius	Smart radie
+	Shift Edge	Flytta kant
+	Decontaminate	Dekonaminera
+	Output	Utdata
+	Refine Edge	Finjustera kant
+	No pin selected	Ingen nål vald
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Klicka på bilden för att lägga till en nål; dra en nål för att flytta den, eller dess ring för att ändra skärpan. Ta bort tar bort den valda nålen.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Dra handtagen på konturen för att ändra storlek och rotera den, kvadraten för att runda av hörnen och punkterna inuti för att ställa in var skärpan börjar.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Dra nålen för att flytta bandet, eller dess ring för att ändra skärpan. Dra de helt dras linjerna för att bredda det skarpa bandet, de streckade linjerna för att ställa in övergången och punkterna för att rotera det.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Dra handtagen på konturen för att ändra storlek och rotera den; ringen ställer in skärpevinkeln.
+	80%	80 %
+	85%	85 %
+	90%	90 %
+	95%	95 %
+	Reset Tool	Återställ verktyg
+	Reset All Tools	Återställ alla verktyg
+	Reset all tools to their default settings?	Vill du återställa alla verktyg till standardinställningarna?
+	Pro Light Gray Theme	Pro-tema i ljusgrått
+	Pro Light Theme	Ljust pro-tema
+	Adwaita Light Theme	Adwaita, ljust tema
+	Adwaita Dark Theme	Adwaita, mörkt tema
+	Solarized dark	Solarized, mörkt
+	Solarized Dark Theme	Solarized, mörkt tema
+	Breeze dark	Breeze, mörkt
+	Breeze Dark Theme	Breeze, mörkt tema
+	Breeze light	Breeze, ljust
+	Breeze Light Theme	Breeze, ljust tema
+	Soft dark	Mjukt, mörkt
+	Soft light	Mjukt, ljust
+	Soft Dark Theme	Mjukt mörkt tema
+	Soft Light Theme	Mjukt ljust tema
+	PhotoSplice Website	PhotoSplice-webbplats
+	PhotoSplice on GitHub	PhotoSplice på GitHub
+	ArtCraft Website	ArtCraft-webbplats
+	Join the ArtCraft Discord…	Gå med i ArtCrafts Discord…
+	Refine Strokes	Finjustera penseldrag
+	All shortcuts reset to PhotoSplice defaults.	Alla kortkommandon har återställts till PhotoSplice-standard.
+	Add Mask to Selection	Lägg till mask i markering
+	Subtract Mask from Selection	Subtrahera mask från markering
+	Intersect Mask with Selection	Intersektionsmask med markering
+	Custom background color	Anpassad bakgrundsfärg
+	Save Settings…	Spara inställningar…
+	Load Settings…	Läs in inställningar…
+	Save these settings as a Camera Raw .xmp file	Spara dessa inställningar som en Camera Raw .xmp-fil
+	Load settings from a Camera Raw .xmp file	Läs in inställningar från en Camera Raw .xmp-fil
+	Loaded Camera Raw settings from {file}	Läste in Camera Raw-inställningar från {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Läste in Camera Raw-inställningar från {file} ({n} stöds inte)
+	Automatic	Automatisk
+	Bicubic Smoother (enlargement)	Bikubisk mjukare (förstoring)
+	Bicubic Sharper (reduction)	Bikubisk skarpare (förminskning)
+	Manage submitted jobs in the system print queue	Hantera skickade jobb i systemets utskriftskö
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Klicka: hörn · Dra: mjuk · {alt}-dra: bryt handtag · Klicka eller dra i första punkten: stäng · {key}: slutför · Esc: avbryt
+	Add Shortcut	Lägg till kortkommando
+	Delete layer ‘{name}’?	Vill du ta bort lagret ”{name}”?
+	Delete {count} layers? {names}	Vill du ta bort {count} lager? {names}
+	Delete layer?	Vill du ta bort lagret?
+	The document is closed	Dokumentet är stängt
+	The document or selected layers changed. Please request deletion again.	Dokumentet eller de valda lagren har ändrats. Begär borttagning igen.
+	Missing delete command	Saknar borttagningskommando
+	Invalid delete command	Ogiltigt borttagningskommando
+	Layer deleted, but confirmation preference could not be saved: {error}	Lagret har tagits bort, men bekräftelsepreferensen kunde inte sparas: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Inbyggd fil-drag-och-släpp är inte tillgänglig
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Inbyggd fil-drag-och-släpp stöds inte på Wayland än. Använd Arkiv › Öppna, eller kopiera bilden i filhanteraren och klistra in den med {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	För att släppa filer, starta PhotoSplice under XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Eller ställ in Inställningar › Prestanda › Linux-bildskärmsserver till X11: PhotoSplice startar då alltid under XWayland.
+	Edit › Paste	Redigera › Klistra in
+	Use File › Open, or paste a copied image with {paste}.	Använd Arkiv › Öppna, eller klistra in en kopierad bild med {paste}.
+	Fill Screen	Fyll skärmen
+	Gradient Preset Options	Alternativ för övertoningsförinställningar
+	Import .GRD	Importera .GRD
+	Choose a gradient file (.grd).	Välj en övertoningsfil (.grd).
+	Import brushes (.abr)	Importera penslar (.abr)
+	Join us on Discord	Gå med oss på Discord
+	Refine	Finjustera
+	Remove Tool	Borttagningsverktyg
+	Import Shortcuts…	Importera kortkommandon…
+	Load a keyboard shortcut set saved as .kys	Läs in en uppsättning kortkommandon sparade som .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Importerade {n} kortkommandon från {file}. Klicka på OK för att behålla dem.
+	{n} commands are not in PhotoSplice.	{n} kommandon finns inte i PhotoSplice.
+	Keyboard shortcuts imported	Kortkommandon importerades
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Din uppsättning kortkommandon {set} används här: {n} kortkommandon skiljer sig från standardvärdena. Redigera › Kortkommandon visar dem; Återställ alla till standard ångrar detta.
+	Import keyboard shortcuts?	Vill du importera kortkommandon?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice hittade din uppsättning kortkommandon {set} från ett annat bildredigeringsprogram på den här datorn: {n} av dess kortkommandon skiljer sig från PhotoSplices. Vill du importera den?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Redigera › Kortkommandon › Återställ alla till standard ångrar en import.
+	Don't Import	Importera inte
+	The keyboard shortcut set was not imported: {error}	Uppsättningen kortkommandon kunde inte importeras: {error}
+	Symmetry Off	Symmetri avstängd
+	Location	Plats
+	Location:	Plats:
+	Slant	Lutning
+	New Document With Mask	Nytt dokument med mask
+	New Layer With Mask	Nytt lager med mask
+	New Layer	Nytt lager
+	Save Preset…	Spara förinställning…
+	Preset Name	Förinställningsnamn
+	No saved presets yet.	Inga sparade förinställningar ännu.
+	ArtCraft	ArtCraft
+	Block	Block
+	Default PhotoSplice Size	Standardstorlek för PhotoSplice
+	Single Row Marquee Tool	Markeringsverktyg för enskild rad
+	Single Column Marquee Tool	Markeringsverktyg för enskild kolumn
+	Horizontal Type Mask Tool	Verktyg för horisontell textmask
+	Vertical Type Mask Tool	Verktyg för vertikal textmask
+	Could not use the move tool because the layer is locked.	Det gick inte att använda flyttverktyget eftersom lagret är låst.
+	Could not complete the Free Transform command because the layer is locked.	Det gick inte att slutföra kommandot Fri transformering eftersom lagret är låst.
+	Direct Selection Tool	Direktmarkeringsverktyg
+	Add Anchor Point Tool	Verktyg för att lägga till ankarpunkt
+	Delete Anchor Point Tool	Verktyg för att ta bort ankarpunkt
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Klicka på ett segment för att lägga till en ankarpunkt · {alt}-klicka på en ankarpunkt för att ta bort den
+	Click an anchor point to delete it · {alt}-click a segment to add one	Klicka på en ankarpunkt för att ta bort den · {alt}-klicka på ett segment för att lägga till en
+	Convert Point Tool	Verktyg för att omvandla punkt
+	Pro (Light)	Pro (ljust)
+	Pro (Light Gray)	Pro (ljusgrått)
+	Rasterize Layers	Rasterisera lager
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} lager|{n} lager
+	Show canvas dots	Visa dukpunkter
+	Clip thumbnails to layer bounds	Beskär miniatyrer till lagergränser
+	Lossless	Förlustfri
+	Low resolution previews	Förhandsvisningar i låg upplösning
+	Open in camera raw	Öppna i Camera Raw
+	Pro light	Pro ljust
+	Pro light gray	Pro ljusgrått
+	Enable animations	Aktivera animationer
+	Show highlight on rollover	Visa markering vid muspekarens svävning
+	System title bar	Systemtitelfält
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita mörkt
+	Update the current brush with these settings	Uppdatera den aktuella penseln med dessa inställningar
+	Import Brushes… (.abr or image)	Importera penslar… (.abr eller bild)
+	Import Brush from Image…	Importera pensel från bild…
+	More documents	Fler dokument
+	Rasterize Layer Style	Rasterisera lagerstil
+	New Brush Preset…	Ny penstelförinställning…
+	Capture Brush Size in Preset	Spara penselstorlek i förinställning
+	Include Tool Settings	Inkludera verktygsinställningar
+	Include Color	Inkludera färg
+	Enter a name for the brush preset	Ange ett namn för penstelförinställningen
+	A brush preset with this name already exists	En penstelförinställning med detta namn finns redan
+	Brush Preset Options	Alternativ för penselförinställningar
+	Brush Name	Penselnamn
+	Brush Stroke	Penseldrag
+	Brush Tip	Penselspets
+	Mixer Brush Tool	Blandningspensel
+	Color Replacement Tool	Färgbytesverktyg
+	Gradient Editor	Övertoningsredigerare
+	Gradient picker	Övertoningsväljare
+	Gradient stops	Övertoningsstopp
+	Save As Preset	Spara som förinställning
+	The gradient the Gradient tool paints with	Övertoningen som övertoningsverktyget målar med
+	Adds the current gradient to the Gradients panel	Lägger till den aktuella övertoningen i panelen Övertoningar
+	Linux display server	Linux-bildskärmsserver
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Dokumentet ”{name}” har inget inbäddat {mode}-profil.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Dokumentet ”{name}” har en inbäddad färgprofil som inte matchar det aktuella {mode}-arbetsutrymmet.
+	Working: {working}	Arbetsyta: {working}
+	Developing {name}	Utvecklar {name}
+	Opened {name}	Öppnade {name}
+	Saved {name}	Sparade {name}
+	Saving {name}	Sparar {name}
+	Saving {percent}	Sparar {percent}
+	A save to {name} is still running; try again when it finishes	En sparpaus till {name} körs fortfarande; försök igen när den är klar
+	{label} is writing the file and can no longer be cancelled	{label} skriver filen och kan inte längre avbrytas
+	Color Range	Färgintervall
+	Adaptive Wide Angle	Adaptiv vidvinkel
+	Chalk & Charcoal	Krita och kol
+	Charcoal	Kol
+	Chrome	Krom
+	Conté Crayon	Conté-krita
+	Graphic Pen	Grafisk penna
+	Halftone Pattern	Halvtonsmönster
+	Note Paper	Anteckningspapper
+	Photocopy	Fotokopia
+	Plaster	Gips
+	Reticulation	Reticulation
+	Stamp	Stämpel
+	Torn Edges	Rivna kanter
+	Water Paper	Vattenpapper
+	Pencil	Penna
+	Clone Stamp	Klondstämpel
+	Dodge	Efterbelysning
+	Burn	Skuggning
+	Quick Selection	Snabbmarkering
+	History Brush	Historikpensel
+	Color Replacement	Färgbyte
+	New Group	Ny grupp
+	Layer Comp	Skiktkomposition
+	Alpha	Alfa
+	Make	Tillverkare
+	Model	Modell
+	F	F
+	Artist	Konstnär
+	Spot Color	Dekorfärg
+	Roman	Romersk
+	Bold Italic	Fet kursiv
+	Justification	Marginaljustering
+	Symbols	Symboler
+	Punctuation	Skiljetecken
+	Make Work Path	Skapa arbetsbana
+	Make Selection	Gör till markering
+	Fill Path	Fyll bana
+	Stroke Path	Konturera bana
+	Delete Path	Ta bort bana
+	W	B
+	H	H
+	Ruler	Linjal
+	New Layer Comp	Ny skiktkomposition
+	Duplicate Layer Comp	Duplicera skiktkomposition
+	Rename Layer Comp	Byt namn på skiktkomposition
+	Apply Layer Comp	Tillämpa skiktkomposition
+	Update Layer Comp	Uppdatera skiktkomposition
+	Method	Metod
+	Author	Upphovsman
+	Software	Programvara
+	Pencil Tool	Penna
+	Pixel	Pixel
+	Adjustment	Justeringslager
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Dra (lasso) eller klicka på punkter (polygonal) · {add} lägg till · {sub} dra ifrån
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Dra en beskäringsruta · dra inuti för att flytta · kanterna ändrar storlek ({ratio} proportion, {centre} mitt) · Mellanslag flyttar under ritning · piltangenter finjusterar · X växlar orientering · {commit} utför · Esc avbryter
+	{mode} Color · {bits} bit	{mode}-färg · {bits} bitar
+	Scrubby Zoom	Snabbzoom
+	Auto Erase	Radera automatiskt
+	Color Adaptation	Färgadaption
+	Preserve Transparency	Bevara transparens
+	New Style…	Ny stil…
+	shortcut	kortkommando
+	Saved	Sparad
+	Arc	Båge
+	Arch	Bågformad
+	Bulge	Utbuktning
+	Shell Lower	Skalnedre
+	Shell Upper	Skalövre
+	Flag	Fluga
+	Fish	Fisk
+	Wave	Våg
+	Rise	Stigning
+	Inflate	Blås upp
+	Twist	Snurra
+	Squeeze	Krymp
+	Mask	Mask
+	Channel	Kanal
+	Rectangle	Rektangel
+	New Channel	Ny kanal
+	Save Selection	Spara markering
+	Load Selection	Indikera markering
+	Shadow Clipping Warning (U)	Varning för skuggklippning (U)
+	Highlight Clipping Warning (O)	Varning för högrodersurklippning (O)
+	Show Lab Color Readouts	Visa Lab-färgvärden
+	Show Vectorscope	Visa vektorskop
+	Show Red at 3 o'clock	Visa rött vid klockan 3
+	Show Skin Tone Indicator	Visa hudtonsindikator
+	Tone Histogram	Tonhistogram
+	Show Selected Region	Visa markerat område
+cameraRaw	Light	Ljus
+	Camera Raw Filter ({layer})	Camera Raw-filter ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Ljusare toner
+cameraRaw	Darks	Mörkare toner
+cameraRaw	Red	Rött
+cameraRaw	Orange	Orange
+cameraRaw	Yellow	Gult
+cameraRaw	Green	Grönt
+cameraRaw	Aqua	Cyan
+cameraRaw	Blue	Blått
+cameraRaw	Purple	Lila
+cameraRaw	Magenta	Magenta
+cameraRaw	Blending	Blandning
+cameraRaw	Tint	Färgton
+cameraRaw	Temperature	Färgtemperatur
+cameraRaw	Amount	Mängd
+	Patch Tool	Kopieringspensel
+	Transform On Drop	Transformera vid släpp
+	Scale or rotate the moved area, then press {key}	Ändra storlek eller rotera det flyttade området och tryck sedan på {key}
+	Now drag the selection onto another area	Dra nu markeringen till ett annat område
+	No patterns	Inga mönster
+	Enable {name}	Aktivera {name}
+	Hold Alt while drawing for straight segments	Håll Ned Alt medan du ritar för raka segment
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Dra eller klicka på polygonpunkter · håll Ned Alt under lasso för raka segment · {add} lägg till · {sub} före ritning drar ifrån
+	Targa Options	Targa-alternativ
+	24 bits/pixel	24 bitar/pixel
+	32 bits/pixel	32 bitar/pixel
+	Style {name} saved	Stilen {name} har sparats
+	Make Default	Gör till standard
+	Reset to Default	Återställ till standard
+	Full-resolution preview unavailable	Förhandsvisning i full upplösning är inte tillgänglig
+	Magnetic Lasso Tool	Magnetiskt lasso
+	Frequency	Frekvens
+	Use tablet pressure to change pen width	Använd plattans tryckkänslighet för att ändra pennans bredd
+	About	Om PhotoSplice
+	Contributors	Medarbetare
+	Models	Modeller
+	Sort	Sortera
+	Username	Användarnamn
+	Display name	Visningsnamn
+	Real name	Verkligt namn
+	Reverse the order	Omvänd ordning
+	Grab bag	Blandat innehåll
+	Table	Tabell
+	Name (A–Z)	Namn (A–Z)
+	Merged PRs	Sammanslagna pull-requests
+	Commits	Incheckningar
+	Lines added	Tillagda rader
+	Lines deleted	Borttagna rader
+	Line delta	Radskillnad
+	Binary assets added	Tillagda binära tillgångar
+	Binary assets removed	Borttagna binära tillgångar
+	First commit	Första incheckning
+	First	Första
+	Last commit	Senaste incheckning
+	Last	Senaste
+	Contributors: {contributors} · Commits: {commits}	Medarbetare: {contributors} · Incheckningar: {commits}
+	No contributor data was built into this copy.	Inga medarbetardata har inkluderats i denna version.
+	No model credits were built into this copy.	Inga modellkrediter har inkluderats i denna version.
+	Company	Företag
+	Version	Version
+	% of all commits	% av alla incheckningar
+	Lines +/−	Rader +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR, {commits} incheckningar, +{added} / −{deleted} rader (Δ {delta}), +{binAdded} / −{binDeleted} binära tillgångar, {first} – {last}
+	Blend If:	Blanda om:
+	Channels:	Kanaler:
+	Knockout	Utskärning
+	Create new swatch	Skapa nytt färgruta
+	New Swatch…	Ny färgruta…
+	New Swatch Group…	Ny färgrutegrupp…
+	Import Swatches…	Importera färgrutor…
+	Replace Swatches…	Ersätt färgrutor…
+	Export Swatches…	Exportera färgrutor…
+	Export Swatches for Exchange…	Exportera färgrutor för utbyte…
+	Reset Swatches	Återställ färgrutor
+	Add to Swatches	Lägg till i färgrutor
+	Apply At Canvas Bounds	Tillämpa vid dukens kanter
+	Color Picker (Text Color)	Färgval (Textfärg)
+	Color Picker ({name})	Färgval ({name})
+	Color Picker (Fill Color)	Färgval (Fyllnadsfärg)
+	Fill color	Fyllnadsfärg
+	Color Picker (Stroke Color)	Färgval (Konturfärg)
+	Stroke color	Konturfärg
+	Pick screen color	Hämta skärmfärg
+	Sample a pixel anywhere on the screen	Samla ett pixelvärde var som helst på skärmen
+	Click to pick · Esc to cancel	Klicka för att välja · Esc för att avbryta
+	Pick a screen pixel or press Esc to cancel	Välj en skärmpixel eller tryck på Esc för att avbryta
+	Scroll to zoom	Rulla för att zooma
+	Drag to pan · Scroll to zoom · Double-click to fit	Dra för att panorera · Rulla för att zooma · Dubbelklicka för att passa in
+	Show/Hide All Panels	Visa/dölj alla paneler
+	Show/Hide Panels	Visa/dölj paneler
+	Could not open	Det gick inte att öppna
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: sökvägen är inte giltig Unicode; byt namn på filen och öppna den igen.
+	Contents:	Innehåll:
+	Custom Pattern:	Anpassat mönster:
+	Foreground Color	Förgrundsfärg
+	Color…	Färg…
+	50% Gray	50 % grå
+	{size} (was {old})	{size} (var {old})
+	Cone	Kon
+	Cone (Inverted)	Kon (omvänd)
+	Domed	Välvd
+	Domed (Inverted)	Välvd (omvänd)
+	Diagonal (Descending)	Diagonalt (fallande)
+	Contour Editor	Konturredigerare
+	Anti-aliased	Kantutjämning
+	Corner	Hörn
+	Gloss Contour	Glanskontur
+	Contour	Kontur
+	Cone - Inverted	Kon - omvänd
+	Cove - Deep	Vik - djup
+	Cove - Shallow	Vik - grund
+	Half Round	Halvcirkel
+	Ring	Ring
+	Ring - Double	Ring - dubbel
+	Rolling Slope - Descending	Rullande sluttning - fallande
+	Rounded Steps	Rundade steg
+	Sawtooth 1	Sågtand 1
+	Red Eye Tool	Röda ögon-verktyg
+	Red Eye	Röda ögon
+	Pupil Size	Pupillstorlek
+	Darken Amount	Mörkningsmängd
+	Click a red pupil to neutralize it	Klicka på en röd pupill för att neutralisera den
+	open source	öppen källkod
+	…and {n} more	…och {n} till
+	Eyedroppers:	Färgpipetter:
+	Set Black Point	Ange svartpunkt
+	Set Neutral Gray Point	Ange neutral gråpunkt
+	Set White Point	Ange vitpunkt
+	Unavailable in this color mode	Inte tillgängligt i detta färgläge
+	Selection Preview:	Förhandsvisning av markering:
+	Black Matte	Svart matta
+	White Matte	Vit matta
+	Seafoam	Havsskum
+	Indigo	Indigo
+	Fuchsia	Fuchsia
+	Violet	Violett
+	Large document: redrawing on the CPU	Stort dokument: ritar om på CPU:n
+	Redrawing	Ritar om
+	This redraw took {seconds} s on the CPU.	Denna omritning tog {seconds} s på CPU:n.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Ändringar som påverkar hela dokumentet, som ett lagers blandningsläge, opacitet eller synlighet, ritar om hela dokumentet.
+	The GPU compositor wasn't used: {reason}	GPU-kompositören användes inte: {reason}
+fontWeight	Thin	Tunn
+fontWeight	ExtraLight	Extra lätt
+fontWeight	Light	Lätt
+fontWeight	Regular	Normal
+fontWeight	Medium	Medium
+fontWeight	SemiBold	Halvfet
+fontWeight	Bold	Fet
+fontWeight	ExtraBold	Extra fet
+fontWeight	Black	Svart
+fontWeight	Italic	Kursiv
+	Pattern Stamp Tool	Mönsterstämpel
+	Pattern Stamp	Mönsterstämpelverktyg
+	Impressionist	Impressionistisk
+	Rotate View	Rotera vy
+	Rotate View Tool	Rotera vy-verktyg
+	Reset View	Återställ vy
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Dra runt mitten för att rotera vyn  ·  Skift begränsar till 15°
+	Dual Axis	Dubbelaxel
+	Diagonal	Diagonal
+	Transform Symmetry	Transformera symmetri
+	Point Sample	Punktprov
+	3 by 3 Average	3 × 3 medelvärde
+	5 by 5 Average	5 × 5 medelvärde
+	11 by 11 Average	11 × 11 medelvärde
+	31 by 31 Average	31 × 31 medelvärde
+	51 by 51 Average	51 × 51 medelvärde
+	101 by 101 Average	101 × 101 medelvärde
+	Sample Size:	Provstorlek:
+	All Layers No Adjustments	Alla lager utan justeringar
+	Current & Below No Adjustments	Aktuellt och nedan utan justeringar
+	Show Sampling Ring	Visa provtagningsring
+	Out of gamut for printing: click for the nearest printable colour	Utanför tryckbart omfång: klicka för närmaste tryckbara färg
+	Not a web colour: click for the nearest web colour	Inte en webbfärg: klicka för närmaste webbfärg
+	Color to Alpha…	Färg till alfa…
+	Transparency Threshold	Transparensgräns
+	Opacity Threshold	Opacitetsgräns
+	PhotoSplice — Screen Color Picker	PhotoSplice — Skärmfärgval
+	Rasterize svg groups deeper than	Rasterisera SVG-grupper djupare än
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 stänger av denna tröskel; SVG-grupper som är kapslade djupare än 100 nivåer rasteriseras alltid.
+	Rule of Thirds	Tredjedelsregeln
+	Triangle	Triangel
+	Golden Ratio	Gyllene snittet
+	Golden Spiral	Gyllene spiral
+	Auto Show Overlay	Visa överlagring automatiskt
+	Always Show Overlay	Visa alltid överlagring
+	Never Show Overlay	Visa aldrig överlagring
+	Cycle Overlay	Växla överlagring
+	Cycle Orientation	Växla orientering
+	Set the overlay options for the Crop tool	Ange överlagringsalternativ för beskärningsverktyget
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-klick gick till skrivbordet, vilket flyttar fönster med Alt-dragning. Ställ in dess fönsterflytttangent på Super, eller lås fast Alt under Fönster › Modifieringstangenter.
+	Color Picker (Layer Style Color)	Färghämtare (Färg för lagerstil)
+	Auto Hide Notifications	Dölj meddelanden automatiskt
+	Notification Duration (seconds)	Meddelandets varaktighet (sekunder)
+	Bundle Arrow-Key Nudges	Gruppera piltangentsförskjutningar
+	Nudge Bundle Pause (ms)	Paus för förskjutningsgrupp (ms)
+	Appearance Mode	Utseendeläge
+	Dark Theme	Mörkt tema
+	Light Theme	Ljust tema
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Nästa utseendeläge
+	Sync with system	Synkronisera med systemet
+	Active	Aktiv
+	Color Picker (Solid Color)	Färghämtare (Enfärgad)
+	Straighten the image by drawing a line on it	Rätas ut bilden genom att rita en linje på den
+	Set additional Crop options	Ange ytterligare beskärningsalternativ
+	Show Cropped Area	Visa beskuret område
+	Enable Crop Shield	Aktivera beskärningssköld
+	Match Canvas	Matcha duken
+	Auto Adjust Opacity	Justera opacitet automatiskt
+	Crop Shield color	Färg för beskärningssköld
+	Color Picker (Crop Shield Color)	Färghämtare (Färg för beskärningssköld)
+	From Center	Från mitten
+	Link radii	Länka radier
+	Star Ratio:	Stjärnförhållande:
+	Create Rectangle	Skapa rektangel
+	Create Ellipse	Skapa ellips
+	Create Triangle	Skapa triangel
+	Create Polygon	Skapa polygon
+	Pressure curve	Tryckkurva
+	Click to add a point, right-click to remove	Klicka för att lägga till en punkt, högerklicka för att ta bort
+	Some brush presets could not be loaded	Vissa penselförinställningar kunde inte läsas in
+	Retry saving presets	Försök spara förinställningar igen
+	Brush preset changes are not saved: {error}	Ändringar av penselförinställningar sparas inte: {error}
+	Keep this tab open to retain your brushes.	Håll den här fliken öppen för att behålla dina penslar.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Webbläsarlagring är inte tillgänglig; penslar gäller endast för sessionen. Håll den här fliken öppen för att behålla dem.
+	Saving brush presets… Keep this tab open until saving finishes.	Sparar penselförinställningar… Håll den här fliken öppen tills sparandet är klart.
+	Reflect	Reflektion
+	Glow	Glöd
+	Negation	Negation
+	XOR	XOR
+	Color Burn (Paint.NET)	Color Burn (Paint.NET)
+	Color Dodge (Paint.NET)	Color Dodge (Paint.NET)
+	Stroke Options	Linjealternativ
+	Solid	Solid
+	Dashed	Streckad
+	Dotted	Prickad
+	Alignment	Justering
+	Caps	Ändar
+	Butt / Flat	Rakt / Platt
+	Corners	Hörn
+	Miter	Spetsigt
+	Round	Runt
+	Bevel	Fasetterat
+	Miter limit	Miter-gräns
+	Dashed line	Streckad linje
+	Dash	Streck
+	Gap	Mellanrum
+	Dash / gap lengths × stroke width	Streck- / mellanrumslängder × linjebredd
+	Add pair	Lägg till par
+	Remove pair	Ta bort par
+	Dash offset	Streckförskjutning
+	Open paths use centered strokes	Öppna banor använder centrerade linjer
+	Use finite lengths and a positive pattern total	Använd ändliga längder och en positiv mönstertotal
+	No subject found — try Object Selection or the Lasso	Inget motiv hittades – prova Objektmarkering eller Lasso
+	Quick Selection found nothing there	Snabbmarkering hittade inget där
+	Object Selection found nothing there — try a tighter rectangle	Objektmarkering hittade inget där – prova en tightare rektangel
+	No subject found — try a rectangle around the object	Inget motiv hittades – prova en rektangel runt objektet
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Klicka på den första punkten eller tryck på {key} för att stänga · {del} tar bort en punkt · Esc avbryter
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Klicka och flytta sedan längs en kant · klicka för att fästa en punkt · {alt}-klicka för ett rakt segment · dubbelklicka för att stänga
+	Follows only edges this close to the pointer ([ and ] change it)	Följer endast kanter så här nära pekaren ([ och ] ändrar det)
+	Higher values follow only edges that contrast sharply with their surroundings	Högre värden följer endast kanter som kontrasterar kraftigt mot omgivningen
+	How often fastening points are placed by themselves	Hur ofta fästpunkter placeras ut automatiskt
+	Appearance Settings…	Utseendeinställningar…
+	Add to favorites	Lägg till i favoriter
+	Remove from favorites	Ta bort från favoriter
+	Camera Data	Kameradata
+cameraData	Make	Tillverkare
+cameraData	Model	Modell
+cameraData	Date Taken	Fotograferingsdatum
+cameraData	Exposure	Exponeringstid
+cameraData	F-Stop	Bländare
+cameraData	ISO Speed	ISO-tal
+cameraData	Focal Length	Brännvidd
+cameraData	Focal Length (35 mm)	Brännvidd (35 mm)
+cameraData	Lens	Objektiv
+	Activate Panel	Aktivera panel
+	Change Panel Group	Ändra panelgrupp
+	Change Panel Layout	Ändra panellayout
+	Close Panel	Stäng panel
+	Dock Panel	Docka panel
+	Float Panel	Flytande panel
+	Move Panel	Flytta panel
+	Group with	Gruppera med
+	Panel menu	Panelmeny
+	Resize panel window	Ändra storlek på panelfönster
+	Resize panels	Ändra storlek på paneler
+	Use Classic Mode	Använd klassiskt läge
+	Auto Center Preview	Centrera förhandsvisning automatiskt
+	Next Document	Nästa dokument
+	Previous Document	Föregående dokument
+	W x H x Resolution	B x H x Upplösning
+	Front Image	Framsidesbild
+	Frame Tool	Ramarverktyg
+	Create a new rectangular frame	Skapa en ny rektangulär ram
+	Create a new elliptical frame	Skapa en ny elliptisk ram
+	Include in playback	Inkludera i uppspelning
+	Perspective Crop Tool	Perspektivbeskärningsverktyg
+	Show Grid	Visa rutnät
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Dra en ruta eller klicka på fyra hörn · dra hörnen till kanterna på en snedställd form · {commit} utför · Esc avbryter
+	Artboard Tool	Arbetsyta-verktyg
+	Make Portrait	Gör stående
+	Make Landscape	Gör liggande
+	Add New Artboard	Lägg till ny arbetsyta
+	Freeform Pen Tool	Frihands-pennverktyg
+	Curvature Pen Tool	Kurvpennverktyg
+	Curve Fit:	Kurvanpassning:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Dra: rita på fri hand · {alt}-klicka: rakt segment · Släpp på startpunkten: stäng
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Klicka: mjuk punkt · Dubbelklicka: hörn · Dra en punkt: flytta · Klicka på första punkten: stäng · {key} avslutar
+	New Crop Preset…	Ny beskärningsförinställning…
+	Delete Crop Preset…	Ta bort beskärningsförinställning…
+	Select the crop presets to delete:	Välj vilka beskärningsförinställningar som ska tas bort:
+	Select the crop presets to delete	Välj beskärningsförinställningar att ta bort
+	Enter a name for the crop preset	Ange ett namn för beskärningsförinställningen
+	There is no crop size or ratio to save	Det finns ingen beskärningsstorlek eller proportion att spara
+	Scale:	Skala:
+	Snap to Origin	Fäst vid origo
+	Search settings…	Sök inställningar…
+	No matching settings	Inga matchande inställningar
+	Loading fonts…	Läser in typsnitt…
+	Response curve	Svarskurva
+	Tool	Verktyg
+	Simulate Pressure	Simulera tryck
+	Stroke Path…	Stryk bana…
+	Background Eraser	Bakgrundssuddgummi
+	Healing Brush	Lagningspensel
+	Spot Healing Brush	Punktlagningspensel
+	Smudge	Finger
+	Sponge	Svamp
+	Amount:	Mängd:
+	Protect:	Skydda:
+	Protect skin tones	Skydda hudtoner
+	Edit points to modify the curve	Redigera punkter för att ändra kurvan
+	Draw to modify the curve	Rita för att ändra kurvan
+curves	Smooth	Jämna ut
+	Smooth the curve values	Jämna ut kurvvärdena
+	Drag to draw the curve · {key}-click draws a straight line	Dra för att rita kurvan · {key}-klick ritar en rakt linje
+	Edit Plane	Redigera plan
+	Create Plane	Skapa plan
+	Grid Size:	Rutnätsstorlek:
+	Vanishing Point: click four corners to create a plane	Försvinnande punkt: klicka på fyra hörn för att skapa ett plan
+	Vanishing Point is not active	Försvinnande punkt är inte aktiv
+	Apply Vanishing Point ({key})	Tillämpa försvinnande punkt ({key})
+	Fix the red plane first: its corners must form a convex quad	Fixa det röda planet först: dess hörn måste bilda en konvex fyrhörning
+	Onion Skin	Lökpapper
+	Marching Ants	Marscherande myror
+	On Black	På svart
+	On White	På vitt
+	On Layers	På lager
+	Show Edge	Visa kant
+	Show Original	Visa original
+	F cycles the views; hold X to see the image	F växlar vyerna; håll ned X för att se bilden
+	Refine Edge Brush (R)	Pensel för finjustering av kant (R)
+	Expand Detection Area	Utöka detekteringsområde
+	Restore Original Edge	Återställ originalkant
+	Paint over hair or fur on the image; Alt paints the other mode	Måla över hår eller päls på bilden; Alt målar det andra läget
+	Clear Brush Strokes	Rensa penseldrag
+	Show rulers	Visa linjaler
+	Presentation	Presentation
+	Click to place · Alt-click or drag off-canvas to remove	Klicka för att placera · Alt-klicka eller dra utanför duken för att ta bort
+	No document open	Inget dokument öppet
+	{n} of {max} sample points	{n} av {max} sampelpunkter
+	Emulsion Down	Emulsion nedåt
+	Functions	Funktioner
+	Print Resolution:	Utskriftsupplösning:
+	Use Previous Layer to Create Clipping Mask	Använd föregående lager för att skapa urklippsmask
+	Fill with {mode}-neutral color (white)	Fyll med {mode}-neutral färg (vit)
+	Fill with {mode}-neutral color (black)	Fyll med {mode}-neutral färg (svart)
+	Fill with {mode}-neutral color (50% gray)	Fyll med {mode}-neutral färg (50 % grå)
+	(No neutral color exists for {mode} mode.)	(Ingen neutral färg finns för läget {mode}.)
+	Apply mask to layer before removing?	Vill du tillämpa masken på lagret innan den tas bort?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Lagret eller dess mask har ändrats. Dra masken till papperskorgen igen.
+	Delete the vector mask?	Vill du ta bort vektormasken?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Exporterade {n} färgruta till {file}|Exporterade {n} färgrutor till {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Importerade {n} pensel från {group}|Importerade {n} penslar från {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Importerade {n} färgruta från {file}|Importerade {n} färgrutor från {file}
+@plural	Played {n} step|Played {n} steps	Spelade upp {n} steg|Spelade upp {n} steg
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Uppdaterade {n} länkat smart objekt som har ändrats på disk|Uppdaterade {n} länkade smarta objekt som har ändrats på disk
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Sparad för webben: {n} fil|Sparad för webben: {n} filer
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} lager som registrerats av denna komposition har tagits bort. Uppdatera kompositionen eller rensa varningen.|{n} lager som registrerats av denna komposition har tagits bort. Uppdatera kompositionen eller rensa varningen.
+@plural	{n} plane|{n} planes	{n} plan|{n} plan
+@plural	{n} preset|{n} presets	{n} förinställning|{n} förinställningar
+@plural	{n} sample point removed|{n} sample points removed	{n} sampelpunkt borttagen|{n} sampelpunkter borttagna
+@plural	{n} slice|{n} slices	{n} snittyta|{n} snittytor
+@plural	{n} step|{n} steps	{n} steg|{n} steg
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} till varning för penselförinställning)|{warning} (+{n} fler varningar för penselförinställningar)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} med {n} varning|{what} med {n} varningar
+	Light Blue	Ljusblå
+	Light Red	Ljusröd
+	Medium Blue	Mellanblå
+	Light Gray	Ljusgrå
+	No	Nej
+	Yes	Ja
+	Delete Smart Filters	Ta bort smarta filter
+	Enable Smart Filters	Aktivera smarta filter
+	New Layer…	Nytt lager…
+	Delete Layer…	Ta bort lager…
+	Select Similar Colors	Välj liknande färger
+	New Selection	Ny markering
+	Canvas rotation	Dukrotation
+	Extensions	Tillägg
+	Libraries	Bibliotek
+	3D	3D
+	Toolbars	Verktygsfält
+	Wand	Trollstav
+	Healing	Lagningsverktyg
+	Pen	Penna
+	Hand	Hand
+	Sampler	Sampelverktyg
+	Note tool	Anteckningsverktyg
+	Magnetic Lasso	Magnetiskt lasso
+	Art History Brush	Konsthistorisk pensel
+	Spot Healing	Punktlagning
+	Perspective Crop	Perspektivbeskärning
+	Dodge/Burn	Skugga/Ljusa upp
+	Dynamics	Dynamik
+	Tilt	Lutning
+	Defaults restored.	Standardinställningar återställda.
+	Stop	Stoppa
+	Create new set	Skapa ny uppsättning
+	Technology Previews	Teknologiförhandsvisningar
+	Create new layer	Skapa nytt lager
+	Group · {n} layer	Grupp · {n} lager
+	General Blend	Allmän blandning
+	Advanced Blending	Avancerad blandning
+	RGB	RGB
+	Spot Channel	Spotkanal
+	Working Gray Plate	Arbetsgråplåt
+	HSL/Grayscale	HSL/Gråskala
+	Tone Curve	Tonkurva
+	Split Toning	Delad toning
+	Lens Corrections	Objektivkorrigering
+	Camera Calibration	Kamerakalibrering
+	Snapshots	Ögonblicksbilder
+	Recovery	Återställning
+	Fill Light	Upplättningsljus
+	Convert to Grayscale	Konvertera till gråskala
+	Sharpness	Skärpa
+	Color Noise Reduction	Färgbrusreducering
+	Luminance Smoothness	Luminansutjämning
+	Lens	Objektiv
+	ISO	ISO
+	Focal Length35mm	Brännvidd (35 mm)
+	Aspect Ratio	Bildförhållande
+	Time	Tid
+	Enter description…	Ange beskrivning…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Branschstandard
+	Uncoated CMYK	Obestruken CMYK
+	Newspaper	Dagspapper
+	Working Spaces	Arbetsrymder
+	Color Management Policies	Färgstyrningsprinciper
+	Detect Faces	Hitta ansikten
+	Localize Color Clusters	Lokalisera färgkluster
+	Duplicated selection name	Duplicerat urvalsnamn
+	Operation	Åtgärd
+	New channel only	Endast ny kanal
+	Masked Areas	Maskerade områden
+	Selected Areas	Markerade områden
+	Color indicates	Färgen indikerar
+	Create Snapshot	Skapa ögonblicksbild
+	Delete Snapshot	Ta bort ögonblicksbild
+	New Snapshot	Ny ögonblicksbild
+	Snapshot 1	Ögonblicksbild 1
+	Step Forward	Stega framåt
+	Step Backward	Stega bakåt
+	Nonlinear History	Icke-linjär historik
+	Set New Snapshot as Default	Använd ny ögonblicksbild som standard
+	Automatically Create First Snapshot	Skapa första ögonblicksbilden automatiskt
+	Automatically Create New Snapshot When Saving	Skapa ny ögonblicksbild automatiskt vid sparning
+	Show New Snapshot Dialog by Default	Visa dialogrutan Ny ögonblicksbild som standard
+	Clear History	Rensa historik
+	Panel Options…	Panelalternativ…
+	View menu	Visa-meny
+	Keep view in sync	Håll vyn synkroniserad
+	{zoom}%	{zoom}%
+	Mouse Controls	Muskontroller
+	Initial Direction of Stroke	Penseldragets startriktning
+	Direction of Stroke	Penseldragets riktning
+	Humidity	Luftfuktighet
+	Auto Clean Brush	Rengör penseln automatiskt
+	Spacing:	Avstånd:
+	New Layer from Brush	Nytt lager från pensel
+	New Brush	Ny pensel
+	New Tool Preset	Ny förinställning för verktyg
+	Auto-Leading	Automatiskt radavstånd
+	Scale Horizontally	Skala horisontellt
+	Scale Vertically	Skala vertikalt
+	Baseline Shift	Baslinjeförskjutning
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac skarp
+	Mac Crisp	Mac definierad
+	Mac Strong	Mac stark
+	Mac Smooth	Mac mjuk
+	Superscript	Upphöjt
+	Subscript	Nedsänkt
+	Ligature	Ligatur
+	Alternative	Alternativ
+	Ultra Light	Ultralätt
+	Extra Light	Extralätt
+	Semi Bold	Halvfet
+	Extra Bold	Extrafet
+	Ultra Bold	Ultrafet
+	Condensed	Kompakt
+	First Line Indent	Indrag för första raden
+	Hanging Punctuation	Hängande skiljetecken
+	Roman Hanging Punctuation	Hängande latinska skiljetecken
+	Avoid Widows/Orphans	Undvik ensamma rader
+	Compose	Komponering
+	Adobe Single-line Composer	Adobe-kompositör för en rad
+	Adobe Every-line Composer	Adobe-kompositör för varje rad
+	Word Spacing	Ordmellanrum
+	Letter Spacing	Teckenavstånd
+	Glyph Scaling	Glyfskalning
+	Auto-leading %	Automatiskt radavstånd %
+	Single Word Justification	Justering för enstaka ord
+	Justify	Justera
+	Glyph	Glyf
+	Alternates for Current Selection	Alternativ för aktuell markering
+	Digits	Siffror
+	Path:	Sökväg:
+	Path to Illustrator…	Sökväg till Illustrator…
+	Clipping Path	Urtagningssökväg
+	New Path	Ny sökväg
+	Duplicate Path	Duplicera sökväg
+	Auto-Hide	Dölj automatiskt
+	X	X
+	Y	Y
+	Frame Sync	Bildruterekryssning
+	Quick Sync	Snabb synk
+	Audio	Ljud
+	Frame Duration	Bildrutetid
+	Loop	Loop
+	Split at Playhead	Dela vid uppspelningshuvud
+	Flatten Frames Into Clips	Platta ut bildrutor till klipp
+	Flatten Frames Into Layers	Platta ut bildrutor till lager
+	Convert Frames > Video Layers	Konvertera bildrutor > videolager
+	New Video Layer	Nytt videolager
+	New Video Group	Ny videogrupp
+	Limit Playback	Begränsa uppspelning
+	Enable Timeline Quick Config	Aktivera snabbkonfiguration för tidslinje
+	Set Start Timecode…	Ange starttidskod…
+	Timecode	Tidskod
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	Aktuell tid
+	Out	Slut
+	In	Start
+	Duration	Varaktighet
+	Repeat	Repetera
+	Play Once	Spela upp en gång
+	Info Options…	Information - alternativ…
+	First Color Readout	Första färgavläsning
+	Second Color Readout	Andra färgavläsning
+	Actual Color	Faktisk färg
+	Grayscale Slider	Gråskaleskjutreglage
+	Web Color	Webbfärg
+	HSB Color	HSB-färg
+	Total Ink	Total färgfyllnad
+	Opacity Mask	Opacitetsmask
+	Document Size	Dokumentstorlek
+	Timing	Tidsschema
+	Status Information	Statusinformation
+	Saved Multichannel	Sparad flerkanalsbild
+	Mouse Coordinates	Muskoordinater
+	Ruler Units	Linjalenheter
+	Hide	Dölj
+	Restore last viewed comp	Återställ senast visade sammansättning
+	Select All Layers	Markera alla lager
+	Keep proportions	Behåll proportioner
+	Interpolation	Interpolering
+	Caption	Bildtext
+	Caption Credits	Bildtextkrediter
+	Keywords	Nyckelord
+	Copyright Info URL	URL för upphovsrättsinfo
+	Copyright Status	Upphovsrättsstatus
+	Copyrighted	Skyddad av upphovsrätt
+	Public Domain	Allmän egendom
+	Unknown	Okänd
+	Credit	Kreditering
+	Transmission Reference	Sändningsreferens
+	Urgency	Brådskande
+	High	Hög
+	Low	Låg
+	Category	Kategori
+	Supplemental Categories	Kompletterande kategorier
+	Object Name / Title	Objektnamn/titel
+	Date Created	Skapad datum
+	City	Stad
+	Province / State	Provins/delstat
+	Country	Land
+	Byline	Byline
+	Byline Title	Bylinetitel
+	Phone	Telefon
+	Email	E-post
+	URLs	URL:er
+	Last Modified	Senast ändrad
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Kameramodell
+	Camera Make	Kameratillverkare
+	EXIF Version	EXIF-version
+	Exposure Program	Exponeringsprogram
+	Aperture	Bländare
+	Shutter Speed	Slutartid
+	Metering Mode	Mätningsmetod
+	Light Source	Ljuskälla
+	Flash	Blixt
+	Lens Info	Objektivinformation
+	ISO Speed	ISO-hastighet
+	Subject Distance	Motivavstånd
+	DateTime Original	Ursprungligt datum/tid
+	Create Date	Skapelsedatum
+	Modify Date	Ändringsdatum
+	Raw Data	Rrådata
+	Import…	Importera…
+	PDF Presentation…	PDF-presentation…
+	Create Multiple Picture Packages	Skapa flera bildpaket
+	Picture Package…	Bildpaket…
+	Web Photo Gallery…	Webbfotogalleri…
+	Choose…	Välj…
+	Select Folder…	Välj mapp…
+	Override Action "Save" Commands	Åsidosätt åtgärdens \\"Spara\\"-kommandon
+	Compatibility	Kompatibilitet
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Inkludera ICC-profil
+	Error File	Felaktig fil
+	Stop For Errors	Stoppa vid fel
+	Log Errors To File	Logga fel till fil
+	Errors	Fel
+	Settings	Inställningar
+	Settings:	Inställningar:
+	Working Space	Arbetsrymd
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Grå:
+	Spot:	Utfallsfärg:
+	Advanced Controls	Avancerade kontroller
+	Desaturate Monitor Colors By	Desaturera skärmfärgerna med
+	Blend RGB Colors Using Gamma 1.0	Blanda RGB-farger med gamma 1,0
+	Profile Mismatches: Ask When Opening	Profilavvikelser: Fråga vid öppning
+	Ask When Pasting	Fråga vid inklistring
+	Missing Profiles: Ask When Opening	Saknade profiler: Fråga vid öppning
+	Embed profiles	Bädda in profiler
+	Ask Before Saving Saved Embedded	Fråga innan sparad inbäddad sparas
+	Coerce to sRGB	Tvinga till sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Grafik och webb
+	Minimalistic	Minimalistisk
+	Expand All Groups	Expandera alla grupper
+	Photo (2 × 3 in)	Foto (2 × 3 tum)
+	Photo (4 × 6 in)	Foto (4 × 6 tum)
+	Photo (5 × 7 in)	Foto (5 × 7 tum)
+	Photo (8 × 10 in)	Foto (8 × 10 tum)
+	Recent Items	Senaste objekt
+	Delete Preset…	Ta bort förinställning…
+	Preset Name:	Förinställningsnamn:
+	Width and Height	Bredd och höjd
+	Color Profile	Färgprofil
+	Units	Enheter
+	Create new count group	Skapa ny räknargrupp
+	Adjustment Layer	Justeringslager
+	Drag to move the layer	Dra för att flytta lagret
+	Go to Layer	Gå till lager
+	After (X)	Efter (X)
+	Current	Aktuell
+	Reference point location	Referenspunktens placering
+	Toggle reference point	Visa/dölj referenspunkt
+	Add Pins	Lägg till nålar
+	Delete Pins	Ta bort nålar
+	Rotate Auto	Automatiska rotation
+	Rotate Fixed	Fast rotation
+	Select Plane	Välj plan
+	Measure	Mät
+	Heal	Laga
+	Heal Off	Laga av
+	Heal On	Laga på
+	Heal Auto	Laga automatiskt
+	Blend	Blanda
+	Brush Size	Penselstorlek
+	Heal Color	Lagringsfärg
+	Result	Resultat
+	Duplicate	Duplicera
+	Fast	Snabb
+	Accurate	Exakt
+	Add to	Lägg till i
+	Subtract from	Subtrahera från
+	Intersect with	Intersektera med
+	Capture Comp	Ta uppsättning
+	No Layer Comps	Inga lagerkompositioner
+	Adobe PDF Presets…	Adobe PDF-förinställningar…
+	3D…	3D…
+	Technology Previews…	Teknologiförhandsvisningar…
+	Add a mask  (from the selection; ⌥ inverts)	Lägg till en mask (från markeringen; ⌥ inverterar)
+	Add to selection  (⇧)	Lägg till i markering (⇧)
+	Airbrush: keeps painting while the pointer rests.	Airbrush: fortsätter måla medan pekaren vilar.
+	Click the first point or press ↵ to close · Esc cancels	Klicka på den första punkten eller tryck på ↵ för att stänga · Esc avbryter
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Klicka för att lägga till en punkt · dra ut eller ⌘/Ctrl-klicka eller Delete för att ta bort
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Klicka för att tillämpa, ⌥-klicka för att rensa åsidosättningar, dubbelklicka för stilalternativ
+	Click to zoom in  ·  ⌥-click to zoom out	Klicka för att zooma in · ⌥-klicka för att zooma ut
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Klicka: hörn · Dra: mjuk · Klicka på första punkten: stäng · ↩ slutför · Esc avbryt
+	Commit Perspective Warp (↩)	Utför perspektivförvrängning (↩)
+	Commit Puppet Warp (↩)	Utför marionettförvrängning (↩)
+	Commit any current edits (⌘↩)	Utför eventuella aktuella ändringar (⌘↩)
+	Commit current crop operation  (↵)	Utför aktuell beskäringsåtgärd (↵)
+	Commit transform (↩)	Utför transformering (↩)
+	Commit warp (↩)	Utför förvrängning (↩)
+	Create a new layer  (⇧⌘N)	Skapa ett nytt lager (⇧⌘N)
+	Custom pattern	Anpassat mönster
+	General Brushes	Allmänna penslar
+	Grid  (⌘')	Rutnät (⌘')
+	Intersect with selection  (⇧⌥)	Intersektera med markering (⇧⌥)
+	New document…     ⌘N	Nytt dokument…     ⌘N
+	Open…     ⌘O	Öppna…     ⌘O
+	Rulers  (⌘R)	Linjaler (⌘R)
+	Search commands (⌘K)	Sök kommandon (⌘K)
+	Show Guides  (⌘;)	Visa hjälplinjer (⌘;)
+	Subtract from selection  (⌥)	Subtrahera från markering (⌥)
+	Uses the foreground and background colors.	Använder förgrunds- och bakgrundsfärgerna.
+	↑↓ navigate   ↵ run   esc close	↑↓ navigera   ↵ kör   esc stäng
+	Adds grain to the soft edges of the brush tip.	Lägger till kornighet i penselspetsens mjuka kanter.
+	Keeps the current texture when switching presets.	Behåller den aktuella textur när förinställningar växlas.
+	Watercolour look: lighter interior, darker rims.	Akvarellutseende: ljusare inre, mörkare kanter.
+	Collapse group  (⌥-click: all groups)	Komprimera grupp (⌥-klick: alla grupper)
+	Expand group  (⌥-click: all groups)	Expandera grupp (⌥-klick: alla grupper)
+	Hide the layer's effects  (⌥-click: all layers)	Dölj lagrets effekter (⌥-klick: alla lager)
+	Show the layer's effects  (⌥-click: all layers)	Visa lagrets effekter (⌥-klick: alla lager)
+cameraRaw	Blacks	Svarta
+cameraRaw	Masking	Maskering
+cameraRaw	Luminance	Luminans
+cameraRaw	Color	Färg
+cameraRaw	Vibrance	Rikedom
+cameraRaw	Color Grading	Färggradering
+cameraRaw	Global	Global
+cameraRaw	Hue	Nyans
+cameraRaw	Luminance Detail	Luminansdetalj
+cameraRaw	Color Detail	Färgdetalj
+cameraRaw	Roughness	Grovhet
+cameraRaw	Whites	Vita
+	Content-Aware Move Tool	Innehållsmedvetet flyttverktyg
+layerLabel	No Color	Ingen färg
+	Preferences…	Inställningar…
+	Actual Pixels	Faktiska pixlar
+	Clipping Mask	Klippmask
+	Tool Options	Verktygsalternativ
+	Color Picker	Färgväljare
+	Color Swatches	Färgprover
+	Linear Dodge	Linjär dodge
+	Preview Image	Förhandsgranska bild
+	Save As	Spara som
+	Remove All	Ta bort alla
+	Unlock	Lås upp
+	Enable	Aktivera
+	Disable	Inaktivera
+	On	På
+	Clear Selection	Rensa markering
+	Invert Selection	Invertera markering
+	Select Inverse	Välj omvänt
+	Contract	Kontrahera
+	Sample Size	Urvalsstorlek
+	Strength	Styrka
+	Gamma	Gamma
+	Input	Indata
+	Input Levels	Indatanivåer
+	Output Levels	Utdatanivåer
+	Layer Styles	Lagerstilar
+	Blending Mode	Blandningsläge
+	Fill Color	Fyllfärg
+	Stroke Color	Linjefärg
+	Stroke Width	Linjebredd
+	Shadow	Skugga
+	Adjustment Layers	Justeringslager
+	Text Layer	Textlager
+	Documents	Dokument
+	File Name	Filnamn
+	File Format	Filformat
+	Compression	Komprimering
+	Artboards	Artboards
+	Snap to Grid	Fäst vid rutnät
+	Full Screen	Helskärm
+	Fullscreen	Helskärm
+	Workspaces	Arbetsytor
+	Show All	Visa alla
+	Hidden	Dold
+	Duplicate Layer	Duplicera lager
+	Ungroup	Dela upp grupp
+	Lock Transparent Pixels	Lås transparenta pixlar
+	Lock Image Pixels	Lås bildpixlar
+	Lock Position	Lås position
+	Lock All	Lås alla
+	Show Rulers	Visa linjaler
+	Guide Layout…	Hjälplinjeryt…
+	Page Setup…	Utskriftsformat…
+	Reset Preferences	Återställ inställningar
+	Documentation	Dokumentation
+	Check for Updates	Sök efter uppdateringar
+	Loading…	Läser in…
+	Processing…	Bearbetar…
+	Saving…	Sparar…
+	Exporting…	Exporterar…
+	Please wait…	Vänta…
+	No selection	Ingen markering
+	No layers	Inga lager
+	No recent files	Inga nya filer
+	Unsupported file format	Filformatet stöds inte
+	Failed to open file	Det gick inte att öppna filen
+	Failed to save file	Det gick inte att spara filen
+	Operation canceled	Åtgärden avbröts
+	Changes have not been saved.	Ändringarna har inte sparats.
+	Are you sure?	Är du säker?
+	Discard Changes	Ignorera ändringar
+	Recent Files	Senaste filer
+	Open File	Öppna fil
+	Save File	Spara fil
+	Save Changes	Spara ändringar
+	Rendering…	Rendrerar…
+	Importing…	Importerar…
+	Ready	Klar
+	Failed	Misslyckades
+	Warning	Varning
+	Information	Information
+	Retry	Försök igen
+	Continue	Fortsätt
+	Skip	Hoppa över
+	Resume	Återuppta
+	Reset All	Återställ alla
+	Defaults	Standardvärden
+	Apply to All	Tillämpa på alla
+	Confirm	Bekräfta
+	Finish	Slutför
+	Back	Bakåt
+	Next	Nästa
+	Previous	Föregående
+	More	Mer
+	Less	Mindre
+	Manual	Manuell
+	Disabled	Inaktiverad
+	Locked	Låst
+	Unlocked	Upplåst
+	Delete…	Ta bort…
+	Create…	Skapa…
+	Edit…	Redigera…
+	Change…	Ändra…
+	Transformation	Transformering
+	Scaling	Skalning
+	Canvas Size	Canvasstorlek
+	Percentage	Procent
+	Degrees	Grader
+	Middle	Mitten
+	Diameter	Diameter
+	Intensity	Intensitet
+	Sensitivity	Känslighet
+	Softness	Mjukhet
+	Feather Radius	Skuggningsradie
+	Library	Bibliotek
+	Layer Properties	Lageregenskaper
+	Groups	Grupper
+	Masks	Masker
+	Add Mask	Lägg till mask
+	Delete Mask	Ta bort mask
+	Invert Mask	Invertera mask
+	Enable Mask	Aktivera mask
+	Disable Mask	Inaktivera mask
+	Apply Mask	Tillämpa mask
+	Import Settings	Importera inställningar
+	Export Settings	Exportera inställningar
+	Shortcut	Genväg
+	Shortcuts	Genvägar
+	Keyboard	Tangentbord
+	Mouse	Mus
+	Tablet	Ritskiva
+	Display	Skärm
+	Panel	Panel
+	Hide Grid	Dölj rutnät
+	Fit to Window	Anpassa till fönster
+	Live Preview	Liverealtidsförhandsvisning
+	Before	Före
+	After	Efter
+	Compare	Jämför
+	File Size	Filstorlek
+	Filename	Filnamn
+	Folder	Mapp
+	Open Folder	Öppna mapp
+	Choose Folder	Välj mapp
+	Browse	Bläddra
+	Find	Hitta
+	Replace	Ersätt
+	Date	Datum
+	Learn More	Läs mer
+	Report a Bug	Rapportera en bugg
+	Updates	Uppdateringar
+	Update	Uppdatera
+	Restart Required	Omstart krävs
+	Restart	Starta om
+	Quit	Avsluta
+	Quit PhotoSplice	Avsluta PhotoSplice
+	Close Window	Stäng fönster
+	New Window	Nytt fönster
+	Open Image	Öppna bild
+	Save Image	Spara bild
+	Export Image	Exportera bild
+	Import Image	Importera bild
+	Export As	Exportera som
+	Export to	Exportera till
+	Export Options	Exporteringsalternativ
+	Import Options	Importeringsalternativ
+	No Selection	Ingen markering
+	No Document	Inget dokument
+	No Image	Ingen bild
+	No Layers	Inga lager
+	No Results	Inga resultat
+	No Results Found	Inga resultat hittades
+	Nothing to Undo	Inget att ångra
+	Nothing to Redo	Inget att göra om
+	Changes Saved	Ändringar sparade
+	Unsaved Changes	Osparade ändringar
+	Save before closing?	Spara före stängning?
+	Are you sure you want to quit?	Vill du verkligen avsluta?
+	The file could not be opened.	Filen kunde inte öppnas.
+	The file could not be saved.	Filen kunde inte sparas.
+	Unsupported format	Formatet stöds inte
+	Out of memory	Slut på minne
+	Permission denied	Åtkomst nekad
+	File not found	Filen hittades inte
+	Operation failed	Åtgärden misslyckades
+	Operation completed	Åtgärden slutförd
+	Operation cancelled	Åtgärden avbröts
+	Sharpen Amount	Skärpemängd
+	Sharpen Radius	Skärperadie
+	Sharpen Detail	Skärpedetalj
+	Sharpen Masking	Skärpningsmaskering
+	Noise Luminance	Brus, luminans
+	Noise Luminance Detail	Luminansdetalj för brus
+	Noise Color	Brus, färg
+	Noise Color Detail	Färgdetalj för brus
+	Grain Amount	Kornmängd
+	Grain Size	Kornstorlek
+	Grain Roughness	Kornighetsgrad
+	Vignette Roundness	Vinjettering, rundhet
+	Vignette Feather	Vinjettering, luddighet
+	Vignette Highlights	Vinjettering, högdagrar
+	Vignette Style	Vinjetteringsstil
+	Planes	Plan
+	Plane	Plan
+	Shadow Amount	Skuggmängd
+	Shadow Tone	Skuggton
+	Shadow Radius	Skuggadie
+	Highlight Amount	Högdagsmängd
+	Highlight Tone	Högdagerton
+	Highlight Radius	Högdagerradie
+	Midtone	Mellanton
+	Black Clip	Svartklippning
+	White Clip	Vitklippning
+	Fuzziness	Oskärpa
+	Source Layer	Källlager
+	Neutralize	Neutralisera
+	Use Selection In Source	Använd markering i källa
+	Use Selection In Target	Använd markering i mål
+	Flame Type	Flamtyp
+	Randomize Length	Slumpmässig längd
+	Interval	Intervall
+	Adjust Interval For Loops	Justera intervall för slingor
+	Use Custom Color	Använd anpassad färg
+	Flame Lines	Flamlinjer
+	Flame Bottom Alignment	Flammans bottenjustering
+	Flame Style	Flamstil
+	Flame Shape	Flamform
+	Randomize Shapes	Slumpmässiga former
+	Frame	Ram
+	Arrangement	Arrangemang
+	Thickness	Tjocklek
+	Vine Color	Rankfärg
+	Flower Color	Blomfärg
+	Leaf Color	Bladfärg
+	Base Tree Type	Baslandtyp
+	Light Direction	Ljusriktning
+	Leaves Amount	Bladmängd
+	Leaves Size	Bladstorlek
+	Branches Height	Grenhöjd
+	Branches Thickness	Grentjocklek
+	Default Leaves	Standardblad
+	Leaves Color	Bladfärg
+	Custom Branch Color	Anpassad grenfärg
+	Branches Color	Grenfärg
+	Flat Shading	Platt skuggning
+	Date and Time	Datum och tid
+	Scale Units	Skala enheter
+	Scale Factor	Skalningsfaktor
+	Area	Area
+	Perimeter	Omkrets
+	Circularity	Cirkularitet
+	Gray Value (Minimum)	Gråvärde (minimi)
+	Gray Value (Maximum)	Gråvärde (maximi)
+	Gray Value (Mean)	Gråvärde (medel)
+	Gray Value (Median)	Gråvärde (median)
+	Integrated Density	Integrerad densitet
+	Length	Längd
+	In Black	Svart in
+	In White	Vit in
+	Out Black	Svart ut
+	Out White	Vit ut
+	Tint Color	Tonfärg
+	Stops	Stoppunktet
+	Center X	Mittpunkt X
+	Center Y	Mittpunkt Y
+	Cell Size	Cellstorlek
+	Generators	Generatorer
+	Wavelength Min	Våglängd min
+	Wavelength Max	Våglängd max
+	Amplitude Min	Amplitud min
+	Amplitude Max	Amplitud max
+	Undefined Areas	Odefinierade områden
+	Preserve	Bevara
+	Max Radius	Maxradie
+	Depth Mode	Djupläge
+	Solid Front Faces	Fasta framsidor
+	Mask Incomplete Blocks	Maskera ofullständiga block
+	Stylization	Stilisering
+	Cleanliness	Renhet
+	Bristle Detail	Borstdetalj
+	Lighting	Belysning
+	Shine	Glans
+	Max Offset	Maximal förskjutning
+	Map Document	Kartdokument
+	Map Path	Kartväg
+	Map Layer	Kartlager
+	Ridges	Åsar
+	Light Type	Ljustyp
+	Light X	Ljus X
+	Light Y	Ljus Y
+	Light Z	Ljus Z
+	Target X	Mål X
+	Target Y	Mål Y
+	Hotspot	Hotspot
+	Elevation	Höjd över havet
+	Ambient	Omgivande ljus
+	Warmth	Värme
+	Gloss	Glans
+	Metallic	Metallisk
+	Ambience	Omgivning
+	White Is High	Vitt är högt
+	Reduce Color Noise	Minska färgbrus
+	Sharpen Details	Skärp detaljer
+	Remove Jpeg Artifact	Ta bort JPEG-artefakt
+	Focal Distance	Brännvidd
+	Focus	Fokus
+	Transition	Övergång
+	Radius X	Radie X
+	Radius Y	Radie Y
+	Pins	Nålar
+	Blur Angle	Oskärpevinkel
+	Speed	Hastighet
+	Taper	Avsmalning
+	Start X	Start X
+	Start Y	Start Y
+	End X	Slut X
+	End Y	Slut Y
+	Kernel	Kärna
+	Input Mode	Inmatningsläge
+	Row Order	Radordning
+	Eliminate	Eliminera
+	Create By	Skapa med
+	List	Lista
+	Pencil Width	Penntjocklek
+	Stroke Pressure	Dragtryck
+	Paper Brightness	Pappersljusstyrka
+	Number Of Levels	Antal nivåer
+	Edge Simplicity	Kantenkelhet
+	Edge Fidelity	Kanttrohet
+	Brush Detail	Penseldetalj
+	Highlight Area	Högdagsområde
+	Glow Size	Glödstorlek
+	Glow Brightness	Glödljusstyrka
+	Brush Type	Penseltyp
+	Stroke Size	Dragstorlek
+	Stroke Detail	Dragdetalj
+	Highlight Strength	Högdagestyrka
+	Smoothness	Jämnhet
+	Edge Thickness	Kanttjocklek
+	Edge Intensity	Kantintensitet
+	Posterization	Posterisering
+	Stroke Length	Draglängd
+	Relief	Relief
+	Definition	Definition
+	Texture Coverage	Texturtäckning
+	Shadow Intensity	Skuggintensitet
+	Edge Width	Kantbredd
+	Edge Brightness	Kantljusstyrka
+	Direction Balance	Riktningsbalans
+	Black Intensity	Svartintensitet
+	White Intensity	Vitintensitet
+	Dark Intensity	Mörkintensitet
+	Custom Pixel Aspect Ratio	Anpassade bildpunktsförhållanden
+	32-bit Preview Options	Förhandsvisningsalternativ för 32-bitars
+	New Guide	Ny stödlinje
+	Join the ArtCraft Discord	Gå med i PhotoSplice-Discord
+	Report an Issue	Rapportera ett problem
+	Load Files into Stack	Läs in filer i stapel
+	Statistics	Statistik
+	Duplicate Layers	Duplicera lager
+	Edit Toolbar	Redigera verktygsfält
+	Import Brushes	Importera penslar
+	Load 3D LUT	Läs in 3D-LUT
+	New document	Nytt dokument
+	Press keys	Tryck på tangenter
+	Rename Group	Byt namn på grupp
+	Rename Tool Preset	Byt namn på verktygsförinställning
+	Search commands, tools and panels	Sök efter kommandon, verktyg och paneler
+	Slice Options	Delningsalternativ
+	Rename Brush	Byt namn på pensel
+	Opening	Öppnar
+	Reading	Läser
+	Working	Arbetar
+	Accented Edges	Accenterade kanter
+	Angled Strokes	Vinklade drag
+	Anisotropic	Anisotropisk
+	Around Center	Runt mitten
+	Artistic	Konstnärlig
+	Bamboo	Bambu
+	Bas Relief	Basrelief
+	Berries	Bär
+	Blast	Explosion
+	Bleach Bypass	Bleach bypass
+	Blocks	Block
+	Brick	Tegelsten
+	Brush Strokes	Penseldrag
+	Burlap	Strie (juteväv)
+	Candle Light	Stearinljusljus
+	Circle	Cirkel
+	Clumped	Klumpar
+	Coarse Dots	Grova punkter
+	Colored Pencil	Färgpennteckning
+	Contrasty	Kontrastrik
+	Cool	Sval
+	Craquelure	Craquelure
+	Cross	Kors
+	Cross Process	Korsframkallning
+	Crosshatch	Korsvis tratteckning
+	Cutout	Utklipp
+	Daisies	Prästkragar
+	Dark Rough	Mörk och rovig
+	Dark Strokes	Mörka drag
+	Darken Only	Endast mörkare
+	Day For Night	Dag för natt
+	Deep Blue	Djupblå
+	Deep Emerald	Djupsmaragd
+	Deep Red	Djupröd
+	Deep Yellow	Djupgul
+	Dot	Punkt
+	Double Line	Dubbel linje
+	Draft	Utkast
+	Dry Brush	Torr pensel
+	Duplication	Duplicering
+	Edge Extension	Kantutökning
+	Edge Only	Endast kanter
+	Enlarged	Förstorad
+	Even Fields	Jämnställda fält
+	Faded Film	Blekt film
+	Film Grain	Filmkorn
+	Fine	Fin
+	Fine Dots	Fina punkter
+	Flat	Platt
+	Fresco	Fresco
+	From Left	Från vänster
+	From Right	Från höger
+	Frosted	Frostad
+	Generic	Generisk
+	Glass	Glas
+	Glowing Edges	Glödande kanter
+	Grainy Dots	Gryniga punkter
+	Hearts	Hjärtan
+	Heptagon	Sjuhörning
+	Hexagon	Sexhörning
+	Horizontal Only	Endast horisontellt
+	Infinite	Oändlig
+	Ink Outlines	Bläckkonturer
+	Ivy	Murgröna
+	Left Diagonal	Vänster diagonal
+	Level Based	Nivåbaserad
+	Light Rough	Ljust grov
+	Lighten Only	Endast ljusa upp
+	Long Lines	Långa linjer
+	Long Strokes	Långa penseldrag
+	Lower	Undre
+	Medium Dots	Medelstora punkter
+	Medium Lines	Medelstora linjer
+	Medium Strokes	Medelstora penseldrag
+	Mono Contrast	Monokrom kontrast
+	Mosaic Tiles	Mosaikplattor
+	Multiple Flames Along Path	Flera lågor längs bana
+	Multiple Flames One Direction	Flera lågor i en riktning
+	Multiple Flames Path Directions	Flera lågor banans riktningar
+	Multiple Flames Various Length	Flera lågor med varierande längd
+	Octagon	Åtthörning
+	Odd Fields	Udda fält
+	One Flame Along Path	En låga längs bana
+	Out From Center	Utifrån mitten
+	Oval	Oval
+	Overlay Edge	Överlagra kant
+	Palette Knife	Palettkniv
+	Parallel	Parallell
+	Patchwork	Patchwork
+	Pentagon	Femhörning
+	Point	Punkt
+	Pointed	Spetsig
+	Pond Ripples	Dammkrusningar
+	Pyramids	Pyramider
+	Random	Slumpmässig
+	Right Diagonal	Höger diagonal
+	Rope	Rep
+	Roses	Rosor
+	Sandstone	Sandsten
+	Scallops	Musslor
+	Sepia	Sepia
+	Short Lines	Korta linjer
+	Short Strokes	Korta penseldrag
+	Simple	Enkel
+	Light Intensity	Ljusintensitet
+	Spray Radius	Sprayradie
+	Stroke Direction	Penseldragsriktning
+	Graininess	Grynighet
+	Glow Amount	Glödmängd
+	Clear Amount	Ransområde
+	Distortion	Distorsion
+	Ripple Size	Vågstorlek
+	Ripple Magnitude	Vågmagnitud
+	Charcoal Area	Kolområde
+	Chalk Area	Krita-område
+	Charcoal Thickness	Koltjocklek
+	Light Dark Balance	Ljus/mörk-balans
+	Foreground Level	Förgrundsnivå
+	Background Level	Bakgrundsnivå
+	Pattern Type	Mönstertyp
+	Image Balance	Bildbalans
+	Darkness	Mörker
+	Fiber Length	Fiberlängd
+	Crack Spacing	Sprickavstånd
+	Crack Depth	Sprickdjup
+	Crack Brightness	Sprickljusstyrka
+	Grain Type	Garantyp
+	Tile Size	Plattstorlek
+	Grout Width	Fugbredd
+	Lighten Grout	Ljusa upp fog
+	Square Size	Kvadratstorlek
+	Border Thickness	Kanttjocklek
+	Correct Distortion	Korrigera distorsion
+	Correct Vignette	Korrigera vinjettering
+	Correct C A	Korrigera kromatisk aberration
+	Auto Scale	Skala automatiskt
+	Red Cyan	Röd/cyan
+	Blue Yellow	Blå/gul
+	Vignette Amount	Vinjetteringsmängd
+	Vignette Midpoint	Vinjetterings mittpunkt
+	Constraints	Villkor
+	Curve Highlights	Kurvhögdagar
+	Curve Lights	Kurvljus
+	Curve Darks	Kurvmörker
+	Curve Shadows	Kurvskuggor
+	Curve Splits	Kurvdelningar
+	Point Curve	Punktkurva
+	Point Curve Red	Punktkurva röd
+	Point Curve Green	Punktkurva grön
+	Point Curve Blue	Punktkurva blå
+	Hsl Hue	HSL-nyans
+	Hsl Sat	HSL-mättnad
+	Hsl Lum	HSL-luminans
+	Grade Shadows	Gradera skuggor
+	Grade Midtones	Gradera mellanregister
+	Grade Highlights	Gradera högdagar
+	Grade Global	Gradera globalt
+	Grade Blending	Graderingstoning
+	Grade Balance	Graderingsbalans
+	Sine	Sinus
+	Sketch	Skiss
+	Snowflakes	Snöflingor
+	Sparkle	Gnistra
+	Spatter	Stänk
+	Speckle	Prickig
+	Spin	Rotation
+	Sprinkles	Strössel
+	Squareness	Kvadratisk form
+	Stagger	Förskjutning
+	Stained Glass	Målat glas
+	Star	Stjärna
+	Stars	Stjärnor
+	Stippled	Punktmålad
+	Stretch	Sträck ut
+	Teal Orange	Blågrönt och orange
+	Tiny Lens	Liten lins
+	To Center	Mot mitten
+	Unaltered	Oförändrad
+	Underpainting	Undermålning
+	Underwater	Undervattens
+	Upper	Övre
+	Vertical Only	Endast vertikalt
+	Vine With Flowers	Rampicante med blommor
+	Vine With Leaves	Rampicante med blad
+	Violent	Våldsam
+	Warm	Varm
+	Watercolor	Akvarell
+	Waves	Vågor
+	Wide Blurry	Bred oskärpa
+	Wide Sharp	Bred skärpa
+	Wrap	Bryt av
+	Zigzag	Sicksack
+	Wetness	Fuktighet
+	AI Integrations	AI-integrationer
+	Add Noise	Lägg till brus
+	Apply Data Set	Använd dataset
+	Apply Image	Använd bild
+	Arbitrary	Godtycklig
+	Artboard from Group	Arbetsyta från grupp
+	Artboard from Layers	Arbetsyta från lager
+	Artboards to Files	Arbetsytor till filer
+	Artboards to PDF	Arbetsytor till PDF
+	Assign Profile	Tilldela profil
+	At	Vid
+	Auto-Align Layers	Autojustera lager
+	Auto-Blend Layers	Autoblanda lager
+	Batch	Batch
+	Border	Kant
+	Box Blur	Boxoskärpa
+	Calculations	Beräkningar
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw-filter
+	Channel1	Kanal 1
+	Channel2	Kanal 2
+	Channel3	Kanal 3
+	Channel4	Kanal 4
+	Clone	Klona
+	Color Decontaminate	Färgdekontaminering
+	Color Halftone	Färgraster
+	Color Lookup Tables	Färguppslagstabeller
+	Color Settings	Färginställningar
+	Color Table	Färgtabell
+	Conditional Mode Change	Villkorligt lägesbyte
+	Content-Aware Fill	Innehållsmedveten fyllning
+	Convert to Linked	Konvertera till länkat
+	Convert to Profile	Konvertera till profil
+	Crystallize	Kristallisera
+	Data	Data
+	Data Sets as Files	Dataset som filer
+	De-Interlace	Deinterlace
+	Define Brush Preset	Definiera penselförinställning
+	Define Custom Shape	Definiera egen form
+	Define Pattern	Definiera mönster
+	Defringe	Ta bort fransar
+	Diffuse	Diffundera
+	Diffuse Glow	Diffus glöd
+	Displace	Förskjut
+	Do you want to save you made to “{name}” before quitting?	Vill du spara ändringarna i “{name}” innan du avslutar?
+	Dust & Scratches	Damm och repor
+	Export Contents	Exportera innehåll
+	Export Preferences	Exportinställningar
+	Export/Import Presets	Exportera/importera förinställningar
+	Extrude	Extrudera
+	Fibers	Fibrer
+	Field Blur	Fältoskärpa
+	File Info	Filinformation
+	Filter Gallery	Filtergalleri
+	Find and Replace Text	Sök och ersätt text
+	Fit Image	Anpassa bild
+	Flame	Låga
+	Focus Area	Fokusområde
+	Gaussian Blur	Gaussisk oskärpa
+	Global Light	Globalt ljus
+	Group from Layers	Grupp från lager
+	HDR Toning	HDR-toning
+	High Pass	Högpass
+	Highlight	Högdagrar
+	Image Processor	Bildprocessor
+	Install Plug-in	Installera plugin
+	Interpret Footage	Tolka material
+	Iris Blur	Bländaroskärpa
+	Jag	Hugg
+	Label	Etikett
+	Layer Comps to Files	Kompositioner till filer
+	Layer Content Options	Lagerinnehållsalternativ
+	Layer From Background	Lager från bakgrund
+	Layer from Background	Lager från bakgrund
+	Layers to Files	Lager till filer
+	Legacy	Äldre
+	Lens Blur	Linsoskärpa
+	Lens Correction	Linsskorrigering
+	Lens Flare	Linsöverstrålning
+	Lighting Effects	Ljuseffekter
+	Liquify	Gör flytande
+	Lock Layers	Lås lager
+	Lum	Lum
+	Match Color	Matcha färg
+	Merge to HDR Pro	Sammanfoga till HDR Pro
+	Mezzotint	Mezzotint
+	Mosaic	Mosaik
+	Motion Blur	Rörelseoskärpa
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Inbyggd fil-drag-och-släpp stöds inte på Wayland än. Använd Arkiv › Öppna, eller kör PhotoSplice under XWayland med `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Neonglöd
+	New Guide Layout	Ny guide-layout
+	New Video Layer from File	Nytt videolager från fil
+	Ocean Ripple	Havskrusning
+	Oil Paint	Oljemålning
+	Open As	Öppna som
+	Package	Paketera
+	Paint Daubs	Färgkluttar
+	Path Blur	Banoskärpa
+	Paths to Illustrator	Banor till Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Bildram
+	Pinch	Knipsa
+	Place Embedded	Placera inbäddat
+	Place Linked	Placera länkat
+	Place Scale Marker	Placera skalmarkör
+	Plastic Wrap	Plastfolie
+	Pointillize	Punktmålning
+	Polar Coordinates	Polära koordinater
+	Polar To Rectangular	Från polära till rektangulära
+	Poster Edges	Posterkanter
+	Preset Manager	Förinställningshanterare
+	Profile	Profil
+	Radial Blur	Radiell oskärpa
+	Raw Defaults	Raw-standardvärden
+	Rectangular To Polar	Från rektangulära till polära
+	Reduce Noise	Brusreducering
+	Relink to File	Återlänka till fil
+	Render Video	Rendera video
+	Replace Color	Ersätt färg
+	Replace Contents	Ersätt innehåll
+	Replace Footage	Ersätt material
+	Resolve Missing Fonts	Åtgärda saknade typsnitt
+	Ripple	Krusning
+	Rough Pastels	Grova pasteller
+	Sat	Mättn.
+	Save a Copy	Spara en kopia
+	Save for Web (Legacy)	Spara för webb (äldre)
+	Scale Effects	Skala effekter
+	Script Events Manager	Hanterare för skripthändelser
+	Search menus	Sök i menyer
+	Seed	Startvärde
+	Select and Mask	Markera och maskera
+	Set Measurement Scale	Ange mätskala
+	Shadows/Highlights	Skuggor/högdagar
+	Shape Blur	Formoskärpa
+	Shear	Skjuvning
+	Smart Blur	Smart oskärpa
+	Smart Sharpen	Smart skärpa
+	Smudge Stick	Smetningspenna
+	Solid Color	Enfärgad
+	Spherize	Sfärisera
+	Spin Blur	Rotationsoskärpa
+	Spot	Punkt
+	Sprayed Strokes	Sprayade penseldrag
+	Strokes	Penseldrag
+	Sumi-e	Sumi-e
+	Surface Blur	Ytoskärpa
+	Texturizer	Texturering
+	Tiles	Rutor
+	Tilt-Shift	Tilt-shift
+	Trace Contour	Spåra kontur
+	Trap	Överfyllning
+	Tree	Träd
+	Trim	Beskär
+	Turbulent	Turbulent
+	Twirl	Snurra
+	Unsharp Mask	Oskarp mask
+	Use File › Open to open an image.	Använd Arkiv › Öppna för att öppna en bild.
+	Vanishing Point	Försvinnandepunkt
+	Variable Data Sets	Variabla datauppsättningar
+	Video Frames to Layers	Videobilder till lager
+	WIA Support	WIA-stöd
+	Warp Text	Böj text
+	Wind	Vind
+	ZigZag	Sicksack
+	Vertical Type Tool	Vertikalt textverktyg
+	About {app}	Om {app}
+	Hide {app}	Dölj {app}
+	Quit {app}	Avsluta {app}
+	Services	Tjänster
+	Hide Others	Dölj övriga
+	Lut	LUT
+	Cooling L B B	Kylande LBB
+	Cooling80	Kylande 80
+	Cooling82	Kylande 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Filmprimär
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Värmande LBA
+	Warming81	Värmande 81
+	Warming85	Värmande 85
+	Good	Bra
+	Best	Bäst
+	Adjustment Properties	Justeringsegenskaper
+	Default Foreground and Background Colors	Standardfärg för förgrund och bakgrund
+	Move Layer	Flytta lager
+	Rectangular Selection	Rektangulär markering
+	Reorder Layer	Ändra ordning på lager
+	Select Layer	Markera lager
+	Set Colors	Ange färger
+	Switch Foreground and Background Colors	Växla förgrunds- och bakgrundsfärger
+	Target	Mål
+	Make Work Path…	Skapa arbetsbana…
+	Create Vector Mask	Skapa vektormask
+	Make Selection…	Gör markering…
+	Fill Path…	Fyll bana…
+	Clipping Path…	Friläggningsbana…
+	Free Transform Path	Fri transformering av bana
+	Unite Shapes at Overlap	Förena former vid överlappning
+	Subtract Shapes at Overlap	Subtrahera former vid överlappning
+	Copy Fill	Kopiera fyllning
+	Copy Complete Stroke	Kopiera fullständig kontur
+	Paste Fill	Klistra in fyllning
+	Paste Complete Stroke	Klistra in fullständig kontur
+	Dark Gray	Mörkgrå
+	Medium Gray	Mellangrå
+	Select Custom Color…	Välj anpassad färg…
+	Color Picker (Custom Canvas Color)	Färgväljare (anpassad dukfärg)
+	Duplicate Channel	Duplicera kanal
+	Delete Channel	Ta bort kanal
+	Rename Channel…	Byt namn på kanal…
+	Merge Spot Channel	Slå samman dekorfärgskanal
+	Convert to Alpha Channel	Konvertera till alfakanal
+	Exit Quick Mask	Avsluta snabbmask
+	New Channel…	Ny kanal…
+	New Spot Channel…	Ny dekorfärgskanal…
+	Split Channels	Dela upp kanaler
+	Merge Channels…	Slå samman kanaler…
+	Color Indicates Masked Areas	Färgen indikerar maskerade områden
+	Color Indicates Selected Areas	Färgen indikerar markerade områden
+	✓ Color Indicates Masked Areas	✓ Färgen indikerar maskerade områden
+	✓ Color Indicates Selected Areas	✓ Färgen indikerar markerade områden
+	Up	Upp
+	To	Till
+	Shallow	Grund
+	Deep	Djup
+	Blend Interior Effects as Group	Blanda inre effekter som grupp
+	Blend Clipped Layers as Group	Blanda utskurna lager som grupp
+	Transparency Shapes Layer	Transparens formar lager
+	Layer Mask Hides Effects	Lagermask döljer effekter
+	Vector Mask Hides Effects	Vektormask döljer effekter
+	General Blending	Allmän blandning
+	This Layer:	Detta lager:
+	Underlying Layer:	Underliggande lager:
+	Nothing to paste: the clipboard holds no image	Inget att klistra in: urklippet innehåller ingen bild
+	Preferences saved	Inställningarna har sparats
+	Invalid panel layout; restored the default dock	Ogiltig panellayout; återställde standarddockan
+	Preferences were reset: {error}	Inställningarna återställdes: {error}
+	Recovered {name}	Återställde {name}
+	Couldn't save preferences: {error}. Retrying…	Kunde inte spara inställningar: {error}. Försöker igen…
+	Autosave failed: {error}	Automatiskt sparande misslyckades: {error}
+	Exported presets to {path}	Exporterade förinställningar till {path}
+	Ran script {name}	Körde skript {name}
+	Sent to the printer ({spooler})	Skickat till skrivaren ({spooler})
+	Printed to {path}	Utskrift till {path}
+	Exported {path} ({size})	Exporterade {path} ({size})
+	Exported {path}	Exporterade {path}
+	Added swatch {name}	Lade till färgprov {name}
+	Step {step} ({id}) failed: {error}	Steg {step} ({id}) misslyckades: {error}
+	Could not rename the action: {error}	Kunde inte byta namn på åtgärden: {error}
+	Action playback failed: {error}	Uppspelning av åtgärd misslyckades: {error}
+	Clone source set at {x}, {y}	Klonskälla inställd vid {x}, {y}
+	Color management: {error}	Färgstyrning: {error}
+	Opened {url}	Öppnade {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Ingen anpassad form \\"{name}\\": välj en i alternativfältet eller Fönster › Former
+	Saved a copy as {path}	Sparade en kopia som {path}
+	Exported contents to {path}	Exporterade innehåll till {path}
+	{label} is not available: {reason}	{label} är inte tillgänglig: {reason}
+	Saved {path}; image assets: {n} in {dir}	Sparade {path}; bildresurser: {n} i {dir}
+	{message} (notes: {n}; {warning})	{message} (anteckningar: {n}; {warning})
+	Preferences can't be saved	Det går inte att spara inställningarna
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice försöker igen; tills en sparande lyckas går ändringar av inställningar förlorade när programmet stängs.
+	GPU retry scheduled	GPU-försök schemalagt
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Spara ditt arbete och starta om PhotoSplice för att försöka med GPU-acceleration igen. CPU-rendering förblir aktiv under denna session.
+	GPU device was lost; using the CPU renderer.	GPU-enhet förlorades; använder CPU-renderaren.
+	GPU error; using the CPU renderer.	GPU-fel; använder CPU-renderaren.
+	Couldn't open {name}: {error}	Kunde inte öppna {name}: {error}
+	Toggle the Brush Settings panel	Visa/dölj panelen Penselinställningar
+	New Brush Preset	Ny penselförinställning
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Koppla ur
+	Link	Koppla
+	layer mask	lagermask
+	vector mask	vektormask
+	Commit transform	Genomför transformering
+	Cancel transform	Avbryt transformering
+	Scroll menu up	Rulla menyn uppåt
+	Scroll menu down	Rulla menyn nedåt
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Detta textlager måste rastreras innan du fortsätter. Texten kommer inte längre att kunna redigeras. Rastrera texten?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Detta lager med former måste rastreras innan du fortsätter. Det kommer inte längre att kunna redigeras som en form. Rastrera formen?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Detta smarta objekt måste rastreras innan du fortsätter. Dess innehåll kommer inte längre att kunna redigeras. Rastrera det smarta objektet?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Detta fyllnadslager måste rastreras innan du fortsätter. Dess fyllnadsinnehåll kommer inte längre att kunna redigeras. Rastrera lagret?
+	This layer must be rasterized before proceeding.	Detta lager måste rastreras innan du fortsätter.
+	Color Picker (Background Color)	Färgväljare (bakgrundsfärg)
+	Color Picker (Foreground Color)	Färgväljare (förgrundsfärg)
+	Adwaita (Light)	Adwaita (ljus)
+	Adwaita (Dark)	Adwaita (mörk)
+	Breeze Light	Breeze ljus
+	Breeze Dark	Breeze mörk
+	Solarized Dark	Solarized mörk
+	Open Recent is unavailable on the web	Öppna senaste är inte tillgängligt på webben
+	Graphics adapter: {adapter}	Grafikkort: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Drivrutin: {driver}
+	GPU backend preference: {backend}	GPU-backendpreferens: {backend}
+	Selected at launch: {backend}	Vald vid start: {backend}
+	Image compositor: {processor}	Bildkompositör: {processor}
+	Fallback: {reason}	Reservlösning: {reason}
+	This session: {reason}	Denna session: {reason}
+	Window renderer: {renderer}	Fönsterrenderare: {renderer}
+	Software adapter	Programvarukort
+	Graphics adapter	Grafikkort
+	unknown	okänd
+	unknown type	okänd typ
+	auto	auto
+	Platform: {os} {arch}	Plattform: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	föregående avläsning behölls; den senaste omavläsningen misslyckades: {reason}
+	Monitor profile: {profile}	Bildskärmsprofil: {profile}
+	Display profiles: {reason}	Bildskärmsprofiler: {reason}
+	Monitor profile in use on {display}: {profile}	Bildskärmsprofil som används på {display}: {profile}
+	Monitor profile in use: {profile}	Bildskärmsprofil som används: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Duken visas som sRGB. Välj en bildskärmsprofil i Redigera › Färginställningar.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Duken på {display} visas som sRGB. Välj en bildskärmsprofil i Redigera › Färginställningar.
+	Display profile not used	Bildskärmsprofil används inte
+	Monitor profile on {display} (main window): {profile}	Bildskärmsprofil på {display} (huvudfönster): {profile}
+	Monitor profile on {display}: {profile}	Bildskärmsprofil på {display}: {profile}
+	manual	manuell
+	fallback	reserv
+	Importing {what} from {file}…	Importerar {what} från {file}…
+	brushes	penslar
+	gradients	toningar
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Importerade {n} pensel från {file}|Importerade {n} penslar från {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Importerade {n} toning från {file}|Importerade {n} toner från {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Importerade {n} mönster från {file}|Importerade {n} mönster från {file}
+	Data Set: {name}  ({index}/{total})	Datauppsättning: {name}  ({index}/{total})
+	(none)	(ingen)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Tillämpa {option}: {state}
+	on	på
+	off	av
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Denna justering ({key}) behålls som importerad och kan inte redigeras än.
+	Join the ArtCraft Discord ({url})	Gå med i ArtCrafts Discord ({url})
+	{index} of {total}	{index} av {total}
+	{shortcut} assigned.	{shortcut} tilldelad.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} används redan av {commands} och kommer att tas bort därifrån när du klickar på OK.
+	Object Finder	Objektsökare
+	No object found there — drag a rectangle around it	Inget objekt hittades där — dra en rektangel runt det
+	Remove after each stroke	Ta bort efter varje penseldrag
+	Apply the removal ({key})	Tillämpa borttagningen ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Penseldrag att ta bort: {n} (Retur tillämpar, Esc avbryter)
+	Show home recent files	Visa senaste filer på startsidan
+	Clear Brush Controls	Rensa penselkontroller
+	Reset All Locked Settings	Återställ alla låsta inställningar
+	Copy Texture to Other Tools	Kopiera textur till andra verktyg
+	Load Actions…	Läs in åtgärder…
+	Save Actions…	Spara åtgärder…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Läste in {n} åtgärd från {file}|Läste in {n} åtgärder från {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} steg saknar motsvarighet i PhotoSplice ännu|{n} steg saknar motsvarighet i PhotoSplice ännu
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Sparade {n} åtgärd till {file}|Sparade {n} åtgärder till {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} steg utan motsvarighet i Photoshop utelämnades|{n} steg utan motsvarighet i Photoshop utelämnades
+	File Naming	Filnamnssättning
+	Starting serial	Startserienummer
+	Insert Stop…	Infoga stopp…
+	Save Set…	Spara uppsättning…
+	Message:	Meddelande:
+	Allow Continue	Tillåt fortsättning
+	Show dialog during playback	Visa dialogruta vid uppspelning
+	Select an action first	Välj en åtgärd först
+	Action playback stopped	Åtgärdens uppspelning stoppades
+	Step {step} is waiting for its dialog	Steg {step} väntar på sin dialogruta
+@plural	{n} action|{n} actions	{n} åtgärd|{n} åtgärder
+	Background (Default)	Bakgrund (standard)
+	Include All Subfolders	Inkludera alla undermappar
+	Auto Add/Delete	Lägg till/ta bort automatiskt
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Markera inte även Spegelvänd bild i Utskriftsformat…: de två vändningarna tar ut varandra.
+	Print Settings…	Utskriftsformat…
+	Remember to turn off the printer's own colour management in Print Settings…	Kom ihåg att stänga av skrivarens egen färghantering i Utskriftsformat…
+	Sent to {printer}	Skickad till {printer}
+	set in Print Settings…	angivet i Utskriftsformat…
+	ICO is limited to 256 × 256 pixels	ICO är begränsad till 256 × 256 pixlar
+	Use the embedded profile ({profile})	Använd inbäddad profil ({profile})
+	Convert to the working space ({profile})	Konvertera till arbetsrymd ({profile})
+	Remember this choice for future images	Kom ihåg det här valet för framtida bilder
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Slå på frågan igen med Fråga vid avvikelse i Redigera › Färginställningar.
+	Button Mode	Knappläge
+	Button Mode On	Knappläge aktivt
+	Darken Interface	Gör gränssnittet mörkare
+	Lighten Interface	Gör gränssnittet ljusare
+	Technique	Teknik
+	Chisel Hard	Hård mejsel
+	Chisel Soft	Mjuk mejsel
+	Open color-less EXR as ACEScg	Öppna färglösa EXR som ACEScg
+	Adobe-rgb-compat	Adobe RGB (kompatibel)
+	Arc Lower	Båge nedåt
+	Arc Upper	Båge uppåt
+	Arrows	Pilar
+	Ask On Mismatch	Fråga vid avvikelse
+	Ask On Missing	Fråga om saknas
+	Ask On Paste	Fråga vid inklistring
+	Based On	Baserat på
+	Basic Latin	Baslatin
+	Bend	Böjning
+	Blend Text Gamma	Textblandningsgamma
+	Bloat	Sväll
+	Bpc	Svartpunktskompensation
+	Coated-cmyk	Bestruken CMYK
+	Convert	Konvertera
+	Currency	Valuta
+	Cyrillic	Kyrilliska
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Dra en beskärningsruta · dra inuti för att flytta · kanter ändrar storlek ({ratio} förhållande, {centre} mitt) · Mellanslag flyttar under ritning · {commit} bekräftar · Esc avbryter
+	Drag: draw freehand · Release on the start point: close	Dra: rita frihand · Släpp på startpunkten: stäng
+	Forward Warp	Framåtvridning
+	Freeze Lasso	Frys lasso
+	Freeze Mask	Frys mask
+	Gray-gamma-2.2	Grå gamma 2,2
+	Greek	Grekiska
+	Horizontal Distortion	Horisontell distorsion
+	Intent	Avsikt
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Mått, Optisk eller ett värde i 1/1000 em (Alt+←/→ vid markören)
+	Latin 1	Latin 1
+	Latin Extended-A	Utökad latin-A
+	Latin Extended-B	Utökad latin-B
+	Linear-srgb	Linjär sRGB
+	Mask Channel	Maskkanal
+	Mask None	Ingen mask
+	Math Symbols	Matematiska symboler
+	Monitor Profile	Bildskärmsprofil
+	Numbers	Siffror
+	Pick Color From Image	Hämta färg från bild
+	Policy Cmyk	CMYK-policy
+	Policy Gray	Gråpolicy
+	Policy Rgb	RGB-policy
+	Prophoto-compat	ProPhoto RGB (kompatibel)
+	Pucker	Snörp
+	Push Left	Skjut åt vänster
+	R g b	R G B
+	Rec2020	Rec. 2020
+	Reconstruct All	Återkonstruera alla
+	Save Path	Spara bana
+	Sgray	sGray
+	Source Channel	Källkanal
+	Source Invert	Invertera källa
+	Source1 Channel	Källkanal 1
+	Source1 Invert	Invertera källa 1
+	Source2 Channel	Källkanal 2
+	Source2 Invert	Invertera källa 2
+	Temporary	Tillfällig
+	Thaw Mask	Tina mask
+	Twirl Clockwise	Virvla medurs
+	Twirl Counterclockwise	Virvla moturs
+	Vertical Distortion	Vertikal distorsion
+	Working Cmyk	Arbets-CMYK
+	Working Gray	Arbetsgrå
+	Working Rgb	Arbets-RGB
+	blue	blå
+	gray	grå
+	green	grön
+	none	ingen
+	orange	orange
+	red	röd
+	violet	lila
+	yellow	gul
+	Export As: {name}	Exportera som: {name}
+	Color Sampler Tool	Färgprovtagare
+	Proof Setup…	Provuppsättning…
+	Toggle Layer Mask Overlay	Visa/dölj lagermasköverlagring
+	Increase Type Size	Öka textstorlek
+	Decrease Type Size	Minska textstorlek
+	Increase Type Size by 10	Öka textstorlek med 10
+	Decrease Type Size by 10	Minska textstorlek med 10
+	Target Composite Channel	Målkompositkanal
+	Target Channel 3	Målkanal 3
+	Target Channel 4	Målkanal 4
+	Target Channel 5	Målkanal 5
+	Target Channel 6	Målkanal 6
+	Target Channel 7	Målkanal 7
+	Target Channel 8	Målkanal 8
+	Target Channel 9	Målkanal 9
+	Fill with Foreground Color	Fyll med förgrundsfärg
+	Fill with Background Color	Fyll med bakgrundsfärg
+	Fill with Foreground Color, Preserve Transparency	Fyll med förgrundsfärg, bevara transparens
+	Fill with Background Color, Preserve Transparency	Fyll med bakgrundsfärg, bevara transparens
+	Decrease Brush Size	Minska penselstorlek
+	Increase Brush Size	Öka penselstorlek
+	Decrease Brush Hardness	Minska penselhårdhet
+	Increase Brush Hardness	Öka penselhårdhet
+	Space	Mellanslag
+	Hand Tool (hold)	Handverktyg (håll ned)
+	Zoom In (hold, drag to scrub)	Zooma in (håll ned, dra för kontinuerlig zoom)
+	Zoom Out (hold)	Zooma ut (håll ned)
+	Erase with Brush or Pencil (hold)	Radera med pensel eller penna (håll ned)
+	Author Title	Författartitel
+	Copyright Url	Copyright-webbadress
+	Title	Titel
+	Working-cmyk	Arbets-CMYK
+	Simulate Paper	Simulera papper
+	Warming Filter (85)	Värmefilter (85)
+	Cw	Medurs
+	Ccw	Moturs
+	Nearest	Närmaste
+	R G B	R G B
+	W:	B:
+	A:	A:
+	Pattern Fill…	Mönsterfyllning…
+	Any	Valfri
+	Cmyk	CMYK
+	Dont Enlarge	Förstora inte
+	Change Find	Ändra och sök
+	Case Sensitive	Skiftlägeskänslig
+	Whole Word	Hela ordet
+	Forward	Framåt
+	Checkerboard	Schackrutmönster
+	The document does not have an embedded colour profile. Working space: {working}.	Dokumentet har ingen inbäddad färgprofil. Arbetsrymd: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokumentet har en inbäddad färgprofil som inte matchar arbetsrymden.\\nInbäddad: {embedded}\\nArbetsrymd: {working}
+cameraRaw	Balance	Balans
+cameraRaw	Clarity	Klarhet
+cameraRaw	Color Mixer	Färgmixer
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Kurva
+cameraRaw	Dehaze	Ta bort dis
+cameraRaw	Detail	Detalj
+cameraRaw	Effects	Effekter
+cameraRaw	Exposure	Exponering
+cameraRaw	Feather	Ludd
+cameraRaw	Highlights	Högdagrar
+cameraRaw	Midpoint	Mittpunkt
+cameraRaw	Midtones	Mellantoner
+cameraRaw	Radius	Radie
+cameraRaw	Roundness	Rundhet
+cameraRaw	Saturation	Mättnad
+cameraRaw	Shadows	Skuggor
+cameraRaw	Size	Storlek
+cameraRaw	Texture	Textur
+colorRange	Invert	Invertera
+document	Orientation	Orientering
+layerLabel	Magenta	Magenta
+layerLabel	Red	Röd
+layers	Fill	Fyllning
+layers	Fill:	Fyllning:
+shape	Appearance	Utseende
+	Edit Selected Guides	Redigera markerade stödlinjer
+	Clear Selected Guides	Rensa markerade stödlinjer
+	Delete this set	Ta bort den här uppsättningen
+	New Set…	Ny uppsättning…
+	PhotoSplice Defaults	PhotoSplice-standardvärden
+	Save a list of these shortcuts as a web page	Spara en lista med dessa genvägar som en webbsida
+	Save the changes to this set	Spara ändringarna i den här uppsättningen
+	Save these shortcuts as a .kys file	Spara dessa genvägar som en .kys-fil
+	Save these shortcuts as a new set	Spara dessa genvägar som en ny uppsättning
+	Set deleted.	Uppsättningen har tagits bort.
+	Set saved.	Uppsättningen har sparats.
+	Set:	Uppsättning:
+	Summarize…	Sammanfatta…
+	There are too many sets: delete one first.	Det finns för många uppsättningar: ta bort en först.
+	set name	namn på uppsättning
+	{set} (modified)	{set} (modifierad)
+	Accept and Go to Conflict	Acceptera och gå till konflikt
+	Changes undone.	Ändringar ångrade.
+	Choose a new shortcut for this command, or leave it without one.	Välj en ny genväg för det här kommandot, eller lämna det utan.
+	Put this command's shortcuts back as they were	Återställ det här kommandots genvägar till ursprunget
+	Take the shortcut from the other command and select it	Ta genvägen från det andra kommandot och markera det
+	Undo Changes	Ångra ändringar
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} är reserverad av systemet och kan inte tilldelas.
+	Low-Latency Drawing (vsync off, applies at next launch)	Ritning med låg latens (vsync av, gäller vid nästa start)
+	Free Transform is still being applied; try again when it has finished.	Fri transformering tillämpas fortfarande; försök igen när den har slutförts.
+	The transform couldn't be applied.	Transformeringen kunde inte tillämpas.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Dess lager behöver {needed} GPU-minne; budgeten ger dem {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Ställ in GPU-minne under Inställningar › Prestanda på vad ditt grafikkort rymmer, högst 3/8 av dess minne. Automatiskt följer minnesanvändning, inom en fjärdedel av datorns minne och 3/8 av kortets, och räknar inte dokumentet mot ett kort vars minne är känt. Statusfältet visar Fullt GPU-minne medan de inte får plats.
+	GPU Memory Full	Fullt GPU-minne
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Lagren behöver {needed} GPU-minne och kan rymma {budget}, så ändringar som ritar om hela dokumentet gör det på CPU:n. Klicka för att ställa in GPU-minne.
+	GPU memory budget: {budget}	GPU-minnesbudget: {budget}
+	This document's layers: {needed} of {budget} for layers	Det här dokumentets lager: {needed} av {budget} för lager
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Det här dokumentets lager behöver {needed} men kan rymma {budget}: omarbetningar av hela dokumentet använder CPU:n
+	GPU Memory (MB, 0 = Automatic)	GPU-minne (MB, 0 = Automatiskt)
+	2-Up	2 upp
+	4-Up	4 upp
+	Add another	Lägg till en till
+	Alt-drag a point to split it.	Alt-dra en punkt för att dela den.
+	Art Box	Konstruta
+	Auto Correction	Autokorrigering
+	Auto Scale Image	Skala bild automatiskt
+	Bicubic Downsampling To	Bikubisk nedskalning till
+	Bit Depth:	Bitdjup:
+	Black Color	Svart färg
+	Bleed Box	Utfallsyta
+	Blue Primary	Blå primärfärg
+	Bounding Box	Avgränsningsruta
+	Calibration	Kalibrering
+	Changes Allowed:	Tillåtna ändringar:
+	Chromatic Aberration	Kromatisk aberration
+	Click a point to delete it	Klicka på en punkt för att ta bort den
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klicka på en punkt: hörn · Dra från en punkt: mjuk · Dra ett handtag: flytta det ensamt
+	Click a segment to add a point · Drag to move it	Klicka på ett segment för att lägga till en punkt · Dra för att flytta den
+	Click to add a point, drag it off the graph or right-click to remove it	Klicka för att lägga till en punkt, dra den av grafen eller högerklicka för da bort den
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klicka: hörn · Dra: mjuk ({alt}: spets) · Klicka på första punkten: stäng · {key} slutför
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klicka: mjuk punkt · {alt}-klicka: hörn · Dra en punkt för att flytta den · Klicka på första punkten: stäng · {key} slutför
+	Color Handling:	Färghantering:
+	Colors:	Färger:
+	Compatibility:	Kompatibilitet:
+	Compression:	Komprimering:
+	Computing…	Beräknar…
+	Copies:	Kopior:
+	Create PDF Layers from Top-Level Layers	Skapa PDF-lager från toppnivålager
+	Crop Box	Beskärningsruta
+	Crop To:	Beskär till:
+	Dither:	Ditter:
+	Do Not Downsample	Skala inte ner
+	Document Open Password:	Öppningslösenord för dokument:
+	Downsampling:	Nedskalning:
+	Drag in the image with the Sampling Area tool to set the area.	Dra i bilden med provtagningsområdesverktyget för att ställa in området.
+	Drag to draw a path · {key} finish	Dra för att rita en bana · {key} avslutar
+	Each page opens as one pixel layer, as in Photoshop.	Varje sida öppnas som ett pixellager, precis som i Photoshop.
+	Editable Layers	Redigerbara lager
+	Enable copying of text, images and other content	Tillåt kopiering av text, bilder och annat innehåll
+	Enable plaintext metadata	Aktivera metadata i klartext
+	Enable text access of screen reader devices for the visually impaired	Aktivera textåtkomst för skärmläsare för synskadade
+	Enter a Document Open Password, or untick Require a password to open the document.	Ange ett lösenord för dokumentöppning, eller avmarkera Kräv ett lösenord för att öppna dokumentet.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Ange ett behörighetslösenord, eller avmarkera Använd ett lösenord för att begränsa utskrift, redigering och andra uppgifter.
+	Export As: {n} layers	Exportera som: {n} lager
+	Exported {n} files	Exporterade {n} filer
+	Fix Blue/Yellow Fringe	Korrigera blå/gul färgkant
+	Fix Green/Magenta Fringe	Korrigera grön/magenta färgkant
+	Fix Red/Cyan Fringe	Korrigera röd/cyan färgkant
+	Geometric Distortion	Geometrisk distorsion
+	Geometry	Geometri
+	Green Primary	Grön primärfärg
+	H:	H:
+	Horizontal Perspective	Horisontellt perspektiv
+	Image Quality:	Bildkvalitet:
+	Images	Bilder
+	Import PDF	Importera PDF
+	Import Styles… (.asl)	Importera stilar… (.asl)
+	Indicates	Indikerar
+	Lens Model	Objektivmodell
+	Lens profiles aren't available	Objektivprofiler är inte tillgängliga
+	Matte:	Matt:
+	Media Box	Mediabox
+	Metadata:	Metadata:
+	No lens profile selected	Ingen objektivprofil vald
+	No styles (Window › Styles)	Inga stilar (Fönster › Stilar)
+	Notices	Meddelanden
+	Open As:	Öppna som:
+	Optics	Optik
+	Output To	Utdata till
+	PDF/X files can't have passwords.	PDF/X-filer kan inte ha lösenord.
+	Page Options	Sidalternativ
+	Pages	Sidor
+	Paper:	Papper:
+	Password	Lösenord
+	Percent:	Procent:
+	Permissions Password:	Behörighetslösenord:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop och PhotoSplice öppnar PDF-filen igen med dess lager. Andra program visar dess sida.
+	Position:	Position:
+	Preserve Photoshop Editing Capabilities	Bevara redigeringsfunktioner för Photoshop
+	Print Size:	Utskriftsstorlek:
+	Printer Profile:	Skrivarprofil:
+	Printer:	Skrivare:
+	Printing Allowed:	Utskrift tillåten:
+	Quality:	Kvalitet:
+	Red Primary	Röd primärfärg
+	Remove Distortion	Ta bort distorsion
+	Rendering Intent:	Konverteringsprioritet:
+	Require a password to open the document	Kräv ett lösenord för att öppna dokumentet
+	Reset all settings	Återställ alla inställningar
+	Rust Crates	Rust-paket
+	Sampling Area Tool	Samplingsområdesverktyg
+	Search Criteria	Sökvillkor
+	Security	Säkerhet
+	Show Sampling Area	Visa samplingsområde
+	Standard:	Standard:
+	Straighten Tool	Rätningsverktyg
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Text öppnas som textlager, vektorkonst som lager med former, bilder som bildlager.
+	The Document Open Password and the Permissions Password can't be the same.	Lösenordet för att öppna dokumentet och behörighetslösenordet kan inte vara samma.
+	Third-Party Notices…	Tredjepartsmeddelanden…
+	This PDF has no images.	Denna PDF saknar bilder.
+	This PDF is password-protected. Enter its password to see its pages.	Denna PDF är lösenordsskyddad. Ange dess lösenord för att se dess sidor.
+	Trim Box	Beskärningsbox
+	Units:	Enheter:
+	Use a password to restrict printing, editing and other tasks	Använd ett lösenord för the begränsa utskrift, redigering och andra uppgifter
+	Vertical Perspective	Vertikalt perspektiv
+	Vignette	Vinjettering
+	Web Snap:	Webbanpassning:
+	White Color	Vit färg
+	fits what's on the page	anpassar efter innehållet på sidan
+	for images above	för bilder ovan
+	per page	per sida
+	{n} colors	{n} färger
+	{n} of {count} images selected	{n} av {count} bilder markerade
+	{n} of {count} pages selected	{n} av {count} sidor markerade
+	{n} quality	{n} kvalitet
+	{n}% dither	{n}% dittring
+	{palette} palette	{palette}-palett

@@ -2046,24 +2046,24 @@
 @id	edit.transform.scale	Méretezés
 @id	filter.sharpen.sharpen	Egyszerű élesítés
 @id	select.all	Mind
-@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{n} színminta exportálva. Cél: {file}
-@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{n} ecset importálva. Forrás: {file}
-@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{n} ecset importálva. Csoport: {group}
-@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{n} színátmenet importálva. Forrás: {file}
-@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{n} mintázat importálva. Forrás: {file}
-@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{n} színminta importálva. Forrás: {file}
-@plural	Played {n} step|Played {n} steps	{n} lépés lejátszva
-@plural	Saved for Web: {n} file|Saved for Web: {n} files	Mentés webre: {n} fájl
-@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	{n} csatolt intelligens objektum frissítve (a lemezen módosult)
-@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	A rétegkompozícióban rögzített rétegek közül {n} törlődött. Frissítsd a rétegkompozíciót, vagy töröld a figyelmeztetést.
-@plural	{n} layer|{n} layers	{n} réteg
-@plural	{n} plane|{n} planes	{n} sík
-@plural	{n} preset|{n} presets	{n} előbeállítás
-@plural	{n} sample point removed|{n} sample points removed	{n} mintavételi pont eltávolítva
-@plural	{n} slice|{n} slices	{n} szelet
-@plural	{n} step|{n} steps	{n} lépés
-@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} további figyelmeztetés az ecset-előbeállításokról)
-@plural	{what} with {n} warning|{what} with {n} warnings	{what} ({n} figyelmeztetés)
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{n} színminta exportálva ide: {file}|{n} színminta exportálva ide: {file}
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{n} ecset importálva innen: {file}|{n} ecset importálva innen: {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{n} ecset importálva innen: {group}|{n} ecset importálva innen: {group}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{n} színátmenet importálva innen: {file}|{n} színátmenet importálva innen: {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{n} mintázat importálva innen: {file}|{n} mintázat importálva innen: {file}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{n} színminta importálva innen: {file}|{n} színminta importálva innen: {file}
+@plural	Played {n} step|Played {n} steps	{n} lépés lejátszva|{n} lépés lejátszva
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Mentés webre: {n} fájl|Mentés webre: {n} fájl
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	{n} lemezen módosult csatolt intelligens objektum frissítve|{n} lemezen módosult csatolt intelligens objektumok frissítve
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	A rétegkompozíció által rögzített {n} réteg törlődött. Frissítsd a kompozíciót, vagy töröld a figyelmeztetést.|A rétegkompozíció által rögzített {n} réteg törlődött. Frissítsd a kompozíciót, vagy töröld a figyelmeztetést.
+@plural	{n} layer|{n} layers	{n} réteg|{n} réteg
+@plural	{n} plane|{n} planes	{n} sík|{n} sík
+@plural	{n} preset|{n} presets	{n} előbeállítás|{n} előbeállítás
+@plural	{n} sample point removed|{n} sample points removed	{n} mintavételi pont eltávolítva|{n} mintavételi pont eltávolítva
+@plural	{n} slice|{n} slices	{n} szelet|{n} szelet
+@plural	{n} step|{n} steps	{n} lépés|{n} lépés
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} további ecset-előbeállítási figyelmeztetés)|{warning} (+{n} további ecset-előbeállítási figyelmeztetés)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} {n} figyelmeztetéssel|{what} {n} figyelmeztetéssel
 @id	file.close	Bezárás
 @id	layer.layerMask.apply	Alkalmazás
 @id	edit.clear	Kiürítés
@@ -4034,10 +4034,10 @@ cameraRaw	Yellow	Sárga
 	Save Actions…	Műveletek mentése…
 	{name} (Photoshop)	{name} (Photoshop)
 	{message} ({note})	{message} ({note})
-@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{n} művelet betöltve. Forrás: {file}
-@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} lépésnek még nincs megfelelője a PhotoSpliceban
-@plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} művelet mentve. Cél: {file}
-@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} Photoshop-megfelelő nélküli lépés kihagyva
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{n} művelet betöltve innen: {file}|{n} művelet betöltve innen: {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} lépésnek még nincs PhotoSplice-megfelelője|{n} lépésnek még nincs PhotoSplice-megfelelője
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	{n} művelet mentve ide: {file}|{n} művelet mentve ide: {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	{n} Photoshop-megfelelő nélküli lépés kihagyva|{n} Photoshop-megfelelő nélküli lépés kihagyva
 	Starting serial	Kezdő sorszám
 	Insert Stop…	Leállítás beszúrása…
 	Save Set…	Készlet mentése…
@@ -4047,7 +4047,7 @@ cameraRaw	Yellow	Sárga
 	Select an action first	Először válassz ki egy műveletet
 	Action playback stopped	A művelet lejátszása leállt
 	Step {step} is waiting for its dialog	A(z) {step}. lépés a párbeszédablakára vár
-@plural	{n} action|{n} actions	{n} művelet
+@plural	{n} action|{n} actions	{n} művelet|{n} művelet
 	Object Finder	Objektumkereső
 	No object found there — drag a rectangle around it	Ott nem található objektum – húzz köré egy téglalapot
 	Drag to pan · Scroll to zoom · Double-click to fit	Húzás: mozgatás · Görgetés: nagyítás · Dupla kattintás: igazítás
@@ -4137,3 +4137,272 @@ cameraRaw	Yellow	Sárga
 	Specular Highlights	Tükröződő csúcsfények
 	Faster	Gyorsabb
 	More Accurate	Pontosabb
+	Import Brushes… (.abr or image)	Ecsetek importálása… (.abr vagy kép)
+	Import Brush from Image…	Ecset importálása képből…
+curves	Smooth	Simítás
+	Apply mask to layer before removing?	Alkalmazod a maszkot a rétegen eltávolítás előtt?
+	Delete the vector mask?	Törlöd a vektormaszkot?
+	✓ Color Indicates Masked Areas	✓ A szín jelzi a maszkolt területeket
+	✓ Color Indicates Selected Areas	✓ A szín jelzi a kijelölt területeket
+	Adobe-rgb-compat	Adobe-rgb-kompatibilis
+	Arc Lower	Alsó ív
+	Arc Upper	Felső ív
+	Arrows	Nyilak
+	Ask On Mismatch	Kérdés eltérés esetén
+	Ask On Missing	Kérdés hiány esetén
+	Ask On Paste	Kérdés beillesztéskor
+	Based On	Alapja
+	Basic Latin	Alap latin
+	Bend	Hajlítás
+	Blend Text Gamma	Szövegkeverési gamma
+	Bloat	Puffasztás
+	Bpc	Fekete-kompenzáció
+	Coated-cmyk	Bevonatos CMYK
+	Convert	Konvertálás
+	Currency	Valuta
+	Cyrillic	Cirill
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Húzz ki egy körbevágási keretet · húzd belül a mozgatáshoz · a szélek átméretezik ({ratio} arány, {centre} középpont) · a Szóköz mozgat rajzolás közben · {commit} jóváhagyás · az Esc megszakítja
+	Drag: draw freehand · Release on the start point: close	Húzás: szabadkézi rajzolás · Felengedés a kezdőponton: lezárás
+	Forward Warp	Előrehajlítás
+	Freeze Lasso	Fagyasztó lasszó
+	Freeze Mask	Maszk fagyasztása
+	Gray-gamma-2.2	Szürke gamma 2.2
+	Greek	Görög
+	Horizontal Distortion	Vízszintes torzítás
+	Intent	Leképezési szándék
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Alászedés (Kerning): metrikus, optikai vagy egy érték 1/1000 em-ben (Alt+←/→ a kurzornál)
+	Latin 1	Latin 1
+	Latin Extended-A	Latin bővített-A
+	Latin Extended-B	Latin bővített-B
+	Linear-srgb	Lineáris sRGB
+	Mask Channel	Maszkcsatorna
+	Mask None	Nincs maszk
+	Math Symbols	Matematikai szimbólumok
+	Monitor Profile	Monitorprofil
+	Numbers	Számok
+	Policy Cmyk	CMYK-házirend
+	Policy Gray	Szürke-házirend
+	Policy Rgb	RGB-házirend
+	Prophoto-compat	ProPhoto-kompatibilis
+	Pucker	Összehúzás
+	Push Left	Balra tolás
+	R g b	R g b
+	Rec2020	Rec2020
+	Reconstruct All	Összes újjáépítése
+	Save Path	Útvonal mentése
+	Sgray	sGray
+	Source Channel	Forráscsatorna
+	Source Invert	Forrás invertálása
+	Source1 Channel	1. forráscsatorna
+	Source1 Invert	1. forrás invertálása
+	Source2 Channel	2. forráscsatorna
+	Source2 Invert	2. forrás invertálása
+	Temporary	Ideiglenes
+	Thaw Mask	Maszk kiolvasztása
+	Twirl Clockwise	Forgatás óramutató járásával megegyezően
+	Twirl Counterclockwise	Forgatás óramutató járásával ellentétesen
+	Vertical Distortion	Függőleges torzítás
+	Working Cmyk	Munkaterületi CMYK
+	Working Gray	Munkaterületi szürke
+	Working Rgb	Munkaterületi RGB
+	blue	kék
+	gray	szürke
+	green	zöld
+	none	nincs
+	orange	narancs
+	red	piros
+	violet	lila
+	yellow	sárga
+	Export As: {name}	Exportálás másként: {name}
+	Color Sampler Tool	Színmintavevő eszköz
+	Proof Setup…	Próba beállítása…
+	Toggle Layer Mask Overlay	Rétegmaszk-fedés váltása
+	Increase Type Size	Karakterméret növelése
+	Decrease Type Size	Karakterméret csökkentése
+	Increase Type Size by 10	Karakterméret növelése 10-zel
+	Decrease Type Size by 10	Karakterméret csökkentése 10-zel
+	Target Composite Channel	Kompozit csatorna megadása
+	Target Channel 3	3. csatorna megadása
+	Target Channel 4	4. csatorna megadása
+	Target Channel 5	5. csatorna megadása
+	Target Channel 6	6. csatorna megadása
+	Target Channel 7	7. csatorna megadása
+	Target Channel 8	8. csatorna megadása
+	Target Channel 9	9. csatorna megadása
+	Fill with Foreground Color	Kitöltés előtérszínnel
+	Fill with Background Color	Kitöltés háttérszínnel
+	Fill with Foreground Color, Preserve Transparency	Kitöltés előtérszínnel, átlátszóság megőrzése
+	Fill with Background Color, Preserve Transparency	Kitöltés háttérszínnel, átlátszóság megőrzése
+	Decrease Brush Size	Ecsetméret csökkentése
+	Increase Brush Size	Ecsetméret növelése
+	Decrease Brush Hardness	Ecset keménységének csökkentése
+	Increase Brush Hardness	Ecset keménységének növelése
+	Space	Szóköz
+	Hand Tool (hold)	Kéz eszköz (lenyomva tartva)
+	Zoom In (hold, drag to scrub)	Nagyítás (lenyomva tartva, húzás a folyamatos nagyításhoz)
+	Zoom Out (hold)	Kicsinyítés (lenyomva tartva)
+	Erase with Brush or Pencil (hold)	Törlés ecsettel vagy ceruzával (lenyomva tartva)
+	Author Title	Szerző beosztása
+	Copyright Url	Szerzői jogi URL
+	Title	Cím
+	Working-cmyk	Munkaterületi-cmyk
+	Simulate Paper	Papír szimulálása
+	Warming Filter (85)	Melegítő szűrő (85)
+	Cw	Óramutató járásával megegyező
+	Ccw	Óramutató járásával ellentétes
+	Nearest	Legközelebbi
+	R G B	R G B
+	W:	Sz:
+	A:	A:
+	Pattern Fill…	Mintázatkitöltés…
+	Any	Bármely
+	Cmyk	CMYK
+	Dont Enlarge	Ne nagyítson
+	Change Find	Keresés és csere
+	Case Sensitive	Kis- és nagybetű megkülönböztetése
+	Whole Word	Teljes szó
+	Forward	Előre
+	Checkerboard	Sakktábla
+cameraRaw	Balance	Egyensúly
+cameraRaw	Clarity	Tisztaság
+cameraRaw	Color Mixer	Színkeverő
+cameraRaw	Contrast	Kontraszt
+cameraRaw	Curve	Görbe
+cameraRaw	Dehaze	Ködmentesítés
+cameraRaw	Detail	Részlet
+cameraRaw	Effects	Effektek
+cameraRaw	Exposure	Expozíció
+cameraRaw	Feather	Lágy szél
+cameraRaw	Highlights	Csúcsfények
+cameraRaw	Midpoint	Középpont
+cameraRaw	Midtones	Középtónusok
+cameraRaw	Radius	Sugár
+cameraRaw	Roundness	Kerekítettség
+cameraRaw	Saturation	Telítettség
+cameraRaw	Shadows	Árnyékok
+cameraRaw	Size	Méret
+cameraRaw	Texture	Textúra
+colorRange	Invert	Invertálás
+document	Orientation	Tájolás
+layers	Fill	Kitöltés
+layers	Fill:	Kitöltés:
+shape	Appearance	Megjelenés
+	2-Up	Kétnézetes
+	4-Up	Négynézetes
+	Add another	Másik hozzáadása
+	Alt-drag a point to split it.	Alt+húzással oszd szét a pontot.
+	Art Box	Illusztrációs keret
+	Auto Correction	Automatikus korrekció
+	Auto Scale Image	Kép automatikus méretezése
+	Bicubic Downsampling To	Köbös almintavételezés erre:
+	Bit Depth:	Bitmélység:
+	Black Color	Fekete szín
+	Bleed Box	Kifolyási keret
+	Blue Primary	Kék alapszín
+	Bounding Box	Határolókeret
+	Calibration	Kalibrálás
+	Changes Allowed:	Engedélyezett módosítások:
+	Chromatic Aberration	Kromatikus aberráció
+	Click a point to delete it	Kattints egy pontra a törléséhez
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Kattints egy pontra: sarok · Húzz egy pontból: sima · Húzz egy fogópontot: mozgasd önmagában
+	Click a segment to add a point · Drag to move it	Kattints egy szakaszra pont hozzáadásához · Húzd a mozgatásához
+	Click to add a point, drag it off the graph or right-click to remove it	Kattints pont hozzáadásához, húzd le a grafikonról, vagy kattints jobb gombbal az eltávolításához
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Kattints: sarok · Húzás: sima ({alt}: csúcs) · Kattints az első pontra: lezárás · {key} befejezés
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Kattints: sima pont · {alt}+kattintás: sarok · Húzz egy pontot a mozgatásához · Kattints az első pontra: lezárás · {key} befejezés
+	Color Handling:	Színkezelés:
+	Colors:	Színek:
+	Compatibility:	Kompatibilitás:
+	Compression:	Tömörítés:
+	Computing…	Számítás…
+	Copies:	Példányok:
+	Create PDF Layers from Top-Level Layers	PDF-rétegek létrehozása a legfelső szintű rétegekből
+	Crop Box	Vágókeret
+	Crop To:	Körbevágás erre:
+	Dither:	Közvetlen színelosztás (Dither):
+	Do Not Downsample	Nincs almintavételezés
+	Document Open Password:	Dokumentum megnyitási jelszava:
+	Downsampling:	Almintavételezés:
+	Drag in the image with the Sampling Area tool to set the area.	Húzz a képen a Mintavételi terület eszközzel a terület beállításához.
+	Drag to draw a path · {key} finish	Húzz útvonal rajzolásához · {key} befejezés
+	Each page opens as one pixel layer, as in Photoshop.	Minden oldal egyetlen képpontrétegként nyílik meg, mint a Photoshopban.
+	Editable Layers	Szerkeszthető rétegek
+	Enable copying of text, images and other content	Szövegek, képek és egyéb tartalmak másolásának engedélyezése
+	Enable plaintext metadata	Egyszerű szöveges metaadatok engedélyezése
+	Enable text access of screen reader devices for the visually impaired	Képernyőolvasó eszközök szöveghozzáférésének engedélyezése gyengénlátók számára
+	Enter a Document Open Password, or untick Require a password to open the document.	Add meg a dokumentum megnyitási jelszavát, vagy töröld a jelet a Dokumentum megnyitásához jelszó szükséges opcióról.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Add meg az engedélyek jelszavát, vagy töröld a jelet a Jelszó használata a nyomtatás, szerkesztés és egyéb feladatok korlátozásához opcióról.
+	Export As: {n} layers	Exportálás másként: {n} réteg
+	Exported {n} files	{n} fájl exportálva
+	Fix Blue/Yellow Fringe	Kék/sárga szegély javítása
+	Fix Green/Magenta Fringe	Zöld/bíbor szegély javítása
+	Fix Red/Cyan Fringe	Piros/cián szegély javítása
+	Geometric Distortion	Geometriai torzítás
+	Geometry	Geometria
+	Green Primary	Zöld alapszín
+	H:	Sz:
+	Horizontal Perspective	Vízszintes perspektíva
+	Image Quality:	Képminőség:
+	Images	Képek
+	Import PDF	PDF importálása
+	Import Styles… (.asl)	Stílusok importálása… (.asl)
+	Indicates	Jelzi
+	Lens Model	Objektívmodell
+	Lens profiles aren't available	A lencseprofilok nem érhetők el
+	Matte:	Maszkolószín (Matte):
+	Media Box	Média keret
+	Metadata:	Metaadatok:
+	No lens profile selected	Nincs lencseprofil kiválasztva
+	No styles (Window › Styles)	Nincsenek stílusok (Ablak › Stílusok)
+	Notices	Megjegyzések
+	Open As:	Megnyitás mint:
+	Optics	Optika
+	Output To	Cél
+	PDF/X files can't have passwords.	A PDF/X fájlok nem rendelkezhetnek jelszóval.
+	Page Options	Oldalbeállítások
+	Pages	Oldalak
+	Paper:	Papír:
+	Password	Jelszó
+	Percent:	Százalék:
+	Permissions Password:	Jogosultsági jelszó:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	A Photoshop és a PhotoSplice a rétegeivel együtt nyitja meg újra a PDF-et. Más alkalmazások az oldalát jelenítik meg.
+	Position:	Pozíció:
+	Preserve Photoshop Editing Capabilities	Photoshop szerkesztési képességek megőrzése
+	Print Size:	Nyomtatási méret:
+	Printer Profile:	Nyomtatóprofil:
+	Printer:	Nyomtató:
+	Printing Allowed:	Nyomtatás engedélyezve:
+	Quality:	Minőség:
+	Red Primary	Vörös alapszín
+	Remove Distortion	Torzítás eltávolítása
+	Rendering Intent:	Megjelenítési szándék:
+	Require a password to open the document	Jelszó megkövetelése a dokumentum megnyitásához
+	Reset all settings	Összes beállítás visszaállítása
+	Rust Crates	Rust-csomagok
+	Sampling Area Tool	Mintavételi terület eszköz
+	Search Criteria	Keresési feltételek
+	Security	Biztonság
+	Show Sampling Area	Mintavételi terület mutatása
+	Standard:	Szabványos:
+	Straighten Tool	Egyenesítő eszköz
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	A szöveg szövegrétegként, a vektorgrafika alakzatrétegként, a képek pixelrétegként nyílnak meg.
+	The Document Open Password and the Permissions Password can't be the same.	A dokumentum megnyitási jelszava és a jogosultsági jelszó nem lehet azonos.
+	Third-Party Notices…	Harmadik féltől származó megjegyzések…
+	This PDF has no images.	Ez a PDF nem tartalmaz képeket.
+	This PDF is password-protected. Enter its password to see its pages.	Ez a PDF jelszóval védett. Add meg a jelszavát az oldalak megtekintéséhez.
+	Trim Box	Vágási keret
+	Units:	Mértékegységek:
+	Use a password to restrict printing, editing and other tasks	Jelszó használata a nyomtatás, a szerkesztés és egyéb feladatok korlátozásához
+	Vertical Perspective	Függőleges perspektíva
+	Vignette	Vignetta
+	Web Snap:	Webes igazítás:
+	White Color	Fehér szín
+	fits what's on the page	illeszkedik az oldalon lévőkhöz
+	for images above	a fenti képekhez
+	per page	oldalanként
+	{n} colors	{n} szín
+	{n} of {count} images selected	{n} / {count} kép kiválasztva
+	{n} of {count} pages selected	{n} / {count} oldal kiválasztva
+	{n} quality	{n} minőség
+	{n}% dither	{n}% dithering
+	{palette} palette	{palette} paletta

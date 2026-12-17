@@ -689,7 +689,7 @@
 	Split Warp Horizontally	Pisahkan Warp Secara Horizontal
 	Split Warp Vertically	Pisahkan Warp Secara Vertikal
 	Statistics…	Statistik…
-@plural	{n} item|{n} items	{n} barang|{n} item
+@plural	{n} item|{n} items	{n} item
 	Auto	Otomatis
 	(print to the printer)	(mencetak ke printer)
 	+ Add variable	+ Tambahkan variabel
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	PRESET DOKUMEN KOSONG ({n})
 	Constraints ({n})	Batasan ({n})
 	Align {what}	Sejajarkan {what}
-@plural	{n} Layer|{n} Layers	{n} lapisan|{n} lapisan
-@plural	Group · {n} layer|Group · {n} layers	Kelompok · {n} lapisan|Kelompok · {n} lapisan
+@plural	{n} Layer|{n} Layers	{n} Lapisan
+@plural	Group · {n} layer|Group · {n} layers	Grup · {n} lapisan
 	Additional plugins folder	Folder plugin tambahan
 	Adobe	Adobe
 	Adobe rgb	Adobe RGB
@@ -1843,7 +1843,7 @@
 	Exclusion	Pengecualian
 	Divide	Bagi
 	Luminosity	Luminositas
-@plural	{n} sample|{n} samples	{n} sampel|{n} sampel
+@plural	{n} sample|{n} samples	{n} sampel
 	{added}, {removed} subtracted	{added}, {removed} dikurangi
 	Adjustment Preview	Pratinjau Penyesuaian
 	Airbrush: keeps depositing paint while the pointer rests.	Airbrush: terus menyimpan cat saat penunjuk berada
@@ -3198,3 +3198,1203 @@ curves	Smooth	Haluskan
 	Monochromatic	Monokromatik
 	Faster	Lebih Cepat
 	More Accurate	Lebih Akurat
+cameraRaw	Red	Merah
+cameraRaw	Orange	Oranye
+cameraRaw	Yellow	Kuning
+cameraRaw	Green	Hijau
+cameraRaw	Aqua	Aqua
+cameraRaw	Blue	Biru
+cameraRaw	Purple	Ungu
+cameraRaw	Magenta	Magenta
+cameraRaw	Temperature	Temperatur
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Mengekspor {n} swatch ke {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Mengimpor {n} kuas dari {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Mengimpor {n} swatch dari {file}
+@plural	Played {n} step|Played {n} steps	Menjalankan {n} langkah
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Memperbarui {n} objek cerdas tertaut yang berubah pada disk
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Simpan untuk Web: {n} file
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} lapisan yang direkam oleh comp ini telah dihapus. Perbarui comp, atau bersihkan peringatan.
+@plural	{n} plane|{n} planes	{n} bidang
+@plural	{n} preset|{n} presets	{n} prasetel
+@plural	{n} sample point removed|{n} sample points removed	{n} titik sampel dihapus
+@plural	{n} slice|{n} slices	{n} slice
+@plural	{n} step|{n} steps	{n} langkah
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} peringatan prasetel kuas lainnya)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} dengan {n} peringatan
+cameraRaw	Luminance	Luminans
+cameraRaw	Color	Warna
+cameraRaw	Vibrance	Vibrance
+cameraRaw	Color Grading	Gradasi Warna
+cameraRaw	Global	Global
+cameraRaw	Hue	Rona
+cameraRaw	Luminance Detail	Detail Luminans
+cameraRaw	Color Detail	Detail Warna
+cameraRaw	Roughness	Kekasaran
+cameraRaw	Whites	Putih
+layerLabel	No Color	Tanpa Warna
+	Preferences…	Preferensi…
+	Actual Pixels	Piksel Aktual
+	Clipping Mask	Masker Kliping
+	Tool Options	Opsi Alat
+	Color Picker	Pemilih Warna
+	Color Swatches	Swatch Warna
+	Linear Dodge	Linear Dodge
+	Preview Image	Pratinjau Gambar
+	Save As	Simpan Sebagai
+	Remove All	Hapus Semua
+	Unlock	Buka Kunci
+	Enable	Aktifkan
+	Disable	Nonaktifkan
+	On	Aktif
+	Clear Selection	Hapus Seleksi
+	Invert Selection	Inversi Seleksi
+	Select Inverse	Pilih Inversi
+	Contract	Kontraksi
+	Sample Size	Ukuran Sampel
+	Strength	Kekuatan
+	Gamma	Gamma
+	Input	Masukan
+	Input Levels	Level Masukan
+	Output Levels	Level Keluaran
+	Layer Styles	Gaya Lapisan
+	Blending Mode	Mode Campur
+	Fill Color	Warna Isian
+	Stroke Color	Warna Garis
+	Stroke Width	Ketebalan Garis
+	Shadow	Bayangan
+	Adjustment Layers	Lapisan Penyesuaian
+	Text Layer	Lapisan Teks
+	Documents	Dokumen
+	File Name	Nama File
+	File Format	Format File
+	Compression	Kompresi
+	Artboards	Artboard
+	Snap to Grid	Jepret ke Kisi
+	Full Screen	Layar Penuh
+	Fullscreen	Layar Penuh
+	Workspaces	Ruang Kerja
+	Show All	Tampilkan Semua
+	Hidden	Tersembunyi
+	Duplicate Layer	Duplikat Lapisan
+	Ungroup	Batalkan Pengelompokan
+	Lock Transparent Pixels	Kunci Piksel Transparan
+	Lock Image Pixels	Kunci Piksel Gambar
+	Lock Position	Kunci Posisi
+	Lock All	Kunci Semua
+	Show Rulers	Tampilkan Penggaris
+	Guide Layout…	Tata Letak Panduan…
+	Page Setup…	Pengaturan Halaman…
+	Reset Preferences	Reset Preferensi
+	Documentation	Dokumentasi
+	Check for Updates	Periksa Pembaruan
+	Loading…	Memuat…
+	Processing…	Memproses…
+	Saving…	Menyimpan…
+	Exporting…	Mengekspor…
+	Please wait…	Harap tunggu…
+	No selection	Tidak ada seleksi
+	No layers	Tidak ada lapisan
+	No recent files	Tidak ada file terbaru
+	Unsupported file format	Format file tidak didukung
+	Failed to open file	Gagal membuka file
+	Failed to save file	Gagal menyimpan file
+	Operation canceled	Operasi dibatalkan
+	Changes have not been saved.	Perubahan belum disimpan.
+	Are you sure?	Anda yakin?
+	Discard Changes	Abaikan Perubahan
+	Recent Files	File Terbaru
+	Open File	Buka File
+	Save File	Simpan File
+	Save Changes	Simpan Perubahan
+	Rendering…	Merender…
+	Importing…	Mengimpor…
+	Ready	Siap
+	Failed	Gagal
+	Warning	Peringatan
+	Information	Informasi
+	Retry	Coba Lagi
+	Continue	Lanjutkan
+	Skip	Lewati
+	Resume	Lanjutkan
+	Reset All	Reset Semua
+	Defaults	Default
+	Apply to All	Terapkan ke Semua
+	Confirm	Konfirmasi
+	Finish	Selesai
+	Back	Kembali
+	Next	Berikutnya
+	Previous	Sebelumnya
+	More	Lainnya
+	Less	Lebih Sedikit
+	Manual	Manual
+	Disabled	Dinonaktifkan
+	Locked	Dikunci
+	Unlocked	Tidak Dikunci
+	Delete…	Hapus…
+	Create…	Buat…
+	Edit…	Edit…
+	Change…	Ubah…
+	Transformation	Transformasi
+	Scaling	Penskalaan
+	Canvas Size	Ukuran Kanvas
+	Percentage	Persentase
+	Degrees	Derajat
+	Middle	Tengah
+	Diameter	Diameter
+	Intensity	Intensitas
+	Sensitivity	Sensitivitas
+	Softness	Kehalusan
+	Feather Radius	Radius Pelunakan
+	Library	Pustaka
+	Layer Properties	Properti Lapisan
+	Groups	Grup
+	Masks	Masker
+	Add Mask	Tambah Masker
+	Delete Mask	Hapus Masker
+	Invert Mask	Inversi Masker
+	Enable Mask	Aktifkan Masker
+	Disable Mask	Nonaktifkan Masker
+	Apply Mask	Terapkan Masker
+	Import Settings	Impor Pengaturan
+	Export Settings	Ekspor Pengaturan
+	Shortcut	Pintasan
+	Shortcuts	Pintasan
+	Keyboard	Papan Ketik
+	Mouse	Mouse
+	Tablet	Tablet
+	Display	Tampilan
+	Panel	Panel
+	Hide Grid	Sembunyikan Kisi
+	Fit to Window	Sesuaikan ke Jendela
+	Live Preview	Pratinjau Langsung
+	Before	Sebelum
+	After	Sesudah
+	Compare	Bandingkan
+	File Size	Ukuran File
+	Filename	Nama File
+	Open Folder	Buka Folder
+	Choose Folder	Pilih Folder
+	Browse	Jelajahi
+	Find	Temukan
+	Replace	Ganti
+	Date	Tanggal
+	Learn More	Pelajari Lebih Lanjut
+	Report a Bug	Laporkan Bug
+	Updates	Pembaruan
+	Update	Perbarui
+	Restart Required	Mulai Ulang Diperlukan
+	Restart	Mulai Ulang
+	Quit	Keluar
+	Quit PhotoSplice	Keluar dari PhotoSplice
+	Close Window	Tutup Jendela
+	New Window	Jendela Baru
+	Open Image	Buka Gambar
+	Save Image	Simpan Gambar
+	Export Image	Ekspor Gambar
+	Import Image	Impor Gambar
+	Export As	Ekspor Sebagai
+	Export to	Ekspor ke
+	Export Options	Opsi Ekspor
+	Import Options	Opsi Impor
+	No Selection	Tidak Ada Seleksi
+	No Document	Tidak Ada Dokumen
+	No Image	Tidak Ada Gambar
+	No Layers	Tidak Ada Lapisan
+	No Results	Tidak Ada Hasil
+	No Results Found	Tidak Ada Hasil Ditemukan
+	Nothing to Undo	Tidak Ada yang Bisa Diurungkan
+	Nothing to Redo	Tidak Ada yang Bisa Diulangi
+	Changes Saved	Perubahan Disimpan
+	Unsaved Changes	Perubahan Belum Disimpan
+	Save before closing?	Simpan sebelum menutup?
+	Are you sure you want to quit?	Anda yakin ingin keluar?
+	The file could not be opened.	File tidak dapat dibuka.
+	The file could not be saved.	File tidak dapat disimpan.
+	Unsupported format	Format tidak didukung
+	Out of memory	Memori habis
+	Permission denied	Izin ditolak
+	File not found	File tidak ditemukan
+	Operation failed	Operasi gagal
+	Operation completed	Operasi selesai
+	Operation cancelled	Operasi dibatalkan
+	Sharpen Amount	Jumlah Penajaman
+	Sharpen Radius	Radius Penajaman
+	Sharpen Detail	Detail Penajaman
+	Sharpen Masking	Masker Penajaman
+	Noise Luminance	Luminans Derau
+	Noise Luminance Detail	Detail Luminans Derau
+	Noise Color	Warna Derau
+	Noise Color Detail	Detail Warna Derau
+	Grain Amount	Jumlah Grain
+	Grain Size	Ukuran Grain
+	Grain Roughness	Kekasaran Grain
+	Vignette Roundness	Kebundaran Vignette
+	Vignette Feather	Pelunakan Vignette
+	Vignette Highlights	Sorotan Vignette
+	Vignette Style	Gaya Vignette
+	Planes	Bidang
+	Plane	Bidang
+	Shadow Amount	Jumlah Bayangan
+	Shadow Tone	Nada Bayangan
+	Shadow Radius	Radius Bayangan
+	Highlight Amount	Jumlah Sorotan
+	Highlight Tone	Nada Sorotan
+	Highlight Radius	Radius Sorotan
+	Midtone	Nada Tengah
+	Black Clip	Kliping Hitam
+	White Clip	Kliping Putih
+	Fuzziness	Fuzziness
+	Source Layer	Lapisan Sumber
+	Neutralize	Netralkan
+	Use Selection In Source	Gunakan Seleksi pada Sumber
+	Use Selection In Target	Gunakan Seleksi pada Target
+	Flame Type	Jenis Api
+	Randomize Length	Acak Panjang
+	Interval	Selang Waktu
+	Adjust Interval For Loops	Sesuaikan Selang untuk Perulangan
+	Use Custom Color	Gunakan Warna Kustom
+	Flame Lines	Garis Api
+	Flame Bottom Alignment	Penyelarasan Dasar Api
+	Flame Style	Gaya Api
+	Flame Shape	Bentuk Api
+	Randomize Shapes	Acak Bentuk
+	Frame	Bingkai
+	Arrangement	Susunan
+	Thickness	Ketebalan
+	Vine Color	Warna Tanaman Merambat
+	Flower Color	Warna Bunga
+	Leaf Color	Warna Daun
+	Base Tree Type	Jenis Pohon Dasar
+	Light Direction	Arah Cahaya
+	Leaves Amount	Jumlah Daun
+	Leaves Size	Ukuran Daun
+	Branches Height	Tinggi Cabang
+	Branches Thickness	Ketebalan Cabang
+	Default Leaves	Daun Default
+	Leaves Color	Warna Daun
+	Custom Branch Color	Warna Cabang Kustom
+	Branches Color	Warna Cabang
+	Flat Shading	Bayangan Datar
+	Date and Time	Tanggal dan Waktu
+	Scale Units	Unit Skala
+	Scale Factor	Faktor Skala
+	Area	Area
+	Perimeter	Keliling
+	Circularity	Kebundaran
+	Gray Value (Minimum)	Nilai Abu-abu (Minimum)
+	Gray Value (Maximum)	Nilai Abu-abu (Maksimum)
+	Gray Value (Mean)	Nilai Abu-abu (Rata-rata)
+	Gray Value (Median)	Nilai Abu-abu (Median)
+	Integrated Density	Densitas Terpadu
+	Length	Panjang
+	In Black	Hitam Masuk
+	In White	Putih Masuk
+	Out Black	Hitam Keluar
+	Out White	Putih Keluar
+	Tint Color	Warna Tona
+	Stops	Titik Henti
+	Center X	Pusat X
+	Center Y	Pusat Y
+	Cell Size	Ukuran Sel
+	Generators	Generator
+	Wavelength Min	Panjang Gelombang Min.
+	Wavelength Max	Panjang Gelombang Maks.
+	Amplitude Min	Amplitudo Min.
+	Amplitude Max	Amplitudo Maks.
+	Undefined Areas	Area Belum Didefinisikan
+	Preserve	Pertahankan
+	Max Radius	Jari-jari Maksimum
+	Depth Mode	Mode Kedalaman
+	Solid Front Faces	Sisi Depan Padat
+	Mask Incomplete Blocks	Masker Blok Tidak Lengkap
+	Stylization	Stilisasi
+	Cleanliness	Kebersihan
+	Bristle Detail	Detail Bulu Sikat
+	Lighting	Pencahayaan
+	Shine	Kilau
+	Max Offset	Imbuhan Maksimum
+	Map Document	Dokumen Peta
+	Map Path	Jalur Peta
+	Map Layer	Lapisan Peta
+	Ridges	Punggung Bukit
+	Light Type	Jenis Cahaya
+	Light X	Cahaya X
+	Light Y	Cahaya Y
+	Light Z	Cahaya Z
+	Target X	Target X
+	Target Y	Target Y
+	Hotspot	Titik Panas
+	Elevation	Elevasi
+	Ambient	Ambien
+	Warmth	Kehangatan
+	Gloss	Kilapan
+	Metallic	Metalik
+	Ambience	Suasana
+	White Is High	Putih Tinggi
+	Reduce Color Noise	Kurangi Derau Warna
+	Sharpen Details	Pertajam Detail
+	Remove Jpeg Artifact	Hapus Artefak JPEG
+	Focal Distance	Jarak Fokus
+	Focus	Fokus
+	Transition	Transisi
+	Radius X	Jari-jari X
+	Radius Y	Jari-jari Y
+	Pins	Pin
+	Speed	Kecepatan
+	Taper	Ketirusan
+	Start X	Mulai X
+	Start Y	Mulai Y
+	End X	Akhir X
+	End Y	Akhir Y
+	Kernel	Kernel
+	Input Mode	Mode Input
+	Row Order	Urutan Baris
+	Eliminate	Singkirkan
+	Create By	Buat Berdasarkan
+	List	Daftar
+	Pencil Width	Lebar Pensil
+	Stroke Pressure	Tekanan Goresan
+	Paper Brightness	Kecerahan Kertas
+	Number Of Levels	Jumlah Level
+	Edge Simplicity	Kesederhanaan Tepi
+	Edge Fidelity	Fidelitas Tepi
+	Brush Detail	Detail Kuas
+	Highlight Area	Area Sorotan
+	Glow Size	Ukuran Pendaran
+	Glow Brightness	Kecerahan Pendaran
+	Brush Type	Jenis Kuas
+	Stroke Size	Ukuran Goresan
+	Stroke Detail	Detail Goresan
+	Highlight Strength	Kekuatan Sorotan
+	Smoothness	Kehalusan
+	Edge Thickness	Ketebalan Tepi
+	Edge Intensity	Intensitas Tepi
+	Posterization	Posterisasi
+	Stroke Length	Panjang Goresan
+	Relief	Relief
+	Definition	Definisi
+	Texture Coverage	Cakupan Tekstur
+	Shadow Intensity	Intensitas Bayangan
+	Edge Width	Lebar Tepi
+	Edge Brightness	Kecerahan Tepi
+	Direction Balance	Keseimbangan Arah
+	Black Intensity	Intensitas Hitam
+	White Intensity	Intensitas Putih
+	Dark Intensity	Intensitas Gelap
+	Custom Pixel Aspect Ratio	Rasio Aspek Piksel Kustom
+	32-bit Preview Options	Opsi Pratinjau 32-bit
+	New Guide	Panduan Baru
+	Join the ArtCraft Discord	Bergabunglah dengan Discord ArtCraft
+	Report an Issue	Laporkan Masalah
+	Load Files into Stack	Muat Berkas ke Tumpukan
+	Statistics	Statistik
+	Duplicate Layers	Duplikat Lapisan
+	Edit Toolbar	Edit Toolbar
+	Import Brushes	Impor Kuas
+	Load 3D LUT	Muat LUT 3D
+	New document	Dokumen baru
+	Press keys	Tekan tombol
+	Rename Group	Ganti Nama Grup
+	Rename Tool Preset	Ganti Nama Preset Alat
+	Search commands, tools and panels	Cari perintah, alat, dan panel
+	Slice Options	Opsi Irisan
+	Rename Brush	Ganti Nama Kuas
+	Opening	Membuka
+	Reading	Membaca
+	Working	Memproses
+	Accented Edges	Tepi Beraksen
+	Angled Strokes	Goresan Bersudut
+	Anisotropic	Anisotropik
+	Around Center	Di Sekitar Pusat
+	Artistic	Artistik
+	Bamboo	Bambu
+	Bas Relief	Bas-relief
+	Berries	Beri
+	Blast	Ledakan
+	Bleach Bypass	Bleach Bypass
+	Blocks	Blok
+	Brick	Bata
+	Brush Strokes	Goresan Kuas
+	Burlap	Kain Goni
+	Candle Light	Cahaya Lilin
+	Circle	Lingkaran
+	Clumped	Mengelompok
+	Coarse Dots	Titik Kasar
+	Colored Pencil	Pensil Warna
+	Contrasty	Kontras Tinggi
+	Cool	Sejuk
+	Craquelure	Retak-retak
+	Cross	Silang
+	Cross Process	Proses Silang
+	Crosshatch	Arsir Silang
+	Cutout	Potongan
+	Daisies	Bunga Daisy
+	Dark Rough	Kasar Gelap
+	Dark Strokes	Goresan Gelap
+	Darken Only	Hanya Gelapkan
+	Day For Night	Malam ala Siang Hari
+	Deep Blue	Biru Pekat
+	Deep Emerald	Zamrud Pekat
+	Deep Red	Merah Pekat
+	Deep Yellow	Kuning Pekat
+	Dot	Titik
+	Double Line	Garis Ganda
+	Draft	Draf
+	Dry Brush	Kuas Kering
+	Duplication	Duplikasi
+	Edge Extension	Ekstensi Tepi
+	Edge Only	Hanya Tepi
+	Enlarged	Diperbesar
+	Even Fields	Bidang Genap
+	Faded Film	Film Pudar
+	Film Grain	Granulasi Film
+	Fine	Halus
+	Fine Dots	Titik Halus
+	Flat	Rata
+	Fresco	Fresko
+	From Left	Dari Kiri
+	From Right	Dari Kanan
+	Frosted	Buram Es
+	Generic	Generik
+	Glass	Kaca
+	Glowing Edges	Tepi Bercahaya
+	Grainy Dots	Titik Berbutir
+	Hearts	Hati
+	Heptagon	Eptagon
+	Hexagon	Segi Enam
+	Horizontal Only	Hanya Horizontal
+	Infinite	Tak Terbatas
+	Ink Outlines	Garis Besar Tinta
+	Ivy	English Ivy
+	Left Diagonal	Diagonal Kiri
+	Level Based	Berbasis Level
+	Light Rough	Kasar Terang
+	Lighten Only	Hanya Terangkan
+	Long Lines	Garis Panjang
+	Long Strokes	Goresan Panjang
+	Lower	Bawah
+	Medium Dots	Titik Sedang
+	Medium Lines	Garis Sedang
+	Medium Strokes	Goresan Sedang
+	Mono Contrast	Kontras Mono
+	Mosaic Tiles	Ubin Mosaik
+	Multiple Flames Along Path	Beberapa Api di Sepanjang Jalur
+	Multiple Flames One Direction	Beberapa Api Satu Arah
+	Multiple Flames Path Directions	Beberapa Api Sesuai Arah Jalur
+	Multiple Flames Various Length	Beberapa Api Berbagai Panjang
+	Octagon	Oktafagon
+	Odd Fields	Bidang Ganjil
+	One Flame Along Path	Satu Api di Sepanjang Jalur
+	Out From Center	Dari Pusat ke Luar
+	Oval	Oval
+	Overlay Edge	Tepi Timpa
+	Palette Knife	Pisau Palet
+	Parallel	Paralel
+	Patchwork	Perca
+	Pentagon	Segi Lima
+	Point	Titik
+	Pointed	Lancip
+	Pond Ripples	Riak Kolam
+	Pyramids	Piramida
+	Right Diagonal	Diagonal Kanan
+	Rope	Tali
+	Roses	Mawar
+	Sandstone	Batu Pasir
+	Scallops	Kerang
+	Sepia	Sepia
+	Short Lines	Garis Pendek
+	Short Strokes	Goresan Pendek
+	Simple	Sederhana
+	Light Intensity	Intensitas Cahaya
+	Spray Radius	Jari-jari Semprotan
+	Stroke Direction	Arah Goresan
+	Graininess	Kebutiran
+	Glow Amount	Jumlah Kilau
+	Clear Amount	Jumlah Jernih
+	Distortion	Distorsi
+	Ripple Size	Ukuran Riak
+	Ripple Magnitude	Besar Riak
+	Charcoal Area	Area Arang
+	Chalk Area	Area Kapur
+	Charcoal Thickness	Ketebalan Arang
+	Light Dark Balance	Keseimbangan Terang Gelap
+	Foreground Level	Level Latar Depan
+	Background Level	Level Latar Belakang
+	Pattern Type	Jenis Pola
+	Image Balance	Keseimbangan Gambar
+	Darkness	Kegelapan
+	Fiber Length	Panjang Serat
+	Crack Spacing	Jarak Retakan
+	Crack Depth	Kedalaman Retakan
+	Crack Brightness	Kecerahan Retakan
+	Grain Type	Jenis Grana
+	Tile Size	Ukuran Ubin
+	Grout Width	Lebar Nat
+	Lighten Grout	Terangkan Nat
+	Square Size	Ukuran Kotak
+	Border Thickness	Ketebalan Batas
+	Correct Distortion	Koreksi Distorsi
+	Correct Vignette	Koreksi Vignette
+	Correct C A	Koreksi Aberasi Kromatik
+	Auto Scale	Skala Otomatis
+	Red Cyan	Merah/Sian
+	Blue Yellow	Biru/Kuning
+	Vignette Amount	Jumlah Vignette
+	Vignette Midpoint	Titik Tengah Vignette
+	Constraints	Batasan
+	Curve Highlights	Sorotan Kurva
+	Curve Lights	Cahaya Kurva
+	Curve Darks	Gelap Kurva
+	Curve Shadows	Bayangan Kurva
+	Curve Splits	Pemisahan Kurva
+	Point Curve	Kurva Titik
+	Point Curve Red	Kurva Titik Merah
+	Point Curve Green	Kurva Titik Hijau
+	Point Curve Blue	Kurva Titik Biru
+	Hsl Hue	Rona HSL
+	Hsl Sat	Saturasi HSL
+	Hsl Lum	Luminans HSL
+	Grade Shadows	Gradasi Bayangan
+	Grade Midtones	Gradasi Midtone
+	Grade Highlights	Gradasi Sorotan
+	Grade Global	Gradasi Global
+	Grade Blending	Pencampuran Gradasi
+	Grade Balance	Keseimbangan Gradasi
+	Sine	Sinusoida
+	Sketch	Sketsa
+	Snowflakes	Kepingan Salju
+	Sparkle	Kilau
+	Spatter	Cipratan
+	Speckle	Bintik-bintik
+	Spin	Putaran
+	Sprinkles	Taburan Granul
+	Squareness	Kebersikuan
+	Stagger	Tumpang Tindih Sembunyi
+	Stained Glass	Kaca Patri
+	Star	Bintang
+	Stars	Bintang-bintang
+	Stippled	Bertitik-titik
+	Stretch	Bentangkan
+	Teal Orange	Teal Jingga
+	Tiny Lens	Lensa Mungil
+	To Center	Ke Tengah
+	Unaltered	Tidak Berubah
+	Underpainting	Lukisan Dasar
+	Underwater	Bawah Air
+	Upper	Atas
+	Vertical Only	Vertikal Saja
+	Vine With Flowers	Rambatan dengan Bunga
+	Vine With Leaves	Rambatan dengan Daun
+	Violent	Keras
+	Warm	Hangat
+	Watercolor	Cat Air
+	Waves	Gelombang
+	Wide Blurry	Lebar dan Buram
+	Wide Sharp	Lebar dan Tajam
+	Wrap	Bungkus Ulang
+	Zigzag	Zigzag
+	Wetness	Kebasahan
+	AI Integrations	Integrasi IA
+	Add Noise	Tambahkan Derau
+	Apply Data Set	Terapkan Kumpulan Data
+	Apply Image	Terapkan Gambar
+	Arbitrary	Sewenang-wenang
+	Artboard from Group	Papan Seni dari Grup
+	Artboard from Layers	Papan Seni dari Level
+	Artboards to Files	Papan Seni ke Berkas
+	Artboards to PDF	Papan Seni ke PDF
+	Assign Profile	Tetapkan Profil
+	At	Pada
+	Auto-Align Layers	Sejajarkan Level Otomatis
+	Auto-Blend Layers	Gabungkan Level Otomatis
+	Batch	Batch
+	Border	Batas
+	Box Blur	Blur Kotak
+	Calculations	Penghitungan
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Filter Camera Raw
+	Channel1	Saluran 1
+	Channel2	Saluran 2
+	Channel3	Saluran 3
+	Channel4	Saluran 4
+	Clone	Klon
+	Color Decontaminate	Dekontaminasi Warna
+	Color Halftone	Halftone Warna
+	Color Lookup Tables	Tabel Pencarian Warna
+	Color Settings	Pengaturan Warna
+	Color Table	Tabel Warna
+	Conditional Mode Change	Perubahan Mode Bersyarat
+	Convert to Linked	Ubah ke Tertaut
+	Convert to Profile	Konversi ke Profil
+	Crystallize	Kristalisasi
+	Data	Data
+	Data Sets as Files	Kumpulan Data sebagai Berkas
+	De-Interlace	Deinterlace
+	Define Brush Preset	Tentukan Preset Kuas
+	Define Custom Shape	Tentukan Bentuk Kustom
+	Define Pattern	Tentukan Pola
+	Defringe	Hapus Pinggiran
+	Diffuse	Sebar
+	Diffuse Glow	Cahaya Tersebar
+	Displace	Pindahkan
+	Do you want to save you made to “{name}” before quitting?	Apakah Anda ingin menyimpan perubahan yang dibuat pada “{name}” sebelum keluar?
+	Dust & Scratches	Debu & Goresan
+	Export Contents	Ekspor Konten
+	Export Preferences	Preferensi Ekspor
+	Export/Import Presets	Ekspor/Impor Preset
+	Extrude	Ekstrusi
+	Fibers	Serat
+	Field Blur	Blur Lapangan
+	File Info	Info Berkas
+	Filter Gallery	Galeri Filter
+	Find and Replace Text	Cari dan Ganti Teks
+	Fit Image	Sesuaikan Gambar
+	Flame	Api
+	Focus Area	Area Fokus
+	Gaussian Blur	Blur Gaussian
+	Global Light	Cahaya Global
+	Group from Layers	Grup dari Level
+	HDR Toning	Penyesuaian Nada HDR
+	High Pass	High Pass
+	Highlight	Sorotan
+	Image Processor	Pemroses Gambar
+	Install Plug-in	Pasang Plug-in
+	Interpret Footage	Interpretasi Rekaman
+	Iris Blur	Blur Iris
+	Jag	Gerigi
+	Label	Label
+	Layer Comps to Files	Komposisi Level ke Berkas
+	Layer Content Options	Opsi Konten Level
+	Layer From Background	Level dari Latar Belakang
+	Layer from Background	Level dari Latar Belakang
+	Layers to Files	Level ke Berkas
+	Legacy	Warisan
+	Lens Blur	Blur Lensa
+	Lens Correction	Koreksi Lensa
+	Lens Flare	Suar Lensa
+	Lighting Effects	Efek Pencahayaan
+	Liquify	Liquify
+	Lock Layers	Kunci Level
+	Lum	Lum
+	Match Color	Samakan Warna
+	Merge to HDR Pro	Gabung ke HDR Pro
+	Mezzotint	Mezzotint
+	Mosaic	Mosik
+	Motion Blur	Blur Gerak
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Seret-dan-lepas berkas asli belum didukung di Wayland. Gunakan Berkas › Buka, atau jalankan PhotoSplice di bawah XWayland dengan `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Cahaya Neon
+	New Guide Layout	Tata Letak Panduan Baru
+	New Video Layer from File	Level Video Baru dari Berkas
+	Ocean Ripple	Riak Laut
+	Oil Paint	Cat Minyak
+	Open As	Buka Sebagai
+	Package	Paket
+	Paint Daubs	Sapuan Cat
+	Path Blur	Blur Jalur
+	Paths to Illustrator	Jalur ke Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Bingkai Gambar
+	Pinch	Cubit
+	Place Embedded	Tempatkan Tertanam
+	Place Linked	Tempatkan Tertaut
+	Place Scale Marker	Tempatkan Penanda Skala
+	Plastic Wrap	Pembungkus Plastik
+	Pointillize	Puntilisasi
+	Polar Coordinates	Koordinat Polar
+	Polar To Rectangular	Polar ke Kartesius
+	Poster Edges	Tepi Poster
+	Preset Manager	Pengelola Preset
+	Profile	Profil
+	Radial Blur	Blur Radial
+	Raw Defaults	Default Raw
+	Rectangular To Polar	Kartesius ke Polar
+	Reduce Noise	Kurangi Derau
+	Relink to File	Tautkan Ulang ke Berkas
+	Render Video	Render Video
+	Replace Color	Ganti Warna
+	Replace Contents	Ganti Konten
+	Replace Footage	Ganti Rekaman
+	Resolve Missing Fonts	Selesaikan Font yang Hilang
+	Ripple	Riak
+	Rough Pastels	Pastel Kasar
+	Sat	Sat
+	Save a Copy	Simpan Salinan
+	Save for Web (Legacy)	Simpan untuk Web (Warisan)
+	Scale Effects	Skalakan Efek
+	Script Events Manager	Pengelola Peristiwa Skrip
+	Search menus	Cari menu
+	Seed	Benih Acak
+	Select and Mask	Pilih dan Masker
+	Set Measurement Scale	Atur Skala Pengukuran
+	Shadows/Highlights	Bayangan/Sorotan
+	Shape Blur	Blur Bentuk
+	Shear	Geser Miring
+	Smart Blur	Blur Pintar
+	Smart Sharpen	Pertajam Pintar
+	Smudge Stick	Smudge Stick
+	Solid Color	Warna Solid
+	Spherize	Sferisasi
+	Spin Blur	Blur Putar
+	Spot	Titik Sorot
+	Sprayed Strokes	Goresan Disemprotkan
+	Strokes	Goresan
+	Sumi-e	Sumi-e
+	Surface Blur	Blur Permukaan
+	Texturizer	Texturizer
+	Tiles	Ubin
+	Tilt-Shift	Tilt-Shift
+	Trace Contour	Telusuri Kontur
+	Trap	Trapping
+	Tree	Pohon
+	Trim	Pangkas
+	Turbulent	Turbulen
+	Twirl	Pusaran
+	Unsharp Mask	Unsharp Mask
+	Use File › Open to open an image.	Gunakan Berkas › Buka untuk membuka gambar.
+	Vanishing Point	Titik Lenyap
+	Variable Data Sets	Set Data Variabel
+	Video Frames to Layers	Bingkai Video ke Layer
+	WIA Support	Dukungan WIA
+	Warp Text	Lengkungkan Teks
+	Wind	Angin
+	ZigZag	ZigZag
+	Vertical Type Tool	Alat Ketik Vertikal
+	About {app}	Tentang {app}
+	Hide {app}	Sembunyikan {app}
+	Quit {app}	Keluar dari {app}
+	Services	Layanan
+	Hide Others	Sembunyikan Lainnya
+	Lut	LUT
+	Cooling L B B	Pendingin L B B
+	Cooling80	Pendingin 80
+	Cooling82	Pendingin 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Prime Sinema
+	Prime105	Prime 105
+	Prime35	Prime 35
+	Rgb	RGB
+	Warming L B A	Pemanas L B A
+	Warming81	Pemanas 81
+	Warming85	Pemanas 85
+	Good	Baik
+	Best	Terbaik
+	Adjustment Properties	Properti Penyesuaian
+	Default Foreground and Background Colors	Warna Depan dan Latar Belakang Bawaan
+	Move Layer	Pindahkan Layer
+	Rectangular Selection	Seleksi Persegi
+	Reorder Layer	Urutkan Ulang Layer
+	Select Layer	Pilih Layer
+	Set Colors	Atur Warna
+	Switch Foreground and Background Colors	Tukar Warna Depan dan Latar Belakang
+	Target	Target
+	Make Work Path…	Buat Jalur Kerja…
+	Create Vector Mask	Buat Masker Vektor
+	Make Selection…	Buat Seleksi…
+	Fill Path…	Isi Jalur…
+	Clipping Path…	Jalur Kliping…
+	Free Transform Path	Transformasi Bebas Jalur
+	Unite Shapes at Overlap	Gabungkan Bentuk saat Tumpang Tindih
+	Subtract Shapes at Overlap	Kurangi Bentuk saat Tumpang Tindih
+	Copy Fill	Salin Isian
+	Copy Complete Stroke	Salin Stroke Lengkap
+	Paste Fill	Tempel Isian
+	Paste Complete Stroke	Tempel Stroke Lengkap
+	Dark Gray	Abu-abu Gelap
+	Medium Gray	Abu-abu Sedang
+	Select Custom Color…	Pilih Warna Kustom…
+	Color Picker (Custom Canvas Color)	Pemilih Warna (Warna Kanvas Kustom)
+	Duplicate Channel	Duplikat Saluran
+	Delete Channel	Hapus Saluran
+	Rename Channel…	Ganti Nama Saluran…
+	Merge Spot Channel	Gabungkan Saluran Spot
+	Convert to Alpha Channel	Konversi ke Saluran Alfa
+	Exit Quick Mask	Keluar dari Masker Cepat
+	New Channel…	Saluran Baru…
+	New Spot Channel…	Saluran Spot Baru…
+	Split Channels	Pisahkan Saluran
+	Merge Channels…	Gabungkan Saluran…
+	Color Indicates Masked Areas	Warna Menunjukkan Area Bermasker
+	Color Indicates Selected Areas	Warna Menunjukkan Area yang Dipilih
+	✓ Color Indicates Masked Areas	✓ Warna Menunjukkan Area Bermasker
+	✓ Color Indicates Selected Areas	✓ Warna Menunjukkan Area yang Dipilih
+	Up	Atas
+	To	Ke
+	Shallow	Dangkal
+	Deep	Dalam
+	Blend Interior Effects as Group	Gabungkan Efek Interior sebagai Grup
+	Blend Clipped Layers as Group	Gabungkan Layer Terklip sebagai Grup
+	Transparency Shapes Layer	Bentuk Transparansi Layer
+	Layer Mask Hides Effects	Masker Layer Menyembunyikan Efek
+	Vector Mask Hides Effects	Masker Vektor Menyembunyikan Efek
+	General Blending	Pencampuran Umum
+	This Layer:	Layer Ini:
+	Underlying Layer:	Layer di Bawahnya:
+	Nothing to paste: the clipboard holds no image	Tidak ada yang bisa ditempel: papan klip tidak berisi gambar
+	Preferences saved	Preferensi disimpan
+	Invalid panel layout; restored the default dock	Tata letak panel tidak valid; memulihkan dok default
+	Preferences were reset: {error}	Preferensi telah disetel ulang: {error}
+	Recovered {name}	Memulihkan {name}
+	Couldn't save preferences: {error}. Retrying…	Tidak dapat menyimpan preferensi: {error}. Mencoba lagi…
+	Autosave failed: {error}	Penyimpanan otomatis gagal: {error}
+	Exported presets to {path}	Prasetel diekspor ke {path}
+	Ran script {name}	Skrip dijalankan {name}
+	Sent to the printer ({spooler})	Dikirim ke printer ({spooler})
+	Printed to {path}	Dicetak ke {path}
+	Exported {path} ({size})	Diekspor {path} ({size})
+	Exported {path}	Diekspor {path}
+	Added swatch {name}	Ditambahkan swatch {name}
+	Step {step} ({id}) failed: {error}	Langkah {step} ({id}) gagal: {error}
+	Could not rename the action: {error}	Tidak dapat mengganti nama tindakan: {error}
+	Action playback failed: {error}	Pemutaran tindakan gagal: {error}
+	Clone source set at {x}, {y}	Sumber klon diatur di {x}, {y}
+	Color management: {error}	Manajemen warna: {error}
+	Opened {url}	Membuka {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Tidak ada bentuk kustom "{name}": pilih salah satu di bilah opsi atau Jendela › Bentuk
+	Saved a copy as {path}	Salinan disimpan sebagai {path}
+	Exported contents to {path}	Konten diekspor ke {path}
+	{label} is not available: {reason}	{label} tidak tersedia: {reason}
+	Saved {path}; image assets: {n} in {dir}	Disimpan {path}; aset gambar: {n} di {dir}
+	{message} (notes: {n}; {warning})	{message} (catatan: {n}; {warning})
+	Preferences can't be saved	Preferensi tidak dapat disimpan
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice terus mencoba ulang; hingga penyimpanan berhasil, perubahan preferensi akan hilang saat ditutup.
+	GPU retry scheduled	Percobaan ulang GPU dijadwalkan
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Simpan pekerjaan Anda dan mulai ulang PhotoSplice untuk mencoba kembali akselerasi GPU. Rendering CPU tetap aktif untuk sesi ini.
+	GPU device was lost; using the CPU renderer.	Perangkat GPU hilang; menggunakan perender CPU.
+	GPU error; using the CPU renderer.	Galat GPU; menggunakan perender CPU.
+	Couldn't open {name}: {error}	Tidak dapat membuka {name}: {error}
+	Toggle the Brush Settings panel	Alihkan panel Pengaturan Kuas
+	New Brush Preset	Prasetel Kuas Baru
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Batalkan Tautan
+	Link	Tautkan
+	layer mask	masker layer
+	vector mask	masker vektor
+	Commit transform	Terapkan transformasi
+	Cancel transform	Batalkan transformasi
+	Scroll menu up	Gulir menu ke atas
+	Scroll menu down	Gulir menu ke bawah
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Layer teks ini harus dirasterisasi sebelum melanjutkan. Teks tidak dapat diedit lagi. Rasterisasi teks?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Layer bentuk ini harus dirasterisasi sebelum melanjutkan. Tidak dapat diedit sebagai bentuk lagi. Rasterisasi bentuk?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Objek Cerdas ini harus dirasterisasi sebelum melanjutkan. Isinya tidak dapat diedit lagi. Rasterisasi Objek Cerdas?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Layer pengisian ini harus dirasterisasi sebelum melanjutkan. Konten pengisian tidak dapat diedit lagi. Rasterisasi layer?
+	This layer must be rasterized before proceeding.	Layer ini harus dirasterisasi sebelum melanjutkan.
+	Color Picker (Background Color)	Pemilih Warna (Warna Latar Belakang)
+	Color Picker (Foreground Color)	Pemilih Warna (Warna Depan)
+	Adwaita (Light)	Adwaita (Terang)
+	Adwaita (Dark)	Adwaita (Gelap)
+	Breeze Light	Breeze Terang
+	Breeze Dark	Breeze Gelap
+	Solarized Dark	Solarized Gelap
+	Open Recent is unavailable on the web	Buka Terbaru tidak tersedia di web
+	Graphics adapter: {adapter}	Adaptor grafis: {adapter}
+	Backend: {backend} ({type})	Backend: {backend} ({type})
+	Driver: {driver}	Driver: {driver}
+	GPU backend preference: {backend}	Preferensi backend GPU: {backend}
+	Selected at launch: {backend}	Dipilih saat diluncurkan: {backend}
+	Image compositor: {processor}	Kompositor gambar: {processor}
+	Fallback: {reason}	Cadangan: {reason}
+	This session: {reason}	Sesi ini: {reason}
+	Window renderer: {renderer}	Perender jendela: {renderer}
+	Software adapter	Adaptor perangkat lunak
+	Graphics adapter	Adaptor grafis
+	unknown	tidak diketahui
+	unknown type	jenis tidak diketahui
+	auto	otomatis
+	Platform: {os} {arch}	Platform: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	pembacaan sebelumnya dipertahankan; pembacaan ulang terakhir gagal: {reason}
+	Monitor profile: {profile}	Profil monitor: {profile}
+	Display profiles: {reason}	Profil tampilan: {reason}
+	Monitor profile in use on {display}: {profile}	Profil monitor yang digunakan pada {display}: {profile}
+	Monitor profile in use: {profile}	Profil monitor yang digunakan: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanvas ditampilkan sebagai sRGB. Pilih profil monitor di Sunting › Pengaturan Warna.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanvas pada {display} ditampilkan sebagai sRGB. Pilih profil monitor di Sunting › Pengaturan Warna.
+	Display profile not used	Profil tampilan tidak digunakan
+	Monitor profile on {display} (main window): {profile}	Profil monitor pada {display} (jendela utama): {profile}
+	Monitor profile on {display}: {profile}	Profil monitor pada {display}: {profile}
+	manual	manual
+	fallback	cadangan
+	Importing {what} from {file}…	Mengimpor {what} dari {file}…
+	brushes	kuas
+	gradients	gradien
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Diimpor {n} kuas dari {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Diimpor {n} gradien dari {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Diimpor {n} pola dari {file}
+	Data Set: {name}  ({index}/{total})	Set Data: {name}  ({index}/{total})
+	(none)	(tidak ada)
+navigator	Zoom	Zoom
+	Apply {option}: {state}	Terapkan {option}: {state}
+	on	aktif
+	off	disaktif
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Penyesuaian ini ({key}) disimpan seperti saat diimpor dan belum dapat diedit.
+	Join the ArtCraft Discord ({url})	Bergabunglah dengan Discord ArtCraft ({url})
+	{index} of {total}	{index} dari {total}
+	{shortcut} assigned.	{shortcut} ditetapkan.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} sudah digunakan oleh {commands} dan akan dihapus darinya saat Anda mengklik OK.
+	Adobe-rgb-compat	Adobe RGB (kompatibel)
+	Arc Lower	Lengkung Bawah
+	Arc Upper	Lengkung Atas
+	Arrows	Panah
+	Ask On Mismatch	Tanya Jika Tidak Cocok
+	Ask On Missing	Tanya Jika Hilang
+	Ask On Paste	Tanya Saat Menempel
+	Based On	Berdasarkan
+	Basic Latin	Latin Dasar
+	Bend	Lengkungan
+	Blend Text Gamma	Gamma Pencampuran Teks
+	Bloat	Mengembang
+	Bpc	Kompensasi Titik Hitam
+	Coated-cmyk	CMYK Dilapisi
+	Convert	Konversi
+	Currency	Mata Uang
+	Cyrillic	Sirilik
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Tarik kotak potong · tarik ke dalam untuk memindahkan · tepi mengubah ukuran (rasio {ratio}, pusat {centre}) · Spasi memindahkan saat menggambar · {commit} melakukan konfirmasi · Esc membatalkan
+	Drag: draw freehand · Release on the start point: close	Tarik: gambar bebas · Lepaskan pada titik awal: tutup
+	Forward Warp	Lengkungkan Maju
+	Freeze Lasso	Bekukan Laso
+	Freeze Mask	Bekukan Masker
+	Gray-gamma-2.2	Abu-abu gamma 2,2
+	Greek	Yunani
+	Horizontal Distortion	Distorsi Horizontal
+	Intent	Intent
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Kerning: Metrik, Optik, atau nilai dalam 1/1000 em (Alt+←/→ pada kursor)
+	Latin 1	Latin 1
+	Latin Extended-A	Latin Diperluas-A
+	Latin Extended-B	Latin Diperluas-B
+	Linear-srgb	sRGB Linier
+	Mask Channel	Saluran Masker
+	Mask None	Tanpa Masker
+	Math Symbols	Simbol Matematika
+	Monitor Profile	Profil Monitor
+	Numbers	Angka
+	Pick Color From Image	Pilih Warna dari Gambar
+	Policy Cmyk	Kebijakan CMYK
+	Policy Gray	Kebijakan Abu-abu
+	Policy Rgb	Kebijakan RGB
+	Prophoto-compat	ProPhoto RGB (kompatibel)
+	Pucker	Mengerut
+	Push Left	Dorong ke Kiri
+	R g b	RGB
+	Rec2020	Rec. 2020
+	Reconstruct All	Rekonstruksi Semua
+	Save Path	Simpan Jalur
+	Sgray	sGray
+	Source Channel	Saluran Sumber
+	Source Invert	Inversi Sumber
+	Source1 Channel	Saluran Sumber 1
+	Source1 Invert	Inversi Sumber 1
+	Source2 Channel	Saluran Sumber 2
+	Source2 Invert	Inversi Sumber 2
+	Temporary	Sementara
+	Thaw Mask	Cairkan Masker
+	Twirl Clockwise	Pusaran Searah Jarum Jam
+	Twirl Counterclockwise	Pusaran Berlawanan Arah Jarum Jam
+	Vertical Distortion	Distorsi Vertikal
+	Working Cmyk	CMYK Kerja
+	Working Gray	Abu-abu Kerja
+	Working Rgb	RGB Kerja
+	blue	biru
+	gray	abu-abu
+	green	hijau
+	none	tidak ada
+	orange	oranye
+	red	merah
+	violet	violet
+	yellow	kuning
+	Export As: {name}	Ekspor Sebagai: {name}
+	Color Sampler Tool	Alat Pengambil Warna
+	Proof Setup…	Pengaturan Bukti…
+	Toggle Layer Mask Overlay	Alihkan Overlay Masker Lapisan
+	Increase Type Size	Perbesar Ukuran Teks
+	Decrease Type Size	Perkecil Ukuran Teks
+	Increase Type Size by 10	Perbesar Ukuran Teks Sebesar 10
+	Decrease Type Size by 10	Perkecil Ukuran Teks Sebesar 10
+	Target Composite Channel	Saluran Komposit Target
+	Target Channel 3	Saluran Target 3
+	Target Channel 4	Saluran Target 4
+	Target Channel 5	Saluran Target 5
+	Target Channel 6	Saluran Target 6
+	Target Channel 7	Saluran Target 7
+	Target Channel 8	Saluran Target 8
+	Target Channel 9	Saluran Target 9
+	Fill with Foreground Color	Isi dengan Warna Depan
+	Fill with Background Color	Isi dengan Warna Latar Belakang
+	Fill with Foreground Color, Preserve Transparency	Isi dengan Warna Depan, Pertahankan Transparansi
+	Fill with Background Color, Preserve Transparency	Isi dengan Warna Latar Belakang, Pertahankan Transparansi
+	Decrease Brush Size	Perkecil Ukuran Kuas
+	Increase Brush Size	Perbesar Ukuran Kuas
+	Decrease Brush Hardness	Perkecil Kekerasan Kuas
+	Increase Brush Hardness	Perbesar Kekerasan Kuas
+	Space	Spasi
+	Hand Tool (hold)	Alat Tangan (tahan)
+	Zoom In (hold, drag to scrub)	Perbesar (tahan, seret untuk menggeser)
+	Zoom Out (hold)	Perkecil (tahan)
+	Erase with Brush or Pencil (hold)	Hapus dengan Kuas atau Pensil (tahan)
+	Author Title	Jabatan Penulis
+	Copyright Url	URL Hak Cipta
+	Title	Judul
+	Working-cmyk	CMYK Kerja
+	Simulate Paper	Simulasikan Kertas
+	Warming Filter (85)	Filter Penghangat (85)
+	Cw	Searah Jarum Jam
+	Ccw	Berlawanan Arah Jarum Jam
+	Nearest	Terdekat
+	R G B	R G B
+	W:	L:
+	A:	A:
+	Pattern Fill…	Isi Pola…
+	Any	Apa Pun
+	Cmyk	CMYK
+	Dont Enlarge	Jangan Perbesar
+	Change Find	Ubah dan Cari
+	Case Sensitive	Sensitif Huruf Besar-Kecil
+	Whole Word	Kata Utuh
+	Forward	Maju
+	Checkerboard	Papan Catur
+	The document does not have an embedded colour profile. Working space: {working}.	Dokumen tidak memiliki profil warna tersemat. Ruang kerja: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokumen memiliki profil warna tersemat yang tidak cocok dengan ruang kerja.\\nTersemat: {embedded}\\nKerja: {working}
+cameraRaw	Balance	Keseimbangan
+cameraRaw	Clarity	Kejelasan
+cameraRaw	Color Mixer	Pencampur Warna
+cameraRaw	Contrast	Kontras
+cameraRaw	Curve	Kurva
+cameraRaw	Dehaze	Hilangkan Kabut
+cameraRaw	Detail	Detail
+cameraRaw	Effects	Efek
+cameraRaw	Exposure	Pencahayaan
+cameraRaw	Feather	Bulu
+cameraRaw	Highlights	Sorotan
+cameraRaw	Midpoint	Titik Tengah
+cameraRaw	Midtones	Nada Sedang
+cameraRaw	Radius	Jari-jari
+cameraRaw	Roundness	Ke-bundar-an
+cameraRaw	Saturation	Saturasi
+cameraRaw	Shadows	Bayangan
+cameraRaw	Size	Ukuran
+cameraRaw	Texture	Tekstur
+colorRange	Invert	Balikkan
+document	Orientation	Orientasi
+layerLabel	Magenta	Magenta
+layerLabel	Red	Merah
+layers	Fill	Isi
+layers	Fill:	Isi:
+shape	Appearance	Tampilan
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	Tambahkan yang lain
+	Alt-drag a point to split it.	Alt-seret titik untuk membaginya.
+	Art Box	Kotak Seni
+	Auto Correction	Koreksi Otomatis
+	Auto Scale Image	Skala Gambar Otomatis
+	Bicubic Downsampling To	Penyampelan Turun Bikubik Ke
+	Bit Depth:	Kedalaman Bit:
+	Black Color	Warna Hitam
+	Bleed Box	Kotak Potong (Bleed Box)
+	Blue Primary	Primer Biru
+	Bounding Box	Kotak Pembatas
+	Calibration	Kalibrasi
+	Changes Allowed:	Perubahan yang Diizinkan:
+	Chromatic Aberration	Aberasi Kromatik
+	Click a point to delete it	Klik titik untuk menghapusnya
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Klik titik: sudut · Seret dari titik: halus · Seret gagang: pindahkan sendiri
+	Click a segment to add a point · Drag to move it	Klik segmen untuk menambahkan titik · Seret untuk memindahkannya
+	Click to add a point, drag it off the graph or right-click to remove it	Klik untuk menambahkan titik, seret keluar dari grafik atau klik kanan untuk menghapusnya
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Klik: sudut · Seret: halus ({alt}: puncak) · Klik titik pertama: tutup · {key} selesai
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Klik: titik halus · {alt}-klik: sudut · Seret titik untuk memindahkannya · Klik titik pertama: tutup · {key} selesai
+	Color Handling:	Penanganan Warna:
+	Colors:	Warna:
+	Compatibility:	Kompatibilitas:
+	Compression:	Kompresi:
+	Computing…	Menghitung…
+	Copies:	Salinan:
+	Create PDF Layers from Top-Level Layers	Buat Lapisan PDF dari Lapisan Tingkat Atas
+	Crop Box	Kotak Potong (Crop Box)
+	Crop To:	Pangkas Ke:
+	Dither:	Diter:
+	Do Not Downsample	Jangan Lakukan Penyampelan Turun
+	Document Open Password:	Kata Sandi Buka Dokumen:
+	Downsampling:	Penyampelan Turun:
+	Drag in the image with the Sampling Area tool to set the area.	Seret ke dalam gambar dengan alat Area Pengambilan Sampel untuk mengatur area.
+	Drag to draw a path · {key} finish	Seret untuk menggambar jalur · {key} selesai
+	Each page opens as one pixel layer, as in Photoshop.	Setiap halaman terbuka sebagai satu lapisan piksel, seperti di Photoshop.
+	Editable Layers	Lapisan yang Dapat Diedit
+	Enable copying of text, images and other content	Izinkan penyalinan teks, gambar, dan konten lainnya
+	Enable plaintext metadata	Aktifkan metadata teks biasa
+	Enable text access of screen reader devices for the visually impaired	Aktifkan akses teks perangkat pembaca layar untuk tunanetra
+	Enter a Document Open Password, or untick Require a password to open the document.	Masukkan Kata Sandi Buka Dokumen, atau centang hilangkan Wajibkan kata sandi untuk membuka dokumen.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Masukkan Kata Sandi Izin, atau centang hilangkan Gunakan kata sandi untuk membatasi pencetakan, pengeditan, dan tugas lainnya.
+	Export As: {n} layers	Ekspor Sebagai: {n} lapisan
+	Exported {n} files	Mengekspor {n} berkas
+	Fix Blue/Yellow Fringe	Perbaiki Pinggiran Biru/Kuning
+	Fix Green/Magenta Fringe	Perbaiki Pinggiran Hijau/Magenta
+	Fix Red/Cyan Fringe	Perbaiki Pinggiran Merah/Sian
+	Geometric Distortion	Distorsi Geometris
+	Geometry	Geometri
+	Green Primary	Primer Hijau
+	H:	T:
+	Horizontal Perspective	Perspektif Horizontal
+	Image Quality:	Kualitas Gambar:
+	Images	Gambar
+	Import PDF	Impor PDF
+	Import Styles… (.asl)	Impor Gaya… (.asl)
+	Indicates	Menunjukkan
+	Lens Model	Model Lensa
+	Lens profiles aren't available	Profil lensa tidak tersedia
+	Matte:	Matte:
+	Media Box	Kotak Media
+	Metadata:	Metadata:
+	No lens profile selected	Tidak ada profil lensa yang dipilih
+	No styles (Window › Styles)	Tidak ada gaya (Jendela › Gaya)
+	Notices	Pemberitahuan
+	Open As:	Buka Sebagai:
+	Optics	Optik
+	Output To	Keluarkan Ke
+	PDF/X files can't have passwords.	Berkas PDF/X tidak boleh memiliki kata sandi.
+	Page Options	Opsi Halaman
+	Pages	Halaman
+	Paper:	Kertas:
+	Password	Kata Sandi
+	Percent:	Persen:
+	Permissions Password:	Kata Sandi Izin:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop dan PhotoSplice membuka kembali PDF dengan lapisannya. Aplikasi lain menampilkan halamannya.
+	Position:	Posisi:
+	Preserve Photoshop Editing Capabilities	Pertahankan Kemampuan Pengeditan Photoshop
+	Print Size:	Ukuran Cetak:
+	Printer Profile:	Profil Printer:
+	Printer:	Printer:
+	Printing Allowed:	Pencetakan Diizinkan:
+	Quality:	Kualitas:
+	Red Primary	Primer Merah
+	Remove Distortion	Hapus Distorsi
+	Rendering Intent:	Niat Render:
+	Require a password to open the document	Wajibkan kata sandi untuk membuka dokumen
+	Reset all settings	Setel ulang semua pengaturan
+	Rust Crates	Peti Rust
+	Sampling Area Tool	Alat Area Pengambilan Sampel
+	Search Criteria	Kriteria Pencarian
+	Security	Keamanan
+	Show Sampling Area	Tampilkan Area Pengambilan Sampel
+	Standard:	Standar:
+	Straighten Tool	Alat Luruskan
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Teks terbuka sebagai lapisan teks, seni vektor sebagai lapisan bentuk, gambar sebagai lapisan piksel.
+	The Document Open Password and the Permissions Password can't be the same.	Kata Sandi Buka Dokumen dan Kata Sandi Izin tidak boleh sama.
+	Third-Party Notices…	Pemberitahuan Pihak Ketiga…
+	This PDF has no images.	PDF ini tidak memiliki gambar.
+	This PDF is password-protected. Enter its password to see its pages.	PDF ini dilindungi kata sandi. Masukkan kata sandinya untuk melihat halamannya.
+	Trim Box	Kotak Pangkas (Trim Box)
+	Units:	Satuan:
+	Use a password to restrict printing, editing and other tasks	Gunakan kata sandi untuk membatasi pencetakan, pengeditan, dan tugas lainnya
+	Vertical Perspective	Perspektif Vertikal
+	Vignette	Vinyet
+	Web Snap:	Snap Web:
+	White Color	Warna Putih
+	fits what's on the page	sesuai dengan yang ada di halaman
+	for images above	untuk gambar di atas
+	per page	per halaman
+	{n} colors	{n} warna
+	{n} of {count} images selected	{n} dari {count} gambar dipilih
+	{n} of {count} pages selected	{n} dari {count} halaman dipilih
+	{n} quality	kualitas {n}
+	{n}% dither	diter {n}%
+	{palette} palette	palet {palette}

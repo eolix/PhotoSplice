@@ -73,7 +73,7 @@
 	Browse…	Преглед…
 	Reveal in Finder	Разкриване във Finder
 	File Info…	Информация за файла…
-	Print…	Print…
+	Print…	Печат…
 	Print One Copy	Отпечатайте едно копие
 	Exit	Изход
 	Undo	Отмяна
@@ -162,9 +162,9 @@
 	Language Options	Езикови опции
 	Settings…	Настройки…
 	Mode	Метод
-	Bitmap	Bitmap
-	Grayscale	Grayscale
-	Duotone	Duotone
+	Bitmap	Битов
+	Grayscale	Степени на сивото
+	Duotone	Дуотон
 	Indexed Color	Индексиран цвят
 	RGB Color	RGB цвят
 	CMYK Color	Цвят CMYK
@@ -175,7 +175,7 @@
 	32 Bits/Channel	32 бита/канал
 	Color Table…	Цветна таблица…
 	Bitmap…	Растерно изображение…
-	Duotone…	Duotone…
+	Duotone…	Дуотон…
 	Indexed Color…	Индексиран цвят…
 	Adjustments	Корекции
 	Brightness/Contrast…	Яркост / Контраст…
@@ -332,7 +332,7 @@
 	Video Frames to Layers…	Видео рамки към слоеве…
 	Rasterize	Растеризиране
 	Rasterize Type	Тип растеризиране
-	Rasterize Type Layer	Rasterize Type Layer
+	Rasterize Type Layer	Растеризиране на текстовия слой
 	Rasterize Shape	Растеризиране на формата
 	New Guide Layout…	Ново ръководство за оформление…
 	New Guides From Shape	Нови ръководства от Shape
@@ -398,7 +398,7 @@
 	Strong	Силен
 	Smooth	Гладко
 	Windows LCD	Windows LCD
-	Windows	Windows
+	Windows	Прозорци
 	Orientation	Ориентация
 	Horizontal	Хоризонтален
 	Vertical	Вертикален
@@ -464,16 +464,16 @@
 	Blur Gallery	Галерия за размазване
 	Field Blur…	Замъгляване на полето…
 	Iris Blur…	Размазване на ириса…
-	Tilt-Shift…	Tilt-Shift…
+	Tilt-Shift…	Наклон-разфокусиране…
 	Path Blur…	Размазване на пътя…
-	Spin Blur…	Spin Blur…
+	Spin Blur…	Въртящо разфокусиране…
 	Blur More	По-силно замъгляване
 	Box Blur…	Квадратно замъгляване…
 	Gaussian Blur…	Гаусово замъгляване…
 	Lens Blur…	Замъгляване на обектива…
 	Motion Blur…	Замъгляване в движение…
 	Radial Blur…	Радиално замъгляване…
-	Shape Blur…	Shape Blur…
+	Shape Blur…	Разфокусиране по форма…
 	Smart Blur…	Интелигентно замъгляване…
 	Surface Blur…	Замъгляване по повърхност…
 	Average	Средно
@@ -499,7 +499,7 @@
 	Fragment	Фрагмент
 	Mezzotint…	Мецотинто…
 	Mosaic…	Мозайка…
-	Pointillize…	Pointillize…
+	Pointillize…	Поантилиране…
 	Render	Рендериране
 	Clouds	Облаци
 	Difference Clouds	Облаци по разлика
@@ -523,7 +523,7 @@
 	Oil Paint…	Маслена боя…
 	Solarize	Соларизирайте
 	Tiles…	Плочки…
-	Trace Contour…	Trace Contour…
+	Trace Contour…	Проследяване на контур…
 	Wind…	Вятър…
 	Video	видео
 	De-Interlace…	Де-преплитане…
@@ -586,7 +586,7 @@
 	Slices	Oтрез
 	Notes	Бележки
 	Pixel Grid	Пикселова мрежа
-	Pixel Art	Pixel Art
+	Pixel Art	Пиксел арт
 	Pixel Art Preview	Визуализация на Pixel Art
 	Pattern Preview	Визуализация на модела
 	Brush Preview	Визуализация на четката
@@ -600,11 +600,11 @@
 	Lock Guides	Водачи за заключване
 	Clear Guides	Изчистване на водачите
 	Clear Selected Artboard Guides	Изчистване на избраните водачи на артборда
-	Clear Canvas Guides	Clear Canvas Guides
+	Clear Canvas Guides	Изчистване на водещите линии на платното
 	New Guide…	Ново ръководство…
 	Lock Slices	Заключване на резени
 	Clear Slices	Изчистване на резени
-	Match Zoom	Match Zoom
+	Match Zoom	Уеднаквяване на мащаба
 	Match Location	Местоположение на съответствието
 	Match Rotation	Ротация на мача
 	Cascade	Каскада
@@ -650,7 +650,7 @@
 	Channels	Канали
 	Character	Символ
 	Character Styles	Стилове на знаци
-	Clone Source	Clone Source
+	Clone Source	Източник за клониране
 	Color	Цвят
 	Glyphs	Глифове
 	Gradients	Градиенти
@@ -685,7 +685,7 @@
 	Other…	Друго…
 	Remove Warp Split	Премахнете Warp Split
 	Shape	Форма
-	Split Warp Crosswise	Split Warp Crosswise
+	Split Warp Crosswise	Разделяне на деформацията на кръст
 	Split Warp Horizontally	Разделете деформацията хоризонтално
 	Split Warp Vertically	Вертикално разделяне на деформацията
 	Statistics…	Статистика…
@@ -966,7 +966,7 @@
 	Exposure:	Експозиция:
 	Eyedropper	Пипета
 	Factor:	фактор:
-	Faux Bold	Faux Bold
+	Faux Bold	Имитация на удебеляване
 	Faux Italic	Изкуствен курсив
 	Feather	Изтъняване
 	Fewer Points	По-малко точки
@@ -981,9 +981,9 @@
 	Filter:	филтър:
 	Finger Painting	Рисуване с пръсти
 	Fisheye	Рибешко око
-	Fit	Fit
-	Fit Screen	Fit Screen
-	Fit in View	Fit in View
+	Fit	Впиши
+	Fit Screen	Впиши в екрана
+	Fit in View	Впиши в изгледа
 	Fixed	Фиксирана
 	Fixed Ratio	Фиксирано Съотношение
 	Fixed Size	Фиксирана Големина
@@ -1216,7 +1216,7 @@
 	Preview	Преглед
 	Previous frame	Предишен кадър
 	Previous note	Предишна бележка
-	Print	Print
+	Print	Печат
 	Printer	Принтер
 	Printer Manages Colors	Принтерът управлява цветовете
 	Printer Setup	Настройка на принтера
@@ -1405,7 +1405,7 @@
 	Visibility	Видимост
 	Visible	Видими
 	Warp:	Деформация:
-	Web Snap	Web Snap
+	Web Snap	Уеб оптимизация
 	Weight	Тегло
 	Weight:	Тегло:
 	White	Бяло
@@ -1495,7 +1495,7 @@
 	Emboss	Релеф
 	Eraser	Гумичка
 	Eraser Tool	Инструмент за изтриване
-	ExtraBold	ExtraBold
+	ExtraBold	Изключително удебелен
 	ExtraLight	Изключително лек
 	Eyedropper Tool	Инструмент за пипетка
 	Fade	Отслаби
@@ -1528,7 +1528,7 @@
 	Lasso	ласо
 	Lasso Tool	Инструмент за ласо
 	Layer Count	Брой слоеве
-	Layer Knocks Out Drop Shadow	Layer Knocks Out Drop Shadow
+	Layer Knocks Out Drop Shadow	Слоят изключва външната сянка
 	Legal	Законни
 	Letter	Писмо
 	Light	Светло
@@ -1637,7 +1637,7 @@
 	Unsaved changes	Незапазени промени
 	Uses the foreground and background colours.	Използва цветовете на преден план и фон
 	Web	Мрежа
-	Web Large	Web Large
+	Web Large	Голям уеб формат
 	Web Minimum	Уеб минимум
 	Web Most Common	Най-често срещани в мрежата
 	WebP (lossless)	WebP (без загуби)
@@ -1894,7 +1894,7 @@
 	Smart Object Layer	Слой интелигентен обект
 	Create Warped Text	Създайте изкривен текст
 	Rasterize Smart Object	Растеризиране на интелигентен обект
-	Rasterize Fill Content	Rasterize Fill Content
+	Rasterize Fill Content	Растеризиране на съдържанието за запълване
 	Unlock: picking a preset replaces these settings	Отключване: избирането на предварителна настройка замества тези настройки
 	Lock: keep these settings when picking another preset	Заключване: запазете тези настройки, когато избирате друга предварителна настройка
 	Diameter:	Диаметър:
@@ -2064,3 +2064,2335 @@
 	Faster	По-бързо
 	More Accurate	По-точно
 	Reset	Нулиране
+	Channel Color	Цвят на канала
+	Color Indicates:	Цветът показва:
+	Solidity:	Плътност:
+	Ink Characteristics	Характеристики на мастилото
+	Paper Width	Ширина на хартията
+	Paper Height	Височина на хартията
+	Columns	Колони
+	Rows	Редове
+	Number	Номер
+	Margin	Поле
+	Top:	Горно:
+	Left:	Ляво:
+	Bottom:	Долно:
+	Right:	Дясно:
+	Target:	Цел:
+	Selected Artboards	Избрани работни плотове
+	Center Columns	Центриране на колоните
+	Clear Existing Guides	Изчистване на съществуващите водещи линии
+	Invalid guide layout	Невалиден макет на водещи линии
+	Leave empty for automatic size	Оставете празно за автоматичен размер
+	5 Columns, 3 Rows	5 колони, 3 реда
+	8 Columns	8 колони
+	12 Columns	12 колони
+	Selected	Избрани
+	Scope	Обхват
+	Top Left	Горе вляво
+	Top Right	Горе вдясно
+	Bottom Left	Долу вляво
+	Bottom Right	Долу вдясно
+	Open EXR Parts…	Отваряне на EXR части…
+	Add beauty precomp from the AOVs	Добавяне на предкомпозиция за beauty от AOVs
+	Remove from Recent	Премахване от скорошни
+	Remove {name} from Recent	Премахване на {name} от скорошни
+	Minimize	Минимизиране
+	Maximize	Максимизиране
+	Restore	Възстановяване
+	{name} can't keep everything in this document	{name} не може да запази всичко в този документ
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Изберете формат, който го запазва, като Photoshop (PSD), или запазете копие.
+	Source Files	Изходни файлове
+	Use:	Използване:
+	Files	Файлове
+	Add Open Files	Добавяне на отворени файлове
+	Sort By Name	Сортиране по име
+	Attempt to Automatically Align Source Images	Опит за автоматично подравняване на изходните изображения
+	Create Smart Object after Loading Layers	Създаване на интелигентен обект след зареждане на слоевете
+	Show in Explorer	Показване в Explorer
+	Show in Folder	Показване в папка
+	Add to Dictionary	Добавяне към речника
+	No Spelling Suggestions	Няма предложения за правопис
+	Delete and Fill Selection	Изтриване и запълване на селекцията
+	Transform Again on a Copy	Повторна трансформация на копие
+	Set horizontal skew	Задаване на хоризонтален наклон
+	Set vertical skew	Задаване на вертикален наклон
+	Background from Layer	Фон от слой
+	Background From Layer	Фон от слой
+	Use Global Light	Използване на глобална светлина
+	Choose Stack Mode:	Изберете режим на подредба:
+	Merge Group	Обединяване на групата
+	Select Layer Above	Избор на слоя отгоре
+	Select Layer Below	Избор на слоя отдолу
+	Select Top Layer	Избор на най-горния слой
+	Select Bottom Layer	Избор на най-долния слой
+	Add Layer Above to Selection	Добавяне на горния слой към селекцията
+	Add Layer Below to Selection	Добавяне на долния слой към селекцията
+	Smart Radius	Интелигентен радиус
+	Shift Edge	Преместване на ръба
+	Decontaminate	Деконтаминиране
+	Output	Изход
+	Refine Edge	Уточняване на ръба
+	No pin selected	Няма избрана карфица
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	Кликнете върху изображението, за да добавите карфица; плъзнете карфица, за да я преместите, или нейния пръстен, за да промените разфокусирането. Delete премахва избраната карфица.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	Плъзнете дръжките на контура, за да промените размера и да го завъртите, квадрата – за да заоблите ъглите му, а вътрешните точки – за да зададете къде започва разфокусирането.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	Плъзнете карфицата, за да преместите лентата, или нейния пръстен, за да промените разфокусирането. Плъзнете плътните линии, за да разширите острата лента, прекъснатите линии – за да зададете прехода, а точките – за да я завъртите.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	Плъзнете дръжките на контура, за да промените размера и да го завъртите; пръстенът задава ъгъла на разфокусиране.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	Нулиране на инструмента
+	Reset All Tools	Нулиране на всички инструменти
+	Reset all tools to their default settings?	Да се нулират ли всички инструменти до техните подразбиращи се настройки?
+	Pro Light Gray Theme	Светла тема с про светлосиво
+	Pro Light Theme	Про светла тема
+	Adwaita Light Theme	Светла тема Adwaita
+	Adwaita Dark Theme	Тъмна тема Adwaita
+	Solarized dark	Solarized тъмна
+	Solarized Dark Theme	Solarized тъмна тема
+	Breeze dark	Breeze тъмна
+	Breeze Dark Theme	Breeze тъмна тема
+	Breeze light	Breeze светла
+	Breeze Light Theme	Breeze светла тема
+	Soft dark	Мека тъмна
+	Soft light	Мека светла
+	Soft Dark Theme	Мека тъмна тема
+	Soft Light Theme	Мека светла тема
+	PhotoSplice Website	Уебсайт на PhotoSplice
+	PhotoSplice on GitHub	PhotoSplice в GitHub
+	ArtCraft Website	Уебсайт на ArtCraft
+	Join the ArtCraft Discord…	Присъединете се към Discord на ArtCraft…
+	Refine Strokes	Уточняване на щрихите
+	All shortcuts reset to PhotoSplice defaults.	Всички клавишни комбинации са нулирани до подразбиращите се за PhotoSplice.
+	Add Mask to Selection	Добавяне на маска към селекцията
+	Subtract Mask from Selection	Изваждане на маска от селекцията
+	Intersect Mask with Selection	Сечение на маска със селекция
+	Custom background color	Персонализиран цвят на фона
+	Save Settings…	Запазване на настройките…
+	Load Settings…	Зареждане на настройките…
+	Save these settings as a Camera Raw .xmp file	Запазване на тези настройки като .xmp файл за Camera Raw
+	Load settings from a Camera Raw .xmp file	Зареждане на настройки от .xmp файл за Camera Raw
+	Loaded Camera Raw settings from {file}	Заредени са настройки за Camera Raw от {file}
+	Loaded Camera Raw settings from {file} ({n} not supported)	Заредени са настройки за Camera Raw от {file} ({n} не се поддържат)
+	Automatic	Автоматично
+	Bicubic Smoother (enlargement)	Бикубична по-гладка (увеличаване)
+	Bicubic Sharper (reduction)	Бикубична по-остра (намаляване)
+	Manage submitted jobs in the system print queue	Управление на изпратените задачи в системната опашка за печат
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	Клик: ъгъл · Плъзгане: гладко · {alt}+плъзгане: скъсване на дръжка · Клик или плъзгане на първата точка: затваряне · {key} завършване · Esc отмяна
+	Add Shortcut	Добавяне на клавишна комбинация
+	Delete layer ‘{name}’?	Изтриване на слой „{name}“?
+	Delete {count} layers? {names}	Изтриване на {count} слоя? {names}
+	Delete layer?	Изтриване на слоя?
+	The document is closed	Документът е затворен
+	The document or selected layers changed. Please request deletion again.	Документът или избраните слоеве са променени. Моля, заявете изтриването отново.
+	Missing delete command	Липсва команда за изтриване
+	Invalid delete command	Невалидна команда за изтриване
+	Layer deleted, but confirmation preference could not be saved: {error}	Слоят е изтрит, но предпочитанието за потвърждение не можа да бъде запазено: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	Нативното влачене и пускане на файлове е недостъпно
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Нативното влачене и пускане на файлове все още не се поддържа под Wayland. Използвайте Файл › Отваряне или копирайте изображението във файловия мениджър и го поставете с {paste}.
+	To drop files, start PhotoSplice under XWayland: `{command}`	За да пускате файлове, стартирайте PhotoSplice под XWayland: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	Или задайте Предпочитания › Производителност › Сървър на дисплея за Linux на X11: тогава PhotoSplice винаги ще стартира под XWayland.
+	Edit › Paste	Редактиране › Поставяне
+	Use File › Open, or paste a copied image with {paste}.	Използвайте Файл › Отваряне или поставете копирано изображение с {paste}.
+	Fill Screen	Запълване на екрана
+	Gradient Preset Options	Опции за предварителни настройки на преливане
+	Import .GRD	Импортиране на .GRD
+	Choose a gradient file (.grd).	Изберете файл с преливания (.grd).
+	Import brushes (.abr)	Импортиране на четки (.abr)
+	Join us on Discord	Присъединете се към нашия Discord
+	Refine	Уточняване
+	Remove Tool	Инструмент Премахване
+	Import Shortcuts…	Импортиране на клавишни комбинации…
+	Load a keyboard shortcut set saved as .kys	Зареждане на набор от клавишни комбинации, запазен като .kys
+	Imported {n} shortcuts from {file}. Click OK to keep them.	Импортирани са {n} клавишни комбинации от {file}. Кликнете OK, за да ги запазите.
+	{n} commands are not in PhotoSplice.	{n} команди не съществуват в PhotoSplice.
+	Keyboard shortcuts imported	Клавишните комбинации са импортирани
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	Вашият набор от клавишни комбинации {set} се използва тук: {n} комбинации се различават от подразбиращите се. Редактиране › Клавишни комбинации ги показва; Нулиране на всички до подразбиращите се отменя това.
+	Import keyboard shortcuts?	Импортиране на клавишни комбинации?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	PhotoSplice намери вашия набор от клавишни комбинации {set} от друг редактор на изображения на този компютър: {n} от неговите комбинации се различават от тези на PhotoSplice. Да се импортират ли?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Редактиране › Клавишни комбинации › Нулиране на всички до подразбиращите се отменя импортирането.
+	Don't Import	Без импортиране
+	The keyboard shortcut set was not imported: {error}	Наборът от клавишни комбинации не беше импортиран: {error}
+	Symmetry Off	Изключена симетрия
+	Location	Местоположение
+	Location:	Местоположение:
+	Slant	Наклон
+	New Document With Mask	Нов документ с маска
+	New Layer With Mask	Нов слой с маска
+	New Layer	Нов слой
+	Save Preset…	Запазване на предварителна настройка…
+	Preset Name	Име на предварителната настройка
+	No saved presets yet.	Все още няма запазени предварителни настройки.
+	ArtCraft	ArtCraft
+	Block	Блок
+	Default PhotoSplice Size	Подразбиращ се размер за PhotoSplice
+	Single Row Marquee Tool	Инструмент Селекция на един ред
+	Single Column Marquee Tool	Инструмент Селекция на една колона
+	Horizontal Type Mask Tool	Инструмент Маска за хоризонтален текст
+	Vertical Type Mask Tool	Инструмент Маска за вертикален текст
+	Could not use the move tool because the layer is locked.	Инструментът за преместване не може да бъде използван, тъй като слоят е заключен.
+	Could not complete the Free Transform command because the layer is locked.	Командата за свободна трансформация не може да бъде завършена, тъй като слоят е заключен.
+	Direct Selection Tool	Инструмент Директна селекция
+	Add Anchor Point Tool	Инструмент Добавяне на опорна точка
+	Delete Anchor Point Tool	Инструмент Премахване на опорна точка
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	Кликнете върху сегмент, за да добавите опорна точка · {alt}+клик върху опорна точка, за да я изтриете
+	Click an anchor point to delete it · {alt}-click a segment to add one	Кликнете върху опорна точка, за да я изтриете · {alt}+клик върху сегмент, за да добавите такава
+	Convert Point Tool	Инструмент Преобразуване на точка
+	Pro (Light)	Pro (светла)
+	Pro (Light Gray)	Pro (светлосива)
+	Rasterize Layers	Растеризиране на слоевете
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} слой|{n} слоя
+	Show canvas dots	Показване на точките на платното
+	Clip thumbnails to layer bounds	Ограничаване на миниатюрите до границите на слоя
+	Lossless	Без загуба на качество
+	Low resolution previews	Предварителни прегледи с ниска резолюция
+	Open in camera raw	Отваряне в camera raw
+	Pro light	Pro светла
+	Pro light gray	Pro светлосива
+	Enable animations	Активиране на анимациите
+	Show highlight on rollover	Показване на осветяване при задържане на мишката
+	System title bar	Системна заглавна лента
+	Adwaita	Adwaita
+	Adwaita dark	Adwaita тъмна
+	Update the current brush with these settings	Актуализиране на текущата четка с тези настройки
+	Import Brushes… (.abr or image)	Импортиране на четки… (.abr или изображение)
+	Import Brush from Image…	Импортиране на четка от изображение…
+	More documents	Още документи
+	Rasterize Layer Style	Растеризиране на стила на слоя
+	New Brush Preset…	Нова предварителна настройка на четка…
+	Capture Brush Size in Preset	Запазване на размера на четката в предварителната настройка
+	Include Tool Settings	Включване на настройките на инструмента
+	Include Color	Включване на цвета
+	Enter a name for the brush preset	Въведете име за предварителната настройка на четката
+	A brush preset with this name already exists	Вече съществува предварителна настройка на четка с това име
+	Brush Preset Options	Опции за предварителни настройки на четка
+	Brush Name	Име на четката
+	Brush Stroke	Щрих на четката
+	Brush Tip	Връх на четката
+	Mixer Brush Tool	Инструмент Четка за смесване
+	Color Replacement Tool	Инструмент Замяна на цвят
+	Gradient Editor	Редактор на преливания
+	Gradient picker	Селектор на градиент
+	Gradient stops	Стопове на градиента
+	Save As Preset	Запази като предварителна настройка
+	The gradient the Gradient tool paints with	Градиентът, с който рисува инструментът Градиент
+	Adds the current gradient to the Gradients panel	Добавя текущия градиент към панела Градиенти
+	Linux display server	Linux дисплей сървър
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	Документът „{name}“ няма вграден {mode} профил.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	Документът „{name}“ има вграден цветови профил, който не съответства на текущото {mode} работно пространство.
+	Working: {working}	Работно: {working}
+	Developing {name}	Разработване на {name}
+	Opened {name}	Отворено: {name}
+	Saved {name}	Запазено: {name}
+	Saving {name}	Запазване на {name}
+	Saving {percent}	Запазване {percent}
+	A save to {name} is still running; try again when it finishes	Запазването в {name} все още работи; опитайте отново, когато приключи
+	{label} is writing the file and can no longer be cancelled	{label} записва файла и вече не може да бъде отменено
+	Color Range	Цветови диапазон
+	Adaptive Wide Angle	Адаптивен широкоъгълен
+	Chalk & Charcoal	Креда и въглен
+	Charcoal	Въглен
+	Chrome	Хром
+	Conté Crayon	Пастел Конте
+	Graphic Pen	Графична писалка
+	Halftone Pattern	Растерен шаблон
+	Note Paper	Хартия за бележки
+	Photocopy	Фотокопие
+	Plaster	Мазилка
+	Reticulation	Ретикулация
+	Stamp	Печат
+	Torn Edges	Накъсани ръбове
+	Water Paper	Мокра хартия
+	Pencil	Молив
+	Clone Stamp	Клониращ печат
+	Dodge	Изсветляване
+	Burn	Затъмняване
+	Quick Selection	Бързо избиране
+	History Brush	Историческа четка
+	Color Replacement	Замяна на цвят
+	New Group	Нова група
+	Layer Comp	Композиция на слой
+	Alpha	Алфа
+	Make	Производител
+	Model	Модел
+	F	F
+	Artist	Изпълнител
+	Spot Color	Плътна цвят
+	Roman	Нормален
+	Bold Italic	Половин курсив получер
+	Justification	Подравняване
+	Symbols	Символи
+	Punctuation	Пунтуация
+	Make Work Path	Създаване на работен контур
+	Make Selection	Създаване на селекция
+	Fill Path	Запълване на контур
+	Stroke Path	Очертаване на контур
+	Delete Path	Изтриване на контур
+	W	Ш
+	H	В
+	Ruler	Линия
+	New Layer Comp	Нова композиция на слой
+	Duplicate Layer Comp	Дублиране на композиция на слой
+	Rename Layer Comp	Преименуване на композиция на слой
+	Apply Layer Comp	Прилагане на композиция на слой
+	Update Layer Comp	Актуализиране на композиция на слой
+	Method	Метод
+	Author	Автор
+	Software	Софтуер
+	Pencil Tool	Инструмент Молив
+	Pixel	Пиксел
+	Adjustment	Корекция
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	Плъзнете (ласо) или щракнете върху точки (полигонално) · {add} добавяне · {sub} изваждане
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	Плъзнете рамка за изрязване · плъзнете вътре за преместване · ръбовете преоразмеряват ({ratio} съотношение, {centre} център) · Интервалът премества при рисуване · стрелките преместват леко · X разменя ориентацията · {commit} потвърждава · Esc отменя
+	{mode} Color · {bits} bit	{mode} цвят · {bits} бита
+	Scrubby Zoom	Бърз мащаб
+	Auto Erase	Автоматично изтриване
+	Color Adaptation	Цветово адаптиране
+	Preserve Transparency	Запазване на прозрачността
+	New Style…	Нов стил…
+	shortcut	пряк път
+	Saved	Запазено
+	Arc	Дъга
+	Arch	Арка
+	Bulge	Издуване
+	Shell Lower	Долна черупка
+	Shell Upper	Горна черупка
+	Flag	Знаме
+	Fish	Риба
+	Wave	Вълна
+	Rise	Изкачване
+	Inflate	Надуване
+	Twist	Усукване
+	Squeeze	Стискане
+	Mask	Маска
+	Channel	Канал
+	Rectangle	Правоъгълник
+	New Channel	Нов канал
+	Save Selection	Запазване на селекцията
+	Load Selection	Зареждане на селекцията
+	Shadow Clipping Warning (U)	Предупреждение за отрязване на сенките (U)
+	Highlight Clipping Warning (O)	Предупреждение за отрязване на светлините (O)
+	Show Lab Color Readouts	Показване на отчитанията на Lab цвят
+	Show Vectorscope	Показване на вектороскоп
+	Show Red at 3 o'clock	Показване на червеното на 3 часа
+	Show Skin Tone Indicator	Показване на индикатор за цвят на кожата
+	Tone Histogram	Тонален хистограма
+	Show Selected Region	Показване на избрания регион
+cameraRaw	Light	Светлина
+	Camera Raw Filter ({layer})	Филтър Camera Raw ({layer})
+	Camera Raw ({name})	Camera Raw ({name})
+cameraRaw	Lights	Светли тонове
+cameraRaw	Darks	Тъмни тонове
+cameraRaw	Red	Червено
+cameraRaw	Orange	Оранжево
+cameraRaw	Yellow	Жълто
+cameraRaw	Green	Зелено
+cameraRaw	Aqua	Водно синьо
+cameraRaw	Blue	Синьо
+cameraRaw	Purple	Лилаво
+cameraRaw	Magenta	Магента
+cameraRaw	Blending	Смесване
+cameraRaw	Tint	Нюанс
+cameraRaw	Temperature	Цветова температура
+cameraRaw	Amount	Количество
+	Patch Tool	Инструмент Кръпка
+	Transform On Drop	Трансформиране при пускане
+	Scale or rotate the moved area, then press {key}	Преоразмерете или завъртете преместената област, след което натиснете {key}
+	Now drag the selection onto another area	Сега плъзнете селекцията върху друга област
+	No patterns	Няма шарки
+	Enable {name}	Активиране на {name}
+	Hold Alt while drawing for straight segments	Задръжте Alt, докато рисувате, за прави сегменти
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	Плъзнете или щракнете върху точките на полигона · задръжте Alt по време на ласото за прави сегменти · {add} добавяне · {sub} преди рисуване изважда
+	Targa Options	Опции за Targa
+	24 bits/pixel	24 бита/пиксел
+	32 bits/pixel	32 бита/пиксел
+	Style {name} saved	Стилът {name} е запазен
+	Make Default	Направете по подразбиране
+	Reset to Default	Възстановяване по подразбиране
+	Full-resolution preview unavailable	Предварителен преглед с пълна резолюция не е наличен
+	Magnetic Lasso Tool	Инструмент Магнитно ласо
+	Frequency	Честота
+	Use tablet pressure to change pen width	Използване на натиск от таблета за промяна на ширината на писалката
+	About	Относно
+	Contributors	Сътрудници
+	Models	Модели
+	Sort	Сортиране
+	Username	Потребителско име
+	Display name	Име за показване
+	Real name	Истинско име
+	Reverse the order	Обръщане на реда
+	Grab bag	Смесен списък
+	Table	Таблица
+	Name (A–Z)	Име (A–Z)
+	Merged PRs	Обединени PR-и
+	Commits	Критични точки
+	Lines added	Добавени редове
+	Lines deleted	Изтрити редове
+	Line delta	Разлика в редовете
+	Binary assets added	Добавени бинарни ресурси
+	Binary assets removed	Премахнати бинарни ресурси
+	First commit	Първи комит
+	First	Първи
+	Last commit	Последен комит
+	Last	Последен
+	Contributors: {contributors} · Commits: {commits}	Сътрудници: {contributors} · Комити: {commits}
+	No contributor data was built into this copy.	В това копие няма вградени данни за сътрудниците.
+	No model credits were built into this copy.	В това копие няма вградени кредити за моделите.
+	Company	Компания
+	Version	Версия
+	% of all commits	% от всички комити
+	Lines +/−	Редове +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	@{login}: {prs} PR-и, {commits} комита, +{added} / −{deleted} реда (Δ {delta}), +{binAdded} / −{binDeleted} бинарни ресурси, {first} – {last}
+	Blend If:	Смесване при:
+	Channels:	Канали:
+	Knockout	Изрязване отдолу
+	Create new swatch	Създаване на нов мостра
+	New Swatch…	Нова мостра…
+	New Swatch Group…	Нова група мостри…
+	Import Swatches…	Импортиране на мостри…
+	Replace Swatches…	Замяна на мостри…
+	Export Swatches…	Експортиране на мостри…
+	Export Swatches for Exchange…	Експортиране на мостри за обмен…
+	Reset Swatches	Възстановяване на мострите
+	Add to Swatches	Добавяне към мострите
+	Apply At Canvas Bounds	Прилагане в границите на платното
+	Color Picker (Text Color)	Селектор на цвят (Цвят на текста)
+	Color Picker ({name})	Селектор на цвят ({name})
+	Color Picker (Fill Color)	Селектор на цвят (Цвят на запълване)
+	Fill color	Цвят на запълване
+	Color Picker (Stroke Color)	Селектор на цвят (Цвят на контура)
+	Stroke color	Цвят на контура
+	Pick screen color	Избор на цвят от екрана
+	Sample a pixel anywhere on the screen	Взимане на проба от пиксел навсякъде по екрана
+	Click to pick · Esc to cancel	Щракнете за избор · Esc за отмяна
+	Pick a screen pixel or press Esc to cancel	Изберете екранен пиксел или натиснете Esc за отмяна
+	Scroll to zoom	Превъртете за мащабиране
+	Drag to pan · Scroll to zoom · Double-click to fit	Плъзнете за панорамиране · Превъртете за мащабиране · Двукратно щракване за побиране
+	Show/Hide All Panels	Показване/скриване на всички панели
+	Show/Hide Panels	Показване/скриване на панели
+	Could not open	Неуспешно отваряне
+	{path}: the path is not valid Unicode; rename the file and open it again.	{path}: пътят не е валиден Unicode; преименувайте файла и го отворете отново.
+	Contents:	Съдържание:
+	Custom Pattern:	Персонализиран шаблон:
+	Foreground Color	Цвят на преден план
+	Color…	Цвят…
+	50% Gray	50% сиво
+	{size} (was {old})	{size} (било {old})
+	Cone	Конус
+	Cone (Inverted)	Конус (обърнат)
+	Domed	Куполен
+	Domed (Inverted)	Куполен (обърнат)
+	Diagonal (Descending)	Диагонален (низходящ)
+	Contour Editor	Редактор на контури
+	Anti-aliased	С антиалиасинг
+	Corner	Ъгъл
+	Gloss Contour	Контур на гланц
+	Contour	Контур
+	Cone - Inverted	Конус – обърнат
+	Cove - Deep	Вдлъбнатина – дълбока
+	Cove - Shallow	Вдлъбнатина – плитка
+	Half Round	Полукръгъл
+	Ring	Пръстен
+	Ring - Double	Пръстен – двоен
+	Rolling Slope - Descending	Плавна следа – низходяща
+	Rounded Steps	Закръглени стъпала
+	Sawtooth 1	Триъгълни зъби 1
+	Red Eye Tool	Инструмент Червени очи
+	Red Eye	Червени очи
+	Pupil Size	Размер на зеницата
+	Darken Amount	Степен на затъмняване
+	Click a red pupil to neutralize it	Щракнете върху червена зеница, за да я неутрализирате
+	open source	отворен код
+	…and {n} more	…и още {n}
+	Eyedroppers:	Пипети:
+	Set Black Point	Задаване на черна точка
+	Set Neutral Gray Point	Задаване на неутрална сива точка
+	Set White Point	Задаване на бяла точка
+	Unavailable in this color mode	Неналично в този цветови режим
+	Selection Preview:	Предварителен преглед на селекцията:
+	Black Matte	Черен фон
+	White Matte	Бял фон
+	Seafoam	Морска пепел
+	Indigo	Индигово
+	Fuchsia	Фуксия
+	Violet	Виолетово
+	Large document: redrawing on the CPU	Голям документ: прерисуване на процесора
+	Redrawing	Прерисуване
+	This redraw took {seconds} s on the CPU.	Това прерисуване отне {seconds} с. на процесора.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	Редакциите, които променят целия документ, като режим на смесване, непрозрачност или видимост на слой, го прерисуват изцяло.
+	The GPU compositor wasn't used: {reason}	Композиторът на GPU не е използван: {reason}
+fontWeight	Thin	Тънък
+fontWeight	ExtraLight	Много тънък
+fontWeight	Light	Лек
+fontWeight	Regular	Редовен
+fontWeight	Medium	Среден
+fontWeight	SemiBold	Получерен
+fontWeight	Bold	Удебелен
+fontWeight	ExtraBold	Много удебелен
+fontWeight	Black	Черен
+fontWeight	Italic	Курсив
+	Pattern Stamp Tool	Инструмент „Щампа по мотив“
+	Pattern Stamp	Щампа по мотив
+	Impressionist	Импресионистичен
+	Rotate View	Завъртане на изгледа
+	Rotate View Tool	Инструмент „Завъртане на изгледа“
+	Reset View	Нулиране на изгледа
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	Плъзнете около центъра, за да завъртите изгледа  ·  Shift ограничава до 15°
+	Dual Axis	Двойна ос
+	Diagonal	Диагонал
+	Transform Symmetry	Трансформиране на симетрията
+	Point Sample	Точкова проба
+	3 by 3 Average	Средно 3 × 3
+	5 by 5 Average	Средно 5 × 5
+	11 by 11 Average	Средно 11 × 11
+	31 by 31 Average	Средно 31 × 31
+	51 by 51 Average	Средно 51 × 51
+	101 by 101 Average	Средно 101 × 101
+	Sample Size:	Размер на пробата:
+	All Layers No Adjustments	Всички слоеве без корекции
+	Current & Below No Adjustments	Текущ и долни без корекции
+	Show Sampling Ring	Показване на пръстена за вземане на проби
+	Out of gamut for printing: click for the nearest printable colour	Извън цветовата гама за печат: щракнете за най-близкия запечатаем цвят
+	Not a web colour: click for the nearest web colour	Не е уеб цвят: щракнете за най-близкия уеб цвят
+	Color to Alpha…	Цвят към алфа…
+	Transparency Threshold	Праг на прозрачност
+	Opacity Threshold	Праг на непрозрачност
+	PhotoSplice — Screen Color Picker	PhotoSplice — Избирач на цветове от екрана
+	Rasterize svg groups deeper than	Растеризиране на SVG групи, по-дълбоки от
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 изключва този праг; SVG групите, вложени на повече от 100 нива, винаги се растеризират.
+	Rule of Thirds	Правило на третините
+	Triangle	Триъгълник
+	Golden Ratio	Златно сечение
+	Golden Spiral	Златна спирала
+	Auto Show Overlay	Автоматично показване на наслагването
+	Always Show Overlay	Винаги показвай наслагването
+	Never Show Overlay	Никога не показвай наслагването
+	Cycle Overlay	Смяна на наслагването
+	Cycle Orientation	Смяна на ориентацията
+	Set the overlay options for the Crop tool	Задаване на опциите за наслагване за инструмента „Изрязване“
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-кликът отиде на работния плот, който премества прозорци с Alt-влачене. Задайте клавиша му за преместване на прозорци на Super или заключете Alt в Прозорец › Модифициращи клавиши.
+	Color Picker (Layer Style Color)	Избирач на цветове (цвят на стила на слоя)
+	Auto Hide Notifications	Автоматично скриване на известията
+	Notification Duration (seconds)	Продължителност на известието (секунди)
+	Bundle Arrow-Key Nudges	Групиране на отместванията със стрелки
+	Nudge Bundle Pause (ms)	Пауза за групиране на отместванията (ms)
+	Appearance Mode	Режим на външен вид
+	Dark Theme	Тъмна тема
+	Light Theme	Светла тема
+	Pro Medium	Pro Medium
+	Studio Light	Studio Light
+	Next Appearance Mode	Следващ режим на външен вид
+	Sync with system	Синхронизиране със системата
+	Active	Активен
+	Color Picker (Solid Color)	Избирач на цветове (плътен цвят)
+	Straighten the image by drawing a line on it	Изправяне на изображението чрез чертане на линия върху него
+	Set additional Crop options	Задаване на допълнителни опции за изрязване
+	Show Cropped Area	Показване на изрязаната област
+	Enable Crop Shield	Активиране на маската за изрязване
+	Match Canvas	Съвпадение с платното
+	Auto Adjust Opacity	Автоматично регулиране на непрозрачността
+	Crop Shield color	Цвят на маската за изрязване
+	Color Picker (Crop Shield Color)	Избирач на цветове (цвят на маската за изрязване)
+	From Center	От центъра
+	Link radii	Свързване на радиусите
+	Star Ratio:	Съотношение на звездата:
+	Create Rectangle	Създаване на правоъгълник
+	Create Ellipse	Създаване на елипса
+	Create Triangle	Създаване на триъгълник
+	Create Polygon	Създаване на многоъгълник
+	Pressure curve	Крива на натиска
+	Click to add a point, right-click to remove	Щракнете за добавяне на точка, щракнете с десния бутон за премахване
+	Some brush presets could not be loaded	Някои предварителни настройки на четки не можаха да бъдат заредени
+	Retry saving presets	Опитайте отново да запазите предварителните настройки
+	Brush preset changes are not saved: {error}	Промените в предварителните настройки на четките не са запазени: {error}
+	Keep this tab open to retain your brushes.	Дръжте този раздел отворен, за да запазите четките си.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	Хранилището на браузъра е недостъпно; четките са само за сесията. Дръжте този раздел отворен, за да ги запазите.
+	Saving brush presets… Keep this tab open until saving finishes.	Запазване на предварителните настройки на четките… Дръжте този раздел отворен, докато записът завърши.
+	Reflect	Отражение
+	Glow	Сияние
+	Negation	Отричане
+	XOR	XOR
+	Color Burn (Paint.NET)	Затъмняване на цвета (Paint.NET)
+	Color Dodge (Paint.NET)	Осветляване на цвета (Paint.NET)
+	Stroke Options	Опции на щриха
+	Solid	Плътен
+	Dashed	Прекъснат
+	Dotted	Точков
+	Alignment	Подравняване
+	Caps	Краища
+	Butt / Flat	Плоски
+	Corners	Ъгли
+	Miter	Остър
+	Round	Закръглен
+	Bevel	Скосен
+	Miter limit	Лимит на острите ъгли
+	Dashed line	Прекъсната линия
+	Dash	Чертичка
+	Gap	Интервал
+	Dash / gap lengths × stroke width	Дължини на чертичката / интервала × ширина на щриха
+	Add pair	Добавяне на двойка
+	Remove pair	Премахване на двойка
+	Dash offset	Отместване на чертичката
+	Open paths use centered strokes	Отворените пътеки използват центрирани щрихи
+	Use finite lengths and a positive pattern total	Използвайте крайни дължини и положителен общ брой на модела
+	No subject found — try Object Selection or the Lasso	Няма намерен обект — опитайте „Избор на обект“ или ласото
+	Quick Selection found nothing there	Бързият избор не намери нищо там
+	Object Selection found nothing there — try a tighter rectangle	Изборът на обект не намери нищо там — опитайте по-тесен правоъгълник
+	No subject found — try a rectangle around the object	Няма намерен обект — опитайте правоъгълник около обекта
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	Щракнете върху първата точка или натиснете {key} за затваряне · {del} премахва точка · Esc отменя
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	Щракнете, след което се движете по ръб · щракнете за фиксиране на точка · {alt}-клик за прав сегмент · двоен клик за затваряне
+	Follows only edges this close to the pointer ([ and ] change it)	Следва само ръбове, толкова близки до показалеца ([ и ] ги променят)
+	Higher values follow only edges that contrast sharply with their surroundings	По-високите стойности следват само ръбове, които контрастират рязко с обкръжението си
+	How often fastening points are placed by themselves	Колко често точките за фиксиране се поставят автоматично
+	Appearance Settings…	Настройки на външния вид…
+	Add to favorites	Добавяне към любими
+	Remove from favorites	Премахване от любими
+	Camera Data	Данни от камерата
+cameraData	Make	Марка
+cameraData	Model	Модел
+cameraData	Date Taken	Дата на заснемане
+cameraData	Exposure	Експозиция
+cameraData	F-Stop	Бленда
+cameraData	ISO Speed	ISO чувствителност
+cameraData	Focal Length	Фокусно разстояние
+cameraData	Focal Length (35 mm)	Фокусно разстояние (35 мм)
+cameraData	Lens	Обективи
+	Activate Panel	Активиране на панела
+	Change Panel Group	Промяна на групата панели
+	Change Panel Layout	Промяна на оформлението на панелите
+	Close Panel	Затваряне на панела
+	Dock Panel	Докиране на панела
+	Float Panel	Плаващ панел
+	Move Panel	Преместване на панела
+	Group with	Групиране с
+	Panel menu	Меню на панела
+	Resize panel window	Преоразмеряване на прозореца на панела
+	Resize panels	Преоразмеряване на панелите
+	Use Classic Mode	Използване на класически режим
+	Auto Center Preview	Автоматично центриране на прегледа
+	Next Document	Следващ документ
+	Previous Document	Предишен документ
+	W x H x Resolution	Ш х В х Разделителна способност
+	Front Image	Предно изображение
+	Frame Tool	Инструмент „Рамка“
+	Create a new rectangular frame	Създаване на нова правоъгълна рамка
+	Create a new elliptical frame	Създаване на нова елиптична рамка
+	Include in playback	Включване във възпроизвеждането
+	Perspective Crop Tool	Инструмент „Перспективно изрязване“
+	Show Grid	Показване на мрежата
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	Плъзнете кутия или щракнете върху четири ъгъла · плъзнете ъглите върху ръбовете на изкривена форма · {commit} потвърждава · Esc отменя
+	Artboard Tool	Инструмент „Чертожна дъска“
+	Make Portrait	Портретна ориентация
+	Make Landscape	Пейзажна ориентация
+	Add New Artboard	Добавяне на нова чертожна дъска
+	Freeform Pen Tool	Инструмент „Свободна писалка“
+	Curvature Pen Tool	Инструмент „Писалка за криви“
+	Curve Fit:	Прилягане на кривата:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	Плъзнете: рисуване на ръка · {alt}-клик: прав сегмент · Отпуснете върху началната точка: затваряне
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	Клик: гладка точка · Двоен клик: ъгъл · Плъзгане на точка: преместване · Клик на първата точка: затваряне · {key} завършване
+	New Crop Preset…	Нова предварителна настройка за изрязване…
+	Delete Crop Preset…	Изтриване на предварителната настройка за изрязване…
+	Select the crop presets to delete:	Изберете предварителните настройки за изрязване за изтриване:
+	Select the crop presets to delete	Изберете предварителните настройки за изрязване за изтриване
+	Enter a name for the crop preset	Въведете име за предварителната настройка за изрязване
+	There is no crop size or ratio to save	Няма размер или съотношение за изрязване за запазване
+	Scale:	Мащаб:
+	Snap to Origin	Прилепване към началото
+	Search settings…	Търсене в настройките…
+	No matching settings	Няма съвпадащи настройки
+	Loading fonts…	Зареждане на шрифтове…
+	Response curve	Крива на отговора
+	Tool	Инструмент
+	Simulate Pressure	Симулиране на натиск
+	Stroke Path…	Щриховане на пътека…
+	Background Eraser	Фонова гума
+	Healing Brush	Коригираща четка
+	Spot Healing Brush	Четка за точково коригиране
+	Smudge	Размазване
+	Sponge	Гъба
+	Amount:	Количество:
+	Protect:	Защита:
+	Protect skin tones	Защита на телесните тонове
+	Edit points to modify the curve	Редактирайте точките, за да промените кривата
+	Draw to modify the curve	Рисувайте, за да промените кривата
+curves	Smooth	Гладко
+	Smooth the curve values	Заглаждане на стойностите на кривата
+	Drag to draw the curve · {key}-click draws a straight line	Плъзнете, за да начертаете кривата · {key}-клик чертае права линия
+	Edit Plane	Редактиране на равнина
+	Create Plane	Създаване на равнина
+	Grid Size:	Размер на мрежата:
+	Vanishing Point: click four corners to create a plane	Точка на изчезване: щракнете върху четири ъгъла, за да създадете равнина
+	Vanishing Point is not active	Точката на изчезване не е активна
+	Apply Vanishing Point ({key})	Прилагане на точка на изчезване ({key})
+	Fix the red plane first: its corners must form a convex quad	Първо коригирайте червената равнина: нейните ъгли трябва да образуват изпъкнал четириъгълник
+	Onion Skin	Лучена люспа
+	Marching Ants	Тичащи мравки
+	On Black	На черен фон
+	On White	На бял фон
+	On Layers	На слоеве
+	Show Edge	Показване на ръба
+	Show Original	Показване на оригинала
+	F cycles the views; hold X to see the image	F превключва изгледите; задръжте X, за да видите изображението
+	Refine Edge Brush (R)	Четка за усъвършенстване на ръбовете (R)
+	Expand Detection Area	Разширяване на областта за откриване
+	Restore Original Edge	Възстановяване на оригиналния ръб
+	Paint over hair or fur on the image; Alt paints the other mode	Рисувайте върху коса или козина в изображението; Alt рисува в другия режим
+	Clear Brush Strokes	Изчистване на щрихите на четката
+	Show rulers	Показване на линийките
+	Presentation	Презентация
+	Click to place · Alt-click or drag off-canvas to remove	Щракнете за поставяне · Alt-клик или плъзгане извън платното за премахване
+	No document open	Няма отворен документ
+	{n} of {max} sample points	{n} от {max} точки за проба
+	Emulsion Down	Емулсия надолу
+	Functions	Функции
+	Print Resolution:	Разделителна способност за печат:
+	Use Previous Layer to Create Clipping Mask	Използване на предходния слой за създаване на маска на изрязване
+	Fill with {mode}-neutral color (white)	Запълване с неутрален цвят за {mode} (бял)
+	Fill with {mode}-neutral color (black)	Запълване с неутрален цвят за {mode} (черен)
+	Fill with {mode}-neutral color (50% gray)	Запълване с неутрален цвят за {mode} (50% сив)
+	(No neutral color exists for {mode} mode.)	(За режим {mode} не съществува неутрален цвят.)
+	Apply mask to layer before removing?	Прилагане на маската към слоя преди премахване?
+	The layer or its mask changed. Drag the mask onto the Trash again.	Слойят или неговата маска са променени. Плъзнете маската отново в кошчето.
+	Delete the vector mask?	Изтриване на векторната маска?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Експортирана е {n} мостра в {file}|Експортирани са {n} мостри в {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Импортирана е {n} четка от {group}|Импортирани са {n} четки от {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Импортирана е {n} мостра от {file}|Импортирани са {n} мостри от {file}
+@plural	Played {n} step|Played {n} steps	Изпълнена е {n} стъпка|Изпълнени са {n} стъпки
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Обновен е {n} свързан интелигентен обект, променен на диска|Обновени са {n} свързани интелигентни обекти, променени на диска
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Запазено за уеб: {n} файл|Запазено за уеб: {n} файла
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	{n} слой, записан от тази композиция, беше изтрит. Обновете композицията или изчистете предупреждението.|{n} слоя, записани от тази композиция, бяха изтрити. Обновете композицията или изчистете предупреждението.
+@plural	{n} plane|{n} planes	{n} равнина|{n} равнини
+@plural	{n} preset|{n} presets	{n} предварителна настройка|{n} предварителни настройки
+@plural	{n} sample point removed|{n} sample points removed	{n} точка за проба е премахната|{n} точки за проба са премахнати
+@plural	{n} slice|{n} slices	{n} секция|{n} секции
+@plural	{n} step|{n} steps	{n} стъпка|{n} стъпки
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} друго предупреждение за предварителна настройка на четка)|{warning} (+{n} други предупреждения за предварителни настройки на четки)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} с {n} предупреждение|{what} с {n} предупреждения
+	Light Blue	Светлосиньо
+	Light Red	Светлочервено
+	Medium Blue	Средносиньо
+	Light Gray	Светлосиво
+	No	Не
+	Yes	Да
+	Delete Smart Filters	Изтриване на интелигентните филтри
+	Enable Smart Filters	Активиране на интелигентните филтри
+	New Layer…	Нов слой…
+	Delete Layer…	Изтриване на слоя…
+	Select Similar Colors	Избор на подобни цветове
+	New Selection	Нова селекция
+	Canvas rotation	Завъртане на платното
+	Extensions	Разширения
+	Libraries	Библиотеки
+	3D	3D
+	Toolbars	Ленти с инструменти
+	Wand	Вълשен прът
+	Healing	Ремонтен
+	Pen	Перо
+	Hand	Ръка
+	Sampler	Пробовръзка
+	Note tool	Инструмент за бележки
+	Magnetic Lasso	Магнитен ласо
+	Art History Brush	Художествена историческа четка
+	Spot Healing	Точков ремонт
+	Perspective Crop	Перспективно изрязване
+	Dodge/Burn	Засветяване/Затъмняване
+	Dynamics	Динамика
+	Tilt	Наклон
+	Defaults restored.	Стандартните настройки са възстановени.
+	Stop	Стоп
+	Create new set	Създаване на нов комплект
+	Technology Previews	Технологични прегледи
+	Create new layer	Създаване на нов слой
+	Group · {n} layer	Група · {n} слой
+	General Blend	Общо смесване
+	Advanced Blending	Разширено смесване
+	RGB	RGB
+	Spot Channel	Спот канал
+	Working Gray Plate	Работна сива плака
+	HSL/Grayscale	HSL/Оттенъци на сивото
+	Tone Curve	Тонална крива
+	Split Toning	Разделено тониране
+	Lens Corrections	Корекции на обектива
+	Camera Calibration	Калибриране на камерата
+	Snapshots	Моментни снимки
+	Recovery	Възстановяване
+	Fill Light	Запълваща светлина
+	Convert to Grayscale	Преобразуване в черно-бяло
+	Sharpness	Рязкост
+	Color Noise Reduction	Намаляване на цветния шум
+	Luminance Smoothness	Гладкост на яркостта
+	Lens	Обектиф
+	ISO	ISO
+	Focal Length35mm	Еквивалентно фокусно разстояние (35 мм)
+	Aspect Ratio	Пропорции
+	Time	Време
+	Enter description…	Въведете описание…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	Индустриален стандарт
+	Uncoated CMYK	Непокрит CMYK
+	Newspaper	Вестникарска хартия
+	Working Spaces	Работни пространства
+	Color Management Policies	Политики за управление на цветовете
+	Detect Faces	Откриване на лица
+	Localize Color Clusters	Локализиране на цветови клъстери
+	Duplicated selection name	Име на дублирана селекция
+	Operation	Операция
+	New channel only	Само нов канал
+	Masked Areas	Маскирани области
+	Selected Areas	Избрани области
+	Color indicates	Цветът показва
+	Create Snapshot	Създаване на моментна снимка
+	Delete Snapshot	Изтриване на моментна снимка
+	New Snapshot	Нова моментна снимка
+	Snapshot 1	Моментна снимка 1
+	Step Forward	Стъпка напред
+	Step Backward	Стъпка назад
+	Nonlinear History	Нелинейна история
+	Set New Snapshot as Default	Задаване на новата моментна снимка като подразбирана
+	Automatically Create First Snapshot	Автоматично създаване на първа моментна снимка
+	Automatically Create New Snapshot When Saving	Автоматично създаване на нова моментна снимка при запис
+	Show New Snapshot Dialog by Default	Показване на диалоговия прозорец „Нова моментна снимка“ по подразбиране
+	Clear History	Изчистване на историята
+	Panel Options…	Опции на панела…
+	View menu	Меню „Изглед“
+	Keep view in sync	Запазване на изгледа синхронизиран
+	{zoom}%	{zoom}%
+	Mouse Controls	Контроли на мишката
+	Initial Direction of Stroke	Първоначална посока на щриха
+	Direction of Stroke	Посока на щриха
+	Humidity	Влажност
+	Auto Clean Brush	Автоматично почистване на четката
+	Spacing:	Разстояние:
+	New Layer from Brush	Нов слой от четка
+	New Brush	Нова четка
+	New Tool Preset	Нова предварителна настройка на инструмент
+	Auto-Leading	Автоматичен интервал
+	Scale Horizontally	Хоризонтално мащабиране
+	Scale Vertically	Вертикално мащабиране
+	Baseline Shift	Изместване на основната линия
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac остри
+	Mac Crisp	Mac дефинирани
+	Mac Strong	Mac силни
+	Mac Smooth	Mac гладки
+	Superscript	Горен индекс
+	Subscript	Долен индекс
+	Ligature	Лигатура
+	Alternative	Алтернатива
+	Ultra Light	Ултралек
+	Extra Light	Екстралек
+	Semi Bold	Полуболд
+	Extra Bold	Екстраболд
+	Ultra Bold	Ултраболд
+	Condensed	Свит
+	First Line Indent	Отстъп на първи ред
+	Hanging Punctuation	Висяща пунктуация
+	Roman Hanging Punctuation	Римска висяща пунктуация
+	Avoid Widows/Orphans	Избягване на сираци/вдовици
+	Compose	Композиране
+	Adobe Single-line Composer	Adobe композитор за един ред
+	Adobe Every-line Composer	Adobe композитор за всеки ред
+	Word Spacing	Междусловна разредка
+	Letter Spacing	Междубуквена разредка
+	Glyph Scaling	Мащабиране на глифи
+	Auto-leading %	Автоматичен интервал %
+	Single Word Justification	Подравняване на една дума
+	Justify	Двустранно подравняване
+	Glyph	Глиф
+	Alternates for Current Selection	Алтернативи за текущата селекция
+	Digits	Цифри
+	Path:	Пътека:
+	Path to Illustrator…	Пътека към Illustrator…
+	Clipping Path	Пътека за изрязване
+	New Path	Нова пътека
+	Duplicate Path	Дублиране на пътека
+	Auto-Hide	Автоматично скриване
+	X	X
+	Y	Y
+	Frame Sync	Синхронизиране на кадри
+	Quick Sync	Бърза синхронизация
+	Audio	Аудио
+	Frame Duration	Продължителност на кадъра
+	Loop	Цикъл
+	Split at Playhead	Разделяне при плейхеда
+	Flatten Frames Into Clips	Обединяване на кадрите в клипове
+	Flatten Frames Into Layers	Обединяване на кадрите в слоеве
+	Convert Frames > Video Layers	Преобразуване на кадри > видео слоеве
+	New Video Layer	Нов видео слой
+	New Video Group	Нова видео група
+	Limit Playback	Ограничаване на възпроизвеждането
+	Enable Timeline Quick Config	Активиране на бърза конфигурация на времевата скала
+	Set Start Timecode…	Задаване на начален таймкод…
+	Timecode	Таймкод
+	30 fps	30 кадъра/сек
+	25 fps	25 кадъра/сек
+	24 fps	24 кадъра/сек
+	15 fps	15 кадъра/сек
+	10 fps	10 кадъра/сек
+	Current Time	Текущо време
+	Out	Край
+	In	Начало
+	Duration	Продължителност
+	Repeat	Повторение
+	Play Once	Възпроизвеждане веднъж
+	Info Options…	Опции за информацията…
+	First Color Readout	Първо отчитане на цвят
+	Second Color Readout	Второ отчитане на цвят
+	Actual Color	Действителен цвят
+	Grayscale Slider	Плъзгач за скала на сивото
+	Web Color	Уеб цвят
+	HSB Color	HSB цвят
+	Total Ink	Общо мастило
+	Opacity Mask	Маска на непрозрачността
+	Document Size	Размер на документа
+	Timing	Времеви интервали
+	Status Information	Информация за състоянието
+	Saved Multichannel	Запазен многоканален
+	Mouse Coordinates	Координати на мишката
+	Ruler Units	Мерни единици на линията
+	Hide	Скриване
+	Restore last viewed comp	Възстановяване на последно прегледаната композиция
+	Select All Layers	Избор на всички слоеве
+	Keep proportions	Запазване на пропорциите
+	Interpolation	Интерполация
+	Caption	Заглавие
+	Caption Credits	Кредити за надпис
+	Keywords	Ключови думи
+	Copyright Info URL	URL адрес за авторски права
+	Copyright Status	Статус на авторските права
+	Copyrighted	С авторски права
+	Public Domain	Обществено достояние
+	Unknown	Неизвестно
+	Credit	Автор
+	Transmission Reference	Референтен номер за пренос
+	Urgency	Спешност
+	High	Висока
+	Low	Ниска
+	Category	Категория
+	Supplemental Categories	Допълнителни категории
+	Object Name / Title	Име на обект / заглавие
+	Date Created	Дата на създаване
+	City	Град
+	Province / State	Област / щат
+	Country	Държава
+	Byline	Автор на текста
+	Byline Title	Длъжност на автора
+	Phone	Телефон
+	Email	Имейл
+	URLs	URL адреси
+	Last Modified	Последна модификация
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	Модел на фотоапарата
+	Camera Make	Марка на фотоапарата
+	EXIF Version	EXIF версия
+	Exposure Program	Програма за експонация
+	Aperture	Бленда
+	Shutter Speed	Скорост на затвора
+	Metering Mode	Режим на измерване
+	Light Source	Източник на светлина
+	Flash	Светкавица
+	Lens Info	Информация за обектива
+	ISO Speed	ISO чувствителност
+	Subject Distance	Разстояние до обекта
+	DateTime Original	Дата и час на оригинала
+	Create Date	Дата на създаване
+	Modify Date	Дата на модификация
+	Raw Data	Сурови данни
+	Import…	Имртиране…
+	PDF Presentation…	PDF презентация…
+	Create Multiple Picture Packages	Създаване на множество пакети с изображения
+	Picture Package…	Пакет с изображения…
+	Web Photo Gallery…	Уеб фотогалерия…
+	Choose…	Избор…
+	Select Folder…	Избор на папка…
+	Override Action "Save" Commands	Замяна на командите „Запис“ на действието
+	Compatibility	Съвместимост
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	Включване на ICC профил
+	Error File	Файл с грешки
+	Stop For Errors	Спиране при грешки
+	Log Errors To File	Запис на грешките във файл
+	Errors	Грешки
+	Settings	Настройки
+	Settings:	Настройки:
+	Working Space	Работно пространство
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	Сиво:
+	Spot:	Плътен цвят:
+	Advanced Controls	Разширени контроли
+	Desaturate Monitor Colors By	Десатуриране на цветовете на монитора с
+	Blend RGB Colors Using Gamma 1.0	Смесване на RGB цветове с гама 1.0
+	Profile Mismatches: Ask When Opening	Несъответстващи профили: Запитване при отваряне
+	Ask When Pasting	Запитване при поставяне
+	Missing Profiles: Ask When Opening	Липсващи профили: Запитване при отваряне
+	Embed profiles	Вграждане на профили
+	Ask Before Saving Saved Embedded	Запитване преди запазване на вградения профил
+	Coerce to sRGB	Принудително към sRGB
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	Графика и уеб
+	Minimalistic	Минималистичен
+	Expand All Groups	Разгъване на всички групи
+	Photo (2 × 3 in)	Снимка (2 × 3 инча)
+	Photo (4 × 6 in)	Снимка (4 × 6 инча)
+	Photo (5 × 7 in)	Снимка (5 × 7 инча)
+	Photo (8 × 10 in)	Снимка (8 × 10 инча)
+	Recent Items	Скорошни елементи
+	Delete Preset…	Изтриване на предварителна настройка…
+	Preset Name:	Име на предварителна настройка:
+	Width and Height	Ширина и височина
+	Color Profile	Цветен профил
+	Units	Единици
+	Create new count group	Създаване на нова група за преброяване
+	Adjustment Layer	Коррекционен слой
+	Drag to move the layer	Плъзнете за преместване на слоя
+	Go to Layer	Към слоя
+	After (X)	След (X)
+	Current	Текущ
+	Reference point location	Местоположение на опорната точка
+	Toggle reference point	Превключване на опорната точка
+	Add Pins	Добавяне на щифтове
+	Delete Pins	Изтриване на щифтове
+	Rotate Auto	Автоматично завъртане
+	Rotate Fixed	Фиксирано завъртане
+	Select Plane	Избор на равнина
+	Measure	Измерване
+	Heal	Коригиране
+	Heal Off	Коригиране изкл.
+	Heal On	Коригиране вкл.
+	Heal Auto	Автоматично коригиране
+	Blend	Смесване
+	Brush Size	Размер на четката
+	Heal Color	Цвят за коригиране
+	Result	Резултат
+	Duplicate	Дублиране
+	Fast	Бързо
+	Accurate	Точно
+	Add to	Добавяне към
+	Subtract from	Изваждане от
+	Intersect with	Сечение с
+	Capture Comp	Запис на композиция
+	No Layer Comps	Няма композиции на слоеве
+	Adobe PDF Presets…	Предварителни настройки на Adobe PDF…
+	3D…	3D…
+	Technology Previews…	Технологични прегледи…
+	Add a mask  (from the selection; ⌥ inverts)	Добавяне на маска  (от селекцията; ⌥ инвертира)
+	Add to selection  (⇧)	Добавяне към селекцията  (⇧)
+	Airbrush: keeps painting while the pointer rests.	Аерограф: продължава да рисува, докато показалецът е неподвижен.
+	Click the first point or press ↵ to close · Esc cancels	Кликнете върху първата точка или натиснете ↵ за затваряне · Esc отменя
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	Кликнете за добавяне на точка · плъзнете навън, ⌘/Ctrl-клик или Delete за премахване
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	Кликнете за прилагане, ⌥-клик за изчистване на презаписванията, двуклик за опции за стил
+	Click to zoom in  ·  ⌥-click to zoom out	Кликнете за увеличено мащабиране  ·  ⌥-клик за намалено
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	Клик: ъгъл · Плъзгане: гладко · Клик върху първата точка: затваряне · ↩ завършване · Esc отмяна
+	Commit Perspective Warp (↩)	Прилагане на перспективно изкривяване (↩)
+	Commit Puppet Warp (↩)	Прилагане на марионетно изкривяване (↩)
+	Commit any current edits (⌘↩)	Прилагане на текущите редакции (⌘↩)
+	Commit current crop operation  (↵)	Прилагане на текущото изрязване  (↵)
+	Commit transform (↩)	Прилагане на трансформацията (↩)
+	Commit warp (↩)	Прилагане на изкривяването (↩)
+	Create a new layer  (⇧⌘N)	Създаване на нов слой  (⇧⌘N)
+	Custom pattern	Персонализирана шарка
+	General Brushes	Общи четки
+	Grid  (⌘')	Мрежа  (⌘')
+	Intersect with selection  (⇧⌥)	Сечение със селекцията  (⇧⌥)
+	New document…     ⌘N	Нов документ…     ⌘N
+	Open…     ⌘O	Отваряне…     ⌘O
+	Rulers  (⌘R)	Линийки  (⌘R)
+	Search commands (⌘K)	Търсене на команди (⌘K)
+	Show Guides  (⌘;)	Показване на водачи  (⌘;)
+	Subtract from selection  (⌥)	Изваждане от селекцията  (⌥)
+	Uses the foreground and background colors.	Използва цветовете за преден план и фон.
+	↑↓ navigate   ↵ run   esc close	↑↓ навигация   ↵ изпълнение   esc затваряне
+	Adds grain to the soft edges of the brush tip.	Добавя зърнистост към меките ръбове на върха на четката.
+	Keeps the current texture when switching presets.	Запазва текущата текстура при превключване на предварителни настройки.
+	Watercolour look: lighter interior, darker rims.	Акварелен изглед: по-светъл интериор, по-тъмни ръбове.
+	Collapse group  (⌥-click: all groups)	Свиване на групата  (⌥-клик: всички групи)
+	Expand group  (⌥-click: all groups)	Разгъване на групата  (⌥-клик: всички групи)
+	Hide the layer's effects  (⌥-click: all layers)	Скриване на ефектите на слоя  (⌥-клик: всички слоеве)
+	Show the layer's effects  (⌥-click: all layers)	Показване на ефектите на слоя  (⌥-клик: всички слоеве)
+cameraRaw	Blacks	Черни
+cameraRaw	Masking	Маскиране
+cameraRaw	Luminance	Луминисценция
+cameraRaw	Color	Цвят
+cameraRaw	Vibrance	Вибранс
+cameraRaw	Color Grading	Цветно тониране
+cameraRaw	Global	Глобални
+cameraRaw	Hue	Нюанс
+cameraRaw	Luminance Detail	Детайл на луминанса
+cameraRaw	Color Detail	Цветен детайл
+cameraRaw	Roughness	Грапавост
+cameraRaw	Whites	Бели
+	Content-Aware Move Tool	Инструмент „Преместване според съдържанието“
+layerLabel	No Color	Без цвят
+	Preferences…	Предпочитания…
+	Actual Pixels	Действителни пиксели
+	Clipping Mask	Маска на изрязване
+	Tool Options	Опции на инструмента
+	Color Picker	Избор на цвят
+	Color Swatches	Цветни мостри
+	Linear Dodge	Линейно изсветляване
+	Preview Image	Преглед на изображението
+	Save As	Запазване като
+	Remove All	Премахване на всички
+	Unlock	Отключване
+	Enable	Активиране
+	Disable	Деактивиране
+	On	Вкл.
+	Clear Selection	Изчистване на селекцията
+	Invert Selection	Инвертиране на селекцията
+	Select Inverse	Инвертиране на селекцията
+	Contract	Свиване
+	Sample Size	Размер на пробата
+	Strength	Сила
+	Gamma	Гама
+	Input	Вход
+	Input Levels	Входни нива
+	Output Levels	Изходни нива
+	Layer Styles	Стилове на слоеве
+	Blending Mode	Режим на смесване
+	Fill Color	Цвят за запълване
+	Stroke Color	Цвят на контура
+	Stroke Width	Ширина на контура
+	Shadow	Сянка
+	Adjustment Layers	Коррекционни слоеве
+	Text Layer	Текстов слой
+	Documents	Документи
+	File Name	Име на файл
+	File Format	Файлов формат
+	Compression	Компресия
+	Artboards	Работни плотове
+	Snap to Grid	Прилепване към мрежата
+	Full Screen	Цял екран
+	Fullscreen	Цял екран
+	Workspaces	Работни пространства
+	Show All	Показване на всички
+	Hidden	Скрит
+	Duplicate Layer	Дублиране на слой
+	Ungroup	Разгрупиране
+	Lock Transparent Pixels	Заключване на прозрачните пиксели
+	Lock Image Pixels	Заключване на пикселите на изображението
+	Lock Position	Заключване на позицията
+	Lock All	Заключване на всичко
+	Show Rulers	Показване на линийки
+	Guide Layout…	Оформление на водачи…
+	Page Setup…	Настройка на страницата…
+	Reset Preferences	Нулиране на предпочитанията
+	Documentation	Документация
+	Check for Updates	Проверка за актуализации
+	Loading…	Зареждане…
+	Processing…	Обработка…
+	Saving…	Запазване…
+	Exporting…	Експортиране…
+	Please wait…	Моля, изчакайте…
+	No selection	Няма селекция
+	No layers	Няма слоеве
+	No recent files	Няма скорошни файлове
+	Unsupported file format	Неподдържан файлов формат
+	Failed to open file	Неуспешно отваряне на файла
+	Failed to save file	Неуспешно запазване на файла
+	Operation canceled	Операцията е отменена
+	Changes have not been saved.	Промените не са запазени.
+	Are you sure?	Сигурни ли сте?
+	Discard Changes	Отхвърляне на промените
+	Recent Files	Скорошни файлове
+	Open File	Отваряне на файл
+	Save File	Запазване на файл
+	Save Changes	Запазване на промените
+	Rendering…	Рендиране…
+	Importing…	Импортиране…
+	Ready	Готово
+	Failed	Неуспешно
+	Warning	Предупреждение
+	Information	Информация
+	Retry	Опит отново
+	Continue	Продължаване
+	Skip	Пропускане
+	Resume	Възобновяване
+	Reset All	Нулиране на всичко
+	Defaults	По подразбиране
+	Apply to All	Прилагане за всички
+	Confirm	Потвърждаване
+	Finish	Завършване
+	Back	Назад
+	Next	Напред
+	Previous	Предишен
+	More	Още
+	Less	По-малко
+	Manual	Ръчно
+	Disabled	Деактивирано
+	Locked	Заключено
+	Unlocked	Отключено
+	Delete…	Изтриване…
+	Create…	Създаване…
+	Edit…	Редактиране…
+	Change…	Промяна…
+	Transformation	Трансформация
+	Scaling	Мащабиране
+	Canvas Size	Размер на платното
+	Percentage	Процент
+	Degrees	Градуси
+	Middle	Средно
+	Diameter	Диаметър
+	Intensity	Интензивност
+	Sensitivity	Чувствителност
+	Softness	Мекота
+	Feather Radius	Радиус на перото
+	Library	Библиотека
+	Layer Properties	Свойства на слоя
+	Groups	Групи
+	Masks	Маски
+	Add Mask	Добавяне на маска
+	Delete Mask	Изтриване на маска
+	Invert Mask	Инвертиране на маска
+	Enable Mask	Активиране на маска
+	Disable Mask	Деактивиране на маска
+	Apply Mask	Прилагане на маска
+	Import Settings	Импортиране на настройки
+	Export Settings	Експортиране на настройки
+	Shortcut	Клавишна комбинация
+	Shortcuts	Клавишни комбинации
+	Keyboard	Клавиатура
+	Mouse	Мишка
+	Tablet	Таблет
+	Display	Дисплей
+	Panel	Панел
+	Hide Grid	Скриване на мрежата
+	Fit to Window	Побъркай в прозореца
+	Live Preview	Преглед на живо
+	Before	Преди
+	After	След
+	Compare	Сравняване
+	File Size	Размер на файла
+	Filename	Име на файл
+	Folder	Папка
+	Open Folder	Отваряне на папка
+	Choose Folder	Избор на папка
+	Browse	Търсене
+	Find	Намиране
+	Replace	Замяна
+	Date	Дата
+	Learn More	Научете повече
+	Report a Bug	Докладване на грешка
+	Updates	Актуализации
+	Update	Актуализиране
+	Restart Required	Изисква се рестартиране
+	Restart	Рестартиране
+	Quit	Изход
+	Quit PhotoSplice	Изход от PhotoSplice
+	Close Window	Затваряне на прозореца
+	New Window	Нов прозорец
+	Open Image	Отваряне на изображение
+	Save Image	Запазване на изображението
+	Export Image	Експортиране на изображението
+	Import Image	Импортиране на изображението
+	Export As	Експортиране като
+	Export to	Експортиране в
+	Export Options	Опции за експортиране
+	Import Options	Опции за импортиране
+	No Selection	Няма селекция
+	No Document	Няма документ
+	No Image	Няма изображение
+	No Layers	Няма слоеве
+	No Results	Няма резултати
+	No Results Found	Няма намерени резултати
+	Nothing to Undo	Няма нищо за отменяне
+	Nothing to Redo	Няма нищо за връщане
+	Changes Saved	Промените са запазени
+	Unsaved Changes	Незапазени промени
+	Save before closing?	Запазване преди затваряне?
+	Are you sure you want to quit?	Сигурни ли сте, че искате да излезете?
+	The file could not be opened.	Файлът не можа да бъде отворен.
+	The file could not be saved.	Файлът не можа да бъде запазен.
+	Unsupported format	Неподдържан формат
+	Out of memory	Недостатъчно памет
+	Permission denied	Отказан достъп
+	File not found	Файлът не е намерен
+	Operation failed	Операцията е неуспешна
+	Operation completed	Операцията е завършена
+	Operation cancelled	Операцията е отменена
+	Sharpen Amount	Сума на рязкост
+	Sharpen Radius	Радиус на рязкост
+	Sharpen Detail	Детайл на рязкост
+	Sharpen Masking	Маскиране на рязкост
+	Noise Luminance	Шум – луминанс
+	Noise Luminance Detail	Детайл на луминанс (шум)
+	Noise Color	Шум – цвят
+	Noise Color Detail	Детайл на цвят (шум)
+	Grain Amount	Сума на зърнистост
+	Grain Size	Размер на зърнистост
+	Grain Roughness	Грапавост на зърнистост
+	Vignette Roundness	Закръгленост на винетирането
+	Vignette Feather	Размазване на винетирането
+	Vignette Highlights	Светли участъци на винетирането
+	Vignette Style	Стил на винетирането
+	Planes	Слоеве
+	Plane	Слой
+	Shadow Amount	Сума на сенките
+	Shadow Tone	Тон на сенките
+	Shadow Radius	Радиус на сенките
+	Highlight Amount	Сума на светлите участъци
+	Highlight Tone	Тон на светлите участъци
+	Highlight Radius	Радиус на светлите участъци
+	Midtone	Средни тонове
+	Black Clip	Изрязване на черното
+	White Clip	Изрязване на бялото
+	Fuzziness	Неяснина
+	Source Layer	Източник слой
+	Neutralize	Неутрализиране
+	Use Selection In Source	Използване на селекция в източника
+	Use Selection In Target	Използване на селекция в целта
+	Flame Type	Тип пламък
+	Randomize Length	Случайна дължина
+	Interval	Интервал
+	Adjust Interval For Loops	Регулиране на интервала за цикли
+	Use Custom Color	Използване на персонализиран цвят
+	Flame Lines	Линии на пламъка
+	Flame Bottom Alignment	Подравняване на основата на пламъка
+	Flame Style	Стил на пламъка
+	Flame Shape	Форма на пламъка
+	Randomize Shapes	Случайни форми
+	Frame	Рамка
+	Arrangement	Подредба
+	Thickness	Дебелина
+	Vine Color	Цвят на лианата
+	Flower Color	Цвят на цветята
+	Leaf Color	Цвят на листата
+	Base Tree Type	Основен тип дърво
+	Light Direction	Посока на светлината
+	Leaves Amount	Количество листа
+	Leaves Size	Размер на листата
+	Branches Height	Височина на клоните
+	Branches Thickness	Дебелина на клоните
+	Default Leaves	Подразбиращи се листа
+	Leaves Color	Цвят на листата
+	Custom Branch Color	Персонализиран цвят на клоните
+	Branches Color	Цвят на клоните
+	Flat Shading	Плоско засенчване
+	Date and Time	Дата и час
+	Scale Units	Мащабни единици
+	Scale Factor	Мащабен коефициент
+	Area	Площ
+	Perimeter	Периметър
+	Circularity	Кръговост
+	Gray Value (Minimum)	Сива стойност (минимум)
+	Gray Value (Maximum)	Сива стойност (максимум)
+	Gray Value (Mean)	Сива стойност (средно)
+	Gray Value (Median)	Сива стойност (медиана)
+	Integrated Density	Интегрирана плътност
+	Length	Дължина
+	In Black	Входно черно
+	In White	Входно бяло
+	Out Black	Изходно черно
+	Out White	Изходно бяло
+	Tint Color	Цвят на отпускане
+	Stops	Спирки на градиента
+	Center X	Център X
+	Center Y	Център Y
+	Cell Size	Размер на клетката
+	Generators	Генератори
+	Wavelength Min	Дължина на вълната мин.
+	Wavelength Max	Дължина на вълната макс.
+	Amplitude Min	Амплитуда мин.
+	Amplitude Max	Амплитуда макс.
+	Undefined Areas	Недефинирани области
+	Preserve	Запазване
+	Max Radius	Максимален радиус
+	Depth Mode	Режим на дълбочина
+	Solid Front Faces	Плътни предни лица
+	Mask Incomplete Blocks	Маскиране на непълни блокове
+	Stylization	Стилизиране
+	Cleanliness	Чистота
+	Bristle Detail	Детайл на косъмчетата
+	Lighting	Осветление
+	Shine	Блясък
+	Max Offset	Максимално отместване
+	Map Document	Документ за карта
+	Map Path	Път на картата
+	Map Layer	Слой на картата
+	Ridges	Хребети
+	Light Type	Тип светлина
+	Light X	Светлина X
+	Light Y	Светлина Y
+	Light Z	Светлина Z
+	Target X	Цел X
+	Target Y	Цел Y
+	Hotspot	Гореща точка
+	Elevation	Височина
+	Ambient	Околна светлина
+	Warmth	Топлина
+	Gloss	Лъскавина
+	Metallic	Металик
+	Ambience	Амбиентност
+	White Is High	Бялото е високо
+	Reduce Color Noise	Намаляване на цветния шум
+	Sharpen Details	Контрастиране на детайлите
+	Remove Jpeg Artifact	Премахване на JPEG артефакти
+	Focal Distance	Фокусно разстояние
+	Focus	Фокус
+	Transition	Преход
+	Radius X	Радиус X
+	Radius Y	Радиус Y
+	Pins	Пинчета
+	Blur Angle	Ъгъл на размазване
+	Speed	Скорост
+	Taper	Заостряне
+	Start X	Начало X
+	Start Y	Начало Y
+	End X	Край X
+	End Y	Край Y
+	Kernel	Ядро
+	Input Mode	Входен режим
+	Row Order	Ред на редовете
+	Eliminate	Елиминиране
+	Create By	Създаване чрез
+	List	Списък
+	Pencil Width	Ширина на молива
+	Stroke Pressure	Натиск на щриха
+	Paper Brightness	Яркост на хартията
+	Number Of Levels	Брой нива
+	Edge Simplicity	Опростеност на ръбовете
+	Edge Fidelity	Вярност на ръбовете
+	Brush Detail	Детайл на четката
+	Highlight Area	Област на светлите участъци
+	Glow Size	Размер на сиянието
+	Glow Brightness	Яркост на сиянието
+	Brush Type	Тип четка
+	Stroke Size	Размер на щриха
+	Stroke Detail	Детайл на щриха
+	Highlight Strength	Сила на светлите участъци
+	Smoothness	Гладкост
+	Edge Thickness	Дебелина на ръбовете
+	Edge Intensity	Интензивност на ръбовете
+	Posterization	Постеризиране
+	Stroke Length	Дължина на щриха
+	Relief	Релеф
+	Definition	Дефиниция
+	Texture Coverage	Покритие на текстурата
+	Shadow Intensity	Интензивност на сенките
+	Edge Width	Ширина на ръбовете
+	Edge Brightness	Яркост на ръбовете
+	Direction Balance	Баланс на посоката
+	Black Intensity	Интензивност на черното
+	White Intensity	Интензивност на бялото
+	Dark Intensity	Интензивност на тъмното
+	Custom Pixel Aspect Ratio	Персонализирано съотношение на страните на пикселите
+	32-bit Preview Options	Опции за преглед в 32 бита
+	New Guide	Нова помощна линия
+	Join the ArtCraft Discord	Присъединете се към Discord сървъра на ArtCraft
+	Report an Issue	Докладване на проблем
+	Load Files into Stack	Зареждане на файлове в купчина
+	Statistics	Статистика
+	Duplicate Layers	Дублиране на слоеве
+	Edit Toolbar	Редактиране на лентата с инструменти
+	Import Brushes	Импортиране на четки
+	Load 3D LUT	Зареждане на 3D LUT
+	New document	Нов документ
+	Press keys	Натиснете клавиши
+	Rename Group	Преименуване на група
+	Rename Tool Preset	Преименуване на предварителната настройка на инструмента
+	Search commands, tools and panels	Търсене на команди, инструменти и панели
+	Slice Options	Опции за отрязък
+	Rename Brush	Преименуване на четката
+	Opening	Отваряне
+	Reading	Четене
+	Working	Работа
+	Accented Edges	Акцентирани ръбове
+	Angled Strokes	Ъглови щрихи
+	Anisotropic	Анизотропно
+	Around Center	Около центъра
+	Artistic	Артистично
+	Bamboo	Бамбук
+	Bas Relief	Барелеф
+	Berries	Горски плодове
+	Blast	Взрив
+	Bleach Bypass	Bleach bypass
+	Blocks	Блокове
+	Brick	Тухла
+	Brush Strokes	Мазки с четка
+	Burlap	Юта
+	Candle Light	Свещена светлина
+	Circle	Кръг
+	Clumped	Натрупани
+	Coarse Dots	Едри точки
+	Colored Pencil	Цветен молив
+	Contrasty	Контрастно
+	Cool	Хладно
+	Craquelure	Кракелюр
+	Cross	Кръст
+	Cross Process	Кръстосана обработка
+	Crosshatch	Кръстосан щрих
+	Cutout	Изрезка
+	Daisies	Маргаритки
+	Dark Rough	Тъмно грапаво
+	Dark Strokes	Тъмни щрихи
+	Darken Only	Само потъмняване
+	Day For Night	Ден за нощ
+	Deep Blue	Тъмно синьо
+	Deep Emerald	Тъмен изумруд
+	Deep Red	Тъмно червено
+	Deep Yellow	Тъмно жълто
+	Dot	Точка
+	Double Line	Двойна линия
+	Draft	Чернова
+	Dry Brush	Суха четка
+	Duplication	Дублиране
+	Edge Extension	Разширение на ръбовете
+	Edge Only	Само ръбове
+	Enlarged	Увеличено
+	Even Fields	Четни полета
+	Faded Film	Избледнял филм
+	Film Grain	Филмова зърнистост
+	Fine	Фин
+	Fine Dots	Финни точки
+	Flat	Плосък
+	Fresco	Фреска
+	From Left	Отляво
+	From Right	Отдясно
+	Frosted	Матирано
+	Generic	Общ
+	Glass	Стъкло
+	Glowing Edges	Светещи ръбове
+	Grainy Dots	Зърнести точки
+	Hearts	Сърца
+	Heptagon	Седмоъгълник
+	Hexagon	Шестоъгълник
+	Horizontal Only	Само хоризонтално
+	Infinite	Безкрайно
+	Ink Outlines	Контури с мастило
+	Ivy	Бръшлян
+	Left Diagonal	Ляв диагонал
+	Level Based	Въз основа на нива
+	Light Rough	Светло грапаво
+	Lighten Only	Само осветяване
+	Long Lines	Дълги линии
+	Long Strokes	Дълги щрихи
+	Lower	Долен
+	Medium Dots	Средни точки
+	Medium Lines	Средни линии
+	Medium Strokes	Средни щрихи
+	Mono Contrast	Монохромен контраст
+	Mosaic Tiles	Мозаечни плочки
+	Multiple Flames Along Path	Множество пламъци по пътека
+	Multiple Flames One Direction	Множество пламъци в една посока
+	Multiple Flames Path Directions	Множество пламъци по посоки на пътеката
+	Multiple Flames Various Length	Множество пламъци с различна дължина
+	Octagon	Осмоъгълник
+	Odd Fields	Нечетни полета
+	One Flame Along Path	Един пламък по пътека
+	Out From Center	От центъра навън
+	Oval	Овал
+	Overlay Edge	Припокриване на ръба
+	Palette Knife	Шпатула
+	Parallel	Успоредно
+	Patchwork	Пачворк
+	Pentagon	Петоъгълник
+	Point	Точково
+	Pointed	Заострен
+	Pond Ripples	Вълнички в езерце
+	Pyramids	Пирамиди
+	Random	Случайно
+	Right Diagonal	Десен диагонал
+	Rope	Въже
+	Roses	Рози
+	Sandstone	Пясъчник
+	Scallops	Вълнообразни дантели
+	Sepia	Сепия
+	Short Lines	Къси линии
+	Short Strokes	Къси щрихи
+	Simple	Обикновен
+	Light Intensity	Интензивност на светлината
+	Spray Radius	Радиус на пръскане
+	Stroke Direction	Посока на щриха
+	Graininess	Зърнистост
+	Glow Amount	Количество сияние
+	Clear Amount	Зона без сияние
+	Distortion	Изкривяване
+	Ripple Size	Размер на вълничките
+	Ripple Magnitude	Интензивност на вълничките
+	Charcoal Area	Зона с въглен
+	Chalk Area	Зона с кльон/крик
+	Charcoal Thickness	Дебелина на въглена
+	Light Dark Balance	Баланс светло/тъмно
+	Foreground Level	Ниво на преден план
+	Background Level	Ниво на заден план
+	Pattern Type	Тип шарка
+	Image Balance	Баланс на изображението
+	Darkness	Тъмнина
+	Fiber Length	Дължина на влакната
+	Crack Spacing	Разстояние между пукнатините
+	Crack Depth	Дълбочина на пукнатините
+	Crack Brightness	Яркост на пукнатините
+	Grain Type	Тип зърно
+	Tile Size	Размер на плочките
+	Grout Width	Ширина на фугите
+	Lighten Grout	Изсветляване на фугите
+	Square Size	Размер на квадратите
+	Border Thickness	Дебелина на границата
+	Correct Distortion	Коригиране на изкривяването
+	Correct Vignette	Коригиране на винетирането
+	Correct C A	Коригиране на хром. аберация
+	Auto Scale	Автоматично мащабиране
+	Red Cyan	Червено-цианово
+	Blue Yellow	Синьо-жълто
+	Vignette Amount	Количество винетка
+	Vignette Midpoint	Средна точка на винетката
+	Constraints	Ограничения
+	Curve Highlights	Акценти на кривата
+	Curve Lights	Светли тонове на кривата
+	Curve Darks	Тъмни тонове на кривата
+	Curve Shadows	Сенки на кривата
+	Curve Splits	Разделяния на кривата
+	Point Curve	Точкова крива
+	Point Curve Red	Точкова крива (червено)
+	Point Curve Green	Точкова крива (зелено)
+	Point Curve Blue	Точкова крива (синьо)
+	Hsl Hue	HSL нюанс
+	Hsl Sat	HSL сатурация
+	Hsl Lum	HSL луминанс
+	Grade Shadows	Градиране на сенките
+	Grade Midtones	Градиране на средните тонове
+	Grade Highlights	Градиране на акцентите
+	Grade Global	Глобално градиране
+	Grade Blending	Смесване на градирането
+	Grade Balance	Баланс на градирането
+	Sine	Синусоида
+	Sketch	Скица
+	Snowflakes	Снежинки
+	Sparkle	Искрящо
+	Spatter	Пръски
+	Speckle	Петнисто
+	Spin	Завъртане
+	Sprinkles	Поръсени гранули
+	Squareness	Квадратност
+	Stagger	Разместване
+	Stained Glass	Витраж
+	Star	Звезда
+	Stars	Звезди
+	Stippled	Пъстро
+	Stretch	Разтягане
+	Teal Orange	Синьо-зелено и оранжево
+	Tiny Lens	Малка леща
+	To Center	Към центъра
+	Unaltered	Непроменено
+	Underpainting	Основа за живопис
+	Underwater	Под вода
+	Upper	Горен
+	Vertical Only	Само вертикално
+	Vine With Flowers	Лоза с цветя
+	Vine With Leaves	Лоза с листа
+	Violent	Насилнивено
+	Warm	Топло
+	Watercolor	Акварел
+	Waves	Вълни
+	Wide Blurry	Широко разфокусирано
+	Wide Sharp	Широко остро
+	Wrap	Увиване
+	Zigzag	Зигзаг
+	Wetness	Влажност
+	AI Integrations	Интеграции с изкуствен интелект
+	Add Noise	Добавяне на шум
+	Apply Data Set	Прилагане на набор от данни
+	Apply Image	Прилагане на изображение
+	Arbitrary	Произволно
+	Artboard from Group	Артборд от група
+	Artboard from Layers	Артборд от нива
+	Artboards to Files	Артбордове във файлове
+	Artboards to PDF	Артбордове в PDF
+	Assign Profile	Задаване на профил
+	At	В
+	Auto-Align Layers	Автоматично подравняване на нивата
+	Auto-Blend Layers	Автоматично сливане на нивата
+	Batch	Пакетна обработка
+	Border	Рамка
+	Box Blur	Кутиесто разфокусиране
+	Calculations	Изчисления
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Филтър Camera Raw
+	Channel1	Канал 1
+	Channel2	Канал 2
+	Channel3	Канал 3
+	Channel4	Канал 4
+	Clone	Клониране
+	Color Decontaminate	Деконтаминиране на цвят
+	Color Halftone	Цветен ситопечат
+	Color Lookup Tables	Таблици за търсене на цвят
+	Color Settings	Цветни настройки
+	Color Table	Цветна таблица
+	Conditional Mode Change	Условна смяна на режима
+	Content-Aware Fill	Запълване спрямо съдържанието
+	Convert to Linked	Конвертиране в свързан обекти
+	Convert to Profile	Конвертиране в профил
+	Crystallize	Кристализиране
+	Data	Данни
+	Data Sets as Files	Набори от данни като файлове
+	De-Interlace	Деинтерлисиране
+	Define Brush Preset	Дефиниране на предварителна настройка за четка
+	Define Custom Shape	Дефиниране на потребителска форма
+	Define Pattern	Дефиниране на шарка
+	Defringe	Премахване на цветни ореоли
+	Diffuse	Дифузия
+	Diffuse Glow	Дифузно сияние
+	Displace	Изместване
+	Do you want to save you made to “{name}” before quitting?	Искате ли да запазите промените, направени в „{name}“, преди да излезете?
+	Dust & Scratches	Прах и драскотини
+	Export Contents	Експортиране на съдържанието
+	Export Preferences	Експортиране на предпочитанията
+	Export/Import Presets	Експортиране/Импортиране на предварителни настройки
+	Extrude	Еструдиране
+	Fibers	Влакна
+	Field Blur	Полево разфокусиране
+	File Info	Информация за файла
+	Filter Gallery	Галерия с филтри
+	Find and Replace Text	Търсене и замяна на текст
+	Fit Image	Побърно изображение
+	Flame	Пламък
+	Focus Area	Зона на фокус
+	Gaussian Blur	Гаусово разфокусиране
+	Global Light	Глобална светлина
+	Group from Layers	Група от нива
+	HDR Toning	HDR тониране
+	High Pass	Високочестотен филтър
+	Highlight	Акцент
+	Image Processor	Процесор за изображения
+	Install Plug-in	Инсталиране на приставка
+	Interpret Footage	Интерпретиране на кадри
+	Iris Blur	Радиално размазване по диафрагма
+	Jag	Назъбеност
+	Label	Етикет
+	Layer Comps to Files	Композиции на слоеве във файлове
+	Layer Content Options	Опции за съдържанието на слоя
+	Layer From Background	Слой от фона
+	Layer from Background	Слой от фона
+	Layers to Files	Слоеве във файлове
+	Legacy	Установени (Legacy)
+	Lens Blur	Обективно размазване
+	Lens Correction	Корекция на обектива
+	Lens Flare	Отблясък от обектива
+	Lighting Effects	Ефекти на осветлението
+	Liquify	Пластичност (Liquify)
+	Lock Layers	Заключване на слоеве
+	Lum	Ярк.
+	Match Color	Хармонизиране на цвят
+	Merge to HDR Pro	Обединяване в HDR Pro
+	Mezzotint	Мецотинто
+	Mosaic	Мозайка
+	Motion Blur	Размазване при движение
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	本机та плъзгане и пускане на файлове все още не се поддържа на Wayland. Използвайте „Файл › Отваряне“ или стартирайте PhotoSplice под XWayland с `WAYLAND_DISPLAY= photosplice`.
+	Neon Glow	Неоново сияние
+	New Guide Layout	Нов очертаж на водещи линии
+	New Video Layer from File	Нов видеослой от файл
+	Ocean Ripple	Океански вълнички
+	Oil Paint	Маслена живопис
+	Open As	Отваряне като
+	Package	Пакет
+	Paint Daubs	Боядисани щрихи
+	Path Blur	Размазване по пътека
+	Paths to Illustrator	Пътеки към Illustrator
+	Photomerge	Photomerge
+	Picture Frame	Рамка за снимка
+	Pinch	Свиване (Pinch)
+	Place Embedded	Вмъкване като вграден
+	Place Linked	Вмъкване като свързан
+	Place Scale Marker	Вмъкване на мащабен маркер
+	Plastic Wrap	Пластмасово фолио
+	Pointillize	Пунктиране
+	Polar Coordinates	Полярни координати
+	Polar To Rectangular	От полярни към правоъгълни
+	Poster Edges	Ръбове на плакат
+	Preset Manager	Мениджър на предварителни настройки
+	Profile	Профил
+	Radial Blur	Лъчево размазване
+	Raw Defaults	Стандартни Raw настройки
+	Rectangular To Polar	От правоъгълни към полярни
+	Reduce Noise	Намаляване на шума
+	Relink to File	Свързване наново към файл
+	Render Video	Рендиране на видео
+	Replace Color	Замяна на цвят
+	Replace Contents	Замяна на съдържанието
+	Replace Footage	Замяна на кадри
+	Resolve Missing Fonts	Разрешаване на липсващи шрифтове
+	Ripple	Вълнички
+	Rough Pastels	Груби пастели
+	Sat	Насищ.
+	Save a Copy	Запазване на копие
+	Save for Web (Legacy)	Запазване за уред (Legacy)
+	Scale Effects	Мащабиране на ефекти
+	Script Events Manager	Мениджър на събития със скриптове
+	Search menus	Търсене в менютата
+	Seed	Начална стойност (Seed)
+	Select and Mask	Избиране и маскиране
+	Set Measurement Scale	Задаване на мащаб на измерване
+	Shadows/Highlights	Сенки/Светли тонове
+	Shape Blur	Размазване по форма
+	Shear	Изкривяване (Shear)
+	Smart Blur	Интелигентно размазване
+	Smart Sharpen	Интелигентно заостряне
+	Smudge Stick	Размазваща пръчица
+	Solid Color	Плътен цвят
+	Spherize	Сферизиране
+	Spin Blur	Размазване при въртене
+	Spot	Петно
+	Sprayed Strokes	Разпръснати щрихи
+	Strokes	Щрихи
+	Sumi-e	Суми-е
+	Surface Blur	Размазване на повърхността
+	Texturizer	Текстуриране
+	Tiles	Плочки
+	Tilt-Shift	Наклон-размести (Tilt-Shift)
+	Trace Contour	Проследяване на контур
+	Trap	Уловка (Trap)
+	Tree	Дърво
+	Trim	Изрязване (Trim)
+	Turbulent	Турбулентност
+	Twirl	Усукване (Twirl)
+	Unsharp Mask	Неостра маска
+	Use File › Open to open an image.	Използвайте „Файл › Отваряне“, за да отворите изображение.
+	Vanishing Point	Точка на пресечна точка
+	Variable Data Sets	Променливи набори от данни
+	Video Frames to Layers	Видеокадри в слоеве
+	WIA Support	Поддръжка на WIA
+	Warp Text	Изкривяване на текст
+	Wind	Вятър
+	ZigZag	Зигзаг
+	Vertical Type Tool	Инструмент за вертикален текст
+	About {app}	Относно {app}
+	Hide {app}	Скриване на {app}
+	Quit {app}	Изход от {app}
+	Services	Услуги
+	Hide Others	Скриване на другите
+	Lut	LUT
+	Cooling L B B	Охлаждане (LBB)
+	Cooling80	Охлаждане 80
+	Cooling82	Охлаждане 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	Филмова оптика (Prime)
+	Prime105	Оптика 105мм
+	Prime35	Оптика 35мм
+	Rgb	RGB
+	Warming L B A	Затопляне (LBA)
+	Warming81	Затопляне 81
+	Warming85	Затопляне 85
+	Good	Добро
+	Best	Най-добро
+	Adjustment Properties	Свойства на корекцията
+	Default Foreground and Background Colors	Цветове по подразбиране за основен и фонов цвят
+	Move Layer	Преместване на слой
+	Rectangular Selection	Правоъгълна селекция
+	Reorder Layer	Пренареждане на слой
+	Select Layer	Избиране на слой
+	Set Colors	Задаване на цветове
+	Switch Foreground and Background Colors	Размяна на основен и фонов цвят
+	Target	Цел
+	Make Work Path…	Създаване на работен път…
+	Create Vector Mask	Създаване на векторна маска
+	Make Selection…	Създаване на селекция…
+	Fill Path…	Запълване на път…
+	Clipping Path…	Път за изрязване…
+	Free Transform Path	Свободно трансформиране на път
+	Unite Shapes at Overlap	Обединяване на форми при припокриване
+	Subtract Shapes at Overlap	Изваждане на форми при припокриване
+	Copy Fill	Копиране на запълване
+	Copy Complete Stroke	Копиране на цяла щрихова линия
+	Paste Fill	Поставяне на запълване
+	Paste Complete Stroke	Поставяне на цяла щрихова линия
+	Dark Gray	Тъмно сиво
+	Medium Gray	Средно сиво
+	Select Custom Color…	Избор на потребителски цвят…
+	Color Picker (Custom Canvas Color)	Избирач на цветове (потребителски цвят на платното)
+	Duplicate Channel	Дублиране на канал
+	Delete Channel	Изтриване на канал
+	Rename Channel…	Преименуване на канал…
+	Merge Spot Channel	Обединяване на спот канал
+	Convert to Alpha Channel	Конвертиране в алфа канал
+	Exit Quick Mask	Изход от бърза маска
+	New Channel…	Нов канал…
+	New Spot Channel…	Нов спот канал…
+	Split Channels	Разделяне на канали
+	Merge Channels…	Обединяване на канали…
+	Color Indicates Masked Areas	Цветът показва маскираните области
+	Color Indicates Selected Areas	Цветът показва избраните области
+	✓ Color Indicates Masked Areas	✓ Цветът показва маскираните области
+	✓ Color Indicates Selected Areas	✓ Цветът показва избраните области
+	Up	Нагоре
+	To	До
+	Shallow	Повърхностно
+	Deep	Дълбоко
+	Blend Interior Effects as Group	Смесване на вътрешните ефекти като група
+	Blend Clipped Layers as Group	Смесване на свързаните слоеве като група
+	Transparency Shapes Layer	Форми за прозрачност на слоя
+	Layer Mask Hides Effects	Маската на слоя скрива ефектите
+	Vector Mask Hides Effects	Векторната маска скрива ефектите
+	General Blending	Общо смесване
+	This Layer:	Този слой:
+	Underlying Layer:	Подлежащ слой:
+	Nothing to paste: the clipboard holds no image	Няма какво да се постави: буферът за обмен не съдържа изображение
+	Preferences saved	Предпочитанията са запазени
+	Invalid panel layout; restored the default dock	Невалидно оформление на панелите; възстановен е подразбиращият се панел
+	Preferences were reset: {error}	Предпочитанията бяха нулирани: {error}
+	Recovered {name}	Възстановено: {name}
+	Couldn't save preferences: {error}. Retrying…	Неуспешно запазване на предпочитанията: {error}. Повторен опит…
+	Autosave failed: {error}	Автоматичното запазване неуспешно: {error}
+	Exported presets to {path}	Предварителните настройки са експортирани в {path}
+	Ran script {name}	Изпълнен скрипт {name}
+	Sent to the printer ({spooler})	Изпратено към принтера ({spooler})
+	Printed to {path}	Отпечатано в {path}
+	Exported {path} ({size})	Експортирано {path} ({size})
+	Exported {path}	Експортирано {path}
+	Added swatch {name}	Добавена цветова мостра {name}
+	Step {step} ({id}) failed: {error}	Стъпка {step} ({id}) неуспешна: {error}
+	Could not rename the action: {error}	Неуспешно преименуване на действието: {error}
+	Action playback failed: {error}	Възпроизвеждането на действието е неуспешно: {error}
+	Clone source set at {x}, {y}	Източникът за клониране е зададен на {x}, {y}
+	Color management: {error}	Управление на цветовете: {error}
+	Opened {url}	Отворено {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Няма потребителска форма „{name}“: изберете такава в лентата с опции или от „Прозорец › Форми“
+	Saved a copy as {path}	Запазено като копие в {path}
+	Exported contents to {path}	Съдържанието е експортирано в {path}
+	{label} is not available: {reason}	{label} не е налично: {reason}
+	Saved {path}; image assets: {n} in {dir}	Запазено {path}; графични ресурси: {n} в {dir}
+	{message} (notes: {n}; {warning})	{message} (бележки: {n}; {warning})
+	Preferences can't be saved	Предпочитанията не могат да бъдат запазени
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice продължава да опитва; докато запазването не успее, промените в предпочитанията ще бъдат загубени при затваряне.
+	GPU retry scheduled	Насрочен е нов опит с GPU
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Запазете работата си и рестартирайте PhotoSplice, за да опитате отново ускорението с GPU. Рендирането през CPU остава активно за тази сесия.
+	GPU device was lost; using the CPU renderer.	GPU устройството беше загубено; използва се CPU рендериращата програма.
+	GPU error; using the CPU renderer.	Грешка в GPU; използва се CPU рендериращата програма.
+	Couldn't open {name}: {error}	Неуспешно отваряне на {name}: {error}
+	Toggle the Brush Settings panel	Превключване на панела с настройки на четката
+	New Brush Preset	Нова предварителна настройка на четка
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Разкачване
+	Link	Свързване
+	layer mask	слоева маска
+	vector mask	векторна маска
+	Commit transform	Прилагане на трансформацята
+	Cancel transform	Отказ на трансформацята
+	Scroll menu up	Превъртане на менюто нагоре
+	Scroll menu down	Превъртане на менюто надолу
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Този текстов слой трябва да бъде растеризиран преди продължаване. Текстът му вече няма да може да се редактира. Растеризиране на текста?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Този слой с форма трябва да бъде растеризиран преди продължаване. Той вече няма да може да се редактира като форма. Растеризиране на формата?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Този интелигентен обект трябва да бъде растеризиран преди продължаване. Съдържанието му вече няма да може да се редактира. Растеризиране на интелигентния обект?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Този слой за запълване трябва да бъде растеризиран преди продължаване. Съдържанието му за запълване вече няма да може да се редактира. Растеризиране на слоя?
+	This layer must be rasterized before proceeding.	Този слой трябва да бъде растеризиран преди продължаване.
+	Color Picker (Background Color)	Избирач на цветове (фонов цвят)
+	Color Picker (Foreground Color)	Избирач на цветове (основен цвят)
+	Adwaita (Light)	Adwaita (светла)
+	Adwaita (Dark)	Adwaita (тъмна)
+	Breeze Light	Breeze (светла)
+	Breeze Dark	Breeze (тъмна)
+	Solarized Dark	Solarized (тъмна)
+	Open Recent is unavailable on the web	„Отвори скорошни“ не е налично в уеб версията
+	Graphics adapter: {adapter}	Графичен адаптер: {adapter}
+	Backend: {backend} ({type})	Бекенд: {backend} ({type})
+	Driver: {driver}	Драйвер: {driver}
+	GPU backend preference: {backend}	Предпочитание за GPU бекенд: {backend}
+	Selected at launch: {backend}	Избрано при стартиране: {backend}
+	Image compositor: {processor}	Композитор на изображения: {processor}
+	Fallback: {reason}	Резервен вариант: {reason}
+	This session: {reason}	Тази сесия: {reason}
+	Window renderer: {renderer}	Рендерираща програма за прозорец: {renderer}
+	Software adapter	Софтуерен адаптер
+	Graphics adapter	Графичен адаптер
+	unknown	неизвестно
+	unknown type	неизвестен тип
+	auto	автоматично
+	Platform: {os} {arch}	Платформа: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	предишното четене е запазено; последното повторно четене не успя: {reason}
+	Monitor profile: {profile}	Мониторен профил: {profile}
+	Display profiles: {reason}	Профили на екрана: {reason}
+	Monitor profile in use on {display}: {profile}	Мониторен профил, използван на {display}: {profile}
+	Monitor profile in use: {profile}	Използван мониторен профил: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Платът се показва като sRGB. Изберете мониторен профил в „Редактиране › Настройки на цветовете“.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Платът на {display} се показва като sRGB. Изберете мониторен профил в „Редактиране › Настройки на цветовете“.
+	Display profile not used	Монитрният профил не се използва
+	Monitor profile on {display} (main window): {profile}	Профил на монитора на {display} (главен прозорец): {profile}
+	Monitor profile on {display}: {profile}	Профил на монитора на {display}: {profile}
+	manual	ръчно
+	fallback	резервен вариант
+	Importing {what} from {file}…	Импортиране на {what} от {file}…
+	brushes	четки
+	gradients	преливания
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Импортирана е {n} четка от {file}|Импортирани са {n} четки от {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Импортирано е {n} преливане от {file}|Импортирани са {n} преливания от {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Импортиран е {n} мотив от {file}|Импортирани са {n} мотиви от {file}
+	Data Set: {name}  ({index}/{total})	Набор от данни: {name}  ({index}/{total})
+	(none)	(няма)
+navigator	Zoom	Мащаб
+	Apply {option}: {state}	Прилагане на {option}: {state}
+	on	вкл.
+	off	изкл.
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Тази корекция ({key}) се запазва така, както е импортирана, и все още не може да се редактира.
+	Join the ArtCraft Discord ({url})	Присъединете се към Discord сървъра на ArtCraft ({url})
+	{index} of {total}	{index} от {total}
+	{shortcut} assigned.	{shortcut} е зададено.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} вече се използва от {commands} и ще бъде премахнато от него, когато щракнете върху OK.
+	Object Finder	Търсене на обекти
+	No object found there — drag a rectangle around it	Няма намерен обект — плъзнете правоъгълник около него
+	Remove after each stroke	Премахване след всеки щрих
+	Apply the removal ({key})	Прилагане на премахването ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	Щрихи за премахване: {n} (Enter прилага, Esc отменя)
+	Show home recent files	Показване на скорошните файлове в началния екран
+	Clear Brush Controls	Изчистване на управлението на четката
+	Reset All Locked Settings	Нулиране на всички заключени настройки
+	Copy Texture to Other Tools	Копиране на текстурата в други инструменти
+	Load Actions…	Зареждане на действия…
+	Save Actions…	Запазване на действия…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	Заредено е {n} действие от {file}|Заредени са {n} действия от {file}
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} стъпка все още няма еквивалент в PhotoSplice|{n} стъпки все още нямат еквивалент в PhotoSplice
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	Запазено е {n} действие в {file}|Запазени са {n} действия в {file}
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Пропусната е {n} стъпка без еквивалент в Photoshop|Пропуснати са {n} стъпки без еквивалент в Photoshop
+	File Naming	Именуване на файлове
+	Starting serial	Начален пореден номер
+	Insert Stop…	Вмъкване на пауза…
+	Save Set…	Запазване на набор…
+	Message:	Съобщение:
+	Allow Continue	Разрешаване на продължаването
+	Show dialog during playback	Показване на диалогов прозорец по време на възпроизвеждане
+	Select an action first	Първо изберете действие
+	Action playback stopped	Възпроизвеждането на действието е спряно
+	Step {step} is waiting for its dialog	Стъпка {step} очаква своя диалогов прозорец
+@plural	{n} action|{n} actions	{n} действие|{n} действия
+	Background (Default)	Фон (по подразбиране)
+	Include All Subfolders	Включване на всички подпапки
+	Auto Add/Delete	Автоматично добавяне/изтриване
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	Не отмятайте също „Огледално изображение“ в настройките за печат…: двете обръщания се неутрализират взаимно.
+	Print Settings…	Настройки за печат…
+	Remember to turn off the printer's own colour management in Print Settings…	Не забравяйте да изключите собственото управление на цветовете на принтера в настройките за печат…
+	Sent to {printer}	Изпратено до {printer}
+	set in Print Settings…	зададено в настройките за печат…
+	ICO is limited to 256 × 256 pixels	ICO е ограничен до 256 × 256 пиксела
+	Use the embedded profile ({profile})	Използване на вградения профил ({profile})
+	Convert to the working space ({profile})	Конвертиране към работното пространство ({profile})
+	Remember this choice for future images	Запомняне на този избор за бъдещи изображения
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Включете отново подканата с „Попитай при несъответствие“ в Редактиране › Цветови настройки.
+	Button Mode	Режим с бутони
+	Button Mode On	Режимът с бутони е активен
+	Darken Interface	Заъмняване на интерфейса
+	Lighten Interface	Изсветляване на интерфейса
+	Technique	Техника
+	Chisel Hard	Остро длето
+	Chisel Soft	Меко длето
+	Open color-less EXR as ACEScg	Отваряне на EXR без цвят като ACEScg
+	Adobe-rgb-compat	Adobe RGB (съвместим)
+	Arc Lower	Извиване надолу
+	Arc Upper	Извиване нагоре
+	Arrows	Стрелки
+	Ask On Mismatch	Попитай при несъответствие
+	Ask On Missing	Попитай при липса
+	Ask On Paste	Попитай при поставяне
+	Based On	Въз основа на
+	Basic Latin	Основен латински
+	Bend	Огъване
+	Blend Text Gamma	Гама на сливане на текста
+	Bloat	Издуване
+	Bpc	Компенсация на черната точка
+	Coated-cmyk	С гланцово покритие (CMYK)
+	Convert	Конвертиране
+	Currency	Валута
+	Cyrillic	Кирилица
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Плъзнете поле за изрязване · плъзнете вътре за преместване · краищата променят размера ({ratio} съотношение, {centre} център) · Space премества по време на чертане · {commit} потвърждава · Esc отменя
+	Drag: draw freehand · Release on the start point: close	Плъзгане: чертане на свободна ръка · Пускане в началната точка: затваряне
+	Forward Warp	Изкривяване напред
+	Freeze Lasso	Замразяващ ласо инструмент
+	Freeze Mask	Замразяване на маската
+	Gray-gamma-2.2	Сиво гама 2,2
+	Greek	Гръцки
+	Horizontal Distortion	Хоризонтално изкривяване
+	Intent	Цел
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Кернинг: Метрика, Оптичен или стойност в 1/1000 em (Alt+←/→ върху показалеца)
+	Latin 1	Латински 1
+	Latin Extended-A	Разширен латински A
+	Latin Extended-B	Разширен латински B
+	Linear-srgb	Линеен sRGB
+	Mask Channel	Канал на маската
+	Mask None	Без маска
+	Math Symbols	Математически символи
+	Monitor Profile	Профил на монитора
+	Numbers	Числа
+	Pick Color From Image	Избор на цвят от изображението
+	Policy Cmyk	Правило за CMYK
+	Policy Gray	Правило за сивото
+	Policy Rgb	Правило за RGB
+	Prophoto-compat	ProPhoto RGB (съвместим)
+	Pucker	Свиване
+	Push Left	Избутване наляво
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Реконструиране на всичко
+	Save Path	Запазване на пътя
+	Sgray	sGray
+	Source Channel	Източен канал
+	Source Invert	Инвертиране на източника
+	Source1 Channel	Канал на източник 1
+	Source1 Invert	Инвертиране на източник 1
+	Source2 Channel	Канал на източник 2
+	Source2 Invert	Инвертиране на източник 2
+	Temporary	Временни
+	Thaw Mask	Разразяване на маската
+	Twirl Clockwise	Въртеж по часовниковата стрелка
+	Twirl Counterclockwise	Въртеж обратно на часовниковата стрелка
+	Vertical Distortion	Вертикално изкривяване
+	Working Cmyk	Работен CMYK
+	Working Gray	Работно сиво
+	Working Rgb	Работен RGB
+	blue	син
+	gray	сив
+	green	зелен
+	none	няма
+	orange	оранжев
+	red	червен
+	violet	лилав
+	yellow	жълт
+	Export As: {name}	Експортиране като: {name}
+	Color Sampler Tool	Инструмент за проба на цвят
+	Proof Setup…	Настройка на цветната проба…
+	Toggle Layer Mask Overlay	Превключване на наслагването на маската на слоя
+	Increase Type Size	Увеличаване размера на текста
+	Decrease Type Size	Намаляване размера на текста
+	Increase Type Size by 10	Увеличаване размера на текста с 10
+	Decrease Type Size by 10	Намаляване размера на текста с 10
+	Target Composite Channel	Целеви композитен канал
+	Target Channel 3	Целеви канал 3
+	Target Channel 4	Целеви канал 4
+	Target Channel 5	Целеви канал 5
+	Target Channel 6	Целеви канал 6
+	Target Channel 7	Целеви канал 7
+	Target Channel 8	Целеви канал 8
+	Target Channel 9	Целеви канал 9
+	Fill with Foreground Color	Запълване с цвета на предния план
+	Fill with Background Color	Запълване с цвета на фона
+	Fill with Foreground Color, Preserve Transparency	Запълване с цвета на предния план, запазване на прозрачността
+	Fill with Background Color, Preserve Transparency	Запълване с цвета на фона, запазване на прозрачността
+	Decrease Brush Size	Намаляване размера на четката
+	Increase Brush Size	Увеличаване размера на четката
+	Decrease Brush Hardness	Намаляване твърдостта на четката
+	Increase Brush Hardness	Увеличаване твърдостта на четката
+	Space	Space
+	Hand Tool (hold)	Инструмент „Ръка“ (задръжте)
+	Zoom In (hold, drag to scrub)	Увеличаване (задръжте, плъзнете за мащабиране)
+	Zoom Out (hold)	Намаляване (задръжте)
+	Erase with Brush or Pencil (hold)	Изтриване с четка или молив (задръжте)
+	Author Title	Длъжност на автора
+	Copyright Url	URL адрес за авторското право
+	Title	Заглавие
+	Working-cmyk	Работен CMYK
+	Simulate Paper	Симулиране на хартия
+	Warming Filter (85)	Затоплящ филтър (85)
+	Cw	По часовниковата стрелка
+	Ccw	Обратно на часовниковата стрелка
+	Nearest	Най-близък
+	R G B	R G B
+	W:	Ш:
+	A:	А:
+	Pattern Fill…	Запълване с мотив…
+	Any	Всякакви
+	Cmyk	CMYK
+	Dont Enlarge	Без увеличаване
+	Change Find	Замяна и търсене
+	Case Sensitive	Съвпадение на малки/главни букви
+	Whole Word	Цяла дума
+	Forward	Напред
+	Checkerboard	Шахматна дъска
+	The document does not have an embedded colour profile. Working space: {working}.	Документът няма вграден цветови профил. Работно пространство: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Документът има вграден цветови профил, който не съвпада с работното пространство.\\nВграден: {embedded}\\nРаботен: {working}
+cameraRaw	Balance	Баланс
+cameraRaw	Clarity	Яснота
+cameraRaw	Color Mixer	Цветови миксер
+cameraRaw	Contrast	Контраст
+cameraRaw	Curve	Крива
+cameraRaw	Dehaze	Премахване на мъглата
+cameraRaw	Detail	Детайл
+cameraRaw	Effects	Ефекти
+cameraRaw	Exposure	Експозиция
+cameraRaw	Feather	Размазване
+cameraRaw	Highlights	Светли области
+cameraRaw	Midpoint	Средна точка
+cameraRaw	Midtones	Средни тонове
+cameraRaw	Radius	Радиус
+cameraRaw	Roundness	Закръгленост
+cameraRaw	Saturation	Наситеност
+cameraRaw	Shadows	Тъмни области
+cameraRaw	Size	Размер
+cameraRaw	Texture	Текстура
+colorRange	Invert	Инвертиране
+document	Orientation	Ориентация
+layerLabel	Magenta	Магента
+layerLabel	Red	Червено
+layers	Fill	Запълване
+layers	Fill:	Запълване:
+shape	Appearance	Външен вид
+	Edit Selected Guides	Редактиране на избраните помощни линии
+	Clear Selected Guides	Изчистване на избраните помощни линии
+	Delete this set	Изтриване на този набор
+	New Set…	Нов набор…
+	PhotoSplice Defaults	Стандартни настройки на PhotoSplice
+	Save a list of these shortcuts as a web page	Запазване на списък с тези клавишни комбинации като уеб страница
+	Save the changes to this set	Запазване на промените в този набор
+	Save these shortcuts as a .kys file	Запазване на тези клавишни комбинации като .kys файл
+	Save these shortcuts as a new set	Запазване на тези клавишни комбинации като нов набор
+	Set deleted.	Наборът е изтрит.
+	Set saved.	Наборът е запазен.
+	Set:	Набор:
+	Summarize…	Обобщаване…
+	There are too many sets: delete one first.	Има твърде много набори: първо изтрийте единия.
+	set name	име на набор
+	{set} (modified)	{set} (модифициран)
+	Accept and Go to Conflict	Приемане и преминаване към конфликта
+	Changes undone.	Промените са отменени.
+	Choose a new shortcut for this command, or leave it without one.	Изберете нова клавишна комбинация за тази команда или я оставете без такава.
+	Put this command's shortcuts back as they were	Връщане на клавишните комбинации на тази команда в предишното им състояние
+	Take the shortcut from the other command and select it	Взимане на клавишната комбинация от другата команда и избирането ѝ
+	Undo Changes	Отмяна на промените
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} е запазена от системата и не може да бъде зададена.
+	Low-Latency Drawing (vsync off, applies at next launch)	Чертане с ниска латентност (vsync изключен, прилага се при следващото стартиране)
+	Free Transform is still being applied; try again when it has finished.	Свободното трансформиране все още се прилага; опитайте отново, когато приключи.
+	The transform couldn't be applied.	Трансформацията не можа да бъде приложена.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	Нейните слоеве се нуждаят от {needed} GPU памет; бюджетът оставя за тях {budget}.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Задайте GPU паметта в Предпочитания › Производителност на колкото може да побере вашата видеокарта, най-много 3/8 от нейната памет. Автоматично следва използването на паметта, в рамките на една четвърт от паметта на този компютър и 3/8 от тази на картата, и не отчита документа срещу карта, чиято памет е известна. Състоянието в лентата показва „Пълна GPU памет“, докато те не се поберат.
+	GPU Memory Full	Пълна GPU памет
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	Слоновете се нуждаят от {needed} GPU памет и могат да задържат {budget}, така че редакциите, които прерисуват целия документ, го правят на CPU. Щракнете, за да зададете GPU памет.
+	GPU memory budget: {budget}	Бюджет за GPU памет: {budget}
+	This document's layers: {needed} of {budget} for layers	Слоевете на този документ: {needed} от {budget} за слоеве
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	Слоевете на този документ се нуждаят от {needed}, но могат да поберат {budget}: прерисуването на целия документ използва централния процесор (CPU)
+	GPU Memory (MB, 0 = Automatic)	GPU памет (MB, 0 = автоматично)
+	2-Up	Две изгледа (2-Up)
+	4-Up	Четири изгледа (4-Up)
+	Add another	Добавяне на още
+	Alt-drag a point to split it.	Alt-влачене на точка за разделянето ѝ.
+	Art Box	Област на художественото произведение (Art Box)
+	Auto Correction	Автоматична корекция
+	Auto Scale Image	Автоматично мащабиране на изображението
+	Bicubic Downsampling To	Бикубично намаляване на резолюцията до
+	Bit Depth:	Дълбочина на цвета:
+	Black Color	Черен цвят
+	Bleed Box	Област на обрязване (Bleed Box)
+	Blue Primary	Син основен цвят
+	Bounding Box	Ограничителна рамка
+	Calibration	Калибриране
+	Changes Allowed:	Разрешени промени:
+	Chromatic Aberration	Хроматична аберация
+	Click a point to delete it	Щракнете върху точка за изтриването ѝ
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Щракнете върху точка: ъглова · Плъзнете от точка: гладка · Плъзнете манипулатор: преместете го самостоятелно
+	Click a segment to add a point · Drag to move it	Щракнете върху сегмент за добавяне на точка · Плъзнете за преместването ѝ
+	Click to add a point, drag it off the graph or right-click to remove it	Щракнете за добавяне на точка, плъзнете я извън графиката или щракнете с десния бутон за премахването ѝ
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Щракване: ъглова · Плъзгане: гладка ({alt}: cusp) · Щракване върху първата точка: затваряне · {key}: завършване
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Щракване: гладка точка · {alt}-щракване: ъглова · Плъзнете точка за преместването ѝ · Щракнете върху първата точка: затваряне · {key}: завършване
+	Color Handling:	Обработка на цветовете:
+	Colors:	Цветове:
+	Compatibility:	Съвместимост:
+	Compression:	Компресия:
+	Computing…	Изчисляване…
+	Copies:	Копия:
+	Create PDF Layers from Top-Level Layers	Създаване на PDF слоеве от слоевете на най-високо ниво
+	Crop Box	Област на изрязване (Crop Box)
+	Crop To:	Изрязване до:
+	Dither:	Дитеринг:
+	Do Not Downsample	Без намаляване на резолюцията
+	Document Open Password:	Парола за отваряне на документа:
+	Downsampling:	Намаляване на резолюцията:
+	Drag in the image with the Sampling Area tool to set the area.	Плъзнете в изображението с инструмента „Област за вземане на проби“, за да зададете областта.
+	Drag to draw a path · {key} finish	Плъзнете за рисуване на контур · {key}: завършване
+	Each page opens as one pixel layer, as in Photoshop.	Всяка страница се отваря като един пикселен слой, както във Photoshop.
+	Editable Layers	Редактируеми слоеве
+	Enable copying of text, images and other content	Разрешаване на копирането на текст, изображения и друго съдържание
+	Enable plaintext metadata	Разрешаване на обикновен текстов метаданни (plaintext)
+	Enable text access of screen reader devices for the visually impaired	Разрешаване на достъп до текст за екранни четци (screen readers) за зрително затруднени
+	Enter a Document Open Password, or untick Require a password to open the document.	Въведете парола за отваряне на документа или отмаркирайте „Изискване на парола за отваряне на документа“.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Въведете парола за права или отмаркирайте „Използване на парола за ограничаване на отпечатването, редактирането и други задачи“.
+	Export As: {n} layers	Експортиране като: {n} слоя
+	Exported {n} files	Експортирани файлове: {n}
+	Fix Blue/Yellow Fringe	Коригиране на син/жълт ореол (fringing)
+	Fix Green/Magenta Fringe	Коригиране на зелен/пурпурен ореол (fringing)
+	Fix Red/Cyan Fringe	Коригиране на червен/циан ореол (fringing)
+	Geometric Distortion	Геометрично изкривяване
+	Geometry	Геометрия
+	Green Primary	Зелен основен цвят
+	H:	В:
+	Horizontal Perspective	Хоризонтална перспектива
+	Image Quality:	Качество на изображението:
+	Images	Изображения
+	Import PDF	Импортиране на PDF
+	Import Styles… (.asl)	Импортиране на стилове… (.asl)
+	Indicates	Показва
+	Lens Model	Модел на обектива
+	Lens profiles aren't available	Профилите на обектива не са налични
+	Matte:	Основа (Matte):
+	Media Box	Медийна област (Media Box)
+	Metadata:	Метаданни:
+	No lens profile selected	Няма избран профил на обектив
+	No styles (Window › Styles)	Няма стилове (Прозорец › Стилове)
+	Notices	Бележки
+	Open As:	Отваряне като:
+	Optics	Оптика
+	Output To	Изход към
+	PDF/X files can't have passwords.	PDF/X файловете не могат да имат пароли.
+	Page Options	Опции за страницата
+	Pages	Страници
+	Paper:	Хартия:
+	Password	Парола
+	Percent:	Процент:
+	Permissions Password:	Парола за права:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop и PhotoSplice отварят отново PDF файла с неговите слоеве. Други приложения показват неговата страница.
+	Position:	Позиция:
+	Preserve Photoshop Editing Capabilities	Запазване на възможностите за редактиране във Photoshop
+	Print Size:	Размер за печат:
+	Printer Profile:	Профил на принтера:
+	Printer:	Принтер:
+	Printing Allowed:	Разрешено отпечатване:
+	Quality:	Качество:
+	Red Primary	Червен основен цвят
+	Remove Distortion	Премахване на изкривяването
+	Rendering Intent:	Цел на рендиране (Rendering Intent):
+	Require a password to open the document	Изискване на парола за отваряне на документа
+	Reset all settings	Нулиране на всички настройки
+	Rust Crates	Rust компоненти (Crates)
+	Sampling Area Tool	Инструмент „Област за вземане на проби“
+	Search Criteria	Критерии за търсене
+	Security	Сигурност
+	Show Sampling Area	Показване на областта за вземане на проби
+	Standard:	Стандарт:
+	Straighten Tool	Инструмент за изравняване
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Текстът се отваря като текстови слоеве, векторната графика като слоеве с фигури, а изображенията като пикселни слоеве.
+	The Document Open Password and the Permissions Password can't be the same.	Паролата за отваряне на документа и паролата за права не могат да бъдат еднакви.
+	Third-Party Notices…	Бележки за трети страни…
+	This PDF has no images.	Този PDF файл няма изображения.
+	This PDF is password-protected. Enter its password to see its pages.	Този PDF файл е защитен с парола. Въведете неговата парола, за да видите страниците му.
+	Trim Box	Област на подрязване (Trim Box)
+	Units:	Мерни единици:
+	Use a password to restrict printing, editing and other tasks	Използване на парола за ограничаване на отпечатването, редактирането и други задачи
+	Vertical Perspective	Вертикална перспектива
+	Vignette	Винетка
+	Web Snap:	Уеб палитра (Web Snap):
+	White Color	Бял цвят
+	fits what's on the page	побира се спрямо съдържанието на страницата
+	for images above	за изображения по-горе
+	per page	на страница
+	{n} colors	цвята: {n}
+	{n} of {count} images selected	Избрани изображения: {n} от {count}
+	{n} of {count} pages selected	Избрани страници: {n} от {count}
+	{n} quality	качество: {n}
+	{n}% dither	дитеринг: {n}%
+	{palette} palette	палитра: {palette}

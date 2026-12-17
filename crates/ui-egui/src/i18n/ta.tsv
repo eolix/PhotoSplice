@@ -73,7 +73,7 @@
 	Browse…	உலாவுக…
 	Reveal in Finder	ஃபைண்டரில் வெளிப்படுத்தவும்
 	File Info…	கோப்பு தகவல்…
-	Print…	Print…
+	Print…	அச்சு…
 	Print One Copy	ஒரு நகலை அச்சிடுங்கள்
 	Exit	வெளியேறு
 	Undo	செயல்தவிர்
@@ -163,7 +163,7 @@
 	Settings…	அமைப்புகள்…
 	Mode	பயன்முறை
 	Bitmap	பிட்மேப்
-	Grayscale	Grayscale
+	Grayscale	சாம்பல் நிலை
 	Duotone	டியோடோன்
 	Indexed Color	அட்டவணைப்படுத்தப்பட்ட நிறம்
 	RGB Color	RGB நிறம்
@@ -330,10 +330,10 @@
 	Duplicate Frame	நகல் சட்டகம்
 	Frame from Layers	அடுக்குகளிலிருந்து சட்டகம்
 	Video Frames to Layers…	லேயர்களுக்கு வீடியோ பிரேம்கள்…
-	Rasterize	Rasterize
+	Rasterize	ராஸ்டரைசு
 	Rasterize Type	Rasterize வகை
 	Rasterize Type Layer	Rasterize வகை அடுக்கு
-	Rasterize Shape	Rasterize Shape
+	Rasterize Shape	வடிவத்தை ராஸ்டரைசு செய்
 	New Guide Layout…	புதிய வழிகாட்டி தளவமைப்பு…
 	New Guides From Shape	வடிவத்திலிருந்து புதிய வழிகாட்டிகள்
 	Lock Layers…	பூட்டு அடுக்குகள்…
@@ -988,7 +988,7 @@
 	Fixed Ratio	நிலைத்த விகிதம்
 	Fixed Size	நிலைத்த அளவு
 	Flip	புரட்டவும்
-	Flip X	Flip X
+	Flip X	கிடைமட்டமாகத் திருப்பு
 	Flip X Jitter	Flip X நடுக்கம்
 	Flip Y	ஃபிளிப் ஒய்
 	Flip Y Jitter	ஃபிளிப் ஒய் ஜிட்டர்
@@ -1216,7 +1216,7 @@
 	Preview	முற்காட்சி
 	Previous frame	முந்தைய சட்டகம்
 	Previous note	முந்தைய குறிப்பு
-	Print	Print
+	Print	அச்சு
 	Printer	அச்சுப்பொறி
 	Printer Manages Colors	அச்சுப்பொறி நிறங்களை நிர்வகிக்கிறது
 	Printer Setup	அச்சுப்பொறி அமைப்பு
@@ -1495,7 +1495,7 @@
 	Emboss	புடை
 	Eraser	அழிப்பான்
 	Eraser Tool	அழிப்பான் கருவி
-	ExtraBold	ExtraBold
+	ExtraBold	கூடுதல் தடிமன்
 	ExtraLight	எக்ஸ்ட்ரா லைட்
 	Eyedropper Tool	ஐட்ராப்பர் கருவி
 	Fade	மங்க செய்
@@ -1803,7 +1803,7 @@
 	Smart guide color	ஸ்மார்ட் கைடு நிறம்
 	Smart quotes	ஸ்மார்ட் மேற்கோள்கள்
 	Snap vector tools and transforms to pixel grid	திசையன் கருவிகளை ஸ்னாப் செய்து பிக்சல் கட்டமாக மாற்றுகிறது
-	Srgb	Srgb
+	Srgb	sRGB
 	Standard	தரநிலை
 	Studio	ஸ்டுடியோ
 	Studio light	ஸ்டுடியோ விளக்கு
@@ -2064,3 +2064,2335 @@
 	Faster	வேகமான
 	More Accurate	அதிகத் துல்லியமான
 	Reset	மீட்டமை
+	Channel Color	சேனல் நிறம்
+	Color Indicates:	நிறம் குறிப்பது:
+	Solidity:	திண்மை:
+	Ink Characteristics	மை பண்புகள்
+	Paper Width	காகித அகலம்
+	Paper Height	காகித உயரம்
+	Columns	நெடுவரிசைகள்
+	Rows	வரிசைகள்
+	Number	எண்
+	Margin	விளிம்பு
+	Top:	மேல்:
+	Left:	இடது:
+	Bottom:	கீழ்:
+	Right:	வலது:
+	Target:	இலக்கு:
+	Selected Artboards	தேர்ந்தெடுக்கப்பட்ட ஆர்ட்போர்டுகள்
+	Center Columns	நெடுவரிசைகளை மையப்படுத்து
+	Clear Existing Guides	ஏற்கனவே உள்ள வழிகாட்டிகளை நீக்கு
+	Invalid guide layout	செல்லுபடியாகாத வழிகாட்டி லேஅவுட்
+	Leave empty for automatic size	தானியங்கு அளவுக்கு காலியாக விடவும்
+	5 Columns, 3 Rows	5 நெடுவரிசைகள், 3 வரிசைகள்
+	8 Columns	8 நெடுவரிசைகள்
+	12 Columns	12 நெடுவரிசைகள்
+	Selected	தேர்ந்தெடுக்கப்பட்டது
+	Scope	நோக்கம்
+	Top Left	மேல் இடது
+	Top Right	மேல் வலது
+	Bottom Left	கீழ் இடது
+	Bottom Right	கீழ் வலது
+	Open EXR Parts…	EXR பகுதிகளைத் திற…
+	Add beauty precomp from the AOVs	AOVகளிலிருந்து பியூட்டி ப்ரீகாம்ப் சேர்
+	Remove from Recent	சமீபத்தியவற்றிலிருந்து அகற்று
+	Remove {name} from Recent	சமீபத்தியவற்றிலிருந்து {name} ஐ அகற்று
+	Minimize	சிறிதாக்கு
+	Maximize	பெரிதாக்கு
+	Restore	மீட்டமை
+	{name} can't keep everything in this document	{name} இந்த ஆவணத்தில் அனைத்தையும் வைத்திருக்க முடியாது
+	Choose a format that keeps it, such as Photoshop (PSD), or save a copy.	Photoshop (PSD) போன்ற அனைத்து விவரங்களையும் பாதுகாக்கும் வடிவத்தைத் தேர்ந்தெடுக்கவும் அல்லது நகலை சேமிக்கவும்.
+	Source Files	மூலக் கோப்புகள்
+	Use:	பயன்படுத்து:
+	Files	கோப்புகள்
+	Add Open Files	திறந்த கோப்புகளைச் சேர்
+	Sort By Name	பெயரின்படி வரிசைப்படுத்து
+	Attempt to Automatically Align Source Images	மூலப் படங்களை தானாக சீரமைக்க முயற்சிக்கவும்
+	Create Smart Object after Loading Layers	படங்களை ஏற்றிய பின் ஸ்மார்ட் ஆப்ஜெக்ட் உருவாக்கு
+	Show in Explorer	எக்ஸ்புளோரரில் காட்டு
+	Show in Folder	கோப்புறையில் காட்டு
+	Add to Dictionary	அகராதியில் சேர்
+	No Spelling Suggestions	எழுத்துப்பிழை பரிந்துரைகள் இல்லை
+	Delete and Fill Selection	நீக்கி தேர்வை நிரப்பு
+	Transform Again on a Copy	நகல் மீது மீண்டும் உருமாற்று
+	Set horizontal skew	கிடைமட்ட சாய்வை அமை
+	Set vertical skew	செங்குத்து சாய்வை அமை
+	Background from Layer	செயலிலிருந்து பின்னணி
+	Background From Layer	செயலிலிருந்து பின்னணி
+	Use Global Light	உலகளாவிய ஒளியைப் பயன்படுத்து
+	Choose Stack Mode:	அடுக்கு பயன்முறையைத் தேர்ந்தெடு:
+	Merge Group	குழுவை இணை
+	Select Layer Above	மேலே உள்ள அடுக்கைத் தேர்ந்தெடு
+	Select Layer Below	கீழே உள்ள அடுக்கைத் தேர்ந்தெடு
+	Select Top Layer	மேல் அடுக்கைத் தேர்ந்தெடு
+	Select Bottom Layer	கீழ் அடுக்கைத் தேர்ந்தெடு
+	Add Layer Above to Selection	மேலே உள்ள அடுக்கை தேர்வில் சேர்
+	Add Layer Below to Selection	கீழே உள்ள அடுக்கை தேர்வில் சேர்
+	Smart Radius	ஸ்மார்ட் ஆரம்
+	Shift Edge	விளிம்பை மாற்று
+	Decontaminate	தூய்மைப்படுத்து
+	Output	வெளியீடு
+	Refine Edge	விளிம்பைச் செம்மைப்படுத்து
+	No pin selected	பின் எதுவும் தேர்ந்தெடுக்கப்படவில்லை
+	Click the image to add a pin; drag a pin to move it, or its ring to change its blur. Delete removes the selected pin.	பின்னைச் சேர்க்க படத்தின் மீது சொடுக்கவும்; பின்னை நகர்த்த அதை இழுக்கவும் அல்லது அதன் மங்கலை மாற்ற வளையத்தை இழுக்கவும். நீக்கு தேர்ந்தெடுக்கப்பட்ட பின்னை நீக்கும்.
+	Drag the handles on the outline to resize and turn it, the square to round its corners, and the dots inside to set where the blur starts.	அளவை மாற்றவும் திருப்பவும் அவுட்லைனில் உள்ள கைப்பிடிகளை இழுக்கவும், மூலைகளை வட்டமிட சதுரத்தை இழுக்கவும், மங்கள் எங்கு தொடங்குகிறது என்பதை அமைக்க உள்ளே உள்ள புள்ளிகளை இழுக்கவும்.
+	Drag the pin to move the band, or its ring to change its blur. Drag the solid lines to widen the sharp band, the dashed lines to set the transition, and the dots to turn it.	பேண்டை நகர்த்த பின்னை இழுக்கவும் அல்லது அதன் மங்கலை மாற்ற அதன் வளையத்தை இழுக்கவும். கூர்மையான பேண்டை அகலப்படுத்த திடக் கோடுகளையும், மாற்றத்தை அமைக்க புள்ளிக் கோடுகளையும், அதைத் திருப்ப புள்ளிகளையும் இழுக்கவும்.
+	Drag the handles on the outline to resize and turn it; the ring sets the blur angle.	அளவை மாற்றவும் திருப்பவும் அவுட்லைனில் உள்ள கைப்பிடிகளை இழுக்கவும்; வளையம் மங்கல் கோணத்தை அமைக்கிறது.
+	80%	80%
+	85%	85%
+	90%	90%
+	95%	95%
+	Reset Tool	கருவியை மீட்டமை
+	Reset All Tools	அனைத்து கருவிகளையும் மீட்டமை
+	Reset all tools to their default settings?	அனைத்து கருவிகளையும் இயல்புநிலை அமைப்புகளுக்கு மீட்டமைக்கவா?
+	Pro Light Gray Theme	ப்ரோ வெளிச்ச சாம்பல் நிற தீம்
+	Pro Light Theme	ப்ரோ வெளிச்ச தீம்
+	Adwaita Light Theme	அட்வைடா வெளிச்ச தீம்
+	Adwaita Dark Theme	அட்வைடா இருண்ட தீம்
+	Solarized dark	சோலரைஸ்டு இருண்ட
+	Solarized Dark Theme	சோலரைஸ்டு இருண்ட தீம்
+	Breeze dark	பிரீஸ் இருண்ட
+	Breeze Dark Theme	பிரீஸ் இருண்ட தீம்
+	Breeze light	பிரீஸ் வெளிச்ச
+	Breeze Light Theme	பிரீஸ் வெளிச்ச தீம்
+	Soft dark	மென்மையான இருண்ட
+	Soft light	மென்மையான வெளிச்ச
+	Soft Dark Theme	மென்மையான இருண்ட தீம்
+	Soft Light Theme	மென்மையான வெளிச்ச தீம்
+	PhotoSplice Website	PhotoSplice வலைத்தளம்
+	PhotoSplice on GitHub	GitHub-ல் PhotoSplice
+	ArtCraft Website	ArtCraft வலைத்தளம்
+	Join the ArtCraft Discord…	ArtCraft டிஸ்கார்டில் இணையுங்கள்…
+	Refine Strokes	தூரிகை அடர்த்தியைச் செம்மைப்படுத்து
+	All shortcuts reset to PhotoSplice defaults.	அனைத்து குறுக்குவழிகளும் PhotoSplice இயல்புநிலைகளுக்கு மீட்டமைக்கப்பட்டன.
+	Add Mask to Selection	தேர்வில் முகமூடியைச் சேர்
+	Subtract Mask from Selection	தேர்விலிருந்து முகமூடியைக் கழி
+	Intersect Mask with Selection	தேர்வுடன் முகமூடியைக் குறுக்குவெட்டு
+	Custom background color	தனிப்பயன் பின்னணி நிறம்
+	Save Settings…	அமைப்புகளைச் சேமி…
+	Load Settings…	அமைப்புகளை ஏற்று…
+	Save these settings as a Camera Raw .xmp file	இந்த அமைப்புகளை Camera Raw .xmp கோப்பாக சேமிக்கவும்
+	Load settings from a Camera Raw .xmp file	Camera Raw .xmp கோப்பிலிருந்து அமைப்புகளை ஏற்று
+	Loaded Camera Raw settings from {file}	{file} கோப்பிலிருந்து Camera Raw அமைப்புகள் ஏற்றப்பட்டன
+	Loaded Camera Raw settings from {file} ({n} not supported)	{file} கோப்பிலிருந்து Camera Raw அமைப்புகள் ஏற்றப்பட்டன ({n} ஆதரிக்கப்படவில்லை)
+	Automatic	தானியங்கு
+	Bicubic Smoother (enlargement)	பிகியூபிக் ஸ்மூத்தர் (பெரிதாக்கல்)
+	Bicubic Sharper (reduction)	பிகியூபிக் ஷார்ப்பர் (சுருக்குதல்)
+	Manage submitted jobs in the system print queue	கணினி அச்சு வரிசையில் சமர்ப்பிக்கப்பட்ட பணிகளை நிர்வகி
+	Click: corner · Drag: smooth · {alt}-drag: break handle · Click or drag first point: close · {key} finish · Esc cancel	சொடுக்கு: மூலை · இழு: மென்மையானது · {alt}-இழு: கைப்பிடியைப் பிரி · முதல் புள்ளியை சொடுக்கு அல்லது இழு: மூடு · {key} முடி · Esc ரத்துசெய்
+	Add Shortcut	குறுக்குவழியைச் சேர்
+	Delete layer ‘{name}’?	‘{name}’ அடுக்கை நீக்கவா?
+	Delete {count} layers? {names}	{count} அடுக்குகளை நீக்கவா? {names}
+	Delete layer?	அடுக்கை நீக்கவா?
+	The document is closed	ஆவணம் மூடப்பட்டது
+	The document or selected layers changed. Please request deletion again.	ஆவணம் அல்லது தேர்ந்தெடுக்கப்பட்ட அடுக்குகள் மாறின. நீக்கலை மீண்டும் கோரவும்.
+	Missing delete command	நீக்கு கட்டளை விடுபட்டுள்ளது
+	Invalid delete command	செல்லுபடியாகாத நீக்கு கட்டளை
+	Layer deleted, but confirmation preference could not be saved: {error}	அடுக்கு நீக்கப்பட்டது, ஆனால் உறுதிப்படுத்தல் முன்னுரிமையை சேமிக்க முடியவில்லை: {error}
+	Discord	Discord
+	Native file drag-and-drop is unavailable	சொந்த கோப்பு இழுத்துவிடுதல் கிடைக்கவில்லை
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or copy the image in your file manager and paste it with {paste}.	Wayland-ல் சொந்த கோப்பு இழுத்துவிடுதல் இன்னும் ஆதரிக்கப்படவில்லை. File › Open பயன்படுத்தவும், அல்லது கோப்பு மேலாளரில் படத்தை நகலெடுத்து {paste} மூலம் ஒட்டவும்.
+	To drop files, start PhotoSplice under XWayland: `{command}`	கோப்புகளை விட, XWayland கீழ் PhotoSplice ஐத் தொடங்கவும்: `{command}`
+	Or set Preferences › Performance › Linux display server to X11: PhotoSplice then always starts under XWayland.	அல்லது Preferences › Performance › Linux display server ஐ X11 ஆக அமைக்கவும்: அதன் பிறகு PhotoSplice எப்போதும் XWayland கீழ் தொடங்கும்.
+	Edit › Paste	Edit › Paste
+	Use File › Open, or paste a copied image with {paste}.	File › Open பயன்படுத்தவும் அல்லது நகலெடுத்த படத்தை {paste} கொண்டு ஒட்டவும்.
+	Fill Screen	திரையை நிரப்பு
+	Gradient Preset Options	கிரேடியன்ட் முன்னமைவு விருப்பங்கள்
+	Import .GRD	இறக்குமதி செய் .GRD
+	Choose a gradient file (.grd).	கிரேடியன்ட் கோப்பை (.grd) தேர்ந்தெடுக்கவும்.
+	Import brushes (.abr)	தூரிகைகளை இறக்குமதி செய் (.abr)
+	Join us on Discord	எங்கள் டிஸ்கார்டில் இணையுங்கள்
+	Refine	செம்மைப்படுத்து
+	Remove Tool	அகற்றுதல் கருவி
+	Import Shortcuts…	குறுக்குவழிகளை இறக்குமதி செய்…
+	Load a keyboard shortcut set saved as .kys	.kys ஆக சேமிக்கப்பட்ட விசைப்பலகை குறுக்குவழி தொகுப்பை ஏற்று
+	Imported {n} shortcuts from {file}. Click OK to keep them.	{file} இலிருந்து {n} குறுக்குவழிகள் இறக்குமதி செய்யப்பட்டன. அவற்றை வைத்திருக்க OK ஐ சொடுக்கவும்.
+	{n} commands are not in PhotoSplice.	PhotoSplice-ல் {n} கட்டளைகள் இல்லை.
+	Keyboard shortcuts imported	விசைப்பலகை குறுக்குவழிகள் இறக்குமதி செய்யப்பட்டன
+	Your keyboard shortcut set {set} is in use here: {n} shortcuts differ from the defaults. Edit › Keyboard Shortcuts shows them; Reset All to Defaults undoes this.	உங்கள் விசைப்பலகை குறுக்குவழி தொகுப்பு {set} இங்கே பயன்பாட்டில் உள்ளது: {n} குறுக்குவழிகள் இயல்புநிலைகளிலிருந்து வேறுபடுகின்றன. Edit › Keyboard Shortcuts அவற்றைக் காட்டுகிறது; Reset All to Defaults இதை மாற்றியமைக்கும்.
+	Import keyboard shortcuts?	விசைப்பலகை குறுக்குவழிகளை இறக்குமதி செய்யவா?
+	PhotoSplice found your keyboard shortcut set {set} from another image editor on this computer: {n} of its shortcuts differ from PhotoSplice's. Import it?	இந்த கணினியில் உள்ள மற்றொரு பட எடிட்டரிலிருந்து உங்கள் விசைப்பலகை குறுக்குவழி தொகுப்பு {set} ஐ PhotoSplice கண்டறிந்துள்ளது: அதன் {n} குறுக்குவழிகள் PhotoSplice-இடமிருந்து வேறுபடுகின்றன. இறக்குமதி செய்யவா?
+	Edit › Keyboard Shortcuts › Reset All to Defaults undoes an import.	Edit › Keyboard Shortcuts › Reset All to Defaults இறக்குமதியை மாற்றியமைக்கும்.
+	Don't Import	இறக்குமதி செய்ய வேண்டாம்
+	The keyboard shortcut set was not imported: {error}	விசைப்பலகை குறுக்குவழி தொகுப்பு இறக்குமதி செய்யப்படவில்லை: {error}
+	Symmetry Off	சமச்சீர் அணைப்பு
+	Location	இருப்பிடம்
+	Location:	இருப்பிடம்:
+	Slant	சாய்வு
+	New Document With Mask	முகமூதியுடன் புதிய ஆவணம்
+	New Layer With Mask	முகமூதியுடன் புதிய அடுக்கு
+	New Layer	புதிய அடுக்கு
+	Save Preset…	முன்னமைவைச் சேமி…
+	Preset Name	முன்னமைவு பெயர்
+	No saved presets yet.	இன்னும் சேமிக்கப்பட்ட முன்னமைவுகள் இல்லை.
+	ArtCraft	ArtCraft
+	Block	தொகுதி
+	Default PhotoSplice Size	இயல்புநிலை PhotoSplice அளவு
+	Single Row Marquee Tool	ஒற்றை வரிசை மார்க்கி கருவி
+	Single Column Marquee Tool	ஒற்றை நெடுவரிசை மார்க்கி கருவி
+	Horizontal Type Mask Tool	கிடைமட்ட தட்டச்சு முகமூடி கருவி
+	Vertical Type Mask Tool	செங்குத்து தட்டச்சு முகமூடி கருவி
+	Could not use the move tool because the layer is locked.	அடுக்கு பூட்டப்பட்டுள்ளதால் நகரும் கருவியைப் பயன்படுத்த முடியவில்லை.
+	Could not complete the Free Transform command because the layer is locked.	அடுக்கு பூட்டப்பட்டுள்ளதால் இலவச உருமாற்றக் கட்டளையை முடிக்க முடியவில்லை.
+	Direct Selection Tool	நேரடித் தேர்வு கருவி
+	Add Anchor Point Tool	நங்கூரப் புள்ளி சேர்ப்பு கருவி
+	Delete Anchor Point Tool	நங்கூரப் புள்ளி நீக்கு கருவி
+	Click a segment to add an anchor point · {alt}-click an anchor to delete it	நங்கூரப் புள்ளியைச் சேர்க்க ஒரு பிரிவைச் சொடுக்குங்கள் · நங்கூரத்தை நீக்க {alt}-சொடுக்குங்கள்
+	Click an anchor point to delete it · {alt}-click a segment to add one	நங்கூரப் புள்ளியை நீக்க அதைச் சொடுக்குங்கள் · ஒரு பிரிவைச் சேர்க்க {alt}-சொடுக்குங்கள்
+	Convert Point Tool	புள்ளி மாற்று கருவி
+	Pro (Light)	ப்ரோ (வெளிச்சம்)
+	Pro (Light Gray)	ப்ரோ (வெளிர் சாம்பல்)
+	Rasterize Layers	அடுக்குகளை ராஸ்டரைசு செய்
+	{w} {unit} x {h} {unit} ({ppi} ppi)	{w} {unit} × {h} {unit} ({ppi} ppi)
+@plural	{n} layer|{n} layers	{n} அடுக்கு|{n} அடுக்குகள்
+	Show canvas dots	கேன்வாஸ் புள்ளிகளைக் காட்டு
+	Clip thumbnails to layer bounds	சிறுபடங்களை அடுக்கு எல்லைகளுக்கு கிளிப் செய்
+	Lossless	இழப்பற்ற
+	Low resolution previews	குறைந்த தீர்மானம் கொண்ட முன்னோட்டங்கள்
+	Open in camera raw	கேமரா ரா-வில் திற
+	Pro light	ப்ரோ வெளிச்சம்
+	Pro light gray	ப்ரோ வெளிச்ச சாம்பல்
+	Enable animations	அனிமேஷன்களை இயக்கு
+	Show highlight on rollover	ரோல்ஓவரில் ஹைலைட்டைக் காட்டு
+	System title bar	கணினி தலைப்புப் பட்டை
+	Adwaita	அட்வைடா
+	Adwaita dark	அட்வைடா இருண்டது
+	Update the current brush with these settings	இந்த அமைப்புகளுடன் தற்போதைய தூரிகையைப் புதுப்பிக்கவும்
+	Import Brushes… (.abr or image)	தூரிகைகளை இறக்குமதி செய்… (.abr அல்லது படம்)
+	Import Brush from Image…	படத்திலிருந்து தூரிகையை இறக்குமதி செய்…
+	More documents	கூடுதல் ஆவணங்கள்
+	Rasterize Layer Style	அடுக்கு பாணியை ராஸ்டரைசு செய்
+	New Brush Preset…	புதிய தூரிகை முன்னமைவு…
+	Capture Brush Size in Preset	முன்னமைவில் தூரிகை அளவைப் படம்பிடி
+	Include Tool Settings	கருவி அமைப்புகளைச் சேர்
+	Include Color	நிறத்தைச் சேர்
+	Enter a name for the brush preset	தூரிகை முன்னமைவிற்கு ஒரு பெயரை உள்ளிடவும்
+	A brush preset with this name already exists	இந்த பெயரில் தூரிகை முன்னமைவு ஏற்கனவே உள்ளது
+	Brush Preset Options	தூரிகை முன்னமைவு விருப்பங்கள்
+	Brush Name	தூரிகை பெயர்
+	Brush Stroke	தூரிகை பாய்ச்சல்
+	Brush Tip	தூரிகை முனை
+	Mixer Brush Tool	கலவை தூரிகை கருவி
+	Color Replacement Tool	நிற மாற்று கருவி
+	Gradient Editor	கிரேடியன்ட் எடிட்டர்
+	Gradient picker	கிரேடியன்ட் எடுப்பான்
+	Gradient stops	கிரேடியன்ட் நிறுத்தங்கள்
+	Save As Preset	முன்னமைவாக சேமி
+	The gradient the Gradient tool paints with	கிரேடியன்ட் கருவி வரையும் கிரேடியன்ட்
+	Adds the current gradient to the Gradients panel	தற்போதைய கிரேடியன்ட்டை கிரேடியன்ட்ஸ் பலகத்தில் சேர்க்கிறது
+	Linux display server	லினக்ஸ் காட்சி சேவையகம்
+	X11	X11
+	The document “{name}” does not have an embedded {mode} profile.	“{name}” ஆவணத்தில் பொதிந்த {mode} சுயவிவரம் இல்லை.
+	The document “{name}” has an embedded color profile that does not match the current {mode} working space.	“{name}” ஆவணத்தில் தற்போதைய {mode} பணிவெளியுடன் பொருந்தாத பொதிந்த வண்ண சுயவிவரம் உள்ளது.
+	Working: {working}	பணிபுரிகிறது: {working}
+	Developing {name}	{name} மேம்படுத்தப்படுகிறது
+	Opened {name}	திறக்கப்பட்டது: {name}
+	Saved {name}	சேமிக்கப்பட்டது: {name}
+	Saving {name}	சேமிக்கப்படுகிறது: {name}
+	Saving {percent}	சேமிக்கப்படுகிறது: {percent}
+	A save to {name} is still running; try again when it finishes	{name}-க்கு சேமிப்பது இன்னும் இயங்குகிறது; அது முடிந்ததும் மீண்டும் முயற்சிக்கவும்
+	{label} is writing the file and can no longer be cancelled	{label} கோப்பை எழுதுகிறது, இனி ரத்துசெய்ய முடியாது
+	Color Range	வண்ண வரம்பு
+	Adaptive Wide Angle	தகவமைப்பு அகலக் கோணம்
+	Chalk & Charcoal	சாக்பீஸ் மற்றும் சார்க்கோல்
+	Charcoal	சார்க்கோல்
+	Chrome	குரோம்
+	Conté Crayon	கான்டே கிரேயான்
+	Graphic Pen	 வரைகலை எழுதுகோல்
+	Halftone Pattern	 அரைப்புள்ளி முறைமை
+	Note Paper	 குறிப்புத் தாள்
+	Photocopy	 நகலெடுப்பு கருவி
+	Plaster	 பூச்சுச் சாந்து
+	Reticulation	 வலைப் பின்னல்
+	Stamp	 முத்திரை
+	Torn Edges	 கிழிந்த விளிம்புகள்
+	Water Paper	 நீர் தாள்
+	Pencil	 பென்சில்
+	Clone Stamp	 குளோன் முத்திரை
+	Dodge	 வெளிச்சம் கூட்டு
+	Burn	 கருமையாக்கு
+	Quick Selection	 விரைவுத் தெரிவு
+	History Brush	 வரலாற்று தூரிகை
+	Color Replacement	 வண்ண மாற்றுதல்
+	New Group	 புதிய குழு
+	Layer Comp	 அடுக்கு அமைப்பு
+	Alpha	 ஆல்பா
+	Make	 தயாரிப்பாளர்
+	Model	 மாதிரி
+	F	 F
+	Artist	 கலைஞர்
+	Spot Color	 தனித்த நிறம்
+	Roman	 நேர்எழுத்து
+	Bold Italic	 தடித்த சாய்வெழுத்து
+	Justification	 நியாயப்படுத்துதல்
+	Symbols	 சின்னங்கள்
+	Punctuation	 நிறுத்தற்குறிகள்
+	Make Work Path	 பணிப் பாதையை உருவாக்கு
+	Make Selection	 தெரிவை உருவாக்கு
+	Fill Path	 பாதையை நிரப்பு
+	Stroke Path	 பாதையை வரைக
+	Delete Path	 பாதையை நீக்கு
+	W	 W
+	H	 H
+	Ruler	 அளவுகோல்
+	New Layer Comp	 புதிய அடுக்கு அமைப்பு
+	Duplicate Layer Comp	 அடுக்கு அமைப்பின் நகலை உருவாக்கு
+	Rename Layer Comp	 அடுக்கு அமைப்பின் பெயரை மாற்று
+	Apply Layer Comp	 அடுக்கு அமைப்பைப் பயன்படுத்து
+	Update Layer Comp	 அடுக்கு அமைப்பைப் புதுப்பி
+	Method	 முறைமை
+	Author	 ஆசிரியர்
+	Software	 மென்பொருள்
+	Pencil Tool	 பென்சில் கருவி
+	Pixel	 பிக்சல்
+	Adjustment	 சரிசெய்தல்
+	Drag (lasso) or click points (polygonal) · {add} add · {sub} subtract	 (lasso) அல்லது புள்ளிகளைக் கிளிக் செய்யவும் (polygonal) · {add} சேர் · {sub} கழக்கு
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · arrows nudge · X swaps orientation · {commit} commits · Esc cancels	 பயிர் பெட்டியை இழுக்கவும் · நகர்த்த உள்ளே இழுக்கவும் · விளிம்புகள் அளவினை மாற்றும் ({ratio} விகிதம், {centre} மையம்) · வரையும்போது ஸ்பேஸ் நகர்த்தும் · அம்புக்குறிகள் நகர்த்தும் · X திசையை மாற்றும் · {commit} உறுதி செய்யும் · Esc ரத்து செய்யும்
+	{mode} Color · {bits} bit	 {mode} நிறம் · {bits} பிட்
+	Scrubby Zoom	 ஸ்க்ரப்பி ஜூம்
+	Auto Erase	 தானியங்கு அழிப்பான்
+	Color Adaptation	 வண்ணப் பொருத்தம்
+	Preserve Transparency	 ஒளிபுகும் தன்மையைப் பாதுகா
+	New Style…	 புதிய பாணி…
+	shortcut	 குறுக்குவழி
+	Saved	 சேமிக்கப்பட்டது
+	Arc	 வில்
+	Arch	 வளைவு
+	Bulge	 புடைப்பு
+	Shell Lower	 கீழ் சங்கு
+	Shell Upper	 மேல் சங்கு
+	Flag	 கொடி
+	Fish	 மீன்
+	Wave	 அலை
+	Rise	 உயர்வு
+	Inflate	 வீங்கு
+	Twist	 திருகு
+	Squeeze	ருக்கு
+	Mask	 முகமூடி
+	Channel	 கால்வாய்
+	Rectangle	 செவ்வகம்
+	New Channel	 புதிய கால்வாய்
+	Save Selection	 தெரிவைச் சேமி
+	Load Selection	 தெரிவை ஏற்று
+	Shadow Clipping Warning (U)	 நிழல் கட்-ஆஃப் எச்சரிக்கை (U)
+	Highlight Clipping Warning (O)	 ஹைலைட் கட்-ஆஃப் எச்சரிக்கை (O)
+	Show Lab Color Readouts	 Lab வண்ண வாசிப்புகளைக் காட்டு
+	Show Vectorscope	 வெக்டோர்ஸ்கோப்பைக் காட்டு
+	Show Red at 3 o'clock	 3 மணியளவில் சிவப்பைக் காட்டு
+	Show Skin Tone Indicator	 தோல் நிறக் குறியீட்டைக் காட்டு
+	Tone Histogram	 டோன் ஹிஸ்டோகிராம்
+	Show Selected Region	 தேர்ந்தெடுக்கப்பட்ட பகுதியைக் காட்டு
+cameraRaw	Light	 வெளிச்சம்
+	Camera Raw Filter ({layer})	 கேமரா ரா வடிகட்டி ({layer})
+	Camera Raw ({name})	 கேமரா ரா ({name})
+cameraRaw	Lights	 வெளிச்சங்கள்
+cameraRaw	Darks	 இருட்டுகள்
+cameraRaw	Red	 சிவப்பு
+cameraRaw	Orange	 ஆரஞ்சு
+cameraRaw	Yellow	 மஞ்சள்
+cameraRaw	Green	 பச்சை
+cameraRaw	Aqua	 அக்வா
+cameraRaw	Blue	 நீலம்
+cameraRaw	Purple	 ஊதா
+cameraRaw	Magenta	 மெஜந்தா
+cameraRaw	Blending	 கலவை
+cameraRaw	Tint	 சாயம்
+cameraRaw	Temperature	 வெப்பநிலை
+cameraRaw	Amount	 அளவு
+	Patch Tool	 பேட்ச் கருவி
+	Transform On Drop	 டிராப்பில் மாற்று
+	Scale or rotate the moved area, then press {key}	 நகர்த்தப்பட்ட பகுதியை அளவிடவும் அல்லது சுழற்றவும், பின்னர் {key} ஐ அழுத்தவும்
+	Now drag the selection onto another area	 இப்போது தேர்வை மற்றொரு பகுதிக்கு இழுக்கவும்
+	No patterns	 வடிவங்கள் இல்லை
+	Enable {name}	 {name} ஐ இயக்கு
+	Hold Alt while drawing for straight segments	 நேர் பிரிவுகளுக்கு வரையும்போது Alt ஐப் பிடிக்கவும்
+	Drag or click polygon points · hold Alt during lasso for straight segments · {add} add · {sub} before drawing subtracts	 பலகோண புள்ளிகளை இழுக்கவும் அல்லது சொடுக்கவும் · நேர் பிரிவுகளுக்கு லாசோவின் போது Alt ஐப் பிடிக்கவும் · {add} சேர் · {sub} வரைவதற்கு முன் கழக்குகிறது
+	Targa Options	 டார்கா விருப்பத்தேர்வுகள்
+	24 bits/pixel	 24 பிட்கள்/பிக்சல்
+	32 bits/pixel	 32 பிட்கள்/பிக்சல்
+	Style {name} saved	 {name} பாணி சேமிக்கப்பட்டது
+	Make Default	 இயல்புநிலையாக அமை
+	Reset to Default	 இயல்புநிலைக்கு மீட்டமை
+	Full-resolution preview unavailable	 முழு தெளிவுத்திறன் முன்னோட்டம் கிடைக்கவில்லை
+	Magnetic Lasso Tool	 காந்த லாசோ கருவி
+	Frequency	 அதிர்வெண்
+	Use tablet pressure to change pen width	 பேனா அகலத்தை மாற்ற டேப்லெட் அழுத்தத்தைப் பயன்படுத்தவும்
+	About	 பற்றி
+	Contributors	 பங்களிப்பாளர்கள்
+	Models	 மாதிரிகள்
+	Sort	 வரிசைப்படுத்து
+	Username	 பயனர் பெயர்
+	Display name	 காட்சிப் பெயர்
+	Real name	 உண்மையான பெயர்
+	Reverse the order	 வரிசையை மாற்று
+	Grab bag	 கலப்புப் பை
+	Table	 அட்டவணை
+	Name (A–Z)	 பெயர் (A–Z)
+	Merged PRs	 இணைக்கப்பட்ட PRகள்
+	Commits	 கமிட்டுகள்
+	Lines added	 சேர்க்கப்பட்ட வரிகள்
+	Lines deleted	 நீக்கப்பட்ட வரிகள்
+	Line delta	 வரி டெல்டா
+	Binary assets added	 சேர்க்கப்பட்ட பைனரி சொத்துக்கள்
+	Binary assets removed	 அகற்றப்பட்ட பைனரி சொத்துக்கள்
+	First commit	 முதல் கமிட்
+	First	 முதல்
+	Last commit	 கடைசி கமிட்
+	Last	 கடைசி
+	Contributors: {contributors} · Commits: {commits}	 பங்களிப்பாளர்கள்: {contributors} · கமிட்டுகள்: {commits}
+	No contributor data was built into this copy.	 இந்தப் பிரதியில் பங்களிப்பாளர் தரவு உருவாக்கப்படவில்லை.
+	No model credits were built into this copy.	 இந்தப் பிரதியில் மாதிரி வரவுகள் உருவாக்கப்படவில்லை.
+	Company	 நிறுவனம்
+	Version	 பதிப்பு
+	% of all commits	 அனைத்து கமிட்டுகளில் %
+	Lines +/−	 வரிகள் +/−
+	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{binAdded} / −{binDeleted} binary assets, {first} – {last}	 @{login}: {prs} PRகள், {commits} கமிட்டுகள், +{added} / −{deleted} வரிகள் (Δ {delta}), +{binAdded} / −{binDeleted} பைனரி சொத்துக்கள், {first} – {last}
+	Blend If:	 கலவை நிபந்தனை:
+	Channels:	 கால்வாய்கள்:
+	Knockout	 நாக் அவுட்
+	Create new swatch	 புதிய மாதிரி வண்ணத்தை உருவாக்கு
+	New Swatch…	 புதிய மாதிரி வண்ணம்…
+	New Swatch Group…	 புதிய மாதிரி வண்ணக் குழு…
+	Import Swatches…	 மாதிரி வண்ணங்களை இறக்குமதி செய்…
+	Replace Swatches…	 மாதிரி வண்ணங்களை மாற்று…
+	Export Swatches…	 மாதிரி வண்ணங்களை ஏற்றுமதி செய்…
+	Export Swatches for Exchange…	 பரிமாற்றத்திற்கான மாதிரி வண்ணங்களை ஏற்றுமதி செய்…
+	Reset Swatches	 மாதிரி வண்ணங்களை மீட்டமை
+	Add to Swatches	 மாதிரி வண்ணங்களில் சேர்
+	Apply At Canvas Bounds	 கேன்வாஸ் எல்லைகளில் பயன்படுத்து
+	Color Picker (Text Color)	 வண்ணத் தேர்வி (உரை நிறம்)
+	Color Picker ({name})	 வண்ணத் தேர்வி ({name})
+	Color Picker (Fill Color)	 வண்ணத் தேர்வி (நிரப்பு நிறம்)
+	Fill color	 நிரப்பு நிறம்
+	Color Picker (Stroke Color)	 வண்ணத் தேர்வி (ஸ்ட்ரோக் நிறம்)
+	Stroke color	 ஸ்ட்ரோக் நிறம்
+	Pick screen color	 திரை நிறத்தைத் தேர்ந்தெடு
+	Sample a pixel anywhere on the screen	 திரையில் எங்கு வேண்டுமானாலும் ஒரு பிக்சைலைத் தேர்ந்தெடுக்கவும்
+	Click to pick · Esc to cancel	 தேர்ந்தெடுக்க சொடுக்கவும் · ரத்து செய்ய Esc ஐ அழுத்தவும்
+	Pick a screen pixel or press Esc to cancel	 திரை பிக்சைலைத் தேர்ந்தெடுக்கவும் அல்லது ரத்து செய்ய Esc ஐ அழுத்தவும்
+	Scroll to zoom	 பெரிதாக்க உருட்டவும்
+	Drag to pan · Scroll to zoom · Double-click to fit	 நகர்த்த இழுக்கவும் · பெரிதாக்க உருட்டவும் · பொருத்த இருமுறை சொடுக்கவும்
+	Show/Hide All Panels	 அனைத்து பலகைகளையும் காட்டு/மறை
+	Show/Hide Panels	 பலகைகளைக் காட்டு/மறை
+	Could not open	 திறக்க முடியவில்லை
+	{path}: the path is not valid Unicode; rename the file and open it again.	 {path}: பாதை சரியான யூனிகோட் அல்ல; கோப்பின் பெயரை மாற்றி மீண்டும் திறக்கவும்.
+	Contents:	 உள்ளடக்கம்:
+	Custom Pattern:	 தனிப்பயன் முறைமை:
+	Foreground Color	 முன்ground நிறம்
+	Color…	 நிறம்…
+	50% Gray	 50% சாம்பல்
+	{size} (was {old})	 {size} (முன்பு {old})
+	Cone	 கூம்பு
+	Cone (Inverted)	 கூம்பு (தலைகீழானது)
+	Domed	 குவிமாடம்
+	Domed (Inverted)	 குவிமாடம் (தலைகீழானது)
+	Diagonal (Descending)	 மூலைவிட்ட (கீிறிறங்கு)
+	Contour Editor	 வடிவமைப்பு எடிட்டர்
+	Anti-aliased	 ஆன்டி-அலியாஸ்டு
+	Corner	 மூலை
+	Gloss Contour	 பளபளப்பு வடிவம்
+	Contour	 வடிவம்
+	Cone - Inverted	 கூம்பு - தலைகீழ்
+	Cove - Deep	 வளைகுடா - ஆழமான
+	Cove - Shallow	 வளைகுடா - ஆழமற்ற
+	Half Round	 அரை வட்டம்
+	Ring	 மோதிரம்
+	Ring - Double	 மோதிரம் - இரட்டை
+	Rolling Slope - Descending	 உருளும் சாய்வு - இறங்குமுகமாக
+	Rounded Steps	 வட்டமான படிகள்
+	Sawtooth 1	 ரம்பப் பற்கள் 1
+	Red Eye Tool	 சிவப்பு கண் கருவி
+	Red Eye	 சிவப்பு கண்
+	Pupil Size	 விழித்திரை அளவு
+	Darken Amount	 கருமையாக்க அளவு
+	Click a red pupil to neutralize it	 அதை நடுநிலையாக்க சிவப்பு விழித்திரையைக் கிளிக் செய்யவும்
+	open source	 திறந்த மூல
+	…and {n} more	 …மற்றும் {n} மேலும்
+	Eyedroppers:	 கண் சொட்டுகள்:
+	Set Black Point	 கருப்பு புள்ளியை அமை
+	Set Neutral Gray Point	 நடுநிலை சாம்பல் புள்ளியை அமை
+	Set White Point	 வெள்ளை புள்ளியை அமை
+	Unavailable in this color mode	 இந்த வண்ண முறையில் கிடைக்கவில்லை
+	Selection Preview:	 தெரிவு முன்னோட்டம்:
+	Black Matte	 கருப்பு மேட்
+	White Matte	 வெள்ளை மேட்
+	Seafoam	 கடல்நுரை
+	Indigo	 இண்டிகோ
+	Fuchsia	 ஃபூசியா
+	Violet	 வயலட்
+	Large document: redrawing on the CPU	 பெரிய ஆவணம்: CPU இல் மீண்டும் வரைகிறது
+	Redrawing	 மீண்டும் வரைதல்
+	This redraw took {seconds} s on the CPU.	 இந்த மீண்டும் வரைதல் CPU இல் {seconds} வினாடிகள் எடுத்தது.
+	Edits that change the whole document, such as a layer's blend mode, opacity or visibility, redraw all of it.	 அடுக்கின் கலவை முறை, ஒளிபுகாநிலை அல்லது தெரிவுநிலை போன்ற முழு ஆவணத்தையும் மாற்றும் மாற்றங்கள், அனைத்தையும் மீண்டும் வரைகின்றன.
+	The GPU compositor wasn't used: {reason}	 GPU கம்போசிட்டர் பயன்படுத்தப்படவில்லை: {reason}
+fontWeight	Thin	 மெல்லிய
+fontWeight	ExtraLight	 மிக மெல்லிய
+fontWeight	Light	 லேசான
+fontWeight	Regular	 வழக்கமான
+fontWeight	Medium	 நடுத்தர
+fontWeight	SemiBold	 அரைத் தடித்த
+fontWeight	Bold	 தடித்த
+fontWeight	ExtraBold	 கூடுதல் தடித்த
+fontWeight	Black	 கருப்பு
+fontWeight	Italic	 சாய்வு
+	Pattern Stamp Tool	 முறைமை முத்திரை கருவி
+	Pattern Stamp	 முறைமை முத்திரை
+	Impressionist	 இம்ப்ரெஷனிஸ்ட்
+	Rotate View	 பார்வையைச் சுழற்று
+	Rotate View Tool	 பார்வை சுழற்று கருவி
+	Reset View	 பார்வையை மீட்டமை
+	Drag around the centre to rotate the view  ·  Shift constrains to 15°	 பார்வையைச் சுழற்ற மையத்தைச் சுற்றி இழுக்கவும் · Shift 15° ஆகக் கட்டுப்படுத்துகிறது
+	Dual Axis	 இரட்டை அச்சு
+	Diagonal	 மூலைவிட்ட
+	Transform Symmetry	 சமச்சீரை மாற்று
+	Point Sample	 புள்ளி மாதிரி
+	3 by 3 Average	 3 இன் 3 சராசரி
+	5 by 5 Average	5 x 5 சராசரி
+	11 by 11 Average	11 x 11 சராசரி
+	31 by 31 Average	31 x 31 சராசரி
+	51 by 51 Average	51 x 51 சராசரி
+	101 by 101 Average	101 x 101 சராசரி
+	Sample Size:	மாதிரி அளவு:
+	All Layers No Adjustments	அனைத்து அடுக்குகளும் (சரிசெய்தல்கள் இன்றி)
+	Current & Below No Adjustments	நடப்பு & கீழே உள்ளவை (சரிசெய்தல்கள் இன்றி)
+	Show Sampling Ring	மாதிரி வளையத்தைக் காட்டு
+	Out of gamut for printing: click for the nearest printable colour	அச்சுப் பொறி வரம்பிற்கு வெளியே: மிக அருகிலுள்ள அச்சுப் பொறி வண்ணத்திற்கு சொடுக்கு செய்யவும்
+	Not a web colour: click for the nearest web colour	வலை வண்ணம் அல்ல: மிக அருகிலுள்ள வலை வண்ணத்திற்கு சொடுக்கு செய்யவும்
+	Color to Alpha…	வண்ணத்திலிருந்து ஆல்ஃபா…
+	Transparency Threshold	ஒளிபுகாமைப் படேகம்
+	Opacity Threshold	ஒளிபுகாமைப் படேகம்
+	PhotoSplice — Screen Color Picker	PhotoSplice — திரை வண்ணத் தேர்ந்தெடுப்பி
+	Rasterize svg groups deeper than	இதனைவிட ஆழமான svg குழுக்களை ராஸ்டர் செய்
+	0 turns this threshold off; SVG groups nested deeper than 100 levels are always rasterized.	0 இந்த வரம்பை அணைக்கிறது; 100 நிலைகளுக்கு மேல் கூடு கட்டப்பட்ட SVG குழுக்கள் எப்போதும் ராஸ்டர் செய்யப்படுகின்றன.
+	Rule of Thirds	மூன்றில் விதி
+	Triangle	முக்கோணம்
+	Golden Ratio	தங்க விகிதம்
+	Golden Spiral	தங்க சுருள்
+	Auto Show Overlay	தானியங்கு மேலடுக்கைக் காட்டு
+	Always Show Overlay	எப்போதும் மேலடுக்கைக் காட்டு
+	Never Show Overlay	ஒருபோதும் மேலடுக்கைக் காட்டாதே
+	Cycle Overlay	சுழற்சி மேலடுக்கு
+	Cycle Orientation	சுழற்சி திசையமைப்பு
+	Set the overlay options for the Crop tool	செதுக்கு கருவிக்கான மேலடுக்கு விருப்பங்களை அமைக்கவும்
+	Alt-click went to the desktop, which moves windows with Alt-drag. Set its window-move key to Super, or latch Alt in Window › Modifier Keys.	Alt-சொடுக்கு டெஸ்க்டாப்பிற்குச் சென்றது, இது Alt-இழுத்தல் மூலம் சாளரங்களை நகர்த்துகிறது. சாளரத்தை நகர்த்தும் விசையை Super என அமைக்கவும், அல்லது சாளரம் › மாற்றி விசைகள் என்பதில் Alt-ஐப் பூட்டவும்.
+	Color Picker (Layer Style Color)	வண்ணத் தேர்ந்தெடுப்பி (அடுக்கு பாணி வண்ணம்)
+	Auto Hide Notifications	அறிவிப்புகளைத் தானாக மறை
+	Notification Duration (seconds)	அறிவிப்பு காலம் (நொடிகள்)
+	Bundle Arrow-Key Nudges	அம்பு-விசை தள்ளல்களைக் தொகுக்கவும்
+	Nudge Bundle Pause (ms)	தள்ளல் தொகுப்பு இடைநிறுத்தம் (ms)
+	Appearance Mode	தோற்றப் பயன்முறை
+	Dark Theme	இருண்ட தீம்
+	Light Theme	வெளிர் தீம்
+	Pro Medium	ப்ரோ மீடியம்
+	Studio Light	ஸ்டுடியோ வெளிச்சம்
+	Next Appearance Mode	அடுத்த தோற்றப் பயன்முறை
+	Sync with system	கட்டமைப்புடன் ஒத்திசை
+	Active	செயலில் உள்ள
+	Color Picker (Solid Color)	வண்ணத் தேர்ந்தெடுப்பி (திட வண்ணம்)
+	Straighten the image by drawing a line on it	படத்தில் ஒரு கோட்டை வரைவதன் மூலம் அதைச் செப்பனிடுங்கள்
+	Set additional Crop options	கூடுதல் செதுக்கு விருப்பங்களை அமைக்கவும்
+	Show Cropped Area	செதுக்கப்பட்ட பகுதியைக் காட்டு
+	Enable Crop Shield	செதுக்கு கவசத்தை இயக்கு
+	Match Canvas	கேன்வாஸைப் பொருத்து
+	Auto Adjust Opacity	ஒளிபுகாமையைத் தானாகச் சரிசெய்
+	Crop Shield color	செதுக்கு கவச வண்ணம்
+	Color Picker (Crop Shield Color)	வண்ணத் தேர்ந்தெடுப்பி (செதுக்கு கவச வண்ணம்)
+	From Center	மையத்திலிருந்து
+	Link radii	ஆரங்களை இணை
+	Star Ratio:	நட்சத்திர விகிதம்:
+	Create Rectangle	செவ்வகம் உருவாக்கு
+	Create Ellipse	நீள்வட்டம் உருவாக்கு
+	Create Triangle	முக்கோணம் உருவாக்கு
+	Create Polygon	பல்கோணம் உருவாக்கு
+	Pressure curve	அழுத்த வளைகோடு
+	Click to add a point, right-click to remove	புள்ளியைச் சேர்க்க இடது சொடுக்கு, அகற்ற வலது சொடுக்கு
+	Some brush presets could not be loaded	சில தூரிகை முற்படுப்புகளை ஏற்ற முடியவில்லை
+	Retry saving presets	முற்படுப்புகளைச் சேமிப்பதை மீண்டும் முயற்சிக்கவும்
+	Brush preset changes are not saved: {error}	தூரிகை முற்படுப்பு மாற்றங்கள் சேமிக்கப்படவில்லை: {error}
+	Keep this tab open to retain your brushes.	உங்கள் தூரிகைகளைத் தக்கவைக்க இந்தத் தாவலைத் திறந்திருக்கவும்.
+	Browser storage is unavailable; brushes are session-only. Keep this tab open to retain them.	உலாவி சேமிப்பி கிடைக்கவில்லை; தூரிகைகள் அமர்வு சார்ந்தவை மட்டுமே. அவற்றை வைத்திருக்க இந்தத் தாவலைத் திறந்திருக்கவும்.
+	Saving brush presets… Keep this tab open until saving finishes.	தூரிகை முற்படுப்புகள் சேமிக்கப்படுகின்றன… சேமிப்பு முடியும் வரை இந்தத் தாவலைத் திறந்திருக்கவும்.
+	Reflect	பிரதிபலி
+	Glow	ஒளிர்கை
+	Negation	மறுப்பு
+	XOR	XOR
+	Color Burn (Paint.NET)	வண்ண எரிப்பு (Paint.NET)
+	Color Dodge (Paint.NET)	வண்ண டார்ஜ் (Paint.NET)
+	Stroke Options	கோட்டுக்கான விருப்பங்கள்
+	Solid	திடமான
+	Dashed	கோடிட்ட
+	Dotted	புள்ளியிடப்பட்ட
+	Alignment	வரிசைப்படுத்தல்
+	Caps	முனைகள்
+	Butt / Flat	மட்டமான / தட்டையான
+	Corners	மூலைகள்
+	Miter	மிட்டர்
+	Round	வட்டமான
+	Bevel	சாய்வு
+	Miter limit	மிட்டர் வரம்பு
+	Dashed line	கோடிட்ட கோடு
+	Dash	கோடு
+	Gap	இடைவெளி
+	Dash / gap lengths × stroke width	கோடு / இடைவெளி நீளங்கள் × கோட்டின் அகலம்
+	Add pair	சோடியைச் சேர்
+	Remove pair	சோடியை நீக்கு
+	Dash offset	கோட்டு விலகல்
+	Open paths use centered strokes	திறந்த பாதைகள் மையப்படுத்தப்பட்ட கோடுகளைப் பயன்படுத்துகின்றன
+	Use finite lengths and a positive pattern total	வரையறுக்கப்பட்ட நீளங்கள் மற்றும் நேர்மறையான மாதிரி கூடுதலைப் பயன்படுத்தவும்
+	No subject found — try Object Selection or the Lasso	பொருள் எதுவும் கிடைக்கவில்லை — பொருள் தேர்வு அல்லது லாசோவை முயற்சிக்கவும்
+	Quick Selection found nothing there	விரைவுத் தேர்வு அங்கு எதுவும் கண்டுபிடிக்கவில்லை
+	Object Selection found nothing there — try a tighter rectangle	பொருள் தேர்வு அங்கு எதுவும் கண்டுபிடிக்கவில்லை — சிறிய செவ்வகத்தை முயற்சிக்கவும்
+	No subject found — try a rectangle around the object	பொருள் எதுவும் கிடைக்கவில்லை — பொருளைச் சுற்றி ஒரு செவ்வகத்தை முயற்சிக்கவும்
+	Click the first point or press {key} to close · {del} removes a point · Esc cancels	மூட முதல் புள்ளியில் சொடுக்கு செய்யவும் அல்லது {key} ஐ அழுத்தவும் · {del} ஒரு புள்ளியை நீக்குகிறது · Esc ரத்து செய்கிறது
+	Click, then move along an edge · click to fasten a point · {alt}-click for a straight segment · double-click to close	சொடுக்கு செய்து, ஒரு விளிம்பில் நகர்த்தவும் · புள்ளியை நிலைநிறுத்த சொடுக்கு செய்யவும் · நேர் கோட்டிற்கு {alt}-சொடுக்கு · மூட இரட்டைச் சொடுக்கு
+	Follows only edges this close to the pointer ([ and ] change it)	சுட்டிக்கு இந்த அருகில் உள்ள விளிம்புகளை மட்டுமே பின்தொடர்கிறது ([ மற்றும் ] இதை மாற்றும்)
+	Higher values follow only edges that contrast sharply with their surroundings	அதிக மதிப்புகள் சுற்றியுள்ளவற்றுடன் முரணான மாறுபாடு கொண்ட விளிம்புகளை மட்டுமே பின்தொடர்கின்றன
+	How often fastening points are placed by themselves	நிலைநிறுத்தும் புள்ளிகள் தாமாகவே எவ்வளவு அடிக்கடி வைக்கப்படுகின்றன
+	Appearance Settings…	தோற்ற அமைப்புகள்…
+	Add to favorites	விருப்பமானவற்றில் சேர்
+	Remove from favorites	விருப்பமானவற்றிலிருந்து நீக்கு
+	Camera Data	கேமரா தரவு
+cameraData	Make	தயாரிப்பாளர்
+cameraData	Model	மாதிரி
+cameraData	Date Taken	எடுக்கப்பட்ட தேதி
+cameraData	Exposure	வெளிப்பாட்டுக் காலம்
+cameraData	F-Stop	F-ஸ்டாப்
+cameraData	ISO Speed	ISO வேகம்
+cameraData	Focal Length	குவிய நீளம்
+cameraData	Focal Length (35 mm)	குவிய நீளம் (35 மிமீ)
+cameraData	Lens	லென்ஸ்
+	Activate Panel	பலகையை இயக்கு
+	Change Panel Group	பலகைக் குழுவை மாற்று
+	Change Panel Layout	பலகை வடிவமைப்பை மாற்று
+	Close Panel	பலகையை மூடு
+	Dock Panel	பலகையைப் பொருத்து
+	Float Panel	மிதக்கும் பலகை
+	Move Panel	பலகையை நகர்த்து
+	Group with	இதனுடன் குழுவாக்கு
+	Panel menu	பலகை மெனு
+	Resize panel window	பலகை சாளரத்தை அளவை மாற்று
+	Resize panels	பலகைகளின் அளவை மாற்று
+	Use Classic Mode	கிளாசிக் பயன்முறையைப் பயன்படுத்து
+	Auto Center Preview	முன்னோட்டத்தைத் தானாக மையப்படுத்து
+	Next Document	அடுத்த ஆவணம்
+	Previous Document	முந்தைய ஆவணம்
+	W x H x Resolution	அ x உ x தீர்மானம்
+	Front Image	முன்பக்கப் படம்
+	Frame Tool	சட்டக் கருவி
+	Create a new rectangular frame	புதிய செவ்வகச் சட்டத்தை உருவாக்கு
+	Create a new elliptical frame	புதிய நீள்வட்டச் சட்டத்தை உருவாக்கு
+	Include in playback	மறுஒலிப்பதிவில் சேர்ப்பி
+	Perspective Crop Tool	கோணச் செதுக்கு கருவி
+	Show Grid	கட்டத்தைக் காட்டு
+	Drag a box or click four corners · drag the corners onto the edges of a skewed shape · {commit} commits · Esc cancels	பெட்டியினை இழுக்கவும் அல்லது நான்கு மூலைகளில் சொடுக்கு செய்யவும் · மூலைகளைச் சாய்ந்த வடிவத்தின் விளிம்புகளில் இழுக்கவும் · {commit} உறுதிப்படுத்துகிறது · Esc ரத்து செய்கிறது
+	Artboard Tool	கலைப்பலகைக் கருவி
+	Make Portrait	செங்குத்தாக மாற்று
+	Make Landscape	கிடைமட்டமாக மாற்று
+	Add New Artboard	புதிய கலைப்பலகையைச் சேர்
+	Freeform Pen Tool	சுதந்திர வடிவப் பேனா கருவி
+	Curvature Pen Tool	வளைவுப் பேனா கருவி
+	Curve Fit:	வளைவுப் பொருத்தம்:
+	Drag: draw freehand · {alt}-click: straight segment · Release on the start point: close	இழு: கைகளால் வரைதல் · {alt}-சொடுக்கு: நேர் கோடு · தொடக்கப் புள்ளியில் விடு: மூடு
+	Click: smooth point · Double-click: corner · Drag a point: move · Click first point: close · {key} finish	சொடுக்கு: மெதுவான புள்ளி · இரட்டைச் சொடுக்கு: மூலை · புள்ளியை இழு: நகர்த்து · முதல் புள்ளியில் சொடுக்கு: மூடு · {key} முடி
+	New Crop Preset…	புதிய செதுக்கு முற்படுப்பு…
+	Delete Crop Preset…	செதுக்கு முற்படுப்பை நீக்கு…
+	Select the crop presets to delete:	நீக்க வேண்டிய செதுக்கு முற்படுப்புகளைத் தேர்ந்தெடுக்கவும்:
+	Select the crop presets to delete	நீக்க வேண்டிய செதுக்கு முற்படுப்புகளைத் தேர்ந்தெடுக்கவும்
+	Enter a name for the crop preset	செதுக்கு முற்படுப்பிற்கான பெயரை உள்ளிடவும்
+	There is no crop size or ratio to save	சேமிக்க செதுக்கு அளவு அல்லது விகிதம் எதுவும் இல்லை
+	Scale:	அளவு:
+	Snap to Origin	மூலத்திற்கு ஒட்டு
+	Search settings…	அமைப்புகளைத் தேடு…
+	No matching settings	பொருத்தமான அமைப்புகள் இல்லை
+	Loading fonts…	எழுத்துருக்கள் ஏற்றப்படுகின்றன…
+	Response curve	பதிலளிப்பு வளைகோடு
+	Tool	கருவி
+	Simulate Pressure	அழுத்தத்தைப் போலச் செய்
+	Stroke Path…	கோட்டுப் பாதை…
+	Background Eraser	பின்னணி அழிப்பான்
+	Healing Brush	சரிசெய்தல் தூரிகை
+	Spot Healing Brush	புள்ளி சரிசெய்தல் தூரிகை
+	Smudge	அலங்கோலமாக்கு
+	Sponge	கடற்பாசி
+	Amount:	தொகை:
+	Protect:	பாதுகா:
+	Protect skin tones	தோல் நிறங்களைப் பாதுகா
+	Edit points to modify the curve	வளைகோட்டை மாற்ற புள்ளிகளைத் திருத்து
+	Draw to modify the curve	வளைகோட்டை மாற்ற வரையவும்
+curves	Smooth	மென்மையான
+	Smooth the curve values	வளைகோட்டு மதிப்புகளை மெமைப்படுத்து
+	Drag to draw the curve · {key}-click draws a straight line	வளைவை வரைய இழுக்கவும் · {key}-சொடுக்கு நேர் கோட்டை வரைகிறது
+	Edit Plane	தளத்தைத் திருத்து
+	Create Plane	தளம் உருவாக்கு
+	Grid Size:	கட்ட அளவு:
+	Vanishing Point: click four corners to create a plane	மறைதல் புள்ளி: தளத்தை உருவாக்க நான்கு மூலைகளில் சொடுக்கு செய்யவும்
+	Vanishing Point is not active	மறைதல் புள்ளி செயலில் இல்லை
+	Apply Vanishing Point ({key})	மறைதல் புள்ளியைப் பயன்படுத்து ({key})
+	Fix the red plane first: its corners must form a convex quad	முதலில் சிவப்பு தளத்தைச் சரிசெய்யவும்: அதன் மூலைகள் குவிந்த நாற்கரத்தை உருவாக்க வேண்டும்
+	Onion Skin	வெங்காயத் தோல்
+	Marching Ants	நடக்கும் எறும்புகள்
+	On Black	கருப்பில்
+	On White	வெள்ளையில்
+	On Layers	அடுக்குகளில்
+	Show Edge	விளிம்பைக் காட்டு
+	Show Original	அசல் அதைக் காட்டு
+	F cycles the views; hold X to see the image	F காட்சிகளை மாற்றுகிறது; படத்தைக் காண X ஐப் பிடித்துக் கொள்ளவும்
+	Refine Edge Brush (R)	விளிம்பைத் திருத்து தூரிகை (R)
+	Expand Detection Area	கண்டறிதல் பகுதியை விரிவாக்கு
+	Restore Original Edge	அசல் விளிம்பை மீட்டமை
+	Paint over hair or fur on the image; Alt paints the other mode	படத்தில் முடி அல்லது உரோமம் மீது வர்ணம் பூசுக; Alt மற்ற பயன்முறையில் பூசுகிறது
+	Clear Brush Strokes	தூரிகைத் தடங்களை அழி
+	Show rulers	அளவுகோல்களைக் காட்டு
+	Presentation	சமர்ப்பணம்
+	Click to place · Alt-click or drag off-canvas to remove	வைக்க சொடுக்கு செய்யவும் · அகற்ற கேன்வாஸுக்கு வெளியே Alt-சொடுக்கு அல்லது இழுக்கவும்
+	No document open	ஆவணம் எதுவும் திறக்கப்படவில்லை
+	{n} of {max} sample points	{max} மாதிரி புள்ளிகளில் {n}
+	Emulsion Down	குழம்பம் கீழே
+	Functions	செயல்பாடுகள்
+	Print Resolution:	அச்சுப் பொறி தீர்மானம்:
+	Use Previous Layer to Create Clipping Mask	வெட்டு முகமூதியை உருவாக்க முந்தைய அடுப்பைப் பயன்படுத்து
+	Fill with {mode}-neutral color (white)	{mode}-நடுநிலை வண்ணத்துடன் நிரப்பு (வெள்ளை)
+	Fill with {mode}-neutral color (black)	{mode}-நடுநிலை வண்ணத்துடன் நிரப்பு (கருப்பு)
+	Fill with {mode}-neutral color (50% gray)	{mode}-நடுநிலை வண்ணத்துடன் நிரப்பு (50% சாம்பல்)
+	(No neutral color exists for {mode} mode.)	({mode} பயன்முறைக்கு நடுநிலை வண்ணம் எதுவும் இல்லை.)
+	Apply mask to layer before removing?	அகற்றுவதற்கு முன் முகமூதியை அடுக்குடன் பயன்படுத்தவா?
+	The layer or its mask changed. Drag the mask onto the Trash again.	அடுக்கு அல்லது அதன் முகமூதி மாறிவிட்டது. முகமூதியை மீண்டும் குப்பைத் தொட்டியில் இழுக்கவும்.
+	Delete the vector mask?	திசையன் முகமூதியை நீக்கவா?
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	{file}-க்கு {n} மாதிரி ஏற்றுமதி செய்யப்பட்டது|{file}-க்கு {n} மாதிரிகள் ஏற்றுமதி செய்யப்பட்டன
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	{group}-லிருந்து {n} தூரிகை இறக்குமதி செய்யப்பட்டது|{group}-லிருந்து {n} தூரிகைகள் இறக்குமதி செய்யப்பட்டன
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	{file}-லிருந்து {n} மாதிரி இறக்குமதி செய்யப்பட்டது|{file}-லிருந்து {n} மாதிரிகள் இறக்குமதி செய்யப்பட்டன
+@plural	Played {n} step|Played {n} steps	{n} படி இயக்கியது|{n} படிகள் இயக்கின
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	வட்டில் மாற்றப்பட்ட {n} இணைக்கப்பட்ட ஸ்மார்ட் பொருள் புதுப்பிக்கப்பட்டது|வட்டில் மாற்றப்பட்ட {n} இணைக்கப்பட்ட ஸ்மார்ட் பொருட்கள் புதுப்பிக்கப்பட்டன
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	வலைக்காக சேமிக்கப்பட்டது: {n} கோப்பு|வலைக்காக சேமிக்கப்பட்டது: {n} கோப்புகள்
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	இந்த அமைப்பு மூலம் பதிவுசெய்யப்பட்ட {n} அடுக்கு நீக்கப்பட்டது. அமைப்பைப் புதுப்பிக்கவும் அல்லது எச்சரிக்கையை அழிக்கவும்.|இந்த அமைப்பு மூலம் பதிவுசெய்யப்பட்ட {n} அடுக்குகள் நீக்கப்பட்டன. அமைப்பைப் புதுப்பிக்கவும் அல்லது எச்சரிக்கையை அழிக்கவும்.
+@plural	{n} plane|{n} planes	{n} தளம்|{n} தளங்கள்
+@plural	{n} preset|{n} presets	{n} முற்படுப்பு|{n} முற்படுப்புகள்
+@plural	{n} sample point removed|{n} sample points removed	{n} மாதிரி புள்ளி அகற்றப்பட்டது|{n} மாதிரி புள்ளிகள் அகற்றப்பட்டன
+@plural	{n} slice|{n} slices	{n} துண்டு|{n} துண்டுகள்
+@plural	{n} step|{n} steps	{n} படி|{n} படிகள்
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} கூடுதல் தூரிகை முற்படுப்பு எச்சரிக்கை)|{warning} (+{n} கூடுதல் தூரிகை முற்படுப்பு எச்சரிக்கைகள்)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} ({n} எச்சரிக்கையுடன்)|{what} ({n} எச்சரிக்கைகளுடன்)
+	Light Blue	வெளிர் நீலம்
+	Light Red	வெளிர் சிவப்பு
+	Medium Blue	நடுத்தர நீலம்
+	Light Gray	வெளிர் சாம்பல்
+	No	இல்லை
+	Yes	ஆம்
+	Delete Smart Filters	ஸ்மார்ட் வடிப்பான்களை நீக்கு
+	Enable Smart Filters	ஸ்மார்ட் வடிப்பான்களை இயக்கு
+	New Layer…	புதிய அடுக்கு…
+	Delete Layer…	அடுக்கு நீக்கு…
+	Select Similar Colors	ஒத்த வண்ணங்களைத் தேர்ந்தெடு
+	New Selection	புதிய தேர்வு
+	Canvas rotation	கேன்வாஸ் சுழற்சி
+	Extensions	நீட்சிகள்
+	Libraries	நூலகங்கள்
+	3D	3D
+	Toolbars	கருவிப்பட்டைகள்
+	Wand	துண்டுக்கோல்
+	Healing	சரிசெய்தல்
+	Pen	பேனா
+	Hand	கை
+	Sampler	மாதிரி எடுப்பி
+	Note tool	குறிப்பு கருவி
+	Magnetic Lasso	காந்த லாசோ
+	Art History Brush	கலை வரலாற்றுத் தூரிகை
+	Spot Healing	புள்ளி திருத்தம்
+	Perspective Crop	பார்வைக் கத்தரிப்பு
+	Dodge/Burn	டோஜ்/பேர்ன்
+	Dynamics	இயக்கவியல்
+	Tilt	சாய்வு
+	Defaults restored.	இயல்புநிலைகள் மீட்டமைக்கப்பட்டன.
+	Stop	நிறுத்து
+	Create new set	புதிய தொகுப்பை உருவாக்கு
+	Technology Previews	தொழில்நுட்ப முன்னோட்டங்கள்
+	Create new layer	புதிய அடுக்கை உருவாக்கு
+	Group · {n} layer	குழு · {n} அடுக்கு
+	General Blend	பொதுக் கலவை
+	Advanced Blending	மேம்பட்ட கலவை
+	RGB	RGB
+	Spot Channel	ஸ்பாட் சேனல்
+	Working Gray Plate	செயல் சாம்பல் தகடு
+	HSL/Grayscale	HSL/சாம்பல் நிலை
+	Tone Curve	தொனி வளைவு
+	Split Toning	பிரிவு நிறமாற்றம்
+	Lens Corrections	வில்லைத் திருத்தங்கள்
+	Camera Calibration	கேமரா அளவுத்திருத்தம்
+	Snapshots	ஸ்னாப்ஷாட்கள்
+	Recovery	மீட்பு
+	Fill Light	நிரப்பு வெளிச்சம்
+	Convert to Grayscale	சாம்பல் நிலைக்கு மாற்று
+	Sharpness	கூர்மை
+	Color Noise Reduction	வண்ண இரைச்சல் குறைப்பு
+	Luminance Smoothness	ஒளிர்வு மென்மை
+	Lens	வில்லை
+	ISO	ISO
+	Focal Length35mm	குவியத் தூரம் 35மிமீ
+	Aspect Ratio	தோற்ற விகிதம்
+	Time	நேரம்
+	Enter description…	விவரத்தை உள்ளிடவும்…
+	ColorSync	ColorSync
+	ProPhoto	ProPhoto
+	sRGB	sRGB
+	ACES	ACES
+	Industry Standard	தொழில் துறைச் தரம்
+	Uncoated CMYK	பூச்சு இல்லாத CMYK
+	Newspaper	செய்தித்தாள்
+	Working Spaces	வேலை செய்யும் இடங்கள்
+	Color Management Policies	வண்ண மேலாண்மை கொள்கைகள்
+	Detect Faces	முகங்களைக் கண்டறி
+	Localize Color Clusters	வண்ணக் கொத்துக்களை உள்ளூர்மயமாக்கு
+	Duplicated selection name	நகல் எடுக்கப்பட்ட தேர்வுப் பெயர்
+	Operation	செயல்பாடு
+	New channel only	புதிய சேனல் மட்டும்
+	Masked Areas	மூடப்பட்ட பகுதிகள்
+	Selected Areas	தேர்ந்தெடுக்கப்பட்ட பகுதிகள்
+	Color indicates	வண்ணம் குறிப்பது
+	Create Snapshot	ஸ்னாப்ஷாட்டை உருவாக்கு
+	Delete Snapshot	ஸ்னாப்ஷாட்டை நீக்கு
+	New Snapshot	புதிய ஸ்னாப்ஷாட்
+	Snapshot 1	ஸ்னாப்ஷாட் 1
+	Step Forward	ஒரு படி முன்னால்
+	Step Backward	ஒரு படி பின்னால்
+	Nonlinear History	நேர்கோட்டில்லா வரலாறு
+	Set New Snapshot as Default	புதிய ஸ்னாப்ஷாட்டை இயல்புநிலையாக அமை
+	Automatically Create First Snapshot	முதல் ஸ்னாப்ஷாட்டைத் தானாக உருவாக்கு
+	Automatically Create New Snapshot When Saving	சேமிக்கும்போது புதிய ஸ்னாப்ஷாட்டைத் தானாக உருவாக்கு
+	Show New Snapshot Dialog by Default	புதிய ஸ்னாப்ஷாட் உரையாடலை இயல்புநிலையாகக் காட்டு
+	Clear History	வரலாற்றை அழி
+	Panel Options…	பேனல் விருப்பங்கள்…
+	View menu	காட்சி மெனு
+	Keep view in sync	காட்சியை ஒத்திசைவாக வைத்திரு
+	{zoom}%	{zoom}%
+	Mouse Controls	சுட்டி கட்டுப்பாடுகள்
+	Initial Direction of Stroke	கீற்றின் தொடக்கத் திசை
+	Direction of Stroke	கீற்றின் திசை
+	Humidity	ஈரப்பதம்
+	Auto Clean Brush	தூரிகையைத் தானாகச் சுத்தம் செய்
+	Spacing:	இடைவெளி:
+	New Layer from Brush	தூரிகையிலிருந்து புதிய அடுக்கு
+	New Brush	புதிய தூரிகை
+	New Tool Preset	புதிய கருவி முன்னமைவு
+	Auto-Leading	தானியங்கு வரிடைவெளி
+	Scale Horizontally	கிடைமட்ட அளவுகோல்
+	Scale Vertically	செங்குத்து அளவுகோல்
+	Baseline Shift	அடிப்படைக்கோடு இடப்பெயர்வு
+	Mac LCD	Mac LCD
+	Mac Sharp	Mac கூர்மை
+	Mac Crisp	Mac தெளிவு
+	Mac Strong	Mac வலுவானது
+	Mac Smooth	Mac மென்மையானது
+	Superscript	மேலெழுத்து
+	Subscript	கீழெழுத்து
+	Ligature	கூட்டு எழுத்து
+	Alternative	மாற்று
+	Ultra Light	அதி-இலகுவானது
+	Extra Light	கூடுதல் இலகுவானது
+	Semi Bold	அரை தடித்த
+	Extra Bold	கூடுதல் தடித்த
+	Ultra Bold	அதி தடித்த
+	Condensed	சுருக்கப்பட்ட
+	First Line Indent	முதல் வரி உள்தள்ளல்
+	Hanging Punctuation	தொங்கும் நிறுத்தற் குறிகள்
+	Roman Hanging Punctuation	ரோமன் தொங்கும் நிறுத்தற் குறிகள்
+	Avoid Widows/Orphans	விதவைகள்/ஆதைகளைக் தவிர்க்கவும்
+	Compose	உருவாக்கு
+	Adobe Single-line Composer	Adobe ஒற்றை வரி கம்போசர்
+	Adobe Every-line Composer	Adobe ஒவ்வொரு வரி கம்போசர்
+	Word Spacing	வார்த்தை இடைவெளி
+	Letter Spacing	எழுத்து இடைவெளி
+	Glyph Scaling	கிளிஃப் அளவிடுதல்
+	Auto-leading %	தானியங்கு வரிடைவெளி %
+	Single Word Justification	ஒற்றை வார்த்தை நியாயப்படுத்தல்
+	Justify	நியாயப்படுத்து
+	Glyph	கிளிஃப்
+	Alternates for Current Selection	தற்போதைய தேர்வுக்கான மாற்று வழிகள்
+	Digits	எண்கள்
+	Path:	பாதை:
+	Path to Illustrator…	Illustrator-க்கு பாதை…
+	Clipping Path	வெட்டுப் பாதை
+	New Path	புதிய பாதை
+	Duplicate Path	பாதையை நகலெடு
+	Auto-Hide	தானாக மறை
+	X	X
+	Y	Y
+	Frame Sync	சட்ட ஒத்திசைவு
+	Quick Sync	விரைவு ஒத்திசைவு
+	Audio	ஒலி
+	Frame Duration	சட்ட காலம்
+	Loop	மடக்கு
+	Split at Playhead	பிளேஹெட்டில் பிரி
+	Flatten Frames Into Clips	சட்டங்களை கிளிப்களாக ஒருங்கிணை
+	Flatten Frames Into Layers	சட்டங்களை அடுக்குகளாக ஒருங்கிணை
+	Convert Frames > Video Layers	சட்டங்களை > வீடியோ அடுக்குகளாக மாற்று
+	New Video Layer	புதிய வீடியோ அடுக்கு
+	New Video Group	புதிய வீடியோ குழு
+	Limit Playback	இயக்குதலைக் கட்டுப்படுத்து
+	Enable Timeline Quick Config	காலவரிசை விரைவு அமைப்பை இயக்கு
+	Set Start Timecode…	தொடக்க டைம்கோடை அமை…
+	Timecode	டைம்கோடு
+	30 fps	30 fps
+	25 fps	25 fps
+	24 fps	24 fps
+	15 fps	15 fps
+	10 fps	10 fps
+	Current Time	தற்போதைய நேரம்
+	Out	முடிவு
+	In	உள்ளே
+	Duration	கால அளவு
+	Repeat	மறுபடியும் செய்
+	Play Once	ஒருமுறை இயக்கு
+	Info Options…	தகவல் விருப்பங்கள்…
+	First Color Readout	முதல் வண்ண வாசிப்பு
+	Second Color Readout	இரண்டாவது வண்ண வாசிப்பு
+	Actual Color	உண்மையான வண்ணம்
+	Grayscale Slider	சாம்பல் நிலை நழுவி
+	Web Color	வலை வண்ணம்
+	HSB Color	HSB வண்ணம்
+	Total Ink	மொத்த மை
+	Opacity Mask	ஒளிபுகாமை মুখোமூடி
+	Document Size	ஆவண அளவு
+	Timing	நேர அமைப்பு
+	Status Information	நிலை தகவல்
+	Saved Multichannel	சேமிக்கப்பட்ட பல சேனல்
+	Mouse Coordinates	சுட்டி ஆள்கூறுகள்
+	Ruler Units	அளவுகோல் அலகுகள்
+	Hide	மறை
+	Restore last viewed comp	கடைசியாகப் பார்த்த தொகுப்பை மீட்டமை
+	Select All Layers	அனைத்து அடுக்குகளையும் தேர்ந்தெடு
+	Keep proportions	விகிதாச்சாரத்தைப் பராமரி
+	Interpolation	இடைக்கணிப்பு
+	Caption	தலைப்பு
+	Caption Credits	தலைப்பு வரவுகள்
+	Keywords	முக்கிய வார்த்தைகள்
+	Copyright Info URL	பதிப்புரிமை தகவல் URL
+	Copyright Status	பதிப்புரிமை நிலை
+	Copyrighted	பதிப்புரிமை பெற்றது
+	Public Domain	பொது களம்
+	Unknown	தெரியாதது
+	Credit	வரவு
+	Transmission Reference	பரிமாற்ற குறிப்பு
+	Urgency	அவசரம்
+	High	உயர்
+	Low	குறைவு
+	Category	வகை
+	Supplemental Categories	கூடுதல் வகைகள்
+	Object Name / Title	பொருள் பெயர் / தலைப்பு
+	Date Created	உருவாக்கப்பட்ட தேதி
+	City	நகரம்
+	Province / State	மாகாணம் / மாநிலம்
+	Country	நாடு
+	Byline	எழுதியவர்
+	Byline Title	எழுதியவர் பதவி
+	Phone	தொலைபேசி
+	Email	மின்னஞ்சல்
+	URLs	URLகள்
+	Last Modified	கடைசியாக மாற்றப்பட்டது
+	EXIF	EXIF
+	GPS	GPS
+	Camera Model	கேமரா மாதிரி
+	Camera Make	கேமரா தயாரிப்பாளர்
+	EXIF Version	EXIF பதிப்பு
+	Exposure Program	வெளிப்பாடு நிரல்
+	Aperture	துளை திறப்பு
+	Shutter Speed	ஷட்டர் வேகம்
+	Metering Mode	அளவீட்டு முறை
+	Light Source	ஒளி மூலம்
+	Flash	ஃப்ளாஷ்
+	Lens Info	வில்லை தகவல்
+	ISO Speed	ISO வேகம்
+	Subject Distance	பொருள் தூரம்
+	DateTime Original	அசல் தேதி நேரம்
+	Create Date	உருவாக்கிய தேதி
+	Modify Date	மாற்றிய தேதி
+	Raw Data	பச்சைத் தரவு
+	Import…	இறக்குமதி செய்…
+	PDF Presentation…	PDF விளக்கக்காட்சி…
+	Create Multiple Picture Packages	பல படத் தொகுப்புகளை உருவாக்கு
+	Picture Package…	படத் தொகுப்பு…
+	Web Photo Gallery…	வலை புகைப்படக் காட்சியகம்…
+	Choose…	தேர்ந்தெடு…
+	Select Folder…	கோப்புறையைத் தேர்ந்தெடு…
+	Override Action "Save" Commands	\\"சேமி\\" செயல் கட்டளைகளை மேலெழுது
+	Compatibility	இணக்கத்தன்மை
+	Mac OS	Mac OS
+	Unix	Unix
+	Include ICC Profile	ICC சுயவிவரத்தைச் சேர்
+	Error File	பிழை கோப்பு
+	Stop For Errors	பிழைகள் ஏற்பட்டால் நிறுத்து
+	Log Errors To File	பிழைகளைக் கோப்பில் பதிவு செய்
+	Errors	பிழைகள்
+	Settings	அமைப்புகள்
+	Settings:	அமைப்புகள்:
+	Working Space	வேலை செய்யும் இடம்
+	RGB:	RGB:
+	CMYK:	CMYK:
+	Gray:	சாம்பல்:
+	Spot:	ஸ்பாட்:
+	Advanced Controls	மேம்பட்ட கட்டுப்பாடுகள்
+	Desaturate Monitor Colors By	மானிட்டர் வண்ணங்களை இதைக் கொண்டு மங்கலாக்கு
+	Blend RGB Colors Using Gamma 1.0	கேமா 1.0 ஐப் பயன்படுத்தி RGB வண்ணங்களைக் கல
+	Profile Mismatches: Ask When Opening	சுயவிவரப் பொருத்தமின்மை: திறக்கும்போது கேள்
+	Ask When Pasting	ஒட்டும்போது கேள்
+	Missing Profiles: Ask When Opening	விடுபட்ட சுயவிவரங்கள்: திறக்கும்போது கேள்
+	Embed profiles	சுயவிவரங்களை உட்பதி
+	Ask Before Saving Saved Embedded	உட்பதிக்கப்பட்டதைச் சேமிப்பதற்கு முன் கேள்
+	Coerce to sRGB	sRGB-க்கு கட்டாயப்படுத்து
+	sRGB IEC61966-2.1	sRGB IEC61966-2.1
+	Adobe RGB (1998)	Adobe RGB (1998)
+	ProPhoto RGB	ProPhoto RGB
+	ColorMatch RGB	ColorMatch RGB
+	Wide Gamut RGB	Wide Gamut RGB
+	Apple RGB	Apple RGB
+	NTSC (1953)	NTSC (1953)
+	PAL/SECAM	PAL/SECAM
+	SMPTE C	SMPTE C
+	HDTV (Rec. 709)	HDTV (Rec. 709)
+	CIE RGB	CIE RGB
+	Graphic and web	வரைகலை மற்றும் வலை
+	Minimalistic	எளிய வடிவமைப்பு
+	Expand All Groups	அனைத்து குழுக்களையும் விரி
+	Photo (2 × 3 in)	புகைப்படம் (2 × 3 அங்)
+	Photo (4 × 6 in)	புகைப்படம் (4 × 6 அங்)
+	Photo (5 × 7 in)	புகைப்படம் (5 × 7 அங்)
+	Photo (8 × 10 in)	புகைப்படம் (8 × 10 அங்)
+	Recent Items	சமீபத்திய உருப்படிகள்
+	Delete Preset…	முன்னமைவை நீக்கு…
+	Preset Name:	முன்னமைப்பு பெயர்:
+	Width and Height	அகலம் மற்றும் உயரம்
+	Color Profile	நிற சுயவிவரம்
+	Units	அலகுகள்
+	Create new count group	புதிய எண்ணிக்கைக் குழுவை உருவாக்கு
+	Adjustment Layer	சரிசெய்தல் அடுக்கு
+	Drag to move the layer	அடுக்கை நகர்த்த இழுக்கவும்
+	Go to Layer	அடுக்கிற்குச் செல்
+	After (X)	பிறகு (X)
+	Current	தற்போதைய
+	Reference point location	குறிப்புப் புள்ளி இருப்பிடம்
+	Toggle reference point	குறிப்புப் புள்ளியை மாற்று
+	Add Pins	பின்களைச் சேர்
+	Delete Pins	பின்களை நீக்கு
+	Rotate Auto	தானியங்கு சுழற்று
+	Rotate Fixed	நிலையான சுழற்சி
+	Select Plane	தளத்தைத் தேர்ந்தெடு
+	Measure	அளவிடு
+	Heal	செப்பனிடு
+	Heal Off	செப்பனிடல் முடக்கம்
+	Heal On	செப்பனிடல் இயக்கம்
+	Heal Auto	தானியங்கு செப்பனிடு
+	Blend	கலப்பு
+	Brush Size	தூரிகை அளவு
+	Heal Color	நிறத்தைச் செப்பனிடு
+	Result	முடிவு
+	Duplicate	நகலெடு
+	Fast	வேகமான
+	Accurate	துல்லியமான
+	Add to	இதனுடன் சேர்
+	Subtract from	இதிலிருந்து கழி
+	Intersect with	இதனுடன் வெட்டு
+	Capture Comp	கூட்டுருவைப் பிடி
+	No Layer Comps	அடுக்கு கூட்டுருக்கள் இல்லை
+	Adobe PDF Presets…	Adobe PDF முன்னமைவுகள்…
+	3D…	3D…
+	Technology Previews…	தொழில்நுட்ப முன்னோட்டங்கள்…
+	Add a mask  (from the selection; ⌥ inverts)	முகமூடியைச் சேர் (தேர்விலிருந்து; ⌥ தலைகீழாக்கும்)
+	Add to selection  (⇧)	தேர்வுடன் சேர் (⇧)
+	Airbrush: keeps painting while the pointer rests.	காற்றுத் தூரிகை: சுட்டி நிற்கும்போதும் தொடர்ந்து வரைந்துகொண்டிருக்கும்.
+	Click the first point or press ↵ to close · Esc cancels	முதல் புள்ளியைக் கிளிக் செய்யவும் அல்லது மூட ↵ ஐ அழுத்தவும் · Esc ரத்து செய்யும்
+	Click to add a point · drag off or ⌘/Ctrl-click or Delete to remove	புள்ளியைச் சேர்க்க கிளிக் செய்யவும் · வெளியே இழுக்கவும் அல்லது ⌘/Ctrl-கிளிக் செய்யவும் அல்லது நீக்க Delete ஐ அழுத்தவும்
+	Click to apply, ⌥-click to clear overrides, double-click for Style Options	செயல்படுத்த கிளிக் செய்யவும், மீறல்களை அழிக்க ⌥-கிளிக் செய்யவும், பாணி விருப்பங்களுக்கு இருமுறை கிளிக் செய்யவும்
+	Click to zoom in  ·  ⌥-click to zoom out	பெரிதாக்க கிளிக் செய்யவும் · சிறிதாக்க ⌥-கிளிக் செய்யவும்
+	Click: corner · Drag: smooth · Click first point: close · ↩ finish · Esc cancel	கிளிக்: மூலை · இழுத்தல்: மென்மையானது · முதல் புள்ளி கிளிக்: மூடு · ↩ முடி · Esc ரத்து
+	Commit Perspective Warp (↩)	கோண மாற்றத்தைச் சமர்ப்பி (↩)
+	Commit Puppet Warp (↩)	பப்பட் வார்ப்புச் செயலைச் செய் (↩)
+	Commit any current edits (⌘↩)	தற்போதைய திருத்தங்களைச் சமர்ப்பி (⌘↩)
+	Commit current crop operation  (↵)	தற்போதைய செதுக்கல் செயலைச் சமர்ப்பி (↵)
+	Commit transform (↩)	உருமாற்றத்தைச் சமர்ப்பி (↩)
+	Commit warp (↩)	வார்ப்பைச் சமர்ப்பி (↩)
+	Create a new layer  (⇧⌘N)	புதிய அடுக்கை உருவாக்கு (⇧⌘N)
+	Custom pattern	தனிப்பயன் தோற்றம்
+	General Brushes	பொதுவான தூரிகைகள்
+	Grid  (⌘')	வலைக்கட்டம் (⌘')
+	Intersect with selection  (⇧⌥)	தேர்வுடன் வெட்டு (⇧⌥)
+	New document…     ⌘N	புதிய ஆவணம்…     ⌘N
+	Open…     ⌘O	திற…     ⌘O
+	Rulers  (⌘R)	அளவுகோல்கள் (⌘R)
+	Search commands (⌘K)	கட்டளைகளைத் தேடு (⌘K)
+	Show Guides  (⌘;)	வழிகாட்டிகளைக் காட்டு (⌘;)
+	Subtract from selection  (⌥)	தேர்விலிருந்து கழி (⌥)
+	Uses the foreground and background colors.	முன்பணி மற்றும் பின்னணி நிறங்களைப் பயன்படுத்துகிறது.
+	↑↓ navigate   ↵ run   esc close	↑↓ வழிசெலுத்து   ↵ இயக்கு   esc மூடு
+	Adds grain to the soft edges of the brush tip.	தூரிகை முனையின் மென்மையான விளிம்புகளில் சிறுமணிகளைச் சேர்க்கிறது.
+	Keeps the current texture when switching presets.	முன்னமைவுகளை மாற்றும்போது தற்போதைய அமைப்பைப் பாதுகாக்கிறது.
+	Watercolour look: lighter interior, darker rims.	நீர்வண்ணத் தோற்றம்: உட்புறம் வெளிச்சமாகவும், விளிம்புகள் இருண்டதாகவும் இருக்கும்.
+	Collapse group  (⌥-click: all groups)	குழுவைச் சுருக்கு (⌥-கிளிக்: அனைத்து குழுக்களும்)
+	Expand group  (⌥-click: all groups)	குழுவை விரி (⌥-கிளிக்: அனைத்து குழுக்களும்)
+	Hide the layer's effects  (⌥-click: all layers)	அடுக்கின் விளைவுகளை மறை (⌥-கிளிக்: அனைத்து அடுக்குகளும்)
+	Show the layer's effects  (⌥-click: all layers)	அடுக்கின் விளைவுகளைக் காட்டு (⌥-கிளிக்: அனைத்து அடுக்குகளும்)
+cameraRaw	Blacks	கருப்பு நிறங்கள்
+cameraRaw	Masking	முகமூடி அமைத்தல்
+cameraRaw	Luminance	ஒளிர்திறன்
+cameraRaw	Color	நிறம்
+cameraRaw	Vibrance	துடிப்பு
+cameraRaw	Color Grading	நிறத் தரப்படுத்தல்
+cameraRaw	Global	உலகளாவிய
+cameraRaw	Hue	நிறச்சாயம்
+cameraRaw	Luminance Detail	ஒளிர்திறன் விவரம்
+cameraRaw	Color Detail	நிற விவரம்
+cameraRaw	Roughness	கரடுமுரடான தன்மை
+cameraRaw	Whites	வெள்ளை நிறங்கள்
+	Content-Aware Move Tool	உள்ளடக்க-அறிதல் நகர்வு கருவி
+layerLabel	No Color	நிறம் இல்லை
+	Preferences…	விருப்பத்தேர்வுகள்…
+	Actual Pixels	உண்மையான படப்புள்ளிகள்
+	Clipping Mask	வெட்டு முகமூடி
+	Tool Options	கருவி விருப்பங்கள்
+	Color Picker	நிறத் தேர்ந்தெடுப்பான்
+	Color Swatches	நிற மாதிரிகள்
+	Linear Dodge	நேரியல் விலகல்
+	Preview Image	முன்னோட்டப் படம்
+	Save As	இவ்வாறு சேமி
+	Remove All	அனைத்தையும் நீக்கு
+	Unlock	திற
+	Enable	இயக்கு
+	Disable	முடக்கு
+	On	இயக்கத்தில்
+	Clear Selection	தேர்வை அழி
+	Invert Selection	தேர்வைத் தலைகீழாக்கு
+	Select Inverse	எதிர் தேர்வைத் தேர்ந்தெடு
+	Contract	சுருக்கு
+	Sample Size	மாதிரி அளவு
+	Strength	வலிமை
+	Gamma	காமா
+	Input	உள்ளீடு
+	Input Levels	உள்ளீட்டு நிலைகள்
+	Output Levels	வெளியீட்டு நிலைகள்
+	Layer Styles	அடுக்கு பாணிகள்
+	Blending Mode	கலப்பு முறை
+	Fill Color	நிரப்பு நிறம்
+	Stroke Color	கோட்டுச் சித்திர நிறம்
+	Stroke Width	கோட்டின் அகலம்
+	Shadow	நிழல்
+	Adjustment Layers	சரிசெய்தல் அடுக்குகள்
+	Text Layer	உரை அடுக்கு
+	Documents	ஆவணங்கள்
+	File Name	கோப்பின் பெயர்
+	File Format	கோப்பு வடிவம்
+	Compression	சுருக்கம்
+	Artboards	கலைப்பலகைகள்
+	Snap to Grid	வலைகட்டத்துடன் ஒட்டு
+	Full Screen	முழுத்திரை
+	Fullscreen	முழுத்திரை
+	Workspaces	பணிவெளிகள்
+	Show All	அனைத்தையும் காட்டு
+	Hidden	மறைக்கப்பட்டது
+	Duplicate Layer	அடுக்கை நகலெடு
+	Ungroup	குழுவைப் பிரி
+	Lock Transparent Pixels	ஒளிபுகும் படப்புள்ளிகளைப் பூட்டு
+	Lock Image Pixels	படப் படப்புள்ளிகளைப் பூட்டு
+	Lock Position	இருப்பிடத்தைப் பூட்டு
+	Lock All	அனைத்தையும் பூட்டு
+	Show Rulers	அளவுகோல்களைக் காட்டு
+	Guide Layout…	வழிகாட்டி அமைப்பு…
+	Page Setup…	பக்க அமைப்பு…
+	Reset Preferences	விருப்பத்தேர்வுகளை மீட்டமை
+	Documentation	ஆவணங்கள்
+	Check for Updates	புதுப்பிப்புகளைச் சரிபார்
+	Loading…	ஏற்றுகிறது…
+	Processing…	செயலாக்குகிறது…
+	Saving…	சேமிக்கிறது…
+	Exporting…	ஏற்றுமதி செய்கிறது…
+	Please wait…	தயவுசெய்து காத்திருக்கவும்…
+	No selection	தேர்வு எதுவும் இல்லை
+	No layers	அடுக்குகள் எதுவும் இல்லை
+	No recent files	சமீபத்திய கோப்புகள் எதுவும் இல்லை
+	Unsupported file format	ஆதரிக்கப்படாத கோப்பு வடிவம்
+	Failed to open file	கோப்பைத் திறக்க முடியவில்லை
+	Failed to save file	கோப்பைச் சேமிக்க முடியவில்லை
+	Operation canceled	செயல்பாடு ரத்து செய்யப்பட்டது
+	Changes have not been saved.	மாற்றங்கள் சேமிக்கப்படவில்லை.
+	Are you sure?	உங்களுக்கு உறுதியாகத் தெரியுமா?
+	Discard Changes	மாற்றங்களை நிராகரி
+	Recent Files	சமீபத்திய கோப்புகள்
+	Open File	கோப்பைத் திற
+	Save File	கோப்பைச் சேமி
+	Save Changes	மாற்றங்களைச் சேமி
+	Rendering…	ரெண்டரிங் செய்கிறது…
+	Importing…	இறக்குமதி செய்கிறது…
+	Ready	தயார்
+	Failed	தோல்வியடைந்தது
+	Warning	எச்சரிக்கை
+	Information	தகவல்
+	Retry	மீண்டும் முயற்சிக்கவும்
+	Continue	தொடரவும்
+	Skip	தவிர்
+	Resume	தொடர்
+	Reset All	அனைத்தையும் மீட்டமை
+	Defaults	இயல்புநிலைகள்
+	Apply to All	அனைத்திற்கும் பயன்படுத்து
+	Confirm	உறுதிப்படுத்து
+	Finish	முடி
+	Back	பின்னால்
+	Next	அடுத்து
+	Previous	முந்தைய
+	More	மேலும்
+	Less	குறைவாக
+	Manual	கைமுறை
+	Disabled	முடக்கப்பட்டுள்ளது
+	Locked	பூட்டப்பட்டுள்ளது
+	Unlocked	பூட்டு திறக்கப்பட்டுள்ளது
+	Delete…	நீக்கு…
+	Create…	உருவாக்கு…
+	Edit…	திருத்து…
+	Change…	மாற்று…
+	Transformation	உருமாற்றம்
+	Scaling	அளவுமாற்றம்
+	Canvas Size	கேன்வாஸ் அளவு
+	Percentage	சதவீதம்
+	Degrees	டிகிரிகள்
+	Middle	நடுவில்
+	Diameter	விட்டம்
+	Intensity	தீவிரம்
+	Sensitivity	உணர்திறன்
+	Softness	மென்மை
+	Feather Radius	இறகு ஆரம்
+	Library	நூலகம்
+	Layer Properties	அடுக்கு பண்புகள்
+	Groups	குழுக்கள்
+	Masks	முகமூடிகள்
+	Add Mask	முகமூடியைச் சேர்
+	Delete Mask	முகமூடியை நீக்கு
+	Invert Mask	முகமூடித் தலைகீழாக்கு
+	Enable Mask	முகமூடிய இயக்கு
+	Disable Mask	முகமூடிய முடக்கு
+	Apply Mask	முகமூடியைப் பயன்படுத்து
+	Import Settings	அமைப்புகளை இறக்குமதி செய்
+	Export Settings	அமைப்புகளை ஏற்றுமதி செய்
+	Shortcut	குறுக்குவழி
+	Shortcuts	குறுக்குவழிகள்
+	Keyboard	விசைப்பலகை
+	Mouse	சுட்டி
+	Tablet	வரைபலகை
+	Display	காட்சி
+	Panel	பலகை
+	Hide Grid	வலைகட்டத்தை மறை
+	Fit to Window	சாளரத்திற்கேற்ப பொருத்து
+	Live Preview	நேரலை முன்னோட்டம்
+	Before	முன்
+	After	பின்
+	Compare	ஒப்பிடு
+	File Size	கோப்பு அளவு
+	Filename	கோப்பு பெயர்
+	Folder	கோப்புறை
+	Open Folder	கோப்புறையைத் திற
+	Choose Folder	கோப்புறையைத் தேர்ந்தெடு
+	Browse	உலவு
+	Find	தேடு
+	Replace	மாற்று
+	Date	தேதி
+	Learn More	மேலும் அறிக
+	Report a Bug	வழுவைப் புகாரளி
+	Updates	புதுப்பிப்புகள்
+	Update	புதுப்பி
+	Restart Required	மறுதொடக்கம் தேவை
+	Restart	மறுதொடக்கம் செய்
+	Quit	வெளியேறு
+	Quit PhotoSplice	PhotoSplice-ஐ விட்டு வெளியேறு
+	Close Window	சன்னலை மூடு
+	New Window	புதிய சன்னல்
+	Open Image	படத்தைத் திற
+	Save Image	படத்தைச் சேமி
+	Export Image	படத்தை ஏற்றுமதி செய்
+	Import Image	படத்தை இறக்குமதி செய்
+	Export As	இவ்வாறு ஏற்றுமதி செய்
+	Export to	இ-க்கு ஏற்றுமதி செய்
+	Export Options	ஏற்றுமதி விருப்பங்கள்
+	Import Options	இறக்குமதி விருப்பங்கள்
+	No Selection	தேர்வு இல்லை
+	No Document	ஆவணம் இல்லை
+	No Image	படம் இல்லை
+	No Layers	அடுக்குகள் இல்லை
+	No Results	முடிவுகள் இல்லை
+	No Results Found	முடிவுகள் எதுவும் கிடைக்கவில்லை
+	Nothing to Undo	செயல்தவிர்க்க ஒன்றுமில்லை
+	Nothing to Redo	மீளமைக்க ஒன்றுமில்லை
+	Changes Saved	மாற்றங்கள் சேமிக்கப்பட்டன
+	Unsaved Changes	சேமிக்கப்படாத மாற்றங்கள்
+	Save before closing?	மூடும் முன் சேமிக்கவா?
+	Are you sure you want to quit?	நிச்சயமாக வெளியேற விரும்புகிறீர்களா?
+	The file could not be opened.	கோப்பைத் திறக்க முடியவில்லை.
+	The file could not be saved.	கோப்பைச் சேமிக்க முடியவில்லை.
+	Unsupported format	ஆதரிக்கப்படாத வடிவம்
+	Out of memory	நினைவகம் போதாது
+	Permission denied	அனுமதி மறுக்கப்பட்டது
+	File not found	கோப்பு கிடைக்கவில்லை
+	Operation failed	செயல்பாடு தோல்வியுற்றது
+	Operation completed	செயல்பாடு முடிந்தது
+	Operation cancelled	செயல்பாடு ரத்து செய்யப்பட்டது
+	Sharpen Amount	கூர்மை அளவு
+	Sharpen Radius	கூர்மை ஆரம்
+	Sharpen Detail	கூர்மை விவரம்
+	Sharpen Masking	கூர்மை மாஸ்க்கிங்
+	Noise Luminance	சத்தம் வெளிச்சம்
+	Noise Luminance Detail	சத்தம் வெளிச்ச விவரம்
+	Noise Color	சத்தம் நிறம்
+	Noise Color Detail	சத்தம் நிற விவரம்
+	Grain Amount	தானிய அளவு
+	Grain Size	தானிய அளவு
+	Grain Roughness	தானிய சொரசொரப்பு
+	Vignette Roundness	விக்னெட் வட்டத்தன்மை
+	Vignette Feather	விக்னெட் இறகு
+	Vignette Highlights	விக்னெட் சிறப்பம்சங்கள்
+	Vignette Style	விக்னெட் நடை
+	Planes	தளங்கள்
+	Plane	தளம்
+	Shadow Amount	நிழல் அளவு
+	Shadow Tone	நிழல் தொனி
+	Shadow Radius	நிழல் ஆரம்
+	Highlight Amount	சிறப்பம்ச அளவு
+	Highlight Tone	சிறப்பம்ச தொனி
+	Highlight Radius	சிறப்பம்ச ஆரம்
+	Midtone	நடுத்தர தொனி
+	Black Clip	கருப்பு கிளிப்
+	White Clip	வெள்ளை கிளிப்
+	Fuzziness	தெளிவின்மை
+	Source Layer	மூல அடுக்கு
+	Neutralize	நடுநிலையாக்கு
+	Use Selection In Source	மூலத்தில் தேர்வைப் பயன்படுத்து
+	Use Selection In Target	இலக்கில் தேர்வைப் பயன்படுத்து
+	Flame Type	சுடர் வகை
+	Randomize Length	சீரற்ற நீளம்
+	Interval	இடைவெளி
+	Adjust Interval For Loops	சுழற்சிகளுக்கு இடைவெளியைச் சரிசெய்
+	Use Custom Color	தனிப்பயன் நிறத்தைப் பயன்படுத்து
+	Flame Lines	சுடர் கோடுகள்
+	Flame Bottom Alignment	சுடர் அடிப்பகுதி சீரமைப்பு
+	Flame Style	சுடர் நடை
+	Flame Shape	சுடர் வடிவம்
+	Randomize Shapes	சீரற்ற வடிவங்கள்
+	Frame	சட்டம்
+	Arrangement	ஏற்பாடு
+	Thickness	தடிமன்
+	Vine Color	கொடி நிறம்
+	Flower Color	மலர் நிறம்
+	Leaf Color	இலை நிறம்
+	Base Tree Type	அடிப்படை மர வகை
+	Light Direction	ஒளி திசை
+	Leaves Amount	இலைகள் அளவு
+	Leaves Size	இலைகள் அளவு
+	Branches Height	கிளைகள் உயரம்
+	Branches Thickness	கிளைகள் தடிமன்
+	Default Leaves	இயல்புநிலை இலைகள்
+	Leaves Color	இலைகள் நிறம்
+	Custom Branch Color	தனிப்பயன் கிளை நிறம்
+	Branches Color	கிளைகள் நிறம்
+	Flat Shading	தட்டையான நிழலூட்டல்
+	Date and Time	தேதி மற்றும் நேரம்
+	Scale Units	அளவுகோல் அலகுகள்
+	Scale Factor	அளவு காரணி
+	Area	பரப்பளவு
+	Perimeter	சுற்றளவு
+	Circularity	வட்டத்தன்மை
+	Gray Value (Minimum)	சாம்பல் மதிப்பு (குறைந்தபட்சம்)
+	Gray Value (Maximum)	சாம்பல் மதிப்பு (அதிகபட்சம்)
+	Gray Value (Mean)	சாம்பல் மதிப்பு (சராசரி)
+	Gray Value (Median)	சாம்பல் மதிப்பு (நடுவண்)
+	Integrated Density	ஒருங்கிணைந்த அடர்த்தி
+	Length	நீளம்
+	In Black	உள்ளீடு கருப்பு
+	In White	உள்ளீடு வெள்ளை
+	Out Black	வெளியீடு கருப்பு
+	Out White	வெளியீடு வெள்ளை
+	Tint Color	சாயல் நிறம்
+	Stops	நிறுத்தங்கள்
+	Center X	மையம் X
+	Center Y	மையம் Y
+	Cell Size	செல் அளவு
+	Generators	உருவாக்கிகள்
+	Wavelength Min	அலைநீளம் குறைந்தது
+	Wavelength Max	அலைநீளம் அதிகம்
+	Amplitude Min	வீச்சு குறைந்தது
+	Amplitude Max	வீச்சு அதிகம்
+	Undefined Areas	வரையறுக்கப்படாத பகுதிகள்
+	Preserve	பாதுகாக்கவும்
+	Max Radius	அதிகபட்ச ஆரம்
+	Depth Mode	ஆழ முறை
+	Solid Front Faces	திடமான முன் முகங்கள்
+	Mask Incomplete Blocks	முழுமையற்ற தொகுதிகளை மறை
+	Stylization	நடைப்படுத்துதல்
+	Cleanliness	தூய்மை
+	Bristle Detail	பிரசா விவரம்
+	Lighting	ஒளிமூட்டம்
+	Shine	ஒளிர்தல்
+	Max Offset	அதிகபட்ச விலகல்
+	Map Document	வரைபட ஆவணம்
+	Map Path	வரைபடப் பாதை
+	Map Layer	வரைபட அடுக்கு
+	Ridges	முகடுகள்
+	Light Type	ஒளி வகை
+	Light X	ஒளி X
+	Light Y	ஒளி Y
+	Light Z	ஒளி Z
+	Target X	இலக்கு X
+	Target Y	இலக்கு Y
+	Hotspot	ஹாட்ஸ்பாட்
+	Elevation	உயர்வு
+	Ambient	சுற்றுப்புற ஒளி
+	Warmth	வெதுவெதுப்பு
+	Gloss	பளபளப்பு
+	Metallic	உலோக
+	Ambience	சூழல்
+	White Is High	வெள்ளை உயர்வானது
+	Reduce Color Noise	நிறச் சத்தத்தைக் குறை
+	Sharpen Details	விவரங்களைக் கூர்மைப்படுத்து
+	Remove Jpeg Artifact	JPEG கலைப்பொருட்களை அகற்று
+	Focal Distance	குவியத் தூரம்
+	Focus	குவியம்
+	Transition	மாற்றம்
+	Radius X	ஆரம் X
+	Radius Y	ஆரம் Y
+	Pins	முட்கள்
+	Blur Angle	மங்கல் கோணம்
+	Speed	வேகம்
+	Taper	கூம்பல்
+	Start X	தொடக்கம் X
+	Start Y	தொடக்கம் Y
+	End X	முடிவு X
+	End Y	முடிவு Y
+	Kernel	கெர்னல்
+	Input Mode	உள்ளீட்டு முறை
+	Row Order	வரிசை ஒழுங்கு
+	Eliminate	ஒழி
+	Create By	இதன் மூலம் உருவாக்கப்பட்டது
+	List	பட்டியல்
+	Pencil Width	பென்சில் அகலம்
+	Stroke Pressure	ஸ்ட்ரோக் அழுத்தம்
+	Paper Brightness	காகித வெளிச்சம்
+	Number Of Levels	மட்டங்களின் எண்ணிக்கை
+	Edge Simplicity	விளிம்பு எளிமை
+	Edge Fidelity	விளிம்பு உண்மைத்தன்மை
+	Brush Detail	தூரிகை விவரம்
+	Highlight Area	சிறப்பம்சப் பகுதி
+	Glow Size	ஒளிரும் அளவு
+	Glow Brightness	ஒளிரும் வெளிச்சம்
+	Brush Type	தூரிகை வகை
+	Stroke Size	ஸ்ட்ரோக் அளவு
+	Stroke Detail	ஸ்ட்ரோக் விவரம்
+	Highlight Strength	சிறப்பம்ச வலிமை
+	Smoothness	வழுவழுப்பு
+	Edge Thickness	விளிம்பு தடிமன்
+	Edge Intensity	விளிம்பு தீவிரம்
+	Posterization	போஸ்டரைசேஷன்
+	Stroke Length	ஸ்ட்ரோக் நீளம்
+	Relief	ரிலீப்
+	Definition	வரையறை
+	Texture Coverage	டெக்சர் கவரேஜ்
+	Shadow Intensity	நிழல் தீவிரம்
+	Edge Width	விளிம்பு அகலம்
+	Edge Brightness	விளிம்பு வெளிச்சம்
+	Direction Balance	திசை சமநிலை
+	Black Intensity	கருப்பு தீவிரம்
+	White Intensity	வெள்ளை தீவிரம்
+	Dark Intensity	இருள் தீவிரம்
+	Custom Pixel Aspect Ratio	தனிப்பயன் பிக்சல் விகிதம்
+	32-bit Preview Options	32-bit முன்னோட்ட விருப்பங்கள்
+	New Guide	புதிய வழிகாட்டி
+	Join the ArtCraft Discord	ArtCraft டிஸ்கார்டில் இணையுங்கள்
+	Report an Issue	சிக்கலைப் புகாரளி
+	Load Files into Stack	கோப்புகளை ஸ்டாக்கில் ஏற்று
+	Statistics	புள்ளிவிவரங்கள்
+	Duplicate Layers	நகல் அடுக்குகள்
+	Edit Toolbar	கருவிப்பட்டையைத் திருத்து
+	Import Brushes	தூரிகைகளை இறக்குமதி செய்
+	Load 3D LUT	3D LUT ஏற்று
+	New document	புதிய ஆவணம்
+	Press keys	விசைகளை அழுத்தவும்
+	Rename Group	குழுவை மறுபெயரிடு
+	Rename Tool Preset	கருவி முன்னமைவை மறுபெயரிடு
+	Search commands, tools and panels	கட்டளைகள், கருவிகள் மற்றும் பேனல்களைத் தேடு
+	Slice Options	துண்டு விருப்பங்கள்
+	Rename Brush	தூரிகையை மறுபெயரிடு
+	Opening	திறக்கிறது
+	Reading	வாசிக்கிறது
+	Working	செயல்படுகிறது
+	Accented Edges	வலியுறுத்தப்பட்ட விளிம்புகள்
+	Angled Strokes	கோண ஸ்ட்ரோக்குகள்
+	Anisotropic	அனிசோட்ரோபிக்
+	Around Center	மையத்தைச் சுற்றி
+	Artistic	கலைநயம்
+	Bamboo	மூங்கில்
+	Bas Relief	பாஸ் ரிலீப்
+	Berries	பெர்ரிகள்
+	Blast	வெடிப்பு
+	Bleach Bypass	ப்ளீச் பைபாஸ்
+	Blocks	தொகுதிகள்
+	Brick	செங்கல்
+	Brush Strokes	தூரிகை வரிகள்
+	Burlap	சணல் துணி
+	Candle Light	மெழுகுவர்த்தி ஒளி
+	Circle	வட்டம்
+	Clumped	கொத்தாக
+	Coarse Dots	கரடுமுரடான புள்ளிகள்
+	Colored Pencil	வர்ண பென்சில்
+	Contrasty	முரண்பாடான
+	Cool	குளிர்ந்த
+	Craquelure	கிராகுலூர்
+	Cross	குறுக்கு
+	Cross Process	குறுக்கு செயல்முறை
+	Crosshatch	குறுக்கு வெட்டு
+	Cutout	வெட்டுரு
+	Daisies	டேசி பூக்கள்
+	Dark Rough	இருண்ட சொரசொரப்பான
+	Dark Strokes	இருண்ட ஸ்ட்ரோக்குகள்
+	Darken Only	இருளாக்கு மட்டும்
+	Day For Night	இரவுக்கான பகல்
+	Deep Blue	ஆழமான நீலம்
+	Deep Emerald	ஆழமான மரகதம்
+	Deep Red	ஆழமான சிவப்பு
+	Deep Yellow	ஆழமான மஞ்சள்
+	Dot	புள்ளி
+	Double Line	இரட்டை கோடு
+	Draft	வரைவு
+	Dry Brush	உலர்ந்த தூரிகை
+	Duplication	நகலாக்கம்
+	Edge Extension	விளிம்பு நீட்சி
+	Edge Only	விளிம்பு மட்டும்
+	Enlarged	பெரிதாக்கப்பட்டது
+	Even Fields	இரட்டைப் புலங்கள்
+	Faded Film	மங்கிய படம்
+	Film Grain	படத் துகள்
+	Fine	நேர்த்தியான
+	Fine Dots	மெல்லிய புள்ளிகள்
+	Flat	தட்டையான
+	Fresco	ஃபிரெஸ்கோ
+	From Left	இடமிருந்து
+	From Right	வலமிருந்து
+	Frosted	பனிமூட்டமான
+	Generic	பொதுவான
+	Glass	கண்ணாடி
+	Glowing Edges	ஒளிரும் விளிம்புகள்
+	Grainy Dots	துகள்களான புள்ளிகள்
+	Hearts	இதயங்கள்
+	Heptagon	எப்டகன்
+	Hexagon	அறுகோணம்
+	Horizontal Only	கிடைமட்டம் மட்டும்
+	Infinite	முடிவற்ற
+	Ink Outlines	மை வெளிக்கோடுகள்
+	Ivy	கொடி
+	Left Diagonal	இடது மூலைவிட்ட
+	Level Based	நிலை அடிப்படையிலான
+	Light Rough	லேசான சொரசொரப்பான
+	Lighten Only	லேசாக்கு மட்டும்
+	Long Lines	நீண்ட கோடுகள்
+	Long Strokes	நீண்ட வரிகள்
+	Lower	கீழே
+	Medium Dots	நடுத்தர புள்ளிகள்
+	Medium Lines	நடுத்தர கோடுகள்
+	Medium Strokes	நடுத்தர வரிகள்
+	Mono Contrast	ஒற்றை மாறுபாடு
+	Mosaic Tiles	மொசைக் ஓடுகள்
+	Multiple Flames Along Path	பாதையின் வழியே பல தீச்சுவாலைகள்
+	Multiple Flames One Direction	ஒரே திசையில் பல தீச்சுவாலைகள்
+	Multiple Flames Path Directions	பாதை திசைகளில் பல தீச்சுவாலைகள்
+	Multiple Flames Various Length	பல்வேறு நீளங்களில் பல தீச்சுவாலைகள்
+	Octagon	எண்கோணம்
+	Odd Fields	ஒற்றைப் புலங்கள்
+	One Flame Along Path	பாதையின் வழியே ஒரு தீச்சுவாலை
+	Out From Center	மையத்திலிருந்து வெளியே
+	Oval	நீள்வட்டம்
+	Overlay Edge	மேலடுக்கு விளிம்பு
+	Palette Knife	பலேட் நைப்
+	Parallel	இணை
+	Patchwork	பேட்ச்வொர்க்
+	Pentagon	ஐங்கோணம்
+	Point	புள்ள,ி
+	Pointed	கூர்மையான
+	Pond Ripples	குளத்தில் அலைகள்
+	Pyramids	பிரமிடுகள்
+	Random	சீரற்ற
+	Right Diagonal	வலது மூலைவிட்ட
+	Rope	கயிறு
+	Roses	ரோஜாக்கள்
+	Sandstone	மணற்கல்
+	Scallops	ஸ்காலப்ஸ்
+	Sepia	செபியா
+	Short Lines	குறுகிய கோடுகள்
+	Short Strokes	குறுகிய வரிகள்
+	Simple	எளிய
+	Light Intensity	ஒளி அடர்த்தி
+	Spray Radius	ஸ்ப்ரே ஆரம்
+	Stroke Direction	வரி திசை
+	Graininess	துகள் தன்மை
+	Glow Amount	ஒளி அளவு
+	Clear Amount	தெளிவு அளவு
+	Distortion	சிதைவு
+	Ripple Size	அலை அளவு
+	Ripple Magnitude	அலை வீச்சு
+	Charcoal Area	கரி பகுதி
+	Chalk Area	சுண்ணாம்பு பகுதி
+	Charcoal Thickness	கரி தடிமன்
+	Light Dark Balance	ஒளி-இருள் சமநிலை
+	Foreground Level	முன்னிலை நிலை
+	Background Level	பின்னணி நிலை
+	Pattern Type	மாதிரி வகை
+	Image Balance	பட சமநிலை
+	Darkness	இருள் தன்மை
+	Fiber Length	நார் நீளம்
+	Crack Spacing	விரிசல் இடைவெளி
+	Crack Depth	விரிசல் ஆழம்
+	Crack Brightness	விரிசல் வெளிச்சம்
+	Grain Type	துகள் வகை
+	Tile Size	ஓடு அளவு
+	Grout Width	இணைப்பு அகலம்
+	Lighten Grout	கிரவுட்டை லேசாக்கு
+	Square Size	சதுர அளவு
+	Border Thickness	விளிம்பு தடிமன்
+	Correct Distortion	சிதைவைச் சரிசெய்
+	Correct Vignette	வின்னெட்டைச் சரிசெய்
+	Correct C A	வண்ணப் பிறழ்ச்சியைச் சரிசெய்
+	Auto Scale	தானியங்கு அளவு
+	Red Cyan	சிவப்பு - சியான்
+	Blue Yellow	நீலம் - மஞ்சள்
+	Vignette Amount	வின்னெட் அளவு
+	Vignette Midpoint	வின்னெட் நடுப்புள்ளி
+	Constraints	கட்டுப்பாடுகள்
+	Curve Highlights	வளைவு வெளிச்சங்கள்
+	Curve Lights	வளைவு ஒளி
+	Curve Darks	வளைவு இருள்
+	Curve Shadows	வளைவு நிழல்கள்
+	Curve Splits	வளைவுப் பிரிவுகள்
+	Point Curve	புள்ளி வளைவு
+	Point Curve Red	சிவப்பு புள்ளி வளைவு
+	Point Curve Green	பச்சை புள்ளி வளைவு
+	Point Curve Blue	நீல புள்ளி வளைவு
+	Hsl Hue	HSL நிறச்சாயல்
+	Hsl Sat	HSL செறிவூட்டல்
+	Hsl Lum	HSL வெளிச்சம்
+	Grade Shadows	தரம் நிழல்கள்
+	Grade Midtones	தரம் நடுத்தர டோன்கள்
+	Grade Highlights	தரம் வெளிச்சங்கள்
+	Grade Global	உலகளாவிய தரம்
+	Grade Blending	தரக் கலவை
+	Grade Balance	தரச் சமநிலை
+	Sine	சைன்
+	Sketch	ஓவிய வரைவு
+	Snowflakes	பனித்துகள்கள்
+	Sparkle	மினுமினுப்பு
+	Spatter	தெளிப்பு
+	Speckle	புள்ளிகள்
+	Spin	சுழற்று
+	Sprinkles	சிதறல்கள்
+	Squareness	சதுரத்தன்மை
+	Stagger	ஸ்டாகர்
+	Stained Glass	வர்ணம் பூசப்பட்ட கண்ணாடி
+	Star	நட்சத்திரம்
+	Stars	நட்சத்திரங்கள்
+	Stippled	புள்ளி வைக்கப்பட்ட
+	Stretch	நீட்டு
+	Teal Orange	டீல் & ஆரஞ்சு
+	Tiny Lens	சிறிய லென்ஸ்
+	To Center	மையத்திற்கு
+	Unaltered	மாற்றப்படாத
+	Underpainting	அடிப்பகுதி ஓவியம்
+	Underwater	நீருக்கடியில்
+	Upper	மேலே
+	Vertical Only	செங்குத்து மட்டும்
+	Vine With Flowers	மலர்களுடன் கூடிய கொடி
+	Vine With Leaves	இலைகளுடன் கூடிய கொடி
+	Violent	தீவிரமான
+	Warm	வெதுவெதுப்பான
+	Watercolor	நீர்வர்ணம்
+	Waves	அலைகள்
+	Wide Blurry	அகன்ற மங்கலான
+	Wide Sharp	அகன்ற கூர்மையான
+	Wrap	ரேப்
+	Zigzag	ஜிக்சாக்
+	Wetness	ஈரப்பதம்
+	AI Integrations	AI ஒருங்கிணைப்புகள்
+	Add Noise	சத்தத்தைச் சேர்
+	Apply Data Set	தரவுத் தொகுப்பைப் பயன்படுத்து
+	Apply Image	படத்தைப் பயன்படுத்து
+	Arbitrary	தன்னிச்சையான
+	Artboard from Group	குழுவிலிருந்து ஆர்ட்போர்டு
+	Artboard from Layers	அடுக்கிலிருந்து ஆர்ட்போர்டு
+	Artboards to Files	கோப்புகளுக்கு ஆர்ட்போர்டுகள்
+	Artboards to PDF	PDF-க்கு ஆர்ட்போர்டுகள்
+	Assign Profile	சுயவிவரத்தை ஒதுக்கு
+	At	இல்
+	Auto-Align Layers	அடுக்குகளைத் தானாக சீரமை
+	Auto-Blend Layers	அடுக்குகளைத் தானாக கல
+	Batch	தொகுதி
+	Border	விளிம்பு
+	Box Blur	பெட்டி மங்கல்
+	Calculations	கணக்கீடுகள்
+	Camera Raw	Camera Raw
+	Camera Raw Filter	Camera Raw வடிகட்டி
+	Channel1	சேனல் 1
+	Channel2	சேனல் 2
+	Channel3	சேனல் 3
+	Channel4	சேனல் 4
+	Clone	குளோன்
+	Color Decontaminate	வண்ண அகற்றுதல்
+	Color Halftone	வண்ண அரைப்புள்ளி
+	Color Lookup Tables	வண்ண தேடல் அட்டவணைகள்
+	Color Settings	வண்ண அமைப்புகள்
+	Color Table	வண்ண அட்டவணை
+	Conditional Mode Change	நிபந்தனைப் பயன்முறை மாற்றம்
+	Content-Aware Fill	உள்ளடக்க-அறிந்த நிரப்புதல்
+	Convert to Linked	இணைக்கப்பட்டதாக மாற்று
+	Convert to Profile	சுயவிவரமாக மாற்று
+	Crystallize	படிகமாக்கு
+	Data	தரவு
+	Data Sets as Files	கோப்புகளாக தரவுத் தொகுப்புகள்
+	De-Interlace	டி-இன்டர்லேஸ்
+	Define Brush Preset	தூரிகை முன்னமைவை வரையறு
+	Define Custom Shape	தனிப்பயன் வடிவத்தை வரையறு
+	Define Pattern	வடிவத்தை வரையறு
+	Defringe	விளிம்பு நீக்கு
+	Diffuse	பரவுதல்
+	Diffuse Glow	பரவிய ஒளிர்தல்
+	Displace	இடம்பெயர்வு
+	Do you want to save you made to “{name}” before quitting?	வெளியேறுவதற்கு முன் “{name}”-ல் நீங்கள் செய்த மாற்றங்களைச் சேமிக்க விரும்புகிறீர்களா?
+	Dust & Scratches	தூசி & கீறல்கள்
+	Export Contents	உள்ளடக்கங்களை ஏற்றுமதி செய்
+	Export Preferences	ஏற்றுமதி விருப்பத்தேர்வுகள்
+	Export/Import Presets	ஏற்றுமதி/இறக்குமதி முன்னமைவுகள்
+	Extrude	புடைப்பு
+	Fibers	நார்கள்
+	Field Blur	புல மங்கல்
+	File Info	கோப்புத் தகவல்
+	Filter Gallery	வடிகட்டி காட்சியகம்
+	Find and Replace Text	உரைக் கண்டுபிடித்து மாற்று
+	Fit Image	படத்திற்குப் பொருத்து
+	Flame	தீச்சுவாலை
+	Focus Area	கவனம் செலுத்தும் பகுதி
+	Gaussian Blur	காசியன் மங்கல்
+	Global Light	உலகளாவிய ஒளி
+	Group from Layers	அடுக்கிலிருந்து குழு
+	HDR Toning	HDR டோனிங்
+	High Pass	உயர் பாஸ்
+	Highlight	வெளிச்சம்
+	Image Processor	படச் செயலி
+	Install Plug-in	செருகுநிரலை நிறுவு
+	Interpret Footage	காட்சியை விளக்கு
+	Iris Blur	ஐரிஸ் மங்கல்
+	Jag	கூர்முனை
+	Label	லேபிள்
+	Layer Comps to Files	கோப்புகளுக்கு அடுக்குக் கலவைகள்
+	Layer Content Options	அடுக்கு உள்ளடக்க விருப்பங்கள்
+	Layer From Background	பின்னணியிலிருந்து அடுக்கு
+	Layer from Background	பின்னணியிலிருந்து அடுக்கு
+	Layers to Files	கோப்புகளுக்கு அடுக்குகள்
+	Legacy	லெகசி
+	Lens Blur	லென்ஸ் மங்கல்
+	Lens Correction	லென்ஸ் திருத்தம்
+	Lens Flare	லென்ஸ் ஒளிப்புகை
+	Lighting Effects	ஒளி விளைவுகள்
+	Liquify	லிக்யூஃபை
+	Lock Layers	அடுக்குகளைப் பூட்டு
+	Lum	லூம்
+	Match Color	வண்ணப் பொருத்தம்
+	Merge to HDR Pro	HDR Pro-க்கு இணை
+	Mezzotint	மெசோடின்ட்
+	Mosaic	மொசைக்
+	Motion Blur	இயக்க மங்கல்
+	Native file drag-and-drop is not supported on Wayland yet. Use File › Open, or run PhotoSplice under XWayland with `WAYLAND_DISPLAY= photosplice`.	Wayland-ல் சொந்த கோப்பு டிராக்-அண்ட்-டிராப் இன்னும் ஆதரிக்கப்படவில்லை. ஃபைல் › திற என்பதைப் பயன்படுத்தவும், அல்லது `WAYLAND_DISPLAY= photosplice` உடன் XWayland கீழ் PhotoSplice-ஐ இயக்கவும்.
+	Neon Glow	நியான் ஒளி (Neon Glow)
+	New Guide Layout	புதிய வழிகாட்டி தளமைப்பு
+	New Video Layer from File	கோப்பிலிருந்து புதிய வீடியோ அடுக்கு
+	Ocean Ripple	கடல் அலைகள்
+	Oil Paint	எண்ணெய் வண்ணம்
+	Open As	இவ்வாறு திற
+	Package	தொகுப்பு
+	Paint Daubs	வர்ண பூச்சுகள்
+	Path Blur	பாதை மங்கல்
+	Paths to Illustrator	இல்லுஸ்ட்ரேட்டருக்கு பாதைகள்
+	Photomerge	புகைப்பட இணைவு (Photomerge)
+	Picture Frame	படச்சட்டம்
+	Pinch	சுருக்கு (Pinch)
+	Place Embedded	உள்ளமைக்கப்பட்டதைச் சேர்
+	Place Linked	இணைக்கப்பட்டதைச் சேர்
+	Place Scale Marker	அளவுகோல் குறிப்பானைச் சேர்
+	Plastic Wrap	பிளாஸ்டிக் உறை
+	Pointillize	புள்ளிமயமாக்கல்
+	Polar Coordinates	துருவ ஆயத்தொலைவுகள்
+	Polar To Rectangular	துருவத்திலிருந்து செவ்வகத்திற்கு
+	Poster Edges	சுவரொட்டி ஓரங்கள்
+	Preset Manager	முன்னமை மேலாளர்
+	Profile	சுயவிவரம்
+	Radial Blur	ஆரை மங்கல்
+	Raw Defaults	இயல்புநிலை Raw அமைப்புகள்
+	Rectangular To Polar	செவ்வகத்திலிருந்து துருவத்திற்கு
+	Reduce Noise	இரைச்சலைக் குறை
+	Relink to File	கோப்புடன் மீண்டும் இணை
+	Render Video	வீடியோ ரெண்டர் செய்
+	Replace Color	வண்ணத்தை மாற்று
+	Replace Contents	உள்ளடக்கங்களை மாற்று
+	Replace Footage	காட்சிப்பொருளை மாற்று
+	Resolve Missing Fonts	விடுபட்ட எழுத்துருக்களைத் தீர்க்கவும்
+	Ripple	அலைவு (Ripple)
+	Rough Pastels	கரடுமுரடான பாஸ்டல்கள்
+	Sat	தெரிவுநிலை செறிவு (Sat)
+	Save a Copy	நகலைச் சேமி
+	Save for Web (Legacy)	வலிக்காகச் சேமி (பழையது)
+	Scale Effects	அளவுகள் விளைவுகள்
+	Script Events Manager	ஸ்கிரிப்ட் நிகழ்வுகள் மேலாளர்
+	Search menus	மெனுக்களைத் தேடு
+	Seed	விதை (Seed)
+	Select and Mask	தேர்ந்தெடுத்து முகமூடியிடு
+	Set Measurement Scale	அளவீட்டு அளவை அமை
+	Shadows/Highlights	நிழல்கள்/வெளிச்சங்கள்
+	Shape Blur	வடிவ மங்கல்
+	Shear	சாய்வு (Shear)
+	Smart Blur	ஸ்மார்ட் மங்கல்
+	Smart Sharpen	ஸ்மார்ட் கூர்மைப்படுத்தல்
+	Smudge Stick	ஸ்மட் ஸ்டிக்
+	Solid Color	திட வண்ணம்
+	Spherize	கோளமாக்கு
+	Spin Blur	சுழற்சி மங்கல்
+	Spot	புள்ளி (Spot)
+	Sprayed Strokes	தெளிக்கப்பட்ட பக்கவாதம்
+	Strokes	பக்கவாதம் (Strokes)
+	Sumi-e	சுமி-இ (Sumi-e)
+	Surface Blur	பரப்பு மங்கல்
+	Texturizer	இழைமமாக்கி
+	Tiles	ஓடுகள்
+	Tilt-Shift	டில்ட்-ஷிப்ட்
+	Trace Contour	சுவடு kontur
+	Trap	டிராப் (Trap)
+	Tree	மரம்
+	Trim	விளிம்புகளை வெட்டு (Trim)
+	Turbulent	கொந்தளிப்பான
+	Twirl	சுழல் (Twirl)
+	Unsharp Mask	கூர்மை நீக்கு முகமூடி
+	Use File › Open to open an image.	படத்தைத் திறக்க கோப்பு › திற என்பதைப் பயன்படுத்தவும்.
+	Vanishing Point	மறைப்புப் புள்ளி (Vanishing Point)
+	Variable Data Sets	மாறித் தரவுத் தொகுப்புகள்
+	Video Frames to Layers	வீடியோ பிரேம்களை அடுக்குகளாக மாற்று
+	WIA Support	WIA ஆதரவு
+	Warp Text	உரையை வளை
+	Wind	காற்று
+	ZigZag	ஜிக்ஜாக்
+	Vertical Type Tool	செங்குத்து எழுத்துருக் கருவி
+	About {app}	{app} பற்றி
+	Hide {app}	{app}-ஐ மறை
+	Quit {app}	{app}-விலிருந்து வெளியேறு
+	Services	சேவைகள்
+	Hide Others	மற்றவற்றை மறை
+	Lut	LUT
+	Cooling L B B	குளிரூட்டும் L B B
+	Cooling80	குளிரூட்டும் 80
+	Cooling82	குளிரூட்டும் 82
+	Hsb	HSB
+	Hsl	HSL
+	Movie Prime	திரைப்பட முதன்மை
+	Prime105	பிரைம் 105
+	Prime35	பிரைம் 35
+	Rgb	RGB
+	Warming L B A	வெப்பமூட்டும் L B A
+	Warming81	வெப்பமூட்டும் 81
+	Warming85	வெப்பமூட்டும் 85
+	Good	நன்று
+	Best	சிறந்தது
+	Adjustment Properties	சரிசெய்தல் பண்புகள்
+	Default Foreground and Background Colors	முன்னிருப்பு முன்னணி மற்றும் பின்னணி வண்ணங்கள்
+	Move Layer	அடுக்கை நகர்த்து
+	Rectangular Selection	செவ்வகத் தேர்வு
+	Reorder Layer	அடுக்கை மறுவரிசைப்படுத்து
+	Select Layer	அடுக்கைத் தேர்ந்தெடு
+	Set Colors	வண்ணங்களை அமை
+	Switch Foreground and Background Colors	முன்னணி மற்றும் பின்னணி வண்ணங்களை மாற்று
+	Target	இலக்கு
+	Make Work Path…	பணிப் பாதையை உருவாக்கு…
+	Create Vector Mask	வெக்டர் முகமூடியை உருவாக்கு
+	Make Selection…	தேர்வை உருவாக்கு…
+	Fill Path…	பாதையை நிரப்பு…
+	Clipping Path…	வெட்டுப் பாதை…
+	Free Transform Path	இலவச மாற்றுப் பாதை
+	Unite Shapes at Overlap	ஒன்றோடொன்று வெட்டும் வடிவங்களை இணை
+	Subtract Shapes at Overlap	ஒன்றோடொன்று வெட்டும் வடிவங்களைக் கழி
+	Copy Fill	நிரப்புதலை நகலெடு
+	Copy Complete Stroke	முழுமையான பக்கவாதத்தை நகலெடு
+	Paste Fill	நிரப்புதலை ஒட்டு
+	Paste Complete Stroke	முழுமையான பக்கவாதத்தை ஒட்டு
+	Dark Gray	கருமை சாம்பல்
+	Medium Gray	நடுத்தர சாம்பல்
+	Select Custom Color…	தனிப்பயன் வண்ணத்தைத் தேர்ந்தெடு…
+	Color Picker (Custom Canvas Color)	வண்ணத் தேர்வி (தனிப்பயன் கேன்வாஸ் வண்ணம்)
+	Duplicate Channel	சேனலின் நகலை உருவாக்கு
+	Delete Channel	சேனலை நீக்கு
+	Rename Channel…	சேனலை மறுபெயரிடு…
+	Merge Spot Channel	ஸ்பாட் சேனலை இணை
+	Convert to Alpha Channel	ஆல்பா சேனலாக மாற்று
+	Exit Quick Mask	விரைவு முகமூடியிலிருந்து வெளியேறு
+	New Channel…	புதிய சேனல்…
+	New Spot Channel…	புதிய ஸ்பாட் சேனல்…
+	Split Channels	சேனல்களைப் பிரி
+	Merge Channels…	சேனல்களை இணை…
+	Color Indicates Masked Areas	வண்ணம் முகமூடி இடப்பட்ட பகுதிகளைக் குறிக்கிறது
+	Color Indicates Selected Areas	வண்ணம் தேர்ந்தெடுக்கப்பட்ட பகுதிகளைக் குறிக்கிறது
+	✓ Color Indicates Masked Areas	✓ வண்ணம் முகமூடி இடப்பட்ட பகுதிகளைக் குறிக்கிறது
+	✓ Color Indicates Selected Areas	✓ வண்ணம் தேர்ந்தெடுக்கப்பட்ட பகுதிகளைக் குறிக்கிறது
+	Up	மேலே
+	To	வரை
+	Shallow	மேலோட்டமான
+	Deep	ஆழமான
+	Blend Interior Effects as Group	உள்ளக விளைவுகளை ஒரு குழுவாகக் கலக்கு
+	Blend Clipped Layers as Group	வெட்டப்பட்ட அடுக்குகளை ஒரு குழுவாகக் கலக்கு
+	Transparency Shapes Layer	வெளிப்படைத்தன்மை வடிவ அடுக்கு
+	Layer Mask Hides Effects	அடுக்கு முகமூடி விளைவுகளை மறைக்கிறது
+	Vector Mask Hides Effects	வெக்டர் முகமூடி விளைவுகளை மறைக்கிறது
+	General Blending	பொதுக் கலவை
+	This Layer:	இந்த அடுக்கு:
+	Underlying Layer:	அடிமட்ட அடுக்கு:
+	Nothing to paste: the clipboard holds no image	ஒட்ட ஏதுமில்லை: கிளிப் போர்டில் படம் எதுவும் இல்லை
+	Preferences saved	விருப்பத்தேர்வுகள் சேமிக்கப்பட்டன
+	Invalid panel layout; restored the default dock	செல்லுபடியாகாத பேனல் தளமைப்பு; இயல்புநிலை டாக் மீட்டமைக்கப்பட்டது
+	Preferences were reset: {error}	விருப்பத்தேர்வுகள் மீட்டமைக்கப்பட்டன: {error}
+	Recovered {name}	மீட்டெடுக்கப்பட்டது: {name}
+	Couldn't save preferences: {error}. Retrying…	விருப்பத்தேர்வுகளைச் சேமிக்க முடியவில்லை: {error}. மீண்டும் முயற்சிக்கிறது…
+	Autosave failed: {error}	தானியங்கு சேமிப்பு தோல்வியடைந்தது: {error}
+	Exported presets to {path}	{path}-க்கு முன்னமைவுகள் ஏற்றுமதி செய்யப்பட்டன
+	Ran script {name}	ஸ்கிரிப்ட் இயக்கப்பட்டது: {name}
+	Sent to the printer ({spooler})	அச்சுப்பொறிக்கு அனுப்பப்பட்டது ({spooler})
+	Printed to {path}	{path}-க்கு அடிக்கப்பட்டது
+	Exported {path} ({size})	ஏற்றுமதி செய்யப்பட்டது: {path} ({size})
+	Exported {path}	ஏற்றுமதி செய்யப்பட்டது: {path}
+	Added swatch {name}	மாதிரி சேர்க்கப்பட்டது: {name}
+	Step {step} ({id}) failed: {error}	படி {step} ({id}) தோல்வியடைந்தது: {error}
+	Could not rename the action: {error}	செயலை மறுபெயரிட முடியவில்லை: {error}
+	Action playback failed: {error}	செயல் இயக்கம் தோல்வியடைந்தது: {error}
+	Clone source set at {x}, {y}	{x}, {y}-ல் க்ளோன் ஆதாரம் அமைக்கப்பட்டது
+	Color management: {error}	வண்ண மேலாண்மை: {error}
+	Opened {url}	{url} திறக்கப்பட்டது
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	தனிப்பயன் வடிவம் இல்லை \\"{name}\\": விருப்பப் பட்டையில் அல்லது சாளரம் › வடிவங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்
+	Saved a copy as {path}	{path}-ஆக நகல் சேமிக்கப்பட்டது
+	Exported contents to {path}	{path}-க்கு உள்ளடக்கங்கள் ஏற்றுமதி செய்யப்பட்டன
+	{label} is not available: {reason}	{label} கிடைக்கவில்லை: {reason}
+	Saved {path}; image assets: {n} in {dir}	{path} சேமிக்கப்பட்டது; பட சொத்துகள்: {dir}-ல் {n}
+	{message} (notes: {n}; {warning})	{message} (குறிப்புகள்: {n}; {warning})
+	Preferences can't be saved	விருப்பத்தேர்வுகளைச் சேமிக்க முடியாது
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice தொடர்ந்து முயற்சிக்கிறது; சேமிப்பு வெற்றி பெறும் வரை, அது மூடப்படும்போது விருப்பத்தேர்வு மாற்றங்கள் இழக்கப்படும்.
+	GPU retry scheduled	GPU மறுமுயற்சி திட்டமிடப்பட்டுள்ளது
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	GPU முடுக்கத்தை மீண்டும் முயற்சிக்க உங்கள் வேலையைச் சேமித்து PhotoSplice-ஐ மறுதொடக்கம் செய்யுங்கள். இந்த அமர்வுக்கு CPU ரெண்டரிங் செயலில் இருக்கும்.
+	GPU device was lost; using the CPU renderer.	GPU சாதனம் இழக்கப்பட்டது; CPU ரெண்டரர் பயன்படுத்தப்படுகிறது.
+	GPU error; using the CPU renderer.	GPU பிழை; CPU ரெண்டரர் பயன்படுத்தப்படுகிறது.
+	Couldn't open {name}: {error}	{name}-ஐத் திறக்க முடியவில்லை: {error}
+	Toggle the Brush Settings panel	பிரஷ் அமைப்புகள் பேனலை மாற்று
+	New Brush Preset	புதிய பிரஷ் முன்னமைவு
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	இணைப்பை நீக்கு
+	Link	இணை
+	layer mask	அடுக்கு முகமூடி
+	vector mask	வெக்டர் முகமூடி
+	Commit transform	மாற்றத்தைச் சமர்ப்பி
+	Cancel transform	மாற்றத்தை ரத்துசெய்
+	Scroll menu up	மெனுவை மேலே உருட்டு
+	Scroll menu down	மெனுவை கீழே உருட்டு
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	தொடர்வதற்கு முன்பு இந்த உரை அடுக்கு ராஸ்டர் செய்யப்பட வேண்டும். அதன் உரை இனி திருத்தப்படாது. உரையை ராஸ்டர் செய்யவா?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	தொடர்வதற்கு முன்பு இந்த வடிவ அடுக்கு ராஸ்டர் செய்யப்பட வேண்டும். இது இனி வடிவமாகத் திருத்தப்படாது. வடிவத்தை ராஸ்டர் செய்யவா?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	தொடர்வதற்கு முன்பு இந்த ஸ்மார்ட் ஆப்ஜெக்ட் ராஸ்டர் செய்யப்பட வேண்டும். அதன் உள்ளடக்கங்கள் இனி திருத்தப்படாது. ஸ்மார்ட் ஆப்ஜெக்ட்டை ராஸ்டர் செய்யவா?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	தொடர்வதற்கு முன்பு இந்த நிரப்பு அடுக்கு ராஸ்டர் செய்யப்பட வேண்டும். அதன் நிரப்பு உள்ளடக்கம் இனி திருத்தப்படாது. அடுக்கை ராஸ்டர் செய்யவா?
+	This layer must be rasterized before proceeding.	தொடர்வதற்கு முன்பு இந்த அடுக்கு ராஸ்டர் செய்யப்பட வேண்டும்.
+	Color Picker (Background Color)	வண்ணத் தேர்வி (பின்னணி வண்ணம்)
+	Color Picker (Foreground Color)	வண்ணத் தேர்வி (முன்னணி வண்ணம்)
+	Adwaita (Light)	Adwaita (வெளுப்பு)
+	Adwaita (Dark)	Adwaita (இருள்)
+	Breeze Light	Breeze வெளுப்பு
+	Breeze Dark	Breeze இருள்
+	Solarized Dark	சோலரைஸ்டு இருள்
+	Open Recent is unavailable on the web	சமீபத்தியதைத் திற இணையத்தில் கிடைக்கவில்லை
+	Graphics adapter: {adapter}	গ্রাফிக்ஸ் அடாப்டர்: {adapter}
+	Backend: {backend} ({type})	பின்னணி: {backend} ({type})
+	Driver: {driver}	இயக்கி: {driver}
+	GPU backend preference: {backend}	GPU பின்னணி விருப்பத்தேர்வு: {backend}
+	Selected at launch: {backend}	தொடக்கத்தில் தேர்ந்தெடுக்கப்பட்டது: {backend}
+	Image compositor: {processor}	படக் கலவை: {processor}
+	Fallback: {reason}	மாற்று வழி: {reason}
+	This session: {reason}	இந்த அமர்வு: {reason}
+	Window renderer: {renderer}	சாளர ரெண்டரர்: {renderer}
+	Software adapter	மென்பொருள் அடாப்டர்
+	Graphics adapter	கிராபிக்ஸ் அடாப்டர்
+	unknown	அறியப்படாதது
+	unknown type	அறியப்படாத வகை
+	auto	தானியங்கி
+	Platform: {os} {arch}	தளம்: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	முந்தைய வாசிப்பு பராமரிக்கப்படுகிறது; கடைசி மீள் வாசிப்பு தோல்வியடைந்தது: {reason}
+	Monitor profile: {profile}	மானிட்டர் சுயவிவரம்: {profile}
+	Display profiles: {reason}	காட்சி சுயவிவரங்கள்: {reason}
+	Monitor profile in use on {display}: {profile}	{display}-ல் பயன்பாட்டில் உள்ள மானிட்டர் சுயவிவரம்: {profile}
+	Monitor profile in use: {profile}	பயன்பாட்டில் உள்ள மானிட்டர் சுயவிவரம்: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	கேன்வாஸ் sRGB ஆகக் காட்டப்படுகிறது. திருத்து › வண்ண அமைப்புகளில் ஒரு மானிட்டர் சுயவிவரத்தைத் தேர்ந்தெடுக்கவும்.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	{display}-ல் உள்ள கேன்வாஸ் sRGB ஆகக் காட்டப்படுகிறது. திருத்து › வண்ண அமைப்புகளில் ஒரு மானிட்டர் சுயவிவரத்தைத் தேர்ந்தெடுக்கவும்.
+	Display profile not used	காட்சி சுயவிவரம் பயன்படுத்தப்படவில்லை
+	Monitor profile on {display} (main window): {profile}	{display} (முதன்மை சாளரம்)-ல் மானிட்டர் சுயவிவரம்: {profile}
+	Monitor profile on {display}: {profile}	{display}-ல் மானிட்டர் சுயவிவரம்: {profile}
+	manual	கைமுறை
+	fallback	மாற்று வழி
+	Importing {what} from {file}…	{file}-லிருந்து {what} ஏற்றுமதி செய்யப்படுகிறது…
+	brushes	பிரஷ்கள்
+	gradients	கிரேடியண்டுகள்
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	{file}-லிருந்து {n} பிரஷ் இறக்குமதி செய்யப்பட்டது|{file}-லிருந்து {n} பிரஷ்கள் இறக்குமதி செய்யப்பட்டன
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	{file}-லிருந்து {n} கிரேடியண்ட் இறக்குமதி செய்யப்பட்டது|{file}-லிருந்து {n} கிரேடியண்டுகள் இறக்குமதி செய்யப்பட்டன
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	{file}-லிருந்து {n} பேட்டர்ன் இறக்குமதி செய்யப்பட்டது|{file}-லிருந்து {n} பேட்டர்ன்கள் இறக்குமதி செய்யப்பட்டன
+	Data Set: {name}  ({index}/{total})	தரவுத் தொகுப்பு: {name}  ({index}/{total})
+	(none)	(எதுவுமில்லை)
+navigator	Zoom	பெருக்குதல் (Zoom)
+	Apply {option}: {state}	{option}-ஐப் பயன்படுத்து: {state}
+	on	செயலில்
+	off	செயலற்றது
+	This adjustment ({key}) is kept as imported and can't be edited yet.	இந்தச் சரிசெய்தல் ({key}) இறக்குமதி செய்யப்பட்டபடியே வைக்கப்பட்டுள்ளது, இன்னும் திருத்த முடியாது.
+	Join the ArtCraft Discord ({url})	ArtCraft டிஸ்கார்டில் இணையுங்கள் ({url})
+	{index} of {total}	{total}-ல் {index}
+	{shortcut} assigned.	{shortcut} ஒதுக்கப்பட்டது.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	{shortcut} ஏற்கனவே {commands}-ஆல் பயன்படுத்தப்படுகிறது, மேலும் நீங்கள் சரி என்பதைக் கிளிக் செய்யும் போது அது அதிலிருந்து அகற்றப்படும்.
+	Object Finder	பொருள் கண்டுபிடிப்பான்
+	No object found there — drag a rectangle around it	அங்கு எந்தப் பொருளும் கண்டறியப்படவில்லை — அதைச் சுற்றி ஒரு செவ்வகத்தை இழுக்கவும்
+	Remove after each stroke	ஒவ்வொரு பக்கவாட்டுத் தூரிகை வீச்சுக்குப் பிறகும் அகற்று
+	Apply the removal ({key})	அகற்றுதலைப் பயன்படுத்து ({key})
+	Strokes to remove: {n} (Enter applies, Esc cancels)	அகற்ற வேண்டிய வீச்சுகள்: {n} (Enter செயல்படுத்துகிறது, Esc ரத்து செய்கிறது)
+	Show home recent files	முகப்பு சமீபத்திய கோப்புகளைக் காட்டு
+	Clear Brush Controls	தூரிகைக் கட்டுப்பாடுகளை அழி
+	Reset All Locked Settings	பூட்டப்பட்ட அனைத்து அமைப்புகளையும் மீட்டமை
+	Copy Texture to Other Tools	வடிவமைப்பை (Texture) பிற கருவிகளுக்கு நகலெடு
+	Load Actions…	செயல்களை ஏற்று…
+	Save Actions…	செயல்களைச் சேமி…
+	{name} (Photoshop)	{name} (Photoshop)
+	{message} ({note})	{message} ({note})
+@plural	Loaded {n} action from {file}|Loaded {n} actions from {file}	{file}-லிருந்து {n} செயல் ஏற்றப்பட்டது|{file}-லிருந்து {n} செயல்கள் ஏற்றப்பட்டன
+@plural	{n} step has no PhotoSplice equivalent yet|{n} steps have no PhotoSplice equivalent yet	{n} படிநிலைக்கு PhotoSplice சமமான அம்சம் இன்னும் இல்லை|{n} படிநிலைகளுக்கு PhotoSplice சமமான அம்சங்கள் இன்னும் இல்லை
+@plural	Saved {n} action to {file}|Saved {n} actions to {file}	{file}-ல் {n} செயல் சேமிக்கப்பட்டது|{file}-ல் {n} செயல்கள் சேமிக்கப்பட்டன
+@plural	{n} step with no Photoshop equivalent left out|{n} steps with no Photoshop equivalent left out	Photoshop சமமான அம்சம் இல்லாத {n} படிநிலை விட்டுவிடப்பட்டது|Photoshop சமமான அம்சங்கள் இல்லாத {n} படிநிலைகள் விட்டுவிடப்பட்டன
+	File Naming	கோப்பு பெயரிடல்
+	Starting serial	தொடக்க வரிசை எண்
+	Insert Stop…	நிறுத்தத்தைச் செருகு…
+	Save Set…	தொகுப்பைச் சேமி…
+	Message:	செய்தி:
+	Allow Continue	தொடர அனுமதிக்க
+	Show dialog during playback	இயக்கத்தின் போது உரையாடல் பெட்டியைக் காட்டு
+	Select an action first	முதலில் ஒரு செயலைத் தேர்ந்தெடுக்கவும்
+	Action playback stopped	செயல் இயக்கம் நிறுத்தப்பட்டது
+	Step {step} is waiting for its dialog	{step} படிநிலை அதன் உரையாடல் பெட்டிக்காகக் காத்திருக்கிறது
+@plural	{n} action|{n} actions	{n} செயல்|{n} செயல்கள்
+	Background (Default)	பின்னணி (இயல்புநிலை)
+	Include All Subfolders	அனைத்து துணைக்கோப்புறைகளையும் சேர்
+	Auto Add/Delete	தானியங்கு சேர்/நீக்கு
+	Don't also tick Mirror Image in Print Settings…: the two flips cancel out.	அச்சு அமைப்புகளில்… 'கண்ணாடிப் பிம்பம்' (Mirror Image) என்பதையும் குறிக்க வேண்டாம்: இரண்டும் ஒன்றை ஒன்று ரத்து செய்யும்.
+	Print Settings…	அச்சு அமைப்புகள்…
+	Remember to turn off the printer's own colour management in Print Settings…	அச்சுப்பொறியின் சொந்த வண்ண மேலாண்மையை அச்சு அமைப்புகளில் அணைக்க நினைவில் கொள்ளுங்கள்…
+	Sent to {printer}	{printer}-க்கு அனுப்பப்பட்டது
+	set in Print Settings…	அச்சு அமைப்புகளில் அமைக்கப்பட்டுள்ளது…
+	ICO is limited to 256 × 256 pixels	ICO வரம்பு 256 × 256 பிக்சல்கள் மட்டுமே
+	Use the embedded profile ({profile})	உட்பொதிக்கப்பட்ட சுயவிவரத்தைப் பயன்படுத்து ({profile})
+	Convert to the working space ({profile})	வேலை செய்யும் இடைவெளிக்கு மாற்று ({profile})
+	Remember this choice for future images	எதிர்காலப் படங்களுக்கு இந்தத் தேர்வை நினைவில் கொள்
+	Turn the prompt back on with Ask On Mismatch in Edit › Color Settings.	Edit › Color Settings என்பதில் Ask On Mismatch மூலம் வினவலை மீண்டும் இயக்கவும்.
+	Button Mode	பொத்தான் பயன்முறை
+	Button Mode On	பொத்தான் பயன்முறை இயக்கத்தில் உள்ளது
+	Darken Interface	இடைமுகத்தைச் டார்க் ஆக்கு
+	Lighten Interface	இடைமுகத்தை லைட் ஆக்கு
+	Technique	தொழில்நுட்பம்
+	Chisel Hard	கடின உளி (Chisel Hard)
+	Chisel Soft	மென்மையான உளி (Chisel Soft)
+	Open color-less EXR as ACEScg	வண்ணம் இல்லாத EXR கோப்புகளை ACEScg ஆகத் திற
+	Adobe-rgb-compat	Adobe RGB (இணக்கமானது)
+	Arc Lower	கீழ் வில் (Arc Lower)
+	Arc Upper	மேல் வில் (Arc Upper)
+	Arrows	அம்புக்குறிகள்
+	Ask On Mismatch	பொருந்தாத போது கேள்
+	Ask On Missing	விடுபட்ட போது கேள்
+	Ask On Paste	ஒட்டும் போது கேள்
+	Based On	இதன் அடிப்படையில்
+	Basic Latin	அடிப்படை லத்தீன்
+	Bend	வளைவு (Bend)
+	Blend Text Gamma	உரை கலப்பு காமா (Gamma)
+	Bloat	வீக்கம் (Bloat)
+	Bpc	கருப்புப் புள்ளி இழப்பீடு (Bpc)
+	Coated-cmyk	பூசப்பட்ட CMYK (Coated CMYK)
+	Convert	மாற்று
+	Currency	நாணயங்கள்
+	Cyrillic	சிரிலிக் (Cyrillic)
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	வெட்டுப் பெட்டியை இழுக்கவும் · நகர்த்த உள்ளே இழுக்கவும் · விளிம்புகள் அளவை மாற்றும் ({ratio} விகிதம், {centre} மையம்) · வரையும்போது Space நகர்த்தும் · {commit} உறுதி செய்யும் · Esc ரத்து செய்யும்
+	Drag: draw freehand · Release on the start point: close	இழு: கைவழியாக வரை · தொடக்கப் புள்ளியில் விடு: மூடு
+	Forward Warp	முன்னோக்கி விலகல் (Forward Warp)
+	Freeze Lasso	உறைபனி லாசோ (Freeze Lasso)
+	Freeze Mask	உறைபனி முகமூடி (Freeze Mask)
+	Gray-gamma-2.2	சாம்பல் காமா 2.2
+	Greek	கிரேக்கம்
+	Horizontal Distortion	கிடைமட்ட சிதைவு
+	Intent	நோக்கம் (Intent)
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	கெர்னிங்: அளவீடுகள், ஆப்டிகல் அல்லது 1/1000 em இல் ஒரு மதிப்பு (கேரட்டில் Alt+←/→)
+	Latin 1	லத்தீன் 1
+	Latin Extended-A	லத்தீன் நீட்டிக்கப்பட்ட-A
+	Latin Extended-B	லத்தீன் நீட்டிக்கப்பட்ட-B
+	Linear-srgb	நேரியல் sRGB
+	Mask Channel	முகமூடி கால் (Mask Channel)
+	Mask None	முகமூடி இல்லை
+	Math Symbols	கணித குறியீடுகள்
+	Monitor Profile	மானிட்டர் சுயவிவரம்
+	Numbers	எண்கள்
+	Pick Color From Image	படத்திலிருந்து வண்ணத்தைத் தேர்ந்தெடு
+	Policy Cmyk	CMYK கொள்கை
+	Policy Gray	சாம்பல் கொள்கை
+	Policy Rgb	RGB கொள்கை
+	Prophoto-compat	ProPhoto RGB (இணக்கமானது)
+	Pucker	சுருக்கு (Pucker)
+	Push Left	இடதுபுறம் தள்ளு
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	அனைத்தையும் மீண்டும் உருவாக்கு
+	Save Path	பாதையைச் சேமி
+	Sgray	sGray
+	Source Channel	மூல கால் (Source Channel)
+	Source Invert	மூலத் தலைகீழ்
+	Source1 Channel	மூலம்1 கால்
+	Source1 Invert	மூலம்1 தலைகீழ்
+	Source2 Channel	மூலம்2 கால்
+	Source2 Invert	மூலம்2 தலைகீழ்
+	Temporary	தற்காலிகமானது
+	Thaw Mask	உருகு முகமூடி (Thaw Mask)
+	Twirl Clockwise	வலஞ்சுழி சுழற்சி
+	Twirl Counterclockwise	இடஞ்சுழி சுழற்சி
+	Vertical Distortion	செங்குத்து சிதைவு
+	Working Cmyk	வேலை செய்யும் CMYK
+	Working Gray	வேலை செய்யும் சாம்பல்
+	Working Rgb	வேலை செய்யும் RGB
+	blue	நீலம்
+	gray	சாம்பல்
+	green	பச்சை
+	none	எதுவுமில்லை
+	orange	ஆரஞ்சு
+	red	சிவப்பு
+	violet	ஊதா
+	yellow	மஞ்சள்
+	Export As: {name}	இவ்வாறு ஏற்றுமதி செய்: {name}
+	Color Sampler Tool	வண்ண மாதிரி கருவி (Color Sampler Tool)
+	Proof Setup…	ப்ரூஃப் அமைப்பு…
+	Toggle Layer Mask Overlay	அடுக்கு முகமூடி மேலடுக்கை மாற்று
+	Increase Type Size	உரை அளவை அதிகரி
+	Decrease Type Size	உரை அளவைக் குறை
+	Increase Type Size by 10	உரை அளவை 10 ஆல் அதிகரி
+	Decrease Type Size by 10	உரை அளவை 10 ஆல் குறை
+	Target Composite Channel	இணைப்புக் காலைக் குறிவை
+	Target Channel 3	கால் 3-ஐக் குறிவை
+	Target Channel 4	கால் 4-ஐக் குறிவை
+	Target Channel 5	கால் 5-ஐக் குறிவை
+	Target Channel 6	கால் 6-ஐக் குறிவை
+	Target Channel 7	கால் 7-ஐக் குறிவை
+	Target Channel 8	கால் 8-ஐக் குறிவை
+	Target Channel 9	கால் 9-ஐக் குறிவை
+	Fill with Foreground Color	முன்னணி வண்ணத்தால் நிரப்பு
+	Fill with Background Color	பின்னணி வண்ணத்தால் நிரப்பு
+	Fill with Foreground Color, Preserve Transparency	முன்னணி வண்ணத்தால் நிரப்பு, வெளிப்படைத்தன்மையைப் பாதுகா
+	Fill with Background Color, Preserve Transparency	பின்னணி வண்ணத்தால் நிரப்பு, வெளிப்படைத்தன்மையைப் பாதுகா
+	Decrease Brush Size	தூரிகை அளவைக் குறை
+	Increase Brush Size	தூரிகை அளவை அதிகரி
+	Decrease Brush Hardness	தூரிகை கடினத்தன்மையைைக் குறை
+	Increase Brush Hardness	தூரிகை கடினத்தன்மையை அதிகரி
+	Space	இடைவெளி (Space)
+	Hand Tool (hold)	கை கருவி (பிடித்துக் கொள்ளவும்)
+	Zoom In (hold, drag to scrub)	பெரிதாக்கு (பிடித்துக் கொள்ளவும், ஸ்க்ரப் செய்ய இழுக்கவும்)
+	Zoom Out (hold)	சிறிதாக்கு (பிடித்துக் கொள்ளவும்)
+	Erase with Brush or Pencil (hold)	தூரிகை அல்லது பென்சிலால் அழிக்கவும் (பிடித்துக் கொள்ளவும்)
+	Author Title	ஆசிரியர் பதவி
+	Copyright Url	பதிப்புரிமை URL
+	Title	தலைப்பு
+	Working-cmyk	வேலை செய்யும் CMYK
+	Simulate Paper	காகிதத்தைப் பாசாங்கு செய் (Simulate Paper)
+	Warming Filter (85)	வெப்பமூட்டும் வடிகட்டி (85)
+	Cw	வலஞ்சுழி (Cw)
+	Ccw	இடஞ்சுழி (Ccw)
+	Nearest	அருகிலுள்ளவை (Nearest)
+	R G B	R G B
+	W:	அ:
+	A:	ஆ:
+	Pattern Fill…	படிம நிரப்புதல்…
+	Any	எதுவும்
+	Cmyk	CMYK
+	Dont Enlarge	பெரிதாக்க வேண்டாம்
+	Change Find	மாற்றித் தேடு
+	Case Sensitive	எழுத்து வழக்கு பொருத்தம் (Case Sensitive)
+	Whole Word	முழு வார்த்தை
+	Forward	முன்னோக்கி
+	Checkerboard	கட்டம் (Checkerboard)
+	The document does not have an embedded colour profile. Working space: {working}.	ஆவணத்தில் உட்பொதிக்கப்பட்ட வண்ண சுயவிவரம் இல்லை. வேலை செய்யும் இடைவெளி: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	ஆவணத்தில் வேலை செய்யும் இடைவெளியுடன் பொருந்தாத உட்பொதிக்கப்பட்ட வண்ண சுயவிவரம் உள்ளது.\\nஉட்பொதிக்கப்பட்டது: {embedded}\\nவேலை செய்வது: {working}
+cameraRaw	Balance	சமநிலை
+cameraRaw	Clarity	தெளிவு
+cameraRaw	Color Mixer	வண்ண கலப்பி
+cameraRaw	Contrast	மாறுபாடு
+cameraRaw	Curve	வளைவு
+cameraRaw	Dehaze	மூடுபனி நீக்கம்
+cameraRaw	Detail	விவரம்
+cameraRaw	Effects	விளைவுகள்
+cameraRaw	Exposure	வெளிப்பாடு
+cameraRaw	Feather	இறகு விளிம்பு
+cameraRaw	Highlights	வெள்ளொளிகள்
+cameraRaw	Midpoint	நடுப்புள்ளி
+cameraRaw	Midtones	நடுநிழல்கள்
+cameraRaw	Radius	ஆரம்
+cameraRaw	Roundness	வட்டத்தன்மை
+cameraRaw	Saturation	செறிவு
+cameraRaw	Shadows	நிழல்கள்
+cameraRaw	Size	அளவு
+cameraRaw	Texture	வகைப்பாடு (Texture)
+colorRange	Invert	தலைகீழாக்கு
+document	Orientation	திசைமுக அமைப்பு
+layerLabel	Magenta	மெஜந்தா
+layerLabel	Red	சிவப்பு
+layers	Fill	நிரப்பு
+layers	Fill:	நிரப்பு:
+shape	Appearance	தோற்றம்
+	Edit Selected Guides	தேர்ந்தெடுக்கப்பட்ட வழிகாட்டிகளைத் திருத்து
+	Clear Selected Guides	தேர்ந்தெடுக்கப்பட்ட வழிகாட்டிகளை அழி
+	Delete this set	இந்தத் தொகுப்பை நீக்கு
+	New Set…	புதிய தொகுப்பு…
+	PhotoSplice Defaults	PhotoSplice இயல்புநிலைகள்
+	Save a list of these shortcuts as a web page	இந்த குறுக்குவழிகளின் பட்டியலை வலைப்பக்கமாகச் சேமி
+	Save the changes to this set	இந்தத் தொகுப்பில் செய்யப்பட்ட மாற்றங்களைச் சேமி
+	Save these shortcuts as a .kys file	இந்த குறுக்குவழிகளை .kys கோப்பாகச் சேமி
+	Save these shortcuts as a new set	இந்த குறுக்குவழிகளைப் புதிய தொகுப்பாகச் சேமி
+	Set deleted.	தொகுப்பு நீக்கப்பட்டது.
+	Set saved.	தொகுப்பு சேமிக்கப்பட்டது.
+	Set:	தொகுப்பு:
+	Summarize…	சுருக்கமாய் கூறு…
+	There are too many sets: delete one first.	அதிகப்படியான தொகுப்புகள் உள்ளன: முதலில் ஒன்றை நீக்கவும்.
+	set name	தொகுப்பு பெயர்
+	{set} (modified)	{set} (மாற்றப்பட்டது)
+	Accept and Go to Conflict	ஏற்றுக்கொண்டு முரண்பாட்டிற்குச் செல்
+	Changes undone.	மாற்றங்கள் ரத்து செய்யப்பட்டன.
+	Choose a new shortcut for this command, or leave it without one.	இந்தக் கட்டளைக்குப் புதிய குறுக்குவழியைத் தேர்ந்தெடுக்கவும் அல்லது அதை இல்லாமல் விடவும்.
+	Put this command's shortcuts back as they were	இந்தக் கட்டளையின் குறுக்குவழிகளை முன்னிருந்தபடியே வை
+	Take the shortcut from the other command and select it	மற்ற கட்டளையிலிருந்து குறுக்குவழியை எடுத்து அதைத் தேர்ந்தெடு
+	Undo Changes	மாற்றங்களை ரத்து செய்
+	{shortcut} is reserved by the system and can't be assigned.	{shortcut} சிஸ்டத்தால் ஒதுக்கப்பட்டுள்ளது, அதை ஒதுக்க முடியாது.
+	Low-Latency Drawing (vsync off, applies at next launch)	குறைந்த தாமத வரைதல் (vsync ஆஃப், அடுத்த தொடக்கத்தில் பொருந்தும்)
+	Free Transform is still being applied; try again when it has finished.	இலவச உருமாற்றம் இன்னும் அமல்படுத்தப்படுகிறது; முடிந்ததும் மீண்டும் முயற்சிக்கவும்.
+	The transform couldn't be applied.	உருமாற்றத்தைப் பயன்படுத்த முடியவில்லை.
+	Its layers need {needed} of GPU memory; the budget leaves them {budget}.	இதன் அடுக்குகளுக்கு {needed} GPU நினைவகம் தேவைப்படுகிறது; பட்ஜெட் அவற்றுக்கு {budget} விட்டுச்செல்கிறது.
+	Set GPU Memory in Preferences › Performance to what your graphics card can hold, at most 3/8 of its memory. Automatic follows Memory Usage, within a quarter of this computer's memory and 3/8 of the card's, and doesn't count the document against a card whose memory is known. The status bar shows GPU Memory Full while they don't fit.	Preferences › Performance இல் GPU நினைவகத்தை உங்கள் கிராபிக்ஸ் கார்டு ধারণ செய்யக்கூடிய அளவுக்கு அமைக்கவும், அதிகபட்சமாக அதன் நினைவகத்தில் 3/8 பங்குகளுக்கு மிகாமல் இருக்க வேண்டும். தானியங்கு என்பது நினைவகப் பயன்பாட்டைப் பின்பற்றுகிறது, இந்தக் கணினியின் நினைவகத்தில் கால் பகுதிக்குள்ளும் கார்டின் நினைவகத்தில் 3/8 பகுதிக்குள்ளும் இருக்கும், மேலும் நினைவகம் அறியப்பட்ட கார்டுக்கு எதிராக ஆவணத்தைக் கணக்கிடாது. அவை பொருந்தாதபோது நிலைப்பட்டி GPU நினைவகம் நிரம்பியுள்ளது என்பதைக் காட்டுகிறது.
+	GPU Memory Full	GPU நினைவகம் நிரம்பியுள்ளது
+	The layers need {needed} of GPU memory and may hold {budget}, so edits that redraw the whole document do it on the CPU. Click to set GPU Memory.	அடுக்குகளுக்கு {needed} GPU நினைவகம் தேவைப்படுகிறது மற்றும் {budget} வைத்திருக்கலாம், எனவே முழு ஆவணத்தையும் மீண்டும் வரையும் திருத்தங்கள் அதை CPU இல் செய்கின்றன. GPU நினைவகத்தை அமைக்க கிளிக் செய்யவும்.
+	GPU memory budget: {budget}	GPU நினைவக பட்ஜெட்: {budget}
+	This document's layers: {needed} of {budget} for layers	இந்த ஆவணத்தின் அடுக்குகள்: அடுக்குகளுக்கு {budget} இல் {needed}
+	This document's layers need {needed} but may hold {budget}: whole-document redraws use the CPU	இந்த ஆவணத்தின் அடுக்குகளுக்கு {needed} தேவைப்படுகிறது ஆனால் {budget} வைத்திருக்கலாம்: முழு ஆவண மீள்வரைவுகள் CPU ஐப் பயன்படுத்துகின்றன
+	GPU Memory (MB, 0 = Automatic)	GPU நினைவகம் (MB, 0 = தானியங்கு)
+	2-Up	2-Up
+	4-Up	4-Up
+	Add another	மற்றொன்றைச் சேர்
+	Alt-drag a point to split it.	புள்ளியைப் பிரிக்க Alt-இழுக்கவும்.
+	Art Box	கலை பெட்டி (Art Box)
+	Auto Correction	தானியங்கு திருத்தம்
+	Auto Scale Image	படத்தைத் தானியங்கு அளவிடு
+	Bicubic Downsampling To	பிகியூபிக் கீழ்மாதிரி (Bicubic Downsampling) இதற்கு:
+	Bit Depth:	பிட் ஆழம்:
+	Black Color	கருப்பு நிறம்
+	Bleed Box	இரத்தப்போக்கு பெட்டி (Bleed Box)
+	Blue Primary	நீல முதன்மை (Blue Primary)
+	Bounding Box	எல்லைப் பெட்டி (Bounding Box)
+	Calibration	அளவுத்திருத்தம் (Calibration)
+	Changes Allowed:	அனுமதிக்கப்பட்ட மாற்றங்கள்:
+	Chromatic Aberration	வண்ணவிலகல் (Chromatic Aberration)
+	Click a point to delete it	நீக்க ஒரு புள்ளியைக் கிளிக் செய்யவும்
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	ஒரு புள்ளியைக் கிளிக் செய்யவும்: மூலை · புள்ளியிலிருந்து இழுக்கவும்: மென்மையானது · கைப்பிடியை இழுக்கவும்: தனியாக நகர்த்தவும்
+	Click a segment to add a point · Drag to move it	புள்ளியைச் சேர்க்க ஒரு பிரிவைக் கிளிக் செய்யவும் · நகர்த்த இழுக்கவும்
+	Click to add a point, drag it off the graph or right-click to remove it	புள்ளியைச் சேர்க்க கிளிக் செய்யவும், வரைபடத்திலிருந்து வெளியே இழுக்கவும் அல்லது அதை அகற்ற வலது கிளிக் செய்யவும்
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	கிளிக்: மூலை · இழுத்தல்: மென்மையானது ({alt}: கூர்முனை) · முதல் புள்ளியைக் கிளிக் செய்க: மூடு · {key} முடித்தல்
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	கிளிக்: மென்மையான புள்ளி · {alt}-கிளிக்: மூலை · நகர்த்த ஒரு புள்ளியை இழுக்கவும் · முதல் புள்ளியைக் கிளிக் செய்க: மூடு · {key} முடித்தல்
+	Color Handling:	நிறக் கையாளுதல்:
+	Colors:	நிறங்கள்:
+	Compatibility:	இணக்கத்தன்மை:
+	Compression:	அமுக்கம்:
+	Computing…	கணக்கிடுகிறது…
+	Copies:	நகல்கள்:
+	Create PDF Layers from Top-Level Layers	மேல் மட்ட அடுக்குகளிலிருந்து PDF அடுக்குகளை உருவாக்கு
+	Crop Box	வெட்டுப்பெட்டி
+	Crop To:	இதற்கு வெட்டு:
+	Dither:	டிதர்:
+	Do Not Downsample	மாதிரிகளைக் குறைக்க வேண்டாம்
+	Document Open Password:	ஆவண திறப்பு கடவுச்சொல்:
+	Downsampling:	மாதிரி குறைப்பு:
+	Drag in the image with the Sampling Area tool to set the area.	பரப்பளவை அமைக்க மாதிரி பகுதி கருவி மூலம் படத்தில் இழுக்கவும்.
+	Drag to draw a path · {key} finish	பாதையை வரைய இழுக்கவும் · {key} முடித்தல்
+	Each page opens as one pixel layer, as in Photoshop.	Photoshop-ல் உள்ளதைப் போலவே ஒவ்வொரு பக்கமும் ஒரு பிக்சல் அடுக்காகத் திறக்கிறது.
+	Editable Layers	திருத்தக்கூடிய அடுக்குகள்
+	Enable copying of text, images and other content	உரை, படங்கள் மற்றும் பிற உள்ளடக்க நகலெடுப்பை இயக்கு
+	Enable plaintext metadata	எளிய உரை மெட்டாடேட்டாவை இயக்கு
+	Enable text access of screen reader devices for the visually impaired	பார்வைக் குறைபாடுள்ளவர்களுக்கான திரை வாசிப்பு சாதனங்களின் உரை அணுகலை இயக்கு
+	Enter a Document Open Password, or untick Require a password to open the document.	ஆவணத்தைத் திறக்க கடவுச்சொல்லை உள்ளிடவும் அல்லது ஆவணத்தைத் திறக்க கடவுச்சொல் தேவை என்பதைத் தேர்வுநீக்கவும்.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	அனுமதிகள் கடவுச்சொல்லை உள்ளிடவும் அல்லது அச்சிடுதல், திருத்துதல் மற்றும் பிற பணிகளைக் கட்டுப்படுத்த கடவுச்சொன்னைப் பயன்படுத்து என்பதைத் தேர்வுநீக்கவும்.
+	Export As: {n} layers	இவ்வாறு ஏற்றுமதி செய்: {n} அடுக்குகள்
+	Exported {n} files	{n} கோப்புகள் ஏற்றுமதி செய்யப்பட்டன
+	Fix Blue/Yellow Fringe	நீல/மஞ்சள் விளிம்பைச் சரிசெய்
+	Fix Green/Magenta Fringe	பச்சை/மெஜந்தா விளிம்பைச் சரிசெய்
+	Fix Red/Cyan Fringe	சிவப்பு/சியான் விளிம்பைச் சரிசெய்
+	Geometric Distortion	வடிவவியல் சிதைவு
+	Geometry	வடிவவியல்
+	Green Primary	பச்சை முதன்மை
+	H:	H:
+	Horizontal Perspective	கிடைமட்டக் கோணத்தோற்றம்
+	Image Quality:	படத்தின் தரம்:
+	Images	படங்கள்
+	Import PDF	PDF-ஐ இறக்குமதி செய்
+	Import Styles… (.asl)	பாணிகளை இறக்குமதி செய்… (.asl)
+	Indicates	குறிக்கிறது
+	Lens Model	லென்ஸ் மாதிரி
+	Lens profiles aren't available	லென்ஸ் சுயவிவரங்கள் கிடைக்கவில்லை
+	Matte:	மேட்:
+	Media Box	மீடியா பெட்டி
+	Metadata:	மெட்டாடேட்டா:
+	No lens profile selected	லென்ஸ் சுயவிவரம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை
+	No styles (Window › Styles)	பாணிகள் இல்லை (சாளரம் › பாணிகள்)
+	Notices	அறிவிப்புகள்
+	Open As:	இவ்வாறு திற:
+	Optics	ஒளியியல்
+	Output To	வெளியீடு இங்கே
+	PDF/X files can't have passwords.	PDF/X கோப்புகளுக்கு கடவுச்சொற்கள் இருக்க முடியாது.
+	Page Options	பக்க விருப்பத்தேர்வுகள்
+	Pages	பக்கங்கள்
+	Paper:	தாள்:
+	Password	கடவுச்சொல்
+	Percent:	சதவீதம்:
+	Permissions Password:	அனுமதிகள் கடவுச்சொல்:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop மற்றும் PhotoSplice ஆகியவை PDF-ஐ அதன் அடுக்குகளுடன் மீண்டும் திறக்கின்றன. பிற பயன்பாடுகள் அதன் பக்கத்தைக் காட்டுகின்றன.
+	Position:	இடம்:
+	Preserve Photoshop Editing Capabilities	Photoshop திருத்தும் திறன்களைத் தக்கவைத்துக்கொள்
+	Print Size:	அச்சு அளவு:
+	Printer Profile:	அச்சுப்பொறி சுயவிவரம்:
+	Printer:	அச்சுப்பொறி:
+	Printing Allowed:	அச்சிட அனுமதிக்கப்படுகிறது:
+	Quality:	தரம்:
+	Red Primary	சிவப்பு முதன்மை
+	Remove Distortion	சிதைவை அகற்று
+	Rendering Intent:	வழங்கல் நோக்கம்:
+	Require a password to open the document	ஆவணத்தைத் திறக்க கடவுச்சொல் தேவை
+	Reset all settings	அனைத்து அமைப்புகளையும் மீட்டமை
+	Rust Crates	ரஸ்ட் கிரேட்டுகள்
+	Sampling Area Tool	மாதிரி பகுதி கருவி
+	Search Criteria	தேடல் அளவுகோல்
+	Security	பாதுகாப்பு
+	Show Sampling Area	மாதிரி பகுதியைக் காட்டு
+	Standard:	செந்தரம்:
+	Straighten Tool	நேராக்கும் கருவி
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	உரை தட்டச்சு அடுக்குகளாகவும், திசையன் கலை வடிவியல் அடுக்குகளாகவும், படங்கள் பிக்சல் அடுக்குகளாகவும் திறக்கப்படுகின்றன.
+	The Document Open Password and the Permissions Password can't be the same.	ஆவண திறப்பு கடவுச்சொல்லும் அனுமதிகள் கடவுச்சொல்லും ஒன்றாக இருக்க முடியாது.
+	Third-Party Notices…	மூன்றாம் தரப்பு அறிவிப்புகள்…
+	This PDF has no images.	இந்த PDF-ல் படங்கள் இல்லை.
+	This PDF is password-protected. Enter its password to see its pages.	இந்த PDF கடவுச்சொல் பாதுகாக்கப்பட்டதாகும். அதன் பக்கங்களைக் காண அதன் கடவுச்சொல்லை உள்ளிடவும்.
+	Trim Box	வெட்டுப் பெட்டி
+	Units:	அலகுகள்:
+	Use a password to restrict printing, editing and other tasks	அச்சிடுதல், திருத்துதல் மற்றும் பிற பணிகளைக் கட்டுப்படுத்த கடவுச்சொன்னைப் பயன்படுத்து
+	Vertical Perspective	செங்குத்துக் கோணத்தோற்றம்
+	Vignette	வின்செட்
+	Web Snap:	வலை ஸ்னாப்:
+	White Color	வெள்ளை நிறம்
+	fits what's on the page	பக்கத்தில் உள்ளவற்றுடன் பொருந்துகிறது
+	for images above	மேலே உள்ள படங்களுக்கு
+	per page	பக்கத்திற்கு
+	{n} colors	{n} நிறங்கள்
+	{n} of {count} images selected	{count} படங்களில் {n} தேர்ந்தெடுக்கப்பட்டது
+	{n} of {count} pages selected	{count} பக்கங்களில் {n} தேர்ந்தெடுக்கப்பட்டது
+	{n} quality	{n} தரம்
+	{n}% dither	{n}% டிதர்
+	{palette} palette	{palette} வண்ணத் தட்டு

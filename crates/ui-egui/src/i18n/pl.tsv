@@ -689,7 +689,7 @@
 	Split Warp Horizontally	Podziel osnowę poziomo
 	Split Warp Vertically	Podziel osnowę w pionie
 	Statistics…	Statystyki…
-@plural	{n} item|{n} items	{n} pozycja|{n} przedmioty
+@plural	{n} item|{n} items	{n} pozycja|{n} pozycje|{n} pozycji
 	Auto	Automat
 	(print to the printer)	(wydrukuj na drukarce)
 	+ Add variable	+ Dodaj zmienną
@@ -1659,8 +1659,8 @@
 	BLANK DOCUMENT PRESETS ({n})	USTAWIENIA PUSTYCH DOKUMENTÓW ({n})
 	Constraints ({n})	Ograniczenia ({n})
 	Align {what}	Wyrównaj {what}
-@plural	{n} Layer|{n} Layers	{n} warstwa|{n} warstwy
-@plural	Group · {n} layer|Group · {n} layers	Grupa · {n} warstwa|Grupa · {n} warstwy
+@plural	{n} Layer|{n} Layers	{n} warstwa|{n} warstwy|{n} warstw
+@plural	Group · {n} layer|Group · {n} layers	Grupa · {n} warstwa|Grupa · {n} warstwy|Grupa · {n} warstw
 	Additional plugins folder	Dodatkowy folder wtyczek
 	Adobe	Adobe
 	Adobe rgb	Adobe RGB
@@ -1843,7 +1843,7 @@
 	Exclusion	Wykluczenie
 	Divide	Dzielenie
 	Luminosity	Jasność
-@plural	{n} sample|{n} samples	{n} próbka|{n} próbki
+@plural	{n} sample|{n} samples	{n} próbka|{n} próbki|{n} próbek
 	{added}, {removed} subtracted	{added}, odjęto {removed}
 	Adjustment Preview	Podgląd regulacji
 	Airbrush: keeps depositing paint while the pointer rests.	Aerograf: odkłada farbę, gdy wskaźnik pozostaje w spoczynku
@@ -3787,3 +3787,619 @@ curves	Smooth	Wygładź
 	Specular Highlights	Odblaski zwierciadlane
 	Faster	Szybciej
 	More Accurate	Dokładniej
+	Delete and Fill Selection	Usuń i wypełnij zaznaczenie
+@plural	Exported {n} swatch to {file}|Exported {n} swatches to {file}	Wyeksportowano {n} próbki kolorów do pliku {file}|Wyeksportowano {n} próbki kolorów do pliku {file}|Wyeksportowano {n} próbek kolorów do pliku {file}
+@plural	Imported {n} brush from {group}|Imported {n} brushes from {group}	Zaimportowano {n} pędzel z grupy {group}|Zaimportowano {n} pędzle z grupy {group}|Zaimportowano {n} pędzli z grupy {group}
+@plural	Imported {n} swatch from {file}|Imported {n} swatches from {file}	Zaimportowano {n} próbkę kolorów z pliku {file}|Zaimportowano {n} próbki kolorów z pliku {file}|Zaimportowano {n} próbek kolorów z pliku {file}
+@plural	Played {n} step|Played {n} steps	Odtworzono {n} krok|Odtworzono {n} kroki|Odtworzono {n} kroków
+@plural	Updated {n} linked smart object changed on disk|Updated {n} linked smart objects changed on disk	Zaktualizowano {n} połączony inteligentny obiekt zmodyfikowany na dysku|Zaktualizowano {n} połączone inteligentne obiekty zmodyfikowane na dysku|Zaktualizowano {n} połączonych inteligentnych obiektów zmodyfikowanych na dysku
+@plural	Saved for Web: {n} file|Saved for Web: {n} files	Zapisane do internetu: {n} plik|Zapisane do internetu: {n} pliki|Zapisane do internetu: {n} plików
+@plural	{n} layer recorded by this comp was deleted. Update the comp, or clear the warning.|{n} layers recorded by this comp were deleted. Update the comp, or clear the warning.	Usunięto {n} warstwę zarejestrowaną przez tę kompozycję. Zaktualizuj kompozycję lub wyczyść ostrzeżenie.|Usunięto {n} warstwy zarejestrowane przez tę kompozycję. Zaktualizuj kompozycję lub wyczyść ostrzeżenie.|Usunięto {n} warstw zarejestrowanych przez tę kompozycję. Zaktualizuj kompozycję lub wyczyść ostrzeżenie.
+@plural	{n} plane|{n} planes	{n} płaszczyzna|{n} płaszczyzny|{n} płaszczyzn
+@plural	{n} preset|{n} presets	{n} preset|{n} presety|{n} presetów
+@plural	{n} sample point removed|{n} sample points removed	Usunięto {n} punkt pomiarowy|Usunięto {n} punkty pomiarowe|Usunięto {n} punktów pomiarowych
+@plural	{n} slice|{n} slices	{n} wycinek|{n} wycinki|{n} wycinków
+@plural	{n} step|{n} steps	{n} krok|{n} kroki|{n} kroków
+@plural	{warning} (+{n} more brush preset warning)|{warning} (+{n} more brush preset warnings)	{warning} (+{n} dodatkowe ostrzeżenie dotyczące presetu pędzla)|{warning} (+{n} dodatkowe ostrzeżenia dotyczące presetów pędzli)|{warning} (+{n} dodatkowych ostrzeżeń dotyczących presetów pędzli)
+@plural	{what} with {n} warning|{what} with {n} warnings	{what} z {n} ostrzeżeniem|{what} z {n} ostrzeżeniami|{what} z {n} ostrzeżeniami
+layerLabel	No Color	Brak koloru
+	Preferences…	Preferencje…
+	Actual Pixels	Prawdziwe piksele
+	Clipping Mask	Maska przycięcia
+	Tool Options	Opcje narzędzia
+	Color Picker	Próbnik kolorów
+	Color Swatches	Próbki kolorów
+	Linear Dodge	Rozjaśnianie liniowe
+	Preview Image	Podgląd obrazu
+	Remove All	Usuń wszystko
+	Unlock	Odblokuj
+	Enable	Włącz
+	Disable	Wyłącz
+	On	Włączone
+	Clear Selection	Wyczyść zaznaczenie
+	Invert Selection	Odwróć zaznaczenie
+	Select Inverse	Zaznacz odwrotność
+	Sample Size	Rozmiar próbki
+	Input	Wejście
+	Input Levels	Poziomy wejściowe
+	Output Levels	Poziomy wyjściowe
+	Layer Styles	Style warstwy
+	Blending Mode	Tryb mieszania
+	Fill Color	Kolor wypełnienia
+	Stroke Color	Kolor obrysu
+	Adjustment Layers	Warstwy dopasowania
+	Text Layer	Warstwa tekstu
+	Documents	Dokumenty
+	File Name	Nazwa pliku
+	File Format	Format pliku
+	Compression	Kompresja
+	Artboards	Obszary robocze
+	Snap to Grid	Przyciągaj do siatki
+	Full Screen	Pełny ekran
+	Fullscreen	Pełny ekran
+	Workspaces	Przestrzenie robocze
+	Show All	Pokaż wszystko
+	Hidden	Ukryte
+	Ungroup	Rozgrupuj
+	Lock Transparent Pixels	Blokuj przezroczyste piksele
+	Lock Image Pixels	Blokuj piksele obrazu
+	Lock Position	Blokuj pozycję
+	Lock All	Zablokuj wszystko
+	Show Rulers	Pokaż linijki
+	Guide Layout…	Układ prowadnic…
+	Page Setup…	Ustawienia strony…
+	Reset Preferences	Przywróć domyślne preferencje
+	Documentation	Dokumentacja
+	Check for Updates	Sprawdź aktualizacje
+	Loading…	Ładowanie…
+	Processing…	Przetwarzanie…
+	Saving…	Zapisywanie…
+	Exporting…	Eksportowanie…
+	Please wait…	Proszę czekać…
+	No selection	Brak zaznaczenia
+	No layers	Brak warstw
+	No recent files	Brak ostatnich plików
+	Unsupported file format	Nieobsługiwany format pliku
+	Failed to open file	Nie udało się otworzyć pliku
+	Failed to save file	Nie udało się zapisać pliku
+	Operation canceled	Operacja anulowana
+	Changes have not been saved.	Zmiany nie zostały zapisane.
+	Are you sure?	Czy na pewno?
+	Discard Changes	Odrzuć zmiany
+	Recent Files	Ostatnie pliki
+	Open File	Otwórz plik
+	Save File	Zapisz plik
+	Save Changes	Zapisz zmiany
+	Rendering…	Renderowanie…
+	Importing…	Importowanie…
+	Ready	Gotowe
+	Failed	Nie powiodło się
+	Warning	Ostrzeżenie
+	Information	Informacja
+	Retry	Ponów
+	Continue	Kontynuuj
+	Skip	Pomiń
+	Resume	Wznów
+	Reset All	Resetuj wszystko
+	Defaults	Domyślne
+	Apply to All	Zastosuj do wszystkich
+	Confirm	Potwierdź
+	Finish	Zakończ
+	Back	Wstecz
+	Next	Dalej
+	Previous	Poprzedni
+	More	Więcej
+	Less	Mniej
+	Manual	Ręcznie
+	Disabled	Wyłączone
+	Locked	Zablokowany
+	Unlocked	Odblokowany
+	Delete…	Usuń…
+	Create…	Utwórz…
+	Edit…	Edytuj…
+	Change…	Zmień…
+	Transformation	Przekształcenie
+	Percentage	Procent
+	Degrees	Stopnie
+	Middle	Środek
+	Diameter	Średnica
+	Sensitivity	Czułość
+	Feather Radius	Promień wtapiania
+	Library	Biblioteka
+	Layer Properties	Właściwości warstwy
+	Groups	Grupy
+	Masks	Maski
+	Add Mask	Dodaj maskę
+	Delete Mask	Usuń maskę
+	Invert Mask	Odwróć maskę
+	Enable Mask	Włącz maskę
+	Disable Mask	Wyłącz maskę
+	Apply Mask	Zastosuj maskę
+	Import Settings	Importuj ustawienia
+	Export Settings	Eksportuj ustawienia
+	Shortcut	Skrót
+	Shortcuts	Skróty
+	Keyboard	Klawiatura
+	Mouse	Mysz
+	Tablet	Tablet graficzny
+	Display	Ekran
+	Panel	Panel
+	Hide Grid	Ukryj siatkę
+	Fit to Window	Dopasuj do okna
+	Live Preview	Podgląd na żywo
+	Before	Przed
+	After	Po
+	Compare	Porównaj
+	File Size	Rozmiar pliku
+	Filename	Nazwa pliku
+	Open Folder	Otwórz folder
+	Choose Folder	Wybierz folder
+	Find	Znajdź
+	Replace	Zamień
+	Date	Data
+	Learn More	Dowiedz się więcej
+	Report a Bug	Zgłoś błąd
+	Updates	Aktualizacje
+	Update	Aktualizuj
+	Restart Required	Wymagany restart
+	Restart	Uruchom ponownie
+	Quit	Zamknij
+	Quit PhotoSplice	Zamknij PhotoSplice
+	Close Window	Zamknij okno
+	New Window	Nowe okno
+	Open Image	Otwórz obraz
+	Save Image	Zapisz obraz
+	Export Image	Eksportuj obraz
+	Import Image	Importuj obraz
+	Export to	Eksportuj do
+	Export Options	Opcje eksportu
+	Import Options	Opcje importu
+	No Selection	Brak zaznaczenia
+	No Document	Brak dokumentu
+	No Image	Brak obrazu
+	No Layers	Brak warstw
+	No Results	Brak wyników
+	No Results Found	Nie znaleziono wyników
+	Nothing to Undo	Nie ma czego cofnąć
+	Nothing to Redo	Nie ma czego ponowić
+	Changes Saved	Zapisano zmiany
+	Unsaved Changes	Niezapisane zmiany
+	Save before closing?	Zapisać przed zamknięciem?
+	Are you sure you want to quit?	Czy na pewno chcesz wyjść?
+	The file could not be opened.	Nie można otworzyć pliku.
+	The file could not be saved.	Nie można zapisać pliku.
+	Unsupported format	Nieobsługiwany format
+	Out of memory	Brak pamięci
+	Permission denied	Odmowa dostępu
+	File not found	Nie znaleziono pliku
+	Operation failed	Operacja nie powiodła się
+	Operation completed	Operacja zakończona
+	Operation cancelled	Operacja anulowana
+	Do you want to save you made to “{name}” before quitting?	Czy chcesz zapisać zmiany wprowadzone w „{name}” przed zamknięciem?
+	Search menus	Szukaj w menu
+	About {app}	Informacje o {app}
+	Hide {app}	Ukryj {app}
+	Quit {app}	Zamknij {app}
+	Services	Usługi
+	Hide Others	Ukryj inne
+	Good	Dobra
+	Best	Najlepsza
+	Adjustment Properties	Właściwości dopasowania
+	Default Foreground and Background Colors	Domyślne kolory pierwszoplanowy i tła
+	Move Layer	Przesuń warstwę
+	Rectangular Selection	Zaznaczenie prostokątne
+	Reorder Layer	Zmień kolejność warstwy
+	Select Layer	Zaznacz warstwę
+	Set Colors	Ustaw kolory
+	Switch Foreground and Background Colors	Zamień kolor pierwszoplanowy z tłem
+	Target	Cel
+	Make Work Path…	Utwórz ścieżkę roboczą…
+	Create Vector Mask	Utwórz maskę wektorową
+	Make Selection…	Utwórz zaznaczenie…
+	Fill Path…	Wypełnij ścieżkę…
+	Clipping Path…	Ścieżka przycinania…
+	Free Transform Path	Swobodne przekształcanie ścieżki
+	Unite Shapes at Overlap	Połącz kształty w miejscu nakładania się
+	Subtract Shapes at Overlap	Odejmij kształty w miejscu nakładania się
+	Copy Fill	Kopiuj wypełnienie
+	Copy Complete Stroke	Kopiuj pełny obrys
+	Paste Fill	Wklej wypełnienie
+	Paste Complete Stroke	Wklej pełny obrys
+	Dark Gray	Ciemnoszary
+	Medium Gray	Średni szary
+	Select Custom Color…	Wybierz kolor niestandardowy…
+	Color Picker (Custom Canvas Color)	Próbnik kolorów (niestandardowy kolor płótna)
+	Duplicate Channel	Duplikuj kanał
+	Delete Channel	Usuń kanał
+	Rename Channel…	Zmień nazwę kanału…
+	Merge Spot Channel	Połącz kanał punktowy
+	Convert to Alpha Channel	Konwertuj na kanał alfa
+	Exit Quick Mask	Wyjdź z szybkiej maski
+	New Channel…	Nowy kanał…
+	New Spot Channel…	Nowy kanał punktowy…
+	Split Channels	Rozdziel kanały
+	Merge Channels…	Połącz kanały…
+	Color Indicates Masked Areas	Kolor wskazuje obszary zamaskowane
+	Color Indicates Selected Areas	Kolor wskazuje obszary zaznaczone
+	✓ Color Indicates Masked Areas	✓ Kolor wskazuje obszary zamaskowane
+	✓ Color Indicates Selected Areas	✓ Kolor wskazuje obszary zaznaczone
+	Up	W górę
+	To	Do
+	Shallow	Płytka
+	Deep	Głęboka
+	Blend Interior Effects as Group	Połącz efekty wewnętrzne jako grupę
+	Blend Clipped Layers as Group	Połącz przycięte warstwy jako grupę
+	Transparency Shapes Layer	Przezroczystość kształtuje warstwę
+	Layer Mask Hides Effects	Maska warstwy ukrywa efekty
+	Vector Mask Hides Effects	Maska wektorowa ukrywa efekty
+	General Blending	Ogólne mieszanie
+	This Layer:	Ta warstwa:
+	Underlying Layer:	Warstwa pod spodem:
+	Nothing to paste: the clipboard holds no image	Brak elementu do wklejenia: schowek nie zawiera obrazu
+	Preferences saved	Preferencje zapisane
+	Invalid panel layout; restored the default dock	Nieprawidłowy układ paneli; przywrócono domyślny układ
+	Preferences were reset: {error}	Zresetowano preferencje: {error}
+	Recovered {name}	Odzyskano {name}
+	Couldn't save preferences: {error}. Retrying…	Nie udało się zapisać preferencji: {error}. Ponawianie prób…
+	Autosave failed: {error}	Autozapis nie powiódł się: {error}
+	Exported presets to {path}	Wyeksportowano ustawienia wstępne do {path}
+	Ran script {name}	Uruchomiono skrypt {name}
+	Sent to the printer ({spooler})	Wysłano do drukarki ({spooler})
+	Printed to {path}	Wydrukowano do {path}
+	Exported {path} ({size})	Wyeksportowano {path} ({size})
+	Exported {path}	Wyeksportowano {path}
+	Added swatch {name}	Dodano próbkę {name}
+	Step {step} ({id}) failed: {error}	Krok {step} ({id}) nie powiódł się: {error}
+	Could not rename the action: {error}	Nie można zmienić nazwy akcji: {error}
+	Action playback failed: {error}	Odtwarzanie akcji nie powiodło się: {error}
+	Clone source set at {x}, {y}	Źródło klonowania ustawione na {x}, {y}
+	Color management: {error}	Zarządzanie kolorami: {error}
+	Opened {url}	Otwarto {url}
+	No custom shape "{name}": pick one in the options bar or Window › Shapes	Brak kształtu niestandardowego „{name}”: wybierz jeden na pasku opcji lub w menu Okno › Kształty
+	Saved a copy as {path}	Zapisano kopię jako {path}
+	Exported contents to {path}	Wyeksportowano zawartość do {path}
+	{label} is not available: {reason}	{label} jest niedostępne: {reason}
+	Saved {path}; image assets: {n} in {dir}	Zapisano {path}; zasoby obrazu: {n} w {dir}
+	{message} (notes: {n}; {warning})	{message} (notatki: {n}; {warning})
+	Preferences can't be saved	Nie można zapisać preferencji
+	PhotoSplice keeps retrying; until a save succeeds, preference changes are lost when it closes.	PhotoSplice ponawia próby; do momentu pomyślnego zapisu zmiany w preferencjach zostaną utracone przy zamknięciu.
+	GPU retry scheduled	Zaplanowano ponowną próbę karty graficznej
+	Save your work and restart PhotoSplice to retry GPU acceleration. CPU rendering remains active for this session.	Zapisz pracę i uruchom ponownie PhotoSplice, aby ponowić próbę akceleracji GPU. Renderowanie procesorowe pozostaje aktywne dla tej sesji.
+	GPU device was lost; using the CPU renderer.	Utracono urządzenie GPU; używanie renderer procesorowego.
+	GPU error; using the CPU renderer.	Błąd GPU; używanie renderer procesorowego.
+	Couldn't open {name}: {error}	Nie można otworzyć {name}: {error}
+	Toggle the Brush Settings panel	Przełącz panel Ustawienia pędzla
+	New Brush Preset	Nowe ustawienie wstępne pędzla
+	{verb} {mask} {layer}	{verb} {mask} {layer}
+	Unlink	Rozłącz
+	Link	Połącz
+	layer mask	maska warstwy
+	vector mask	maska wektorowa
+	Commit transform	Zatwierdź przekształcenie
+	Cancel transform	Anuluj przekształcenie
+	Scroll menu up	Przewiń menu w górę
+	Scroll menu down	Przewiń menu w dół
+	This type layer must be rasterized before proceeding. Its text will no longer be editable. Rasterize the type?	Ta warstwa tekstu musi zostać zrasteryzowana przed kontynuowaniem. Tekst nie będzie już edytowalny. Rasteryzować tekst?
+	This shape layer must be rasterized before proceeding. It will no longer be editable as a shape. Rasterize the shape?	Ta warstwa kształtu musi zostać zrasteryzowana przed kontynuowaniem. Nie będzie już edytowalna jako kształt. Rasteryzować kształt?
+	This Smart Object must be rasterized before proceeding. Its contents will no longer be editable. Rasterize the Smart Object?	Ten obiekt inteligentny musi zostać zrasteryzowany przed kontynuowaniem. Jego zawartość nie będzie już edytowalna. Rasteryzować obiekt inteligentny?
+	This fill layer must be rasterized before proceeding. Its fill content will no longer be editable. Rasterize the layer?	Ta warstwa wypełnienia musi zostać zrasteryzowana przed kontynuowaniem. Jej zawartość wypełnienia nie będzie już edytowalna. Rasteryzować warstwę?
+	This layer must be rasterized before proceeding.	Ta warstwa musi zostać zrasteryzowana przed kontynuowaniem.
+	Color Picker (Background Color)	Próbnik kolorów (kolor tła)
+	Color Picker (Foreground Color)	Próbnik kolorów (kolor pierwszoplanowy)
+	Adwaita (Light)	Adwaita (jasny)
+	Adwaita (Dark)	Adwaita (ciemny)
+	Breeze Light	Breeze jasny
+	Breeze Dark	Breeze ciemny
+	Solarized Dark	Solarized ciemny
+	Open Recent is unavailable on the web	Otwórz ostatnie jest niedostępne w wersji webowej
+	Graphics adapter: {adapter}	Karta graficzna: {adapter}
+	Backend: {backend} ({type})	Infrastruktura backendu: {backend} ({type})
+	Driver: {driver}	Sterownik: {driver}
+	GPU backend preference: {backend}	Preferencja backendu GPU: {backend}
+	Selected at launch: {backend}	Wybrano podczas uruchamiania: {backend}
+	Image compositor: {processor}	Kompozytor obrazu: {processor}
+	Fallback: {reason}	Awaryjne: {reason}
+	This session: {reason}	Ta sesja: {reason}
+	Window renderer: {renderer}	Renderer okna: {renderer}
+	Software adapter	Karta programowa
+	Graphics adapter	Karta graficzna
+	unknown	nieznany
+	unknown type	nieznany typ
+	auto	automatycznie
+	Platform: {os} {arch}	Platforma: {os} {arch}
+	previous reading kept; the last re-read failed: {reason}	zachowano poprzedni odczyt; ostatni ponowny odczyt nie powiódł się: {reason}
+	Monitor profile: {profile}	Profil monitora: {profile}
+	Display profiles: {reason}	Profile wyświetlania: {reason}
+	Monitor profile in use on {display}: {profile}	Profil monitora używany na {display}: {profile}
+	Monitor profile in use: {profile}	Używany profil monitora: {profile}
+	The canvas is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanwa jest wyświetlana jako sRGB. Wybierz profil monitora w menu Edycja › Ustawienia kolorów.
+	The canvas on {display} is shown as sRGB. Choose a monitor profile in Edit › Color Settings.	Kanwa na {display} jest wyświetlana jako sRGB. Wybierz profil monitora w menu Edycja › Ustawienia kolorów.
+	Display profile not used	Profil wyświetlania nie jest używany
+	Monitor profile on {display} (main window): {profile}	Profil monitora na {display} (główne okno): {profile}
+	Monitor profile on {display}: {profile}	Profil monitora na {display}: {profile}
+	manual	ręcznie
+	fallback	awaryjny
+	Importing {what} from {file}…	Importowanie elementu {what} z {file}…
+	brushes	pędzle
+	gradients	gradienty
+@plural	Imported {n} brush from {file}|Imported {n} brushes from {file}	Zaimportowano {n} pędzel z {file}|Zaimportowano {n} pędzle z {file}|Zaimportowano {n} pędzli z {file}
+@plural	Imported {n} gradient from {file}|Imported {n} gradients from {file}	Zaimportowano {n} gradient z {file}|Zaimportowano {n} gradienty z {file}|Zaimportowano {n} gradientów z {file}
+@plural	Imported {n} pattern from {file}|Imported {n} patterns from {file}	Zaimportowano {n} wzorek z {file}|Zaimportowano {n} wzorki z {file}|Zaimportowano {n} wzorków z {file}
+	Data Set: {name}  ({index}/{total})	Zestaw danych: {name}  ({index}/{total})
+	(none)	(brak)
+navigator	Zoom	Powiększenie
+	Apply {option}: {state}	Zastosuj {option}: {state}
+	on	włączone
+	off	wyłączone
+	This adjustment ({key}) is kept as imported and can't be edited yet.	Ta regulacja ({key}) jest zachowana w stanie zaimportowanym i nie można jej jeszcze edytować.
+	Join the ArtCraft Discord ({url})	Dołącz do serwera Discord ArtCraft ({url})
+	{index} of {total}	{index} z {total}
+	{shortcut} assigned.	Przypisano skrót {shortcut}.
+	{shortcut} is already in use by {commands} and will be removed from it when you click OK.	Skrót {shortcut} jest już używany przez {commands} i zostanie z nich usunięty po kliknięciu przycisku OK.
+	Adobe-rgb-compat	Adobe RGB (zgodny)
+	Arc Lower	Łuk w dół
+	Arc Upper	Łuk w górę
+	Arrows	Strzałki
+	Ask On Mismatch	Pytaj w przypadku niezgodności
+	Ask On Missing	Pytaj w przypadku braku
+	Ask On Paste	Pytaj podczas wklejania
+	Based On	Na podstawie
+	Basic Latin	Podstawowy łaciński
+	Bend	Wygięcie
+	Blend Text Gamma	Gamma mieszania tekstu
+	Bloat	Wzdęcie
+	Bpc	Kompensacja punktu czerni
+	Coated-cmyk	Powlekany CMYK
+	Convert	Konwertuj
+	Currency	Waluta
+	Cyrillic	Cyrylica
+	Display-p3	Display P3
+	Drag a crop box · drag inside to move · edges resize ({ratio} ratio, {centre} centre) · Space moves while drawing · {commit} commits · Esc cancels	Przeciągnij ramkę kadrowania · przeciągnij wewnątrz, aby przesunąć · krawędzie zmieniają rozmiar (proporcje {ratio}, środek {centre}) · Spacja przesuwa podczas rysowania · {commit} zatwierdza · Esc anuluje
+	Drag: draw freehand · Release on the start point: close	Przeciągnij: rysuj odręcznie · Zwolnij w punkcie początkowym: zamknij
+	Forward Warp	Odsunięcie do przodu
+	Freeze Lasso	Zamroź lasso
+	Freeze Mask	Zamroź maskę
+	Gray-gamma-2.2	Szary gamma 2.2
+	Greek	Grecki
+	Horizontal Distortion	Zniekształcenie poziome
+	Intent	Metoda konwersji
+	Kerning: Metrics, Optical or a value in 1/1000 em (Alt+←/→ at the caret)	Podcięcia: metryczne, optyczne lub wartość w 1/1000 em (Alt+←/→ przy kursorze)
+	Latin 1	Łaciński 1
+	Latin Extended-A	Łaciński rozszerzony-A
+	Latin Extended-B	Łaciński rozszerzony-B
+	Linear-srgb	Liniowy sRGB
+	Mask Channel	Kanał maski
+	Mask None	Bez maski
+	Math Symbols	Symbole matematyczne
+	Monitor Profile	Profil monitora
+	Numbers	Liczby
+	Pick Color From Image	Pobierz kolor z obrazu
+	Policy Cmyk	Zasada CMYK
+	Policy Gray	Zasada szarości
+	Policy Rgb	Zasada RGB
+	Prophoto-compat	ProPhoto RGB (zgodny)
+	Pucker	Zmarszczka
+	Push Left	Przesuń w lewo
+	R g b	R g b
+	Rec2020	Rec. 2020
+	Reconstruct All	Odbuduj wszystko
+	Save Path	Zapisz ścieżkę
+	Sgray	sGray
+	Source Channel	Kanał źródłowy
+	Source Invert	Odwróć źródło
+	Source1 Channel	Kanał źródła 1
+	Source1 Invert	Odwróć źródło 1
+	Source2 Channel	Kanał źródła 2
+	Source2 Invert	Odwróć źródło 2
+	Temporary	Tymczasowe
+	Thaw Mask	Odrośnij maskę
+	Twirl Clockwise	Wir w prawo
+	Twirl Counterclockwise	Wir w lewo
+	Vertical Distortion	Zniekształcenie pionowe
+	Working Cmyk	Roboczy CMYK
+	Working Gray	Roboczy szary
+	Working Rgb	Roboczy RGB
+	blue	niebieski
+	gray	szary
+	green	zielony
+	none	brak
+	orange	pomarańczowy
+	red	czerwony
+	violet	fioletowy
+	yellow	żółty
+	Export As: {name}	Eksportuj jako: {name}
+	Color Sampler Tool	Narzędzie Próbnik kolorów
+	Proof Setup…	Konfiguracja próby…
+	Toggle Layer Mask Overlay	Przełącz nakładkę maski warstwy
+	Increase Type Size	Zwiększ rozmiar tekstu
+	Decrease Type Size	Zmniejsz rozmiar tekstu
+	Increase Type Size by 10	Zwiększ rozmiar tekstu o 10
+	Decrease Type Size by 10	Zmniejsz rozmiar tekstu o 10
+	Target Composite Channel	Docelowy kanał kompozytowy
+	Target Channel 3	Docelowy kanał 3
+	Target Channel 4	Docelowy kanał 4
+	Target Channel 5	Docelowy kanał 5
+	Target Channel 6	Docelowy kanał 6
+	Target Channel 7	Docelowy kanał 7
+	Target Channel 8	Docelowy kanał 8
+	Target Channel 9	Docelowy kanał 9
+	Fill with Foreground Color	Wypełnij kolorem pierwszoplanowym
+	Fill with Background Color	Wypełnij kolorem tła
+	Fill with Foreground Color, Preserve Transparency	Wypełnij kolorem pierwszoplanowym, zachowaj przezroczystość
+	Fill with Background Color, Preserve Transparency	Wypełnij kolorem tła, zachowaj przezroczystość
+	Decrease Brush Size	Zmniejsz rozmiar pędzla
+	Increase Brush Size	Zwiększ rozmiar pędzla
+	Decrease Brush Hardness	Zmniejsz twardość pędzla
+	Increase Brush Hardness	Zwiększ twardość pędzla
+	Space	Spacja
+	Hand Tool (hold)	Narzędzie Ręka (przytrzymaj)
+	Zoom In (hold, drag to scrub)	Powiększ (przytrzymaj, przeciągnij, aby przesunąć)
+	Zoom Out (hold)	Pomniejsz (przytrzymaj)
+	Erase with Brush or Pencil (hold)	Wymaż pędzlem lub ołówkiem (przytrzymaj)
+	Author Title	Tytuł autora
+	Copyright Url	Adres URL praw autorskich
+	Title	Tytuł
+	Working-cmyk	Roboczy CMYK
+	Simulate Paper	Symuluj papier
+	Warming Filter (85)	Filtr ocieplający (85)
+	Cw	Zgodnie z ruchem wskazówek zegara
+	Ccw	Przeciwnie do ruchu wskazówek zegara
+	Nearest	Najbliższy sąsiad
+	R G B	R G B
+	W:	Sz.:
+	A:	A:
+	Pattern Fill…	Wypełnienie wzorkiem…
+	Any	Dowolny
+	Cmyk	CMYK
+	Dont Enlarge	Nie powiększaj
+	Change Find	Znajdź i zamień
+	Case Sensitive	Uwzględniaj wielkość liter
+	Whole Word	Całe słowa
+	Forward	Do przodu
+	Checkerboard	Szachownica
+	The document does not have an embedded colour profile. Working space: {working}.	Dokument nie ma osadzonego profilu kolorów. Przestrzeń robocza: {working}.
+	The document has an embedded colour profile that does not match the working space.\nEmbedded: {embedded}\nWorking: {working}	Dokument posiada osadzony profil kolorów, który nie zgadza się z przestrzeń roboczą.\\nOsadzony: {embedded}\\nRoboczy: {working}
+cameraRaw	Balance	Balans
+cameraRaw	Clarity	Wyrazistość
+cameraRaw	Color Mixer	Mikser kolorów
+cameraRaw	Contrast	Kontrast
+cameraRaw	Curve	Krzywa
+cameraRaw	Dehaze	Usuń mgłę
+cameraRaw	Detail	Szczegół
+cameraRaw	Effects	Efekty
+cameraRaw	Exposure	Ekspozycja
+cameraRaw	Feather	Zmiękczenie krawędzi
+cameraRaw	Highlights	Światła
+cameraRaw	Midpoint	Punkt środkowy
+cameraRaw	Midtones	Półtony
+cameraRaw	Radius	Promień
+cameraRaw	Roundness	Zaokrąglenie
+cameraRaw	Saturation	Saturacja
+cameraRaw	Shadows	Cienie
+cameraRaw	Size	Rozmiar
+cameraRaw	Texture	Tekstura
+colorRange	Invert	Odwróć
+document	Orientation	Orientacja
+layerLabel	Magenta	Magenta
+layerLabel	Red	Czerwony
+layers	Fill	Wypełnienie
+layers	Fill:	Wypełnienie:
+shape	Appearance	Wygląd
+	2-Up	2 obok siebie
+	4-Up	4 obok siebie
+	Add another	Dodaj kolejne
+	Alt-drag a point to split it.	Przeciągnij punkt z klawiszem Alt, aby go rozdzielić.
+	Art Box	Obszar kompozycji
+	Auto Correction	Autokorekta
+	Auto Scale Image	Skaluj obraz automatycznie
+	Bicubic Downsampling To	Próbkowanie bikubiczne w dół do
+	Bit Depth:	Głębia bitowa:
+	Black Color	Kolor czarny
+	Bleed Box	Obszar spadu
+	Blue Primary	Podstawowy niebieski
+	Bounding Box	Ramka otaczająca
+	Calibration	Kalibracja
+	Changes Allowed:	Dozwolone zmiany:
+	Chromatic Aberration	Aberracja chromatyczna
+	Click a point to delete it	Kliknij punkt, aby go usunąć
+	Click a point: corner · Drag from a point: smooth · Drag a handle: move it alone	Kliknij punkt: narożnik · Przeciągnij z punktu: gładki · Przeciągnij uchwyt: przesuń go osobno
+	Click a segment to add a point · Drag to move it	Kliknij segment, aby dodać punkt · Przeciągnij, aby go przesunąć
+	Click to add a point, drag it off the graph or right-click to remove it	Kliknij, aby dodać punkt, przeciągnij go poza wykres lub kliknij prawym przyciskiem myszy, aby go usunąć
+	Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish	Kliknięcie: narożnik · Przeciągnięcie: gładkie ({alt}: punkt ostry) · Kliknięcie pierwszego punktu: zamknięcie · {key} zakończenie
+	Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish	Kliknięcie: punkt gładki · Kliknięcie z klawiszem {alt}: narożnik · Przeciągnij punkt, aby go przesunąć · Kliknij pierwszy punkt: zamknięcie · {key} zakończenie
+	Color Handling:	Zarządzanie kolorami:
+	Colors:	Kolory:
+	Compatibility:	Zgodność:
+	Compression:	Kompresja:
+	Computing…	Obliczanie…
+	Copies:	Kopie:
+	Create PDF Layers from Top-Level Layers	Utwórz warstwy PDF z warstw najwyższego poziomu
+	Crop Box	Obszar przycięcia
+	Crop To:	Przytnij do:
+	Dither:	Rozpraszanie (dither):
+	Do Not Downsample	Nie pomniejszaj
+	Document Open Password:	Hasło otwierania dokumentu:
+	Downsampling:	Próbkowanie w dół:
+	Drag in the image with the Sampling Area tool to set the area.	Przeciągnij w obrazie za pomocą narzędzia Obszar próbkowania, aby ustawić obszar.
+	Drag to draw a path · {key} finish	Przeciągnij, aby narysować ścieżkę · {key} zakończenie
+	Each page opens as one pixel layer, as in Photoshop.	Każda strona otwiera się jako jedna warstwa pikseli, podobnie jak w Photoshopie.
+	Editable Layers	Edytowalne warstwy
+	Enable copying of text, images and other content	Włącz kopiowanie tekstu, obrazów i innej zawartości
+	Enable plaintext metadata	Włącz metadane w czystym tekście
+	Enable text access of screen reader devices for the visually impaired	Włącz dostęp do tekstu dla czytnikami ekranu dla osób niedowidzących
+	Enter a Document Open Password, or untick Require a password to open the document.	Wprowadź hasło otwierania dokumentu lub wyłącz opcję Wymagaj hasła, aby otworzyć dokument.
+	Enter a Permissions Password, or untick Use a password to restrict printing, editing and other tasks.	Wprowadź hasło uprawnień lub wyłącz opcję Użyj hasła, aby ograniczyć drukowanie, edycję i inne zadania.
+	Export As: {n} layers	Eksportuj jako: {n} warstw
+	Exported {n} files	Wyeksportowano {n} plik(ów)
+	Fix Blue/Yellow Fringe	Usuń niebiesko-żółtą poświatę
+	Fix Green/Magenta Fringe	Usuń zielono-purpurową poświatę
+	Fix Red/Cyan Fringe	Usuń czerwono-cyjanową poświatę
+	Geometric Distortion	Dystorsja geometryczna
+	Geometry	Geometria
+	Green Primary	Podstawowy zielony
+	H:	W:
+	Horizontal Perspective	Perspektywa pozioma
+	Image Quality:	Jakość obrazu:
+	Images	Obrazy
+	Import PDF	Importuj PDF
+	Import Styles… (.asl)	Importuj style… (.asl)
+	Indicates	Wskazuje
+	Lens Model	Model obiektywu
+	Lens profiles aren't available	Profile obiektywów są niedostępne
+	Matte:	Matowa biel:
+	Media Box	Obszar nośnika
+	Metadata:	Metadane:
+	No lens profile selected	Nie wybrano profilu obiektywu
+	No styles (Window › Styles)	Brak stylów (Okno › Style)
+	Notices	Informacje prawne
+	Open As:	Otwórz jako:
+	Optics	Optyka
+	Output To	Wyjściowy do
+	PDF/X files can't have passwords.	Pliki PDF/X nie mogą mieć haseł.
+	Page Options	Opcje strony
+	Pages	Strony
+	Paper:	Papier:
+	Password	Hasło
+	Percent:	Procent:
+	Permissions Password:	Hasło uprawnień:
+	Photoshop and PhotoSplice reopen the PDF with its layers. Other applications show its page.	Photoshop i PhotoSplice ponownie otwierają plik PDF wraz z jego warstwami. Inne aplikacje pokazują jego stronę.
+	Position:	Pozycja:
+	Preserve Photoshop Editing Capabilities	Zachowaj możliwości edycji programu Photoshop
+	Print Size:	Rozmiar wydruku:
+	Printer Profile:	Profil drukarki:
+	Printer:	Drukarka:
+	Printing Allowed:	Dozwolone drukowanie:
+	Quality:	Jakość:
+	Red Primary	Podstawowy czerwony
+	Remove Distortion	Usuń dystorsję
+	Rendering Intent:	Sposób odwzorowania:
+	Require a password to open the document	Wymagaj hasła, aby otworzyć dokument
+	Reset all settings	Zresetuj wszystkie ustawienia
+	Rust Crates	Komponenty języka Rust
+	Sampling Area Tool	Narzędzie Obszar próbkowania
+	Search Criteria	Kryteria wyszukiwania
+	Security	Zabezpieczenia
+	Show Sampling Area	Pokaż obszar próbkowania
+	Standard:	Standard:
+	Straighten Tool	Narzędzie prostowania
+	Text opens as type layers, vector art as shape layers, images as pixel layers.	Tekst otwiera się jako warstwy typu, grafika wektorowa jako warstwy kształtu, a obrazy jako warstwy pikseli.
+	The Document Open Password and the Permissions Password can't be the same.	Hasło otwierania dokumentu i hasło uprawnień nie mogą być takie same.
+	Third-Party Notices…	Informacje o licencjach firm trzecich…
+	This PDF has no images.	Ten plik PDF nie zawiera obrazów.
+	This PDF is password-protected. Enter its password to see its pages.	Ten plik PDF jest chroniony hasłem. Wprowadź hasło, aby zobaczyć jego strony.
+	Trim Box	Obszar przycięcia końcowego
+	Units:	Jednostki:
+	Use a password to restrict printing, editing and other tasks	Użyj hasła, aby ograniczyć drukowanie, edycję i inne zadania
+	Vertical Perspective	Perspektywa pionowa
+	Vignette	Winieta
+	Web Snap:	Dopasowanie do palety internetowej:
+	White Color	Kolor biały
+	fits what's on the page	mieści się na stronie
+	for images above	dla powyższych obrazów
+	per page	na stronę
+	{n} colors	{n} kolorów
+	{n} of {count} images selected	Wybrano {n} z {count} obrazów
+	{n} of {count} pages selected	Wybrano {n} z {count} stron
+	{n} quality	jakość {n}
+	{n}% dither	rozpraszanie {n}%
+	{palette} palette	paleta {palette}
