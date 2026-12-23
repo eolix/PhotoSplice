@@ -4999,18 +4999,88 @@ fn precise_other_cursor(app: &PhotospliceApp) -> bool {
     (app.session.prefs().cursors.other == photosplice_engine::prefs::OtherCursor::Precise) != app.caps_lock
 }
 
-/// A pen tool's standard cursor: its toolbar icon with the nib (the Convert Point tool: the
-/// anchor) on `p`. Draws it at `p` and returns the OS cursor to set (hidden).
+/// A pen tool's standard cursor, as Reference draws it: a nib pointing north-west whose tip is the
+/// clicked point (the toolbar icons' nibs point south-west, so they can't be the cursor). Add and
+/// Delete Anchor Point add a + / − badge; Convert Point is a caret whose apex is the point. Draws
+/// it at `p` and returns the OS cursor to set (hidden).
 pub(crate) fn pen_cursor(ctx: &egui::Context, tool: Tool, p: Pos2) -> egui::CursorIcon {
-    // Where each icon's point is in its 24-unit box: the full-size pen's nib at (2.3, 2.3); the
-    // Freeform and Curvature pens draw it at 0.68 × from (7, 7); Convert Point's apex anchor.
-    let hot = match tool {
-        Tool::FreeformPen | Tool::CurvaturePen => vec2(8.56, 8.56),
-        Tool::ConvertPoint => vec2(12.0, 7.0),
-        _ => vec2(2.3, 2.3),
-    };
-    crate::icons::cursor(ctx, crate::icons::tool_icon(tool), p, hot / 24.0, 22.0);
+    let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::new("pc-pen-cursor")));
+    let marks = pen_marks(tool);
+    let at = |v: &Vec2| p + *v;
+    let halo = Stroke::new(3.0, Color32::from_white_alpha(230));
+    let ink = Stroke::new(1.0, Color32::BLACK);
+    // A white halo first, so the black outline reads on dark images too.
+    for m in &marks {
+        match m {
+            PenMark::Nib(pts) | PenMark::Dark(pts) => {
+                painter.add(egui::Shape::closed_line(pts.iter().map(at).collect(), halo));
+            }
+            PenMark::Line(pts) => {
+                painter.add(egui::Shape::line(pts.iter().map(at).collect(), halo));
+            }
+            PenMark::Dot(..) => {}
+        }
+    }
+    for m in &marks {
+        match m {
+            PenMark::Nib(pts) => {
+                painter.add(egui::Shape::convex_polygon(pts.iter().map(at).collect(), Color32::WHITE, ink));
+            }
+            PenMark::Dark(pts) => {
+                painter.add(egui::Shape::convex_polygon(pts.iter().map(at).collect(), Color32::BLACK, Stroke::NONE));
+            }
+            PenMark::Line(pts) => {
+                painter.add(egui::Shape::line(pts.iter().map(at).collect(), ink));
+            }
+            PenMark::Dot(c, r) => {
+                painter.circle_filled(at(c), *r, Color32::BLACK);
+            }
+        }
+    }
     egui::CursorIcon::None
+}
+
+/// One part of a pen cursor, in points from the hotspot.
+#[derive(Debug)]
+enum PenMark {
+    /// The nib: filled white, outlined black.
+    Nib(Vec<Vec2>),
+    /// Filled black (the nib's collar).
+    Dark(Vec<Vec2>),
+    /// An open black line (the slit, a badge, Convert Point's caret).
+    Line(Vec<Vec2>),
+    /// A black dot (the breather hole): centre and radius.
+    Dot(Vec2, f32),
+}
+
+/// The pen cursor of `tool`, with the hotspot at the origin. The nib is drawn tip up and turned
+/// counter-clockwise until its left edge stands upright under the tip (about 0.38 rad): the tip
+/// is the glyph's top-left-most point, as the cursor's point must be.
+fn pen_marks(tool: Tool) -> Vec<PenMark> {
+    const STEM: f32 = 5.0;
+    const WING: f32 = 12.5;
+    const HALF: f32 = 2.5;
+    const DEPTH: f32 = 17.5;
+    let (sin, cos) = (-(STEM / WING).atan()).sin_cos();
+    let turn = |x: f32, y: f32| vec2(x * cos - y * sin, x * sin + y * cos);
+    if tool == Tool::ConvertPoint {
+        return vec![PenMark::Line(vec![turn(-STEM, WING), turn(0.0, 0.0), turn(STEM, WING)])];
+    }
+    let mut marks = vec![
+        PenMark::Nib(vec![turn(0.0, 0.0), turn(STEM, WING), turn(HALF, DEPTH), turn(-HALF, DEPTH), turn(-STEM, WING)]),
+        PenMark::Dark(vec![turn(-HALF - 0.5, DEPTH), turn(HALF + 0.5, DEPTH), turn(HALF + 0.5, DEPTH + 3.0), turn(-HALF - 0.5, DEPTH + 3.0)]),
+        PenMark::Line(vec![turn(0.0, 0.0), turn(0.0, WING - 2.0)]),
+        PenMark::Dot(turn(0.0, WING - 1.0), 1.25),
+    ];
+    // The badge sits upright to the right of the nib.
+    let badge = vec2(12.0, 3.5);
+    if matches!(tool, Tool::AddAnchorPoint | Tool::DeleteAnchorPoint) {
+        marks.push(PenMark::Line(vec![badge - vec2(2.5, 0.0), badge + vec2(2.5, 0.0)]));
+    }
+    if tool == Tool::AddAnchorPoint {
+        marks.push(PenMark::Line(vec![badge - vec2(0.0, 2.5), badge + vec2(0.0, 2.5)]));
+    }
+    marks
 }
 
 /// The sampling cursor: a pipette whose tip is the sampled pixel. Draws it at `p` and returns the
@@ -5021,12 +5091,59 @@ pub(crate) fn pipette_cursor(ctx: &egui::Context, p: Pos2) -> egui::CursorIcon {
     egui::CursorIcon::None
 }
 
-/// The Paint Bucket's cursor: a bucket whose pouring corner is the filled pixel. Draws it at `p`
-/// and returns the OS cursor to set (hidden).
+/// The Paint Bucket's cursor, as Reference's: a bucket pouring down to the left, the tip of its
+/// drip on the filled pixel. Draws it at `p` and returns the OS cursor to set (hidden).
 pub(crate) fn paint_bucket_cursor(ctx: &egui::Context, p: Pos2) -> egui::CursorIcon {
-    // The left corner of the icon's bucket is at (2, 12) of its 24-unit box.
-    crate::icons::cursor(ctx, "paint-bucket", p, vec2(2.0, 12.0) / 24.0, 22.0);
+    // The icon pours down to the right, its drip ending at (20, 22) of its 24-unit box: mirrored,
+    // the drip ends at (4, 22).
+    crate::icons::cursor_mirrored(ctx, "paint-bucket", p, BUCKET_DRIP / 24.0, 22.0);
     egui::CursorIcon::None
+}
+
+/// The tip of the mirrored Paint Bucket icon's drip, in its 24-unit box.
+const BUCKET_DRIP: Vec2 = vec2(4.0, 22.0);
+
+/// The clicked point is where each cursor draws its point.
+#[cfg(test)]
+mod cursor_point_tests {
+    use super::*;
+
+    fn points(m: &PenMark) -> Vec<Vec2> {
+        match m {
+            PenMark::Nib(p) | PenMark::Dark(p) | PenMark::Line(p) => p.clone(),
+            PenMark::Dot(c, r) => vec![*c - Vec2::splat(*r), *c + Vec2::splat(*r)],
+        }
+    }
+
+    #[test]
+    fn pen_cursors_point_north_west_from_the_clicked_point() {
+        for tool in [Tool::Pen, Tool::FreeformPen, Tool::CurvaturePen, Tool::AddAnchorPoint, Tool::DeleteAnchorPoint, Tool::ConvertPoint] {
+            let marks = pen_marks(tool);
+            let all: Vec<Vec2> = marks.iter().flat_map(points).collect();
+            // The point (the nib's tip, the caret's apex) is drawn on the hotspot…
+            assert!(all.iter().any(|v| v.length() < 1e-4), "{tool:?}: nothing drawn on the hotspot");
+            // …and everything else lies below it and not left of it: it points north-west.
+            for v in &all {
+                assert!(v.x > -1e-3 && v.y > -1e-3, "{tool:?}: {v:?} is above or left of the point");
+            }
+            let below = all.iter().filter(|v| v.length() > 1e-4).all(|v| v.y > 0.5);
+            assert!(below, "{tool:?}: the glyph hangs below its point");
+        }
+        // Add and Delete Anchor Point carry their badge; the plain pens don't.
+        assert_eq!(pen_marks(Tool::AddAnchorPoint).len(), pen_marks(Tool::Pen).len() + 2);
+        assert_eq!(pen_marks(Tool::DeleteAnchorPoint).len(), pen_marks(Tool::Pen).len() + 1);
+    }
+
+    #[test]
+    fn the_bucket_and_pipette_hotspots_are_their_icons_points() {
+        // The paint bucket's drip ends at (20, 22) of the icon; mirrored, at BUCKET_DRIP.
+        let bucket = std::str::from_utf8(crate::icon_data::ICONS.iter().find(|(n, _)| *n == "paint-bucket").expect("bucket icon").1).unwrap();
+        assert!(bucket.contains("A2 2 0 0 0 20 22"), "the drip's lowest point moved: update BUCKET_DRIP");
+        assert_eq!(BUCKET_DRIP, vec2(24.0 - 20.0, 22.0));
+        // The pipette's tip is its (2, 22) stub, bottom-left (south-west, as Reference's).
+        let pipette = std::str::from_utf8(crate::icon_data::ICONS.iter().find(|(n, _)| *n == "pipette").expect("pipette icon").1).unwrap();
+        assert!(pipette.contains("m2 22 "), "the pipette's tip moved: update pipette_cursor");
+    }
 }
 
 /// Decided when the press starts, so ⌥ pressed or released mid-stroke never switches between
