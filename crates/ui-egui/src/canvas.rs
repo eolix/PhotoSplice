@@ -4042,15 +4042,25 @@ pub fn canvas_view(app: &mut PhotospliceApp, ui: &mut egui::Ui, idx: usize, rect
                         paint_bucket_cursor(ui.ctx(), p)
                     }
                 }
-                // The pen tools: their own icon with its nib on the point, or the crosshair for
-                // precise Other Cursors (#4639).
+                // The pen tools: their nib on the point, or the crosshair for precise Other Cursors
+                // (#4639). ⌘ turns them into Direct Selection (its white arrow) and the Pen's ⌥
+                // into Convert Point (its caret), as in Reference.
                 Tool::Pen | Tool::FreeformPen | Tool::CurvaturePen | Tool::AddAnchorPoint | Tool::DeleteAnchorPoint | Tool::ConvertPoint => {
-                    if precise_other_cursor(app) {
+                    let mods = crate::workspace_ui::sticky_mods(app, ui.input(|i| i.modifiers));
+                    if crate::direct_select::direct(tool, mods) {
+                        arrow_cursor(ui.ctx(), p, true)
+                    } else if precise_other_cursor(app) {
                         egui::CursorIcon::Crosshair
+                    } else if crate::direct_select::converting(tool, mods) {
+                        pen_cursor(ui.ctx(), Tool::ConvertPoint, p)
                     } else {
                         pen_cursor(ui.ctx(), tool, p)
                     }
                 }
+                // Reference's path selection tools: a white arrow for Direct Selection, a black one
+                // for Path Selection.
+                Tool::DirectSelection => arrow_cursor(ui.ctx(), p, true),
+                Tool::PathSelection => arrow_cursor(ui.ctx(), p, false),
                 // Preferences › Cursors › Other Cursors: Precise shows a crosshair for every tool.
                 Tool::Move | Tool::Type | Tool::VerticalType | Tool::HorizontalTypeMask | Tool::VerticalTypeMask
                     if app.session.prefs().cursors.other == photosplice_engine::prefs::OtherCursor::Precise =>
@@ -5040,6 +5050,31 @@ pub(crate) fn pen_cursor(ctx: &egui::Context, tool: Tool, p: Pos2) -> egui::Curs
     egui::CursorIcon::None
 }
 
+/// The path selection tools' arrow, as Reference's: white with a black outline (Direct
+/// Selection) or black with a white one (Path Selection), its tip on `p`. Draws it at `p` and
+/// returns the OS cursor to set (hidden).
+pub(crate) fn arrow_cursor(ctx: &egui::Context, p: Pos2, white: bool) -> egui::CursorIcon {
+    let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::new("pc-arrow-cursor")));
+    let (fill, line) = if white { (Color32::WHITE, Color32::BLACK) } else { (Color32::BLACK, Color32::WHITE) };
+    let (head, tail, outline) = arrow_shape();
+    let at = |v: &Vec2| p + *v;
+    painter.add(egui::Shape::convex_polygon(head.iter().map(at).collect(), fill, Stroke::NONE));
+    painter.add(egui::Shape::convex_polygon(tail.iter().map(at).collect(), fill, Stroke::NONE));
+    painter.add(egui::Shape::closed_line(outline.iter().map(at).collect(), Stroke::new(1.0, line)));
+    egui::CursorIcon::None
+}
+
+/// The arrow, in points from its tip: the head and the tail (two convex parts to fill) and the
+/// outline around both. The tip is its top-left-most point.
+fn arrow_shape() -> ([Vec2; 3], [Vec2; 4], Vec<Vec2>) {
+    let (tip, left, right) = (vec2(0.0, 0.0), vec2(0.0, 15.5), vec2(11.0, 11.0));
+    // The tail leaves the head's lower edge between two roots on it, down and to the right.
+    let on_edge = |x: f32| vec2(x, left.y + (right.y - left.y) * x / right.x);
+    let (l, r, d) = (on_edge(4.0), on_edge(6.4), vec2(1.9, 4.6));
+    let outline = vec![tip, left, l, l + d, r + d, r, right];
+    ([tip, left, right], [l, l + d, r + d, r], outline)
+}
+
 /// One part of a pen cursor, in points from the hotspot.
 #[derive(Debug)]
 enum PenMark {
@@ -5132,6 +5167,18 @@ mod cursor_point_tests {
         // Add and Delete Anchor Point carry their badge; the plain pens don't.
         assert_eq!(pen_marks(Tool::AddAnchorPoint).len(), pen_marks(Tool::Pen).len() + 2);
         assert_eq!(pen_marks(Tool::DeleteAnchorPoint).len(), pen_marks(Tool::Pen).len() + 1);
+    }
+
+    #[test]
+    fn the_selection_arrows_point_north_west_from_the_clicked_point() {
+        let (head, tail, outline) = arrow_shape();
+        assert_eq!(head[0], Vec2::ZERO, "the tip is the hotspot");
+        for v in head.iter().chain(&tail).chain(&outline) {
+            assert!(v.x >= 0.0 && v.y >= 0.0, "{v:?} is above or left of the tip");
+        }
+        // The tail's roots lie on the head's lower edge, so the two fills join without a gap.
+        let edge = |v: Vec2| head[1].y + (head[2].y - head[1].y) * v.x / head[2].x;
+        assert!((tail[0].y - edge(tail[0])).abs() < 1e-4 && (tail[3].y - edge(tail[3])).abs() < 1e-4);
     }
 
     #[test]

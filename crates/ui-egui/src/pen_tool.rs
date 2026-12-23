@@ -170,6 +170,15 @@ fn ends(a: &Active, p: &Path) -> Option<([usize; 2], [usize; 2])> {
     Some(if a.at_start { (first, last) } else { (last, first) })
 }
 
+/// The point the Pen just placed on the subpath being drawn on `target`, and the handle the next
+/// segment leaves it by (its out handle; its in handle when drawing from the start). Pen + ⌥ on
+/// it pulls or removes that handle alone, as in the reference.
+pub(crate) fn drawing_end(app: &PhotospliceApp, target: PathRef, path: &Path) -> Option<([usize; 2], edit::Handle)> {
+    let a = app.ui.pen.active.filter(|a| a.target == target)?;
+    let (end, _) = ends(&a, path)?;
+    Some((end, if a.at_start { edit::Handle::In } else { edit::Handle::Out }))
+}
+
 /// What a press at `p` does, and the parts it acts on.
 fn intent(app: &PhotospliceApp, p: [f64; 2]) -> (Intent, Option<Hit>) {
     let tol = tolerance(app);

@@ -152,6 +152,49 @@ fn pen_with_alt_converts_points() {
     assert!(app.ui.pen.drawing());
 }
 
+/// Pen + ⌥ while a path is being drawn, as in Reference: on the point just placed it pulls the next
+/// segment's handle alone (a drag) or removes it (a click); on another anchor it converts it; off
+/// the path it places a point. The path being drawn goes on throughout.
+#[test]
+fn pen_with_alt_edits_the_path_being_drawn() {
+    let mut app = app(Tool::Pen);
+    click(&mut app, [30.0, 30.0], Modifiers::NONE);
+    // A smooth second point, its handles pulled out to the right and left.
+    drag(&mut app, [90.0, 30.0], [110.0, 30.0], Modifiers::NONE);
+    let k = work(&app).subpaths[0].knots[1];
+    assert_eq!((k.in_ctrl, k.out_ctrl), (Point::new(70.0, 30.0), Point::new(110.0, 30.0)));
+    // ⌥-drag on it: its out handle turns alone; the in handle (the segment drawn) stays.
+    drag(&mut app, [90.0, 30.0], [90.0, 70.0], Modifiers::ALT);
+    let k = work(&app).subpaths[0].knots[1];
+    assert_eq!((k.in_ctrl, k.out_ctrl, k.smooth), (Point::new(70.0, 30.0), Point::new(90.0, 70.0), false), "the next direction alone");
+    assert!(app.ui.pen.drawing(), "still drawing");
+    // ⌥-click on it: the out handle is removed, the in handle kept.
+    let n = steps(&app);
+    click(&mut app, [90.0, 30.0], Modifiers::ALT);
+    let k = work(&app).subpaths[0].knots[1];
+    assert_eq!((k.in_ctrl, k.out_ctrl), (Point::new(70.0, 30.0), Point::new(90.0, 30.0)), "a corner on the side drawn next");
+    assert_eq!(steps(&app), n + 1, "one history step");
+    assert_eq!(work(&app).subpaths[0].knots.len(), 2, "no point was added");
+    // ⌥ on the first point converts it; ⌥ off the path still draws on.
+    drag(&mut app, [30.0, 30.0], [30.0, 50.0], Modifiers::ALT);
+    assert!(work(&app).subpaths[0].knots[0].smooth, "⌥-drag on another anchor pulls out smooth handles");
+    assert!(app.ui.pen.drawing());
+    click(&mut app, [150.0, 150.0], Modifiers::ALT);
+    assert_eq!(work(&app).subpaths[0].knots.len(), 3, "⌥ off the path adds a point to the path being drawn");
+}
+
+#[test]
+fn modifiers_pick_the_pens_cursor_mode() {
+    use super::{converting, direct};
+    for tool in [Tool::Pen, Tool::FreeformPen, Tool::CurvaturePen, Tool::AddAnchorPoint, Tool::DeleteAnchorPoint, Tool::ConvertPoint] {
+        assert!(direct(tool, Modifiers::COMMAND), "{tool:?} + ⌘ is Direct Selection (the white arrow)");
+        assert!(!converting(tool, Modifiers::COMMAND | Modifiers::ALT), "{tool:?}: ⌘ wins over ⌥");
+    }
+    assert!(converting(Tool::Pen, Modifiers::ALT), "Pen + ⌥ is Convert Point (the caret)");
+    assert!(!converting(Tool::CurvaturePen, Modifiers::ALT), "the Curvature Pen's ⌥ places a corner");
+    assert!(!direct(Tool::Pen, Modifiers::NONE) && !converting(Tool::Pen, Modifiers::NONE));
+}
+
 #[test]
 fn shape_layer_paths_are_edited_too() {
     let mut app = app(Tool::DirectSelection);

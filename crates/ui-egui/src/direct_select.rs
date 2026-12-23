@@ -77,6 +77,9 @@ pub enum Edit {
     Segment([usize; 2], f64),
     /// Pen + ⌥ on an anchor: a click makes a corner, a drag pulls out smooth handles.
     Convert([usize; 2]),
+    /// Pen + ⌥ on the point just placed: a drag pulls the handle the next segment leaves by
+    /// alone, from the anchor; a click removes it (a corner on that side).
+    Pull([usize; 2], Handle, Point),
 }
 
 impl Edit {
@@ -96,6 +99,7 @@ impl Edit {
             }
             Edit::Segment([s, k], t) => ("path.bendSegment", json!({"subpath": s, "knot": k, "t": t, "move": d})),
             Edit::Convert([s, k]) => ("path.convertPoint", json!({"subpath": s, "knot": k, "out": end})),
+            Edit::Pull(k, h, anchor) => Edit::Handle(*k, *h, *anchor, true).command(start, end),
         }
     }
 
@@ -108,6 +112,7 @@ impl Edit {
             Edit::Handle(k, h, from, independent) => edit::move_handle(&mut p, *k, *h, Point::new(from.x + d[0], from.y + d[1]), *independent),
             Edit::Segment(k, t) => edit::bend_segment(&mut p, *k, *t, d),
             Edit::Convert(k) => edit::convert_point(&mut p, *k, Some(Point::new(end[0], end[1]))),
+            Edit::Pull(k, h, anchor) => edit::move_handle(&mut p, *k, *h, Point::new(anchor.x + d[0], anchor.y + d[1]), true),
         }
         .ok()?;
         Some(p)
@@ -116,16 +121,17 @@ impl Edit {
 
 /// Is Direct Selection what the pointer does now: its own tool, or a Pen (the Pen, Freeform Pen
 /// or Curvature Pen), an anchor point tool or Convert Point with ⌘/Ctrl held.
-fn direct(tool: Tool, mods: Modifiers) -> bool {
+pub(crate) fn direct(tool: Tool, mods: Modifiers) -> bool {
     tool == Tool::DirectSelection
         || (matches!(tool, Tool::Pen | Tool::FreeformPen | Tool::CurvaturePen | Tool::AddAnchorPoint | Tool::DeleteAnchorPoint | Tool::ConvertPoint)
             && mods.command)
 }
 
-/// Is Convert Point what the pointer does now: its own tool, or the Pen with ⌥ held while no path
-/// is being drawn. ⌘/Ctrl wins over both (Direct Selection).
-fn converting(tool: Tool, mods: Modifiers, pen_idle: bool) -> bool {
-    !mods.command && (tool == Tool::ConvertPoint || (tool == Tool::Pen && mods.alt && pen_idle))
+/// Is Convert Point what the pointer does now: its own tool, or the Pen with ⌥ held, also while a
+/// path is being drawn (a press that hits no anchor still places a point). ⌘/Ctrl wins over both
+/// (Direct Selection).
+pub(crate) fn converting(tool: Tool, mods: Modifiers) -> bool {
+    !mods.command && (tool == Tool::ConvertPoint || (tool == Tool::Pen && mods.alt))
 }
 
 /// The tools that take every pointer event on the canvas, not just a press that hits a path.
@@ -182,14 +188,13 @@ pub fn pointer(app: &mut PhotospliceApp, ev: ToolEvent, mods: Modifiers) -> bool
     match ev {
         ToolEvent::Down { x, y, .. } => {
             let pen_idle = !app.ui.pen.drawing();
-            // Pen + ⌥ is Convert Point only while no path is being drawn; the Convert Point tool is
-            // it always.
-            let convert = converting(tool, mods, pen_idle);
+            let convert = converting(tool, mods);
             if !(direct(tool, mods) || convert) {
                 return false;
             }
-            if tool != Tool::DirectSelection && !pen_idle {
+            if !convert && tool != Tool::DirectSelection && !pen_idle {
                 // ⌘-click ends the path being drawn, which becomes editable, as in Photoshop.
+                // ⌥ edits it while it is being drawn.
                 crate::pen_tool::end(app);
             }
             press(app, [x, y], mods, convert)
@@ -231,6 +236,12 @@ fn press(app: &mut PhotospliceApp, p: [f64; 2], mods: Modifiers, convert: bool) 
         let handles = if ds.target == Some(r) { shown_handles(ds, &path) } else { Vec::new() };
         edit::hit(&path, Point::new(p[0], p[1]), tol, &handles).map(|h| (r, path, h))
     });
+    // Pen + ⌥ on the point just placed: its outgoing handle alone.
+    let pull = found.as_ref().filter(|_| convert && !own_tool).and_then(|(r, path, hit)| {
+        let (end, h) = crate::pen_tool::drawing_end(app, *r, path)?;
+        let kn = path.subpaths.get(end[0]).and_then(|s| s.knots.get(end[1]))?;
+        matches!(hit, Hit::Anchor(k) if *k == end).then_some(Edit::Pull(end, h, kn.anchor))
+    });
     let ds = &mut app.ui.direct_selection;
     let Some((target, base, hit)) = found else {
         if convert {
@@ -242,48 +253,52 @@ fn press(app: &mut PhotospliceApp, p: [f64; 2], mods: Modifiers, convert: bool) 
     if ds.target != Some(target) {
         *ds = DirectSelection { target: Some(target), ..Default::default() };
     }
-    let edit = match hit {
-        Hit::Handle(k, h) => {
-            let kn = base.subpaths.get(k[0]).and_then(|s| s.knots.get(k[1]));
-            let from = kn.map_or(Point::new(p[0], p[1]), |kn| if h == Handle::In { kn.in_ctrl } else { kn.out_ctrl });
-            // Convert Point (or ⌥) moves a handle alone: the point becomes a corner.
-            Edit::Handle(k, h, from, mods.alt || convert)
-        }
-        Hit::Anchor(k) if convert => {
-            if own_tool {
-                // The tool selects the anchor it works on, so the anchor's handles show.
-                ds.segment = None;
-                ds.anchors = vec![k];
+    let edit = if let Some(pull) = pull {
+        pull
+    } else {
+        match hit {
+            Hit::Handle(k, h) => {
+                let kn = base.subpaths.get(k[0]).and_then(|s| s.knots.get(k[1]));
+                let from = kn.map_or(Point::new(p[0], p[1]), |kn| if h == Handle::In { kn.in_ctrl } else { kn.out_ctrl });
+                // Convert Point (or ⌥) moves a handle alone: the point becomes a corner.
+                Edit::Handle(k, h, from, mods.alt || convert)
             }
-            Edit::Convert(k)
-        }
-        // Pen + ⌥ on a segment does nothing.
-        Hit::Segment(..) if convert => return true,
-        Hit::Anchor(k) => {
-            ds.segment = None;
-            if mods.alt {
-                ds.anchors = edit::subpath_anchors(&base, k[0]);
-            } else if mods.shift {
-                // ⇧-click toggles the anchor; a click that deselects drags nothing.
-                if let Some(i) = ds.anchors.iter().position(|a| *a == k) {
-                    ds.anchors.remove(i);
-                    return true;
+            Hit::Anchor(k) if convert => {
+                if own_tool {
+                    // The tool selects the anchor it works on, so the anchor's handles show.
+                    ds.segment = None;
+                    ds.anchors = vec![k];
                 }
-                ds.anchors.push(k);
-            } else if !ds.anchors.contains(&k) {
-                ds.anchors = vec![k];
+                Edit::Convert(k)
             }
-            Edit::Anchors(ds.anchors.clone())
-        }
-        Hit::Segment(k, _) if mods.alt => {
-            ds.segment = None;
-            ds.anchors = edit::subpath_anchors(&base, k[0]);
-            Edit::Anchors(ds.anchors.clone())
-        }
-        Hit::Segment(k, t) => {
-            ds.anchors.clear();
-            ds.segment = Some(k);
-            Edit::Segment(k, t)
+            // Pen + ⌥ on a segment does nothing.
+            Hit::Segment(..) if convert => return true,
+            Hit::Anchor(k) => {
+                ds.segment = None;
+                if mods.alt {
+                    ds.anchors = edit::subpath_anchors(&base, k[0]);
+                } else if mods.shift {
+                    // ⇧-click toggles the anchor; a click that deselects drags nothing.
+                    if let Some(i) = ds.anchors.iter().position(|a| *a == k) {
+                        ds.anchors.remove(i);
+                        return true;
+                    }
+                    ds.anchors.push(k);
+                } else if !ds.anchors.contains(&k) {
+                    ds.anchors = vec![k];
+                }
+                Edit::Anchors(ds.anchors.clone())
+            }
+            Hit::Segment(k, _) if mods.alt => {
+                ds.segment = None;
+                ds.anchors = edit::subpath_anchors(&base, k[0]);
+                Edit::Anchors(ds.anchors.clone())
+            }
+            Hit::Segment(k, t) => {
+                ds.anchors.clear();
+                ds.segment = Some(k);
+                Edit::Segment(k, t)
+            }
         }
     };
     ds.drag = Some(Drag::Edit { target, base, edit, start: p, end: p, preview: None });
@@ -296,6 +311,8 @@ fn release(app: &mut PhotospliceApp, target: PathRef, edit: &Edit, start: [f64; 
     let moved = (end[0] - start[0]).hypot(end[1] - start[1]) * f64::from(app.point_zoom()) >= 1.0;
     let (id, mut params) = match edit {
         Edit::Convert([s, k]) if !moved => ("path.convertPoint", json!({"subpath": s, "knot": k})),
+        // A click: the handle goes back onto its anchor.
+        Edit::Pull(k, h, anchor) if !moved => Edit::Handle(*k, *h, *anchor, true).command(start, start),
         _ if !moved => return,
         e => e.command(start, end),
     };
