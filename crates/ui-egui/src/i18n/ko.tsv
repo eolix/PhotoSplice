@@ -4400,3 +4400,6 @@ shape	Appearance	모양
 	{n} quality	{n} 품질
 	{n}% dither	{n}% 디더
 	{palette} palette	{palette} 팔레트
+	Hide this layer	이 레이어 숨기기
+	Show this layer	이 레이어 표시
+	Show/Hide all other layers	다른 모든 레이어 표시/숨기기

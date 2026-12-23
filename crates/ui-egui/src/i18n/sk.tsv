@@ -4396,3 +4396,6 @@ shape	Appearance	Vzhľad
 	{n} quality	kvalita {n}
 	{n}% dither	{n}% difúzia
 	{palette} palette	paleta {palette}
+	Hide this layer	Skryť túto vrstvu
+	Show this layer	Zobraziť túto vrstvu
+	Show/Hide all other layers	Zobraziť/skryť všetky ostatné vrstvy

@@ -331,11 +331,22 @@ fn common_color(app: &crate::PhotospliceApp, l: &Layer, on_set: bool) -> Option<
     labels.all(|c| c == first).then_some(first)
 }
 
-/// The eye column opens the same color choices directly, without the row's full context menu.
-pub(crate) fn color_choices(app: &crate::PhotospliceApp, ui: &mut egui::Ui, l: &Layer, on_set: bool, actions: &mut Vec<(String, Value)>) {
+/// The eye column's own menu, as Reference's: hide (or show) the clicked layer, show or hide all
+/// the others (the eye's ⌥-click), then the colour labels, without the row's full context menu.
+pub(crate) fn eye_menu(app: &crate::PhotospliceApp, ui: &mut egui::Ui, l: &Layer, on_set: bool, actions: &mut Vec<(String, Value)>) {
     let current = common_color(app, l, on_set);
     crate::widgets::menu_scroll(ui, |ui| {
         ui.set_min_width(170.0);
+        let visibility = if l.visible { tl!("Hide this layer") } else { tl!("Show this layer") };
+        if ui.button(visibility).clicked() {
+            actions.push(("layer.setProps".into(), json!({"layer": l.id.0, "visible": !l.visible})));
+            ui.close();
+        }
+        if ui.button(tl!("Show/Hide all other layers")).clicked() {
+            actions.push(("layer.showOnly".into(), json!({"layer": l.id.0})));
+            ui.close();
+        }
+        ui.separator();
         for color in LabelColor::ALL {
             if color == LabelColor::Red {
                 ui.separator();
@@ -479,6 +490,45 @@ mod tests {
             assert!(!h.state().session.active().unwrap().doc.layer(other).unwrap().mask.as_ref().unwrap().enabled);
             h.get_by_label(enabled_label);
         }
+    }
+
+    /// The eye's menu, as Reference's: hide or show the clicked layer, and show or hide all the
+    /// others (the eye's ⌥-click), above the colour labels.
+    #[test]
+    fn the_eye_menu_hides_this_layer_or_all_the_others() {
+        use egui_kittest::{Harness, kittest::Queryable};
+        let mut s = photosplice_engine::Session::new();
+        s.execute("file.new", json!({"width": 10, "height": 10})).unwrap();
+        s.execute("layer.new.layer", json!({})).unwrap();
+        let other = s.active().unwrap().active_layer.unwrap();
+        s.execute("layer.new.layer", json!({})).unwrap();
+        let clicked = s.active().unwrap().active_layer.unwrap();
+        let app = crate::PhotospliceApp::new(s, Default::default());
+        let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+            move |ui, app| {
+                let l = app.session.active().unwrap().doc.layer(clicked).unwrap().clone();
+                let mut actions = Vec::new();
+                eye_menu(app, ui, &l, false, &mut actions);
+                for (id, params) in actions {
+                    crate::menus::invoke(app, ui.ctx(), &id, params).unwrap();
+                }
+            },
+            app,
+        );
+        let visible = |h: &Harness<'_, crate::PhotospliceApp>, id| h.state().session.active().unwrap().doc.layer(id).unwrap().visible;
+        h.run_steps(3);
+        h.get_by_label("Hide this layer").click();
+        h.run_steps(3);
+        assert!(!visible(&h, clicked) && visible(&h, other));
+        h.get_by_label("Show this layer").click();
+        h.run_steps(3);
+        assert!(visible(&h, clicked));
+        h.get_by_label("Show/Hide all other layers").click();
+        h.run_steps(3);
+        assert!(visible(&h, clicked) && !visible(&h, other), "only the clicked layer shows");
+        h.get_by_label("Show/Hide all other layers").click();
+        h.run_steps(3);
+        assert!(visible(&h, other), "the others come back");
     }
 
     /// The layer menu ends with Reference's thumbnail settings: the size, then what they frame,

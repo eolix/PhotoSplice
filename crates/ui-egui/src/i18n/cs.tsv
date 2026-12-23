@@ -4403,3 +4403,6 @@ shape	Appearance	Vzhled
 	{n} quality	{n} kvalita
 	{n}% dither	{n}% rozptyl (dither)
 	{palette} palette	paleta {palette}
+	Hide this layer	Skrýt tuto vrstvu
+	Show this layer	Zobrazit tuto vrstvu
+	Show/Hide all other layers	Zobrazit/skrýt všechny ostatní vrstvy

@@ -4403,3 +4403,6 @@ shape	Appearance	Зовнішній вигляд
 	{n} quality	якість: {n}
 	{n}% dither	дизеринг: {n}%
 	{palette} palette	палітра: {palette}
+	Hide this layer	Приховати цей шар
+	Show this layer	Показати цей шар
+	Show/Hide all other layers	Показати/приховати всі інші шари

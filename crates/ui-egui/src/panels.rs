@@ -2558,7 +2558,7 @@ fn layer_row(
     }
     eye_resp.context_menu(|ui| {
         crate::widgets::style_spectrum_popup_menu(ui);
-        crate::layer_menu_ui::color_choices(app, ui, l, row.multi && selected, actions);
+        crate::layer_menu_ui::eye_menu(app, ui, l, row.multi && selected, actions);
     });
     // Everything but the thumbnails, the indentation and the name, so a narrow panel squeezes
     // the indentation first, then the thumbnails (a layer with two masks has three).

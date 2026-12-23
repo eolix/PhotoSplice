@@ -4396,3 +4396,6 @@ shape	Appearance	Videz
 	{n} quality	{n} kakovost
 	{n}% dither	{n}% stiskanja (dither)
 	{palette} palette	paleta {palette}
+	Hide this layer	Skrij to plast
+	Show this layer	Pokaži to plast
+	Show/Hide all other layers	Pokaži/skrij vse ostale plasti

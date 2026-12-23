@@ -4400,3 +4400,6 @@ shape	Appearance	Apparence
 	{n} quality	{n} de qualité
 	{n}% dither	{n}% de trame
 	{palette} palette	Palette {palette}
+	Hide this layer	Masquer ce calque
+	Show this layer	Afficher ce calque
+	Show/Hide all other layers	Afficher/masquer tous les autres calques

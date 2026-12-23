@@ -4396,3 +4396,6 @@ shape	Appearance	Ulkonäkö
 	{n} quality	{n} laatu
 	{n}% dither	{n} % ditheroitua
 	{palette} palette	{palette}-paletti
+	Hide this layer	Piilota tämä taso
+	Show this layer	Näytä tämä taso
+	Show/Hide all other layers	Näytä/piilota kaikki muut tasot

@@ -4396,3 +4396,6 @@ shape	Appearance	Pamja
 	{n} quality	cilësi {n}
 	{n}% dither	{n}% shpërndarje pikselësh
 	{palette} palette	paleta {palette}
+	Hide this layer	Fshih këtë shtresë
+	Show this layer	Shfaq këtë shtresë
+	Show/Hide all other layers	Shfaq/fshih të gjitha shtresat e tjera

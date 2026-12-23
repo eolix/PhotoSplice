@@ -4415,3 +4415,6 @@ shape	Appearance	アピアランス
 	{n} quality	品質 {n}
 	{n}% dither	{n}% ディザ
 	{palette} palette	{palette} パレット
+	Hide this layer	このレイヤーを非表示
+	Show this layer	このレイヤーを表示
+	Show/Hide all other layers	その他すべてのレイヤーを表示/非表示

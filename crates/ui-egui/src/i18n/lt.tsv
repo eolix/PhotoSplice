@@ -4387,3 +4387,6 @@ shape	Appearance	Išvaizda
 	{n} quality	{n} kokybė
 	{n}% dither	{n}% suliejimo tinklelis
 	{palette} palette	{palette} paletė
+	Hide this layer	Slėpti šį sluoksnį
+	Show this layer	Rodyti šį sluoksnį
+	Show/Hide all other layers	Rodyti/slėpti visus kitus sluoksnius

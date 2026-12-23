@@ -4396,3 +4396,6 @@ shape	Appearance	སྣང་ཚུལ།
 	{n} quality	སྤུས་ཚད {n}
 	{n}% dither	ཁྲ་ཁྲ {n}%
 	{palette} palette	{palette} ཚོས་གཞིའི་སྒམ།
+	Hide this layer	བང་རིམ་འདི་སྦས།
+	Show this layer	བང་རིམ་འདི་སྟོན།
+	Show/Hide all other layers	བང་རིམ་གཞན་ཚང་མ་སྟོན་/སྦས།

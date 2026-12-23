@@ -4396,3 +4396,6 @@ shape	Appearance	Utseende
 	{n} quality	{n} kvalitet
 	{n}% dither	{n}% dither
 	{palette} palette	{palette}-palett
+	Hide this layer	Skjul dette laget
+	Show this layer	Vis dette laget
+	Show/Hide all other layers	Vis/skjul alle andre lag

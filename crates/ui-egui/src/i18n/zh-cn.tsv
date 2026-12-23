@@ -4398,3 +4398,6 @@ shape	Appearance	外观
 	{n} quality	{n} 质量
 	{n}% dither	{n}% 抖动
 	{palette} palette	{palette} 调色板
+	Hide this layer	隐藏此图层
+	Show this layer	显示此图层
+	Show/Hide all other layers	显示/隐藏所有其他图层

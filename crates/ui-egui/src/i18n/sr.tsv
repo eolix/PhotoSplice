@@ -4406,3 +4406,6 @@ shape	Appearance	Izgled
 	{n} quality	{n} квалитет
 	{n}% dither	{n}% дитеринга
 	{palette} palette	{palette} палета
+	Hide this layer	Sakrij ovaj sloj
+	Show this layer	Prikaži ovaj sloj
+	Show/Hide all other layers	Prikaži/sakrij sve ostale slojeve

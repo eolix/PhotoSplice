@@ -4403,3 +4403,6 @@ shape	Appearance	Görünüm
 	{n} quality	{n} kalite
 	{n}% dither	%{n} titreşim
 	{palette} palette	{palette} paleti
+	Hide this layer	Bu katmanı gizle
+	Show this layer	Bu katmanı göster
+	Show/Hide all other layers	Diğer tüm katmanları göster/gizle

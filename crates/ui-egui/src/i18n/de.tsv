@@ -4399,3 +4399,6 @@ shape	Appearance	Aussehen
 	{n} quality	{n} Qualität
 	{n}% dither	{n}% Rasterung
 	{palette} palette	{palette}-Palette
+	Hide this layer	Diese Ebene ausblenden
+	Show this layer	Diese Ebene einblenden
+	Show/Hide all other layers	Alle anderen Ebenen ein-/ausblenden

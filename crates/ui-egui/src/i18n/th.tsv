@@ -4396,3 +4396,6 @@ shape	Appearance	ลักษณะปรากฏ
 	{n} quality	คุณภาพ {n}
 	{n}% dither	เดทเทอร์ {n}%
 	{palette} palette	พาเลตต์ {palette}
+	Hide this layer	ซ่อนเลเยอร์นี้
+	Show this layer	แสดงเลเยอร์นี้
+	Show/Hide all other layers	แสดง/ซ่อนเลเยอร์อื่นทั้งหมด

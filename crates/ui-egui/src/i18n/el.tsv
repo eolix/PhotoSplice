@@ -4398,3 +4398,6 @@ shape	Appearance	Εμφάνιση
 	{n} quality	{n} ποιότητα
 	{n}% dither	{n}% dither
 	{palette} palette	παλέτα {palette}
+	Hide this layer	Απόκρυψη αυτού του επιπέδου
+	Show this layer	Εμφάνιση αυτού του επιπέδου
+	Show/Hide all other layers	Εμφάνιση/απόκρυψη όλων των άλλων επιπέδων

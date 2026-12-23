@@ -4396,3 +4396,6 @@ shape	Appearance	Aspeto
 	{n} quality	{n} qualidade
 	{n}% dither	{n}% de difusão
 	{palette} palette	paleta {palette}
+	Hide this layer	Ocultar esta camada
+	Show this layer	Mostrar esta camada
+	Show/Hide all other layers	Mostrar/ocultar todas as outras camadas

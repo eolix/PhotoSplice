@@ -4396,3 +4396,6 @@ shape	Appearance	தோற்றம்
 	{n} quality	{n} தரம்
 	{n}% dither	{n}% டிதர்
 	{palette} palette	{palette} வண்ணத் தட்டு
+	Hide this layer	இந்த அடுக்கை மறை
+	Show this layer	இந்த அடுக்கைக் காட்டு
+	Show/Hide all other layers	மற்ற அனைத்து அடுக்குகளையும் காட்டு/மறை

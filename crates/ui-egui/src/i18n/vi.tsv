@@ -4399,3 +4399,6 @@ layerLabel	Red	Đỏ
 	{n} quality	Chất lượng {n}
 	{n}% dither	{n}% khử răng cưa
 	{palette} palette	Bảng màu {palette}
+	Hide this layer	Ẩn lớp này
+	Show this layer	Hiện lớp này
+	Show/Hide all other layers	Hiện/ẩn tất cả các lớp khác

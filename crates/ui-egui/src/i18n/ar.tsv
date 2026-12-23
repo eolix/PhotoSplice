@@ -4396,3 +4396,6 @@ shape	Appearance	المظهر
 	{n} quality	جودة {n}
 	{n}% dither	تدرج بنسبة {n}%
 	{palette} palette	لوحة {palette}
+	Hide this layer	إخفاء هذه الطبقة
+	Show this layer	إظهار هذه الطبقة
+	Show/Hide all other layers	إظهار/إخفاء جميع الطبقات الأخرى

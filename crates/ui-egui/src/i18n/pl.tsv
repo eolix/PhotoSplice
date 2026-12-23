@@ -4403,3 +4403,6 @@ shape	Appearance	Wygląd
 	{n} quality	jakość {n}
 	{n}% dither	rozpraszanie {n}%
 	{palette} palette	paleta {palette}
+	Hide this layer	Ukryj tę warstwę
+	Show this layer	Pokaż tę warstwę
+	Show/Hide all other layers	Pokaż/ukryj wszystkie pozostałe warstwy

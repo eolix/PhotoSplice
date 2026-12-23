@@ -4406,3 +4406,6 @@ shape	Appearance	Megjelenés
 	{n} quality	{n} minőség
 	{n}% dither	{n}% dithering
 	{palette} palette	{palette} paletta
+	Hide this layer	E réteg elrejtése
+	Show this layer	E réteg megjelenítése
+	Show/Hide all other layers	Az összes többi réteg megjelenítése/elrejtése

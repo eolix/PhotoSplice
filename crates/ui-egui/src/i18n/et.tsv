@@ -4396,3 +4396,6 @@ shape	Appearance	Välimus
 	{n} quality	{n} kvaliteet
 	{n}% dither	{n}% dither
 	{palette} palette	{palette} palett
+	Hide this layer	Peida see kiht
+	Show this layer	Näita seda kihti
+	Show/Hide all other layers	Näita/peida kõik teised kihid

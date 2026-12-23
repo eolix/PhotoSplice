@@ -4396,3 +4396,6 @@ shape	Appearance	Външен вид
 	{n} quality	качество: {n}
 	{n}% dither	дитеринг: {n}%
 	{palette} palette	палитра: {palette}
+	Hide this layer	Скриване на този слой
+	Show this layer	Показване на този слой
+	Show/Hide all other layers	Показване/скриване на всички останали слоеве

@@ -4403,3 +4403,6 @@ shape	Appearance	Apariencia
 	{n} quality	calidad {n}
 	{n}% dither	{n}% de tramado
 	{palette} palette	paleta {palette}
+	Hide this layer	Ocultar esta capa
+	Show this layer	Mostrar esta capa
+	Show/Hide all other layers	Mostrar/ocultar todas las demás capas

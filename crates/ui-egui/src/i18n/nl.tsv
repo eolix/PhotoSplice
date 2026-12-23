@@ -4403,3 +4403,6 @@ shape	Appearance	Uiterlijk
 	{n} quality	{n} kwaliteit
 	{n}% dither	{n}% dither
 	{palette} palette	{palette}-palet
+	Hide this layer	Deze laag verbergen
+	Show this layer	Deze laag tonen
+	Show/Hide all other layers	Alle andere lagen tonen/verbergen

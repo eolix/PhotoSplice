@@ -4398,3 +4398,6 @@ shape	Appearance	外觀
 	{n} quality	{n} 品質
 	{n}% dither	{n}% 抖動
 	{palette} palette	{palette} 色票
+	Hide this layer	隱藏此圖層
+	Show this layer	顯示此圖層
+	Show/Hide all other layers	顯示/隱藏所有其他圖層
