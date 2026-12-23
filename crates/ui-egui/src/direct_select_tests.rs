@@ -195,6 +195,15 @@ fn modifiers_pick_the_pens_cursor_mode() {
     assert!(!direct(Tool::Pen, Modifiers::NONE) && !converting(Tool::Pen, Modifiers::NONE));
 }
 
+/// The Pen's ⌘ and ⌥ show the paths' anchors, so there is something to aim at.
+#[test]
+fn the_pens_modifiers_show_the_anchors() {
+    let app = app(Tool::Pen);
+    assert!(!super::shows(&app, Modifiers::NONE), "the plain Pen shows outlines");
+    assert!(super::shows(&app, Modifiers::ALT), "⌥: Convert Point's anchors");
+    assert!(super::shows(&app, Modifiers::COMMAND), "⌘: Direct Selection's anchors");
+}
+
 #[test]
 fn shape_layer_paths_are_edited_too() {
     let mut app = app(Tool::DirectSelection);

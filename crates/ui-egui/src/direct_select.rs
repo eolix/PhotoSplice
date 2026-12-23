@@ -140,10 +140,11 @@ fn owns(tool: Tool) -> bool {
 }
 
 /// Does the canvas draw Direct Selection's overlay instead of the plain path outlines? The Add /
-/// Delete Anchor Point tools show it too: they edit the same paths.
+/// Delete Anchor Point tools show it too: they edit the same paths. So does the Pen with ⌥ held
+/// (Convert Point), so the anchors it converts can be seen.
 pub fn shows(app: &PhotospliceApp, mods: Modifiers) -> bool {
     let anchors = matches!(app.ui.tool, Tool::ConvertPoint | Tool::AddAnchorPoint | Tool::DeleteAnchorPoint);
-    direct(app.ui.tool, mods) || anchors || app.ui.direct_selection.drag.is_some()
+    direct(app.ui.tool, mods) || converting(app.ui.tool, mods) || anchors || app.ui.direct_selection.drag.is_some()
 }
 
 /// The paths Direct Selection edits, front first: the targeted vector mask or the active shape
