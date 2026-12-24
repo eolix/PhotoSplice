@@ -510,7 +510,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "image.adjustments.hdrToning",
             "HDR Toning…",
             ["Image", "Adjustments"],
-            r##"{"radius":1..500=30,"strength":0.1..4=0.5,"gamma":0.1..2=1,"exposure":-5..5=0,"detail":-100..300=30,"shadow":-100..100=0,"highlight":-100..100=0,"vibrance":-100..100=0,"saturation":-100..100=20,"curve":[[in,out],…] 0..255} (flattens the image; a scripted call accepts gamma 0.01..9.99 and takes Reference's scripted defaults for values it leaves out: radius 16, strength 0.23; `shadow` is accepted and has no effect yet, #14724)"##,
+            r##"{"radius":1..500=16,"strength":0.1..4=0.5296,"gamma":0.01..9.99=1,"exposure":-5..5=0,"detail":-100..300=30,"shadow":-100..100=0,"highlight":-100..100=0,"vibrance":-100..100=0,"saturation":-100..100=20,"curve":[[in,out],…] 0..255} (flattens the image; radius in px and strength as Reference's dialog shows them, a recorded threshold being strength / ln 10; the defaults are Reference's factory Local Adaptation, its dialog's Default and what a scripted call leaves out; `shadow` is accepted and has no effect yet, #14724)"##,
             has_doc,
             hdr_toning
         ),

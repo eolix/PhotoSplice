@@ -2060,6 +2060,30 @@ fn prefs_set(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(Value::Object(out))
 }
 
+/// Preferences › General › Reset All Warning Dialogs.
+pub const RESET_WARNING_DIALOGS: &str = "prefs.resetWarningDialogs";
+
+/// The [`Preferences::dialogs`] entries of the shell's "Don't show again" warnings, each
+/// `{"skip": true}` once its box was ticked. Reset All Warning Dialogs clears them.
+pub const WARNING_DIALOG_KEYS: &[&str] = &["layer.delete.confirmation", "ellipseMarquee.noPixelsSelected"];
+
+/// Shows every "Don't show again" warning again; returns how many were silenced.
+fn reset_warning_dialogs(s: &mut Session, p: &Value) -> Result<Value> {
+    if !p.is_null() && !p.as_object().is_some_and(Map::is_empty) {
+        return Err(bad(RESET_WARNING_DIALOGS, "no parameters are accepted"));
+    }
+    let silenced: Vec<&str> =
+        WARNING_DIALOG_KEYS.iter().copied().filter(|k| s.prefs().dialogs.get(*k).and_then(|v| v.get("skip")).and_then(Value::as_bool) == Some(true)).collect();
+    if !silenced.is_empty() {
+        s.edit_prefs(|prefs| {
+            for key in &silenced {
+                prefs.dialogs.remove(*key);
+            }
+        });
+    }
+    Ok(json!({"reset": silenced.len()}))
+}
+
 fn prefs_reset(s: &mut Session, p: &Value) -> Result<Value> {
     let path = p.get("path").or_else(|| p.get("section")).and_then(Value::as_str);
     let (cmyk_before, gray_before) = (s.color.settings.working_cmyk.clone(), s.color.settings.working_gray.clone());
@@ -2669,6 +2693,7 @@ pub fn specs() -> Vec<CommandSpec> {
             false
         ),
         spec!("prefs.reset", "Reset Preferences", [], None, r##"{"path":"section|section.key"?=everything}"##, prefs_reset, false),
+        spec!("prefs.resetWarningDialogs", "Reset All Warning Dialogs", [], None, r##"{} → {reset: n} (every "Don't show again" warning shows again)"##, reset_warning_dialogs, false),
         // Photoshop: ⌘K opens Preferences › General (⌘, is Layer › Hide Layers).
         section!("edit.preferences.general", "General…", Some("Cmd+K")),
         section!("edit.preferences.interface", "Interface…"),

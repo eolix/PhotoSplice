@@ -889,29 +889,37 @@ fn set_source(s: &mut Session, p: &Value, label: &str, keep_psd: bool, make: imp
     let id = layer_param(s, p)?;
     let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
     let new = make(&doc.metadata, &smart(doc, id)?.source)?;
-    set_shared_source(s, id, label, keep_psd, new)
+    set_shared_source(s, id, label, keep_psd, new, false).map(|(v, _)| v)
 }
 
 // Keep the shared-instance transaction out of the per-command source-builder instantiations.
-fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource) -> Result<Value> {
-    let (parent, contents_id, changed) = s.edit(label, |doc, _| {
+// `keep_transform`: Replace Contents places the new file with the replaced contents' transform,
+// centred on them (see `replace_fit`); the commands that re-point at the same artwork pass `false`.
+fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource, keep_transform: bool) -> Result<(Value, Vec<String>)> {
+    let (parent, contents_id, changed, warnings) = s.edit(label, |doc, _| {
         let contents_id = smart(doc, id)?.contents_id;
         let changed = instances(doc, contents_id);
+        let mut warnings = Vec::new();
         for &instance in &changed {
+            // The box the replaced contents filled, measured while they are still the source.
+            let old = if keep_transform { replace_fit::contents_frame(doc, smart(doc, instance)?) } else { None };
             smart_mut(doc, instance)?.source = new.clone();
             if !keep_psd {
                 detach_psd(doc.layer_mut(instance).ok_or(EngineError::NoLayer(instance))?);
             }
+            if keep_transform {
+                warnings.extend(replace_fit::keep_placed_transform(doc, instance, old)?);
+            }
             refresh_or_fail(doc, instance)?;
         }
-        Ok((doc.id, contents_id, changed))
+        Ok((doc.id, contents_id, changed, warnings))
     })?;
     // An old editor must not overwrite newly replaced/relinked contents on close. Keep its
     // document open, but the next Edit Contents opens the replacement source.
     s.smart_links.retain(|l| l.parent != parent || l.contents_id != contents_id);
     // Every instance changed, not only `layer`: list them, so a caller doesn't repeat the
     // command once per copy (#4075).
-    Ok(json!({"layer": id.0, "instances": changed.iter().map(|l| l.0).collect::<Vec<_>>()}))
+    Ok((json!({"layer": id.0, "instances": changed.iter().map(|l| l.0).collect::<Vec<_>>()}), warnings))
 }
 
 fn replace_contents(s: &mut Session, p: &Value) -> Result<Value> {
@@ -924,7 +932,9 @@ fn replace_contents(s: &mut Session, p: &Value) -> Result<Value> {
 /// Replace Contents from a file's name and bytes: what the desktop and web file pickers hand over.
 pub fn replace_contents_bytes(s: &mut Session, id: LayerId, file_name: &str, bytes: Vec<u8>) -> Result<Value> {
     decode_source(file_name, &bytes)?; // fail before touching the document
-    set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) })
+    let (mut v, warnings) = set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) }, true)?;
+    v["warnings"] = json!(warnings);
+    Ok(v)
 }
 
 /// The file name and bytes of smart object `id`'s contents.
@@ -1349,7 +1359,14 @@ pub fn specs() -> Vec<CommandSpec> {
             let i = s.active_index().ok_or(EngineError::NoDocument)?;
             Ok(json!({"updated": commit_child(s, i)?}))
         }),
-        spec!("layer.smartObjects.replaceContents", "Replace Contents…", SO, r##"{"layer":id?,"path":str}"##, has_smart, replace_contents),
+        spec!(
+            "layer.smartObjects.replaceContents",
+            "Replace Contents…",
+            SO,
+            r##"{"layer":id?,"path":str} → {layer, instances, warnings}. Every instance keeps its transform (scale, rotation, skew, distortion) for the new file, centred where the replaced contents stood, and its warp follows the new contents, as in Reference: a file of another size shows at that size times the object's scale. warnings name an instance whose replaced contents couldn't be measured (the transform then applies from the top-left corner) or whose warp couldn't follow"##,
+            has_smart,
+            replace_contents
+        ),
         spec!(
             "layer.smartObjects.exportContents",
             "Export Contents…",
@@ -1491,6 +1508,7 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
+mod replace_fit;
 mod stack_cache;
 mod unpack;
 

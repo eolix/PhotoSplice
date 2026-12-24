@@ -38,10 +38,10 @@ fn patch(levels: &[[i32; 3]], value: u8) -> i32 {
     levels[96 * W + i * 64 + 32][0]
 }
 
-/// Reference's factory Radius and Strength, passed explicitly so the samples don't depend on the
-/// defaults (#14720).
+/// Reference's factory Radius and Strength (16 px, 0.5296), passed explicitly so the samples don't
+/// depend on the defaults.
 fn with(f: impl FnOnce(&mut HdrToning)) -> HdrToning {
-    let mut p = HdrToning { radius: 7.68, strength: 0.5296, ..HdrToning::default() };
+    let mut p = HdrToning { radius: 16.0, strength: 0.5296, ..HdrToning::default() };
     f(&mut p);
     p
 }

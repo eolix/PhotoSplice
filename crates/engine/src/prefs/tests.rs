@@ -993,3 +993,20 @@ fn a_stranded_backup_is_named_in_the_error() {
     assert_eq!(std::fs::read_to_string(&b).unwrap(), "old B");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Reset All Warning Dialogs brings back every silenced "Don't show again" warning and leaves the
+/// other remembered dialog choices alone.
+#[test]
+fn reset_warning_dialogs_clears_only_silenced_warnings() {
+    let mut s = Session::new();
+    s.edit_prefs(|p| {
+        p.dialogs.insert("ellipseMarquee.noPixelsSelected".into(), json!({"skip": true}));
+        p.dialogs.insert("layer.delete.confirmation".into(), json!({"skip": false}));
+        p.dialogs.insert("edit.fill".into(), json!({"using": "black"}));
+    });
+    assert_eq!(s.execute(RESET_WARNING_DIALOGS, json!({})).unwrap(), json!({"reset": 1}));
+    assert!(!s.prefs().dialogs.contains_key("ellipseMarquee.noPixelsSelected"));
+    assert_eq!(s.prefs().dialogs.get("edit.fill"), Some(&json!({"using": "black"})), "remembered choices are not warnings");
+    assert_eq!(s.execute(RESET_WARNING_DIALOGS, Value::Null).unwrap(), json!({"reset": 0}), "nothing left to reset");
+    assert!(s.execute(RESET_WARNING_DIALOGS, json!({"all": true})).is_err(), "no parameters");
+}

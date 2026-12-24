@@ -325,6 +325,27 @@ fn contact_sheet_default_units_follow_the_rulers() {
     assert_eq!(size(&mut s, json!({"input": dir, "width": 10.16, "height": 12.7, "resolution": 30, "caption": false})), (120, 150), "in cm");
 }
 
+/// Reference's dialog shows the resolution in pixels/cm in centimetres (118.11 px/cm for 300 ppi):
+/// `resolutionUnit: "ppcm"` reads it so; ppi stays the default, and an unknown unit is refused.
+#[test]
+fn contact_sheet_resolution_in_pixels_per_cm() {
+    let dir = tmp("contact-ppcm");
+    images(&dir, 1, 8, 8);
+    let mut s = Session::new();
+    let sheet = |s: &mut Session, p: Value| {
+        let r = s.execute("file.automate.contactSheetII", p).unwrap();
+        let d = &s.documents()[r["documents"][0].as_u64().unwrap() as usize].doc;
+        (d.size.width, d.size.height, d.resolution_dpi)
+    };
+    let (w, h, dpi) = sheet(&mut s, json!({"input": dir, "units": "cm", "width": 20.32, "height": 25.4, "resolution": 118.11, "resolutionUnit": "ppcm", "caption": false}));
+    assert_eq!((w, h), (2400, 3000), "8 × 10 in at 300 ppi");
+    assert!((dpi - 300.0).abs() < 0.01, "{dpi}");
+    let (w, _, _) = sheet(&mut s, json!({"input": dir, "units": "inches", "width": 1, "height": 1, "resolution": 30, "caption": false}));
+    assert_eq!(w, 30, "pixels/inch by default");
+    let bad = s.execute("file.automate.contactSheetII", json!({"input": dir, "resolutionUnit": "dpm"}));
+    assert!(bad.is_err());
+}
+
 #[test]
 fn a_failed_step_inside_a_called_action_fails_scripts_and_batch() {
     use crate::actions_cmds::Action;

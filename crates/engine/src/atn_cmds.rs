@@ -2144,11 +2144,16 @@ fn flip_to(id: &str, _: &Value) -> Option<Descriptor> {
 
 fn convert_mode_from(d: &Descriptor) -> Mapped {
     if let Some(depth) = get_num(d, "Dpth") {
-        return match depth as i64 {
-            8 => none("image.mode.bits8"),
-            16 => none("image.mode.bits16"),
-            32 => none("image.mode.bits32"),
-            _ => Mapped::Unsupported { harmless: false },
+        let id = match depth as i64 {
+            8 => "image.mode.bits8",
+            16 => "image.mode.bits16",
+            32 => "image.mode.bits32",
+            _ => return Mapped::Unsupported { harmless: false },
+        };
+        // HDR Toning's Local Adaptation, as Reference records it: the conversion, then the toning.
+        return match get_obj(d, "With").filter(|o| o.class_id.is("hdrOptions")).and_then(hdr_toning_from) {
+            Some(p) => steps(vec![(id, json!({})), ("image.adjustments.hdrToning", p)]),
+            None => none(id),
         };
     }
     // The mode as an enumeration (`ClrS.Grys`), a class (`Grys`), or an object of the mode's
@@ -2170,6 +2175,32 @@ fn convert_mode_from(d: &Descriptor) -> Mapped {
         Some(m) => none(&format!("image.mode.{m}")),
         None => Mapped::Unsupported { harmless: false },
     }
+}
+
+/// `hdrOptions` of the Local Adaptation method as `image.adjustments.hdrToning` params; `None`
+/// for the other methods. Measured on Reference: `radius` is the dialog's px and `threshold`
+/// the edge threshold in decades, which the dialog shows (and the command takes) as Strength =
+/// threshold × ln 10; `center` is Gamma; `highlights` is Highlight. Values left out keep the
+/// command's defaults, Reference's own.
+fn hdr_toning_from(o: &Descriptor) -> Option<Value> {
+    if get_enum(o, "Mthd").as_deref() != Some("hdrtype4") {
+        return None;
+    }
+    let mut p = Map::new();
+    let mut put = |key: &str, v: Option<f64>| {
+        if let Some(v) = v.filter(|v| v.is_finite()) {
+            p.insert(key.into(), json!(v));
+        }
+    };
+    put("radius", get_num(o, "radius"));
+    put("strength", get_num(o, "threshold").map(|t| t * std::f64::consts::LN_10));
+    put("gamma", get_num(o, "center"));
+    put("exposure", get_num(o, "exposure"));
+    put("detail", get_num(o, "detail"));
+    put("highlight", get_num(o, "highlights"));
+    put("vibrance", get_num(o, "vibrance"));
+    put("saturation", get_num(o, "saturation"));
+    Some(Value::Object(p))
 }
 
 const BITMAP_METHOD: &[(&str, &str)] = &[("Thrh", "threshold"), ("PtnD", "pattern"), ("DfnD", "diffusion")];

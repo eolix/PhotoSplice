@@ -69,7 +69,14 @@ fn bucket(s: &mut Session, p: &Value) -> Result<Value> {
         None
     };
     // A foreground picked as CMYK fills a CMYK document with the picked inks (#4196).
-    let inks = s.tools.picked_cmyk([c[0], c[1], c[2]]).filter(|_| c[3] >= 1.0 && pattern.is_none());
+    let inks = if source != "foreground" {
+        None
+    } else if p.get("color").is_none_or(Value::is_null) {
+        s.tools.picked_role_cmyk(0)
+    } else {
+        s.tools.matching_cmyk([c[0], c[1], c[2]])
+    }
+    .filter(|_| c[3] >= 1.0 && pattern.is_none());
     let filled = s.edit("Paint Bucket", |doc, active| {
         let area = doc.bounds();
         let sel = doc.selection.clone();

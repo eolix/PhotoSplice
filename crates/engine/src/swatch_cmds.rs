@@ -323,10 +323,26 @@ fn use_swatch(s: &mut Session, p: &Value) -> Result<Value> {
     let sw = s.presets.swatches[gi].items[ii].clone();
     let rgb = SwatchConv::new(s).rgb(&sw.color);
     let c = [rgb[0], rgb[1], rgb[2], 1.0];
-    match target {
-        "foreground" => s.tools.foreground = c,
-        "background" => s.tools.background = c,
+    let role = match target {
+        "foreground" => {
+            s.tools.foreground = c;
+            0
+        }
+        "background" => {
+            s.tools.background = c;
+            1
+        }
         t => return Err(bad(CMD, format!("unknown target `{t}` (foreground|background)"))),
+    };
+    // A CMYK swatch keeps its inks, as a colour typed in CMYK does: a CMYK document is painted
+    // with them, not with the sRGB round trip (#4196). Any other swatch replaces the role's inks.
+    s.tools.clear_role_cmyk(role);
+    if let SwatchColor::Cmyk(inks) = sw.color
+        && inks.iter().all(|v| v.is_finite())
+    {
+        let inks = inks.map(|v| v.clamp(0.0, 1.0));
+        s.tools.remember_role_cmyk(role, inks);
+        s.tools.remember_cmyk(rgb, inks);
     }
     Ok(json!({"swatch": sw.name, "target": target, "hex": hex(rgb)}))
 }

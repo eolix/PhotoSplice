@@ -1,6 +1,7 @@
 use super::*;
 
 mod edge_coverage;
+mod replace_fit;
 mod selection;
 mod stack_cache;
 
@@ -556,7 +557,9 @@ fn export_replace_and_linked_contents() {
     std::fs::write(&png, photosplice_io::export(&png_doc, "png", &Default::default()).unwrap().bytes).unwrap();
     s.execute("layer.smartObjects.replaceContents", json!({"path": png.to_str().unwrap()})).unwrap();
     let sm = active_smart(&s);
-    assert_eq!(sm.cache.as_ref().unwrap().content_bounds(), Rect::new(-6, 5, -2, 9), "transform kept");
+    // The transform is kept and the new file centred where the old contents stood (-6..40 ×
+    // 5..38): 4 × 4 px around (17, 21.5), the top snapped to a whole pixel, as in Reference.
+    assert_eq!(sm.cache.as_ref().unwrap().content_bounds(), Rect::new(15, 20, 19, 24), "transform kept, centred");
     assert!(s.execute("layer.smartObjects.replaceContents", json!({})).is_err());
     // Linked: write out, edit the file, update.
     let linked = dir.join("linked.png");
@@ -567,7 +570,7 @@ fn export_replace_and_linked_contents() {
     red.layers[0].surface_mut().unwrap().fill_rect(rb, &[1.0, 0.0, 0.0, 1.0]);
     std::fs::write(&linked, photosplice_io::export(&red, "png", &Default::default()).unwrap().bytes).unwrap();
     s.execute("layer.smartObjects.updateAllModifiedContent", json!({})).unwrap();
-    assert_eq!(active_smart(&s).cache.unwrap().rgba(-5, 6), [1.0, 0.0, 0.0, 1.0]);
+    assert_eq!(active_smart(&s).cache.unwrap().rgba(16, 21), [1.0, 0.0, 0.0, 1.0]);
     s.execute("layer.smartObjects.convertToEmbedded", json!({})).unwrap();
     std::fs::remove_dir_all(&dir).ok();
     // Missing linked file: re-rendering fails cleanly and changes nothing.

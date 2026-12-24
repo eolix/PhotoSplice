@@ -1055,3 +1055,29 @@ fn a_play_step_qualified_with_another_set_targets_that_sets_child() {
     assert!(t.execute("actions.play", json!({"action": "Child", "set": 3})).is_err(), "a malformed set is refused");
     assert!(t.execute("actions.play", json!({"action": "Child", "set": ""})).is_err());
 }
+
+/// A recorded HDR Toning (Convert Mode with Local Adaptation `hdrOptions`) imports as the depth
+/// change and the toning, its threshold (decades) as Strength = threshold × ln 10, as measured
+/// on Reference; another method stays a plain depth change.
+#[test]
+fn hdr_toning_options_import_with_the_measured_strength() {
+    let options = desc("hdrOptions")
+        .with("version", long(6.0))
+        .with("Mthd", enm("hdrToningMethodType", "hdrtype4"))
+        .with("radius", D::Double(16.0))
+        .with("threshold", D::Double(0.23))
+        .with("center", D::Double(1.2))
+        .with("highlights", D::Double(-20.0))
+        .with("saturation", D::Double(20.0));
+    let d = desc("null").with("Dpth", long(16.0)).with("With", D::Descriptor(options));
+    let Mapped::Steps(steps) = convert_mode_from(&d) else { panic!("not mapped") };
+    assert_eq!(steps[0].0, "image.mode.bits16");
+    assert_eq!(steps[1].0, "image.adjustments.hdrToning");
+    let p = &steps[1].1;
+    assert!((p["strength"].as_f64().unwrap() - 0.5296).abs() < 1e-4, "{p}");
+    assert_eq!((p["radius"].clone(), p["gamma"].clone(), p["highlight"].clone()), (json!(16.0), json!(1.2), json!(-20.0)));
+    let exposure_gamma = desc("hdrOptions").with("Mthd", enm("hdrToningMethodType", "hdrtype2"));
+    let d = desc("null").with("Dpth", long(16.0)).with("With", D::Descriptor(exposure_gamma));
+    let Mapped::Steps(steps) = convert_mode_from(&d) else { panic!("not mapped") };
+    assert_eq!(steps.iter().map(|s| s.0.as_str()).collect::<Vec<_>>(), ["image.mode.bits16"]);
+}

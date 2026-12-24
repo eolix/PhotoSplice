@@ -520,7 +520,7 @@ fn build() -> Vec<CommandSpec> {
             "Fill…",
             ["Edit"],
             Some("Shift+F5"),
-            r##"{"contents":"foreground|background|color|contentAware|pattern|history|black|gray|white"="color","color":"#rrggbb|[r,g,b,a]"=foreground (contents=color),"pattern":id|name (contents=pattern),"scale":%=100,"angle":deg,"state":index? (contents=history; default the oldest state),"colorAdaptation":bool=true (contents=contentAware),"mode":"normal|multiply|…"="normal","opacity":0..100=100,"preserveTransparency":bool=false,"target":"pixels"|"mask"|"quickMask"|{"channel":i}?}"##,
+            r##"{"contents":"foreground|background|color|contentAware|pattern|history|black|gray|white"="color","color":"#rrggbb|[r,g,b,a]"=foreground (contents=color),"colorCmyk":[c,m,y,k]? (inks 0..1 a CMYK document is filled with exactly, contents=color),"pattern":id|name (contents=pattern),"scale":%=100,"angle":deg,"state":index? (contents=history; default the oldest state),"colorAdaptation":bool=true (contents=contentAware),"mode":"normal|multiply|…"="normal","opacity":0..100=100,"preserveTransparency":bool=false,"target":"pixels"|"mask"|"quickMask"|{"channel":i}?}"##,
             has_pixel_or_channel,
             crate::fill_cmds::fill
         ),
@@ -1007,8 +1007,13 @@ fn build() -> Vec<CommandSpec> {
             has_doc,
             |s, p| {
                 let c = color_param(p, "color", s.tools.foreground);
+                // The foreground's typed or picked inks fill a CMYK document's layer exactly.
+                let inks = if p.get("color").is_none_or(Value::is_null) { s.tools.picked_role_cmyk(0) } else { s.tools.matching_cmyk([c[0], c[1], c[2]]) };
                 let id = s.edit("New Color Fill Layer", |doc, active| {
-                    let fill = Fill::Solid(Color::rgba(c[0], c[1], c[2], c[3])).in_mode(doc.mode);
+                    let fill = match inks {
+                        Some(k) if doc.mode == ColorMode::Cmyk => Fill::Solid(Color { mode: ColorMode::Cmyk, c: k, alpha: c[3] }),
+                        _ => Fill::Solid(Color::rgba(c[0], c[1], c[2], c[3])).in_mode(doc.mode),
+                    };
                     let mut l = Layer::new(doc.next_layer_name("Color Fill"), LayerContent::Fill(fill));
                     mask_new_layer(doc, &mut l, p, "layer.newFillLayer.solidColor")?;
                     let id = doc.insert_above(*active, l);
@@ -1160,19 +1165,24 @@ fn build() -> Vec<CommandSpec> {
                 let (fg_cmyk, bg_cmyk) = (cmyk("foregroundCmyk")?, cmyk("backgroundCmyk")?);
                 s.tools.foreground = color_param(p, "foreground", s.tools.foreground);
                 s.tools.background = color_param(p, "background", s.tools.background);
-                if let Some(k) = fg_cmyk {
-                    let [r, g, b, _] = s.tools.foreground;
-                    s.tools.remember_cmyk([r, g, b], k);
-                }
-                if let Some(k) = bg_cmyk {
-                    let [r, g, b, _] = s.tools.background;
-                    s.tools.remember_cmyk([r, g, b], k);
+                // A colour set without inks is a new colour: the inks of the one it replaces go.
+                for (role, key, inks) in [(0, "foreground", fg_cmyk), (1, "background", bg_cmyk)] {
+                    if p.get(key).is_none_or(Value::is_null) && inks.is_none() {
+                        continue;
+                    }
+                    s.tools.clear_role_cmyk(role);
+                    if let Some(k) = inks {
+                        s.tools.remember_role_cmyk(role, k);
+                        let c = if role == 0 { s.tools.foreground } else { s.tools.background };
+                        s.tools.remember_cmyk([c[0], c[1], c[2]], k);
+                    }
                 }
                 Ok(Value::Null)
             }
         ),
         cmd!("tools.swapColors", "Switch Foreground and Background Colors", [], Some("X"), "{}", always, |s, _| {
             std::mem::swap(&mut s.tools.foreground, &mut s.tools.background);
+            s.tools.cmyk_roles[0].swap(0, 1);
             Ok(Value::Null)
         }),
         cmd!("tools.defaultColors", "Default Foreground and Background Colors", [], Some("D"), "{}", always, |s, _| {
@@ -1183,6 +1193,8 @@ fn build() -> Vec<CommandSpec> {
                 s.tools.foreground = [0.0, 0.0, 0.0, 1.0];
                 s.tools.background = [1.0, 1.0, 1.0, 1.0];
             }
+            s.tools.clear_role_cmyk(0);
+            s.tools.clear_role_cmyk(1);
             Ok(Value::Null)
         }),
         // Queries (not journaled)

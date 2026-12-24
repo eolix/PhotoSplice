@@ -420,7 +420,15 @@ fn contact_sheet(s: &mut Session, p: &Value) -> Result<Value> {
     let inches = matches!(s.prefs().units_and_rulers.rulers, crate::prefs::Unit::Inches | crate::prefs::Unit::Pixels);
     let unit = p.get("units").and_then(Value::as_str).unwrap_or(if inches { "inches" } else { "cm" });
     let (dw, dh) = if unit == "cm" { (20.32, 25.4) } else if unit == "mm" { (203.2, 254.0) } else if matches!(unit, "px" | "pixels") { (2400.0, 3000.0) } else { (8.0, 10.0) };
-    let res = f("resolution", 300.0).clamp(1.0, 10_000.0);
+    // Resolution in pixels/inch, or pixels/cm with "resolutionUnit": "ppcm" (Reference's dialog
+    // shows 118.11 px/cm for its 300 ppi in centimetres).
+    let ppcm = match p.get("resolutionUnit").and_then(Value::as_str) {
+        None | Some("ppi") => false,
+        Some("ppcm") => true,
+        Some(other) => return Err(bad(cmd, format!("unknown resolutionUnit `{other}` (ppi or ppcm)"))),
+    };
+    let res = if ppcm { p.get("resolution").and_then(Value::as_f64).filter(|v| v.is_finite() && *v > 0.0).map_or(300.0, |v| v * 2.54) } else { f("resolution", 300.0) };
+    let res = res.clamp(1.0, 10_000.0);
     let pw = units_px(f("width", dw), unit, res).round().clamp(16.0, 30_000.0) as u32;
     let ph = units_px(f("height", dh), unit, res).round().clamp(16.0, 30_000.0) as u32;
     let cols = f("columns", 5.0).round().clamp(1.0, 100.0) as u32;
@@ -527,7 +535,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "file.automate.contactSheetII",
             "Contact Sheet II…",
             &["File", "Automate"],
-            r##"{"input":folder|[paths],"units":"inches|cm|mm|pixels"=inches (rulers in inches or pixels) else cm,"width":8 in|20.32 cm,"height":10 in|25.4 cm,"resolution":ppi=300,"mode":"rgb|gray|cmyk|lab"="rgb","depth":8|16=8,"columns":5,"rows":6,"placeAcrossFirst":bool=true,"autoSpacing":bool=true,"horizontal":units?,"vertical":units?,"rotateForBestFit":bool=false,"caption":bool=true (file name as caption),"font":family?,"fontSize":pt=12,"flatten":bool=true} → {documents, pages, images}"##,
+            r##"{"input":folder|[paths],"units":"inches|cm|mm|pixels"=inches (rulers in inches or pixels) else cm,"width":8 in|20.32 cm,"height":10 in|25.4 cm,"resolution":ppi=300 (px/cm with resolutionUnit ppcm),"resolutionUnit":"ppi|ppcm"="ppi","mode":"rgb|gray|cmyk|lab"="rgb","depth":8|16=8,"columns":5,"rows":6,"placeAcrossFirst":bool=true,"autoSpacing":bool=true,"horizontal":units?,"vertical":units?,"rotateForBestFit":bool=false,"caption":bool=true (file name as caption),"font":family?,"fontSize":pt=12,"flatten":bool=true} → {documents, pages, images}"##,
             native,
             contact_sheet
         ),

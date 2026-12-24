@@ -137,7 +137,7 @@ fn stroke(s: &mut Session, p: &Value) -> Result<Value> {
     let width = p.get("width").and_then(Value::as_f64).filter(|w| w.is_finite()).unwrap_or(1.0).clamp(1.0, 250.0).ceil() as usize;
     let color = color_param(p, "color", s.tools.foreground);
     // A colour picked as CMYK strokes a CMYK document with the picked inks (#4196).
-    let picked = s.tools.picked_cmyk([color[0], color[1], color[2]]);
+    let picked = if p.get("color").is_none_or(Value::is_null) { s.tools.picked_role_cmyk(0) } else { s.tools.matching_cmyk([color[0], color[1], color[2]]) };
     let mode = match p.get("mode") {
         None | Some(Value::Null) => photosplice_color::BlendMode::Normal,
         Some(Value::String(m)) => crate::commands::blend_from_str(m)

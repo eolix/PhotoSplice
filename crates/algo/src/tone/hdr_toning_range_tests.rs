@@ -6,13 +6,13 @@ use super::*;
 use crate::hdr::{MergeOptions, ToneMethod, merge, tone_map};
 use crate::photo_util::{linear_to_srgb, srgb_to_linear};
 
-/// Reference's factory Radius and Strength, passed explicitly so the samples
-/// don't depend on the defaults (#14720).
+/// Reference's factory Radius and Strength (16 px; the scripted threshold 0.23 is Strength
+/// 0.23 × ln 10), passed explicitly so the samples don't depend on the defaults.
 fn reference(radius: f32, strength: f32) -> HdrToning {
     HdrToning { radius, strength, ..Default::default() }
 }
 
-const RADIUS: f32 = 7.68;
+const RADIUS: f32 = 16.0;
 const STRENGTH: f32 = 0.5296;
 
 /// A grey 8-bit level as a pixel.
@@ -237,9 +237,11 @@ fn merge_to_hdr_local_adaptation_gets_no_worse_on_todays_merge() {
 #[test]
 fn defaults_are_references_scripted_values() {
     // A scripted Local Adaptation that leaves every value out, in Reference: radius 16, threshold
-    // 0.23, gamma 1, saturation 20, detail 30, the rest 0 and an identity curve.
+    // 0.23 (Strength 0.23 × ln 10), gamma 1, saturation 20, detail 30, the rest 0 and an identity
+    // curve.
     let d = HdrToning::default();
-    assert_eq!((d.radius, d.strength, d.gamma, d.saturation, d.detail), (16.0, 0.23, 1.0, 20.0, 30.0));
+    assert_eq!((d.radius, d.strength, d.gamma, d.saturation, d.detail), (16.0, 0.5296, 1.0, 20.0, 30.0));
+    assert!((0.23 * std::f32::consts::LN_10 - d.strength).abs() < 1e-4);
     assert_eq!((d.exposure, d.shadow, d.highlight, d.vibrance), (0.0, 0.0, 0.0, 0.0));
     assert!(d.curve.is_empty());
 }

@@ -390,7 +390,16 @@ pub struct ToolState {
     /// the inks the person picked (#4196). Matched by colour, so it follows a swap, a reset or a
     /// mask pair without bookkeeping.
     pub cmyk_picks: Vec<([f32; 3], [f32; 4])>,
+    /// The inks typed or picked for the current foreground (`[0][0]`) and background (`[0][1]`),
+    /// and for the pair put aside while the other edit target is current (`[1]`), each with the
+    /// sRGB stand-in it was set with. Reference keeps a colour in the model it was chosen in, so
+    /// a CMYK document is painted with exactly those inks, also when the foreground and
+    /// background share a stand-in; a colour set without inks clears its role.
+    pub cmyk_roles: CmykRoles,
 }
+
+/// The inks of each colour role (see [`ToolState::cmyk_roles`]).
+pub type CmykRoles = [[Option<([f32; 3], [f32; 4])>; 2]; 2];
 
 impl ToolState {
     /// How many CMYK picks are remembered.
@@ -407,6 +416,48 @@ impl ToolState {
     /// The inks `rgb` was picked as, if it was picked as CMYK.
     pub fn picked_cmyk(&self, rgb: [f32; 3]) -> Option<[f32; 4]> {
         self.cmyk_picks.iter().rev().find(|(c, _)| *c == rgb).map(|(_, k)| *k)
+    }
+
+    fn role_rgb(&self, role: usize) -> [f32; 3] {
+        let c = if role == 0 { self.foreground } else { self.background };
+        [c[0], c[1], c[2]]
+    }
+
+    /// Remember `inks` for the current foreground (`role` 0) or background (1).
+    pub fn remember_role_cmyk(&mut self, role: usize, inks: [f32; 4]) {
+        let rgb = self.role_rgb(role);
+        if let Some(slot) = self.cmyk_roles[0].get_mut(role) {
+            *slot = Some((rgb, inks));
+        }
+    }
+
+    /// The inks the foreground (`role` 0) or background (1) was typed or picked as, while it is
+    /// still the colour they were set with.
+    pub fn picked_role_cmyk(&self, role: usize) -> Option<[f32; 4]> {
+        let rgb = self.role_rgb(role);
+        self.cmyk_roles[0].get(role).copied().flatten().filter(|(c, _)| *c == rgb).map(|(_, k)| k)
+    }
+
+    /// Forget the inks of a role whose colour was replaced.
+    pub fn clear_role_cmyk(&mut self, role: usize) {
+        if let Some(slot) = self.cmyk_roles[0].get_mut(role) {
+            *slot = None;
+        }
+    }
+
+    /// The inks of an explicitly given colour: the foreground's or background's when it is that
+    /// colour (never a guess between the two when both are, with different inks), else an
+    /// earlier pick of it.
+    pub fn matching_cmyk(&self, rgb: [f32; 3]) -> Option<[f32; 4]> {
+        match (self.role_rgb(0) == rgb, self.role_rgb(1) == rgb) {
+            (true, true) => {
+                let (a, b) = (self.picked_role_cmyk(0), self.picked_role_cmyk(1));
+                if a == b { a } else { None }
+            }
+            (true, false) => self.picked_role_cmyk(0),
+            (false, true) => self.picked_role_cmyk(1),
+            (false, false) => self.picked_cmyk(rgb),
+        }
     }
 
     /// Photoshop's colour pair for a layer mask that has none yet: white foreground, black
@@ -430,6 +481,7 @@ impl ToolState {
             return false;
         }
         self.mask_targeted = mask;
+        self.cmyk_roles.swap(0, 1);
         let [fg, bg] = std::mem::replace(&mut self.other_colors, [self.foreground, self.background]);
         self.foreground = fg;
         self.background = bg;
@@ -457,6 +509,7 @@ impl Default for ToolState {
             mask_targeted: false,
             other_colors: Self::MASK_COLORS,
             cmyk_picks: Vec::new(),
+            cmyk_roles: [[None; 2]; 2],
         }
     }
 }

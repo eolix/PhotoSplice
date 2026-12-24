@@ -104,9 +104,17 @@ pub fn fill(s: &mut Session, p: &Value) -> Result<Value> {
     let mut out = json!({ "contents": contents });
     let restore = contents == "history";
     let source = match contents {
-        "foreground" => color_source(s, s.tools.foreground),
-        "background" => color_source(s, s.tools.background),
-        "color" => color_source(s, color_param(p, "color", s.tools.foreground)),
+        "foreground" => color_source(s.tools.foreground, s.tools.picked_role_cmyk(0)),
+        "background" => color_source(s.tools.background, s.tools.picked_role_cmyk(1)),
+        "color" => {
+            let rgba = color_param(p, "color", s.tools.foreground);
+            match cmyk_param(p, "colorCmyk")? {
+                Some(cmyk) if rgba[3] >= 1.0 => Source::Cmyk { rgba, cmyk },
+                Some(_) => return Err(bad("`colorCmyk` needs an opaque colour")),
+                None if p.get("color").is_none_or(Value::is_null) => color_source(rgba, s.tools.picked_role_cmyk(0)),
+                None => color_source(rgba, s.tools.matching_cmyk([rgba[0], rgba[1], rgba[2]])),
+            }
+        }
         "black" => Source::Color([0.0, 0.0, 0.0, 1.0]),
         "gray" => Source::Color([128.0 / 255.0, 128.0 / 255.0, 128.0 / 255.0, 1.0]),
         "white" => Source::Color([1.0; 4]),
@@ -164,11 +172,23 @@ pub fn fill(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(out)
 }
 
-/// A fill colour: the inks it was picked as when it was picked as CMYK (#4196), else plain sRGB.
-fn color_source(s: &Session, c: [f32; 4]) -> Source {
-    match s.tools.picked_cmyk([c[0], c[1], c[2]]) {
+/// A fill colour: the inks it was typed or picked as when it was chosen as CMYK (#4196), else
+/// plain sRGB.
+fn color_source(c: [f32; 4], inks: Option<[f32; 4]>) -> Source {
+    match inks {
         Some(cmyk) if c[3] >= 1.0 => Source::Cmyk { rgba: c, cmyk },
         _ => Source::Color(c),
+    }
+}
+
+/// Optional `[c, m, y, k]` inks 0..1 under `key`: what a CMYK document is filled with exactly.
+fn cmyk_param(p: &Value, key: &str) -> Result<Option<[f32; 4]>> {
+    let Some(v) = p.get(key).filter(|v| !v.is_null()) else { return Ok(None) };
+    let inks: Option<Vec<f32>> =
+        v.as_array().filter(|a| a.len() == 4).and_then(|a| a.iter().map(|x| x.as_f64().filter(|x| x.is_finite()).map(|x| x.clamp(0.0, 1.0) as f32)).collect());
+    match inks.as_deref() {
+        Some(&[c, m, y, k]) => Ok(Some([c, m, y, k])),
+        _ => Err(bad(format!("`{key}` must be [c, m, y, k] numbers 0..1"))),
     }
 }
 

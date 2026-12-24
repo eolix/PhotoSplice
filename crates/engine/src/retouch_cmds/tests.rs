@@ -1824,7 +1824,7 @@ fn remove_to_a_new_layer_leaves_the_target_untouched() {
     assert_ne!(nid, target);
     let order: Vec<LayerId> = d.doc.walk().into_iter().map(|(_, _, l)| l.id).collect();
     assert_eq!(order, vec![target, nid], "the new layer sits above the target");
-    assert_eq!(d.doc.layer(nid).unwrap().name, "Layer 1");
+    assert_eq!(d.doc.layer(nid).unwrap().name, "Remove tool edits");
     // The target keeps its pixels; the new layer carries the fill inside the hole only.
     let old = d.doc.layer(target).unwrap().surface().unwrap();
     assert!(near(old.rgba(46, 30), square, 0.001));
@@ -2111,8 +2111,36 @@ fn remove_on_a_smart_object_fills_a_new_layer_above_it() {
     assert_eq!(new.rgba(10, 10)[3], 0.0, "transparent away from the hole");
     let path = |id| d.doc.path_of(id).unwrap();
     assert!(path(nid) > path(smart), "the new layer sits above the smart object");
+    assert_eq!(d.doc.layer(nid).unwrap().name, "Remove tool edits", "Reference's name for it");
+    assert_eq!(d.doc.layer(nid).unwrap().content.kind_name(), "Pixel", "a normal layer");
     // Locked pixels keep the stroke off it, as for a pixel layer.
     s.execute("layer.select", json!({"layer": smart.0})).unwrap();
     s.execute("layer.setProps", json!({"locks": {"pixels": true}})).unwrap();
     assert!(s.execute("paint.remove", json!({"points": [[38, 30], [54, 30]], "size": 16})).is_err());
+}
+
+/// The Remove tool's result layer is "Remove tool edits", then the first free "Remove tool edits N"
+/// from 1, as Reference names it (#12542); a gap left by a renamed result layer is filled first.
+#[test]
+fn remove_result_layers_take_the_first_free_remove_tool_edits_name() {
+    let mut s = square_session(8, "rgb");
+    let stroke = |s: &mut Session| {
+        let r = s.execute("paint.remove", json!({"points": [[38, 30], [54, 30]], "size": 16, "newLayer": true, "sampleAllLayers": true})).unwrap();
+        LayerId(r["layer"].as_u64().expect("the new layer's id"))
+    };
+    let name = |s: &Session, id: LayerId| s.active().unwrap().doc.layer(id).unwrap().name.clone();
+    let rename = |s: &mut Session, id: LayerId, to: &str| s.execute("layer.renameLayer", json!({"layer": id.0, "name": to})).unwrap();
+    let first = stroke(&mut s);
+    let second = stroke(&mut s);
+    let third = stroke(&mut s);
+    assert_eq!([name(&s, first), name(&s, second), name(&s, third)], ["Remove tool edits", "Remove tool edits 1", "Remove tool edits 2"]);
+    rename(&mut s, second, "Kept");
+    let gap = stroke(&mut s);
+    assert_eq!(name(&s, gap), "Remove tool edits 1", "the gap is filled first");
+    // A source layer already holding the name.
+    let mut s = square_session(8, "rgb");
+    let source = s.active().unwrap().active_layer.unwrap();
+    rename(&mut s, source, "Remove tool edits");
+    let next = stroke(&mut s);
+    assert_eq!(name(&s, next), "Remove tool edits 1");
 }

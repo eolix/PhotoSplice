@@ -92,9 +92,11 @@ pub struct ActionState {
     /// Nesting depth of `actions.play`, bounded by the playback stack limit.
     #[serde(skip)]
     pub playing: u8,
-    /// Active action names, for cycle detection in engine and desktop playback.
+    /// The calls in flight, each its target's `(name, set)`, for cycle detection in engine and
+    /// desktop playback: one set's action calling another set's action of the same name is not a
+    /// cycle, so the set the call resolved in belongs in the key (#11523).
     #[serde(skip)]
-    pub playback_stack: Vec<String>,
+    pub playback_stack: Vec<(String, Option<String>)>,
     /// What Load Actions renamed to keep names unique, as `(set, name in the file)` to the loaded
     /// name. A later load binds a call qualified with a set and a child of that set to the loaded
     /// name through it (#11523); session state, so only a recorded rename is ever followed.
@@ -146,7 +148,9 @@ pub fn playback_plan(s: &Session, p: &Value) -> Result<(Action, usize)> {
     }
     let idx = resolve_call(&s.actions.list, p, "actions.play")?;
     let action = s.actions.list.get(idx).cloned().ok_or_else(|| bad("actions.play", "no such action"))?;
-    if s.actions.playback_stack.iter().any(|name| name == &action.name) || s.actions.recording.is_some_and(|(_, i)| i == idx) {
+    if s.actions.playback_stack.iter().any(|(name, set)| name == &action.name && set.as_deref() == action.set.as_deref())
+        || s.actions.recording.is_some_and(|(_, i)| i == idx)
+    {
         return Err(bad("actions.play", format!("recursive action call to `{}`", action.name)));
     }
     if s.actions.playback_stack.len() >= 16 {
@@ -380,7 +384,7 @@ pub fn begin_playback(s: &mut Session, action: &Action) -> Result<Option<(usize,
     flush_recording(s)?;
     let recording = s.actions.recording.take();
     s.actions.playing = s.actions.playing.saturating_add(1);
-    s.actions.playback_stack.push(action.name.clone());
+    s.actions.playback_stack.push((action.name.clone(), action.set.clone()));
     Ok(recording)
 }
 
@@ -388,13 +392,25 @@ pub fn finish_playback(s: &mut Session, recording: Option<(usize, usize)>, actio
     s.actions.playback_stack.pop();
     s.actions.playing = s.actions.playing.saturating_sub(1);
     if let Some((_, idx)) = recording {
-        s.actions.recording = Some((s.journal.len(), idx));
-        let mut params = json!({"action": action.name});
-        if from > 0 {
-            params["from"] = json!(from);
-        }
-        s.journal.push(("actions.play".into(), params));
+        restore_recording(s, idx, action, from);
     }
+}
+
+/// Resume recording into action `idx` and journal the Play call that suspended it.
+///
+/// The call names the action set of the action it played whenever that action is in one, as
+/// Reference's recorded Play step always does (action and set), so it replays that set's action
+/// and never a same-named action of another set (#11523). An action in no set is called by name.
+pub fn restore_recording(s: &mut Session, idx: usize, action: &Action, from: usize) {
+    s.actions.recording = Some((s.journal.len(), idx));
+    let mut params = json!({"action": action.name});
+    if from > 0 {
+        params["from"] = json!(from);
+    }
+    if let Some(set) = action.set.as_deref().filter(|set| !set.is_empty()) {
+        params["set"] = json!(set);
+    }
+    s.journal.push(("actions.play".into(), params));
 }
 
 /// Nested playback returns a structured failure even though the command itself succeeded.
@@ -686,7 +702,7 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "Play Action",
             menu: &[],
             shortcut: None,
-            params: r##"{"action":name|index, "set":name? (plays that action set's action of this name, else fails), "from":step?} → {action, ran, failed?:{step, id, error}}. step and from are 0-based; steps switched off with actions.toggle are skipped. Stops at the first error (the command still returns ok, with failed set) and leaves one history step per step that ran. Nested calls are supported up to 16 levels; cycles are rejected. Recording stores a named call rather than its expanded commands. Each step is checked with Session::authorize when one is installed."##,
+            params: r##"{"action":name|index, "set":name? (plays that action set's action of this name, else fails), "from":step?} → {action, ran, failed?:{step, id, error}}. step and from are 0-based; steps switched off with actions.toggle are skipped. Stops at the first error (the command still returns ok, with failed set) and leaves one history step per step that ran. Nested calls are supported up to 16 levels; a cycle (the same name and set already playing) is rejected. Recording stores a named call rather than its expanded commands, with the set of the action it played (as Reference records it). Each step is checked with Session::authorize when one is installed."##,
             enabled: always,
             run: play,
             journal: false,
@@ -1292,6 +1308,63 @@ mod tests {
             ["Before", "Child layer", "Added later", "After"]
         );
         assert!(s.actions.playback_stack.is_empty());
+    }
+
+    /// A recorded Play step always names the set of the action it played, as Reference records it
+    /// (#11523), and replays that set's action; an action in no set is called by name.
+    #[test]
+    fn a_recorded_play_step_names_its_set() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        let child = |set: &str, layer: &str| Action {
+            name: "Child".into(),
+            steps: vec![("layer.new.layer".into(), json!({"name": layer}))],
+            set: Some(set.into()),
+            ..Default::default()
+        };
+        s.actions.list.push(child("Red", "red"));
+        s.actions.list.push(child("Blue", "blue"));
+        s.actions.list.push(Action { name: "Solo".into(), set: Some("Blue".into()), ..Default::default() });
+        s.actions.list.push(Action { name: "Loose".into(), ..Default::default() });
+        s.execute("actions.record", json!({"name": "Parent"})).unwrap();
+        s.execute("actions.play", json!({"action": "Child", "set": "Blue"})).unwrap();
+        s.execute("actions.play", json!({"action": "Solo"})).unwrap();
+        s.execute("actions.play", json!({"action": "Loose"})).unwrap();
+        s.execute("actions.stop", json!({})).unwrap();
+        assert_eq!(
+            s.actions.list[4].steps,
+            [
+                ("actions.play".into(), json!({"action": "Child", "set": "Blue"})),
+                ("actions.play".into(), json!({"action": "Solo", "set": "Blue"})),
+                ("actions.play".into(), json!({"action": "Loose"}))
+            ]
+        );
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        let r = s.execute("actions.play", json!({"action": "Parent"})).unwrap();
+        assert!(r.get("failed").is_none(), "{r}");
+        assert_eq!(s.active().unwrap().doc.layers.last().unwrap().name, "blue", "the recorded set's action replays");
+    }
+
+    /// Cycle detection keys on the action a call reached, name and set: one set's action calling a
+    /// same-named action of another set is a call, not a recursion (#11523).
+    #[test]
+    fn a_same_named_action_of_another_set_is_not_a_cycle() {
+        let mut s = Session::new();
+        s.actions.list.push(Action {
+            name: "Go".into(),
+            steps: vec![("actions.play".into(), json!({"action": "Go", "set": "Inner"}))],
+            set: Some("Outer".into()),
+            ..Default::default()
+        });
+        s.actions.list.push(Action { name: "Go".into(), steps: vec![("file.new".into(), json!({"width": 2, "height": 2}))], set: Some("Inner".into()), ..Default::default() });
+        let r = s.execute("actions.play", json!({"action": "Go", "set": "Outer"})).unwrap();
+        assert!(r.get("failed").is_none(), "{r}");
+        assert_eq!(s.documents().len(), 1);
+        assert!(s.actions.playback_stack.is_empty());
+        // Calling itself, by its own set, still is one.
+        s.actions.list[1].steps = vec![("actions.play".into(), json!({"action": "Go", "set": "Inner"}))];
+        let r = s.execute("actions.play", json!({"action": "Go", "set": "Outer"})).unwrap();
+        assert!(r["failed"]["error"].as_str().unwrap().contains("recursive"), "{r}");
     }
 
     #[test]
