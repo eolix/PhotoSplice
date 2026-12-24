@@ -29,7 +29,7 @@ pub const CONTENTS: [(&str, &str); 9] = [
 ];
 
 /// Params the dialog edits and remembers.
-const KEYS: [&str; 7] = ["contents", "color", "pattern", "colorAdaptation", "mode", "opacity", "preserveTransparency"];
+const KEYS: [&str; 8] = ["contents", "color", "colorCmyk", "pattern", "colorAdaptation", "mode", "opacity", "preserveTransparency"];
 
 /// Is this dialog the Fill dialog?
 pub fn owns(fields: &Map<String, Value>) -> bool {
@@ -49,6 +49,7 @@ fn valid(app: &PhotospliceApp, key: &str, v: &Value) -> bool {
         "color" => v.as_str().is_some_and(|h| h.len() == 7 && h.starts_with('#') && h.get(1..).is_some_and(|d| d.chars().all(|c| c.is_ascii_hexdigit()))),
         "pattern" => v.as_str().is_some_and(|p| app.session.patterns.items.iter().any(|q| q.id == p)),
         "colorAdaptation" => v.is_boolean(),
+        "colorCmyk" => inks(v).is_some(),
         _ => false,
     }
 }
@@ -90,6 +91,7 @@ pub fn reset(app: &PhotospliceApp, fields: &mut Map<String, Value>) {
         return;
     }
     let defaults = default_fields(app);
+    fields.remove("colorCmyk");
     for k in KEYS {
         if let Some(v) = defaults.get(k) {
             fields.insert(k.into(), v.clone());
@@ -123,7 +125,26 @@ pub fn params(f: &Map<String, Value>) -> Value {
     {
         p[k] = v.clone();
     }
+    // The inks the colour was picked or typed as, while they still give that colour.
+    if contents == "color"
+        && let Some(k) = f.get("colorCmyk").and_then(inks)
+        && f.get("color").and_then(Value::as_str) == Some(hex(cmyk_rgba(k)).as_str())
+    {
+        p["colorCmyk"] = json!(k);
+    }
     p
+}
+
+/// `[c, m, y, k]` inks 0..1, if `v` is that.
+fn inks(v: &Value) -> Option<[f32; 4]> {
+    let a: [f32; 4] = serde_json::from_value(v.clone()).ok()?;
+    a.iter().all(|x| x.is_finite() && (0.0..=1.0).contains(x)).then_some(a)
+}
+
+/// The sRGB stand-in the Color Picker gives inks `k`.
+fn cmyk_rgba(k: [f32; 4]) -> [f32; 4] {
+    let [r, g, b] = photosplice_color::convert::cmyk_to_rgb(k);
+    [r, g, b, 1.0]
 }
 
 /// OK: remember the choices, then fill.

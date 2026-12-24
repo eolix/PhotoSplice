@@ -27,6 +27,15 @@ const LEFT_W: f32 = 48.0;
 const RIGHT_W: f32 = 292.0;
 const REDO_STACK_LIMIT: usize = 100;
 
+type Display = Option<std::sync::Arc<photosplice_engine::display_color::CanvasDisplay>>;
+
+/// A premultiplied preview sample → texture bytes through the document's canvas display, so the
+/// preview is colour-managed as the canvas is (Reference's Liquify preview shows the document's
+/// colours); without a display, plain quantisation.
+fn encode_preview(display: Option<&photosplice_engine::display_color::CanvasDisplay>, rgba: [f32; 4]) -> [u8; 4] {
+    display.map_or_else(|| rgba.map(|v| (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8), |d| d.premultiplied_rgba8(rgba))
+}
+
 /// Options shown in the properties panel (and settable over the control channel).
 #[derive(Clone, Debug)]
 pub struct LiquifyOpts {
@@ -133,6 +142,8 @@ pub struct LiquifyDialog {
     lasso: Option<(bool, Vec<[f64; 2]>)>,
     proxy: ProxyImage,
     source: Surface,
+    /// The document's canvas display (document profile → monitor), applied to the preview.
+    display: Display,
     out: Vec<[u8; 4]>,
     tex: Option<TextureHandle>,
     /// Proxy pixels to re-render and upload (x0, y0, x1, y1).
@@ -327,7 +338,8 @@ impl LiquifyDialog {
     /// Re-renders the dirty proxy pixels into `out` (the texture upload happens in `show`).
     fn render_dirty(&mut self) {
         if let Some(r) = self.dirty {
-            self.proxy.render(&self.field, r, &mut self.out);
+            let display = self.display.as_deref();
+            self.proxy.render_mapped(&self.field, r, &mut self.out, |rgba| encode_preview(display, rgba));
         }
     }
 
@@ -377,7 +389,10 @@ impl LiquifyDialog {
             return;
         }
         let started = crate::gpu_canvas::now_ms();
-        let rendered = ProxyImage::render_full_resolution(&self.source, &self.field, bounds, dirty, &mut self.view_out, &mut self.view_source_scratch);
+        let display = self.display.as_deref();
+        let rendered = ProxyImage::render_full_resolution_mapped(&self.source, &self.field, bounds, dirty, &mut self.view_out, &mut self.view_source_scratch, |rgba| {
+            encode_preview(display, rgba)
+        });
         if !rendered {
             self.view_bounds = None;
             self.view_tex = None;
@@ -416,7 +431,8 @@ impl LiquifyDialog {
         let (w, h) = (self.proxy.w, self.proxy.h);
         match (&mut self.tex, self.dirty.take()) {
             (None, _) => {
-                self.proxy.render(&self.field, [0, 0, w, h], &mut self.out);
+                let display = self.display.as_deref();
+                self.proxy.render_mapped(&self.field, [0, 0, w, h], &mut self.out, |rgba| encode_preview(display, rgba));
                 let img = egui::ColorImage::new([w, h], self.out.iter().map(|p| Color32::from_rgba_premultiplied(p[0], p[1], p[2], p[3])).collect());
                 self.tex = Some(ctx.load_texture("liquify-proxy", img, egui::TextureOptions::LINEAR));
             }
@@ -452,6 +468,7 @@ pub fn open(app: &mut PhotospliceApp, ctx: &egui::Context) -> Result<(), String>
     let (layer, surf, _) = crate::distort_ui::active_pixels(app)?;
     let st = app.session.active().ok_or("no document")?;
     let canvas = st.doc.bounds();
+    let (display, _) = crate::canvas::canvas_display(app, &st.doc, None);
     let name = st.doc.layer(layer).map(|l| l.name.clone()).unwrap_or_default();
     let cell = auto_cell(canvas);
     let proxy = ProxyImage::new(&surf, canvas, PROXY_SIDE);
@@ -469,6 +486,7 @@ pub fn open(app: &mut PhotospliceApp, ctx: &egui::Context) -> Result<(), String>
         lasso: None,
         proxy,
         source: surf,
+        display,
         out,
         tex: None,
         dirty: None,
@@ -714,10 +732,13 @@ fn load_backdrop(app: &PhotospliceApp, ctx: &egui::Context, layer: LayerId, canv
     let st = app.session.active()?;
     let doc = crate::distort_ui::without_layer(&st.doc, layer);
     let buf = photosplice_compose::render(&doc, canvas);
-    let mut s = photosplice_raster::Surface::new(photosplice_color::PixelFormat::RGBA8);
-    let flat: Vec<f32> = buf.px.iter().flat_map(|p| *p).collect();
-    s.write_region(canvas, &flat);
-    Some(ctx.load_texture("liquify-backdrop", crate::distort_ui::surface_image(&s, canvas, PROXY_SIDE), egui::TextureOptions::LINEAR))
+    let (display, _) = crate::canvas::canvas_display(app, &st.doc, None);
+    // The proxy's nearest-sampled size, colour-managed like the canvas without an RGBA8 round trip.
+    let scale = (canvas.width().max(canvas.height()).max(1) as usize).div_ceil(PROXY_SIDE).max(1);
+    let (width, height) = ((canvas.width().max(1) as usize).div_ceil(scale), (canvas.height().max(1) as usize).div_ceil(scale));
+    let px = (0..height).flat_map(|y| (0..width).map(move |x| (x, y))).map(|(x, y)| buf.get(canvas.x0 + (x * scale) as i32, canvas.y0 + (y * scale) as i32)).collect();
+    let reduced = photosplice_compose::Buffer { rect: Rect::new(0, 0, width as i32, height as i32), px };
+    Some(ctx.load_texture("liquify-backdrop", crate::canvas::display_image(display.as_deref(), &reduced), egui::TextureOptions::LINEAR))
 }
 
 /// The dialog's largest size; smaller windows get a smaller one ([`widgets::tool_dialog_rect`]).
@@ -1050,6 +1071,81 @@ fn draw_mesh(d: &LiquifyDialog, painter: &egui::Painter, area: ERect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mapped_previews_encode_float_samples_only_in_the_dirty_region() {
+        use photosplice_color::{ColorMode, PixelFormat, SampleType};
+        let bounds = || Rect::new(0, 0, 96, 64);
+        let mut source = Surface::new(PixelFormat::new(ColorMode::Rgb, SampleType::F32, true));
+        source.fill_rect(bounds(), &[4.0, 0.002, 0.25, 0.5]);
+        let field = LiquifyField::new(bounds(), 8.0);
+        let proxy = ProxyImage::new(&source, bounds(), 96);
+        let encode = |p: [f32; 4]| {
+            for (value, expected) in p.into_iter().zip([2.0, 0.001, 0.125, 0.5]) {
+                assert!((value - expected).abs() < 1e-6, "working floats must precede clipping and quantisation");
+            }
+            [17, 33, 65, 128]
+        };
+        let mut out = vec![[0; 4]; 96 * 64];
+        proxy.render_mapped(&field, [10, 10, 12, 12], &mut out, encode);
+        assert_eq!(out.iter().filter(|p| **p != [0; 4]).count(), 4);
+        assert_eq!(out[10 * 96 + 10], [17, 33, 65, 128]);
+        out.fill([0; 4]);
+        assert!(ProxyImage::render_full_resolution_mapped(&source, &field, bounds(), Rect::new(10, 10, 12, 12), &mut out, &mut Vec::new(), encode));
+        assert_eq!(out.iter().filter(|p| **p != [0; 4]).count(), 4);
+        assert_eq!(out[10 * 96 + 10], [17, 33, 65, 128]);
+    }
+
+    #[test]
+    fn premultiplied_preview_samples_match_the_straight_canvas_display() {
+        use photosplice_cms::Builtin;
+        use photosplice_doc::{ColorMode, Document, SampleType, Size};
+        let mut session = photosplice_engine::Session::new();
+        session.color.settings.monitor_profile = "srgb".into();
+        for profile in [Builtin::Srgb, Builtin::ProPhotoCompat, Builtin::LinearSrgb] {
+            let mut doc = Document::new("display", Size::new(1, 1), ColorMode::Rgb, SampleType::F32);
+            doc.icc_profile = Some(profile.profile().to_bytes());
+            let display = session.color.canvas_display(&doc).unwrap();
+            for rgb in [[0.55, 0.35, 0.25], [0.002, 0.004, 0.01], [4.0, -0.5, 0.25]] {
+                for alpha in [0.0, 0.001, 0.01, 0.37, 1.0] {
+                    let straight = [rgb[0], rgb[1], rgb[2], alpha];
+                    let image = display.to_rgba8(&photosplice_compose::Buffer::filled(Rect::new(0, 0, 1, 1), straight));
+                    let a = image.pixels[3];
+                    let expected = [0, 1, 2].map(|k| ((u16::from(image.pixels[k]) * u16::from(a) + 127) / 255) as u8);
+                    let got = display.premultiplied_rgba8([rgb[0] * alpha, rgb[1] * alpha, rgb[2] * alpha, alpha]);
+                    assert_eq!(got[3], a);
+                    assert!(got[..3].iter().zip(expected).all(|(a, b)| a.abs_diff(b) <= 1), "{profile:?} {straight:?}: {got:?} versus {expected:?}");
+                }
+            }
+        }
+    }
+
+    /// A document in a wide-gamut profile: the Liquify preview shows its colours through the
+    /// canvas display, as the canvas does, not its raw values.
+    #[test]
+    fn the_liquify_preview_is_colour_managed_like_the_canvas() {
+        let ctx = egui::Context::default();
+        let mut app = app_with_layer();
+        app.session
+            .edit("Profile", |doc, _| {
+                doc.icc_profile = Some(photosplice_cms::Builtin::ProPhotoCompat.profile().to_bytes());
+                Ok(())
+            })
+            .unwrap();
+        app.session.color.settings.monitor_profile = "srgb".into();
+        open(&mut app, &ctx).unwrap();
+        let d = app.distort.liquify.as_mut().unwrap();
+        let display = d.display.clone().expect("the document's canvas display");
+        assert!(!display.is_identity());
+        d.mark(d.canvas, false);
+        d.render_dirty();
+        let mut raw = vec![[0u8; 4]; d.proxy.w * d.proxy.h];
+        d.proxy.render(&d.field, [0, 0, d.proxy.w, d.proxy.h], &mut raw);
+        let mut managed = vec![[0u8; 4]; d.proxy.w * d.proxy.h];
+        d.proxy.render_mapped(&d.field, [0, 0, d.proxy.w, d.proxy.h], &mut managed, |p| display.premultiplied_rgba8(p));
+        assert_eq!(d.out, managed, "the preview goes through the display");
+        assert_ne!(d.out, raw, "a ProPhoto document doesn't show its raw values");
+    }
 
     #[test]
     fn alt_right_drag_resizes_the_liquify_brush_and_does_not_paint() {

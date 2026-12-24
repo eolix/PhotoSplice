@@ -2421,7 +2421,7 @@ mod tests {
         use egui_kittest::{Harness, kittest::Queryable};
         let mut h = Harness::builder().with_size(egui::vec2(300.0, 100.0)).build_ui_state(
             |ui, (v, changes): &mut (f32, u32)| {
-                if super::value_field(ui, v, 0.1..=1296.0, "pt", 90.0).changed() {
+                if super::value_field(ui, v, 0.01..=1296.0, "pt", 90.0).changed() {
                     *changes += 1;
                 }
             },

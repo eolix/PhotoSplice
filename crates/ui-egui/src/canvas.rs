@@ -704,7 +704,12 @@ fn begin_live_stroke(app: &PhotospliceApp) -> Option<LiveStroke> {
         p["target"] = paint_target(app);
         EngineStroke::Retouch(photosplice_engine::retouch_cmds::LiveRetouch::begin(&app.session, cmd, &p).ok()?)
     } else {
-        let p = stroke_params(app, d, &app.stylus.stroke_points(&d.points));
+        let mut p = stroke_params(app, d, &app.stylus.stroke_points(&d.points));
+        // The seed (jitter and 8-bit dither) from the first position and the document's revision:
+        // a stroke started where the last one started still rounds differently, so repeated soft
+        // dabs on one spot don't build up a fixed grain (#9156). The commit reuses it.
+        let first = d.points.first().map(|q| json!([q[0], q[1], st.revision])).unwrap_or_default();
+        p["seed"] = json!(photosplice_paint::rng::seed_from_bytes(first.to_string().as_bytes()));
         EngineStroke::Brush(Box::new(photosplice_engine::brush_cmds::LiveStroke::begin_with(&app.session, stroke_command(app, d.tool), &p).ok()?))
     };
     let n = STROKES.fetch_add(1, std::sync::atomic::Ordering::Relaxed) & 0xff_ffff;
@@ -4923,7 +4928,10 @@ fn draw_drag_preview(app: &mut PhotospliceApp, painter: &egui::Painter, xf: &Vie
             let trail = app.trail.get_or_insert_with(|| crate::stroke_trail::Trail::new(size));
             if t == Tool::SpotHealing {
                 // What the heal covers, dab by dab: soft edges, pressure and shape dynamics (#2364).
-                trail.feed_dabs(&d.points, || photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({})));
+                // Seeded from the stroke's first point as the commit is, so the trail scatters as the
+                // heal will; the renderer is built once, so only that point is converted.
+                let first = d.points.first().map(|p| vec![*p]);
+                trail.feed_dabs(&d.points, || photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({ "points": first })));
             } else {
                 trail.feed(&d.points, app.session.tools.brush.size);
             }
@@ -5211,10 +5219,36 @@ fn alt_eyedropper(app: &mut PhotospliceApp, ev: ToolEvent, mods: egui::Modifiers
 }
 
 fn sample_eyedropper(app: &mut PhotospliceApp, x: f64, y: f64, mods: egui::Modifiers) {
+    let key = if mods.alt { "background" } else { "foreground" };
+    // In a CMYK document the pick keeps the pixel's inks, as Reference's does (#11640).
+    let layers = app.ui.tool_options.eyedropper_sample.clone();
+    if let Some((rgb, inks)) = sampled_inks(app, x, y, &layers) {
+        let _ = app.run("tools.setColors", json!({ key: [rgb[0], rgb[1], rgb[2], 1.0], (format!("{key}Cmyk")): inks }));
+        return;
+    }
     if let Some([r, g, b]) = eyedropper_color(app, x, y) {
-        let key = if mods.alt { "background" } else { "foreground" };
         let _ = app.run("tools.setColors", json!({ key: [r, g, b, 1.0] }));
     }
+}
+
+/// A CMYK document's inks at document point (x, y) with the Eyedropper's Sample Size from the
+/// layers `sample_layer` names (`sample_cmds::sample_inks`), and the sRGB stand-in the tool
+/// colour stores for them (what the Color Picker converts those inks to, so it shows them
+/// unchanged). `None` for other documents, while a mask is the target, off the image or over
+/// transparency.
+fn sampled_inks(app: &PhotospliceApp, x: f64, y: f64, sample_layer: &str) -> Option<([f32; 3], [f32; 4])> {
+    if app.session.tools.mask_targeted {
+        return None;
+    }
+    let st = app.session.active()?;
+    let which = photosplice_engine::sample_cmds::SampleLayers::parse(sample_layer)?;
+    let inks = photosplice_engine::sample_cmds::sample_inks(&st.doc, st.active_layer, x, y, app.ui.tool_options.eyedropper_size, which)?;
+    Some((photosplice_color::convert::cmyk_to_rgb(inks).map(|v| v.clamp(0.0, 1.0)), inks))
+}
+
+/// [`sampled_inks`] of the whole composite, as the dialog eyedroppers sample.
+pub(crate) fn composite_inks(app: &PhotospliceApp, x: f64, y: f64) -> Option<([f32; 3], [f32; 4])> {
+    sampled_inks(app, x, y, "all")
 }
 
 /// The colour at document point (x, y) with the Eyedropper's Sample Size (the composite pixel,
@@ -5580,7 +5614,13 @@ pub fn tool_event(app: &mut PhotospliceApp, ev: ToolEvent, mods: egui::Modifiers
                 Tool::MagicWand => {
                     let o = app.ui.tool_options.clone();
                     let mode = selection_mode(app, mods);
-                    let _ = app.run("select.magicWand", json!({"x": x.floor(), "y": y.floor(), "tolerance": o.tolerance, "contiguous": o.contiguous, "antiAlias": o.anti_alias, "sampleAllLayers": o.sample_all_layers, "mode": mode}));
+                    let r = app.run("select.magicWand", json!({"x": x.floor(), "y": y.floor(), "tolerance": o.tolerance, "contiguous": o.contiguous, "antiAlias": o.anti_alias, "sampleAllLayers": o.sample_all_layers, "mode": mode}));
+                    // Reference refuses a click on a group target with an error dialog (one OK),
+                    // as a refused Move is shown (`move_lock::prompt`).
+                    if r.is_err_and(|e| e.contains(photosplice_engine::selection_cmds::WAND_GROUP_TARGET_ERROR)) {
+                        let message = tl!("Could not use the magic wand because the target is a group.");
+                        app.ui.open_dialog(crate::state::DialogKind::Error, json!({"message": message}).as_object().cloned().unwrap_or_default());
+                    }
                     return;
                 }
                 Tool::MagicEraser => {
@@ -5976,7 +6016,15 @@ pub(crate) fn finish_gesture(app: &mut PhotospliceApp, d: Drag) {
             };
             let mode = selection_mode(app, d.modifiers);
             let (aa, feather) = (app.ui.tool_options.anti_alias, app.ui.tool_options.feather);
-            let _ = app.run("select.rect", json!({"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0, "mode": mode, "ellipse": d.tool == Tool::EllipseMarquee, "antiAlias": aa, "feather": feather}));
+            let reply = app.run("select.rect", json!({"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0, "mode": mode, "ellipse": d.tool == Tool::EllipseMarquee, "antiAlias": aa, "feather": feather}));
+            // Reference's warning after an ellipse that leaves no pixel half selected; only the
+            // tool's drag shows it, a scripted `select.rect` just gets the reply.
+            if let Ok(r) = reply
+                && ["noPixels", "noPixelsAbove50Percent"].iter().any(|k| r.get(*k).and_then(serde_json::Value::as_bool) == Some(true))
+            {
+                let message = tl!("Warning: No pixels are more than 50% selected. The selection edges will not be visible.");
+                crate::warning_alert::alert_once(app, message, crate::warning_alert::ELLIPSE_NO_PIXELS);
+            }
         }
         // A click (or the end of a drag) selects the line under the pointer, never deselects.
         Tool::SingleRowMarquee | Tool::SingleColumnMarquee => {
@@ -7726,7 +7774,7 @@ mod tests {
         // #73: with smoothing the brush lags behind the pointer and catches up at the end; the
         // preview draws that tail live, so no frame after release is missing the end.
         let xs = [30.0, 50.0, 70.0, 90.0, 110.0, 130.0, 150.0, 170.0];
-        let (live, done, partial, _) = drag_frames(0.5, &xs);
+        let (live, done, partial, app) = drag_frames(0.5, &xs);
         assert!(same_pixels(&live, &done), "preview at the last move = committed stroke, tail included");
         assert!(partial);
         let end = |d: &Document| (0..200).rev().find(|&x| (0..80).any(|y| d.layers[0].surface().unwrap().rgba(x, y)[3] > 0.0)).unwrap();
@@ -7740,9 +7788,28 @@ mod tests {
         s.execute("tools.setBrush", json!({"brush": {"size": 16, "hardness": 0.5, "smoothing": {"amount": 0.5}}})).unwrap();
         let mut pts = vec![json!([10.0, 40.0, 1.0])];
         pts.extend(xs.iter().map(|&x| json!([x, 40.0 + (x / 7.0).sin() * 8.0, 1.0])));
-        // (Round tips without dynamics draw the same for any seed.)
-        s.execute("paint.stroke", json!({"points": pts, "seed": 0})).unwrap();
+        // With the committed stroke's seed: it also picks the 8-bit dither's noise (#9156).
+        let seed = app.session.journal.iter().rev().find(|(id, _)| id == "paint.stroke").and_then(|(_, p)| p.get("seed").cloned()).unwrap();
+        s.execute("paint.stroke", json!({"points": pts, "seed": seed})).unwrap();
         assert!(same_pixels(&s.active().unwrap().doc, &done));
+    }
+
+    #[test]
+    fn brush_strokes_started_on_one_spot_get_their_own_seeds() {
+        // #9156: the seed also picks the 8-bit dither, so repeated dabs on one spot that shared a
+        // seed rounded the same pixels up every time and built up a fixed grain.
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), Default::default());
+        app.run("file.new", json!({"width": 200, "height": 80, "background": "white"})).unwrap();
+        app.ui.tool = Tool::Brush;
+        let m = egui::Modifiers::NONE;
+        let mut seeds = Vec::new();
+        for _ in 0..2 {
+            tool_event(&mut app, ToolEvent::Down { x: 50.0, y: 40.0, pressure: 1.0 }, m);
+            tool_event(&mut app, ToolEvent::Move { x: 80.0, y: 40.0, pressure: 1.0 }, m);
+            tool_event(&mut app, ToolEvent::Up { x: 80.0, y: 40.0 }, m);
+            seeds.push(app.session.journal.iter().rev().find(|(id, _)| id == "paint.stroke").and_then(|(_, p)| p.get("seed").cloned()).unwrap());
+        }
+        assert_ne!(seeds[0], seeds[1], "two strokes from (50, 40)");
     }
 
     #[test]
@@ -8109,7 +8176,7 @@ mod tests {
         }
         // The stroke the heal gets on release, and its coverage.
         let points = app.drag.as_ref().unwrap().points.iter().map(|p| photosplice_paint::StrokePoint::new(p[0], p[1], p[2] as f32)).collect();
-        let brush = photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({}));
+        let brush = photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({ "points": app.drag.as_ref().unwrap().points }));
         let (b, cov) = photosplice_paint::retouch::stroke_coverage(&photosplice_paint::Stroke { brush, points });
         let trail = app.trail.as_ref().unwrap();
         let mut soft = 0;
@@ -8125,6 +8192,39 @@ mod tests {
         // Half pressure halves the 30 px tip: nothing past its (soft) reach.
         let reach = photosplice_paint::tip_reach(7.5, app.session.tools.brush.hardness).ceil() as usize + 2;
         assert_eq!(trail.coverage(50, 30 + reach), 0, "half pressure halves the 30 px tip");
+    }
+
+    /// A scattering brush: the trail takes the commit's seed (from the stroke's first point), so
+    /// its dabs land where the heal's do.
+    #[test]
+    fn spot_healing_trail_scatters_with_the_commits_seed() {
+        let ctx = egui::Context::default();
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), Default::default());
+        app.run("file.new", json!({"width": 160, "height": 80})).unwrap();
+        let brush = json!({"size": 12, "hardness": 1.0, "scattering": {"enabled": true, "scatter": {"jitter": 2.0}}});
+        app.run("tools.setBrush", json!({ "brush": brush })).unwrap();
+        app.ui.tool = Tool::SpotHealing;
+        tool_event(&mut app, ToolEvent::Down { x: 20.0, y: 40.0, pressure: 1.0 }, egui::Modifiers::NONE);
+        for x in [50.0, 80.0, 110.0, 140.0] {
+            tool_event(&mut app, ToolEvent::Move { x, y: 40.0, pressure: 1.0 }, egui::Modifiers::NONE);
+            drag_preview_shapes(&mut app, &ctx, 12.0);
+        }
+        let points: Vec<[f64; 3]> = app.drag.as_ref().unwrap().points.clone();
+        let stroke = |brush| photosplice_paint::Stroke { brush, points: points.iter().map(|p| photosplice_paint::StrokePoint::new(p[0], p[1], p[2] as f32)).collect() };
+        let differs = |b: &photosplice_geom::Rect, cov: &[f32]| {
+            let trail = app.trail.as_ref().unwrap();
+            (0..80).flat_map(|y| (0..160).map(move |x| (x, y))).filter(|&(x, y)| {
+                let want = if b.contains(x, y) { cov[(y - b.y0) as usize * b.width() as usize + (x - b.x0) as usize] } else { 0.0 };
+                (f32::from(trail.coverage(x as usize, y as usize)) - want * 255.0).abs() > 1.0
+            })
+            .count()
+        };
+        let committed = photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({ "points": points }));
+        let (b, cov) = photosplice_paint::retouch::stroke_coverage(&stroke(committed));
+        assert_eq!(differs(&b, &cov), 0, "the trail is the heal's coverage");
+        let unseeded = photosplice_engine::retouch_cmds::stroke_brush(&app.session.tools.brush, &json!({ "seed": 0 }));
+        let (b, cov) = photosplice_paint::retouch::stroke_coverage(&stroke(unseeded));
+        assert!(differs(&b, &cov) > 0, "another seed scatters elsewhere, so the check means something");
     }
 
     #[test]

@@ -17,9 +17,9 @@ pub fn owns(fields: &Map<String, Value>) -> bool {
     fields.contains_key(MARK)
 }
 
-/// Open the dialog for the active document, with the name the layer would get.
+/// Open the dialog for the active document, with the name `layer.new.layer` would give the layer.
 pub fn open(app: &mut PhotospliceApp) -> Result<u64, String> {
-    let name = app.session.active().ok_or("no document open")?.doc.next_layer_name("Layer");
+    let name = app.session.active().ok_or("no document open")?.doc.next_layer_suggestion();
     let fields = json!({
         MARK: true, "__command": COMMAND, "__label": "New Layer",
         "name": name, "clipToPrevious": false, "color": "none", "mode": "Normal", "opacity": 100.0, "fillNeutral": false,
@@ -173,6 +173,20 @@ mod tests {
         // Params given (automation, Actions): no dialog.
         crate::menus::invoke(&mut app, &ctx, COMMAND, json!({"name": "Direct"})).unwrap();
         assert_eq!(top(&app).name, "Direct");
+    }
+
+    /// The dialog prefills the name OK with an untouched name gives, above the highest number.
+    #[test]
+    fn dialog_name_is_the_name_the_command_gives() {
+        let mut app = app();
+        app.run(COMMAND, json!({"name": "Layer 7"})).unwrap();
+        app.run(COMMAND, json!({"name": "Layer 2"})).unwrap();
+        let id = open(&mut app).unwrap();
+        let name = app.ui.dialogs.iter().find(|d| d.id == id).unwrap().fields["name"].clone();
+        assert_eq!(name, "Layer 8");
+        app.ui.close_dialog(id);
+        app.run(COMMAND, json!({})).unwrap();
+        assert_eq!(json!(top(&app).name), name);
     }
 
     #[test]

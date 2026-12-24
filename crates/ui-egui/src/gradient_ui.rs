@@ -402,9 +402,20 @@ pub fn display_doc(app: &mut PhotospliceApp, idx: usize) -> Option<(Arc<Document
     let mut shown = (*doc).clone();
     if cmd == cmds::CREATE {
         let mut l = cmds::new_layer(&app.session, &doc, &p).ok()?;
-        l.id = PREVIEW_LAYER;
-        let above = app.session.active().and_then(|s| s.active_layer);
-        shown.insert_above(above, l);
+        // Where the committed layer will go, so the Layers panel doesn't jump on release: a lone
+        // empty active pixel layer becomes the fill in place, anything else gets one above.
+        let active = app.session.active().and_then(|s| s.active_layer);
+        let several = app.session.active().is_some_and(|st| st.selected_layers().len() > 1);
+        match cmds::convert_target(&shown, active).filter(|_| !several) {
+            Some(old) => {
+                let id = cmds::convert_in_place(&mut shown, old, l).ok()?;
+                shown.layer_mut(id)?.id = PREVIEW_LAYER;
+            }
+            None => {
+                l.id = PREVIEW_LAYER;
+                shown.insert_above(active, l);
+            }
+        }
     } else {
         let l = doc.layer(layer)?;
         let f = edited_fill(app, l, doc.bounds(), cmd, &p)?;
@@ -1375,6 +1386,26 @@ mod tests {
         assert_eq!(app.session.active().unwrap().doc.layers.len(), 1, "nothing committed yet");
         crate::canvas::tool_event(&mut app, ToolEvent::Up { x: 140.0, y: 60.0 }, mods());
         assert!(display_doc(&mut app, 0).is_none());
+    }
+
+    /// On a lone empty pixel layer the preview converts that layer in place, as the commit does,
+    /// so the stack doesn't change shape on release.
+    #[test]
+    fn preview_converts_an_empty_layer_in_place_like_the_commit() {
+        let mut app = app_with_gradient("linear");
+        app.run("layer.new.layer", json!({})).unwrap();
+        let before: Vec<String> = app.session.active().unwrap().doc.layers.iter().map(|l| l.name.clone()).collect();
+        crate::canvas::tool_event(&mut app, ToolEvent::Down { x: 20.0, y: 60.0, pressure: 1.0 }, mods());
+        crate::canvas::tool_event(&mut app, ToolEvent::Move { x: 180.0, y: 60.0, pressure: 1.0 }, mods());
+        let (doc, _) = display_doc(&mut app, 0).expect("a preview while drawing");
+        let shown: Vec<String> = doc.layers.iter().map(|l| l.name.clone()).collect();
+        assert_eq!(shown, before, "same names, same places");
+        assert_eq!(doc.layers.last().map(|l| l.id), Some(PREVIEW_LAYER));
+        crate::canvas::tool_event(&mut app, ToolEvent::Up { x: 180.0, y: 60.0 }, mods());
+        let st = app.session.active().unwrap();
+        let after: Vec<String> = st.doc.layers.iter().map(|l| l.name.clone()).collect();
+        assert_eq!(after, before, "the commit converts the same layer");
+        assert!(matches!(st.doc.layers.last().unwrap().content, LayerContent::Fill(Fill::Gradient { .. })));
     }
 
     /// The options bar's gradient swatch opens PhotoSplice's gradient picker (the Gradients

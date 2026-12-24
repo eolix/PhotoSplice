@@ -406,11 +406,25 @@ fn options_editor(app: &mut PhotospliceApp, ui: &mut egui::Ui, paragraph: bool, 
                 "pt" | "num" | "leading" => {
                     let auto = kind == "leading" && v.is_null();
                     let mut x = v.as_f64().unwrap_or(0.0) as f32;
-                    let range = if kind == "num" { -1000.0..=10000.0 } else { -1296.0..=1296.0 };
+                    let size = panel == "size";
+                    let range = if kind == "num" {
+                        -1000.0..=10000.0
+                    } else if size {
+                        crate::type_tool::TYPE_SIZE_MIN..=1296.0
+                    } else {
+                        -1296.0..=1296.0
+                    };
                     let unit = if kind == "num" { "" } else { " pt" };
+                    let edited = |ui: &mut egui::Ui, x: &mut f32| {
+                        if size {
+                            crate::widgets::value_field_prec(ui, x, range, unit, 70.0, crate::type_tool::TYPE_SIZE_DECIMALS).changed()
+                        } else {
+                            crate::widgets::value_field(ui, x, range, unit, 70.0).changed()
+                        }
+                    };
                     if auto {
                         ui.label(RichText::new(tl!("Auto")).color(t.text_dim).size(11.5));
-                    } else if crate::widgets::value_field(ui, &mut x, range, unit, 70.0).changed() {
+                    } else if edited(ui, &mut x) {
                         set = Some(json!({ key: x }));
                     }
                 }

@@ -311,6 +311,27 @@ pub fn has_dialog(command: &str) -> bool {
         && photosplice_engine::commands::find(command).is_some_and(|c| !parse_spec(c.params).is_empty())
 }
 
+const HDR_TONING: &str = "image.adjustments.hdrToning";
+/// HDR Toning's percentage rows, as Reference's dialog labels them.
+const HDR_TONING_PERCENT: [&str; 5] = ["detail", "shadow", "highlight", "vibrance", "saturation"];
+
+/// The places HDR Toning's dialog shows for `key`: whole px and percentages, two decimals for
+/// Strength, Gamma and Exposure, as Reference's dialog shows them. `None` for other dialogs.
+fn hdr_toning_places(command: &str, key: &str) -> Option<u32> {
+    (command == HDR_TONING).then_some(if matches!(key, "strength" | "gamma" | "exposure") { 2 } else { 0 })
+}
+
+/// HDR Toning's Radius and Strength are shown cut to their places, not rounded.
+fn hdr_toning_truncates(key: &str) -> bool {
+    matches!(key, "radius" | "strength")
+}
+
+/// The most characters a text field takes, where Reference caps it: Find and Replace Text's
+/// Find What and Change To hold 255 (the engine refuses longer).
+fn text_char_limit(command: &str, key: &str) -> Option<usize> {
+    (command == "edit.findAndReplaceText" && matches!(key, "find" | "replace")).then_some(255)
+}
+
 /// Keep only portable, schema-valid choices. Never retain document ids, free-form
 /// paths, raw JSON, or values that a newer command version no longer accepts.
 fn rememberable(kind: &Kind, value: &Value) -> bool {
@@ -690,7 +711,18 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
         }
         match p.kind {
             Kind::Range { min, max, default } => {
-                let mut v = f.get(&p.key).and_then(Value::as_f64).unwrap_or(default as f64) as f32;
+                let opened = f.get(&p.key).and_then(Value::as_f64).unwrap_or(default as f64);
+                let places = hdr_toning_places(&cmd, &p.key);
+                // HDR Toning shows Radius and Strength cut (not rounded) to their places, as
+                // Reference does: the factory 0.5296 reads 0.52.
+                let shown = match places {
+                    Some(d) if hdr_toning_truncates(&p.key) => {
+                        let m = 10f64.powi(d as i32);
+                        ((opened * m + 1e-4).floor() / m) as f32
+                    }
+                    _ => opened as f32,
+                };
+                let mut v = shown;
                 if cmd == "image.mode.indexedColor" && p.key == "colors" {
                     let mut count = v.round().clamp(2.0, 256.0) as u32;
                     crate::widgets::color_count_row(ui, &label(&p.key), &mut count);
@@ -703,7 +735,7 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
                     "px"
                 } else if p.key == "angle" {
                     "°"
-                } else if p.key == "amount" && max <= 500.0 {
+                } else if (p.key == "amount" && max <= 500.0) || (cmd == HDR_TONING && HDR_TONING_PERCENT.contains(&p.key.as_str())) {
                     "%"
                 } else {
                     ""
@@ -732,12 +764,15 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
                     } else {
                         // A double-click on the slider puts it back to the filter's default.
                         let gestures = crate::widgets::RowGestures { reset: Some(default), wheel_step: None };
-                        crate::widgets::slider_row_with(ui, &label(&p.key), &mut v, min..=max, unit, None, gestures);
+                        crate::widgets::slider_row_prec(ui, &label(&p.key), &mut v, min..=max, unit, None, gestures, places);
                     }
                 });
                 // Small ranges (0–1 thresholds and centres) keep the two decimals their field shows.
-                let scale = if max - min <= 10.0 { 100.0 } else { 10.0 };
-                f.insert(p.key, json!((v * scale).round() / scale));
+                // A value left as it opened goes as it is, finer than the field shows (HDR
+                // Toning's factory Strength 0.5296 reads 0.52).
+                let scale = places.map_or(if max - min <= 10.0 { 100.0 } else { 10.0 }, |d| 10f32.powi(d as i32));
+                let w = if v == shown { (opened * 1e4).round() / 1e4 } else { f64::from((v * scale).round() / scale) };
+                f.insert(p.key, json!(w));
             }
             Kind::Choice { options, default } => {
                 ui.horizontal(|ui| {
@@ -811,7 +846,11 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
                             crate::widgets::dropdown(ui, &format!("flt-{cmd}-{}", p.key), &mut v, &o, 260.0);
                         }
                         None => {
-                            ui.add(egui::TextEdit::singleline(&mut v).desired_width(200.0));
+                            let edit = egui::TextEdit::singleline(&mut v).desired_width(200.0);
+                            ui.add(match text_char_limit(&cmd, &p.key) {
+                                Some(n) => edit.char_limit(n),
+                                None => edit,
+                            });
                         }
                     }
                 });
@@ -1091,6 +1130,15 @@ impl FilterPreviewKey {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Find and Replace Text's fields take 255 characters, as Reference's do; others are open.
+    #[test]
+    fn find_and_replace_fields_hold_255_characters() {
+        assert_eq!(text_char_limit("edit.findAndReplaceText", "find"), Some(255));
+        assert_eq!(text_char_limit("edit.findAndReplaceText", "replace"), Some(255));
+        assert_eq!(text_char_limit("edit.findAndReplaceText", "action"), None);
+        assert_eq!(text_char_limit("edit.definePattern", "name"), None);
+    }
 
     /// #5710: the seed field's Random button always gives a different seed the field can hold.
     #[test]
@@ -2177,13 +2225,16 @@ mod tests {
     /// and tile edges resampled (Tiles). Two more only differ on a proxy as small as this test's
     /// (64 x 64 px): Picture Frame's minimum line widths, and Shadows/Highlights' 0.01 % black and
     /// white clips, which pick single pixels out of 4096 (its radii are checked in
-    /// `proxy_previews_scale_only_lengths`).
+    /// `proxy_previews_scale_only_lengths`). HDR Toning's edge-preserving base keeps a sharp or
+    /// noisy image's fine edges apart at full size, which a proxy has already averaged, and its
+    /// range follows the darkest and brightest base, which such fine features set.
     const APPROXIMATE_AT_PROXY: &[&str] = &[
         "filter.pixelate.colorHalftone",
         "filter.pixelate.pointillize",
         "filter.stylize.tiles",
         "filter.render.pictureFrame",
         "image.adjustments.shadowsHighlights",
+        "image.adjustments.hdrToning",
     ];
 
     /// Why a preview doesn't show what OK applies, if it doesn't: a clearly different result or
@@ -2369,6 +2420,29 @@ mod tests {
         app.ui.dialog_mut(id).unwrap().fields.insert(COLOR_EYEDROPPER.into(), json!(false));
         assert!(!color_eyedropper_armed(&app));
         assert!(!color_eyedropper_sample(&mut app, 4.0, 4.0));
+    }
+
+    /// HDR Toning opens at Reference's factory Local Adaptation (Radius 16 px, Strength 0.5296,
+    /// shown 0.52) and sends those values as they are, not as the fields show them.
+    #[test]
+    fn hdr_toning_opens_at_references_default_preset() {
+        use egui_kittest::Harness;
+
+        let mut s = photosplice_engine::Session::new();
+        s.execute("file.new", json!({"width": 16, "height": 16})).unwrap();
+        let mut app = PhotospliceApp::new(s, crate::Services::default());
+        let mut h = Harness::builder().with_size(egui::vec2(900.0, 900.0)).build_ui_state(|ui, app| crate::dialogs::show(app, ui.ctx()), &mut app);
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::ALL[0]);
+        let id = open(h.state_mut(), "image.adjustments.hdrToning").unwrap();
+        h.run_steps(3);
+        let f = h.state().ui.dialogs.iter().find(|d| d.id == id).unwrap().fields.clone();
+        let got: Vec<f64> = ["radius", "strength", "gamma", "exposure", "detail", "saturation"].iter().map(|k| f[*k].as_f64().unwrap()).collect();
+        assert_eq!(got, [16.0, 0.5296, 1.0, 0.0, 30.0, 20.0]);
+        // Reference shows the factory Strength cut to 0.52 (and keeps 0.5296).
+        use egui_kittest::kittest::{NodeT, Queryable};
+        let shown: Vec<String> = h.query_all_by_role(egui::accesskit::Role::SpinButton).filter_map(|n| n.accesskit_node().value()).collect();
+        assert!(shown.iter().any(|v| v == "0.52"), "{shown:?}");
+        assert!(shown.iter().any(|v| v == "16"), "{shown:?}");
     }
 
     /// #4143: the eyedropper button arms and disarms the canvas picker.

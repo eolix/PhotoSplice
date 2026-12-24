@@ -100,12 +100,17 @@ pub fn needed(app: &PhotospliceApp) -> Option<(Kind, photosplice_doc::LayerId)> 
 }
 
 /// A tool's pointer press: when it would paint a layer that must be rasterized first, park it
-/// behind the prompt and return true (the tool must not see the press).
+/// behind the prompt and return true (the tool must not see the press). The Remove tool on a Smart
+/// Object goes on without asking: as in Reference, its fill lands on a new layer above the smart
+/// object, which keeps its content (#12555).
 pub fn intercept(app: &mut PhotospliceApp, tool: Tool, x: f64, y: f64, pressure: f32) -> bool {
     if !paints_pixels(app, tool) {
         return false;
     }
     let Some((kind, layer)) = needed(app) else { return false };
+    if tool == Tool::Remove && kind == Kind::SmartObject {
+        return false;
+    }
     if !app.ui.dialogs.iter().any(|d| owns(&d.fields)) {
         open(app, kind, layer, tool, [x, y, f64::from(pressure)]);
     }

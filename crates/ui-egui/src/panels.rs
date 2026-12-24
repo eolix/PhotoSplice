@@ -1529,18 +1529,23 @@ fn info_panel(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
     };
     // The readout averages the Eyedropper's Sample Size, as in Photoshop (#1649).
     let sample_size = app.ui.tool_options.eyedropper_size;
-    let rgba = pos.and_then(|(x, y)| {
+    let sample = pos.and_then(|(x, y)| {
         if let Some(((cx, cy, cr, cs), v)) = app.info_sample
             && (cx, cy, cr, cs) == (x, y, rev, sample_size)
         {
             return Some(v);
         }
-        let params = json!({"x": f64::from(x) + 0.5, "y": f64::from(y) + 0.5, "size": sample_size});
+        let at = [f64::from(x) + 0.5, f64::from(y) + 0.5];
+        let params = json!({"x": at[0], "y": at[1], "size": sample_size});
         let v: Vec<f32> = serde_json::from_value(app.session.execute("document.sampleColor", params).ok()?).ok()?;
         let v = [*v.first()?, *v.get(1)?, *v.get(2)?, *v.get(3)?];
-        app.info_sample = Some(((x, y, rev, sample_size), v));
-        Some(v)
+        // A CMYK document reads its own inks, as Color Samplers and Reference's readout do; an
+        // RGB composite its device CMYK.
+        let cmyk = photosplice_engine::sampler_cmds::cmyk_readout(&app.session.active()?.doc, at, sample_size, v);
+        app.info_sample = Some(((x, y, rev, sample_size), (v, cmyk)));
+        Some((v, cmyk))
     });
+    let rgba = sample.map(|s| s.0);
     let mono = theme::mono(11.5);
     let row = |ui: &mut egui::Ui, k: &str, v: String| {
         ui.horizontal(|ui| {
@@ -1554,9 +1559,9 @@ fn info_panel(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
         row(&mut cols[0], "R:", rgba.map_or_else(dash, |c| q(c[0]).to_string()));
         row(&mut cols[0], "G:", rgba.map_or_else(dash, |c| q(c[1]).to_string()));
         row(&mut cols[0], "B:", rgba.map_or_else(dash, |c| q(c[2]).to_string()));
-        // Naive device CMYK (no ICC profile yet), in percent like Photoshop's readout. The Color
-        // Sampler readout uses the same conversion (`sampler_cmds::device_cmyk`).
-        let cmyk = rgba.map(|c| photosplice_engine::sampler_cmds::device_cmyk(c[0], c[1], c[2]));
+        // In percent like Reference's readout, the same conversion as the Color Sampler readout
+        // (`sampler_cmds::cmyk_readout`).
+        let cmyk = sample.map(|s| s.1);
         for (i, k) in ["C:", "M:", "Y:", "K:"].iter().enumerate() {
             row(&mut cols[1], k, cmyk.map_or_else(dash, |c| format!("{}%", c[i])));
         }
@@ -4389,6 +4394,29 @@ mod info_panel_sampler_tests {
         h.state_mut().run("view.colorSamplers.clear", json!({})).unwrap();
         h.run_steps(2);
         assert!(h.query_by_label("#1").is_none(), "no points listed once cleared");
+    }
+
+    /// The pointer readout of a CMYK document shows its own inks, as Color Samplers do: pure cyan
+    /// reads C 100 %, not the 73 % its RGB composite re-separates to.
+    #[test]
+    fn info_panel_reads_a_cmyk_documents_inks() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        app.run("file.new", json!({"width": 20, "height": 20, "mode": "cmyk", "background": "white"})).unwrap();
+        app.session
+            .edit("paint", |doc, _| {
+                let surf = doc.layers[0].surface_mut().unwrap();
+                let mut px = vec![1.0; surf.format().channels()];
+                px[..4].copy_from_slice(&[1.0, 0.0, 0.0, 0.0]);
+                surf.fill_rect(photosplice_geom::Rect::new(0, 0, 20, 20), &px);
+                Ok(())
+            })
+            .unwrap();
+        app.hover_doc = Some([10.5, 10.5]);
+        let mut h = Harness::builder().with_size(vec2(340.0, 400.0)).build_ui_state(|ui, app: &mut PhotospliceApp| info_panel(app, ui), app);
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::Midnight);
+        h.run_steps(3);
+        assert_eq!(h.query_all_by_label("100%").count(), 1, "C reads 100%");
+        assert_eq!(h.query_all_by_label("0%").count(), 3, "M, Y and K read 0%");
     }
 }
 

@@ -152,6 +152,9 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
         Ok(r) if tool == Tool::PatternStamp => {
             app.ui.pattern_stamp_phase = r.get("phase").and_then(|v| serde_json::from_value(v.clone()).ok()).filter(|_| o.pattern_stamp_aligned);
         }
+        // A removal that wrote to a new layer above a Smart Object says so in its result: an inline
+        // run lands here, a background job in `jobs_ui`'s job end (#12555).
+        Ok(r) if removal_edits_a_smart_object(&r) => notice_edits_layer(app),
         Ok(_) => {}
         Err(e) => {
             app.ui.status = e;
@@ -164,6 +167,32 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
 /// `paint.remove` params from the options bar (without the strokes).
 fn remove_params(o: &crate::state::ToolOptions) -> Value {
     json!({"sampleAllLayers": o.sample_all_layers, "newLayer": o.remove_new_layer})
+}
+
+/// The dismiss key of [`notice_edits_layer`]'s card: closing it stores the key, and later removals
+/// on a Smart Object stay quiet.
+pub(crate) const EDITS_NOTICE_PREF: &str = "removeTool.newLayerNotice";
+
+/// Whether a finished `paint.remove` wrote its fill to a new layer above a Smart Object, which kept
+/// its own pixels (#12555). The engine's result says so, which is how a background job tells it.
+pub(crate) fn removal_edits_a_smart_object(result: &Value) -> bool {
+    result.get("smartObject").and_then(Value::as_bool) == Some(true)
+}
+
+/// What Reference says when the Remove tool keeps a Smart Object intact and puts the fill on a new
+/// layer above it (#12555). One card at a time; once closed it isn't shown again.
+pub(crate) fn notice_edits_layer(app: &mut PhotospliceApp) {
+    let dismissed = app.session.prefs().dialogs.get(EDITS_NOTICE_PREF).and_then(Value::as_bool) == Some(true);
+    if dismissed || app.ui.notices.iter().any(|n| n.dismiss_pref.as_deref() == Some(EDITS_NOTICE_PREF)) {
+        return;
+    }
+    crate::notices::post(
+        app,
+        tl!("We created a new layer with your edits to help you make changes without affecting the original content."),
+        Vec::new(),
+        false,
+        Some(EDITS_NOTICE_PREF),
+    );
 }
 
 /// Remove after each stroke off: a finished stroke waits with the others, tinted on the canvas,
@@ -195,9 +224,14 @@ pub fn remove_pending_commit(app: &mut PhotospliceApp) -> bool {
     p["strokes"] = json!(strokes);
     p["target"] = crate::canvas::paint_target(app);
     app.ui.status.clear();
-    if let Err(e) = app.run("paint.remove", p) {
-        app.ui.status = e;
-        app.ui.status_error = true;
+    match app.run("paint.remove", p) {
+        // Inline (the web build, tests); a background job posts the same notice when it ends.
+        Ok(r) if removal_edits_a_smart_object(&r) => notice_edits_layer(app),
+        Ok(_) => {}
+        Err(e) => {
+            app.ui.status = e;
+            app.ui.status_error = true;
+        }
     }
     true
 }
@@ -360,9 +394,10 @@ pub fn finish_object_selection(app: &mut PhotospliceApp, start: [f64; 2], end: [
             (false, true) => "subtract",
             (false, false) => "replace",
         };
-        let r = app.run("select.object", json!({"point": [end[0], end[1]], "mode": mode, "sampleAllLayers": sample_all}));
+        // A click that finds nothing stays silent, as in Reference (#12863); a completely empty
+        // active layer still gets the engine's error through `run`.
+        let _ = app.run("select.object", json!({"point": [end[0], end[1]], "mode": mode, "sampleAllLayers": sample_all}));
         crate::object_finder::clear(app);
-        report_smart_result(app, r, tl!("No object found there — drag a rectangle around it"));
         return;
     }
     if w < 2.0 || h < 2.0 {

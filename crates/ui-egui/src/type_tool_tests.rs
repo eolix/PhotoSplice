@@ -73,6 +73,35 @@ fn numeric_type_fields_have_localized_accessible_names() {
     assert_eq!(*h.state(), 36.0);
 }
 
+/// Reference's type size goes down to 0.01 pt and shows up to two decimals.
+#[test]
+fn type_size_field_takes_hundredths_down_to_the_minimum() {
+    let mut h = Harness::builder().build_ui_state(
+        |ui, value: &mut f32| {
+            if !ui.ctx().fonts(|f| f.families().contains(&egui::FontFamily::Name("medium".into()))) {
+                return;
+            }
+            if let Some(next) = super::num_field_prec(ui, "tT", "Font size", *value, super::TYPE_SIZE_MIN..=1296.0, "pt", 80.0, Some(super::TYPE_SIZE_DECIMALS)) {
+                *value = next;
+            }
+        },
+        24.0,
+    );
+    PhotospliceApp::setup_context(&h.ctx, Default::default());
+    h.run_steps(4);
+    for (typed, want) in [("0.05", 0.05f32), ("0.001", 0.01), ("12.35", 12.35)] {
+        h.get_by_role_and_label(egui::accesskit::Role::SpinButton, "Font size").click();
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, egui::Key::A);
+        h.event(egui::Event::Text(typed.into()));
+        h.key_press(egui::Key::Enter);
+        h.run();
+        assert!((*h.state() - want).abs() < 1e-6, "{typed}: {}", h.state());
+    }
+    assert_eq!(crate::widgets::fmt_num_prec(f64::from(super::TYPE_SIZE_MIN), super::TYPE_SIZE_DECIMALS), "0.01");
+    assert_eq!(crate::widgets::fmt_num_prec(12.0, super::TYPE_SIZE_DECIMALS), "12");
+}
+
 fn harness(ppp: f32, app: PhotospliceApp) -> Harness<'static, PhotospliceApp> {
     make_harness(ppp, app, false)
 }

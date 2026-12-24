@@ -81,13 +81,10 @@ pub fn invoke(app: &mut PhotospliceApp, ctx: &egui::Context, id: &str, params: &
             json!({"dialog": open_print(app)})
         }
         "file.export.exportPreferences" => return crate::prefs_ui::invoke(app, ctx, "edit.preferences.export", &json!({})),
-        "file.automate.contactSheetII" => form(
-            app,
-            id,
-            tl!("Contact Sheet II"),
-            json!({"input": dir, "units": "inches", "width": 8.0, "height": 10.0, "resolution": 300.0, "mode": "rgb", "depth": 8, "columns": 5, "rows": 6, "placeAcrossFirst": true, "autoSpacing": true, "rotateForBestFit": false, "caption": true, "font": photosplice_text::fonts::DEFAULT_FAMILY, "fontSize": 12.0, "flatten": false}),
-            json!({"units": ["inches", "cm", "pixels"], "mode": ["rgb", "gray", "cmyk", "lab"]}),
-        ),
+        "file.automate.contactSheetII" => {
+            let fields = contact_sheet_fields(app, dir);
+            form(app, id, tl!("Contact Sheet II"), fields, json!({"units": ["inches", "cm", "pixels"], "resolutionUnit": ["ppi", "ppcm"], "mode": ["rgb", "gray", "cmyk", "lab"]}))
+        }
         "file.automate.createDroplet" => {
             let dir = droplet_default_dir(app);
             let Some(action) = crate::actions::selected_action(app) else {
@@ -132,6 +129,19 @@ pub fn invoke(app: &mut PhotospliceApp, ctx: &egui::Context, id: &str, params: &
         }
         _ => return None,
     }))
+}
+
+/// Contact Sheet II opens with Reference's defaults: an 8 × 10 in page at 300 ppi in inches when
+/// the rulers are in inches or pixels, otherwise the same page in centimetres (20.32 × 25.4 cm);
+/// 5 columns × 6 rows placed across first, auto-spacing on, rotate off, file-name captions at
+/// 12 pt, and Flatten All Layers on. The resolution is 300 pixels/inch, shown as 118.11
+/// pixels/cm in centimetres.
+fn contact_sheet_fields(app: &PhotospliceApp, dir: String) -> Value {
+    use photosplice_engine::prefs::Unit;
+    let inches = matches!(app.session.prefs().units_and_rulers.rulers, Unit::Inches | Unit::Pixels);
+    let (units, width, height, resolution, per) = if inches { ("inches", 8.0, 10.0, 300.0, "ppi") } else { ("cm", 20.32, 25.4, 118.11, "ppcm") };
+    let labels = json!({"resolutionUnit": tl!("Resolution Unit"), "ppi": tl!("pixels/inch"), "ppcm": tl!("pixels/cm")});
+    json!({"__labels": labels, "input": dir, "units": units, "width": width, "height": height, "resolution": resolution, "resolutionUnit": per, "mode": "rgb", "depth": 8, "columns": 5, "rows": 6, "placeAcrossFirst": true, "autoSpacing": true, "rotateForBestFit": false, "caption": true, "font": photosplice_text::fonts::DEFAULT_FAMILY, "fontSize": 12.0, "flatten": true})
 }
 
 /// Checked state of toggle items owned here.
@@ -1994,6 +2004,30 @@ mod tests {
             let r = crate::menus::invoke(&mut app, &ctx, id, json!({})).unwrap();
             assert!(r["dialog"].is_u64(), "{id}");
         }
+    }
+
+    #[test]
+    fn contact_sheet_opens_with_reference_defaults_in_ruler_units() {
+        use photosplice_engine::prefs::Unit;
+        let (mut app, ctx) = app();
+        let open = |app: &mut PhotospliceApp| {
+            let r = crate::menus::invoke(app, &ctx, "file.automate.contactSheetII", json!({})).unwrap();
+            app.ui.dialog_mut(r["dialog"].as_u64().unwrap()).unwrap().fields.clone()
+        };
+        app.session.prefs.edit(|p| p.units_and_rulers.rulers = Unit::Pixels);
+        let f = open(&mut app);
+        assert_eq!((f["units"].as_str(), f["width"].as_f64(), f["height"].as_f64()), (Some("inches"), Some(8.0), Some(10.0)));
+        assert_eq!(f["flatten"], json!(true));
+        assert_eq!((f["columns"].as_i64(), f["rows"].as_i64()), (Some(5), Some(6)));
+        assert_eq!((f["autoSpacing"].clone(), f["rotateForBestFit"].clone(), f["caption"].clone()), (json!(true), json!(false), json!(true)));
+        assert_eq!(f["fontSize"].as_f64(), Some(12.0));
+        app.session.prefs.edit(|p| p.units_and_rulers.rulers = Unit::Millimeters);
+        let f = open(&mut app);
+        assert_eq!((f["units"].as_str(), f["width"].as_f64(), f["height"].as_f64()), (Some("cm"), Some(20.32), Some(25.4)));
+        assert_eq!((f["resolution"].as_f64(), f["resolutionUnit"].as_str()), (Some(118.11), Some("ppcm")), "300 ppi shown in px/cm");
+        app.session.prefs.edit(|p| p.units_and_rulers.rulers = Unit::Inches);
+        let f = open(&mut app);
+        assert_eq!((f["resolution"].as_f64(), f["resolutionUnit"].as_str()), (Some(300.0), Some("ppi")));
     }
 
     #[test]
