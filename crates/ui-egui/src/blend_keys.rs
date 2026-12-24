@@ -1,8 +1,10 @@
-//! ⇧+ and ⇧− step through the blend modes, as in Photoshop (#3102): the Brush's or Pencil's mode
-//! while one of them is active, the Gradient's with the Gradient tool, and otherwise (Move, the
-//! selection tools…) the active layer's. The list wraps at either end. Each press is one call of
-//! an engine command (`tools.setBrush`, `layer.setProps`), so it records and undoes like a pick
-//! from the dropdown.
+//! ⇧+ and ⇧− step through the blend modes, as in Reference (#3102): a painting tool's own Mode list
+//! while it is active (the Brush, Pencil, stamps, History Brush, Paint Bucket and Gradient, with
+//! Behind and Clear where they list them and the target takes them: `paint_modes`), and otherwise
+//! (Move, the selection tools…) the active layer's. The list wraps at either end. A brush-based
+//! tool's press is one `tools.setBrush` call and a layer's one `layer.setProps`, so it records and
+//! undoes like a pick from the dropdown. ⇧⌥Q picks Behind and ⇧⌥R Clear on the tools that list
+//! them (Reference's painting-mode keys).
 
 use egui::{Event, Key};
 use photosplice_color::BlendMode;
@@ -27,6 +29,31 @@ pub fn stepped(modes: &[BlendMode], current: BlendMode, step: i32) -> Option<Ble
 /// Consumes this frame's ⇧+ / ⇧− presses (⇧= on a US layout is `+`; on a German one
 /// `layout_keys::apply` has already turned ⇧+ and ⇧- into `+` and `-`) and applies them.
 pub fn handle(app: &mut PhotospliceApp, ctx: &egui::Context) {
+    // ⇧⌥Q / ⇧⌥R: Behind / Clear, on a painting tool with a Mode list (the letter typed with them,
+    // such as macOS's Œ, goes too).
+    if crate::paint_modes::has_list(app.ui.tool) {
+        let picks: Vec<crate::paint_modes::PaintMode> = ctx.input_mut(|i| {
+            let mut out = Vec::new();
+            let mut typed = false;
+            i.events.retain(|e| match e {
+                Event::Key { key: key @ (Key::Q | Key::R), pressed, modifiers, .. }
+                    if modifiers.shift && modifiers.alt && !modifiers.command && !modifiers.ctrl =>
+                {
+                    if *pressed {
+                        out.push(if *key == Key::Q { crate::paint_modes::PaintMode::Behind } else { crate::paint_modes::PaintMode::Clear });
+                    }
+                    typed = true;
+                    false
+                }
+                Event::Text(_) if typed => false,
+                _ => true,
+            });
+            out
+        });
+        for mode in picks {
+            crate::paint_modes::pick_key(app, mode);
+        }
+    }
     let steps: Vec<i32> = ctx.input_mut(|i| {
         let mut out = Vec::new();
         i.events.retain(|e| match e {
@@ -51,24 +78,16 @@ pub fn handle(app: &mut PhotospliceApp, ctx: &egui::Context) {
 /// One ⇧+ (`step` 1) or ⇧− (`step` -1) press.
 pub fn press(app: &mut PhotospliceApp, step: i32) {
     match app.ui.tool {
-        Tool::Brush | Tool::Pencil => {
-            let current = app.session.tools.brush.mode;
-            if let Some(mode) = stepped(&BlendMode::LAYER_MODES, current, step)
-                && let Ok(mode) = serde_json::to_value(mode)
-            {
-                let _ = app.run("tools.setBrush", json!({ "brush": { "mode": mode } }));
-            }
-        }
-        Tool::Gradient => {
-            let before = app.ui.tool_options.clone();
-            if let Some(mode) = stepped(&BlendMode::LAYER_MODES, before.gradient_blend_mode, step) {
-                app.ui.tool_options.gradient_blend_mode = mode;
-                // Live mode: a selected gradient fill layer follows, as with the dropdown.
-                crate::gradient_ui::options_changed(app, &before);
+        // The tool's own Mode list, greyed rows passed over; the brush-based tools' pick goes
+        // through `tools.setBrush`.
+        t if crate::paint_modes::has_list(t) => {
+            crate::paint_mouse::sync_tool_brush(app);
+            if let Some(mode) = crate::paint_modes::stepped(app, t, step) {
+                crate::paint_modes::set(app, t, mode);
             }
         }
         // Their blend mode isn't the brush's (the Eraser has none): leave them alone.
-        t if t.is_brushlike() || t == Tool::MagicEraser || t == Tool::PaintBucket => {}
+        t if t.is_brushlike() || t == Tool::MagicEraser => {}
         _ => {
             let Some(st) = app.session.active() else { return };
             let Some(layer) = st.active_layer.and_then(|id| st.doc.layer(id)) else { return };

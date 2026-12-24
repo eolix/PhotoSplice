@@ -544,6 +544,13 @@ fn stroke_params(app: &PhotospliceApp, d: &Drag, points: &[Vec<f64>]) -> serde_j
     let mut p = json!({ "points": points, "erase": d.erase, "zoom": app.point_zoom(), "target": paint_target(app) });
     if d.clear {
         p["mode"] = json!("clear");
+    } else if matches!(tool, Tool::Brush | Tool::Pencil)
+        && !d.erase
+        && app.session.tools.brush.behind
+        && crate::paint_modes::shown(app, tool) != crate::paint_modes::PaintMode::Behind
+    {
+        // A chosen Behind the target greys paints Normal, as the options bar shows it (Reference).
+        p["mode"] = json!("normal");
     }
     if tool == Tool::Pencil {
         p["autoErase"] = json!(app.ui.tool_options.pencil_auto_erase);
@@ -699,7 +706,7 @@ fn begin_live_stroke(app: &PhotospliceApp) -> Option<LiveStroke> {
         EngineStroke::Dab(photosplice_engine::retouch_cmds::LiveDab::begin(&app.session, cmd, &p).ok()?)
     } else if let Some(cmd) = live_retouch_command(d.tool) {
         // The params `retouch_ui::finish_stroke` commits.
-        let mut p = if d.tool == Tool::HistoryBrush { json!({}) } else { crate::retouch_ui::clone_params(app)? };
+        let mut p = if d.tool == Tool::HistoryBrush { crate::retouch_ui::history_params(app) } else { crate::retouch_ui::clone_params(app)? };
         p["points"] = json!(d.points);
         p["target"] = paint_target(app);
         EngineStroke::Retouch(photosplice_engine::retouch_cmds::LiveRetouch::begin(&app.session, cmd, &p).ok()?)
@@ -5630,7 +5637,13 @@ pub fn tool_event(app: &mut PhotospliceApp, ev: ToolEvent, mods: egui::Modifiers
                 Tool::PaintBucket => {
                     let o = app.ui.tool_options.clone();
                     let contents = if o.bucket_fill_pattern { "pattern" } else { "foreground" };
-                    let _ = app.run("paint.bucket", json!({"x": x.floor(), "y": y.floor(), "tolerance": o.tolerance, "contiguous": o.contiguous, "antiAlias": o.anti_alias, "sampleAllLayers": o.sample_all_layers, "opacity": o.fill_opacity, "contents": contents, "target": paint_target(app)}));
+                    let mut p = json!({"x": x.floor(), "y": y.floor(), "tolerance": o.tolerance, "contiguous": o.contiguous, "antiAlias": o.anti_alias, "sampleAllLayers": o.sample_all_layers, "opacity": o.fill_opacity, "contents": contents, "target": paint_target(app)});
+                    // The Mode as the options bar shows it (a greyed Behind or Clear fills Normal).
+                    let mode = crate::paint_modes::shown(app, tool);
+                    if mode != crate::paint_modes::PaintMode::Blend(photosplice_color::BlendMode::Normal) {
+                        p["mode"] = json!(mode.word());
+                    }
+                    let _ = app.run("paint.bucket", p);
                     return;
                 }
                 Tool::RedEye => {
@@ -6066,7 +6079,7 @@ pub(crate) fn finish_gesture(app: &mut PhotospliceApp, d: Drag) {
                 // picker, the Gradients panel's selection), as in live mode.
                 let _ = app.run(
                     "paint.gradient",
-                    json!({"from": [d.start[0], d.start[1]], "to": [end[0], end[1]], "style": o.gradient_style, "reverse": o.gradient_reverse, "dither": o.gradient_dither, "opacity": o.fill_opacity, "mode": o.gradient_blend_mode.label(), "target": paint_target(app)}),
+                    json!({"from": [d.start[0], d.start[1]], "to": [end[0], end[1]], "style": o.gradient_style, "reverse": o.gradient_reverse, "dither": o.gradient_dither, "opacity": o.fill_opacity, "mode": gradient_mode(app), "target": paint_target(app)}),
                 );
             }
         }
@@ -6075,6 +6088,16 @@ pub(crate) fn finish_gesture(app: &mut PhotospliceApp, d: Drag) {
             crate::move_ui::finish(app, dx, dy);
         }
         _ => {}
+    }
+}
+
+/// The Classic gradient's `"mode"`: its blend mode's label, or `behind` where the target takes it
+/// (a greyed Behind paints Normal, as the options bar shows it).
+fn gradient_mode(app: &PhotospliceApp) -> serde_json::Value {
+    match crate::paint_modes::shown(app, Tool::Gradient) {
+        crate::paint_modes::PaintMode::Behind => json!("behind"),
+        crate::paint_modes::PaintMode::Blend(m) => json!(m.label()),
+        crate::paint_modes::PaintMode::Clear => json!(photosplice_color::BlendMode::Normal.label()),
     }
 }
 

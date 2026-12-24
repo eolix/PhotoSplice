@@ -132,6 +132,7 @@ pub fn params(f: &Map<String, Value>) -> Value {
     {
         p["colorCmyk"] = json!(k);
     }
+    crate::dialog_blend_ui::params_mode(&mut p);
     p
 }
 
@@ -222,7 +223,7 @@ pub fn body(app: &PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String, Value>)
         }
         _ => {}
     }
-    crate::dialog_blend_ui::body(ui, f, "fill");
+    crate::dialog_blend_ui::body(ui, f, "fill", crate::paint_modes::layer_has_transparency(app));
 }
 
 #[cfg(test)]

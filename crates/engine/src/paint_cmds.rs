@@ -1,6 +1,6 @@
 //! Paint helpers: Paint Bucket and Gradient tool.
 
-use photosplice_algo::paint::{GradientShape, bucket_fill_inks, bucket_fill_region_inks, bucket_fill_region_src, bucket_fill_src, paint_gradient};
+use photosplice_algo::paint::{FillMode, GradientShape, bucket_fill_inks, bucket_fill_region_inks, paint_gradient};
 use serde_json::{Value, json};
 
 use crate::commands::{CommandSpec, blend_from_str};
@@ -41,7 +41,35 @@ fn opacity(p: &Value, cmd: &str) -> Result<f32> {
     Ok(crate::eraser_cmds::number(p, cmd, "opacity", 100.0, 1.0..=100.0)? as f32 / 100.0)
 }
 
+/// The layer a bucket or gradient paints: the active one, `None` for an alpha channel or the
+/// Quick Mask.
+fn painted_layer(s: &Session, p: &Value) -> Option<photosplice_doc::LayerId> {
+    if crate::channel_cmds::is_channel_target(p) { None } else { s.active().and_then(|st| st.active_layer) }
+}
+
+/// The Paint Bucket's `"mode"`: a blend mode, or Reference's painting-only Behind or Clear, which
+/// its Mode list has after Dissolve. They refuse a target without transparency, where Reference
+/// greys them.
+fn bucket_mode(s: &Session, p: &Value) -> Result<FillMode> {
+    const CMD: &str = "paint.bucket";
+    let bad = |msg: String| EngineError::BadParams { cmd: CMD.into(), msg };
+    match p.get("mode") {
+        None | Some(Value::Null) => Ok(FillMode::Blend(photosplice_color::BlendMode::Normal)),
+        Some(Value::String(m)) if m.eq_ignore_ascii_case("behind") || m.eq_ignore_ascii_case("clear") => {
+            let behind = m.eq_ignore_ascii_case("behind");
+            crate::brush_cmds::refuse_without_transparency(s, p, painted_layer(s, p), CMD, if behind { "Behind" } else { "Clear" })?;
+            Ok(if behind { FillMode::Behind } else { FillMode::Clear })
+        }
+        Some(Value::String(m)) => blend_from_str(m)
+            .filter(|m| *m != photosplice_color::BlendMode::PassThrough)
+            .map(FillMode::Blend)
+            .ok_or_else(|| bad(format!("unknown mode `{m}` (a blend mode, behind or clear)"))),
+        Some(v) => Err(bad(format!("`mode` must be a blend mode name, behind or clear, not {v}"))),
+    }
+}
+
 fn bucket(s: &mut Session, p: &Value) -> Result<Value> {
+    let mode = bucket_mode(s, p)?;
     let fg = s.tools.foreground;
     let c = color(p.get("color"), fg);
     let (x, y) = (f(p, "x", 0.0).floor() as i32, f(p, "y", 0.0).floor() as i32);
@@ -90,16 +118,16 @@ fn bucket(s: &mut Session, p: &Value) -> Result<Value> {
             let w = area.width() as usize;
             let src = |px: i32, py: i32| rendered[(py - area.y0) as usize * w + (px - area.x0) as usize];
             if let Some(region) = &region {
-                bucket_fill_region_src(surf, region, opacity, sel.as_ref(), lock, src);
+                bucket_fill_region_inks(surf, region, opacity, sel.as_ref(), lock, src, None, mode);
                 true
             } else {
-                bucket_fill_src(surf, area, (x, y), tol, contiguous, aa, opacity, sel.as_ref(), lock, src)
+                bucket_fill_inks(surf, area, (x, y), tol, contiguous, aa, opacity, sel.as_ref(), lock, src, None, mode)
             }
         } else if let Some(region) = &region {
-            bucket_fill_region_inks(surf, region, opacity, sel.as_ref(), lock, |_, _| c, inks);
+            bucket_fill_region_inks(surf, region, opacity, sel.as_ref(), lock, |_, _| c, inks, mode);
             true
         } else {
-            bucket_fill_inks(surf, area, (x, y), tol, contiguous, aa, opacity, sel.as_ref(), lock, |_, _| c, inks)
+            bucket_fill_inks(surf, area, (x, y), tol, contiguous, aa, opacity, sel.as_ref(), lock, |_, _| c, inks, mode)
         };
         surf.prune();
         Ok(ok)
@@ -149,7 +177,14 @@ fn gradient(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let reverse = b(p, "reverse", false);
     let opacity = opacity(p, "paint.gradient")?;
-    let blend = p.get("mode").and_then(Value::as_str).and_then(blend_from_str).unwrap_or(photosplice_color::BlendMode::Normal);
+    // The Classic gradient's Mode list has Behind after Dissolve (no Clear); it refuses a target
+    // without transparency, where Reference greys it.
+    let blend = if crate::brush_cmds::behind_mode(p) {
+        crate::brush_cmds::refuse_without_transparency(s, p, painted_layer(s, p), "paint.gradient", "Behind")?;
+        FillMode::Behind
+    } else {
+        FillMode::Blend(p.get("mode").and_then(Value::as_str).and_then(blend_from_str).unwrap_or(photosplice_color::BlendMode::Normal))
+    };
     let dither = b(p, "dither", true); // Photoshop dithers gradients by default (reduces banding).
     s.edit(gradient_step_name(p), |doc, active| {
         let sel = doc.selection.clone();
@@ -183,7 +218,7 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "Paint Bucket",
             menu: &[],
             shortcut: None,
-            params: r##"{"x":px,"y":px,"tolerance":0..255=32,"contiguous":bool=true,"antiAlias":bool=true,"sampleAllLayers":bool=false,"contents":"foreground|pattern"="foreground","color":"#rrggbb"=foreground,"pattern":id|name (contents=pattern),"scale":%=100,"angle":deg,"opacity":1..100=100,"target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
+            params: r##"{"x":px,"y":px,"tolerance":0..255=32,"contiguous":bool=true,"antiAlias":bool=true,"sampleAllLayers":bool=false,"contents":"foreground|pattern"="foreground","color":"#rrggbb"=foreground,"pattern":id|name (contents=pattern),"scale":%=100,"angle":deg,"opacity":1..100=100,"mode":"normal|multiply|…|behind (fills only the layer's transparency)|clear (erases what it fills)"="normal" (behind and clear refuse the Background, locked transparency, a mask or channel),"target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
             enabled: crate::commands::has_paintable,
             run: bucket,
             journal: true,
@@ -193,7 +228,7 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "Gradient",
             menu: &[],
             shortcut: None,
-            params: r##"{"from":[x,y],"to":[x,y],"style":"linear|radial|angle|reflected|diamond"="linear","colors":["#rrggbb",…]? (evenly spaced),"gradient":preset name?,"stops":[[t,"#rrggbb"|"foreground"|"background"],…]?,"transparency":[[t,0..100],…]? (default: the current gradient, see gradient.presets.select),"method":"classic|perceptual|linear|smooth"? (Photoshop's interpolation; omitted: straight stops),"smoothness":0..100=100,"reverse":bool=false,"dither":bool=true,"opacity":1..100=100,"mode":"normal|multiply|…"="normal","target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
+            params: r##"{"from":[x,y],"to":[x,y],"style":"linear|radial|angle|reflected|diamond"="linear","colors":["#rrggbb",…]? (evenly spaced),"gradient":preset name?,"stops":[[t,"#rrggbb"|"foreground"|"background"],…]?,"transparency":[[t,0..100],…]? (default: the current gradient, see gradient.presets.select),"method":"classic|perceptual|linear|smooth"? (Photoshop's interpolation; omitted: straight stops),"smoothness":0..100=100,"reverse":bool=false,"dither":bool=true,"opacity":1..100=100,"mode":"normal|multiply|…|behind (beneath the layer's pixels; refused without transparency)"="normal","target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
             enabled: crate::commands::has_paintable,
             run: gradient,
             journal: true,

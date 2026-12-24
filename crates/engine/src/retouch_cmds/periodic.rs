@@ -33,7 +33,7 @@ pub(super) struct Composite<'a> {
     pub opacity: f32,
     pub selection: Option<&'a Surface>,
     pub lock: bool,
-    pub mode: BlendMode,
+    pub mode: PaintMode,
 }
 
 impl Composite<'_> {

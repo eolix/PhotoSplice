@@ -7,6 +7,7 @@
 
 use photosplice_color::BlendMode;
 use photosplice_geom::{Rect, TILE_SIZE};
+use photosplice_paint::retouch::PaintMode;
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
 
@@ -62,12 +63,40 @@ fn contents(p: &Value) -> Result<&str> {
     }
 }
 
-fn mode(p: &Value) -> Result<BlendMode> {
+fn mode(p: &Value) -> Result<PaintMode> {
+    paint_mode(p, CMD)
+}
+
+/// The `"mode"` of Edit › Fill and Edit › Stroke: a blend mode, or Reference's painting-only Behind
+/// (`"behind"`) or Clear (`"clear"`), which their Mode lists have after Dissolve.
+pub(crate) fn paint_mode(p: &Value, cmd: &str) -> Result<PaintMode> {
+    let bad = |msg: String| EngineError::BadParams { cmd: cmd.into(), msg };
     match p.get("mode") {
-        None | Some(Value::Null) => Ok(BlendMode::Normal),
-        Some(Value::String(m)) => blend_from_str(m).filter(|m| *m != BlendMode::PassThrough).ok_or_else(|| bad(format!("unknown blend mode `{m}`"))),
-        Some(v) => Err(bad(format!("`mode` must be a blend mode name, not {v}"))),
+        None | Some(Value::Null) => Ok(PaintMode::Blend(BlendMode::Normal)),
+        Some(Value::String(m)) if m.eq_ignore_ascii_case("behind") => Ok(PaintMode::Behind),
+        Some(Value::String(m)) if m.eq_ignore_ascii_case("clear") => Ok(PaintMode::Clear),
+        Some(Value::String(m)) => blend_from_str(m)
+            .filter(|m| *m != BlendMode::PassThrough)
+            .map(PaintMode::Blend)
+            .ok_or_else(|| bad(format!("unknown blend mode `{m}`"))),
+        Some(v) => Err(bad(format!("`mode` must be a blend mode name, behind or clear, not {v}"))),
     }
+}
+
+/// Behind and Clear change only the target's transparency, so a target without any (the
+/// Background, locked transparency, a mask or channel) or Preserve Transparency refuses them, as
+/// Reference greys them there; nothing is edited.
+pub(crate) fn refuse_painting_mode(s: &Session, p: &Value, layer: Option<photosplice_doc::LayerId>, mode: PaintMode, preserve: bool, cmd: &str) -> Result<()> {
+    let what = match mode {
+        PaintMode::Behind => "Behind",
+        PaintMode::Clear => "Clear",
+        PaintMode::Blend(_) => return Ok(()),
+    };
+    crate::brush_cmds::refuse_without_transparency(s, p, layer, cmd, what)?;
+    if preserve {
+        return Err(EngineError::BadParams { cmd: cmd.into(), msg: format!("{what} cannot change preserved transparency") });
+    }
+    Ok(())
 }
 
 /// Opacity in percent (0–100) → 0..1.
@@ -97,6 +126,7 @@ pub fn fill(s: &mut Session, p: &Value) -> Result<Value> {
     let preserve = flag(p, "preserveTransparency", false)?;
     let channel = crate::channel_cmds::is_channel_target(p);
     let id = if channel { None } else { Some(layer_param(s, p)?) };
+    refuse_painting_mode(s, p, id, mode, preserve, CMD)?;
     let st = s.active().ok_or(EngineError::NoDocument)?;
     let doc_bounds = st.doc.bounds();
     let sel = st.doc.selection.clone();
@@ -222,13 +252,13 @@ fn read_rgba(src: &Surface, area: Rect, purpose: &str) -> Result<Vec<[f32; 4]>> 
 /// a paste into a layer mask or channel, which keeps the pasted pixels' luminosity (#1035).
 pub(crate) fn composite_over(surf: &mut Surface, src: &Surface, area: Rect, limit: Option<&Surface>) -> Result<()> {
     let source = Source::Pixels(area, read_rgba(src, area, "pasting pixels")?);
-    blend_into(surf, area, &source, limit, Blend { mode: BlendMode::Normal, opacity: 1.0, keep_alpha: false, restore: false })
+    blend_into(surf, area, &source, limit, Blend { mode: PaintMode::Blend(BlendMode::Normal), opacity: 1.0, keep_alpha: false, restore: false })
 }
 
 /// `area` of `surf` filled with an opaque `color` (Normal, 100 %), weighted by `sel` when given:
 /// Clear on a targeted alpha channel or the Quick Mask (#2734).
 pub(crate) fn fill_color(surf: &mut Surface, area: Rect, color: [f32; 4], sel: Option<&Surface>) -> Result<()> {
-    blend_into(surf, area, &Source::Color(color), sel, Blend { mode: BlendMode::Normal, opacity: 1.0, keep_alpha: false, restore: false })
+    blend_into(surf, area, &Source::Color(color), sel, Blend { mode: PaintMode::Blend(BlendMode::Normal), opacity: 1.0, keep_alpha: false, restore: false })
 }
 
 /// Reuse Edit › Fill's compositing for Edit › Stroke. The stroke's rasterized band
@@ -241,7 +271,7 @@ pub(crate) fn blend_color_mask(
     color: [f32; 4],
     picked: Option<[f32; 4]>,
     coverage: &Surface,
-    mode: BlendMode,
+    mode: PaintMode,
     opacity: f32,
     preserve_transparency: bool,
 ) -> Result<()> {
@@ -392,7 +422,8 @@ pub(crate) fn read_window_mask(surf: &Surface, r: Rect, cancelled: &(dyn Fn() ->
 /// How the source goes onto the target.
 #[derive(Clone, Copy)]
 struct Blend {
-    mode: BlendMode,
+    /// A blend mode, or Behind or Clear (which change only the transparency).
+    mode: PaintMode,
     opacity: f32,
     /// Leave every pixel's alpha as it was (Preserve Transparency, or locked transparency).
     keep_alpha: bool,
@@ -420,7 +451,9 @@ fn blend_into(surf: &mut Surface, area: Rect, source: &Source, sel: Option<&Surf
     // one shared solid tile (copy-on-write), which costs nothing per pixel.
     let mut enc = [0.0f32; 8];
     let solid = match encode_color(&fmt, source, &mut enc) {
-        Some(n) if b.mode == BlendMode::Normal && b.opacity >= 1.0 && (!b.keep_alpha || !fmt.alpha) => Some(surf.solid_tile(enc.get(..n).unwrap_or(&[]))),
+        Some(n) if b.mode == PaintMode::Blend(BlendMode::Normal) && b.opacity >= 1.0 && (!b.keep_alpha || !fmt.alpha) => {
+            Some(surf.solid_tile(enc.get(..n).unwrap_or(&[])))
+        }
         _ => None,
     };
     let count = area.tiles().count();
@@ -490,9 +523,14 @@ impl<'a> Mask<'a> {
 
 /// Blend into one tile's encoded pixels (`bytes`, the tile at `origin`) over `tr`.
 fn blend_tile(bytes: &mut [u8], fmt: &photosplice_color::PixelFormat, origin: Rect, tr: Rect, source: &Source, mask: Option<&Mask>, b: Blend) {
-    let Blend { mode, opacity, keep_alpha, restore } = b;
+    let Blend { mode: paint, opacity, keep_alpha, restore } = b;
     let n = fmt.channels();
     let bpp = fmt.bytes_per_pixel();
+    if paint != PaintMode::Blend(paint_blend(paint)) {
+        alpha_paint_tile(bytes, fmt, origin, tr, source, mask, paint, opacity, keep_alpha);
+        return;
+    }
+    let mode = paint_blend(paint);
     let blend = if mode == BlendMode::Dissolve { BlendMode::Normal } else { mode };
     let mut px = [0.0f32; 8];
     let mut enc = [0.0f32; 8];
@@ -547,6 +585,59 @@ fn blend_tile(bytes: &mut [u8], fmt: &photosplice_color::PixelFormat, origin: Re
         }
     }
 }
+
+/// The blend mode of `mode`; Behind and Clear blend nothing (Normal).
+fn paint_blend(mode: PaintMode) -> BlendMode {
+    if let PaintMode::Blend(b) = mode { b } else { BlendMode::Normal }
+}
+
+/// Behind or Clear into one tile's encoded pixels over `tr`, in native channels: Behind puts the
+/// source beneath what is there (an opaque pixel is never rewritten), Clear takes the alpha away by
+/// the coverage. With the alpha kept, or no alpha, there is nothing for them to change.
+#[allow(clippy::too_many_arguments)]
+fn alpha_paint_tile(bytes: &mut [u8], fmt: &photosplice_color::PixelFormat, origin: Rect, tr: Rect, source: &Source, mask: Option<&Mask>, paint: PaintMode, opacity: f32, keep_alpha: bool) {
+    let n = fmt.channels();
+    let bpp = fmt.bytes_per_pixel();
+    if keep_alpha || !fmt.alpha {
+        return;
+    }
+    let mut px = [0.0f32; 8];
+    let mut enc = [0.0f32; 8];
+    for y in tr.y0..tr.y1 {
+        let row = (y - origin.y0) as usize * TILE_SIZE as usize;
+        for x in tr.x0..tr.x1 {
+            let k = (mask.map_or(1.0, |m| m.at(x, y)) * opacity).min(1.0);
+            if k <= 0.0 {
+                continue;
+            }
+            let i = (row + (x - origin.x0) as usize) * bpp;
+            let Some(pb) = bytes.get_mut(i..i + bpp) else { continue };
+            for (c, v) in px.iter_mut().enumerate().take(n) {
+                *v = photosplice_color::read_sample(pb, fmt.sample, c);
+            }
+            let Some(px) = px.get_mut(..n) else { continue };
+            if paint == PaintMode::Clear {
+                photosplice_paint::retouch::clear_native(fmt, px, k);
+            } else {
+                if px.last().is_some_and(|a| *a >= 1.0) {
+                    continue;
+                }
+                let m = match source {
+                    // A colour picked as CMYK goes beneath a CMYK target as its inks.
+                    Source::Cmyk { .. } => encode_color(fmt, source, &mut enc).unwrap_or(0),
+                    _ => from_rgba_into(fmt, source.at(x, y), &mut enc),
+                };
+                let Some(src) = enc.get(..m.min(n)).filter(|s| s.len() == n) else { continue };
+                photosplice_paint::retouch::behind_native(fmt, px, src, k);
+            }
+            photosplice_raster::encode_pixel(fmt, px, pb);
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "fill_behind_clear_tests.rs"]
+mod behind_clear_tests;
 
 #[cfg(test)]
 mod tests {

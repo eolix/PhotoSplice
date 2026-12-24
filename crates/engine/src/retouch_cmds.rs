@@ -15,7 +15,7 @@ use photosplice_algo::retouch::{ToneRange, dodge_burn, local_blur, local_sharpen
 use photosplice_color::{BlendMode, PixelFormat, SampleType};
 use photosplice_doc::{Document, LayerContent, LayerId};
 use photosplice_geom::Rect;
-use photosplice_paint::retouch::{Footprint, Region, Smudge, alpha_index, apply_coverage, apply_dab_stroke, restore_coverage, stroke_coverage};
+use photosplice_paint::retouch::{Footprint, PaintMode, Region, Smudge, alpha_index, apply_coverage, apply_dab_stroke, restore_coverage, stroke_coverage};
 use photosplice_paint::{BrushSettings, Stroke, StrokePoint};
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
@@ -111,6 +111,8 @@ pub fn stroke_brush(base: &BrushSettings, p: &Value) -> BrushSettings {
         // Brush Settings › Brush Tip Shape › Spacing, as the Brush uses it (#2140).
         spacing: pct("spacing", base.spacing * 100.0, 1.0, 1000.0),
         erase: false,
+        // A retouching stroke's Behind is its `"mode"` (`paint_mode_param`), not the tool brush's.
+        behind: false,
         ..base.clone()
     }
 }
@@ -322,6 +324,18 @@ fn blend_param(p: &Value, cmd: &str) -> Result<BlendMode> {
     }
 }
 
+/// The `"mode"` of the Clone Stamp, Pattern Stamp and History Brush: a blend mode, or Reference's
+/// painting-only Behind (`"behind"`), which their Mode lists have after Dissolve. Behind refuses a
+/// target without transparency, where Reference greys it (the Background, locked transparency, a
+/// mask or channel; `layer` is `None` for a channel).
+fn paint_mode_param(s: &Session, p: &Value, layer: Option<LayerId>, cmd: &str) -> Result<PaintMode> {
+    if crate::brush_cmds::behind_mode(p) {
+        crate::brush_cmds::refuse_without_transparency(s, p, layer, cmd, "Behind")?;
+        return Ok(PaintMode::Behind);
+    }
+    blend_param(p, cmd).map(PaintMode::Blend)
+}
+
 /// Clamp results into the storable range: integer depths to 0..1, float depths only below at 0;
 /// alpha always 0..1.
 fn clamp_samples(fmt: &PixelFormat, data: &mut [f32]) {
@@ -343,7 +357,7 @@ fn clone_stamp(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "paint.cloneStamp";
     let (stroke, id) = parse_brush(s, p, CMD)?;
     let which = sample_layers(p, CMD)?;
-    let mode = blend_param(p, CMD)?;
+    let mode = paint_mode_param(s, p, id, CMD)?;
     let aligned = flag(p, "aligned", true);
     // The live stroke the canvas already drew for exactly this commit: take its pixels instead of
     // rendering the stroke again (the hitch on release).
@@ -400,7 +414,7 @@ pub struct LiveRetouch {
     id: Option<LayerId>,
     params: Value,
     paint: LivePaint,
-    mode: BlendMode,
+    mode: PaintMode,
     opacity: f32,
     sel: Option<Surface>,
     lock: bool,
@@ -420,7 +434,8 @@ impl LiveRetouch {
     pub fn begin(s: &Session, cmd: &str, p: &Value) -> Result<Self> {
         has_pixel_layer(s).map_err(EngineError::Other)?;
         let (stroke, id) = parse_brush(s, p, cmd)?;
-        let mode = blend_param(p, cmd)?;
+        // The Healing Brush has no Behind.
+        let mode = if cmd == "paint.healingBrush" { PaintMode::Blend(blend_param(p, cmd)?) } else { paint_mode_param(s, p, id, cmd)? };
         let paint = match cmd {
             "paint.cloneStamp" | "paint.healingBrush" => {
                 let f = *stroke.points.first().ok_or_else(|| bad(cmd, "`points` is empty"))?;
@@ -667,7 +682,7 @@ fn history_source(s: &Session, id: Option<LayerId>, p: &Value, cmd: &str) -> Res
 fn history_brush(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "paint.historyBrush";
     let (stroke, id) = parse_brush(s, p, CMD)?;
-    let mode = blend_param(p, CMD)?;
+    let mode = paint_mode_param(s, p, id, CMD)?;
     let live = s.live_commit.take().filter(|l| l.matches(s, CMD, p, &stroke.points));
     let from_live = live.is_some();
     let src_surface = history_source(s, id, p, CMD)?;
@@ -1264,7 +1279,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &[],
             shortcut: None,
             params: brush_params!(
-                r#","source":[sx,sy] (sampled under the first point) | "offset":[dx,dy],"aligned":bool=true,"sampleLayer":"current|currentAndBelow|all"="current","mode":"normal|multiply|…"="normal","wrap":bool=false (repeat source and stroke at document edges for Pattern Preview) → {"damage","offset","aligned","nextSource"}"#
+                r#","source":[sx,sy] (sampled under the first point) | "offset":[dx,dy],"aligned":bool=true,"sampleLayer":"current|currentAndBelow|all"="current","mode":"normal|multiply|…|behind (beneath the layer's pixels; refused without transparency)"="normal","wrap":bool=false (repeat source and stroke at document edges for Pattern Preview) → {"damage","offset","aligned","nextSource"}"#
             ),
             enabled: has_pixel_layer,
             run: clone_stamp,
@@ -1276,7 +1291,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &[],
             shortcut: None,
             params: brush_params!(
-                r#","pattern":id|name?=Patterns panel current,"scale":1..1000 %=100,"angle":deg=0,"aligned":bool=true,"impressionist":bool=false,"mode":"normal|multiply|…"="normal","phase":[px,py]? → {"damage","phase","aligned","pattern"}"#
+                r#","pattern":id|name?=Patterns panel current,"scale":1..1000 %=100,"angle":deg=0,"aligned":bool=true,"impressionist":bool=false,"mode":"normal|multiply|…|behind (beneath the layer's pixels; refused without transparency; Impressionist paints it as Normal)"="normal","phase":[px,py]? → {"damage","phase","aligned","pattern"}"#
             ),
             enabled: pattern_stamp::enabled,
             run: pattern_stamp::run,
@@ -1401,7 +1416,9 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "History Brush",
             menu: &[],
             shortcut: None,
-            params: brush_params!(r#","state":index (into history.entries; default 0 = the oldest held state, normally the Open snapshot)"#),
+            params: brush_params!(
+                r#","state":index (into history.entries; default 0 = the oldest held state, normally the Open snapshot),"mode":"normal|multiply|…|behind (beneath the layer's pixels; refused without transparency)"="normal""#
+            ),
             enabled: has_pixel_layer,
             run: history_brush,
             journal: true,

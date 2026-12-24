@@ -16,7 +16,7 @@ use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 
 use crate::brush::{BrushSettings, MaskMode, Pattern, TipShape};
 use crate::dynamics::DabGenerator;
-use crate::retouch::{Footprint, alpha_index, over_native};
+use crate::retouch::{Footprint, alpha_index, behind_native, over_native};
 use crate::rng::hash2;
 use crate::tile::{Mips, PatternImage};
 use crate::{Dab, StrokePoint, dab_coverage, tip_falloff, tip_reach};
@@ -1039,7 +1039,12 @@ impl StrokeRenderer {
                             src[ch] = p[ch] / c;
                         }
                     }
-                    if matches!(b.mode, BlendMode::Normal | BlendMode::Dissolve) {
+                    if b.behind {
+                        // Beneath what is there: locked transparency takes nothing.
+                        if !lock_transparency {
+                            behind_native(&fmt, px, &src[..n], k);
+                        }
+                    } else if matches!(b.mode, BlendMode::Normal | BlendMode::Dissolve) {
                         over_native(&fmt, px, &src[..n], k, lock_transparency);
                     } else {
                         let d = to_rgba(&fmt, px);

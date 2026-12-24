@@ -338,6 +338,26 @@ fn blend_ps(label: &str) -> Option<&'static str> {
     crate::commands::blend_from_str(label).and_then(|m| BLEND_MODES.iter().find(|(_, v)| crate::commands::blend_from_str(v) == Some(m))).map(|(k, _)| *k)
 }
 
+/// The painting tools' and Fill's and Stroke's `BlnM` values beyond the layer blend modes:
+/// Reference's painting-only Behind and Clear (`Bhnd` / `behind`, `Clar` / `clearEnum`).
+const PAINT_MODES: &[(&str, &str)] = &[("Bhnd", "behind"), ("behind", "behind"), ("Clar", "clear"), ("clearEnum", "clear")];
+
+/// [`blend_label`] for a painting `Md  `: a blend mode's label, or `behind` / `clear`.
+fn paint_blend_label(ps: &str) -> Option<&'static str> {
+    blend_label(ps).or_else(|| lookup(PAINT_MODES, ps))
+}
+
+/// [`blend_ps`] for a painting `mode` param: a blend mode, or `behind` / `clear`.
+fn paint_blend_ps(label: &str) -> Option<&'static str> {
+    if label.eq_ignore_ascii_case("behind") {
+        Some("Bhnd")
+    } else if label.eq_ignore_ascii_case("clear") {
+        Some("Clar")
+    } else {
+        blend_ps(label)
+    }
+}
+
 /// Photoshop ↔ PhotoSplice value tables; Photoshop codes compare without their space padding.
 fn lookup<'a>(table: &'a [(&'a str, &'a str)], key: &str) -> Option<&'a str> {
     table.iter().find(|(k, _)| k.trim_end() == key.trim_end()).map(|(_, v)| *v)
@@ -393,8 +413,8 @@ enum Kind {
     Bool,
     /// An enumeration: its type id and the Photoshop ↔ PhotoSplice value pairs.
     Enum(&'static str, &'static [(&'static str, &'static str)]),
-    /// A blend mode (`BlnM`).
-    Blend,
+    /// A painting mode (`BlnM`): a blend mode, or Behind or Clear.
+    PaintBlend,
     /// A colour object ↔ `#rrggbb`.
     Color,
 }
@@ -412,8 +432,8 @@ fn fields_from(d: &Descriptor, fields: &[F]) -> Option<Map<String, Value>> {
                 Some(e) => Some(Value::from(lookup(table, &e)?)),
                 None => None,
             },
-            Kind::Blend => match get_enum(d, key) {
-                Some(e) => Some(Value::from(blend_label(&e)?)),
+            Kind::PaintBlend => match get_enum(d, key) {
+                Some(e) => Some(Value::from(paint_blend_label(&e)?)),
                 None => None,
             },
             Kind::Color => match get_obj(d, key) {
@@ -439,7 +459,7 @@ fn fields_to(p: &Value, fields: &[F], mut d: Descriptor) -> Option<Descriptor> {
             Kind::Dbl => D::Double(v.as_f64()?),
             Kind::Bool => D::Boolean(v.as_bool()?),
             Kind::Enum(ty, table) => enm(ty, lookup_back(table, v.as_str()?)?),
-            Kind::Blend => enm("BlnM", blend_ps(v.as_str()?)?),
+            Kind::PaintBlend => enm("BlnM", paint_blend_ps(v.as_str()?)?),
             Kind::Color => D::Descriptor(color_desc(v.as_str()?)?),
         };
         d = d.with(key, out);
@@ -2015,6 +2035,12 @@ fn fill_from(d: &Descriptor) -> Mapped {
         if let Some(o) = get_num(d, "Opct") {
             p["opacity"] = json!(o);
         }
+        if let Some(m) = get_enum(d, "Md  ") {
+            match paint_blend_label(&m) {
+                Some(l) => p["mode"] = json!(l),
+                None => return Mapped::Unsupported { harmless: false },
+            }
+        }
         return step("paint.bucket", p);
     }
     let Some(contents) = get_enum(d, "Usng").and_then(|u| lookup(FILL_CONTENTS, &u)) else { return Mapped::Unsupported { harmless: false } };
@@ -2029,7 +2055,7 @@ fn fill_from(d: &Descriptor) -> Mapped {
         p["opacity"] = json!(o);
     }
     if let Some(m) = get_enum(d, "Md  ") {
-        match blend_label(&m) {
+        match paint_blend_label(&m) {
             Some(l) => p["mode"] = json!(l),
             None => return Mapped::Unsupported { harmless: false },
         }
@@ -2052,6 +2078,9 @@ fn fill_to(id: &str, p: &Value) -> Option<Descriptor> {
         if let Some(m) = jbool(p, "sampleAllLayers") {
             d = d.with("Mrgd", D::Boolean(m));
         }
+        if let Some(m) = jstr(p, "mode") {
+            d = d.with("Md  ", enm("BlnM", paint_blend_ps(m)?));
+        }
         return Some(d);
     }
     let contents = jstr(p, "contents").unwrap_or("color");
@@ -2059,7 +2088,7 @@ fn fill_to(id: &str, p: &Value) -> Option<Descriptor> {
     if contents == "color" {
         d = d.with("Clr ", D::Descriptor(color_desc(jstr(p, "color")?)?));
     }
-    d = d.with("Opct", pct(jnum(p, "opacity").unwrap_or(100.0))).with("Md  ", enm("BlnM", blend_ps(jstr(p, "mode").unwrap_or("Normal"))?));
+    d = d.with("Opct", pct(jnum(p, "opacity").unwrap_or(100.0))).with("Md  ", enm("BlnM", paint_blend_ps(jstr(p, "mode").unwrap_or("Normal"))?));
     if let Some(t) = jbool(p, "preserveTransparency") {
         d = d.with("PrsT", D::Boolean(t));
     }
@@ -2070,7 +2099,7 @@ const STROKE: &[F] = &[
     F("Wdth", "width", Kind::Long),
     F("Lctn", "location", Kind::Enum("StrL", STROKE_LOCATION)),
     F("Opct", "opacity", Kind::Pct),
-    F("Md  ", "mode", Kind::Blend),
+    F("Md  ", "mode", Kind::PaintBlend),
     F("Clr ", "color", Kind::Color),
     F("PrsT", "preserveTransparency", Kind::Bool),
 ];

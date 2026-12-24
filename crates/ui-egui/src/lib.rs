@@ -153,6 +153,7 @@ pub mod object_finder;
 mod opacity_keys;
 pub mod open_prompt;
 pub mod outline;
+pub mod paint_modes;
 pub mod paint_mouse;
 pub mod palette;
 mod panel_docking;

@@ -161,10 +161,57 @@ pub fn over_native(fmt: &PixelFormat, dst: &mut [f32], src: &[f32], k: f32, lock
     }
 }
 
+/// How a stroke lays its paint: blended in a layer blend mode, or in one of Reference's
+/// painting-only modes, which are not layer blend modes: Behind paints beneath the pixels already
+/// there (only the layer's transparency takes paint) and Clear paints transparency.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PaintMode {
+    Blend(BlendMode),
+    Behind,
+    Clear,
+}
+
+impl From<BlendMode> for PaintMode {
+    fn from(m: BlendMode) -> Self {
+        PaintMode::Blend(m)
+    }
+}
+
+/// Reference's Behind at coverage `k`, in native channels (alpha last): `src` goes beneath `dst`,
+/// so its share is `src α × k × (1 − dst α)` and what is there stays on top. An opaque pixel, and a
+/// target without alpha, are left exactly as they are.
+#[inline]
+pub fn behind_native(fmt: &PixelFormat, dst: &mut [f32], src: &[f32], k: f32) {
+    let Some(a) = alpha_index(fmt) else { return };
+    let (Some(&da), Some(&sa)) = (dst.get(a), src.get(a)) else { return };
+    if da >= 1.0 {
+        return;
+    }
+    let under = sa * k.min(1.0) * (1.0 - da);
+    let alpha = da + under;
+    if alpha <= 0.0 {
+        return;
+    }
+    for (d, s) in dst.iter_mut().zip(src).take(a) {
+        *d = (*d * da + *s * under) / alpha;
+    }
+    dst[a] = alpha;
+}
+
+/// Reference's Clear at coverage `k`, in native channels: the pixel's alpha falls by `k`, its colour
+/// stays. A target without alpha is left as it is.
+#[inline]
+pub fn clear_native(fmt: &PixelFormat, dst: &mut [f32], k: f32) {
+    if let Some(v) = alpha_index(fmt).and_then(|a| dst.get_mut(a)) {
+        *v *= 1.0 - k.clamp(0.0, 1.0);
+    }
+}
+
 /// Composite a paint image through a coverage map onto `target`.
 ///
 /// `paint` must cover `rect`; `cov` has one value per pixel of `rect`. The per-pixel weight is
-/// `cov × opacity × selection`. Non-normal blend modes composite in straight RGBA (W3C formula).
+/// `cov × opacity × selection`. Non-normal blend modes composite in straight RGBA (W3C formula);
+/// Behind and Clear ([`PaintMode`]) leave locked transparency as it is.
 #[allow(clippy::too_many_arguments)]
 pub fn apply_coverage(
     target: &mut Surface,
@@ -174,9 +221,9 @@ pub fn apply_coverage(
     selection: Option<&Surface>,
     lock_transparency: bool,
     paint: &Region,
-    blend: BlendMode,
+    mode: impl Into<PaintMode>,
 ) -> Rect {
-    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, blend, false)
+    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, mode.into(), false)
 }
 
 /// [`apply_coverage`] for the History Brush (#14701): in Normal mode the paint image *replaces*
@@ -192,9 +239,9 @@ pub fn restore_coverage(
     selection: Option<&Surface>,
     lock_transparency: bool,
     paint: &Region,
-    blend: BlendMode,
+    mode: impl Into<PaintMode>,
 ) -> Rect {
-    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, blend, true)
+    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, mode.into(), true)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -206,12 +253,20 @@ fn composite_coverage(
     selection: Option<&Surface>,
     lock_transparency: bool,
     paint: &Region,
-    blend: BlendMode,
+    mode: PaintMode,
     replace: bool,
 ) -> Rect {
     if rect.is_empty() {
         return Rect::EMPTY;
     }
+    // Behind and Clear change only the transparency: locked, there is nothing for them to do.
+    if lock_transparency && matches!(mode, PaintMode::Behind | PaintMode::Clear) {
+        return Rect::EMPTY;
+    }
+    let blend = match mode {
+        PaintMode::Blend(b) => b,
+        PaintMode::Behind | PaintMode::Clear => BlendMode::Normal,
+    };
     let fmt = target.format();
     let n = fmt.channels();
     let mut region = target.read_region(rect);
@@ -230,7 +285,11 @@ fn composite_coverage(
             continue;
         }
         let src = paint.px(x, y);
-        if blend == BlendMode::Normal {
+        if mode == PaintMode::Behind {
+            behind_native(&fmt, px, src, k);
+        } else if mode == PaintMode::Clear {
+            clear_native(&fmt, px, k);
+        } else if blend == BlendMode::Normal {
             match a {
                 Some(a) if replace && !lock_transparency => mix_premultiplied(px, src, a, k),
                 _ => over_native(&fmt, px, src, k, lock_transparency),
@@ -585,6 +644,38 @@ mod tests {
             let p = s.pixel(20, 20);
             assert!(p[..n - 1].iter().all(|v| (v - 0.8).abs() < 1e-2) && p[n - 1] == 1.0, "{fmt:?} {p:?}");
             assert!((s.pixel(40, 40)[0] - 0.2).abs() < 1e-2);
+        }
+    }
+
+    /// Behind and Clear through a coverage map, at every depth: Behind fills only transparency
+    /// (an opaque pixel is untouched, a half-transparent one keeps its colour on top), Clear takes
+    /// alpha by the coverage, and locked transparency takes neither.
+    #[test]
+    fn coverage_behind_and_clear_at_every_depth() {
+        for fmt in [PixelFormat::RGBA8, PixelFormat::RGBA16, PixelFormat::RGBA32F, PixelFormat::CMYKA8, PixelFormat::GRAYA8] {
+            let n = fmt.channels();
+            let a = n - 1;
+            let px = |v: f32, alpha: f32| (0..n).map(|i| if i == a { alpha } else { v }).collect::<Vec<_>>();
+            let mut s = Surface::new(fmt);
+            s.fill_rect(Rect::new(0, 0, 10, 20), &px(0.2, 1.0));
+            s.fill_rect(Rect::new(10, 0, 20, 20), &px(0.2, 0.5));
+            let r = Rect::new(0, 0, 30, 20);
+            let cov = vec![1.0; 30 * 20];
+            let mut paint = Region::new(r, n);
+            paint.data.iter_mut().enumerate().for_each(|(i, v)| *v = if i % n == a { 1.0 } else { 0.8 });
+            let before = s.read_region(r);
+            assert!(apply_coverage(&mut s, r, &cov, 0.5, None, true, &paint, PaintMode::Behind).is_empty(), "{fmt:?} locked");
+            assert_eq!(s.read_region(r), before, "{fmt:?}: locked transparency takes nothing");
+            apply_coverage(&mut s, r, &cov, 0.5, None, false, &paint, PaintMode::Behind);
+            assert_eq!(s.pixel(5, 5), px(0.2, 1.0), "{fmt:?}: opaque pixels are untouched");
+            // Half-transparent: 0.5 + 0.5 × 0.5 = 0.75, colour (0.2 × 0.5 + 0.8 × 0.25) / 0.75 = 0.4.
+            let half = s.pixel(15, 5);
+            assert!((half[a] - 0.75).abs() < 0.01 && (half[0] - 0.4).abs() < 0.01, "{fmt:?} {half:?}");
+            let empty = s.pixel(25, 5);
+            assert!((empty[a] - 0.5).abs() < 0.01 && (empty[0] - 0.8).abs() < 0.01, "{fmt:?} {empty:?}");
+            apply_coverage(&mut s, r, &cov, 0.5, None, false, &paint, PaintMode::Clear);
+            let cleared = s.pixel(5, 5);
+            assert!((cleared[a] - 0.5).abs() < 0.01 && (cleared[0] - 0.2).abs() < 0.01, "{fmt:?}: Clear keeps the colour {cleared:?}");
         }
     }
 

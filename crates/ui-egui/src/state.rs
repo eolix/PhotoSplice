@@ -483,9 +483,15 @@ pub struct ToolOptions {
     pub gradient_classic: bool,
     /// Blend mode used by both live and classic gradient drags.
     pub gradient_blend_mode: photosplice_color::BlendMode,
+    /// Classic gradient › Mode: Behind, Reference's painting-only mode (`paint_modes`). Not a blend
+    /// mode, so it is kept beside `gradient_blend_mode` rather than in it.
+    pub gradient_behind: bool,
     pub fill_opacity: f32,
     /// Paint Bucket fill source: false = Foreground colour, true = Pattern (Patterns panel selection).
     pub bucket_fill_pattern: bool,
+    /// Paint Bucket › Mode, as `paint.bucket` takes it: a blend mode's key, `behind` or `clear`
+    /// (`paint_modes::PaintMode::word`).
+    pub bucket_mode: String,
     /// Type tool: family, style name, size (pt), anti-aliasing and paragraph alignment.
     pub type_font: String,
     pub type_style: String,
@@ -740,8 +746,10 @@ impl Default for ToolOptions {
             gradient_dither: true,
             gradient_classic: false,
             gradient_blend_mode: photosplice_color::BlendMode::Normal,
+            gradient_behind: false,
             fill_opacity: 100.0,
             bucket_fill_pattern: false,
+            bucket_mode: "normal".into(),
             type_font: "Inter".into(),
             type_style: "Regular".into(),
             type_size: 48.0,

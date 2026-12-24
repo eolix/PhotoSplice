@@ -32,6 +32,7 @@ pub(crate) fn clone_params(app: &PhotospliceApp) -> Option<Value> {
         p["wrap"] = json!(app.ui.view.pattern_preview);
         p["opacity"] = json!(app.session.tools.brush.opacity * 100.0);
         p["flow"] = json!(app.session.tools.brush.flow * 100.0);
+        with_mode(app, Tool::CloneStamp, &mut p);
     }
     // The Clone Source panel's active slot (set by ⌥-click) drives the stroke: the engine keeps
     // the aligned pairing and applies the slot's scale/rotation/flip.
@@ -43,6 +44,23 @@ pub(crate) fn clone_params(app: &PhotospliceApp) -> Option<Value> {
         (None, None) => return None,
     }
     Some(p)
+}
+
+/// The options bar's Mode on `p` for the stamps and the History Brush, as `paint_modes` shows it (a
+/// greyed Behind paints Normal); Normal, the commands' default, is left out.
+fn with_mode(app: &PhotospliceApp, tool: Tool, p: &mut Value) {
+    let mode = crate::paint_modes::shown(app, tool);
+    if mode != crate::paint_modes::PaintMode::Blend(photosplice_color::BlendMode::Normal) {
+        p["mode"] = json!(mode.word());
+    }
+}
+
+/// History Brush params from the options bar (without `points` and `target`): shared by the live
+/// preview and the commit.
+pub(crate) fn history_params(app: &PhotospliceApp) -> Value {
+    let mut p = json!({});
+    with_mode(app, Tool::HistoryBrush, &mut p);
+    p
 }
 
 /// The command and options-bar params (without `points` and `target`) of a sequential-dab tool:
@@ -109,6 +127,7 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
             if let Some(id) = photosplice_engine::presets::patterns::current(&app.session).or(app.session.patterns.items.first()).map(|x| x.id.clone()) {
                 p["pattern"] = json!(id);
             }
+            with_mode(app, Tool::PatternStamp, &mut p);
             ("paint.patternStamp", p)
         }
         Tool::Healing | Tool::CloneStamp => {
@@ -125,7 +144,7 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
             };
             (if tool == Tool::Healing { "paint.healingBrush" } else { "paint.cloneStamp" }, p)
         }
-        Tool::HistoryBrush => ("paint.historyBrush", json!({})),
+        Tool::HistoryBrush => ("paint.historyBrush", history_params(app)),
         Tool::Blur | Tool::Sharpen | Tool::Smudge | Tool::Dodge | Tool::Burn | Tool::Sponge => match dab_params(app, tool) {
             Some(cp) => cp,
             None => return false,

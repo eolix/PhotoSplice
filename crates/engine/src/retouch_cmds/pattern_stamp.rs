@@ -8,12 +8,12 @@ use photosplice_color::{BlendMode, PixelFormat};
 use photosplice_compose::pattern::{Placement, Tile, render};
 use photosplice_doc::Pattern;
 use photosplice_geom::Rect;
-use photosplice_paint::retouch::{Footprint, Region, apply_coverage, apply_dab_stroke, over_native, stroke_coverage};
+use photosplice_paint::retouch::{Footprint, PaintMode, Region, apply_coverage, apply_dab_stroke, over_native, stroke_coverage};
 use photosplice_paint::{Stroke, StrokePoint};
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
 
-use super::{bad, blend_param, damage_json, flag, has_pixel_layer, parse_brush};
+use super::{bad, damage_json, flag, has_pixel_layer, paint_mode_param, parse_brush};
 use crate::{Result, Session};
 
 /// A single stroke's accumulated coverage must stay at or under this many pixels (8192², so a
@@ -32,7 +32,7 @@ pub(super) fn enabled(s: &Session) -> std::result::Result<(), String> {
 pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "paint.patternStamp";
     let (mut stroke, id) = parse_brush(s, p, CMD)?;
-    let mode = blend_param(p, CMD)?;
+    let mode = paint_mode_param(s, p, id, CMD)?;
     let aligned = flag(p, "aligned", true);
     let impressionist = flag(p, "impressionist", false);
     let pat = crate::pattern_cmds::resolve_param(s, CMD, p)?;
@@ -57,7 +57,9 @@ pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
         let (surf, lock) = crate::channel_cmds::target_surface(doc, id, p)?;
         let sel = pre.selection.as_ref();
         if impressionist {
-            paint_impressionist(surf, &stroke, sel, lock, &tile, &pat, phase, scale, angle, seed, mode)
+            // Behind with Impressionist was not measured: it paints the pixels Normal gives.
+            let blend = if let PaintMode::Blend(b) = mode { b } else { BlendMode::Normal };
+            paint_impressionist(surf, &stroke, sel, lock, &tile, &pat, phase, scale, angle, seed, blend)
         } else {
             paint_aligned(surf, &stroke, sel, lock, &tile, phase, scale, angle, mode, CMD)
         }
@@ -188,7 +190,7 @@ fn paint_aligned(
     phase: (f32, f32),
     scale: f32,
     angle: f32,
-    mode: BlendMode,
+    mode: PaintMode,
     cmd: &str,
 ) -> Result<Rect> {
     let (bounds, cov) = stroke_coverage(stroke);

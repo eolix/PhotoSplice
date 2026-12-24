@@ -55,12 +55,46 @@ pub fn sample_stops(stops: &[(f32, [f32; 4])], t: f32) -> [f32; 4] {
     }
 }
 
+/// How a fill or gradient lays its colour: blended in a layer blend mode, or in one of Reference's
+/// painting-only modes, Behind (beneath the pixels already there, so only transparency takes the
+/// colour) and Clear (the coverage takes alpha away). Locked transparency leaves both with nothing
+/// to change.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FillMode {
+    Blend(BlendMode),
+    Behind,
+    Clear,
+}
+
+impl From<BlendMode> for FillMode {
+    fn from(m: BlendMode) -> Self {
+        FillMode::Blend(m)
+    }
+}
+
+/// Behind in native channels (alpha last, at `a`): `src` goes beneath `px` at coverage `k`, its
+/// share `src α × k × (1 − px α)`, as the Brush's Behind paints it.
+fn behind_native(px: &mut [f32], src: &[f32], a: usize, k: f32) {
+    let (Some(&da), Some(&sa)) = (px.get(a), src.get(a)) else { return };
+    let under = sa * k.min(1.0) * (1.0 - da);
+    let alpha = da + under;
+    if alpha <= 0.0 {
+        return;
+    }
+    for (d, s) in px.iter_mut().zip(src).take(a) {
+        *d = (*d * da + *s * under) / alpha;
+    }
+    if let Some(v) = px.get_mut(a) {
+        *v = alpha;
+    }
+}
+
 /// Composites `color(i)` over `area` of the surface with per-pixel coverage.
 #[allow(clippy::too_many_arguments)]
 fn composite_area(
     s: &mut Surface,
     area: Rect,
-    blend_mode: BlendMode,
+    mode: FillMode,
     coverage: impl Fn(i32, i32) -> f32 + Sync,
     color: impl Fn(i32, i32) -> [f32; 4] + Sync,
     lock_transparency: bool,
@@ -73,6 +107,12 @@ fn composite_area(
     let n = fmt.channels();
     // A 32-bit RGB gradient keeps its blend's values outside 0..1 (#18661).
     let float_rgb = float_unclamped && fmt.sample == photosplice_color::SampleType::F32 && fmt.mode == photosplice_color::ColorMode::Rgb;
+    // Behind and Clear change only the transparency: locked or absent, there is nothing to do.
+    let alpha = fmt.alpha.then(|| fmt.mode.color_channels());
+    if matches!(mode, FillMode::Behind | FillMode::Clear) && (lock_transparency || alpha.is_none()) {
+        return;
+    }
+    let blend_mode = if let FillMode::Blend(b) = mode { b } else { BlendMode::Normal };
     let tiles: Vec<Rect> = area.tiles().map(|tc| tc.rect().intersect(&area)).filter(|r| !r.is_empty()).collect();
     let src: &Surface = s;
     let work = |r: &Rect| -> Option<(Rect, Vec<f32>)> {
@@ -92,6 +132,22 @@ fn composite_area(
                 }
                 let i = ((y - r.y0) as usize * w + (x - r.x0) as usize) * n;
                 let px = &mut region[i..i + n];
+                if let (FillMode::Behind | FillMode::Clear, Some(a)) = (mode, alpha) {
+                    if mode == FillMode::Clear {
+                        px[a] *= 1.0 - k.min(1.0);
+                    } else if px[a] < 1.0 {
+                        // Native channels: an opaque pixel is never converted, and a colour picked
+                        // as CMYK inks goes beneath as those inks.
+                        from_rgba_into(&fmt, color(x, y), &mut enc);
+                        if let Some(i) = inks
+                            && fmt.mode == photosplice_color::ColorMode::Cmyk
+                        {
+                            enc[..4].copy_from_slice(&i);
+                        }
+                        behind_native(px, &enc[..n], a, k);
+                    }
+                    continue;
+                }
                 let d = photosplice_raster::to_rgba(&fmt, px);
                 let c = color(x, y);
                 let mut o = match float_rgb.then(|| blend_unclamped(blend_mode, rgb(d), rgb(c))).flatten() {
@@ -138,7 +194,7 @@ pub fn paint_gradient(
     stops: &[(f32, [f32; 4])],
     reverse: bool,
     opacity: f32,
-    blend_mode: BlendMode,
+    blend_mode: impl Into<FillMode>,
     dither: bool,
     selection: Option<&Surface>,
     lock_transparency: bool,
@@ -146,7 +202,7 @@ pub fn paint_gradient(
     composite_area(
         s,
         area,
-        blend_mode,
+        blend_mode.into(),
         |x, y| opacity * selection.map_or(1.0, |m| m.sample_channel(x, y, 0)),
         |x, y| {
             let t = tool_gradient_t(shape, from, to, x as f32 + 0.5, y as f32 + 0.5);
@@ -272,11 +328,12 @@ pub fn bucket_fill_src(
     lock_transparency: bool,
     src: impl Fn(i32, i32) -> [f32; 4] + Sync,
 ) -> bool {
-    bucket_fill_inks(s, area, seed, tolerance, contiguous, anti_alias, opacity, selection, lock_transparency, src, None)
+    bucket_fill_inks(s, area, seed, tolerance, contiguous, anti_alias, opacity, selection, lock_transparency, src, None, FillMode::Blend(BlendMode::Normal))
 }
 
 /// [`bucket_fill_src`] where `inks` (CMYK, 0..1) are what a fully covered pixel of a CMYK target
-/// gets instead of `src`'s sRGB stand-in (a colour that was picked as CMYK).
+/// gets instead of `src`'s sRGB stand-in (a colour that was picked as CMYK), laid in `mode` (the
+/// options bar's Mode: a blend mode, Behind or Clear).
 #[allow(clippy::too_many_arguments)]
 pub fn bucket_fill_inks(
     s: &mut Surface,
@@ -290,6 +347,7 @@ pub fn bucket_fill_inks(
     lock_transparency: bool,
     src: impl Fn(i32, i32) -> [f32; 4] + Sync,
     inks: Option<[f32; 4]>,
+    mode: FillMode,
 ) -> bool {
     if !area.contains(seed.0, seed.1) {
         return false;
@@ -297,7 +355,7 @@ pub fn bucket_fill_inks(
     let img = crate::selection::rgba8_image(s, area);
     let Some(region) = crate::selection::wand_region(&img, area, seed, tolerance, contiguous, anti_alias) else { return false };
     drop(img);
-    bucket_fill_region_inks(s, &region, opacity, selection, lock_transparency, src, inks);
+    bucket_fill_region_inks(s, &region, opacity, selection, lock_transparency, src, inks, mode);
     true
 }
 
@@ -311,10 +369,11 @@ pub fn bucket_fill_region_src(
     lock_transparency: bool,
     src: impl Fn(i32, i32) -> [f32; 4] + Sync,
 ) {
-    bucket_fill_region_inks(s, region, opacity, selection, lock_transparency, src, None);
+    bucket_fill_region_inks(s, region, opacity, selection, lock_transparency, src, None, FillMode::Blend(BlendMode::Normal));
 }
 
-/// [`bucket_fill_region_src`] with the CMYK `inks` of [`bucket_fill_inks`].
+/// [`bucket_fill_region_src`] with the CMYK `inks` and the `mode` of [`bucket_fill_inks`].
+#[allow(clippy::too_many_arguments)]
 pub fn bucket_fill_region_inks(
     s: &mut Surface,
     region: &crate::selection::Region,
@@ -323,13 +382,14 @@ pub fn bucket_fill_region_inks(
     lock_transparency: bool,
     src: impl Fn(i32, i32) -> [f32; 4] + Sync,
     inks: Option<[f32; 4]>,
+    mode: FillMode,
 ) {
     // Composite only over the filled region's box.
     let b = region.bbox;
     composite_area(
         s,
         b,
-        BlendMode::Normal,
+        mode,
         |x, y| region.at(x, y) * opacity * selection.map_or(1.0, |m| m.sample_channel(x, y, 0)),
         src,
         lock_transparency,

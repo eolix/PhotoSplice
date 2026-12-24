@@ -1550,3 +1550,58 @@ fn an_aliased_stroke_at_partial_opacity_is_one_flat_colour() {
         assert_eq!(s.rgba(x, 5), first, "pixel {x} of the Pencil line");
     }
 }
+
+/// Reference's Behind at every depth and colour model: the paint goes beneath what is there
+/// (`share = src α × k × (1 − dst α)`), the selection scales it, locked transparency and opaque
+/// pixels take nothing.
+#[test]
+fn behind_preserves_native_channels_and_respects_alpha_selection_and_locks() {
+    for mode in [ColorMode::Rgb, ColorMode::Grayscale, ColorMode::Cmyk, ColorMode::Lab] {
+        for sample in [SampleType::U8, SampleType::U16, SampleType::F32] {
+            let fmt = PixelFormat::new(mode, sample, true);
+            let b = BrushSettings { size: 12.0, behind: true, opacity: 0.5, color: [0.1, 0.3, 0.8, 1.0], ..brush() };
+            let mut s = Surface::new(fmt);
+            let native = photosplice_raster::from_rgba(&fmt, [0.8, 0.2, 0.1, 0.5]);
+            s.fill_rect(Rect::new(0, 0, 12, 12), &native);
+            let before = s.pixel(6, 6);
+            let mut selection = Surface::new(PixelFormat::new(ColorMode::Grayscale, SampleType::F32, false));
+            selection.fill_rect(Rect::new(0, 0, 8, 12), &[0.5]);
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], Some(&selection), false, 1.0);
+            let source = photosplice_raster::from_rgba(&fmt, b.color);
+            let a = fmt.channels() - 1;
+            let under = 0.25 * (1.0 - before[a]);
+            let alpha = before[a] + under;
+            let got = s.pixel(6, 6);
+            assert!((got[a] - alpha).abs() < 0.005, "{fmt:?}: {got:?}");
+            for c in 0..a {
+                let expected = (before[c] * before[a] + source[c] * under) / alpha;
+                assert!((got[c] - expected).abs() < 0.005, "{fmt:?} channel {c}: {got:?}, expected {expected}");
+            }
+            assert_eq!(s.pixel(9, 6), before, "outside selection");
+            let locked = s.clone();
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], None, true, 1.0);
+            assert_eq!(s.read_region(Rect::new(0, 0, 12, 12)), locked.read_region(Rect::new(0, 0, 12, 12)), "locked transparency");
+            s.fill_rect(Rect::new(0, 0, 12, 12), &photosplice_raster::from_rgba(&fmt, [0.8, 0.2, 0.1, 1.0]));
+            let opaque = s.pixel(6, 6);
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], None, false, 1.0);
+            assert_eq!(s.pixel(6, 6), opaque, "opaque pixels");
+        }
+    }
+}
+
+/// Behind over transparency paints as Normal does, and Dissolve with Behind keeps the Dissolve
+/// pattern: every touched pixel is either untouched or fully painted beneath.
+#[test]
+fn behind_on_empty_pixels_matches_normal_and_keeps_dissolve() {
+    let b = BrushSettings { size: 10.0, opacity: 0.6, ..brush() };
+    let mut normal = Surface::new(PixelFormat::RGBA8);
+    let mut behind = Surface::new(PixelFormat::RGBA8);
+    render_stroke(&mut normal, &b, &line(10.0, 40.0, 10.0), None, false, 1.0);
+    render_stroke(&mut behind, &BrushSettings { behind: true, ..b.clone() }, &line(10.0, 40.0, 10.0), None, false, 1.0);
+    let r = Rect::new(0, 0, 60, 24);
+    assert_eq!(normal.read_region(r), behind.read_region(r));
+    let mut s = Surface::new(PixelFormat::RGBA32F);
+    render_stroke(&mut s, &BrushSettings { mode: BlendMode::Dissolve, behind: true, size: 30.0, opacity: 0.5, ..brush() }, &line(20.0, 80.0, 20.0), None, false, 1.0);
+    let vals: Vec<f32> = (30..70).map(|x| s.rgba(x, 20)[3]).collect();
+    assert!(vals.iter().all(|&v| v == 0.0 || v == 1.0) && vals.contains(&0.0) && vals.contains(&1.0), "{vals:?}");
+}

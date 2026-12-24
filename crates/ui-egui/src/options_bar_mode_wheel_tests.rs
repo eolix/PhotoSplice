@@ -49,17 +49,32 @@ fn brush_mode(h: &Harness<'_, PhotospliceApp>) -> BlendMode {
 #[test]
 fn the_wheel_over_the_brush_mode_dropdown_steps_the_painting_mode() {
     let mut h = harness(Tool::Brush);
+    // A layer with transparency: Behind and Clear are open (greyed on the Background).
+    h.state_mut().run("layer.new.layer", json!({})).unwrap();
+    h.run_steps(3);
     let at = mode_dropdown(&h).center();
     assert_eq!(brush_mode(&h), BlendMode::Normal);
     wheel(&mut h, at, -1.0);
     assert_eq!(brush_mode(&h), BlendMode::Dissolve);
     wheel(&mut h, at, -1.0);
-    assert!(h.state().ui.tool_options.brush_clear, "Clear follows Dissolve, as in Photoshop");
+    assert!(h.state().session.tools.brush.behind, "Behind follows Dissolve, as in Reference");
+    wheel(&mut h, at, -1.0);
+    assert!(h.state().ui.tool_options.brush_clear && !h.state().session.tools.brush.behind, "then Clear");
     wheel(&mut h, at, -1.0);
     assert!(!h.state().ui.tool_options.brush_clear);
     assert_eq!(brush_mode(&h), BlendMode::Darken);
-    wheel(&mut h, at, 3.0);
+    wheel(&mut h, at, 4.0);
     assert_eq!(brush_mode(&h), BlendMode::Normal, "up steps back and stops at the first mode");
+}
+
+/// On the Background Behind and Clear are greyed, so the wheel passes over them.
+#[test]
+fn the_wheel_passes_over_behind_and_clear_on_the_background() {
+    let mut h = harness(Tool::Brush);
+    let at = mode_dropdown(&h).center();
+    wheel(&mut h, at, -2.0);
+    assert_eq!(brush_mode(&h), BlendMode::Darken);
+    assert!(!h.state().ui.tool_options.brush_clear && !h.state().session.tools.brush.behind);
 }
 
 #[test]

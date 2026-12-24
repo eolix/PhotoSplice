@@ -138,13 +138,8 @@ fn stroke(s: &mut Session, p: &Value) -> Result<Value> {
     let color = color_param(p, "color", s.tools.foreground);
     // A colour picked as CMYK strokes a CMYK document with the picked inks (#4196).
     let picked = if p.get("color").is_none_or(Value::is_null) { s.tools.picked_role_cmyk(0) } else { s.tools.matching_cmyk([color[0], color[1], color[2]]) };
-    let mode = match p.get("mode") {
-        None | Some(Value::Null) => photosplice_color::BlendMode::Normal,
-        Some(Value::String(m)) => crate::commands::blend_from_str(m)
-            .filter(|m| *m != photosplice_color::BlendMode::PassThrough)
-            .ok_or_else(|| EngineError::BadParams { cmd: "edit.stroke".into(), msg: format!("unknown blend mode `{m}`") })?,
-        Some(v) => return Err(EngineError::BadParams { cmd: "edit.stroke".into(), msg: format!("mode must be a blend mode name, not {v}") }),
-    };
+    // A blend mode, or Reference's painting-only Behind or Clear (after Dissolve in its Mode list).
+    let mode = crate::fill_cmds::paint_mode(p, "edit.stroke")?;
     let opacity = match p.get("opacity") {
         None | Some(Value::Null) => 1.0,
         Some(v) => {
@@ -162,6 +157,8 @@ fn stroke(s: &mut Session, p: &Value) -> Result<Value> {
     };
     let location = p.get("location").and_then(Value::as_str).unwrap_or("center").to_string();
     let id = layer_param(s, p)?;
+    // The stroke paints the layer's own pixels: Behind and Clear need their transparency.
+    crate::fill_cmds::refuse_painting_mode(s, &Value::Null, Some(id), mode, preserve, "edit.stroke")?;
     s.edit("Stroke", |doc, _| {
         let canvas = doc.bounds();
         let (w, h) = (canvas.width() as usize, canvas.height() as usize);
@@ -819,7 +816,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Stroke…",
             &["Edit"],
             None,
-            r##"{"width":1..250=1,"color":"#rrggbb|[r,g,b,a]"=foreground,"location":"inside|center|outside"="center","mode":"any layer blend mode"="normal","opacity":0..100=100,"preserveTransparency":bool=false}"##,
+            r##"{"width":1..250=1,"color":"#rrggbb|[r,g,b,a]"=foreground,"location":"inside|center|outside"="center","mode":"any layer blend mode|behind|clear (behind and clear refuse locked or preserved transparency)"="normal","opacity":0..100=100,"preserveTransparency":bool=false}"##,
             has_pixels,
             stroke
         ),
