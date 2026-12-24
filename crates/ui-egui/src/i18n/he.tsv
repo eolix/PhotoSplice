@@ -1023,7 +1023,7 @@
 	Height:	גובה:
 	Hide Auto Slices	הסתר פרוסות אוטומטיות
 	Hide Properties	הסתר מאפיינים
-	Highlight Compression	הדגש דחיסה
+	Highlight Compression	דחיסת אזורי אור
 	Highlight Priority	הדגש עדיפות
 	Highlights	אזורי האור
 	Home	בית
@@ -2968,7 +2968,7 @@ curves	Smooth	החלקה
 	Copyright Info URL	כתובת אתר לפרטי זכויות יוצרים
 	Copyright Status	מצב זכויות יוצרים
 	Copyrighted	מוגן בזכויות יוצרים
-	Public Domain	נחلات הציבור
+	Public Domain	נחלת הכלל
 	Unknown	לא ידוע
 	Credit	קרדיט
 	Transmission Reference	סימוכין לשידור
@@ -3163,7 +3163,7 @@ layerLabel	No Color	ללא צבע
 	Contract	כווץ
 	Sample Size	גודל דגימה
 	Strength	עוצמה
-	Gamma	גاما
+	Gamma	גמא
 	Input	קלט
 	Input Levels	רמות קלט
 	Output Levels	רמות פלט
@@ -4399,3 +4399,118 @@ shape	Appearance	מראה
 	Hide this layer	הסתר שכבה זו
 	Show this layer	הצג שכבה זו
 	Show/Hide all other layers	הצג/הסתר את כל השכבות האחרות
+	Ask When Opening	שאל בעת פתיחה
+	Author title	תפקיד המחבר
+	Auto spacing	ריווח אוטומטי
+	Automatic (the display's profile)	אוטומטי (פרופיל התצוגה)
+	Basic Paragraph	פסקה בסיסית
+	Behind	מאחור
+	Black Body	גוף שחור
+	Black White	שחור, לבן
+	Blend Text Colors Using Gamma:	מזג צבעי טקסט באמצעות גמא:
+	Bricks	לבנים
+	Classic gradient	גרדיאנט קלאסי
+	Close document	סגירת מסמך
+	Collage	קולאז'
+	Color burn	כיסוי צבע
+	Color dodge	הבהרת צבע
+	Content aware fill	מילוי על בסיס תוכן
+	Conversion Options	אפשרויות המרה
+	Convert to Working CMYK	המר ל-CMYK העבודה
+	Convert to Working Gray	המר לאפור העבודה
+	Convert to Working RGB	המר ל-RGB העבודה
+	Cooling Filter (80)	מסנן קירור (80)
+	Cooling Filter (82)	מסנן קירור (82)
+	Cooling Filter (LBB)	מסנן קירור (LBB)
+	Copyright status	מצב זכויות יוצרים
+	Copyright url	כתובת URL של זכויות יוצרים
+	Cylindrical	גלילי
+	Delete Effect	מחק אפקט
+	Diagonal Lines	קווים אלכסוניים
+	Don't Enlarge	אל תגדיל
+	Edge extension	הארכת קצוות
+	Ellipse	אליפסה
+	Equalize histogram	השוואת היסטוגרמה
+	Event	אירוע
+	Everything	הכול
+	Export Paths to File…	ייצוא נתיבים לקובץ…
+	Exposure gamma	חשיפה וגמא
+	Fill from History	מלא מההיסטוריה
+	Flatten	שטח
+	Forced	מאולצים
+	Geometric correction	תיקון גיאומטרי
+	Halftone	חצי-טון
+	Hard light	בהיר קשה
+	Highlight Mode	מצב אזורי אור
+	Highlight compression	דחיסת אזורי אור
+	Image Statistics…	סטטיסטיקת תמונה…
+	Intent:	כוונה:
+	Intersect	חיתוך
+	Linear burn	כיסוי צבע לינארי
+	Linear dodge	הבהרה לינארית
+	Load Luminosity	טען בהירות
+	Local adaptation	הסתגלות מקומית
+	Mask channel	ערוץ מסכה
+	Merged	מאוחד
+	Missing Profiles:	פרופילים חסרים:
+	Monitor	צג
+	Monitor:	צג:
+	Monotone	מונוטון
+	Move Effect Down	הזז אפקט למטה
+	Move Effect Up	הזז אפקט למעלה
+	New channel	ערוץ חדש
+	Open document	פתיחת מסמך
+	Palette	לוח צבעים
+	Paper Noise	רעש נייר
+	Place across first	מקם לרוחב תחילה
+	Prefix	קידומת
+	Preserve Embedded Profiles	שמור פרופילים מוטבעים
+	Preserve transparency	שמור על שקיפות
+	Primaries	צבעי יסוד
+	Profile Mismatches:	אי התאמת פרופילים:
+	Public domain	נחלת הכלל
+	Quadtone	קוואדטון
+	Remove ghosts	הסר רוחות רפאים
+	Reposition	מיקום מחדש
+	Reset All Warning Dialogs	אפס את כל תיבות האזהרה
+	Resolution Unit	יחידת רזולוציה
+	Rotate for best fit	סובב להתאמה מיטבית
+	Same	זהה
+	Save document	שמירת מסמך
+	Script	סקריפט
+	Selected only	נבחרים בלבד
+	Shading	הצללה
+	Shadow Mode	מצב צל
+	Skin Tones	גווני עור
+	Source 1 Channel	ערוץ מקור 1
+	Source 1 Invert	הפוך מקור 1
+	Source 2 Channel	ערוץ מקור 2
+	Source 2 Invert	הפוך מקור 2
+	Source channel	ערוץ מקור
+	Source invert	הפוך מקור
+	Source layer	שכבת מקור
+	Spectrum	ספקטרום
+	Spherical	כדורי
+	Start application	הפעלת היישום
+	Stroke Emboss	תבליט קו מתאר
+	Structure	מבנה
+	System Mac	מערכת (Mac)
+	System Windows	מערכת (Windows)
+	Target Layer Mask	מסכת שכבת יעד
+	Tritone	טריטון
+	Use Black Point Compensation	השתמש בפיצוי נקודות שחורות
+	Use Dither (8-bit/channel images)	השתמש בדיטר (תמונות 8 סיביות/ערוץ)
+	Use open documents	השתמש במסמכים פתוחים
+	Vignette removal	הסרת וינייט
+	Visible only	גלויים בלבד
+	Warming Filter (81)	מסנן חימום (81)
+	Warming Filter (LBA)	מסנן חימום (LBA)
+	Weave	אריגה
+	[Unnamed]	[ללא שם]
+	pixels/cm	פיקסלים/ס"מ
+	pixels/inch	פיקסלים/אינץ׳
+	All warning dialogs will be shown again	כל תיבות האזהרה יוצגו שוב
+	Could not use the magic wand because the target is a group.	לא ניתן להשתמש בשרביט הקסמים מפני שהיעד הוא קבוצה.
+	The preference could not be saved: {error}	לא ניתן היה לשמור את ההעדפה: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	אזהרה: אין פיקסלים שנבחרו ביותר מ-50%. קצוות הבחירה לא יהיו גלויים.
+	We created a new layer with your edits to help you make changes without affecting the original content.	יצרנו שכבה חדשה עם העריכות שלך כדי לעזור לך לבצע שינויים מבלי לפגוע בתוכן המקורי.

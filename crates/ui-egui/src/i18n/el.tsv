@@ -1023,7 +1023,7 @@
 	Height:	Ύψος:
 	Hide Auto Slices	Απόκρυψη αυτόματων τμημάτων
 	Hide Properties	Απόκρυψη ιδιοτήτων
-	Highlight Compression	Επισημάνετε τη συμπίεση
+	Highlight Compression	Συμπίεση φωτεινών περιοχών
 	Highlight Priority	Επισημάνετε την προτεραιότητα
 	Highlights	Τονισμοί
 	Home	Σπίτι
@@ -4401,3 +4401,118 @@ shape	Appearance	Εμφάνιση
 	Hide this layer	Απόκρυψη αυτού του επιπέδου
 	Show this layer	Εμφάνιση αυτού του επιπέδου
 	Show/Hide all other layers	Εμφάνιση/απόκρυψη όλων των άλλων επιπέδων
+	Ask When Opening	Ερώτηση κατά το άνοιγμα
+	Author title	Τίτλος συγγραφέα
+	Auto spacing	Αυτόματη απόσταση
+	Automatic (the display's profile)	Αυτόματο (το προφίλ της οθόνης)
+	Basic Paragraph	Βασική παράγραφος
+	Behind	Πίσω
+	Black Body	Μέλαν σώμα
+	Black White	Μαύρο, Λευκό
+	Blend Text Colors Using Gamma:	Ανάμειξη χρωμάτων κειμένου με γάμμα:
+	Bricks	Τούβλα
+	Classic gradient	Κλασικό ντεγκραντέ
+	Close document	Κλείσιμο εγγράφου
+	Collage	Κολάζ
+	Color burn	Κάψιμο χρώματος
+	Color dodge	Φωτισμός χρώματος
+	Content aware fill	Γέμισμα με επίγνωση περιεχομένου
+	Conversion Options	Επιλογές μετατροπής
+	Convert to Working CMYK	Μετατροπή σε CMYK εργασίας
+	Convert to Working Gray	Μετατροπή σε γκρι εργασίας
+	Convert to Working RGB	Μετατροπή σε RGB εργασίας
+	Cooling Filter (80)	Ψυχρό φίλτρο (80)
+	Cooling Filter (82)	Ψυχρό φίλτρο (82)
+	Cooling Filter (LBB)	Ψυχρό φίλτρο (LBB)
+	Copyright status	Κατάσταση πνευματικών δικαιωμάτων
+	Copyright url	URL πνευματικών δικαιωμάτων
+	Cylindrical	Κυλινδρικό
+	Delete Effect	Διαγραφή εφέ
+	Diagonal Lines	Διαγώνιες γραμμές
+	Don't Enlarge	Χωρίς μεγέθυνση
+	Edge extension	Επέκταση ακμών
+	Ellipse	Έλλειψη
+	Equalize histogram	Εξίσωση ιστογράμματος
+	Event	Συμβάν
+	Everything	Όλα
+	Export Paths to File…	Εξαγωγή διαδρομών σε αρχείο…
+	Exposure gamma	Έκθεση και γάμμα
+	Fill from History	Γέμισμα από το ιστορικό
+	Flatten	Ισοπέδωση
+	Forced	Επιβαλλόμενα
+	Geometric correction	Γεωμετρική διόρθωση
+	Halftone	Ημιτονισμός
+	Hard light	Σκληρό φως
+	Highlight Mode	Λειτουργία φωτεινών περιοχών
+	Highlight compression	Συμπίεση φωτεινών περιοχών
+	Image Statistics…	Στατιστικά εικόνας…
+	Intent:	Απόδοση:
+	Intersect	Τομή
+	Linear burn	Γραμμικό κάψιμο
+	Linear dodge	Γραμμικός φωτισμός
+	Load Luminosity	Φόρτωση φωτεινότητας
+	Local adaptation	Τοπική προσαρμογή
+	Mask channel	Κανάλι μάσκας
+	Merged	Συγχωνευμένο
+	Missing Profiles:	Απουσία προφίλ:
+	Monitor	Οθόνη
+	Monitor:	Οθόνη:
+	Monotone	Μονοχρωμία
+	Move Effect Down	Μετακίνηση εφέ προς τα κάτω
+	Move Effect Up	Μετακίνηση εφέ προς τα επάνω
+	New channel	Νέο κανάλι
+	Open document	Άνοιγμα εγγράφου
+	Palette	Παλέτα
+	Paper Noise	Θόρυβος χαρτιού
+	Place across first	Τοποθέτηση πρώτα οριζόντια
+	Prefix	Πρόθεμα
+	Preserve Embedded Profiles	Διατήρηση ενσωματωμένων προφίλ
+	Preserve transparency	Διατήρηση διαφάνειας
+	Primaries	Βασικά χρώματα
+	Profile Mismatches:	Ασυμφωνία προφίλ:
+	Public domain	Κοινό κτήμα
+	Quadtone	Τετραχρωμία
+	Remove ghosts	Αφαίρεση ειδώλων
+	Reposition	Επανατοποθέτηση
+	Reset All Warning Dialogs	Επαναφορά όλων των παραθύρων προειδοποίησης
+	Resolution Unit	Μονάδα ανάλυσης
+	Rotate for best fit	Περιστροφή για καλύτερη προσαρμογή
+	Same	Ίδια
+	Save document	Αποθήκευση εγγράφου
+	Script	Σενάριο
+	Selected only	Μόνο επιλεγμένα
+	Shading	Σκίαση
+	Shadow Mode	Λειτουργία σκιάς
+	Skin Tones	Τόνοι δέρματος
+	Source 1 Channel	Κανάλι πηγής 1
+	Source 1 Invert	Αντιστροφή πηγής 1
+	Source 2 Channel	Κανάλι πηγής 2
+	Source 2 Invert	Αντιστροφή πηγής 2
+	Source channel	Κανάλι πηγής
+	Source invert	Αντιστροφή πηγής
+	Source layer	Επίπεδο προέλευσης
+	Spectrum	Φάσμα
+	Spherical	Σφαιρικό
+	Start application	Εκκίνηση εφαρμογής
+	Stroke Emboss	Ανάγλυφο περιγράμματος
+	Structure	Δομή
+	System Mac	Σύστημα (Mac)
+	System Windows	Σύστημα (Windows)
+	Target Layer Mask	Μάσκα επιπέδου προορισμού
+	Tritone	Τριχρωμία
+	Use Black Point Compensation	Χρήση αντιστάθμισης μαύρου σημείου
+	Use Dither (8-bit/channel images)	Χρήση dither (εικόνες 8 bit/κανάλι)
+	Use open documents	Χρήση ανοιχτών εγγράφων
+	Vignette removal	Αφαίρεση βινιέτας
+	Visible only	Μόνο ορατά
+	Warming Filter (81)	Θερμό φίλτρο (81)
+	Warming Filter (LBA)	Θερμό φίλτρο (LBA)
+	Weave	Ύφανση
+	[Unnamed]	[Χωρίς όνομα]
+	pixels/cm	pixel/εκ.
+	pixels/inch	pixel/ίντσα
+	All warning dialogs will be shown again	Όλα τα παράθυρα προειδοποίησης θα εμφανίζονται ξανά
+	Could not use the magic wand because the target is a group.	Δεν ήταν δυνατή η χρήση του μαγικού ραβδιού, επειδή ο στόχος είναι ομάδα.
+	The preference could not be saved: {error}	Δεν ήταν δυνατή η αποθήκευση της προτίμησης: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Προειδοποίηση: Κανένα pixel δεν είναι επιλεγμένο πάνω από 50%. Τα άκρα της επιλογής δεν θα είναι ορατά.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Δημιουργήσαμε ένα νέο επίπεδο με τις επεξεργασίες σας, ώστε να μπορείτε να κάνετε αλλαγές χωρίς να επηρεάσετε το αρχικό περιεχόμενο.

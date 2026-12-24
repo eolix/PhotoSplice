@@ -1023,7 +1023,7 @@
 	Height:	Höhe:
 	Hide Auto Slices	Automatische Slices ausblenden
 	Hide Properties	Eigenschaften ausblenden
-	Highlight Compression	Markieren Sie „Komprimierung“
+	Highlight Compression	Lichterkomprimierung
 	Highlight Priority	Markieren Sie Priorität
 	Highlights	Lichter
 	Home	Zuhause
@@ -1455,7 +1455,7 @@
 	Click to add text	Klicken Sie, um Text hinzuzufügen
 	Click to fill similar colours	Klicken Sie, um ähnliche Farben zu füllen
 	Clone Stamp Tool	Stempelwerkzeug klonen
-	Color Burn	Farbig nachbel
+	Color Burn	Farbig nachbelichten
 	Color Dodge	Farbig abwedeln
 	Color Dynamics	Farbdynamik
 	Color Overlay	Farbüberlagerung
@@ -1534,7 +1534,7 @@
 	Light	Hell
 	Line Tool	Linienwerkzeug
 	Linear	Linear
-	Linear Burn	Linear nachbel
+	Linear Burn	Linear nachbelichten
 	Linear Height	Lineare Höhe
 	Link with Layer	Mit Ebene verknüpfen
 	Lorem Ipsum	Lorem Ipsum
@@ -4402,3 +4402,118 @@ shape	Appearance	Aussehen
 	Hide this layer	Diese Ebene ausblenden
 	Show this layer	Diese Ebene einblenden
 	Show/Hide all other layers	Alle anderen Ebenen ein-/ausblenden
+	Ask When Opening	Beim Öffnen nachfragen
+	Author title	Position des Urhebers
+	Auto spacing	Automatischer Abstand
+	Automatic (the display's profile)	Automatisch (Profil des Bildschirms)
+	Basic Paragraph	Einfacher Absatz
+	Behind	Dahinter auftragen
+	Black Body	Schwarzer Körper
+	Black White	Schwarz, Weiß
+	Blend Text Colors Using Gamma:	Textfarben mit Gamma mischen:
+	Bricks	Ziegel
+	Classic gradient	Klassischer Verlauf
+	Close document	Dokument schließen
+	Collage	Collage
+	Color burn	Farbig nachbelichten
+	Color dodge	Farbig abwedeln
+	Content aware fill	Inhaltsbasiert füllen
+	Conversion Options	Konvertierungsoptionen
+	Convert to Working CMYK	In CMYK-Arbeitsfarbraum konvertieren
+	Convert to Working Gray	In Graustufen-Arbeitsfarbraum konvertieren
+	Convert to Working RGB	In RGB-Arbeitsfarbraum konvertieren
+	Cooling Filter (80)	Kühlfilter (80)
+	Cooling Filter (82)	Kühlfilter (82)
+	Cooling Filter (LBB)	Kühlfilter (LBB)
+	Copyright status	Urheberrechtsstatus
+	Copyright url	Urheberrechts-URL
+	Cylindrical	Zylindrisch
+	Delete Effect	Effekt löschen
+	Diagonal Lines	Diagonale Linien
+	Don't Enlarge	Nicht vergrößern
+	Edge extension	Kantenerweiterung
+	Ellipse	Ellipse
+	Equalize histogram	Histogramm ausgleichen
+	Event	Ereignis
+	Everything	Alles
+	Export Paths to File…	Pfade in Datei exportieren…
+	Exposure gamma	Belichtung und Gamma
+	Fill from History	Aus Protokoll füllen
+	Flatten	Reduzieren
+	Forced	Erzwungen
+	Geometric correction	Geometrische Korrektur
+	Halftone	Halbton
+	Hard light	Hartes Licht
+	Highlight Mode	Lichtermodus
+	Highlight compression	Lichterkomprimierung
+	Image Statistics…	Bildstatistik…
+	Intent:	Renderpriorität:
+	Intersect	Schnittmenge
+	Linear burn	Linear nachbelichten
+	Linear dodge	Linear abwedeln
+	Load Luminosity	Luminanz laden
+	Local adaptation	Lokale Anpassung
+	Mask channel	Maskenkanal
+	Merged	Zusammengefügt
+	Missing Profiles:	Fehlende Profile:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monoton
+	Move Effect Down	Effekt nach unten verschieben
+	Move Effect Up	Effekt nach oben verschieben
+	New channel	Neuer Kanal
+	Open document	Dokument öffnen
+	Palette	Palette
+	Paper Noise	Papierrauschen
+	Place across first	Zuerst horizontal anordnen
+	Prefix	Präfix
+	Preserve Embedded Profiles	Eingebettete Profile beibehalten
+	Preserve transparency	Transparenz erhalten
+	Primaries	Primärfarben
+	Profile Mismatches:	Profilkonflikte:
+	Public domain	Gemeinfrei
+	Quadtone	Quadruplex
+	Remove ghosts	Geister entfernen
+	Reposition	Repositionieren
+	Reset All Warning Dialogs	Alle Warndialoge zurücksetzen
+	Resolution Unit	Auflösungseinheit
+	Rotate for best fit	Zur optimalen Anpassung drehen
+	Same	Wie Quelle
+	Save document	Dokument speichern
+	Script	Skript
+	Selected only	Nur ausgewählte
+	Shading	Schattierung
+	Shadow Mode	Tiefenmodus
+	Skin Tones	Hauttöne
+	Source 1 Channel	Kanal der Quelle 1
+	Source 1 Invert	Quelle 1 invertieren
+	Source 2 Channel	Kanal der Quelle 2
+	Source 2 Invert	Quelle 2 invertieren
+	Source channel	Quellkanal
+	Source invert	Quelle invertieren
+	Source layer	Quellebene
+	Spectrum	Spektrum
+	Spherical	Kugelförmig
+	Start application	Programm starten
+	Stroke Emboss	Reliefkontur
+	Structure	Struktur
+	System Mac	System (Mac OS)
+	System Windows	System (Windows)
+	Target Layer Mask	Zielebenenmaske
+	Tritone	Triplex
+	Use Black Point Compensation	Black-Point-Kompensation verwenden
+	Use Dither (8-bit/channel images)	Dither verwenden (8-Bit-/Kanal-Bilder)
+	Use open documents	Geöffnete Dokumente verwenden
+	Vignette removal	Vignettierung entfernen
+	Visible only	Nur sichtbare
+	Warming Filter (81)	Wärmefilter (81)
+	Warming Filter (LBA)	Wärmefilter (LBA)
+	Weave	Geflecht
+	[Unnamed]	[Unbenannt]
+	pixels/cm	Pixel/cm
+	pixels/inch	Pixel/Zoll
+	All warning dialogs will be shown again	Alle Warndialoge werden wieder angezeigt
+	Could not use the magic wand because the target is a group.	Der Zauberstab konnte nicht verwendet werden, weil das Ziel eine Gruppe ist.
+	The preference could not be saved: {error}	Die Einstellung konnte nicht gespeichert werden: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Warnung: Es sind keine Pixel zu mehr als 50 % ausgewählt. Die Auswahlkanten werden nicht sichtbar sein.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Wir haben eine neue Ebene mit Ihren Bearbeitungen erstellt, damit Sie Änderungen vornehmen können, ohne den ursprünglichen Inhalt zu verändern.

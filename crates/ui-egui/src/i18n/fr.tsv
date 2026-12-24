@@ -1023,7 +1023,7 @@
 	Height:	Hauteur :
 	Hide Auto Slices	Masquer les tranches automatiques
 	Hide Properties	Masquer les propriétés
-	Highlight Compression	Compression des surbrillance
+	Highlight Compression	Compression des tons clairs
 	Highlight Priority	Mettre en surbrillance la priorité
 	Highlights	Tons clairs
 	Home	Accueil
@@ -1833,7 +1833,7 @@
 	Pass Through	Transfert
 	Dissolve	Fondu
 	Darker Color	Couleur plus foncée
-	Linear Dodge (Add)	Esquive linéaire (Ajouter)
+	Linear Dodge (Add)	Densité linéaire - (ajout)
 	Lighter Color	Couleur plus claire
 	Soft Light	Lumière tamisée
 	Hard Light	Lumière crue
@@ -3240,7 +3240,7 @@ layerLabel	No Color	Aucune couleur
 	Tool Options	Options d'outil
 	Color Picker	Sélecteur de couleur
 	Color Swatches	Nuancier
-	Linear Dodge	Densité linéaire +
+	Linear Dodge	Densité linéaire -
 	Preview Image	Aperçu de l'image
 	Save As	Enregistrer sous
 	Remove All	Tout supprimer
@@ -4403,3 +4403,118 @@ shape	Appearance	Apparence
 	Hide this layer	Masquer ce calque
 	Show this layer	Afficher ce calque
 	Show/Hide all other layers	Afficher/masquer tous les autres calques
+	Ask When Opening	Demander à l'ouverture
+	Author title	Titre de l’auteur
+	Auto spacing	Espacement automatique
+	Automatic (the display's profile)	Automatique (profil de l'écran)
+	Basic Paragraph	Paragraphe de base
+	Behind	Arrière
+	Black Body	Corps noir
+	Black White	Noir, Blanc
+	Blend Text Colors Using Gamma:	Fusionner les couleurs du texte avec un gamma de :
+	Bricks	Briques
+	Classic gradient	Dégradé classique
+	Close document	Fermer le document
+	Collage	Collage
+	Color burn	Densité couleur +
+	Color dodge	Densité couleur -
+	Content aware fill	Remplissage d'après le contenu
+	Conversion Options	Options de conversion
+	Convert to Working CMYK	Convertir en CMJN de travail
+	Convert to Working Gray	Convertir en gris de travail
+	Convert to Working RGB	Convertir en RVB de travail
+	Cooling Filter (80)	Filtre refroidissant (80)
+	Cooling Filter (82)	Filtre refroidissant (82)
+	Cooling Filter (LBB)	Filtre refroidissant (LBB)
+	Copyright status	Statut du copyright
+	Copyright url	URL de copyright
+	Cylindrical	Cylindrique
+	Delete Effect	Supprimer l'effet
+	Diagonal Lines	Lignes diagonales
+	Don't Enlarge	Ne pas agrandir
+	Edge extension	Extension des bords
+	Ellipse	Ellipse
+	Equalize histogram	Égaliser l'histogramme
+	Event	Événement
+	Everything	Tout
+	Export Paths to File…	Exporter les tracés vers un fichier…
+	Exposure gamma	Exposition et gamma
+	Fill from History	Remplir d'après l'historique
+	Flatten	Aplatir
+	Forced	Imposées
+	Geometric correction	Correction géométrique
+	Halftone	Demi-teintes
+	Hard light	Lumière crue
+	Highlight Mode	Mode des tons clairs
+	Highlight compression	Compression des tons clairs
+	Image Statistics…	Statistiques de l'image…
+	Intent:	Rendu :
+	Intersect	Intersection
+	Linear burn	Densité linéaire +
+	Linear dodge	Densité linéaire -
+	Load Luminosity	Charger la luminosité
+	Local adaptation	Adaptation locale
+	Mask channel	Canal du masque
+	Merged	Fusionné
+	Missing Profiles:	Profils manquants :
+	Monitor	Moniteur
+	Monitor:	Moniteur :
+	Monotone	Monotone
+	Move Effect Down	Déplacer l'effet vers le bas
+	Move Effect Up	Déplacer l'effet vers le haut
+	New channel	Nouveau canal
+	Open document	Ouvrir le document
+	Palette	Palette
+	Paper Noise	Bruit de papier
+	Place across first	Placer d'abord horizontalement
+	Prefix	Préfixe
+	Preserve Embedded Profiles	Conserver les profils incorporés
+	Preserve transparency	Préserver la transparence
+	Primaries	Primaires
+	Profile Mismatches:	Profils non concordants :
+	Public domain	Domaine public
+	Quadtone	Quadrichromie
+	Remove ghosts	Supprimer les fantômes
+	Reposition	Repositionnement
+	Reset All Warning Dialogs	Réinitialiser tous les avertissements
+	Resolution Unit	Unité de résolution
+	Rotate for best fit	Faire pivoter pour un ajustement optimal
+	Same	Identique
+	Save document	Enregistrer le document
+	Script	Script
+	Selected only	Sélectionnés uniquement
+	Shading	Ombrage
+	Shadow Mode	Mode des ombres
+	Skin Tones	Tons chair
+	Source 1 Channel	Canal source 1
+	Source 1 Invert	Inverser la source 1
+	Source 2 Channel	Canal source 2
+	Source 2 Invert	Inverser la source 2
+	Source channel	Canal source
+	Source invert	Inverser la source
+	Source layer	Calque source
+	Spectrum	Spectre
+	Spherical	Sphérique
+	Start application	Démarrer l'application
+	Stroke Emboss	Estampage de contour
+	Structure	Structure
+	System Mac	Système (Mac OS)
+	System Windows	Système (Windows)
+	Target Layer Mask	Masque de calque cible
+	Tritone	Trichromie
+	Use Black Point Compensation	Utiliser la compensation des points noirs
+	Use Dither (8-bit/channel images)	Utiliser le tramage (images 8 bits/couche)
+	Use open documents	Utiliser les documents ouverts
+	Vignette removal	Suppression du vignettage
+	Visible only	Visibles uniquement
+	Warming Filter (81)	Filtre réchauffant (81)
+	Warming Filter (LBA)	Filtre réchauffant (LBA)
+	Weave	Tissage
+	[Unnamed]	[Sans nom]
+	pixels/cm	pixels/cm
+	pixels/inch	pixels/pouce
+	All warning dialogs will be shown again	Tous les avertissements s'afficheront de nouveau
+	Could not use the magic wand because the target is a group.	Impossible d'utiliser la baguette magique, car la cible est un groupe.
+	The preference could not be saved: {error}	Impossible d'enregistrer la préférence : {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avertissement : aucun pixel n'est sélectionné à plus de 50 %. Les contours de la sélection ne seront pas visibles.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Nous avons créé un calque avec vos modifications pour vous permettre d'effectuer des changements sans altérer le contenu d'origine.

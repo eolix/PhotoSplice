@@ -1023,7 +1023,7 @@
 	Height:	Altura:
 	Hide Auto Slices	Ocultar fatias automáticas
 	Hide Properties	Ocultar propriedades
-	Highlight Compression	Compressão de destaque
+	Highlight Compression	Compressão de luzes
 	Highlight Priority	Prioridade de destaque
 	Highlights	Realces
 	Home	Página inicial
@@ -4399,3 +4399,118 @@ shape	Appearance	Aspeto
 	Hide this layer	Ocultar esta camada
 	Show this layer	Mostrar esta camada
 	Show/Hide all other layers	Mostrar/ocultar todas as outras camadas
+	Ask When Opening	Perguntar ao abrir
+	Author title	Cargo do autor
+	Auto spacing	Espaçamento automático
+	Automatic (the display's profile)	Automático (perfil do ecrã)
+	Basic Paragraph	Parágrafo básico
+	Behind	Atrás
+	Black Body	Corpo negro
+	Black White	Preto, Branco
+	Blend Text Colors Using Gamma:	Misturar cores de texto usando gama:
+	Bricks	Tijolos
+	Classic gradient	Gradiente clássico
+	Close document	Fechar documento
+	Collage	Colagem
+	Color burn	Superexposição de cor
+	Color dodge	Subexposição de cor
+	Content aware fill	Preenchimento sensível ao conteúdo
+	Conversion Options	Opções de conversão
+	Convert to Working CMYK	Converter para CMYK de trabalho
+	Convert to Working Gray	Converter para cinzento de trabalho
+	Convert to Working RGB	Converter para RGB de trabalho
+	Cooling Filter (80)	Filtro Frio (80)
+	Cooling Filter (82)	Filtro Frio (82)
+	Cooling Filter (LBB)	Filtro Frio (LBB)
+	Copyright status	Estado de copyright
+	Copyright url	URL de direitos de autor
+	Cylindrical	Cilíndrico
+	Delete Effect	Apagar efeito
+	Diagonal Lines	Linhas diagonais
+	Don't Enlarge	Não ampliar
+	Edge extension	Extensão de rebordos
+	Ellipse	Elipse
+	Equalize histogram	Equalizar histograma
+	Event	Evento
+	Everything	Tudo
+	Export Paths to File…	Exportar demarcadores para ficheiro…
+	Exposure gamma	Exposição e gama
+	Fill from History	Preencher a partir do histórico
+	Flatten	Achatar
+	Forced	Forçadas
+	Geometric correction	Correção geométrica
+	Halftone	Meio-tom
+	Hard light	Luz direta
+	Highlight Mode	Modo de luzes
+	Highlight compression	Compressão de luzes
+	Image Statistics…	Estatísticas da imagem…
+	Intent:	Objetivo:
+	Intersect	Intersetar
+	Linear burn	Superexposição linear
+	Linear dodge	Adição linear
+	Load Luminosity	Carregar luminosidade
+	Local adaptation	Adaptação local
+	Mask channel	Canal de máscara
+	Merged	Fundido
+	Missing Profiles:	Perfis em falta:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monotom
+	Move Effect Down	Mover efeito para baixo
+	Move Effect Up	Mover efeito para cima
+	New channel	Novo canal
+	Open document	Abrir documento
+	Palette	Paleta
+	Paper Noise	Ruído de papel
+	Place across first	Colocar primeiro na horizontal
+	Prefix	Prefixo
+	Preserve Embedded Profiles	Preservar perfis incorporados
+	Preserve transparency	Conservar transparência
+	Primaries	Primárias
+	Profile Mismatches:	Incompatibilidades de perfil:
+	Public domain	Domínio público
+	Quadtone	Quadritom
+	Remove ghosts	Remover fantasmas
+	Reposition	Reposicionar
+	Reset All Warning Dialogs	Repor todas as caixas de diálogo de aviso
+	Resolution Unit	Unidade de resolução
+	Rotate for best fit	Rodar para melhor ajuste
+	Same	Igual
+	Save document	Guardar documento
+	Script	Script
+	Selected only	Apenas selecionados
+	Shading	Sombreamento
+	Shadow Mode	Modo de sombra
+	Skin Tones	Tons de pele
+	Source 1 Channel	Canal de Origem 1
+	Source 1 Invert	Inverter Origem 1
+	Source 2 Channel	Canal de Origem 2
+	Source 2 Invert	Inverter Origem 2
+	Source channel	Canal de origem
+	Source invert	Inverter origem
+	Source layer	Camada de origem
+	Spectrum	Espectro
+	Spherical	Esférico
+	Start application	Iniciar aplicação
+	Stroke Emboss	Relevo de traçado
+	Structure	Estrutura
+	System Mac	Sistema (Mac OS)
+	System Windows	Sistema (Windows)
+	Target Layer Mask	Máscara de camada de destino
+	Tritone	Tritom
+	Use Black Point Compensation	Usar compensação de ponto negro
+	Use Dither (8-bit/channel images)	Usar pontilhado (imagens de 8 bits/canal)
+	Use open documents	Usar documentos abertos
+	Vignette removal	Remoção de vinheta
+	Visible only	Apenas visíveis
+	Warming Filter (81)	Filtro Quente (81)
+	Warming Filter (LBA)	Filtro Quente (LBA)
+	Weave	Entrelaçado
+	[Unnamed]	[Sem nome]
+	pixels/cm	píxeis/cm
+	pixels/inch	píxeis/polegada
+	All warning dialogs will be shown again	Todas as caixas de diálogo de aviso serão mostradas novamente
+	Could not use the magic wand because the target is a group.	Não foi possível utilizar a varinha mágica porque o destino é um grupo.
+	The preference could not be saved: {error}	Não foi possível guardar a preferência: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Aviso: nenhum pixel está selecionado mais de 50%. Os limites da seleção não serão visíveis.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Criámos uma nova camada com as suas edições para o ajudar a fazer alterações sem afetar o conteúdo original.

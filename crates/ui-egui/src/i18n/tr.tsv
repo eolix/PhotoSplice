@@ -1023,7 +1023,7 @@
 	Height:	Yükseklik:
 	Hide Auto Slices	Otomatik Dilimleri Gizle
 	Hide Properties	Özellikleri Gizle
-	Highlight Compression	Sıkıştırmayı Vurgula
+	Highlight Compression	Vurgu sıkıştırma
 	Highlight Priority	Önceliği Vurgula
 	Highlights	Vurgular
 	Home	Ana sayfa
@@ -4406,3 +4406,118 @@ shape	Appearance	Görünüm
 	Hide this layer	Bu katmanı gizle
 	Show this layer	Bu katmanı göster
 	Show/Hide all other layers	Diğer tüm katmanları göster/gizle
+	Ask When Opening	Açarken Sor
+	Author title	Yazar unvanı
+	Auto spacing	Otomatik aralık
+	Automatic (the display's profile)	Otomatik (ekranın profili)
+	Basic Paragraph	Temel Paragraf
+	Behind	Arkasında
+	Black Body	Siyah Cisim
+	Black White	Siyah, Beyaz
+	Blend Text Colors Using Gamma:	Metin Renklerini Gama Kullanarak Karıştır:
+	Bricks	Tuğlalar
+	Classic gradient	Klasik degrade
+	Close document	Belgeyi kapat
+	Collage	Kolaj
+	Color burn	Renk yanması
+	Color dodge	Renk soldurma
+	Content aware fill	İçeriğe uygun dolgu
+	Conversion Options	Dönüştürme Seçenekleri
+	Convert to Working CMYK	Çalışma CMYK'sine Dönüştür
+	Convert to Working Gray	Çalışma Grisine Dönüştür
+	Convert to Working RGB	Çalışma RGB'sine Dönüştür
+	Cooling Filter (80)	Soğutma Filtresi (80)
+	Cooling Filter (82)	Soğutma Filtresi (82)
+	Cooling Filter (LBB)	Soğutma Filtresi (LBB)
+	Copyright status	Telif hakkı durumu
+	Copyright url	Telif hakkı URL'si
+	Cylindrical	Silindirik
+	Delete Effect	Efekti Sil
+	Diagonal Lines	Çapraz Çizgiler
+	Don't Enlarge	Büyütme
+	Edge extension	Kenar uzantısı
+	Ellipse	Elips
+	Equalize histogram	Histogramı eşitle
+	Event	Olay
+	Everything	Her şey
+	Export Paths to File…	Yolları Dosyaya Aktar…
+	Exposure gamma	Pozlama ve gama
+	Fill from History	Geçmişten Doldur
+	Flatten	Düzleştir
+	Forced	Zorunlu
+	Geometric correction	Geometrik düzeltme
+	Halftone	Noktalı Resim
+	Hard light	Sert ışık
+	Highlight Mode	Vurgu Modu
+	Highlight compression	Vurgu sıkıştırma
+	Image Statistics…	Görüntü İstatistikleri…
+	Intent:	Amaç:
+	Intersect	Kesiştir
+	Linear burn	Doğrusal yanma
+	Linear dodge	Doğrusal soldurma
+	Load Luminosity	Parlaklığı Yükle
+	Local adaptation	Yerel uyarlama
+	Mask channel	Maske kanalı
+	Merged	Birleştirilmiş
+	Missing Profiles:	Eksik Profiller:
+	Monitor	Monitör
+	Monitor:	Monitör:
+	Monotone	Tek tonlu
+	Move Effect Down	Efekti Aşağı Taşı
+	Move Effect Up	Efekti Yukarı Taşı
+	New channel	Yeni kanal
+	Open document	Belge aç
+	Palette	Palet
+	Paper Noise	Kağıt Gürültüsü
+	Place across first	Önce yatay yerleştir
+	Prefix	Önek
+	Preserve Embedded Profiles	Gömülü Profilleri Koru
+	Preserve transparency	Şeffaflığı koru
+	Primaries	Ana renkler
+	Profile Mismatches:	Profil Uyuşmazlıkları:
+	Public domain	Kamu alanı
+	Quadtone	Dört tonlu
+	Remove ghosts	Hayaletleri kaldır
+	Reposition	Yeniden Konumlandır
+	Reset All Warning Dialogs	Tüm Uyarı İletişim Kutularını Sıfırla
+	Resolution Unit	Çözünürlük Birimi
+	Rotate for best fit	En iyi sığma için döndür
+	Same	Aynı
+	Save document	Belgeyi kaydet
+	Script	Komut dosyası
+	Selected only	Yalnızca seçili
+	Shading	Gölgelendirme
+	Shadow Mode	Gölge Modu
+	Skin Tones	Ten Tonları
+	Source 1 Channel	Kaynak 1 Kanalı
+	Source 1 Invert	Kaynak 1 Ters Çevirme
+	Source 2 Channel	Kaynak 2 Kanalı
+	Source 2 Invert	Kaynak 2 Ters Çevirme
+	Source channel	Kaynak kanalı
+	Source invert	Kaynak ters çevirme
+	Source layer	Kaynak katmanı
+	Spectrum	Spektrum
+	Spherical	Küresel
+	Start application	Uygulamayı başlat
+	Stroke Emboss	Kontur Kabartma
+	Structure	Yapı
+	System Mac	Sistem (Mac)
+	System Windows	Sistem (Windows)
+	Target Layer Mask	Hedef Katman Maskesi
+	Tritone	Üç tonlu
+	Use Black Point Compensation	Kara Nokta Telafisi Kullan
+	Use Dither (8-bit/channel images)	Titreşim Kullan (8 bit/kanal görüntüler)
+	Use open documents	Açık belgeleri kullan
+	Vignette removal	Vinyet kaldırma
+	Visible only	Yalnızca görünür
+	Warming Filter (81)	Isıtma Filtresi (81)
+	Warming Filter (LBA)	Isıtma Filtresi (LBA)
+	Weave	Örgü
+	[Unnamed]	[Adsız]
+	pixels/cm	piksel/cm
+	pixels/inch	piksel/inç
+	All warning dialogs will be shown again	Tüm uyarı iletişim kutuları yeniden gösterilecek
+	Could not use the magic wand because the target is a group.	Hedef bir grup olduğundan sihirli değnek kullanılamadı.
+	The preference could not be saved: {error}	Tercih kaydedilemedi: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Uyarı: Hiçbir piksel %50'den fazla seçili değil. Seçim kenarları görünmeyecek.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Orijinal içeriği etkilemeden değişiklik yapabilmeniz için düzenlemelerinizle yeni bir katman oluşturduk.

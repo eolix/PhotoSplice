@@ -1023,7 +1023,7 @@
 	Height:	Lartësia:
 	Hide Auto Slices	Fshih pjesët automatike
 	Hide Properties	Fshih Vetitë
-	Highlight Compression	Theksoni kompresimin
+	Highlight Compression	Ngjeshja e ndriçimeve
 	Highlight Priority	Thekso Prioritetin
 	Highlights	Pikat kryesore
 	Home	Shtëpi
@@ -4399,3 +4399,118 @@ shape	Appearance	Pamja
 	Hide this layer	Fshih këtë shtresë
 	Show this layer	Shfaq këtë shtresë
 	Show/Hide all other layers	Shfaq/fshih të gjitha shtresat e tjera
+	Ask When Opening	Pyet gjatë hapjes
+	Author title	Titulli i autorit
+	Auto spacing	Hapësirë automatike
+	Automatic (the display's profile)	Automatik (profili i ekranit)
+	Basic Paragraph	Paragraf bazë
+	Behind	Prapa
+	Black Body	Trup i zi
+	Black White	E zezë, e bardhë
+	Blend Text Colors Using Gamma:	Përziej ngjyrat e tekstit duke përdorur gama:
+	Bricks	Tulla
+	Classic gradient	Gradient klasik
+	Close document	Mbyll dokumentin
+	Collage	Kolazh
+	Color burn	Djegie ngjyre
+	Color dodge	Shmangie ngjyre
+	Content aware fill	Mbushje në bazë të përmbajtjes
+	Conversion Options	Opsionet e konvertimit
+	Convert to Working CMYK	Konverto në CMYK të punës
+	Convert to Working Gray	Konverto në gri të punës
+	Convert to Working RGB	Konverto në RGB të punës
+	Cooling Filter (80)	Filtër Ftohës (80)
+	Cooling Filter (82)	Filtër Ftohës (82)
+	Cooling Filter (LBB)	Filtër Ftohës (LBB)
+	Copyright status	Statusi i të drejtave të autorit
+	Copyright url	URL e të drejtave të autorit
+	Cylindrical	Cilindrik
+	Delete Effect	Fshi efektin
+	Diagonal Lines	Vija diagonale
+	Don't Enlarge	Mos zmadho
+	Edge extension	Zgjatje e skajeve
+	Ellipse	Elips
+	Equalize histogram	Barazo histogramin
+	Event	Ngjarja
+	Everything	Gjithçka
+	Export Paths to File…	Eksporto rrugët në skedar…
+	Exposure gamma	Ekspozimi dhe gama
+	Fill from History	Mbush nga historia
+	Flatten	Rrafsho
+	Forced	Të detyruara
+	Geometric correction	Korrigjim gjeometrik
+	Halftone	Gjysmëton
+	Hard light	Dritë e fortë
+	Highlight Mode	Modaliteti i ndriçimeve
+	Highlight compression	Ngjeshja e ndriçimeve
+	Image Statistics…	Statistikat e imazhit…
+	Intent:	Qëllimi:
+	Intersect	Kryqëzim
+	Linear burn	Djegie lineare
+	Linear dodge	Shmangie lineare
+	Load Luminosity	Ngarko ndriçimin
+	Local adaptation	Përshtatje lokale
+	Mask channel	Kanali i maskës
+	Merged	E bashkuar
+	Missing Profiles:	Profilet që mungojnë:
+	Monitor	Monitori
+	Monitor:	Monitori:
+	Monotone	Monoton
+	Move Effect Down	Zhvendos efektin poshtë
+	Move Effect Up	Zhvendos efektin lart
+	New channel	Kanal i ri
+	Open document	Hap dokumentin
+	Palette	Paleta
+	Paper Noise	Zhurmë letre
+	Place across first	Vendos fillimisht horizontalisht
+	Prefix	Parashtesa
+	Preserve Embedded Profiles	Ruaj profilet e ngulitura
+	Preserve transparency	Ruaj transparencën
+	Primaries	Ngjyrat parësore
+	Profile Mismatches:	Mospërputhjet e profileve:
+	Public domain	Pronë publike
+	Quadtone	Katërton
+	Remove ghosts	Hiq fantazmat
+	Reposition	Ripozicionim
+	Reset All Warning Dialogs	Rivendos të gjitha dialogët e paralajmërimit
+	Resolution Unit	Njësia e rezolucionit
+	Rotate for best fit	Rrotullo për përshtatjen më të mirë
+	Same	E njëjta
+	Save document	Ruaj dokumentin
+	Script	Skripti
+	Selected only	Vetëm të përzgjedhurat
+	Shading	Hijëzimi
+	Shadow Mode	Modaliteti i hijeve
+	Skin Tones	Tonet e lëkurës
+	Source 1 Channel	Kanali i Burimit 1
+	Source 1 Invert	Inverto Burimin 1
+	Source 2 Channel	Kanali i Burimit 2
+	Source 2 Invert	Inverto Burimin 2
+	Source channel	Kanali burim
+	Source invert	Inverto burimin
+	Source layer	Shtresa burim
+	Spectrum	Spektri
+	Spherical	Sferik
+	Start application	Nis aplikacionin
+	Stroke Emboss	Stampim i konturit
+	Structure	Struktura
+	System Mac	Sistemi (Mac)
+	System Windows	Sistemi (Windows)
+	Target Layer Mask	Maska e shtresës së synuar
+	Tritone	Triton
+	Use Black Point Compensation	Përdor kompensimin e pikës së zezë
+	Use Dither (8-bit/channel images)	Përdor dither (imazhe 8-bit/kanal)
+	Use open documents	Përdor dokumentet e hapura
+	Vignette removal	Heqje e vinjetës
+	Visible only	Vetëm të dukshmet
+	Warming Filter (81)	Filtër Ngrohës (81)
+	Warming Filter (LBA)	Filtër Ngrohës (LBA)
+	Weave	Thurje
+	[Unnamed]	[Pa emër]
+	pixels/cm	piksele/cm
+	pixels/inch	piksele/inç
+	All warning dialogs will be shown again	Të gjitha dialogët e paralajmërimit do të shfaqen përsëri
+	Could not use the magic wand because the target is a group.	Nuk mund të përdorej shkopi magjik sepse objektivi është një grup.
+	The preference could not be saved: {error}	Preferenca nuk mund të ruhej: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Paralajmërim: Asnjë piksel nuk është i përzgjedhur më shumë se 50%. Skajet e përzgjedhjes nuk do të jenë të dukshme.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Krijuam një shtresë të re me ndryshimet tuaja për t'ju ndihmuar të bëni ndryshime pa prekur përmbajtjen origjinale.

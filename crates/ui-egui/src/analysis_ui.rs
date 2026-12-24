@@ -701,13 +701,15 @@ pub fn windows(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 egui::Grid::new("mlog-grid").striped(true).spacing(vec2(10.0, 2.0)).show(ui, |ui| {
                     for c in &cols {
                         let name = photosplice_engine::analysis_cmds::COLUMNS.iter().find(|x| x.0 == *c).map_or(*c, |x| x.1);
-                        ui.label(RichText::new(name).color(t.text_dim).size(10.5).strong());
+                        ui.label(RichText::new(tl!(name)).color(t.text_dim).size(10.5).strong());
                     }
                     ui.end_row();
                     for r in &rows {
                         let on = sel.contains(&r.id);
                         for (k, c) in cols.iter().enumerate() {
                             let v = r.values.get(*c).map(|v| match v {
+                                // The source is the engine's English name of the tool or selection.
+                                Value::String(s) if *c == "source" => tl!(s).to_string(),
                                 Value::String(s) => s.clone(),
                                 Value::Null => String::new(),
                                 other => other.to_string(),
@@ -870,7 +872,7 @@ fn dialog(app: &mut PhotospliceApp, ctx: &egui::Context) {
         _ => "Measurement Scale Marker",
     };
     let mut result: Option<bool> = None;
-    egui::Window::new(title)
+    egui::Window::new(tl!(title))
         .id(egui::Id::new("analysis-dialog"))
         .collapsible(false)
         .resizable(false)

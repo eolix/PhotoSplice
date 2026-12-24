@@ -1023,7 +1023,7 @@
 	Height:	Kõrgus:
 	Hide Auto Slices	Peida automaatsed lõigud
 	Hide Properties	Peida omadused
-	Highlight Compression	Tõstke esile Compression
+	Highlight Compression	Heledate alade tihendamine
 	Highlight Priority	Tõstke esile Priority
 	Highlights	Heledad
 	Home	Kodu
@@ -4399,3 +4399,118 @@ shape	Appearance	Välimus
 	Hide this layer	Peida see kiht
 	Show this layer	Näita seda kihti
 	Show/Hide all other layers	Näita/peida kõik teised kihid
+	Ask When Opening	Küsi avamisel
+	Author title	Autori ametinimetus
+	Auto spacing	Automaatne vahe
+	Automatic (the display's profile)	Automaatne (kuvari profiil)
+	Basic Paragraph	Põhilõik
+	Behind	Taha
+	Black Body	Must keha
+	Black White	Must, valge
+	Blend Text Colors Using Gamma:	Sega tekstivärvid gammaga:
+	Bricks	Tellised
+	Classic gradient	Klassikaline gradient
+	Close document	Sulge dokument
+	Collage	Kollaaž
+	Color burn	Värvi põlema
+	Color dodge	Color Dodge
+	Content aware fill	Sisupõhine täide
+	Conversion Options	Teisendussuvandid
+	Convert to Working CMYK	Teisenda töö-CMYK-ks
+	Convert to Working Gray	Teisenda tööhalliks
+	Convert to Working RGB	Teisenda töö-RGB-ks
+	Cooling Filter (80)	Jahutusfilter (80)
+	Cooling Filter (82)	Jahutusfilter (82)
+	Cooling Filter (LBB)	Jahutusfilter (LBB)
+	Copyright status	Autoriõiguse olek
+	Copyright url	Autoriõiguse URL
+	Cylindrical	Silindriline
+	Delete Effect	Kustuta efekt
+	Diagonal Lines	Diagonaaljooned
+	Don't Enlarge	Ära suurenda
+	Edge extension	Serva laiendus
+	Ellipse	Ellips
+	Equalize histogram	Histogrammi ühtlustamine
+	Event	Sündmus
+	Everything	Kõik
+	Export Paths to File…	Ekspordi teed faili…
+	Exposure gamma	Säritus ja gamma
+	Fill from History	Täida ajaloost
+	Flatten	Tasanda
+	Forced	Sunnitud
+	Geometric correction	Geomeetriline korrektsioon
+	Halftone	Pooltoon
+	Hard light	Kõva valgus
+	Highlight Mode	Heledate alade režiim
+	Highlight compression	Heledate alade tihendamine
+	Image Statistics…	Pildi statistika…
+	Intent:	Kavatsus:
+	Intersect	Lõikumine
+	Linear burn	Lineaarne põlema
+	Linear dodge	Lineaarne heledamaks muutmine
+	Load Luminosity	Laadi heledus
+	Local adaptation	Kohalik kohandamine
+	Mask channel	Maski kanal
+	Merged	Ühendatud
+	Missing Profiles:	Puuduvad profiilid:
+	Monitor	Kuvar
+	Monitor:	Kuvar:
+	Monotone	Ühetooniline
+	Move Effect Down	Liiguta efekt alla
+	Move Effect Up	Liiguta efekt üles
+	New channel	Uus kanal
+	Open document	Ava dokument
+	Palette	Palett
+	Paper Noise	Paberimüra
+	Place across first	Paiguta kõigepealt horisontaalselt
+	Prefix	Eesliide
+	Preserve Embedded Profiles	Säilita manustatud profiilid
+	Preserve transparency	Säilita läbipaistvus
+	Primaries	Põhivärvid
+	Profile Mismatches:	Profiilide mittevastavused:
+	Public domain	Avalik omand
+	Quadtone	Neljatooniline
+	Remove ghosts	Eemalda kummitused
+	Reposition	Ümberpaigutus
+	Reset All Warning Dialogs	Lähtesta kõik hoiatusdialoogid
+	Resolution Unit	Resolutsiooni ühik
+	Rotate for best fit	Pööra parima sobivuse järgi
+	Same	Sama
+	Save document	Salvesta dokument
+	Script	Skript
+	Selected only	Ainult valitud
+	Shading	Varjutus
+	Shadow Mode	Varjude režiim
+	Skin Tones	Nahatoonid
+	Source 1 Channel	Allika 1 kanal
+	Source 1 Invert	Allika 1 inversioon
+	Source 2 Channel	Allika 2 kanal
+	Source 2 Invert	Allika 2 inversioon
+	Source channel	Allika kanal
+	Source invert	Allika inversioon
+	Source layer	Allika kiht
+	Spectrum	Spekter
+	Spherical	Sfääriline
+	Start application	Rakenduse käivitamine
+	Stroke Emboss	Servajoone reljeef
+	Structure	Struktuur
+	System Mac	Süsteem (Mac OS)
+	System Windows	Süsteem (Windows)
+	Target Layer Mask	Sihtkihi mask
+	Tritone	Kolmetooniline
+	Use Black Point Compensation	Kasuta musta punkti kompenseerimist
+	Use Dither (8-bit/channel images)	Kasuta ditherit (8 bitti/kanal pildid)
+	Use open documents	Kasuta avatud dokumente
+	Vignette removal	Vinjeti eemaldamine
+	Visible only	Ainult nähtavad
+	Warming Filter (81)	Soojendusfilter (81)
+	Warming Filter (LBA)	Soojendusfilter (LBA)
+	Weave	Punutis
+	[Unnamed]	[Nimetu]
+	pixels/cm	pikslit/cm
+	pixels/inch	pikslit/toll
+	All warning dialogs will be shown again	Kõiki hoiatusdialooge kuvatakse uuesti
+	Could not use the magic wand because the target is a group.	Võlukeppi ei saanud kasutada, kuna sihtmärk on grupp.
+	The preference could not be saved: {error}	Eelistust ei saanud salvestada: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Hoiatus: ühtegi pikslit pole märgistatud üle 50%. Märgistuse servad ei ole nähtavad.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Lõime teie muudatustega uue kihi, et saaksite teha muudatusi algset sisu mõjutamata.

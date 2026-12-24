@@ -1023,7 +1023,7 @@
 	Height:	výška:
 	Hide Auto Slices	Skryť automatické rezy
 	Hide Properties	Skryť vlastnosti
-	Highlight Compression	Zvýraznite kompresiu
+	Highlight Compression	Kompresia svetiel
 	Highlight Priority	Zvýraznite prioritu
 	Highlights	Odlesky
 	Home	Domov
@@ -4399,3 +4399,118 @@ shape	Appearance	Vzhľad
 	Hide this layer	Skryť túto vrstvu
 	Show this layer	Zobraziť túto vrstvu
 	Show/Hide all other layers	Zobraziť/skryť všetky ostatné vrstvy
+	Ask When Opening	Spýtať sa pri otváraní
+	Author title	Titul autora
+	Auto spacing	Automatické medzery
+	Automatic (the display's profile)	Automaticky (profil displeja)
+	Basic Paragraph	Základný odsek
+	Behind	Za
+	Black Body	Čierne teleso
+	Black White	Čierna, biela
+	Blend Text Colors Using Gamma:	Miešať farby textu pomocou gamy:
+	Bricks	Tehly
+	Classic gradient	Klasický prechod
+	Close document	Zatvorenie dokumentu
+	Collage	Koláž
+	Color burn	Stmaviť farby
+	Color dodge	Zosvetliť farby
+	Content aware fill	Výplň podľa obsahu
+	Conversion Options	Možnosti prevodu
+	Convert to Working CMYK	Previesť na pracovný CMYK
+	Convert to Working Gray	Previesť na pracovnú sivú
+	Convert to Working RGB	Previesť na pracovný RGB
+	Cooling Filter (80)	Studený filter (80)
+	Cooling Filter (82)	Studený filter (82)
+	Cooling Filter (LBB)	Studený filter (LBB)
+	Copyright status	Stav autorských práv
+	Copyright url	URL autorských práv
+	Cylindrical	Valcové
+	Delete Effect	Odstrániť efekt
+	Diagonal Lines	Diagonálne čiary
+	Don't Enlarge	Nezväčšovať
+	Edge extension	Rozšírenie okrajov
+	Ellipse	Elipsa
+	Equalize histogram	Vyrovnanie histogramu
+	Event	Udalosť
+	Everything	Všetko
+	Export Paths to File…	Exportovať cesty do súboru…
+	Exposure gamma	Expozícia a gama
+	Fill from History	Vyplniť z histórie
+	Flatten	Do jednej vrstvy
+	Forced	Vynútené
+	Geometric correction	Geometrická korekcia
+	Halftone	Poltón
+	Hard light	Tvrdé svetlo
+	Highlight Mode	Režim svetiel
+	Highlight compression	Kompresia svetiel
+	Image Statistics…	Štatistika obrazu…
+	Intent:	Zámer:
+	Intersect	Prienik
+	Linear burn	Lineárne stmaviť
+	Linear dodge	Lineárne odčítanie
+	Load Luminosity	Načítať svetlosť
+	Local adaptation	Lokálna adaptácia
+	Mask channel	Kanál masky
+	Merged	Zlúčené
+	Missing Profiles:	Chýbajúce profily:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monotón
+	Move Effect Down	Posunúť efekt nadol
+	Move Effect Up	Posunúť efekt nahor
+	New channel	Nový kanál
+	Open document	Otvorenie dokumentu
+	Palette	Paleta
+	Paper Noise	Šum papiera
+	Place across first	Najprv vodorovne
+	Prefix	Predpona
+	Preserve Embedded Profiles	Zachovať vložené profily
+	Preserve transparency	Zachovať priehľadnosť
+	Primaries	Primárne farby
+	Profile Mismatches:	Nesúlad profilov:
+	Public domain	Voľné dielo
+	Quadtone	Kvadritón
+	Remove ghosts	Odstrániť duchov
+	Reposition	Premiestniť
+	Reset All Warning Dialogs	Obnoviť všetky dialógy upozornení
+	Resolution Unit	Jednotka rozlíšenia
+	Rotate for best fit	Otočiť pre najlepšie prispôsobenie
+	Same	Rovnaký
+	Save document	Uloženie dokumentu
+	Script	Skript
+	Selected only	Iba vybrané
+	Shading	Tieňovanie
+	Shadow Mode	Režim tieňov
+	Skin Tones	Odtiene pleti
+	Source 1 Channel	Kanál zdroja 1
+	Source 1 Invert	Invertovať zdroj 1
+	Source 2 Channel	Kanál zdroja 2
+	Source 2 Invert	Invertovať zdroj 2
+	Source channel	Zdrojový kanál
+	Source invert	Invertovať zdroj
+	Source layer	Zdrojová vrstva
+	Spectrum	Spektrum
+	Spherical	Guľové
+	Start application	Spustenie aplikácie
+	Stroke Emboss	Reliéf obrysu
+	Structure	Štruktúra
+	System Mac	Systémová Mac
+	System Windows	Systémová Windows
+	Target Layer Mask	Cieľová maska vrstvy
+	Tritone	Tritón
+	Use Black Point Compensation	Použiť kompenzáciu čierneho bodu
+	Use Dither (8-bit/channel images)	Použiť rastrovanie (obrazy 8 bitov/kanál)
+	Use open documents	Použiť otvorené dokumenty
+	Vignette removal	Odstránenie vignety
+	Visible only	Iba viditeľné
+	Warming Filter (81)	Teplý filter (81)
+	Warming Filter (LBA)	Teplý filter (LBA)
+	Weave	Väzba
+	[Unnamed]	[Bez názvu]
+	pixels/cm	pixely/cm
+	pixels/inch	pixely/palec
+	All warning dialogs will be shown again	Všetky dialógy upozornení sa budú znova zobrazovať
+	Could not use the magic wand because the target is a group.	Nástroj Magic Wand nie je možné použiť, pretože cieľom je skupina.
+	The preference could not be saved: {error}	Predvoľbu sa nepodarilo uložiť: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozornenie: Žiadne pixely nie sú vybraté na viac ako 50 %. Okraje výberu nebudú viditeľné.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Vytvorili sme novú vrstvu s vašimi úpravami, aby ste mohli robiť zmeny bez ovplyvnenia pôvodného obsahu.

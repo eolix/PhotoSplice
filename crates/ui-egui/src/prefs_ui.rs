@@ -1786,7 +1786,8 @@ fn shortcuts_body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<Strin
                 if tab == 0 && path.is_empty() && def.is_none() && cur.is_none() && alts.is_empty() {
                     continue;
                 }
-                let top = path.first().cloned().unwrap_or_else(|| tl!("Other").into());
+                // Shown in the UI language, as the menus show them.
+                let top = shown_path.first().cloned().unwrap_or_else(|| tl!("Other").into());
                 if top != last_top {
                     ui.label(RichText::new(&top).font(crate::theme::semibold(12.5)).color(t.text));
                     ui.label("");
@@ -1794,7 +1795,10 @@ fn shortcuts_body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<Strin
                     ui.end_row();
                     last_top = top;
                 }
-                let name = if path.len() > 1 { format!("{} › {}", path[1..].join(" › "), label) } else { label.clone() };
+                let name = match shown_path.get(1..).filter(|rest| !rest.is_empty()) {
+                    Some(rest) => format!("{} › {}", rest.join(" › "), shown_label),
+                    None => shown_label.clone(),
+                };
                 let sel = selected == *id;
                 if ui.selectable_label(sel, RichText::new(format!("   {name}")).color(t.text_dim)).clicked() {
                     selected = id.clone();

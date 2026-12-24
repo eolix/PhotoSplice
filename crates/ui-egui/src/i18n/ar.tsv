@@ -1023,7 +1023,7 @@
 	Height:	الارتفاع:
 	Hide Auto Slices	إخفاء الشرائح التلقائية
 	Hide Properties	إخفاء الخصائص
-	Highlight Compression	تسليط الضوء على الضغط
+	Highlight Compression	ضغط الإضاءات
 	Highlight Priority	تسليط الضوء على الأولوية
 	Highlights	تسليط الضوء
 	Home	الصفحة الرئيسية
@@ -4399,3 +4399,118 @@ shape	Appearance	المظهر
 	Hide this layer	إخفاء هذه الطبقة
 	Show this layer	إظهار هذه الطبقة
 	Show/Hide all other layers	إظهار/إخفاء جميع الطبقات الأخرى
+	Ask When Opening	السؤال عند الفتح
+	Author title	لقب المؤلف
+	Auto spacing	تباعد تلقائي
+	Automatic (the display's profile)	تلقائي (ملف تعريف الشاشة)
+	Basic Paragraph	فقرة أساسية
+	Behind	خلف
+	Black Body	الجسم الأسود
+	Black White	أسود، أبيض
+	Blend Text Colors Using Gamma:	دمج ألوان النص باستخدام غاما:
+	Bricks	طوب
+	Classic gradient	تدرج كلاسيكي
+	Close document	إغلاق المستند
+	Collage	كولاج
+	Color burn	حرق اللون
+	Color dodge	تفادي اللون
+	Content aware fill	تعبئة مدركة للمحتوى
+	Conversion Options	خيارات التحويل
+	Convert to Working CMYK	التحويل إلى CMYK العمل
+	Convert to Working Gray	التحويل إلى رمادي العمل
+	Convert to Working RGB	التحويل إلى RGB العمل
+	Cooling Filter (80)	فلتر تبريد (80)
+	Cooling Filter (82)	فلتر تبريد (82)
+	Cooling Filter (LBB)	فلتر تبريد (LBB)
+	Copyright status	حالة حقوق النشر
+	Copyright url	رابط حقوق النشر
+	Cylindrical	أسطواني
+	Delete Effect	حذف التأثير
+	Diagonal Lines	خطوط مائلة
+	Don't Enlarge	عدم التكبير
+	Edge extension	تمديد الحواف
+	Ellipse	قطع ناقص
+	Equalize histogram	معادلة المدرج التكراري
+	Event	الحدث
+	Everything	كل شيء
+	Export Paths to File…	تصدير المسارات إلى ملف…
+	Exposure gamma	التعرض وغاما
+	Fill from History	ملء من السجل
+	Flatten	تسطيح
+	Forced	إجباري
+	Geometric correction	التصحيح الهندسي
+	Halftone	نصف تون
+	Hard light	ضوء قوي
+	Highlight Mode	وضع الإضاءات
+	Highlight compression	ضغط الإضاءات
+	Image Statistics…	إحصائيات الصورة…
+	Intent:	نية التحويل:
+	Intersect	تقاطع
+	Linear burn	حرق خطي
+	Linear dodge	التفادي الخطي
+	Load Luminosity	تحميل الإضاءة
+	Local adaptation	التكيف المحلي
+	Mask channel	قناة القناع
+	Merged	مدمج
+	Missing Profiles:	الملفات الشخصية المفقودة:
+	Monitor	الشاشة
+	Monitor:	الشاشة:
+	Monotone	الفرز الأحادي
+	Move Effect Down	نقل التأثير إلى الأسفل
+	Move Effect Up	نقل التأثير إلى الأعلى
+	New channel	قناة جديدة
+	Open document	فتح المستند
+	Palette	لوحة الألوان
+	Paper Noise	ضجيج الورق
+	Place across first	الترتيب أفقيًا أولاً
+	Prefix	البادئة
+	Preserve Embedded Profiles	الحفاظ على الملفات الشخصية المضمنة
+	Preserve transparency	الحفاظ على الشفافية
+	Primaries	الألوان الأساسية
+	Profile Mismatches:	عدم تطابق الملفات الشخصية:
+	Public domain	الملك العام
+	Quadtone	الفرز الرباعي
+	Remove ghosts	إزالة الأشباح
+	Reposition	إعادة الوضع
+	Reset All Warning Dialogs	إعادة تعيين كل مربعات حوار التحذير
+	Resolution Unit	وحدة الدقة
+	Rotate for best fit	تدوير لأفضل ملاءمة
+	Same	نفسه
+	Save document	حفظ المستند
+	Script	البرنامج النصي
+	Selected only	المحدد فقط
+	Shading	التظليل
+	Shadow Mode	وضع الظل
+	Skin Tones	درجات لون البشرة
+	Source 1 Channel	قناة المصدر 1
+	Source 1 Invert	عكس المصدر 1
+	Source 2 Channel	قناة المصدر 2
+	Source 2 Invert	عكس المصدر 2
+	Source channel	قناة المصدر
+	Source invert	عكس المصدر
+	Source layer	الطبقة المصدر
+	Spectrum	الطيف
+	Spherical	كروي
+	Start application	بدء التطبيق
+	Stroke Emboss	نقش الحد
+	Structure	البنية
+	System Mac	النظام (Mac)
+	System Windows	النظام (Windows)
+	Target Layer Mask	قناع الطبقة الهدف
+	Tritone	الفرز الثلاثي
+	Use Black Point Compensation	استخدام تعويض النقطة السوداء
+	Use Dither (8-bit/channel images)	استخدام التردد (صور 8 بت/قناة)
+	Use open documents	استخدام المستندات المفتوحة
+	Vignette removal	إزالة التظليل المحيطي
+	Visible only	المرئي فقط
+	Warming Filter (81)	فلتر دافئ (81)
+	Warming Filter (LBA)	فلتر دافئ (LBA)
+	Weave	نسيج
+	[Unnamed]	[بلا اسم]
+	pixels/cm	بكسل/سم
+	pixels/inch	بكسل/بوصة
+	All warning dialogs will be shown again	سيتم عرض كل مربعات حوار التحذير مرة أخرى
+	Could not use the magic wand because the target is a group.	تعذر استخدام العصا السحرية لأن الهدف مجموعة.
+	The preference could not be saved: {error}	تعذر حفظ التفضيل: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	تحذير: لا توجد وحدات بكسل محددة بنسبة تزيد عن 50%. لن تكون حواف التحديد مرئية.
+	We created a new layer with your edits to help you make changes without affecting the original content.	أنشأنا طبقة جديدة تتضمن تعديلاتك لمساعدتك على إجراء التغييرات دون التأثير على المحتوى الأصلي.

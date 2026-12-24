@@ -1023,7 +1023,7 @@
 	Height:	Chiều cao:
 	Hide Auto Slices	Ẩn lát cắt tự động
 	Hide Properties	Ẩn thuộc tính
-	Highlight Compression	Làm nổi bật nén
+	Highlight Compression	Nén vùng sáng
 	Highlight Priority	Đánh dấu mức độ ưu tiên
 	Highlights	Điểm nổi bật
 	Home	Trang chủ
@@ -4402,3 +4402,118 @@ layerLabel	Red	Đỏ
 	Hide this layer	Ẩn lớp này
 	Show this layer	Hiện lớp này
 	Show/Hide all other layers	Hiện/ẩn tất cả các lớp khác
+	Ask When Opening	Hỏi khi mở
+	Author title	Chức danh tác giả
+	Auto spacing	Khoảng cách tự động
+	Automatic (the display's profile)	Tự động (hồ sơ của màn hình)
+	Basic Paragraph	Đoạn văn cơ bản
+	Behind	Phía sau
+	Black Body	Vật đen
+	Black White	Đen, Trắng
+	Blend Text Colors Using Gamma:	Hòa trộn màu chữ theo gamma:
+	Bricks	Gạch
+	Classic gradient	Chuyển sắc cổ điển
+	Close document	Đóng tài liệu
+	Collage	Cắt dán
+	Color burn	Ghi màu
+	Color dodge	Màu Dodge
+	Content aware fill	Tô nhận biết nội dung
+	Conversion Options	Tùy chọn chuyển đổi
+	Convert to Working CMYK	Chuyển sang CMYK làm việc
+	Convert to Working Gray	Chuyển sang xám làm việc
+	Convert to Working RGB	Chuyển sang RGB làm việc
+	Cooling Filter (80)	Bộ lọc lạnh (80)
+	Cooling Filter (82)	Bộ lọc lạnh (82)
+	Cooling Filter (LBB)	Bộ lọc lạnh (LBB)
+	Copyright status	Trạng thái bản quyền
+	Copyright url	URL bản quyền
+	Cylindrical	Hình trụ
+	Delete Effect	Xóa hiệu ứng
+	Diagonal Lines	Đường chéo
+	Don't Enlarge	Không phóng to
+	Edge extension	Mở rộng cạnh
+	Ellipse	Hình elip
+	Equalize histogram	Cân bằng biểu đồ tần suất
+	Event	Sự kiện
+	Everything	Tất cả
+	Export Paths to File…	Xuất Path ra tệp…
+	Exposure gamma	Phơi sáng và gamma
+	Fill from History	Tô từ lịch sử
+	Flatten	Làm phẳng
+	Forced	Bắt buộc
+	Geometric correction	Hiệu chỉnh hình học
+	Halftone	Bán tông
+	Hard light	Đèn rất sáng
+	Highlight Mode	Chế độ vùng sáng
+	Highlight compression	Nén vùng sáng
+	Image Statistics…	Thống kê hình ảnh…
+	Intent:	Phương thức chuyển màu:
+	Intersect	Giao nhau
+	Linear burn	Tuyến tính nóng
+	Linear dodge	Trộn tuyến tính (Linear Dodge)
+	Load Luminosity	Tải độ sáng
+	Local adaptation	Thích ứng cục bộ
+	Mask channel	Kênh mặt nạ
+	Merged	Đã hợp nhất
+	Missing Profiles:	Thiếu cấu hình:
+	Monitor	Màn hình
+	Monitor:	Màn hình:
+	Monotone	Một tông
+	Move Effect Down	Di chuyển hiệu ứng xuống
+	Move Effect Up	Di chuyển hiệu ứng lên
+	New channel	Kênh mới
+	Open document	Mở tài liệu
+	Palette	Bảng màu
+	Paper Noise	Nhiễu giấy
+	Place across first	Xếp theo hàng ngang trước
+	Prefix	Tiền tố
+	Preserve Embedded Profiles	Giữ hồ sơ nhúng
+	Preserve transparency	Giữ độ trong suốt
+	Primaries	Màu cơ bản
+	Profile Mismatches:	Cấu hình không khớp:
+	Public domain	Miền công cộng
+	Quadtone	Bốn tông
+	Remove ghosts	Loại bỏ bóng ma
+	Reposition	Định vị lại
+	Reset All Warning Dialogs	Đặt lại tất cả hộp thoại cảnh báo
+	Resolution Unit	Đơn vị độ phân giải
+	Rotate for best fit	Xoay để vừa nhất
+	Same	Giống nhau
+	Save document	Lưu tài liệu
+	Script	Tập lệnh
+	Selected only	Chỉ mục đã chọn
+	Shading	Tô bóng
+	Shadow Mode	Chế độ bóng
+	Skin Tones	Tông da
+	Source 1 Channel	Kênh nguồn 1
+	Source 1 Invert	Đảo ngược nguồn 1
+	Source 2 Channel	Kênh nguồn 2
+	Source 2 Invert	Đảo ngược nguồn 2
+	Source channel	Kênh nguồn
+	Source invert	Đảo ngược nguồn
+	Source layer	Lớp nguồn
+	Spectrum	Quang phổ
+	Spherical	Hình cầu
+	Start application	Khởi động ứng dụng
+	Stroke Emboss	Chạm nổi nét viền
+	Structure	Cấu trúc
+	System Mac	Hệ thống (Mac)
+	System Windows	Hệ thống (Windows)
+	Target Layer Mask	Mặt nạ lớp đích
+	Tritone	Ba tông
+	Use Black Point Compensation	Dùng bù điểm đen
+	Use Dither (8-bit/channel images)	Dùng hòa sắc (ảnh 8 bit/kênh)
+	Use open documents	Dùng các tài liệu đang mở
+	Vignette removal	Loại bỏ hiệu ứng mờ viền
+	Visible only	Chỉ mục hiển thị
+	Warming Filter (81)	Bộ lọc ấm (81)
+	Warming Filter (LBA)	Bộ lọc ấm (LBA)
+	Weave	Đan
+	[Unnamed]	[Không tên]
+	pixels/cm	pixel/cm
+	pixels/inch	pixel/inch
+	All warning dialogs will be shown again	Tất cả hộp thoại cảnh báo sẽ được hiển thị lại
+	Could not use the magic wand because the target is a group.	Không thể dùng cây đũa thần vì đối tượng đích là một nhóm.
+	The preference could not be saved: {error}	Không lưu được tùy chọn: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Cảnh báo: Không có pixel nào được chọn quá 50%. Đường viền vùng chọn sẽ không hiển thị.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Chúng tôi đã tạo một lớp mới chứa các chỉnh sửa của bạn để giúp bạn thay đổi mà không ảnh hưởng đến nội dung gốc.

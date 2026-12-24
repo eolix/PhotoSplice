@@ -219,7 +219,7 @@ pub fn toolbar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                                             let label_w = slot
                                                 .iter()
                                                 .map(|it| {
-                                                    ui.painter().layout_no_wrap(it.label().to_string(), egui::FontId::proportional(12.5), t.text).size().x
+                                                    ui.painter().layout_no_wrap(tl!(it.label()).to_string(), egui::FontId::proportional(12.5), t.text).size().x
                                                 })
                                                 .fold(0.0f32, f32::max);
                                             let fw = (label_w + 42.0 + 40.0).max(180.0);
@@ -245,7 +245,7 @@ pub fn toolbar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                                                 ui.painter().text(
                                                     pos2(r.left() + 42.0, r.center().y),
                                                     Align2::LEFT_CENTER,
-                                                    item.label(),
+                                                    tl!(item.label()),
                                                     egui::FontId::proportional(12.5),
                                                     t.text,
                                                 );
@@ -2917,7 +2917,8 @@ fn history(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                 12.0,
                 if is_redo { t.text_faint } else { t.icon },
             );
-            ui.painter().text(pos2(rect.left() + 58.0, rect.center().y), Align2::LEFT_CENTER, &e, egui::FontId::proportional(12.0), color);
+            // Step names are the engine's English labels, shown in the UI language.
+            ui.painter().text(pos2(rect.left() + 58.0, rect.center().y), Align2::LEFT_CENTER, tl!(&e), egui::FontId::proportional(12.0), color);
             if resp.clicked() && i != current {
                 target = Some(i);
             } else if resp.clicked() && selected_snap.is_some() {
@@ -4898,6 +4899,43 @@ mod type_flyout_tests {
         frame(&mut app, &ctx, 2.05, vec![pointer(row, false)]);
         assert_eq!(app.ui.tool, Tool::VerticalType);
         assert!(ctx.data(|d| d.get_temp::<(egui::Id, Rect)>(egui::Id::new("tool-flyout"))).is_none());
+    }
+
+    /// A tool flyout names its tools in the UI language, like the toolbar's tooltips: in
+    /// Simplified Chinese it listed them in English until one was picked.
+    #[test]
+    fn a_tool_flyout_names_its_tools_in_the_ui_language() {
+        let _language = crate::i18n::language_scope(crate::i18n::Lang::from_pref("zh-cn"));
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        let ctx = egui::Context::default();
+        PhotospliceApp::setup_context(&ctx, crate::theme::ThemeKind::ALL[0]);
+        frame(&mut app, &ctx, 0.0, vec![]);
+        // Open the Type slot's flyout, as a right-click does.
+        let index = TOOL_SECTIONS.iter().flat_map(|section| section.iter()).position(|slot| slot.contains(&Tool::Type)).unwrap();
+        let key = egui::Id::new(("tool-slot", index));
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new("tool-flyout"), (key, Rect::from_min_size(pos2(10.0, 400.0), vec2(30.0, 30.0)))));
+        // The flyout's first frame only sizes it: read the second.
+        frame(&mut app, &ctx, 0.1, vec![]);
+        let mut out = ctx.run_ui(
+            egui::RawInput { time: Some(0.2), screen_rect: Some(Rect::from_min_size(egui::Pos2::ZERO, vec2(1200.0, 1800.0))), ..Default::default() },
+            |ui| toolbar(&mut app, ui),
+        );
+        out.textures_delta.clear();
+        let texts: Vec<String> = out
+            .shapes
+            .iter()
+            .filter_map(|c| match &c.shape {
+                egui::Shape::Text(t) => Some(t.galley.text().to_string()),
+                _ => None,
+            })
+            .collect();
+        let zh = crate::i18n::Lang::from_pref("zh-cn");
+        for tool in [Tool::Type, Tool::VerticalType] {
+            let shown = crate::i18n::tr(zh, tool.label());
+            assert_ne!(shown, tool.label(), "{tool:?} has a Chinese name");
+            assert!(texts.iter().any(|t| t == shown), "{tool:?}: the flyout shows {shown}, not {texts:?}");
+            assert!(!texts.iter().any(|t| t == tool.label()), "{tool:?}: no English name left");
+        }
     }
 
     /// #4444: click and hold on Change Screen Mode opens its list like the tool flyouts, without

@@ -1023,7 +1023,7 @@
 	Height:	Alçada:
 	Hide Auto Slices	Amaga els talls automàtics
 	Hide Properties	Amaga les propietats
-	Highlight Compression	Ressaltar la compressió
+	Highlight Compression	Compressió de llums
 	Highlight Priority	Ressaltar la prioritat
 	Highlights	Ressaltats
 	Home	Casa
@@ -4399,3 +4399,118 @@ shape	Appearance	Aparença
 	Hide this layer	Amaga aquesta capa
 	Show this layer	Mostra aquesta capa
 	Show/Hide all other layers	Mostra/amaga totes les altres capes
+	Ask When Opening	Pregunta en obrir
+	Author title	Títol d'autor
+	Auto spacing	Espaiat automàtic
+	Automatic (the display's profile)	Automàtic (perfil de la pantalla)
+	Basic Paragraph	Paràgraf bàsic
+	Behind	Darrere
+	Black Body	Cos negre
+	Black White	Negre, Blanc
+	Blend Text Colors Using Gamma:	Fusiona els colors del text amb gamma:
+	Bricks	Maons
+	Classic gradient	Degradat clàssic
+	Close document	Tanca el document
+	Collage	Collage
+	Color burn	Crema de color
+	Color dodge	Aclareix de color
+	Content aware fill	Ompliment segons el contingut
+	Conversion Options	Opcions de conversió
+	Convert to Working CMYK	Converteix a CMYK de treball
+	Convert to Working Gray	Converteix a gris de treball
+	Convert to Working RGB	Converteix a RGB de treball
+	Cooling Filter (80)	Filtre fred (80)
+	Cooling Filter (82)	Filtre fred (82)
+	Cooling Filter (LBB)	Filtre fred (LBB)
+	Copyright status	Estat de copyright
+	Copyright url	URL de copyright
+	Cylindrical	Cilíndric
+	Delete Effect	Suprimeix l'efecte
+	Diagonal Lines	Línies diagonals
+	Don't Enlarge	No amplis
+	Edge extension	Extensió de vores
+	Ellipse	El·lipse
+	Equalize histogram	Iguala l'histograma
+	Event	Esdeveniment
+	Everything	Tot
+	Export Paths to File…	Exporta els camins a un fitxer…
+	Exposure gamma	Exposició i gamma
+	Fill from History	Omple des de l'historial
+	Flatten	Aplana
+	Forced	Forçats
+	Geometric correction	Correcció geomètrica
+	Halftone	Semitò
+	Hard light	Llum forta
+	Highlight Mode	Mode de llums
+	Highlight compression	Compressió de llums
+	Image Statistics…	Estadístiques de la imatge…
+	Intent:	Propòsit:
+	Intersect	Interseca
+	Linear burn	Crema lineal
+	Linear dodge	Aclariment lineal
+	Load Luminosity	Carrega la lluminositat
+	Local adaptation	Adaptació local
+	Mask channel	Canal de màscara
+	Merged	Fusionat
+	Missing Profiles:	Perfils absents:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monoton
+	Move Effect Down	Mou l'efecte avall
+	Move Effect Up	Mou l'efecte amunt
+	New channel	Canal nou
+	Open document	Obre el document
+	Palette	Paleta
+	Paper Noise	Soroll de paper
+	Place across first	Col·loca primer en horitzontal
+	Prefix	Prefix
+	Preserve Embedded Profiles	Conserva els perfils incrustats
+	Preserve transparency	Conserva la transparència
+	Primaries	Primaris
+	Profile Mismatches:	Inconsistències de perfil:
+	Public domain	Domini públic
+	Quadtone	Quadriton
+	Remove ghosts	Elimina els fantasmes
+	Reposition	Reposiciona
+	Reset All Warning Dialogs	Restableix tots els diàlegs d'avís
+	Resolution Unit	Unitat de resolució
+	Rotate for best fit	Gira per a un ajust òptim
+	Same	Igual
+	Save document	Desa el document
+	Script	Script
+	Selected only	Només seleccionats
+	Shading	Ombrejat
+	Shadow Mode	Mode d'ombres
+	Skin Tones	Tons de pell
+	Source 1 Channel	Canal d'origen 1
+	Source 1 Invert	Inverteix l'origen 1
+	Source 2 Channel	Canal d'origen 2
+	Source 2 Invert	Inverteix l'origen 2
+	Source channel	Canal d'origen
+	Source invert	Inverteix l'origen
+	Source layer	Capa d'origen
+	Spectrum	Espectre
+	Spherical	Esfèric
+	Start application	Inicia l'aplicació
+	Stroke Emboss	Relleu de traç
+	Structure	Estructura
+	System Mac	Sistema (Mac OS)
+	System Windows	Sistema (Windows)
+	Target Layer Mask	Màscara de capa de destinació
+	Tritone	Triton
+	Use Black Point Compensation	Utilitza la compensació del punt negre
+	Use Dither (8-bit/channel images)	Utilitza el tramat (imatges de 8 bits/canal)
+	Use open documents	Utilitza els documents oberts
+	Vignette removal	Eliminació de la vinyeta
+	Visible only	Només visibles
+	Warming Filter (81)	Filtre càlid (81)
+	Warming Filter (LBA)	Filtre càlid (LBA)
+	Weave	Teixit
+	[Unnamed]	[Sense nom]
+	pixels/cm	píxels/cm
+	pixels/inch	píxels/polzada
+	All warning dialogs will be shown again	Es tornaran a mostrar tots els diàlegs d'avís
+	Could not use the magic wand because the target is a group.	No s'ha pogut utilitzar la vareta màgica perquè la destinació és un grup.
+	The preference could not be saved: {error}	No s'ha pogut desar la preferència: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avís: cap píxel no està seleccionat més del 50%. Les vores de la selecció no seran visibles.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Hem creat una capa nova amb les vostres edicions perquè pugueu fer canvis sense afectar el contingut original.

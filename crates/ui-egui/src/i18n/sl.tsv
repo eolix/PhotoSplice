@@ -1023,7 +1023,7 @@
 	Height:	Višina:
 	Hide Auto Slices	Skrij samodejne rezine
 	Hide Properties	Skrij lastnosti
-	Highlight Compression	Označite Stiskanje
+	Highlight Compression	Stiskanje svetlih delov
 	Highlight Priority	Označite prednost
 	Highlights	Svetli toni
 	Home	domov
@@ -4399,3 +4399,118 @@ shape	Appearance	Videz
 	Hide this layer	Skrij to plast
 	Show this layer	Pokaži to plast
 	Show/Hide all other layers	Pokaži/skrij vse ostale plasti
+	Ask When Opening	Vprašaj ob odpiranju
+	Author title	Naziv avtorja
+	Auto spacing	Samodejni razmik
+	Automatic (the display's profile)	Samodejno (profil zaslona)
+	Basic Paragraph	Osnovni odstavek
+	Behind	Za
+	Black Body	Črno telo
+	Black White	Črna, bela
+	Blend Text Colors Using Gamma:	Mešaj barve besedila z gamo:
+	Bricks	Opeke
+	Classic gradient	Klasični preliv
+	Close document	Zapiranje dokumenta
+	Collage	Kolaž
+	Color burn	Vžgi barvo
+	Color dodge	Izogni se barvam
+	Content aware fill	Zapolnitev glede na vsebino
+	Conversion Options	Možnosti pretvorbe
+	Convert to Working CMYK	Pretvori v delovni CMYK
+	Convert to Working Gray	Pretvori v delovno sivo
+	Convert to Working RGB	Pretvori v delovni RGB
+	Cooling Filter (80)	Hladni filter (80)
+	Cooling Filter (82)	Hladni filter (82)
+	Cooling Filter (LBB)	Hladni filter (LBB)
+	Copyright status	Stanje avtorskih pravic
+	Copyright url	URL avtorskih pravic
+	Cylindrical	Valjasto
+	Delete Effect	Izbriši učinek
+	Diagonal Lines	Diagonalne črte
+	Don't Enlarge	Ne povečuj
+	Edge extension	Podaljšanje robov
+	Ellipse	Elipsa
+	Equalize histogram	Izenačitev histograma
+	Event	Dogodek
+	Everything	Vse
+	Export Paths to File…	Izvozi poti v datoteko…
+	Exposure gamma	Osvetlitev in gama
+	Fill from History	Zapolni iz zgodovine
+	Flatten	Združi plasti
+	Forced	Vsiljeno
+	Geometric correction	Geometrijski popravek
+	Halftone	Polton
+	Hard light	Trda svetloba
+	Highlight Mode	Način svetlih delov
+	Highlight compression	Stiskanje svetlih delov
+	Image Statistics…	Statistika slike…
+	Intent:	Namen:
+	Intersect	Presek
+	Linear burn	Vžgi linearno
+	Linear dodge	Linearno zatemnjevanje
+	Load Luminosity	Naloži svetlost
+	Local adaptation	Lokalna prilagoditev
+	Mask channel	Kanal maske
+	Merged	Združeno
+	Missing Profiles:	Manjkajoči profili:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Enotonsko
+	Move Effect Down	Premakni učinek navzdol
+	Move Effect Up	Premakni učinek navzgor
+	New channel	Nov kanal
+	Open document	Odpiranje dokumenta
+	Palette	Paleta
+	Paper Noise	Šum papirja
+	Place across first	Najprej vodoravno
+	Prefix	Predpona
+	Preserve Embedded Profiles	Ohrani vdelane profile
+	Preserve transparency	Ohrani prosojnost
+	Primaries	Primarne barve
+	Profile Mismatches:	Neujemanja profilov:
+	Public domain	Javna last
+	Quadtone	Štiritonsko
+	Remove ghosts	Odstrani duhove
+	Reposition	Premesti
+	Reset All Warning Dialogs	Ponastavi vsa opozorilna pogovorna okna
+	Resolution Unit	Enota ločljivosti
+	Rotate for best fit	Zasukaj za najboljše prileganje
+	Same	Enako
+	Save document	Shranjevanje dokumenta
+	Script	Skript
+	Selected only	Samo izbrano
+	Shading	Senčenje
+	Shadow Mode	Način senc
+	Skin Tones	Kožni toni
+	Source 1 Channel	Izvorni kanal 1
+	Source 1 Invert	Obrni vir 1
+	Source 2 Channel	Izvorni kanal 2
+	Source 2 Invert	Obrni vir 2
+	Source channel	Izvorni kanal
+	Source invert	Obrni vir
+	Source layer	Izvorni sloj
+	Spectrum	Spekter
+	Spherical	Sferično
+	Start application	Zagon aplikacije
+	Stroke Emboss	Izbočenje obrobe
+	Structure	Struktura
+	System Mac	Sistemska Mac
+	System Windows	Sistemska Windows
+	Target Layer Mask	Ciljna maska plasti
+	Tritone	Tritonsko
+	Use Black Point Compensation	Uporabi kompenzacijo črne točke
+	Use Dither (8-bit/channel images)	Uporabi razpršitev (slike z 8 biti/kanal)
+	Use open documents	Uporabi odprte dokumente
+	Vignette removal	Odstranitev vinjete
+	Visible only	Samo vidno
+	Warming Filter (81)	Topli filter (81)
+	Warming Filter (LBA)	Topli filter (LBA)
+	Weave	Tkanje
+	[Unnamed]	[Brez imena]
+	pixels/cm	slikovne točke/cm
+	pixels/inch	slikovne točke/palec
+	All warning dialogs will be shown again	Vsa opozorilna pogovorna okna bodo znova prikazana
+	Could not use the magic wand because the target is a group.	Orodja za čarobno palico ni mogoče uporabiti, ker je cilj skupina.
+	The preference could not be saved: {error}	Preference ni bilo mogoče shraniti: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Opozorilo: nobena slikovna pika ni izbrana več kot 50 %. Robovi izbire ne bodo vidni.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Ustvarili smo novo plast z vašimi urejanji, da lahko spreminjate brez vpliva na izvirno vsebino.

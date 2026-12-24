@@ -372,7 +372,32 @@ pub fn t(s: &str) -> &str {
 
 /// Translate an English UI string; unknown strings come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
+    #[cfg(test)]
+    LOOKED_UP.with(|r| {
+        if let Some(seen) = r.borrow_mut().as_mut() {
+            seen.insert(s.to_string());
+        }
+    });
     lang.catalog().plain(s).unwrap_or(s)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Every string asked for while [`record_lookups`] is on (the translation crawl).
+    static LOOKED_UP: std::cell::RefCell<Option<std::collections::BTreeSet<String>>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Starts recording the strings this thread asks to translate, or stops and returns them.
+#[cfg(test)]
+pub(crate) fn record_lookups(on: bool) -> Option<std::collections::BTreeSet<String>> {
+    LOOKED_UP.with(|r| {
+        let mut r = r.borrow_mut();
+        let seen = r.take();
+        if on {
+            *r = Some(std::collections::BTreeSet::new());
+        }
+        seen
+    })
 }
 
 /// Like [`tr`], for an English string that needs a disambiguating `context`.
@@ -654,3 +679,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "crawl_tests.rs"]
+mod crawl_tests;

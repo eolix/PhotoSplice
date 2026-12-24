@@ -1023,7 +1023,7 @@
 	Height:	Visina:
 	Hide Auto Slices	Sakrij automatske odsječke
 	Hide Properties	Sakrij svojstva
-	Highlight Compression	Označite kompresiju
+	Highlight Compression	Kompresija svijetlih tonova
 	Highlight Priority	Istakni Prioritet
 	Highlights	Naglasci
 	Home	Dom
@@ -4399,3 +4399,118 @@ shape	Appearance	Izgled
 	Hide this layer	Sakrij ovaj sloj
 	Show this layer	Prikaži ovaj sloj
 	Show/Hide all other layers	Prikaži/sakrij sve ostale slojeve
+	Ask When Opening	Pitaj prilikom otvaranja
+	Author title	Titula autora
+	Auto spacing	Automatski razmaci
+	Automatic (the display's profile)	Automatski (profil zaslona)
+	Basic Paragraph	Osnovni odlomak
+	Behind	Iza
+	Black Body	Crno tijelo
+	Black White	Crno, bijelo
+	Blend Text Colors Using Gamma:	Stapaj boje teksta pomoću game:
+	Bricks	Cigle
+	Classic gradient	Klasični gradijent
+	Close document	Zatvaranje dokumenta
+	Collage	Kolaž
+	Color burn	Gorenje boje
+	Color dodge	Izbjegavanje boje
+	Content aware fill	Ispuna prema sadržaju
+	Conversion Options	Mogućnosti pretvorbe
+	Convert to Working CMYK	Pretvori u radni CMYK
+	Convert to Working Gray	Pretvori u radnu sivu
+	Convert to Working RGB	Pretvori u radni RGB
+	Cooling Filter (80)	Filter za hlađenje (80)
+	Cooling Filter (82)	Filter za hlađenje (82)
+	Cooling Filter (LBB)	Filter za hlađenje (LBB)
+	Copyright status	Status autorskih prava
+	Copyright url	URL autorskih prava
+	Cylindrical	Cilindrično
+	Delete Effect	Izbriši efekt
+	Diagonal Lines	Dijagonalne linije
+	Don't Enlarge	Nemoj povećavati
+	Edge extension	Proširenje ruba
+	Ellipse	Elipsa
+	Equalize histogram	Izjednačavanje histograma
+	Event	Događaj
+	Everything	Sve
+	Export Paths to File…	Izvezi putanje u datoteku…
+	Exposure gamma	Ekspozicija i gama
+	Fill from History	Ispuna iz povijesti
+	Flatten	Spoji sve slojeve
+	Forced	Prisilne
+	Geometric correction	Geometrijska korekcija
+	Halftone	Poluton
+	Hard light	Teško svjetlo
+	Highlight Mode	Način svijetlih tonova
+	Highlight compression	Kompresija svijetlih tonova
+	Image Statistics…	Statistika slike…
+	Intent:	Namjera:
+	Intersect	Presjek
+	Linear burn	Linearno gorenje
+	Linear dodge	Linearno posvijetli
+	Load Luminosity	Učitaj luminoznost
+	Local adaptation	Lokalna prilagodba
+	Mask channel	Kanal maske
+	Merged	Spojeno
+	Missing Profiles:	Nedostajući profili:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monoton
+	Move Effect Down	Pomakni efekt dolje
+	Move Effect Up	Pomakni efekt gore
+	New channel	Novi kanal
+	Open document	Otvaranje dokumenta
+	Palette	Paleta
+	Paper Noise	Šum papira
+	Place across first	Najprije vodoravno
+	Prefix	Prefiks
+	Preserve Embedded Profiles	Zadrži ugrađene profile
+	Preserve transparency	Zadrži prozirnost
+	Primaries	Primarne boje
+	Profile Mismatches:	Nepodudaranja profila:
+	Public domain	Javno dobro
+	Quadtone	Kvadroton
+	Remove ghosts	Ukloni duhove
+	Reposition	Premjesti
+	Reset All Warning Dialogs	Poništi sve dijaloge upozorenja
+	Resolution Unit	Jedinica razlučivosti
+	Rotate for best fit	Zakreni za najbolje uklapanje
+	Same	Isto
+	Save document	Spremanje dokumenta
+	Script	Skripta
+	Selected only	Samo odabrano
+	Shading	Sjenčanje
+	Shadow Mode	Način sjena
+	Skin Tones	Tonovi kože
+	Source 1 Channel	Kanal izvora 1
+	Source 1 Invert	Invertiraj izvor 1
+	Source 2 Channel	Kanal izvora 2
+	Source 2 Invert	Invertiraj izvor 2
+	Source channel	Izvorni kanal
+	Source invert	Invertiraj izvor
+	Source layer	Izvorni sloj
+	Spectrum	Spektar
+	Spherical	Sferično
+	Start application	Pokretanje aplikacije
+	Stroke Emboss	Reljef obruba
+	Structure	Struktura
+	System Mac	Sustavna Mac
+	System Windows	Sustavna Windows
+	Target Layer Mask	Ciljna maska sloja
+	Tritone	Triton
+	Use Black Point Compensation	Koristi kompenzaciju crne točke
+	Use Dither (8-bit/channel images)	Koristi diteriranje (slike s 8 bita po kanalu)
+	Use open documents	Koristi otvorene dokumente
+	Vignette removal	Uklanjanje vinjete
+	Visible only	Samo vidljivo
+	Warming Filter (81)	Filter za toplinu (81)
+	Warming Filter (LBA)	Filter za toplinu (LBA)
+	Weave	Tkanje
+	[Unnamed]	[Bez naziva]
+	pixels/cm	pikseli/cm
+	pixels/inch	pikseli/inč
+	All warning dialogs will be shown again	Svi dijalozi upozorenja ponovno će se prikazivati
+	Could not use the magic wand because the target is a group.	Nije moguće koristiti čarobni štapić jer je cilj grupa.
+	The preference could not be saved: {error}	Postavku nije moguće spremiti: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozorenje: nijedan piksel nije odabran više od 50 %. Rubovi odabira neće biti vidljivi.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Stvorili smo novi sloj s vašim izmjenama kako biste mogli unositi promjene bez utjecaja na izvorni sadržaj.

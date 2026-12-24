@@ -935,7 +935,7 @@
 	Dismiss	Hylkää
 	Display P3	Näyttö P3
 	Display Text	Näytä teksti
-	Dither	Nauraa
+	Dither	Ditherointi
 	Divide…	Pilko osiin…
 	Document	Asiakirja
 	Don't Save	Älä Tallenna
@@ -1023,7 +1023,7 @@
 	Height:	Korkeus:
 	Hide Auto Slices	Piilota Auto Slices
 	Hide Properties	Piilota ominaisuudet
-	Highlight Compression	Korosta pakkaus
+	Highlight Compression	Valokohtien pakkaus
 	Highlight Priority	Korosta Priority
 	Highlights	Korostukset
 	Home	Kotiin
@@ -4399,3 +4399,118 @@ shape	Appearance	Ulkonäkö
 	Hide this layer	Piilota tämä taso
 	Show this layer	Näytä tämä taso
 	Show/Hide all other layers	Näytä/piilota kaikki muut tasot
+	Ask When Opening	Kysy avattaessa
+	Author title	Tekijän titteli
+	Auto spacing	Automaattinen välistys
+	Automatic (the display's profile)	Automaattinen (näytön profiili)
+	Basic Paragraph	Peruskappale
+	Behind	Taakse
+	Black Body	Musta kappale
+	Black White	Musta, valkoinen
+	Blend Text Colors Using Gamma:	Sekoita tekstin värit gammalla:
+	Bricks	Tiilet
+	Classic gradient	Klassinen liukuväri
+	Close document	Sulje asiakirja
+	Collage	Kollaasi
+	Color burn	Värilisävalotus
+	Color dodge	Värivarjostus
+	Content aware fill	Sisältötietoinen täyttö
+	Conversion Options	Muunnosasetukset
+	Convert to Working CMYK	Muunna työskentely-CMYK:ksi
+	Convert to Working Gray	Muunna työskentelyharmaaksi
+	Convert to Working RGB	Muunna työskentely-RGB:ksi
+	Cooling Filter (80)	Viilennyssuodatin (80)
+	Cooling Filter (82)	Viilennyssuodatin (82)
+	Cooling Filter (LBB)	Viilennyssuodatin (LBB)
+	Copyright status	Tekijänoikeuden tila
+	Copyright url	Tekijänoikeuden URL
+	Cylindrical	Sylinterimäinen
+	Delete Effect	Poista tehoste
+	Diagonal Lines	Vinoviivat
+	Don't Enlarge	Älä suurenna
+	Edge extension	Reunan laajennus
+	Ellipse	Ellipsi
+	Equalize histogram	Tasaa histogrammi
+	Event	Tapahtuma
+	Everything	Kaikki
+	Export Paths to File…	Vie polut tiedostoon…
+	Exposure gamma	Valotus ja gamma
+	Fill from History	Täytä historiasta
+	Flatten	Litistä
+	Forced	Pakotettu
+	Geometric correction	Geometrinen korjaus
+	Halftone	Puolisävy
+	Hard light	Kova valo
+	Highlight Mode	Valokohtien tila
+	Highlight compression	Valokohtien pakkaus
+	Image Statistics…	Kuvan tilastot…
+	Intent:	Muunnostapa:
+	Intersect	Leikkaa
+	Linear burn	Lineaarinen lisävalotus
+	Linear dodge	Lineaarinen vähennys
+	Load Luminosity	Lataa luminanssi
+	Local adaptation	Paikallinen mukautus
+	Mask channel	Maskikanava
+	Merged	Yhdistetty
+	Missing Profiles:	Puuttuvat profiilit:
+	Monitor	Näyttö
+	Monitor:	Näyttö:
+	Monotone	Yksisävy
+	Move Effect Down	Siirrä tehostetta alas
+	Move Effect Up	Siirrä tehostetta ylös
+	New channel	Uusi kanava
+	Open document	Avaa asiakirja
+	Palette	Paletti
+	Paper Noise	Paperikohina
+	Place across first	Sijoita ensin vaakasuunnassa
+	Prefix	Etuliite
+	Preserve Embedded Profiles	Säilytä upotetut profiilit
+	Preserve transparency	Säilytä läpinäkyvyys
+	Primaries	Perusvärit
+	Profile Mismatches:	Profiilien ristiriidat:
+	Public domain	Julkinen omaisuus
+	Quadtone	Nelisävy
+	Remove ghosts	Poista haamukuvat
+	Reposition	Siirrä
+	Reset All Warning Dialogs	Palauta kaikki varoitusikkunat
+	Resolution Unit	Resoluution yksikkö
+	Rotate for best fit	Pyöritä parhaan sovituksen mukaan
+	Same	Sama
+	Save document	Tallenna asiakirja
+	Script	Skripti
+	Selected only	Vain valitut
+	Shading	Varjostus
+	Shadow Mode	Varjon tila
+	Skin Tones	Ihonsävyt
+	Source 1 Channel	Lähteen 1 kanava
+	Source 1 Invert	Lähteen 1 negatiivi
+	Source 2 Channel	Lähteen 2 kanava
+	Source 2 Invert	Lähteen 2 negatiivi
+	Source channel	Lähdekanava
+	Source invert	Lähteen negatiivi
+	Source layer	Lähdetaso
+	Spectrum	Spektri
+	Spherical	Pallomainen
+	Start application	Käynnistä sovellus
+	Stroke Emboss	Viivakohokuviointi
+	Structure	Rakenne
+	System Mac	Järjestelmä (Mac OS)
+	System Windows	Järjestelmä (Windows)
+	Target Layer Mask	Kohdetason maski
+	Tritone	Kolmisävy
+	Use Black Point Compensation	Käytä mustan pisteen kompensaatiota
+	Use Dither (8-bit/channel images)	Käytä ditheröintiä (8 bittiä/kanava -kuvat)
+	Use open documents	Käytä avoimia asiakirjoja
+	Vignette removal	Vinjetoinnin poisto
+	Visible only	Vain näkyvät
+	Warming Filter (81)	Lämpösuodatin (81)
+	Warming Filter (LBA)	Lämpösuodatin (LBA)
+	Weave	Kudos
+	[Unnamed]	[Nimetön]
+	pixels/cm	pikseliä/cm
+	pixels/inch	pikseliä/tuuma
+	All warning dialogs will be shown again	Kaikki varoitusikkunat näytetään taas
+	Could not use the magic wand because the target is a group.	Taikasauvaa ei voitu käyttää, koska kohde on ryhmä.
+	The preference could not be saved: {error}	Asetusta ei voitu tallentaa: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Varoitus: Yhtään pikseliä ei ole valittu yli 50-prosenttisesti. Valinnan reunat eivät näy.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Loimme muokkauksistasi uuden tason, jotta voit tehdä muutoksia vaikuttamatta alkuperäiseen sisältöön.

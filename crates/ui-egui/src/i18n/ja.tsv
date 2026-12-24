@@ -3888,7 +3888,7 @@ layerLabel	No Color	カラーなし
 	Tool Options	ツールオプション
 	Color Picker	カラーピッカー
 	Color Swatches	カラースウォッチ
-	Linear Dodge	リニア比較 (加算)
+	Linear Dodge	覆い焼き(リニア)
 	Preview Image	プレビュー画像
 	Remove All	すべて削除
 	Unlock	ロック解除
@@ -4418,3 +4418,118 @@ shape	Appearance	アピアランス
 	Hide this layer	このレイヤーを非表示
 	Show this layer	このレイヤーを表示
 	Show/Hide all other layers	その他すべてのレイヤーを表示/非表示
+	Ask When Opening	開くときに確認
+	Author title	著作者の肩書
+	Auto spacing	自動間隔
+	Automatic (the display's profile)	自動 (ディスプレイのプロファイル)
+	Basic Paragraph	基本段落
+	Behind	背面
+	Black Body	黒体
+	Black White	黒、白
+	Blend Text Colors Using Gamma:	テキストカラーをガンマで合成:
+	Bricks	レンガ
+	Classic gradient	クラシックグラデーション
+	Close document	ドキュメントを閉じる
+	Collage	コラージュ
+	Color burn	焼き込みカラー
+	Color dodge	覆い焼きカラー
+	Content aware fill	コンテンツに応じた塗りつぶし
+	Conversion Options	変換オプション
+	Convert to Working CMYK	作業用 CMYK に変換
+	Convert to Working Gray	作業用グレーに変換
+	Convert to Working RGB	作業用 RGB に変換
+	Cooling Filter (80)	冷調フィルター (80)
+	Cooling Filter (82)	冷調フィルター (82)
+	Cooling Filter (LBB)	冷調フィルター (LBB)
+	Copyright status	著作権の状態
+	Copyright url	著作権情報の URL
+	Cylindrical	円筒法
+	Delete Effect	エフェクトを削除
+	Diagonal Lines	斜線
+	Don't Enlarge	拡大しない
+	Edge extension	エッジ拡張
+	Ellipse	楕円
+	Equalize histogram	ヒストグラムの平均化
+	Event	イベント
+	Everything	すべて
+	Export Paths to File…	パスをファイルへ書き出し…
+	Exposure gamma	露光量とガンマ
+	Fill from History	ヒストリーから塗りつぶし
+	Flatten	統合
+	Forced	強制
+	Geometric correction	幾何学的歪みの補正
+	Halftone	ハーフトーン
+	Hard light	ハードライト
+	Highlight Mode	ハイライトのモード
+	Highlight compression	ハイライトの圧縮
+	Image Statistics…	画像の統計情報…
+	Intent:	形式:
+	Intersect	共通部分
+	Linear burn	焼き込み(リニア)
+	Linear dodge	覆い焼き(リニア)- 加算
+	Load Luminosity	輝度を読み込む
+	Local adaptation	ローカル割り付け
+	Mask channel	マスクチャンネル
+	Merged	結合
+	Missing Profiles:	プロファイルなし:
+	Monitor	モニター
+	Monitor:	モニター:
+	Monotone	モノトーン
+	Move Effect Down	エフェクトを下へ移動
+	Move Effect Up	エフェクトを上へ移動
+	New channel	新規チャンネル
+	Open document	ドキュメントを開く
+	Palette	パレット
+	Paper Noise	用紙ノイズ
+	Place across first	横方向に配置
+	Prefix	接頭辞
+	Preserve Embedded Profiles	埋め込まれたプロファイルを保持
+	Preserve transparency	透明部分を保持
+	Primaries	原色
+	Profile Mismatches:	プロファイルの不一致:
+	Public domain	パブリックドメイン
+	Quadtone	4 色インキ
+	Remove ghosts	ゴーストを除去
+	Reposition	位置の変更
+	Reset All Warning Dialogs	すべての警告ダイアログをリセット
+	Resolution Unit	解像度の単位
+	Rotate for best fit	最適なサイズに回転
+	Same	同じ
+	Save document	ドキュメントを保存
+	Script	スクリプト
+	Selected only	選択のみ
+	Shading	陰影
+	Shadow Mode	シャドウのモード
+	Skin Tones	スキントーン
+	Source 1 Channel	ソース 1 チャンネル
+	Source 1 Invert	ソース 1 反転
+	Source 2 Channel	ソース 2 チャンネル
+	Source 2 Invert	ソース 2 反転
+	Source channel	ソースチャンネル
+	Source invert	ソース反転
+	Source layer	ソースレイヤー
+	Spectrum	スペクトル
+	Spherical	球面法
+	Start application	アプリケーションを起動
+	Stroke Emboss	エンボスの境界線
+	Structure	構造
+	System Mac	システム (Mac OS)
+	System Windows	システム (Windows)
+	Target Layer Mask	ターゲットレイヤーマスク
+	Tritone	3 色インキ
+	Use Black Point Compensation	黒点補正を使用
+	Use Dither (8-bit/channel images)	ディザを使用 (8 bit/チャンネル画像)
+	Use open documents	開いているドキュメントを使用
+	Vignette removal	周辺光量補正
+	Visible only	表示のみ
+	Warming Filter (81)	温調フィルター (81)
+	Warming Filter (LBA)	温調フィルター (LBA)
+	Weave	織り目
+	[Unnamed]	[名称なし]
+	pixels/cm	ピクセル/cm
+	pixels/inch	ピクセル/インチ
+	All warning dialogs will be shown again	すべての警告ダイアログが再び表示されます
+	Could not use the magic wand because the target is a group.	ターゲットがグループのため、自動選択ツールを使用できません。
+	The preference could not be saved: {error}	設定を保存できませんでした: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告: 50% 以上選択されているピクセルがありません。選択範囲の境界線は表示されません。
+	We created a new layer with your edits to help you make changes without affecting the original content.	元のコンテンツに影響を与えずに変更できるように、編集内容を含む新しいレイヤーを作成しました。

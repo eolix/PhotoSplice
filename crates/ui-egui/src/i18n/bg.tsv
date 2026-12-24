@@ -1023,7 +1023,7 @@
 	Height:	Височина:
 	Hide Auto Slices	Скриване на автоматични срезове
 	Hide Properties	Скриване на свойствата
-	Highlight Compression	Маркирайте Компресия
+	Highlight Compression	Компресия на осветените части
 	Highlight Priority	Маркирайте Приоритет
 	Highlights	Осветени части
 	Home	Начало
@@ -3356,7 +3356,7 @@ layerLabel	No Color	Без цвят
 	Black Clip	Изрязване на черното
 	White Clip	Изрязване на бялото
 	Fuzziness	Неяснина
-	Source Layer	Източник слой
+	Source Layer	Слой на източника
 	Neutralize	Неутрализиране
 	Use Selection In Source	Използване на селекция в източника
 	Use Selection In Target	Използване на селекция в целта
@@ -4144,7 +4144,7 @@ navigator	Zoom	Мащаб
 	Reconstruct All	Реконструиране на всичко
 	Save Path	Запазване на пътя
 	Sgray	sGray
-	Source Channel	Източен канал
+	Source Channel	Канал на източника
 	Source Invert	Инвертиране на източника
 	Source1 Channel	Канал на източник 1
 	Source1 Invert	Инвертиране на източник 1
@@ -4399,3 +4399,118 @@ shape	Appearance	Външен вид
 	Hide this layer	Скриване на този слой
 	Show this layer	Показване на този слой
 	Show/Hide all other layers	Показване/скриване на всички останали слоеве
+	Ask When Opening	Запитване при отваряне
+	Author title	Длъжност на автора
+	Auto spacing	Автоматичен интервал
+	Automatic (the display's profile)	Автоматично (профилът на дисплея)
+	Basic Paragraph	Основен абзац
+	Behind	Отзад
+	Black Body	Абсолютно черно тяло
+	Black White	Черно, бяло
+	Blend Text Colors Using Gamma:	Смесване на цветовете на текста с гама:
+	Bricks	Тухли
+	Classic gradient	Класически градиент
+	Close document	Затваряне на документ
+	Collage	Колаж
+	Color burn	Изгаряне на цвят
+	Color dodge	Изсветляване на основата
+	Content aware fill	Запълване спрямо съдържанието
+	Conversion Options	Опции за преобразуване
+	Convert to Working CMYK	Преобразуване в работен CMYK
+	Convert to Working Gray	Преобразуване в работно сиво
+	Convert to Working RGB	Преобразуване в работен RGB
+	Cooling Filter (80)	Охлаждащ филтър (80)
+	Cooling Filter (82)	Охлаждащ филтър (82)
+	Cooling Filter (LBB)	Охлаждащ филтър (LBB)
+	Copyright status	Статус на авторските права
+	Copyright url	URL адрес на авторските права
+	Cylindrical	Цилиндрично
+	Delete Effect	Изтриване на ефекта
+	Diagonal Lines	Диагонални линии
+	Don't Enlarge	Без увеличаване
+	Edge extension	Разширение на ръбовете
+	Ellipse	Елипса
+	Equalize histogram	Изравняване на хистограмата
+	Event	Събитие
+	Everything	Всичко
+	Export Paths to File…	Експортиране на пътищата във файл…
+	Exposure gamma	Експозиция и гама
+	Fill from History	Запълване от историята
+	Flatten	Изравняване
+	Forced	Принудителни
+	Geometric correction	Геометрична корекция
+	Halftone	Растер
+	Hard light	Твърда светлина
+	Highlight Mode	Режим на осветените части
+	Highlight compression	Компресия на осветените части
+	Image Statistics…	Статистика на изображението…
+	Intent:	Цел:
+	Intersect	Сечение
+	Linear burn	Линейно затъмняване
+	Linear dodge	Линейно изсветляване
+	Load Luminosity	Зареждане на яркостта
+	Local adaptation	Локална адаптация
+	Mask channel	Канал на маската
+	Merged	Обединени
+	Missing Profiles:	Липсващи профили:
+	Monitor	Монитор
+	Monitor:	Монитор:
+	Monotone	Монотон
+	Move Effect Down	Преместване на ефекта надолу
+	Move Effect Up	Преместване на ефекта нагоре
+	New channel	Нов канал
+	Open document	Отваряне на документ
+	Palette	Палитра
+	Paper Noise	Шум на хартията
+	Place across first	Първо хоризонтално
+	Prefix	Префикс
+	Preserve Embedded Profiles	Запазване на вградените профили
+	Preserve transparency	Запазване на прозрачността
+	Primaries	Основни цветове
+	Profile Mismatches:	Несъответстващи профили:
+	Public domain	Обществено достояние
+	Quadtone	Кватротон
+	Remove ghosts	Премахване на призраци
+	Reposition	Препозициониране
+	Reset All Warning Dialogs	Нулиране на всички предупредителни диалози
+	Resolution Unit	Единица за разделителна способност
+	Rotate for best fit	Завъртане за най-добро побиране
+	Same	Същият
+	Save document	Запазване на документ
+	Script	Скрипт
+	Selected only	Само избраните
+	Shading	Засенчване
+	Shadow Mode	Режим на сенките
+	Skin Tones	Тонове на кожата
+	Source 1 Channel	Канал на източник 1
+	Source 1 Invert	Инвертиране на източник 1
+	Source 2 Channel	Канал на източник 2
+	Source 2 Invert	Инвертиране на източник 2
+	Source channel	Канал на източника
+	Source invert	Инвертиране на източника
+	Source layer	Слой на източника
+	Spectrum	Спектър
+	Spherical	Сферично
+	Start application	Стартиране на приложението
+	Stroke Emboss	Релеф на щриха
+	Structure	Структура
+	System Mac	Системна Mac
+	System Windows	Системна Windows
+	Target Layer Mask	Маска на целевия слой
+	Tritone	Тритон
+	Use Black Point Compensation	Използване на компенсация на черната точка
+	Use Dither (8-bit/channel images)	Използване на дитеринг (изображения с 8 бита/канал)
+	Use open documents	Използване на отворените документи
+	Vignette removal	Премахване на винетката
+	Visible only	Само видимите
+	Warming Filter (81)	Затоплящ филтър (81)
+	Warming Filter (LBA)	Затоплящ филтър (LBA)
+	Weave	Плетка
+	[Unnamed]	[Без име]
+	pixels/cm	пиксели/см
+	pixels/inch	пиксели/инч
+	All warning dialogs will be shown again	Всички предупредителни диалози ще се показват отново
+	Could not use the magic wand because the target is a group.	Магическата пръчка не може да бъде използвана, тъй като целта е група.
+	The preference could not be saved: {error}	Предпочитанието не можа да бъде запазено: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Предупреждение: Няма пиксели, избрани с повече от 50%. Краищата на избора няма да се виждат.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Създадохме нов слой с вашите редакции, за да можете да правите промени, без да засягате оригиналното съдържание.

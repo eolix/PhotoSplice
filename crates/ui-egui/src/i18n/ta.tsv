@@ -1023,7 +1023,7 @@
 	Height:	உயரம்:
 	Hide Auto Slices	தானியங்கு துண்டுகளை மறை
 	Hide Properties	பண்புகளை மறை
-	Highlight Compression	சுருக்கத்தை முன்னிலைப்படுத்தவும்
+	Highlight Compression	வெளிச்சச் சுருக்கம்
 	Highlight Priority	முன்னுரிமையை முன்னிலைப்படுத்தவும்
 	Highlights	ஒளிர்வுகள்
 	Home	வீடு
@@ -4399,3 +4399,118 @@ shape	Appearance	தோற்றம்
 	Hide this layer	இந்த அடுக்கை மறை
 	Show this layer	இந்த அடுக்கைக் காட்டு
 	Show/Hide all other layers	மற்ற அனைத்து அடுக்குகளையும் காட்டு/மறை
+	Ask When Opening	திறக்கும்போது கேள்
+	Author title	ஆசிரியர் பதவி
+	Auto spacing	தானியங்கு இடைவெளி
+	Automatic (the display's profile)	தானியங்கு (காட்சியின் சுயவிவரம்)
+	Basic Paragraph	அடிப்படைப் பத்தி
+	Behind	பின்னால்
+	Black Body	கரும்பொருள்
+	Black White	கருப்பு, வெள்ளை
+	Blend Text Colors Using Gamma:	காமாவைப் பயன்படுத்தி உரை வண்ணங்களைக் கல:
+	Bricks	செங்கற்கள்
+	Classic gradient	கிளாசிக் நிற சாய்வு
+	Close document	ஆவணத்தை மூடு
+	Collage	படத்தொகுப்பு
+	Color burn	நிற எரிப்பு
+	Color dodge	நிற ஒளிர்வு
+	Content aware fill	உள்ளடக்கம்-அறிவு நிரப்பு
+	Conversion Options	மாற்று விருப்பங்கள்
+	Convert to Working CMYK	பணி CMYK-க்கு மாற்று
+	Convert to Working Gray	பணி சாம்பலுக்கு மாற்று
+	Convert to Working RGB	பணி RGB-க்கு மாற்று
+	Cooling Filter (80)	குளிரூட்டும் வடிகட்டி (80)
+	Cooling Filter (82)	குளிரூட்டும் வடிகட்டி (82)
+	Cooling Filter (LBB)	குளிரூட்டும் வடிகட்டி (LBB)
+	Copyright status	பதிப்புரிமை நிலை
+	Copyright url	பதிப்புரிமை தகவல் URL
+	Cylindrical	உருளை
+	Delete Effect	விளைவை நீக்கு
+	Diagonal Lines	மூலைவிட்டக் கோடுகள்
+	Don't Enlarge	பெரிதாக்காதே
+	Edge extension	விளிம்பு நீட்டிப்பு
+	Ellipse	நீள்வட்டம்
+	Equalize histogram	ஹிஸ்டோகிராமைச் சமப்படுத்து
+	Event	நிகழ்வு
+	Everything	அனைத்தும்
+	Export Paths to File…	பாதைகளைக் கோப்புக்கு ஏற்றுமதி செய்…
+	Exposure gamma	வெளிப்பாடு மற்றும் காமா
+	Fill from History	வரலாற்றிலிருந்து நிரப்பு
+	Flatten	சமநிலையாக்கு
+	Forced	கட்டாயம்
+	Geometric correction	வடிவியல் திருத்தம்
+	Halftone	அரைப்புள்ளி
+	Hard light	கடின ஒளி
+	Highlight Mode	வெளிச்ச பயன்முறை
+	Highlight compression	வெளிச்சச் சுருக்கம்
+	Image Statistics…	படப் புள்ளிவிவரங்கள்…
+	Intent:	நோக்கம்:
+	Intersect	வெட்டு
+	Linear burn	நேரியல் எரிப்பு
+	Linear dodge	நேரியல் விலகல்
+	Load Luminosity	ஒளிர்வை ஏற்று
+	Local adaptation	உள்ளூர் தழுவல்
+	Mask channel	முகமூடி கால்வாய்
+	Merged	இணைக்கப்பட்டது
+	Missing Profiles:	விடுபட்ட சுயவிவரங்கள்:
+	Monitor	திரை
+	Monitor:	திரை:
+	Monotone	மோனோடோன்
+	Move Effect Down	விளைவைக் கீழே நகர்த்து
+	Move Effect Up	விளைவை மேலே நகர்த்து
+	New channel	புதிய கால்வாய்
+	Open document	ஆவணத்தைத் திற
+	Palette	தட்டு
+	Paper Noise	காகித இரைச்சல்
+	Place across first	முதலில் குறுக்காக வை
+	Prefix	முன்னொட்டு
+	Preserve Embedded Profiles	உட்பொதிந்த சுயவிவரங்களைப் பாதுகா
+	Preserve transparency	ஒளிபுகும் தன்மையைப் பாதுகா
+	Primaries	முதன்மை நிறங்கள்
+	Profile Mismatches:	சுயவிவரப் பொருத்தமின்மைகள்:
+	Public domain	பொது களம்
+	Quadtone	குவாட்டோன்
+	Remove ghosts	பேய்த்தோற்றங்களை அகற்று
+	Reposition	இடமாற்று
+	Reset All Warning Dialogs	எல்லா எச்சரிக்கை உரையாடல்களையும் மீட்டமை
+	Resolution Unit	தெளிவுத்திறன் அலகு
+	Rotate for best fit	சிறந்த பொருத்தத்திற்குச் சுழற்று
+	Same	அதே
+	Save document	ஆவணத்தைச் சேமி
+	Script	ஸ்கிரிப்ட்
+	Selected only	தேர்ந்தெடுத்தவை மட்டும்
+	Shading	நிழலிடல்
+	Shadow Mode	நிழல் பயன்முறை
+	Skin Tones	தோல் நிறங்கள்
+	Source 1 Channel	மூலம் 1 கால்வாய்
+	Source 1 Invert	மூலம் 1 கவிழ்
+	Source 2 Channel	மூலம் 2 கால்வாய்
+	Source 2 Invert	மூலம் 2 கவிழ்
+	Source channel	மூலக் கால்வாய்
+	Source invert	மூலம் கவிழ்
+	Source layer	மூல அடுக்கு
+	Spectrum	நிறமாலை
+	Spherical	கோளம்
+	Start application	பயன்பாட்டைத் தொடங்கு
+	Stroke Emboss	கீரல் புடை
+	Structure	கட்டமைப்பு
+	System Mac	கணினி (Mac OS)
+	System Windows	கணினி (Windows)
+	Target Layer Mask	இலக்கு அடுக்கு மாஸ்க்
+	Tritone	ட்ரைடோன்
+	Use Black Point Compensation	பிளாக் பாயிண்ட் இழப்பீட்டைப் பயன்படுத்து
+	Use Dither (8-bit/channel images)	டிதரைப் பயன்படுத்து (8-பிட்/கால்வாய் படங்கள்)
+	Use open documents	திறந்த ஆவணங்களைப் பயன்படுத்து
+	Vignette removal	வின்செட் அகற்றல்
+	Visible only	தெரிபவை மட்டும்
+	Warming Filter (81)	வெப்பமூட்டும் வடிகட்டி (81)
+	Warming Filter (LBA)	வெப்பமூட்டும் வடிகட்டி (LBA)
+	Weave	நெசவு
+	[Unnamed]	[பெயரிடப்படாதது]
+	pixels/cm	பிக்சல்கள்/செமீ
+	pixels/inch	பிக்சல்கள்/அங்குலம்
+	All warning dialogs will be shown again	எல்லா எச்சரிக்கை உரையாடல்களும் மீண்டும் காட்டப்படும்
+	Could not use the magic wand because the target is a group.	இலக்கு ஒரு குழு என்பதால் மந்திரக்கோல் கருவியைப் பயன்படுத்த முடியவில்லை.
+	The preference could not be saved: {error}	முன்னுரிமையைச் சேமிக்க முடியவில்லை: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	எச்சரிக்கை: எந்தப் பிக்சலும் 50%க்கு மேல் தேர்ந்தெடுக்கப்படவில்லை. தேர்வின் விளிம்புகள் தெரியாது.
+	We created a new layer with your edits to help you make changes without affecting the original content.	அசல் உள்ளடக்கத்தைப் பாதிக்காமல் மாற்றங்களைச் செய்ய உதவ, உங்கள் திருத்தங்களுடன் ஒரு புதிய அடுக்கை உருவாக்கினோம்.

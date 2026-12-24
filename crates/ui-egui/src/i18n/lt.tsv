@@ -1014,7 +1014,7 @@
 	Height:	Aukštis:
 	Hide Auto Slices	Slėpti automatines dalis
 	Hide Properties	Slėpti ypatybes
-	Highlight Compression	Pažymėkite Compression
+	Highlight Compression	Šviesiųjų sričių glaudinimas
 	Highlight Priority	Pažymėkite prioritetą
 	Highlights	Šviesumos
 	Home	Pradžia
@@ -2959,7 +2959,7 @@ curves	Smooth	Glotnus
 	Copyright Info URL	Autorinių teisių informacijos URL
 	Copyright Status	Autorinių teisių būsena
 	Copyrighted	Saugoma autorinių teisių
-	Public Domain	Viešas domainas
+	Public Domain	Vieša nuosavybė
 	Unknown	Nežinoma
 	Credit	Autoriai
 	Transmission Reference	Perdavimo nuoroda
@@ -4390,3 +4390,118 @@ shape	Appearance	Išvaizda
 	Hide this layer	Slėpti šį sluoksnį
 	Show this layer	Rodyti šį sluoksnį
 	Show/Hide all other layers	Rodyti/slėpti visus kitus sluoksnius
+	Ask When Opening	Klausti atveriant
+	Author title	Autoriaus pareigos
+	Auto spacing	Automatiniai tarpai
+	Automatic (the display's profile)	Automatinis (ekrano profilis)
+	Basic Paragraph	Pagrindinė pastraipa
+	Behind	Už
+	Black Body	Juodasis kūnas
+	Black White	Juoda, balta
+	Blend Text Colors Using Gamma:	Maišyti teksto spalvas naudojant gamą:
+	Bricks	Plytos
+	Classic gradient	Klasikinis gradientas
+	Close document	Užverti dokumentą
+	Collage	Koliažas
+	Color burn	Spalvos ryškinimas
+	Color dodge	Spalvos šviesinimas
+	Content aware fill	Turiniu pagrįstas užpildymas
+	Conversion Options	Konvertavimo parinktys
+	Convert to Working CMYK	Konvertuoti į darbinę CMYK
+	Convert to Working Gray	Konvertuoti į darbinę pilką
+	Convert to Working RGB	Konvertuoti į darbinę RGB
+	Cooling Filter (80)	Vėsinamasis filtras (80)
+	Cooling Filter (82)	Vėsinamasis filtras (82)
+	Cooling Filter (LBB)	Vėsinamasis filtras (LBB)
+	Copyright status	Autorinių teisių būsena
+	Copyright url	Autorinių teisių URL
+	Cylindrical	Cilindrinis
+	Delete Effect	Pašalinti efektą
+	Diagonal Lines	Įstrižos linijos
+	Don't Enlarge	Nedidinti
+	Edge extension	Krašto pratęsimas
+	Ellipse	Elipsė
+	Equalize histogram	Histogramos išlyginimas
+	Event	Įvykis
+	Everything	Viskas
+	Export Paths to File…	Eksportuoti kontūrus į failą…
+	Exposure gamma	Ekspozicija ir gama
+	Fill from History	Užpildyti iš istorijos
+	Flatten	Suploti
+	Forced	Priverstinės
+	Geometric correction	Geometrinė korekcija
+	Halftone	Pustonis
+	Hard light	Kontrastinga šviesa
+	Highlight Mode	Šviesiųjų sričių režimas
+	Highlight compression	Šviesiųjų sričių glaudinimas
+	Image Statistics…	Vaizdo statistika…
+	Intent:	Paskirtis:
+	Intersect	Perkirsti
+	Linear burn	Tiesinis ryškinimas
+	Linear dodge	Linijinis šviesinimas
+	Load Luminosity	Įkelti šviesumą
+	Local adaptation	Vietinis pritaikymas
+	Mask channel	Kaukės kanalas
+	Merged	Sujungtas
+	Missing Profiles:	Trūkstami profiliai:
+	Monitor	Monitorius
+	Monitor:	Monitorius:
+	Monotone	Vienatonis
+	Move Effect Down	Perkelti efektą žemyn
+	Move Effect Up	Perkelti efektą aukštyn
+	New channel	Naujas kanalas
+	Open document	Atverti dokumentą
+	Palette	Paletė
+	Paper Noise	Popieriaus triukšmas
+	Place across first	Pirmiausia dėti skersai
+	Prefix	Priešdėlis
+	Preserve Embedded Profiles	Išsaugoti įterptuosius profilius
+	Preserve transparency	Išsaugoti permatomumą
+	Primaries	Pagrindinės spalvos
+	Profile Mismatches:	Profilių neatitikimai:
+	Public domain	Vieša nuosavybė
+	Quadtone	Keturtonis
+	Remove ghosts	Pašalinti šmėklas
+	Reposition	Perkelti
+	Reset All Warning Dialogs	Atkurti visus įspėjimų dialogus
+	Resolution Unit	Raiškos vienetas
+	Rotate for best fit	Pasukti geriausiam pritaikymui
+	Same	Tas pats
+	Save document	Įrašyti dokumentą
+	Script	Scenarijus
+	Selected only	Tik pažymėti
+	Shading	Šešėliavimas
+	Shadow Mode	Šešėlio režimas
+	Skin Tones	Odos tonai
+	Source 1 Channel	1 šaltinio kanalas
+	Source 1 Invert	1 šaltinio inversija
+	Source 2 Channel	2 šaltinio kanalas
+	Source 2 Invert	2 šaltinio inversija
+	Source channel	Šaltinio kanalas
+	Source invert	Šaltinio inversija
+	Source layer	Šaltinio sluoksnis
+	Spectrum	Spektras
+	Spherical	Sferinis
+	Start application	Paleisti programą
+	Stroke Emboss	Apvado išgaubimas
+	Structure	Struktūra
+	System Mac	Sistema („Mac OS“)
+	System Windows	Sistema („Windows“)
+	Target Layer Mask	Tikslinio sluoksnio kaukė
+	Tritone	Tritonis
+	Use Black Point Compensation	Naudoti juodojo taško kompensaciją
+	Use Dither (8-bit/channel images)	Naudoti sklaidą (8 bitų/kanalo vaizdams)
+	Use open documents	Naudoti atvertus dokumentus
+	Vignette removal	Vinjetavimo šalinimas
+	Visible only	Tik matomi
+	Warming Filter (81)	Šildomasis filtras (81)
+	Warming Filter (LBA)	Šildomasis filtras (LBA)
+	Weave	Pynimas
+	[Unnamed]	[Be pavadinimo]
+	pixels/cm	pikseliai/cm
+	pixels/inch	pikseliai/colis
+	All warning dialogs will be shown again	Visi įspėjimų dialogai vėl bus rodomi
+	Could not use the magic wand because the target is a group.	Nepavyko naudoti stebuklingos lazdelės, nes paskirtis yra grupė.
+	The preference could not be saved: {error}	Nepavyko išsaugoti nuostatos: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Įspėjimas: nė vienas pikselis nepažymėtas daugiau nei 50 %. Žymėjimo kraštai nebus matomi.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Sukūrėme naują sluoksnį su jūsų pakeitimais, kad galėtumėte keisti nepaveikdami pradinio turinio.

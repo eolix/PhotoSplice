@@ -1023,7 +1023,7 @@
 	Height:	Höjd:
 	Hide Auto Slices	Dölj automatiska skivor
 	Hide Properties	Dölj egenskaper
-	Highlight Compression	Markera Kompression
+	Highlight Compression	Högdagerkomprimering
 	Highlight Priority	Markera prioritet
 	Highlights	Högdagrar
 	Home	Hem
@@ -4399,3 +4399,118 @@ shape	Appearance	Utseende
 	Hide this layer	Dölj det här lagret
 	Show this layer	Visa det här lagret
 	Show/Hide all other layers	Visa/dölj alla andra lager
+	Ask When Opening	Fråga vid öppning
+	Author title	Författartitel
+	Auto spacing	Automatiskt avstånd
+	Automatic (the display's profile)	Automatisk (skärmens profil)
+	Basic Paragraph	Grundläggande stycke
+	Behind	Bakom
+	Black Body	Svartkropp
+	Black White	Svart, vit
+	Blend Text Colors Using Gamma:	Blanda textfärger med gamma:
+	Bricks	Tegel
+	Classic gradient	Klassisk övertoning
+	Close document	Stäng dokument
+	Collage	Collage
+	Color burn	Efterbel. färg
+	Color dodge	Färgskugga
+	Content aware fill	Innehållsmedveten fyllning
+	Conversion Options	Konverteringsalternativ
+	Convert to Working CMYK	Konvertera till arbets-CMYK
+	Convert to Working Gray	Konvertera till arbetsgrå
+	Convert to Working RGB	Konvertera till arbets-RGB
+	Cooling Filter (80)	Kylfilter (80)
+	Cooling Filter (82)	Kylfilter (82)
+	Cooling Filter (LBB)	Kylfilter (LBB)
+	Copyright status	Upphovsrättsstatus
+	Copyright url	Upphovsrätts-URL
+	Cylindrical	Cylindrisk
+	Delete Effect	Ta bort effekt
+	Diagonal Lines	Diagonala linjer
+	Don't Enlarge	Förstora inte
+	Edge extension	Kantutökning
+	Ellipse	Ellips
+	Equalize histogram	Utjämna histogram
+	Event	Händelse
+	Everything	Allt
+	Export Paths to File…	Exportera banor till fil…
+	Exposure gamma	Exponering och gamma
+	Fill from History	Fyll från historik
+	Flatten	Platta ut
+	Forced	Tvingad
+	Geometric correction	Geometrisk korrigering
+	Halftone	Halvton
+	Hard light	Skarpt ljus
+	Highlight Mode	Högdagerläge
+	Highlight compression	Högdagerkomprimering
+	Image Statistics…	Bildstatistik…
+	Intent:	Avsikt:
+	Intersect	Skär
+	Linear burn	Linjär efterbel
+	Linear dodge	Linjär dodge
+	Load Luminosity	Ladda luminans
+	Local adaptation	Lokal anpassning
+	Mask channel	Maskkanal
+	Merged	Sammanfogade
+	Missing Profiles:	Profiler saknas:
+	Monitor	Bildskärm
+	Monitor:	Bildskärm:
+	Monotone	Monoton
+	Move Effect Down	Flytta effekt nedåt
+	Move Effect Up	Flytta effekt uppåt
+	New channel	Ny kanal
+	Open document	Öppna dokument
+	Palette	Palett
+	Paper Noise	Pappersbrus
+	Place across first	Placera tvärs först
+	Prefix	Prefix
+	Preserve Embedded Profiles	Bevara inbäddade profiler
+	Preserve transparency	Bevara transparens
+	Primaries	Primärfärger
+	Profile Mismatches:	Profiler matchar inte:
+	Public domain	Allmän egendom
+	Quadtone	Kvadriton
+	Remove ghosts	Ta bort spökbilder
+	Reposition	Flytta
+	Reset All Warning Dialogs	Återställ alla varningsdialogrutor
+	Resolution Unit	Upplösningsenhet
+	Rotate for best fit	Rotera för bästa passning
+	Same	Samma
+	Save document	Spara dokument
+	Script	Skript
+	Selected only	Endast valda
+	Shading	Skuggning
+	Shadow Mode	Skuggläge
+	Skin Tones	Hudtoner
+	Source 1 Channel	Kanal för källa 1
+	Source 1 Invert	Invertera källa 1
+	Source 2 Channel	Kanal för källa 2
+	Source 2 Invert	Invertera källa 2
+	Source channel	Källkanal
+	Source invert	Invertera källa
+	Source layer	Källager
+	Spectrum	Spektrum
+	Spherical	Sfärisk
+	Start application	Starta programmet
+	Stroke Emboss	Ramlinjerelief
+	Structure	Struktur
+	System Mac	System (Mac OS)
+	System Windows	System (Windows)
+	Target Layer Mask	Mållagermask
+	Tritone	Triton
+	Use Black Point Compensation	Använd svartpunktskompensation
+	Use Dither (8-bit/channel images)	Använd dither (bilder med 8 bitar/kanal)
+	Use open documents	Använd öppna dokument
+	Vignette removal	Vinjetteringsborttagning
+	Visible only	Endast synliga
+	Warming Filter (81)	Värmefilter (81)
+	Warming Filter (LBA)	Värmefilter (LBA)
+	Weave	Väv
+	[Unnamed]	[Namnlös]
+	pixels/cm	pixlar/cm
+	pixels/inch	pixlar/tum
+	All warning dialogs will be shown again	Alla varningsdialogrutor visas igen
+	Could not use the magic wand because the target is a group.	Det gick inte att använda trollstaven eftersom målet är en grupp.
+	The preference could not be saved: {error}	Preferensen kunde inte sparas: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Varning: Inga pixlar är markerade till mer än 50 %. Markeringskanterna kommer inte att synas.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Vi skapade ett nytt lager med dina redigeringar så att du kan göra ändringar utan att påverka originalinnehållet.

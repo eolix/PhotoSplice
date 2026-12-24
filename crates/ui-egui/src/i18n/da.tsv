@@ -1023,7 +1023,7 @@
 	Height:	Højde:
 	Hide Auto Slices	Skjul automatiske udsnit
 	Hide Properties	Skjul egenskaber
-	Highlight Compression	Fremhæv Kompression
+	Highlight Compression	Højlyskomprimering
 	Highlight Priority	Fremhæv prioritet
 	Highlights	Højlys
 	Home	Hjem
@@ -3149,7 +3149,7 @@ layerLabel	No Color	Ingen farve
 	Tool Options	Værktøjsindstillinger
 	Color Picker	Farvevælger
 	Color Swatches	Farveprøver
-	Linear Dodge	Lineært afblænding
+	Linear Dodge	Lineær afblænding
 	Preview Image	Billedforhåndsvisning
 	Save As	Gem som
 	Remove All	Fjern alle
@@ -4399,3 +4399,118 @@ shape	Appearance	Udseende
 	Hide this layer	Skjul dette lag
 	Show this layer	Vis dette lag
 	Show/Hide all other layers	Vis/skjul alle andre lag
+	Ask When Opening	Spørg ved åbning
+	Author title	Forfattertitel
+	Auto spacing	Automatisk afstand
+	Automatic (the display's profile)	Automatisk (skærmens profil)
+	Basic Paragraph	Grundlæggende afsnit
+	Behind	Bagved
+	Black Body	Sort legeme
+	Black White	Sort, hvid
+	Blend Text Colors Using Gamma:	Bland tekstfarver med gamma:
+	Bricks	Mursten
+	Classic gradient	Klassisk farveforløb
+	Close document	Luk dokument
+	Collage	Collage
+	Color burn	Farvebrænding
+	Color dodge	Farveudtværing
+	Content aware fill	Indholdsreagerende udfyldning
+	Conversion Options	Konverteringsindstillinger
+	Convert to Working CMYK	Konverter til arbejds-CMYK
+	Convert to Working Gray	Konverter til arbejdsgrå
+	Convert to Working RGB	Konverter til arbejds-RGB
+	Cooling Filter (80)	Kølefilter (80)
+	Cooling Filter (82)	Kølefilter (82)
+	Cooling Filter (LBB)	Kølefilter (LBB)
+	Copyright status	Ophavsretsstatus
+	Copyright url	Ophavsrets-URL
+	Cylindrical	Cylindrisk
+	Delete Effect	Slet effekt
+	Diagonal Lines	Diagonale linjer
+	Don't Enlarge	Forstør ikke
+	Edge extension	Kantudvidelse
+	Ellipse	Ellipse
+	Equalize histogram	Udlign histogram
+	Event	Hændelse
+	Everything	Alt
+	Export Paths to File…	Eksporter stier til fil…
+	Exposure gamma	Eksponering og gamma
+	Fill from History	Fyld ud fra oversigt
+	Flatten	Samkopier
+	Forced	Tvunget
+	Geometric correction	Geometrisk korrektion
+	Halftone	Raster
+	Hard light	Hårdt lys
+	Highlight Mode	Højlystilstand
+	Highlight compression	Højlyskomprimering
+	Image Statistics…	Billedstatistik…
+	Intent:	Gengivelsesform:
+	Intersect	Gennemskær
+	Linear burn	Lineær brænding
+	Linear dodge	Lineær afblænding
+	Load Luminosity	Indlæs luminans
+	Local adaptation	Lokal tilpasning
+	Mask channel	Maskekanal
+	Merged	Samkopieret
+	Missing Profiles:	Manglende profiler:
+	Monitor	Skærm
+	Monitor:	Skærm:
+	Monotone	Monoton
+	Move Effect Down	Flyt effekt ned
+	Move Effect Up	Flyt effekt op
+	New channel	Ny kanal
+	Open document	Åbn dokument
+	Palette	Palet
+	Paper Noise	Papirstøj
+	Place across first	Placer på tværs først
+	Prefix	Præfiks
+	Preserve Embedded Profiles	Bevar integrerede profiler
+	Preserve transparency	Bevar gennemsigtighed
+	Primaries	Primærfarver
+	Profile Mismatches:	Profiluoverensstemmelser:
+	Public domain	Offentlig ejendom
+	Quadtone	Kvadriton
+	Remove ghosts	Fjern spøgelsesbilleder
+	Reposition	Flyt
+	Reset All Warning Dialogs	Nulstil alle advarselsdialogbokse
+	Resolution Unit	Opløsningsenhed
+	Rotate for best fit	Roter for bedste tilpasning
+	Same	Samme
+	Save document	Gem dokument
+	Script	Script
+	Selected only	Kun valgte
+	Shading	Skyggelægning
+	Shadow Mode	Skyggetilstand
+	Skin Tones	Hudtoner
+	Source 1 Channel	Kanal for kilde 1
+	Source 1 Invert	Invertér kilde 1
+	Source 2 Channel	Kanal for kilde 2
+	Source 2 Invert	Invertér kilde 2
+	Source channel	Kildekanal
+	Source invert	Invertér kilde
+	Source layer	Kildelag
+	Spectrum	Spektrum
+	Spherical	Sfærisk
+	Start application	Start programmet
+	Stroke Emboss	Strøgprægning
+	Structure	Struktur
+	System Mac	System (Mac OS)
+	System Windows	System (Windows)
+	Target Layer Mask	Mållagmaske
+	Tritone	Triton
+	Use Black Point Compensation	Brug sortpunktskompensation
+	Use Dither (8-bit/channel images)	Brug dither (billeder med 8 bit/kanal)
+	Use open documents	Brug åbne dokumenter
+	Vignette removal	Fjernelse af vignettering
+	Visible only	Kun synlige
+	Warming Filter (81)	Varmefilter (81)
+	Warming Filter (LBA)	Varmefilter (LBA)
+	Weave	Væv
+	[Unnamed]	[Unavngivet]
+	pixels/cm	pixels/cm
+	pixels/inch	pixels/tomme
+	All warning dialogs will be shown again	Alle advarselsdialogbokse vises igen
+	Could not use the magic wand because the target is a group.	Kunne ikke bruge tryllestaven, fordi målet er en gruppe.
+	The preference could not be saved: {error}	Præferencen kunne ikke gemmes: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Advarsel: Ingen pixels er mere end 50 % markeret. Markeringskanterne vil ikke være synlige.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Vi har oprettet et nyt lag med dine redigeringer, så du kan foretage ændringer uden at påvirke det oprindelige indhold.

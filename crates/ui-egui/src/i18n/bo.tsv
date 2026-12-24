@@ -4399,3 +4399,118 @@ shape	Appearance	སྣང་ཚུལ།
 	Hide this layer	བང་རིམ་འདི་སྦས།
 	Show this layer	བང་རིམ་འདི་སྟོན།
 	Show/Hide all other layers	བང་རིམ་གཞན་ཚང་མ་སྟོན་/སྦས།
+	Ask When Opening	ཁ་འབྱེད་སྐབས་འདྲི་བ།
+	Author title	རྩོམ་པ་པོའི་ལས་གནས།
+	Auto spacing	རང་འགུལ་བར་ཐག
+	Automatic (the display's profile)	རང་འགུལ། (འཆར་ཤེལ་གྱི་པོར་ཧྥིལ།)
+	Basic Paragraph	གཞི་རྩའི་དུམ་མཚམས།
+	Behind	རྒྱབ་ལོགས།
+	Black Body	ནག་པོའི་གཟུགས་པོ།
+	Black White	ནག་པོ་དཀར་པོ།
+	Blend Text Colors Using Gamma:	Gamma སྤྱད་ནས་ཡི་གེའི་ཁ་དོག་བསྲེས་པ:
+	Bricks	སོ་ཕག
+	Classic gradient	སྲོལ་རྒྱུན་སྟེགས་ཚོན།
+	Close document	ཡིག་ཆ་ཁ་རྒྱབ།
+	Collage	སྣ་སྒྲིག་པར་རིས།
+	Color burn	མཚོན་སྲེག
+	Color dodge	མཚོན་གཡོལ།
+	Content aware fill	ནང་དོན་ཤེས་རྟོགས་ཅན་གྱི་འགེང་བ།
+	Conversion Options	བསྒྱུར་བའི་འདེམས་གཞི།
+	Convert to Working CMYK	ལས་ཀའི་ CMYK ལ་བསྒྱུར།
+	Convert to Working Gray	ལས་ཀའི་སྐྱ་མདོག་ལ་བསྒྱུར།
+	Convert to Working RGB	ལས་ཀའི་ RGB ལ་བསྒྱུར།
+	Cooling Filter (80)	གྲང་ཚད་ཚགས་ཐུམ (80)
+	Cooling Filter (82)	གྲང་ཚད་ཚགས་ཐུམ (82)
+	Cooling Filter (LBB)	གྲང་ཚད་ཚགས་ཐུམ (LBB)
+	Copyright status	དཔེ་སྐྲུན་དབང་ཆའི་གནས་བབ།
+	Copyright url	དཔེ་སྐྲུན་དབང་ཆའི་གནས་ཚུལ་ URL
+	Cylindrical	ཀ་བའི་དབྱིབས།
+	Delete Effect	ཕན་འབྲས་དོར།
+	Diagonal Lines	གསེག་ཐིག
+	Don't Enlarge	ཆེ་རུ་མི་གཏོང་།
+	Edge extension	མཐའ་རྒྱ་སྐྱེད།
+	Ellipse	སྒོང་དབྱིབས།
+	Equalize histogram	སྐྱེད་རིས་འདྲ་མཉམ་བཟོ་བ།
+	Event	བྱ་འགུལ།
+	Everything	ཚང་མ།
+	Export Paths to File…	ལམ་ཡིག་ཆར་ཕྱིར་འདྲེན།…
+	Exposure gamma	འོད་འཕྲོ་དང་གྷ་མ།
+	Fill from History	བྱུང་རིམ་ནས་འགེང་བ།
+	Flatten	ངོས་གཅིག་ལ་བསྒྲིལ།
+	Forced	བཙན་ཤེད།
+	Geometric correction	དབྱིབས་རིག་བཅོས་སྒྲིག
+	Halftone	ཕྱེད་སྐུད།
+	Hard light	འོད་ཤུགས་ཆེ་བ།
+	Highlight Mode	འོད་མདངས་ཐབས་ལམ།
+	Highlight compression	འོད་མདངས་བསྡུ་རུབ།
+	Image Statistics…	པར་རིས་རྩིས་དཔྱད།…
+	Intent:	དམིགས་ཡུལ:
+	Intersect	སྣོལ་མཚམས།
+	Linear burn	ཐད་སྲེག
+	Linear dodge	ཐད་རྒྱུག་སྙོམས་སྒྲིག
+	Load Luminosity	འོད་ཀྱི་ཁྱབ་ཤུགས་ནང་འདྲེན།
+	Local adaptation	ས་གནས་ཀྱི་འཚམ་སྒྲིག
+	Mask channel	ཁེབས་གཟུགས་རྒྱུད་ལམ།
+	Merged	མཉམ་སྡེབ།
+	Missing Profiles:	བརླག་པའི་པོར་ཧྥིལ:
+	Monitor	འཆར་ཤེལ།
+	Monitor:	འཆར་ཤེལ:
+	Monotone	ཚོན་གཅིག
+	Move Effect Down	ཕན་འབྲས་འོག་ཏུ་སྤོ།
+	Move Effect Up	ཕན་འབྲས་གོང་དུ་སྤོ།
+	New channel	རྒྱུད་ལམ་གསར་པ།
+	Open document	ཡིག་ཆ་ཁ་འབྱེད།
+	Palette	ཚོན་སྡེར།
+	Paper Noise	ཤོག་བུའི་ལྷད།
+	Place across first	སྔོན་ལ་འཕྲེད་དུ་འཇོག
+	Prefix	སྔོན་སྦྱོར།
+	Preserve Embedded Profiles	ནང་འཇུག་པོར་ཧྥིལ་སྲུང་སྐྱོབ།
+	Preserve transparency	དྭངས་ཚད་སྲུང་སྐྱོབ།
+	Primaries	གཞི་རྩའི་ཚོན།
+	Profile Mismatches:	པོར་ཧྥིལ་མི་མཐུན་པ:
+	Public domain	སྤྱི་སྤྱོད་ཁྱབ་ཁོངས།
+	Quadtone	ཚོན་བཞི།
+	Remove ghosts	འདྲེ་གཟུགས་སེལ་བ།
+	Reposition	གནས་ས་བསྐྱར་སྒྲིག
+	Reset All Warning Dialogs	ཉེན་བརྡའི་གླེང་སྒྲོམ་ཚང་མ་བསྐྱར་སྒྲིག
+	Resolution Unit	གསལ་ཚད་ཚད་གཞི།
+	Rotate for best fit	ཆེས་འཚམ་པར་བསྐོར།
+	Same	འདྲ་མཚུངས།
+	Save document	ཡིག་ཆ་ཉར་ཚགས།
+	Script	ཡིག་ཚགས།
+	Selected only	བདམས་པ་ཁོ་ན།
+	Shading	གྲིབ་ཚོན།
+	Shadow Mode	གྲིབ་མའི་ཐབས་ལམ།
+	Skin Tones	པགས་མདོག
+	Source 1 Channel	ཁུངས་ 1 རྒྱུད་ལམ།
+	Source 1 Invert	ཁུངས་ 1 ཕྱི་ནང་སློག་པ།
+	Source 2 Channel	ཁུངས་ 2 རྒྱུད་ལམ།
+	Source 2 Invert	ཁུངས་ 2 ཕྱི་ནང་སློག་པ།
+	Source channel	ཁུངས་ཀྱི་རྒྱུད་ལམ།
+	Source invert	ཁུངས་ཕྱི་ནང་སློག་པ།
+	Source layer	ཁུངས་ཀྱི་བང་རིམ།
+	Spectrum	ཚོན་རིམ།
+	Spherical	ཟླུམ་དབྱིབས།
+	Start application	ཉེར་སྤྱོད་མགོ་འཛུགས།
+	Stroke Emboss	ཐིག་རིས་འབུར་འབུར།
+	Structure	སྒྲིག་གཞི།
+	System Mac	མ་ལག (Mac OS)
+	System Windows	མ་ལག (Windows)
+	Target Layer Mask	དམིགས་འབེན་བང་རིམ་གདོང་ཁེབས།
+	Tritone	ཚོན་གསུམ།
+	Use Black Point Compensation	ནག་ཐིག་ཁ་གསབ་སྤྱོད།
+	Use Dither (8-bit/channel images)	དབྱི་ཐར་སྤྱོད། (8-bit/རྒྱུད་ལམ་གྱི་པར་རིས།)
+	Use open documents	ཁ་ཕྱེ་བའི་ཡིག་ཆ་སྤྱོད།
+	Vignette removal	མཐའ་སྨུག་སེལ་བ།
+	Visible only	མཐོང་ཐུབ་པ་ཁོ་ན།
+	Warming Filter (81)	དྲོད་ཚད་ཚགས་ཐུམ (81)
+	Warming Filter (LBA)	དྲོད་ཚད་ཚགས་ཐུམ (LBA)
+	Weave	ཐགས།
+	[Unnamed]	[མིང་མེད།]
+	pixels/cm	པིག་སེལ་/སེནཊི་མི་ཊར།
+	pixels/inch	པིག་སེལ་/ཨིན་ཅི།
+	All warning dialogs will be shown again	ཉེན་བརྡའི་གླེང་སྒྲོམ་ཚང་མ་ཡང་བསྐྱར་སྟོན་གྱི་རེད།
+	Could not use the magic wand because the target is a group.	དམིགས་ཡུལ་དེ་སྡེ་ཚན་ཡིན་པས་སྒྱུ་མའི་ལག་ཆ་སྤྱོད་ཐུབ་མེད།
+	The preference could not be saved: {error}	དགའ་མོས་ཉར་ཚགས་བྱེད་མ་ཐུབ: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	དྲན་སྐུལ། པིག་སེལ་གང་ཡང་བརྒྱ་ཆ་ 50 ལས་བརྒལ་ནས་འདེམས་མེད། འདེམས་བྱའི་མཐའ་མཚམས་མཐོང་མི་ཐུབ།
+	We created a new layer with your edits to help you make changes without affecting the original content.	ཁྱེད་ཀྱི་བཟོ་བཅོས་ཚུད་པའི་བང་རིམ་གསར་པ་ཞིག་བཟོས་ཡོད། འདིས་ཐོག་མའི་ནང་དོན་ལ་ཤུགས་རྐྱེན་མི་ཐེབས་པར་བཟོ་བཅོས་བྱེད་པར་རོགས་རམ་བྱེད།

@@ -137,7 +137,7 @@
 	Keyboard Shortcuts…	熱鍵…
 	Menus…	菜單…
 	Toolbar…	工具列…
-	Preferences	選項
+	Preferences	偏好設定
 	General…	一般…
 	Interface…	介面…
 	Workspace…	工作區…
@@ -690,7 +690,7 @@
 	Split Warp Vertically	垂直分割扭曲
 	Statistics…	統計…
 @plural	{n} item|{n} items	{n} 個項目
-	Auto	汽車
+	Auto	自動
 	(print to the printer)	（列印到印表機）
 	+ Add variable	+ 新增變數
 	30 frames @ 30 fps	30 幀 @ 30 fps
@@ -1016,7 +1016,7 @@
 	Gray	灰色
 	Gray Gamma 2.2	灰階伽瑪2.2
 	Green	綠
-	Group	集團
+	Group	群組
 	Hardness	硬度
 	Heart	心
 	Height	高
@@ -4401,3 +4401,118 @@ shape	Appearance	外觀
 	Hide this layer	隱藏此圖層
 	Show this layer	顯示此圖層
 	Show/Hide all other layers	顯示/隱藏所有其他圖層
+	Ask When Opening	開啟時詢問
+	Author title	作者職稱
+	Auto spacing	自動間距
+	Automatic (the display's profile)	自動（顯示器的描述檔）
+	Basic Paragraph	基本段落
+	Behind	背後
+	Black Body	黑體
+	Black White	黑白
+	Blend Text Colors Using Gamma:	使用 Gamma 混合文字色彩：
+	Bricks	磚塊
+	Classic gradient	傳統漸層
+	Close document	關閉文件
+	Collage	拼貼
+	Color burn	加深顏色
+	Color dodge	加亮顏色
+	Content aware fill	內容感知填滿
+	Conversion Options	轉換選項
+	Convert to Working CMYK	轉換為工作中的 CMYK
+	Convert to Working Gray	轉換為工作中的灰階
+	Convert to Working RGB	轉換為工作中的 RGB
+	Cooling Filter (80)	冷色鏡片濾鏡 (80)
+	Cooling Filter (82)	冷色鏡片濾鏡 (82)
+	Cooling Filter (LBB)	冷色鏡片濾鏡 (LBB)
+	Copyright status	版權狀態
+	Copyright url	版權資訊 URL
+	Cylindrical	圓柱
+	Delete Effect	刪除效果
+	Diagonal Lines	斜線
+	Don't Enlarge	不放大
+	Edge extension	邊緣延伸
+	Ellipse	橢圓
+	Equalize histogram	均衡色階分佈圖
+	Event	事件
+	Everything	全部
+	Export Paths to File…	將路徑匯出至檔案…
+	Exposure gamma	曝光和伽瑪
+	Fill from History	從歷史紀錄填滿
+	Flatten	平面化
+	Forced	強制
+	Geometric correction	幾何扭曲校正
+	Halftone	半色調
+	Hard light	實光
+	Highlight Mode	亮部模式
+	Highlight compression	高光壓縮
+	Image Statistics…	影像統計…
+	Intent:	色域對應方式：
+	Intersect	交集
+	Linear burn	線性加深
+	Linear dodge	線性加亮
+	Load Luminosity	載入明度
+	Local adaptation	局部適應
+	Mask channel	遮色片色版
+	Merged	合併
+	Missing Profiles:	缺少描述檔：
+	Monitor	顯示器
+	Monitor:	顯示器：
+	Monotone	單色調
+	Move Effect Down	下移效果
+	Move Effect Up	上移效果
+	New channel	新增色版
+	Open document	開啟文件
+	Palette	調色盤
+	Paper Noise	紙張雜訊
+	Place across first	先橫向排列
+	Prefix	字首
+	Preserve Embedded Profiles	保留內嵌描述檔
+	Preserve transparency	保留透明區域
+	Primaries	原色
+	Profile Mismatches:	描述檔不符：
+	Public domain	公有領域
+	Quadtone	四色調
+	Remove ghosts	移除鬼影
+	Reposition	重新定位
+	Reset All Warning Dialogs	重設所有警告對話框
+	Resolution Unit	解析度單位
+	Rotate for best fit	旋轉以最符合
+	Same	相同
+	Save document	儲存文件
+	Script	指令碼
+	Selected only	僅限選取
+	Shading	陰影
+	Shadow Mode	陰影模式
+	Skin Tones	膚色
+	Source 1 Channel	來源 1 色版
+	Source 1 Invert	來源 1 負片效果
+	Source 2 Channel	來源 2 色版
+	Source 2 Invert	來源 2 負片效果
+	Source channel	來源色版
+	Source invert	來源負片效果
+	Source layer	來源圖層
+	Spectrum	光譜
+	Spherical	球面
+	Start application	啟動應用程式
+	Stroke Emboss	筆畫浮雕
+	Structure	結構
+	System Mac	系統 (Mac OS)
+	System Windows	系統 (Windows)
+	Target Layer Mask	目標圖層遮色片
+	Tritone	三色調
+	Use Black Point Compensation	使用黑點補償
+	Use Dither (8-bit/channel images)	使用抖動（8 位元/色版影像）
+	Use open documents	使用開啟的文件
+	Vignette removal	移除暈影
+	Visible only	僅限可見
+	Warming Filter (81)	暖色鏡片濾鏡 (81)
+	Warming Filter (LBA)	暖色鏡片濾鏡 (LBA)
+	Weave	編織
+	[Unnamed]	[未命名]
+	pixels/cm	像素/厘米
+	pixels/inch	像素/吋
+	All warning dialogs will be shown again	所有警告對話框將會再次顯示
+	Could not use the magic wand because the target is a group.	無法使用魔棒工具，因為目標是群組。
+	The preference could not be saved: {error}	無法儲存設定：{error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告：沒有任何像素的選取程度超過 50%。選取範圍邊緣將不會顯示。
+	We created a new layer with your edits to help you make changes without affecting the original content.	我們已將你的編輯內容建立為新圖層，讓你可在不影響原始內容的情況下進行修改。

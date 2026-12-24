@@ -1023,7 +1023,7 @@
 	Height:	Hoogte:
 	Hide Auto Slices	Automatische segmenten verbergen
 	Hide Properties	Eigenschappen verbergen
-	Highlight Compression	Markeer Compressie
+	Highlight Compression	Hooglichtcompressie
 	Highlight Priority	Markeer prioriteit
 	Highlights	Hooglichten
 	Home	Thuis
@@ -4406,3 +4406,118 @@ shape	Appearance	Uiterlijk
 	Hide this layer	Deze laag verbergen
 	Show this layer	Deze laag tonen
 	Show/Hide all other layers	Alle andere lagen tonen/verbergen
+	Ask When Opening	Vragen bij openen
+	Author title	Auteurstitel
+	Auto spacing	Automatische spatiëring
+	Automatic (the display's profile)	Automatisch (profiel van het beeldscherm)
+	Basic Paragraph	Basisalinea
+	Behind	Achter
+	Black Body	Zwart lichaam
+	Black White	Zwart, wit
+	Blend Text Colors Using Gamma:	Tekstkleuren overvloeien met gamma:
+	Bricks	Bakstenen
+	Classic gradient	Klassiek verloop
+	Close document	Document sluiten
+	Collage	Collage
+	Color burn	Kleur doordrukken
+	Color dodge	Kleur tegenhouden
+	Content aware fill	Inhoudsbewust vullen
+	Conversion Options	Conversieopties
+	Convert to Working CMYK	Converteren naar CMYK-werkruimte
+	Convert to Working Gray	Converteren naar grijswerkruimte
+	Convert to Working RGB	Converteren naar RGB-werkruimte
+	Cooling Filter (80)	Koelfilter (80)
+	Cooling Filter (82)	Koelfilter (82)
+	Cooling Filter (LBB)	Koelfilter (LBB)
+	Copyright status	Copyrightstatus
+	Copyright url	Copyright-URL
+	Cylindrical	Cilindrisch
+	Delete Effect	Effect verwijderen
+	Diagonal Lines	Diagonale lijnen
+	Don't Enlarge	Niet vergroten
+	Edge extension	Randuitbreiding
+	Ellipse	Ellips
+	Equalize histogram	Histogram egaliseren
+	Event	Gebeurtenis
+	Everything	Alles
+	Export Paths to File…	Paden exporteren naar bestand…
+	Exposure gamma	Belichting en gamma
+	Fill from History	Vullen vanuit geschiedenis
+	Flatten	Samenvoegen
+	Forced	Geforceerd
+	Geometric correction	Geometrische correctie
+	Halftone	Raster
+	Hard light	Fel licht
+	Highlight Mode	Hooglichtmodus
+	Highlight compression	Hooglichtcompressie
+	Image Statistics…	Afbeeldingsstatistieken…
+	Intent:	Intentie:
+	Intersect	Doorsnede
+	Linear burn	Lineair doordrukken
+	Linear dodge	Lineair tegenhouden
+	Load Luminosity	Lichtsterkte laden
+	Local adaptation	Lokale aanpassing
+	Mask channel	Maskerkanaal
+	Merged	Verenigd
+	Missing Profiles:	Ontbrekende profielen:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monotoon
+	Move Effect Down	Effect omlaag verplaatsen
+	Move Effect Up	Effect omhoog verplaatsen
+	New channel	Nieuw kanaal
+	Open document	Document openen
+	Palette	Palet
+	Paper Noise	Papierruis
+	Place across first	Eerst horizontaal plaatsen
+	Prefix	Voorvoegsel
+	Preserve Embedded Profiles	Ingebedde profielen behouden
+	Preserve transparency	Transparantie behouden
+	Primaries	Primaire kleuren
+	Profile Mismatches:	Profielverschillen:
+	Public domain	Publiek domein
+	Quadtone	Quadtoon
+	Remove ghosts	Geesten verwijderen
+	Reposition	Herpositioneren
+	Reset All Warning Dialogs	Alle waarschuwingsdialoogvensters herstellen
+	Resolution Unit	Resolutie-eenheid
+	Rotate for best fit	Draaien voor beste passing
+	Same	Hetzelfde
+	Save document	Document opslaan
+	Script	Script
+	Selected only	Alleen geselecteerde
+	Shading	Arcering
+	Shadow Mode	Schaduwmodus
+	Skin Tones	Huidtinten
+	Source 1 Channel	Bron 1-kanaal
+	Source 1 Invert	Bron 1 inversie
+	Source 2 Channel	Bron 2-kanaal
+	Source 2 Invert	Bron 2 inversie
+	Source channel	Bronkanaal
+	Source invert	Bron inversie
+	Source layer	Bronlaag
+	Spectrum	Spectrum
+	Spherical	Bolvormig
+	Start application	Toepassing starten
+	Stroke Emboss	Lijnreliëf
+	Structure	Structuur
+	System Mac	Systeem (Mac OS)
+	System Windows	Systeem (Windows)
+	Target Layer Mask	Doellaagmasker
+	Tritone	Tritoon
+	Use Black Point Compensation	Zwartpuntcompensatie gebruiken
+	Use Dither (8-bit/channel images)	Dither gebruiken (afbeeldingen met 8 bits/kanaal)
+	Use open documents	Geopende documenten gebruiken
+	Vignette removal	Vignetverwijdering
+	Visible only	Alleen zichtbare
+	Warming Filter (81)	Warmfilter (81)
+	Warming Filter (LBA)	Warmfilter (LBA)
+	Weave	Weefsel
+	[Unnamed]	[Naamloos]
+	pixels/cm	pixels/cm
+	pixels/inch	pixels/inch
+	All warning dialogs will be shown again	Alle waarschuwingsdialoogvensters worden weer weergegeven
+	Could not use the magic wand because the target is a group.	Kan de toverstaf niet gebruiken omdat het doel een groep is.
+	The preference could not be saved: {error}	De voorkeur kan niet worden opgeslagen: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Waarschuwing: Er zijn geen pixels voor meer dan 50% geselecteerd. De selectieranden zijn niet zichtbaar.
+	We created a new layer with your edits to help you make changes without affecting the original content.	We hebben een nieuwe laag met uw bewerkingen gemaakt, zodat u wijzigingen kunt aanbrengen zonder de oorspronkelijke inhoud te beïnvloeden.

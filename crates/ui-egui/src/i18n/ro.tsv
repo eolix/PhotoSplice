@@ -1023,7 +1023,7 @@
 	Height:	Inaltime:
 	Hide Auto Slices	Ascundeți secțiunile automate
 	Hide Properties	Ascundeți proprietăți
-	Highlight Compression	Evidențiați Compresia
+	Highlight Compression	Compresie lumini
 	Highlight Priority	Evidențiați Prioritate
 	Highlights	Sublinieri
 	Home	Acasă
@@ -4399,3 +4399,118 @@ shape	Appearance	Aspect
 	Hide this layer	Ascunde acest strat
 	Show this layer	Afișează acest strat
 	Show/Hide all other layers	Afișează/ascunde toate celelalte straturi
+	Ask When Opening	Întreabă la deschidere
+	Author title	Titlu autor
+	Auto spacing	Spațiere automată
+	Automatic (the display's profile)	Automat (profilul afișajului)
+	Basic Paragraph	Paragraf de bază
+	Behind	În spate
+	Black Body	Corp negru
+	Black White	Negru, alb
+	Blend Text Colors Using Gamma:	Amestecă culorile textului folosind gama:
+	Bricks	Cărămizi
+	Classic gradient	Gradient clasic
+	Close document	Închidere document
+	Collage	Colaj
+	Color burn	Ardere de culoare
+	Color dodge	Evitare de culoare
+	Content aware fill	Umplere în funcție de conținut
+	Conversion Options	Opțiuni de conversie
+	Convert to Working CMYK	Convertește în CMYK de lucru
+	Convert to Working Gray	Convertește în gri de lucru
+	Convert to Working RGB	Convertește în RGB de lucru
+	Cooling Filter (80)	Filtru rece (80)
+	Cooling Filter (82)	Filtru rece (82)
+	Cooling Filter (LBB)	Filtru rece (LBB)
+	Copyright status	Stare drepturi de autor
+	Copyright url	URL drepturi de autor
+	Cylindrical	Cilindric
+	Delete Effect	Șterge efectul
+	Diagonal Lines	Linii diagonale
+	Don't Enlarge	Nu mări
+	Edge extension	Extensie margini
+	Ellipse	Elipsă
+	Equalize histogram	Egalizare histogramă
+	Event	Eveniment
+	Everything	Tot
+	Export Paths to File…	Exportă căile în fișier…
+	Exposure gamma	Expunere și gamma
+	Fill from History	Umplere din istoric
+	Flatten	Aplatizează
+	Forced	Forțate
+	Geometric correction	Corecție geometrică
+	Halftone	Semiton
+	Hard light	Lumină puternică
+	Highlight Mode	Mod lumini
+	Highlight compression	Compresie lumini
+	Image Statistics…	Statistici imagine…
+	Intent:	Mod de randare:
+	Intersect	Intersectare
+	Linear burn	Ardere liniară
+	Linear dodge	Dozaj liniar
+	Load Luminosity	Încarcă luminozitatea
+	Local adaptation	Adaptare locală
+	Mask channel	Canal mască
+	Merged	Unite
+	Missing Profiles:	Profile lipsă:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monoton
+	Move Effect Down	Mută efectul în jos
+	Move Effect Up	Mută efectul în sus
+	New channel	Canal nou
+	Open document	Deschidere document
+	Palette	Paletă
+	Paper Noise	Zgomot hârtie
+	Place across first	Întâi pe orizontală
+	Prefix	Prefix
+	Preserve Embedded Profiles	Păstrează profilele încorporate
+	Preserve transparency	Păstrează transparența
+	Primaries	Culori primare
+	Profile Mismatches:	Neconcordanțe de profil:
+	Public domain	Domeniu public
+	Quadtone	Cvadriton
+	Remove ghosts	Elimină fantomele
+	Reposition	Repoziționare
+	Reset All Warning Dialogs	Resetează toate dialogurile de avertizare
+	Resolution Unit	Unitate de rezoluție
+	Rotate for best fit	Rotește pentru potrivire optimă
+	Same	La fel
+	Save document	Salvare document
+	Script	Script
+	Selected only	Doar selectate
+	Shading	Umbrire
+	Shadow Mode	Mod umbre
+	Skin Tones	Tonuri de piele
+	Source 1 Channel	Canal sursă 1
+	Source 1 Invert	Inversează sursa 1
+	Source 2 Channel	Canal sursă 2
+	Source 2 Invert	Inversează sursa 2
+	Source channel	Canal sursă
+	Source invert	Inversează sursa
+	Source layer	Nivel sursă
+	Spectrum	Spectru
+	Spherical	Sferic
+	Start application	Pornire aplicație
+	Stroke Emboss	Relief contur
+	Structure	Structură
+	System Mac	Sistem Mac
+	System Windows	Sistem Windows
+	Target Layer Mask	Mască de strat țintă
+	Tritone	Triton
+	Use Black Point Compensation	Folosește compensarea punctului negru
+	Use Dither (8-bit/channel images)	Folosește dithering (imagini 8 biți/canal)
+	Use open documents	Folosește documentele deschise
+	Vignette removal	Eliminare vignetare
+	Visible only	Doar vizibile
+	Warming Filter (81)	Filtru cald (81)
+	Warming Filter (LBA)	Filtru cald (LBA)
+	Weave	Țesătură
+	[Unnamed]	[Fără nume]
+	pixels/cm	pixeli/cm
+	pixels/inch	pixeli/inch
+	All warning dialogs will be shown again	Toate dialogurile de avertizare vor fi afișate din nou
+	Could not use the magic wand because the target is a group.	Nu s-a putut utiliza bagheta magică deoarece ținta este un grup.
+	The preference could not be saved: {error}	Preferința nu a putut fi salvată: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avertisment: niciun pixel nu este selectat în proporție mai mare de 50%. Marginile selecției nu vor fi vizibile.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Am creat un strat nou cu editările dvs. pentru a vă ajuta să faceți modificări fără a afecta conținutul original.

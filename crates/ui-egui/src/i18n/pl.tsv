@@ -1023,7 +1023,7 @@
 	Height:	Wysokość:
 	Hide Auto Slices	Ukryj automatyczne plasterki
 	Hide Properties	Ukryj właściwości
-	Highlight Compression	Podświetl Kompresję
+	Highlight Compression	Kompresja świateł
 	Highlight Priority	Podświetl priorytet
 	Highlights	Podświetlenia
 	Home	Dom
@@ -4406,3 +4406,118 @@ shape	Appearance	Wygląd
 	Hide this layer	Ukryj tę warstwę
 	Show this layer	Pokaż tę warstwę
 	Show/Hide all other layers	Pokaż/ukryj wszystkie pozostałe warstwy
+	Ask When Opening	Pytaj przy otwieraniu
+	Author title	Tytuł autora
+	Auto spacing	Automatyczne odstępy
+	Automatic (the display's profile)	Automatycznie (profil wyświetlacza)
+	Basic Paragraph	Podstawowy akapit
+	Behind	Pod spodem
+	Black Body	Ciało doskonale czarne
+	Black White	Czarny, biały
+	Blend Text Colors Using Gamma:	Mieszaj kolory tekstu z użyciem gammy:
+	Bricks	Cegły
+	Classic gradient	Gradient klasyczny
+	Close document	Zamknięcie dokumentu
+	Collage	Kolaż
+	Color burn	Ściemnianie
+	Color dodge	Rozjaśnianie
+	Content aware fill	Wypełnienie z uwzględnieniem zawartości
+	Conversion Options	Opcje konwersji
+	Convert to Working CMYK	Konwertuj na roboczy CMYK
+	Convert to Working Gray	Konwertuj na roboczy szary
+	Convert to Working RGB	Konwertuj na roboczy RGB
+	Cooling Filter (80)	Filtr chłodzący (80)
+	Cooling Filter (82)	Filtr chłodzący (82)
+	Cooling Filter (LBB)	Filtr chłodzący (LBB)
+	Copyright status	Status praw autorskich
+	Copyright url	Adres URL praw autorskich
+	Cylindrical	Cylindryczny
+	Delete Effect	Usuń efekt
+	Diagonal Lines	Linie ukośne
+	Don't Enlarge	Nie powiększaj
+	Edge extension	Rozszerzenie krawędzi
+	Ellipse	Elipsa
+	Equalize histogram	Wyrównanie histogramu
+	Event	Zdarzenie
+	Everything	Wszystko
+	Export Paths to File…	Eksportuj ścieżki do pliku…
+	Exposure gamma	Ekspozycja i gamma
+	Fill from History	Wypełnij z historii
+	Flatten	Spłaszcz
+	Forced	Wymuszone
+	Geometric correction	Korekcja geometryczna
+	Halftone	Półton
+	Hard light	Ostre światło
+	Highlight Mode	Tryb świateł
+	Highlight compression	Kompresja świateł
+	Image Statistics…	Statystyki obrazu…
+	Intent:	Metoda konwersji:
+	Intersect	Część wspólna
+	Linear burn	Ściemnianie liniowe
+	Linear dodge	Rozjaśnianie liniowe
+	Load Luminosity	Wczytaj jasność
+	Local adaptation	Adaptacja lokalna
+	Mask channel	Kanał maski
+	Merged	Scalone
+	Missing Profiles:	Brakujące profile:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Jednotonowy
+	Move Effect Down	Przesuń efekt w dół
+	Move Effect Up	Przesuń efekt w górę
+	New channel	Nowy kanał
+	Open document	Otwarcie dokumentu
+	Palette	Paleta
+	Paper Noise	Szum papieru
+	Place across first	Najpierw w poprzek
+	Prefix	Przedrostek
+	Preserve Embedded Profiles	Zachowaj osadzone profile
+	Preserve transparency	Zachowaj przezroczystość
+	Primaries	Kolory podstawowe
+	Profile Mismatches:	Niezgodne profile:
+	Public domain	Domena publiczna
+	Quadtone	Czterotonowy
+	Remove ghosts	Usuń duchy
+	Reposition	Zmień położenie
+	Reset All Warning Dialogs	Resetuj wszystkie okna ostrzeżeń
+	Resolution Unit	Jednostka rozdzielczości
+	Rotate for best fit	Obróć dla najlepszego dopasowania
+	Same	Taki sam
+	Save document	Zapisanie dokumentu
+	Script	Skrypt
+	Selected only	Tylko zaznaczone
+	Shading	Cieniowanie
+	Shadow Mode	Tryb cieni
+	Skin Tones	Odcienie skóry
+	Source 1 Channel	Kanał źródła 1
+	Source 1 Invert	Odwróć źródło 1
+	Source 2 Channel	Kanał źródła 2
+	Source 2 Invert	Odwróć źródło 2
+	Source channel	Kanał źródłowy
+	Source invert	Odwróć źródło
+	Source layer	Warstwa źródłowa
+	Spectrum	Widmo
+	Spherical	Sferyczny
+	Start application	Uruchomienie aplikacji
+	Stroke Emboss	Wytłoczenie obrysu
+	Structure	Struktura
+	System Mac	Systemowa Mac
+	System Windows	Systemowa Windows
+	Target Layer Mask	Maska warstwy docelowej
+	Tritone	Trzytonowy
+	Use Black Point Compensation	Użyj kompensacji czarnego punktu
+	Use Dither (8-bit/channel images)	Użyj roztrząsania (obrazy 8 bitów/kanał)
+	Use open documents	Użyj otwartych dokumentów
+	Vignette removal	Usuwanie winiety
+	Visible only	Tylko widoczne
+	Warming Filter (81)	Filtr ocieplający (81)
+	Warming Filter (LBA)	Filtr ocieplający (LBA)
+	Weave	Splot
+	[Unnamed]	[Bez nazwy]
+	pixels/cm	pikseli/cm
+	pixels/inch	pikseli/cal
+	All warning dialogs will be shown again	Wszystkie okna ostrzeżeń będą znów wyświetlane
+	Could not use the magic wand because the target is a group.	Nie można użyć narzędzia Magiczna Różdżka, ponieważ celem jest grupa.
+	The preference could not be saved: {error}	Nie udało się zapisać preferencji: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Ostrzeżenie: żaden piksel nie jest zaznaczony w więcej niż 50%. Krawędzie zaznaczenia nie będą widoczne.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Utworzyliśmy nową warstwę z Twoimi zmianami, aby ułatwić wprowadzanie poprawek bez wpływu na oryginalną zawartość.

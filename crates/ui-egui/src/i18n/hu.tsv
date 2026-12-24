@@ -137,7 +137,7 @@
 	Keyboard Shortcuts…	Billentyűparancsok…
 	Menus…	Menük…
 	Toolbar…	Eszköztár…
-	Preferences	Előnyben részesített
+	Preferences	Beállítások
 	General…	Általános…
 	Interface…	Felület…
 	Workspace…	Munkaterület…
@@ -1023,7 +1023,7 @@
 	Height:	Magasság:
 	Hide Auto Slices	Automatikus szeletek elrejtése
 	Hide Properties	Tulajdonságok elrejtése
-	Highlight Compression	Jelölje ki a Tömörítés elemet
+	Highlight Compression	Csúcsfény-tömörítés
 	Highlight Priority	Jelölje ki a Prioritást
 	Highlights	Csúcsfény
 	Home	Otthon
@@ -4409,3 +4409,118 @@ shape	Appearance	Megjelenés
 	Hide this layer	E réteg elrejtése
 	Show this layer	E réteg megjelenítése
 	Show/Hide all other layers	Az összes többi réteg megjelenítése/elrejtése
+	Ask When Opening	Rákérdezés megnyitáskor
+	Author title	Szerző beosztása
+	Auto spacing	Automatikus térköz
+	Automatic (the display's profile)	Automatikus (a kijelző profilja)
+	Basic Paragraph	Alap bekezdés
+	Behind	Mögé
+	Black Body	Fekete test
+	Black White	Fekete, fehér
+	Blend Text Colors Using Gamma:	Szövegszínek keverése gammával:
+	Bricks	Téglák
+	Classic gradient	Klasszikus színátmenet
+	Close document	Dokumentum bezárása
+	Collage	Kollázs
+	Color burn	Színégetés
+	Color dodge	Színfakítás
+	Content aware fill	Tartalomérzékeny kitöltés
+	Conversion Options	Átalakítási beállítások
+	Convert to Working CMYK	Átalakítás munkaterületi CMYK-ra
+	Convert to Working Gray	Átalakítás munkaterületi szürkére
+	Convert to Working RGB	Átalakítás munkaterületi RGB-re
+	Cooling Filter (80)	Hűtő szűrő (80)
+	Cooling Filter (82)	Hűtő szűrő (82)
+	Cooling Filter (LBB)	Hűtő szűrő (LBB)
+	Copyright status	Szerzői jogi állapot
+	Copyright url	Szerzői jogi URL
+	Cylindrical	Hengeres
+	Delete Effect	Effektus törlése
+	Diagonal Lines	Átlós vonalak
+	Don't Enlarge	Nincs nagyítás
+	Edge extension	Szélek kiterjesztése
+	Ellipse	Ellipszis
+	Equalize histogram	Hisztogram kiegyenlítése
+	Event	Esemény
+	Everything	Minden
+	Export Paths to File…	Útvonalak exportálása fájlba…
+	Exposure gamma	Expozíció és gamma
+	Fill from History	Kitöltés előzményből
+	Flatten	Összeolvasztás
+	Forced	Kényszerített
+	Geometric correction	Geometriai korrekció
+	Halftone	Féltónus
+	Hard light	Kemény fény
+	Highlight Mode	Csúcsfény módja
+	Highlight compression	Csúcsfény-tömörítés
+	Image Statistics…	Képstatisztika…
+	Intent:	Leképezési szándék:
+	Intersect	Metszés
+	Linear burn	Lineáris égetés
+	Linear dodge	Lineáris derítés
+	Load Luminosity	Fényerő betöltése
+	Local adaptation	Helyi adaptáció
+	Mask channel	Maszkcsatorna
+	Merged	Egyesített
+	Missing Profiles:	Hiányzó profilok:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Egytónusú
+	Move Effect Down	Effektus mozgatása lefelé
+	Move Effect Up	Effektus mozgatása felfelé
+	New channel	Új csatorna
+	Open document	Dokumentum megnyitása
+	Palette	Paletta
+	Paper Noise	Papírzaj
+	Place across first	Elhelyezés előbb vízszintesen
+	Prefix	Előtag
+	Preserve Embedded Profiles	Beágyazott profilok megőrzése
+	Preserve transparency	Átlátszóság megőrzése
+	Primaries	Alapszínek
+	Profile Mismatches:	Profileltérések:
+	Public domain	Közkincs
+	Quadtone	Négytónusú
+	Remove ghosts	Szellemképek eltávolítása
+	Reposition	Áthelyezés
+	Reset All Warning Dialogs	Az összes figyelmeztető párbeszédpanel visszaállítása
+	Resolution Unit	Felbontás mértékegysége
+	Rotate for best fit	Forgatás a legjobb illeszkedéshez
+	Same	Azonos
+	Save document	Dokumentum mentése
+	Script	Szkript
+	Selected only	Csak a kijelöltek
+	Shading	Árnyékolás
+	Shadow Mode	Árnyék módja
+	Skin Tones	Bőrtónusok
+	Source 1 Channel	1. forrás csatornája
+	Source 1 Invert	1. forrás invertálása
+	Source 2 Channel	2. forrás csatornája
+	Source 2 Invert	2. forrás invertálása
+	Source channel	Forráscsatorna
+	Source invert	Forrás invertálása
+	Source layer	Forrásréteg
+	Spectrum	Spektrum
+	Spherical	Gömbi
+	Start application	Alkalmazás indítása
+	Stroke Emboss	Körvonal-domborítás
+	Structure	Szerkezet
+	System Mac	Rendszer (Mac OS)
+	System Windows	Rendszer (Windows)
+	Target Layer Mask	Célréteg maszkja
+	Tritone	Háromtónusú
+	Use Black Point Compensation	Fekete pont kompenzáció használata
+	Use Dither (8-bit/channel images)	Dither használata (8 bit/csatorna képek)
+	Use open documents	Megnyitott dokumentumok használata
+	Vignette removal	Vignettálás eltávolítása
+	Visible only	Csak a láthatók
+	Warming Filter (81)	Melegítő szűrő (81)
+	Warming Filter (LBA)	Melegítő szűrő (LBA)
+	Weave	Szövés
+	[Unnamed]	[Névtelen]
+	pixels/cm	pixel/cm
+	pixels/inch	pixel/hüvelyk
+	All warning dialogs will be shown again	Az összes figyelmeztető párbeszédpanel ismét meg fog jelenni
+	Could not use the magic wand because the target is a group.	A varázspálca nem használható, mert a cél egy csoport.
+	The preference could not be saved: {error}	A beállítás nem menthető: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Figyelmeztetés: Egyetlen pixel sincs 50%-nál nagyobb mértékben kijelölve. A kijelölés szélei nem lesznek láthatók.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Létrehoztunk egy új réteget a módosításaival, hogy az eredeti tartalom befolyásolása nélkül végezhessen változtatásokat.

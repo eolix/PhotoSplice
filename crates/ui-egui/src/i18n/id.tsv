@@ -486,7 +486,7 @@
 	Twirl…	Putarkan…
 	Wave…	Gelombang…
 	ZigZag…	ZigZag…
-	Noise	Pecahkan
+	Noise	Derau
 	Add Noise…	Pecahkan Gambar…
 	Despeckle	Hapus debu dan goresan
 	Dust & Scratches…	Tambahkan debu dan goresan…
@@ -1023,7 +1023,7 @@
 	Height:	Tinggi:
 	Hide Auto Slices	Sembunyikan Irisan Otomatis
 	Hide Properties	Sembunyikan Properti
-	Highlight Compression	Sorot Kompresi
+	Highlight Compression	Kompresi sorotan
 	Highlight Priority	Sorot Prioritas
 	Highlights	Sorotan Cahaya
 	Home	Rumah
@@ -4401,3 +4401,118 @@ shape	Appearance	Tampilan
 	Hide this layer	Sembunyikan lapisan ini
 	Show this layer	Tampilkan lapisan ini
 	Show/Hide all other layers	Tampilkan/sembunyikan semua lapisan lain
+	Ask When Opening	Tanya Saat Membuka
+	Author title	Jabatan penulis
+	Auto spacing	Spasi otomatis
+	Automatic (the display's profile)	Otomatis (profil layar)
+	Basic Paragraph	Paragraf Dasar
+	Behind	Di Belakang
+	Black Body	Benda Hitam
+	Black White	Hitam, Putih
+	Blend Text Colors Using Gamma:	Blend Warna Teks Memakai Gamma:
+	Bricks	Batu Bata
+	Classic gradient	Gradasi klasik
+	Close document	Tutup dokumen
+	Collage	Kolase
+	Color burn	Bakar warna
+	Color dodge	Color dodge
+	Content aware fill	Isi content-aware
+	Conversion Options	Opsi Konversi
+	Convert to Working CMYK	Konversi ke CMYK Kerja
+	Convert to Working Gray	Konversi ke Abu-abu Kerja
+	Convert to Working RGB	Konversi ke RGB Kerja
+	Cooling Filter (80)	Filter Pendingin (80)
+	Cooling Filter (82)	Filter Pendingin (82)
+	Cooling Filter (LBB)	Filter Pendingin (LBB)
+	Copyright status	Status hak cipta
+	Copyright url	URL hak cipta
+	Cylindrical	Silindris
+	Delete Effect	Hapus Efek
+	Diagonal Lines	Garis Diagonal
+	Don't Enlarge	Jangan Perbesar
+	Edge extension	Ekstensi tepi
+	Ellipse	Elips
+	Equalize histogram	Ratakan histogram
+	Event	Peristiwa
+	Everything	Semuanya
+	Export Paths to File…	Ekspor Path ke File…
+	Exposure gamma	Eksposur dan gamma
+	Fill from History	Isi dari Riwayat
+	Flatten	Ratakan
+	Forced	Paksa
+	Geometric correction	Koreksi geometris
+	Halftone	Halftone
+	Hard light	Cahaya keras
+	Highlight Mode	Mode Sorotan
+	Highlight compression	Kompresi sorotan
+	Image Statistics…	Statistik Gambar…
+	Intent:	Intent:
+	Intersect	Irisan
+	Linear burn	Bakar linear
+	Linear dodge	Linear dodge
+	Load Luminosity	Muat Luminositas
+	Local adaptation	Adaptasi lokal
+	Mask channel	Saluran masker
+	Merged	Digabung
+	Missing Profiles:	Profil Hilang:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monoton
+	Move Effect Down	Pindahkan Efek ke Bawah
+	Move Effect Up	Pindahkan Efek ke Atas
+	New channel	Channel baru
+	Open document	Buka dokumen
+	Palette	Palet
+	Paper Noise	Derau Kertas
+	Place across first	Tempatkan mendatar dulu
+	Prefix	Awalan
+	Preserve Embedded Profiles	Pertahankan Profil Tersemat
+	Preserve transparency	Pertahankan transparansi
+	Primaries	Warna primer
+	Profile Mismatches:	Profil Tidak Cocok:
+	Public domain	Domain publik
+	Quadtone	Kuadton
+	Remove ghosts	Hapus efek hantu
+	Reposition	Posisikan Ulang
+	Reset All Warning Dialogs	Atur Ulang Semua Dialog Peringatan
+	Resolution Unit	Satuan Resolusi
+	Rotate for best fit	Putar agar paling pas
+	Same	Sama
+	Save document	Simpan dokumen
+	Script	Skrip
+	Selected only	Hanya yang dipilih
+	Shading	Pembayangan
+	Shadow Mode	Mode Bayangan
+	Skin Tones	Warna Kulit
+	Source 1 Channel	Saluran Sumber 1
+	Source 1 Invert	Inversi Sumber 1
+	Source 2 Channel	Saluran Sumber 2
+	Source 2 Invert	Inversi Sumber 2
+	Source channel	Saluran sumber
+	Source invert	Inversi sumber
+	Source layer	Lapisan sumber
+	Spectrum	Spektrum
+	Spherical	Bulat
+	Start application	Mulai aplikasi
+	Stroke Emboss	Timbul Goresan
+	Structure	Struktur
+	System Mac	Sistem (Mac)
+	System Windows	Sistem (Windows)
+	Target Layer Mask	Masker Lapisan Target
+	Tritone	Triton
+	Use Black Point Compensation	Gunakan Kompensasi Titik Hitam
+	Use Dither (8-bit/channel images)	Gunakan Dither (gambar 8-bit/channel)
+	Use open documents	Gunakan dokumen yang terbuka
+	Vignette removal	Penghapusan vinyet
+	Visible only	Hanya yang terlihat
+	Warming Filter (81)	Filter Penghangat (81)
+	Warming Filter (LBA)	Filter Penghangat (LBA)
+	Weave	Anyaman
+	[Unnamed]	[Tanpa nama]
+	pixels/cm	piksel/cm
+	pixels/inch	piksel/inci
+	All warning dialogs will be shown again	Semua dialog peringatan akan ditampilkan lagi
+	Could not use the magic wand because the target is a group.	Tidak dapat menggunakan tongkat ajaib karena targetnya adalah grup.
+	The preference could not be saved: {error}	Preferensi tidak dapat disimpan: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Peringatan: Tidak ada piksel yang terpilih lebih dari 50%. Tepi pilihan tidak akan terlihat.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Kami membuat layer baru berisi suntingan Anda agar Anda dapat membuat perubahan tanpa memengaruhi konten asli.

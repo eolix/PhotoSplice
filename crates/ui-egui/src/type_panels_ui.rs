@@ -235,7 +235,10 @@ pub fn styles_panel(app: &mut PhotospliceApp, ui: &mut egui::Ui, paragraph: bool
     egui::ScrollArea::vertical().id_salt(("type-styles", paragraph)).max_height(220.0).auto_shrink([false, true]).show(ui, |ui| {
         for s in &styles {
             let id = s["id"].as_u64().unwrap_or(0);
+            // The built-in first entry (None, Basic Paragraph) is the UI's; the others are the
+            // user's names.
             let name = s["name"].as_str().unwrap_or("");
+            let name = if id == 0 { tl!(name) } else { name };
             let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::click());
             let is_cur = has_target && cur_id == Some(id);
             if is_cur {

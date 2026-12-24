@@ -1023,7 +1023,7 @@
 	Height:	Altezza:
 	Hide Auto Slices	Nascondi sezioni automatiche
 	Hide Properties	Nascondi proprietà
-	Highlight Compression	Evidenzia Compressione
+	Highlight Compression	Compressione luci
 	Highlight Priority	Evidenzia Priorità
 	Highlights	Luci
 	Home	Casa
@@ -4409,3 +4409,118 @@ shape	Appearance	Aspetto
 	Hide this layer	Nascondi questo livello
 	Show this layer	Mostra questo livello
 	Show/Hide all other layers	Mostra/nascondi tutti gli altri livelli
+	Ask When Opening	Chiedi all'apertura
+	Author title	Qualifica autore
+	Auto spacing	Spaziatura automatica
+	Automatic (the display's profile)	Automatico (profilo del display)
+	Basic Paragraph	Paragrafo di base
+	Behind	Dietro
+	Black Body	Corpo nero
+	Black White	Nero, bianco
+	Blend Text Colors Using Gamma:	Fondi colori testo con gamma:
+	Bricks	Mattoni
+	Classic gradient	Sfumatura classica
+	Close document	Chiudi documento
+	Collage	Collage
+	Color burn	Colore brucia
+	Color dodge	Colore scherma
+	Content aware fill	Riempimento in base al contenuto
+	Conversion Options	Opzioni di conversione
+	Convert to Working CMYK	Converti in CMYK di lavoro
+	Convert to Working Gray	Converti in grigio di lavoro
+	Convert to Working RGB	Converti in RGB di lavoro
+	Cooling Filter (80)	Filtro freddo (80)
+	Cooling Filter (82)	Filtro freddo (82)
+	Cooling Filter (LBB)	Filtro freddo (LBB)
+	Copyright status	Stato copyright
+	Copyright url	URL copyright
+	Cylindrical	Cilindrico
+	Delete Effect	Elimina effetto
+	Diagonal Lines	Linee diagonali
+	Don't Enlarge	Non ingrandire
+	Edge extension	Estensione bordi
+	Ellipse	Ellisse
+	Equalize histogram	Equalizza istogramma
+	Event	Evento
+	Everything	Tutto
+	Export Paths to File…	Esporta tracciati su file…
+	Exposure gamma	Esposizione e gamma
+	Fill from History	Riempi da cronologia
+	Flatten	Unico livello
+	Forced	Forzati
+	Geometric correction	Correzione geometrica
+	Halftone	Mezzetinte
+	Hard light	Luce intensa
+	Highlight Mode	Metodo luci
+	Highlight compression	Compressione luci
+	Image Statistics…	Statistiche immagine…
+	Intent:	Intento:
+	Intersect	Interseca
+	Linear burn	Brucia lineare
+	Linear dodge	Scherma lineare
+	Load Luminosity	Carica luminosità
+	Local adaptation	Adattamento locale
+	Mask channel	Canale maschera
+	Merged	Uniti
+	Missing Profiles:	Profili mancanti:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monotono
+	Move Effect Down	Sposta effetto in basso
+	Move Effect Up	Sposta effetto in alto
+	New channel	Nuovo canale
+	Open document	Apri documento
+	Palette	Palette
+	Paper Noise	Rumore carta
+	Place across first	Disponi prima in orizzontale
+	Prefix	Prefisso
+	Preserve Embedded Profiles	Mantieni profili incorporati
+	Preserve transparency	Conserva trasparenza
+	Primaries	Primari
+	Profile Mismatches:	Profili non corrispondenti:
+	Public domain	Pubblico dominio
+	Quadtone	Quadritono
+	Remove ghosts	Rimuovi immagini fantasma
+	Reposition	Riposiziona
+	Reset All Warning Dialogs	Ripristina tutte le finestre di avviso
+	Resolution Unit	Unità di risoluzione
+	Rotate for best fit	Ruota per adattamento ottimale
+	Same	Uguale
+	Save document	Salva documento
+	Script	Script
+	Selected only	Solo selezionati
+	Shading	Ombreggiatura
+	Shadow Mode	Metodo ombre
+	Skin Tones	Toni pelle
+	Source 1 Channel	Canale sorgente 1
+	Source 1 Invert	Inverti sorgente 1
+	Source 2 Channel	Canale sorgente 2
+	Source 2 Invert	Inverti sorgente 2
+	Source channel	Canale sorgente
+	Source invert	Inverti sorgente
+	Source layer	Livello sorgente
+	Spectrum	Spettro
+	Spherical	Sferico
+	Start application	Avvia applicazione
+	Stroke Emboss	Rilievo traccia
+	Structure	Struttura
+	System Mac	Sistema (Mac OS)
+	System Windows	Sistema (Windows)
+	Target Layer Mask	Maschera di livello di destinazione
+	Tritone	Tritono
+	Use Black Point Compensation	Usa compensazione del punto nero
+	Use Dither (8-bit/channel images)	Usa dithering (immagini a 8 bit/canale)
+	Use open documents	Usa documenti aperti
+	Vignette removal	Rimozione vignettatura
+	Visible only	Solo visibili
+	Warming Filter (81)	Filtro caldo (81)
+	Warming Filter (LBA)	Filtro caldo (LBA)
+	Weave	Intreccio
+	[Unnamed]	[Senza nome]
+	pixels/cm	pixel/cm
+	pixels/inch	pixel/pollice
+	All warning dialogs will be shown again	Tutte le finestre di avviso verranno mostrate di nuovo
+	Could not use the magic wand because the target is a group.	Impossibile usare la bacchetta magica perché la destinazione è un gruppo.
+	The preference could not be saved: {error}	Impossibile salvare la preferenza: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avviso: nessun pixel è selezionato per più del 50%. I bordi della selezione non saranno visibili.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Abbiamo creato un nuovo livello con le tue modifiche per aiutarti ad apportare cambiamenti senza alterare il contenuto originale.

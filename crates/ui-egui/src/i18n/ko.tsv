@@ -1265,7 +1265,7 @@
 	Reset Transform	변환 재설정
 	Reset to defaults	기본값으로 재설정
 	Resolution	해상도
-	Resolution:	해결 방법:
+	Resolution:	해상도:
 	Restore All	모두 복원
 	Restore Defaults	기본값 복원
 	Restrictive (Web)	제한적(웹)
@@ -1534,7 +1534,7 @@
 	Light	밝게
 	Line Tool	선 도구
 	Linear	선형
-	Linear Burn	색상 번
+	Linear Burn	선형 번
 	Linear Height	선형 높이
 	Link with Layer	레이어와 연결
 	Lorem Ipsum	로렘 입숨
@@ -4403,3 +4403,118 @@ shape	Appearance	모양
 	Hide this layer	이 레이어 숨기기
 	Show this layer	이 레이어 표시
 	Show/Hide all other layers	다른 모든 레이어 표시/숨기기
+	Ask When Opening	열 때 확인
+	Author title	작성자 직함
+	Auto spacing	자동 간격
+	Automatic (the display's profile)	자동(디스플레이 프로파일)
+	Basic Paragraph	기본 단락
+	Behind	배경
+	Black Body	흑체
+	Black White	검정, 흰색
+	Blend Text Colors Using Gamma:	감마를 사용하여 텍스트 색상 혼합:
+	Bricks	벽돌
+	Classic gradient	클래식 그라디언트
+	Close document	문서 닫기
+	Collage	콜라주
+	Color burn	색상 번
+	Color dodge	색상 닷지
+	Content aware fill	콘텐츠 인식 채우기
+	Conversion Options	변환 옵션
+	Convert to Working CMYK	작업 CMYK로 변환
+	Convert to Working Gray	작업 회색으로 변환
+	Convert to Working RGB	작업 RGB로 변환
+	Cooling Filter (80)	차가운 색조 필터(80)
+	Cooling Filter (82)	차가운 색조 필터(82)
+	Cooling Filter (LBB)	차가운 색조 필터(LBB)
+	Copyright status	저작권 상태
+	Copyright url	저작권 정보 URL
+	Cylindrical	원통형
+	Delete Effect	효과 삭제
+	Diagonal Lines	대각선
+	Don't Enlarge	확대 안 함
+	Edge extension	가장자리 확장
+	Ellipse	타원
+	Equalize histogram	히스토그램 균등화
+	Event	이벤트
+	Everything	모두
+	Export Paths to File…	경로를 파일로 내보내기…
+	Exposure gamma	노출과 감마
+	Fill from History	히스토리에서 채우기
+	Flatten	병합
+	Forced	강제
+	Geometric correction	기하학적 왜곡 교정
+	Halftone	하프톤
+	Hard light	하드 라이트
+	Highlight Mode	밝은 영역 모드
+	Highlight compression	하이라이트 압축
+	Image Statistics…	이미지 통계…
+	Intent:	의도:
+	Intersect	교차
+	Linear burn	선형 번
+	Linear dodge	선형 닷지
+	Load Luminosity	광도 불러오기
+	Local adaptation	로컬 적응
+	Mask channel	마스크 채널
+	Merged	병합됨
+	Missing Profiles:	프로파일 누락:
+	Monitor	모니터
+	Monitor:	모니터:
+	Monotone	단색톤
+	Move Effect Down	효과 아래로 이동
+	Move Effect Up	효과 위로 이동
+	New channel	새 채널
+	Open document	문서 열기
+	Palette	팔레트
+	Paper Noise	종이 노이즈
+	Place across first	가로 먼저 배치
+	Prefix	접두어
+	Preserve Embedded Profiles	포함된 프로파일 유지
+	Preserve transparency	투명도 유지
+	Primaries	원색
+	Profile Mismatches:	프로파일 불일치:
+	Public domain	퍼블릭 도메인
+	Quadtone	사중톤
+	Remove ghosts	고스트 제거
+	Reposition	위치 조정
+	Reset All Warning Dialogs	모든 경고 대화 상자 재설정
+	Resolution Unit	해상도 단위
+	Rotate for best fit	최적 맞춤을 위해 회전
+	Same	동일
+	Save document	문서 저장
+	Script	스크립트
+	Selected only	선택한 항목만
+	Shading	음영
+	Shadow Mode	어두운 영역 모드
+	Skin Tones	피부톤
+	Source 1 Channel	원본 1 채널
+	Source 1 Invert	원본 1 반전
+	Source 2 Channel	원본 2 채널
+	Source 2 Invert	원본 2 반전
+	Source channel	원본 채널
+	Source invert	원본 반전
+	Source layer	원본 레이어
+	Spectrum	스펙트럼
+	Spherical	구형
+	Start application	응용 프로그램 시작
+	Stroke Emboss	획 엠보스
+	Structure	구조
+	System Mac	시스템(Mac OS)
+	System Windows	시스템(Windows)
+	Target Layer Mask	대상 레이어 마스크
+	Tritone	삼중톤
+	Use Black Point Compensation	블랙 포인트 보상 사용
+	Use Dither (8-bit/channel images)	디더링 사용(8비트/채널 이미지)
+	Use open documents	열린 문서 사용
+	Vignette removal	비네트 제거
+	Visible only	보이는 항목만
+	Warming Filter (81)	따뜻한 색조 필터(81)
+	Warming Filter (LBA)	따뜻한 색조 필터(LBA)
+	Weave	직조
+	[Unnamed]	[이름 없음]
+	pixels/cm	픽셀/cm
+	pixels/inch	픽셀/인치
+	All warning dialogs will be shown again	모든 경고 대화 상자가 다시 표시됩니다
+	Could not use the magic wand because the target is a group.	대상이 그룹이어서 마술봉 도구를 사용할 수 없습니다.
+	The preference could not be saved: {error}	설정을 저장할 수 없습니다: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	경고: 50% 이상 선택된 픽셀이 없습니다. 선택 영역 가장자리가 표시되지 않습니다.
+	We created a new layer with your edits to help you make changes without affecting the original content.	원본 콘텐츠에 영향을 주지 않고 변경할 수 있도록 편집 내용으로 새 레이어를 만들었습니다.

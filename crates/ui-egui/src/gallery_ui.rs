@@ -783,7 +783,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 let r = ui.horizontal(|ui| {
                     let (ir, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
                     crate::icons::paint(ui, ir, icon, 14.0, t.icon);
-                    ui.add(egui::Label::new(egui::RichText::new(*cat).color(t.text)).selectable(false).sense(Sense::click()))
+                    ui.add(egui::Label::new(egui::RichText::new(tl!(cat)).color(t.text)).selectable(false).sense(Sense::click()))
                         .on_hover_cursor(egui::CursorIcon::PointingHand)
                 });
                 if r.inner.clicked() {
@@ -810,7 +810,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                             ui.painter().rect_stroke(r, 0.0, stroke, egui::StrokeKind::Outside);
                             ui.add_sized(
                                 [THUMB[0] as f32, 14.0],
-                                egui::Label::new(egui::RichText::new(f.name()).size(10.5).color(if selected { t.text } else { t.text_dim })).truncate(),
+                                egui::Label::new(egui::RichText::new(tl!(f.name())).size(10.5).color(if selected { t.text } else { t.text_dim })).truncate(),
                             );
                             resp
                         });
@@ -922,7 +922,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 ui.painter().text(
                     row.left_center() + vec2(28.0, 0.0),
                     Align2::LEFT_CENTER,
-                    d.effects[i].filter.name(),
+                    tl!(d.effects[i].filter.name()),
                     FontId::proportional(12.5),
                     if d.effects[i].visible { t.text } else { t.text_faint },
                 );

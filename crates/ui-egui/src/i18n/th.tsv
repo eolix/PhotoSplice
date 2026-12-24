@@ -1023,7 +1023,7 @@
 	Height:	ส่วนสูง:
 	Hide Auto Slices	ซ่อนชิ้นอัตโนมัติ
 	Hide Properties	ซ่อนคุณสมบัติ
-	Highlight Compression	ไฮไลท์การบีบอัด
+	Highlight Compression	การบีบอัดไฮไลต์
 	Highlight Priority	เน้นลำดับความสำคัญ
 	Highlights	ไฮไลต์
 	Home	บ้าน
@@ -4399,3 +4399,118 @@ shape	Appearance	ลักษณะปรากฏ
 	Hide this layer	ซ่อนเลเยอร์นี้
 	Show this layer	แสดงเลเยอร์นี้
 	Show/Hide all other layers	แสดง/ซ่อนเลเยอร์อื่นทั้งหมด
+	Ask When Opening	ถามเมื่อเปิด
+	Author title	ตำแหน่งผู้เขียน
+	Auto spacing	ระยะห่างอัตโนมัติ
+	Automatic (the display's profile)	อัตโนมัติ (โปรไฟล์ของจอแสดงผล)
+	Basic Paragraph	ย่อหน้าพื้นฐาน
+	Behind	ด้านหลัง
+	Black Body	วัตถุดำ
+	Black White	ดำขาว
+	Blend Text Colors Using Gamma:	ผสมสีข้อความโดยใช้แกมมา:
+	Bricks	อิฐ
+	Classic gradient	ไล่ระดับแบบคลาสสิค
+	Close document	ปิดเอกสาร
+	Collage	ภาพปะติด
+	Color burn	เบิร์นสี
+	Color dodge	ดอดจ์สี
+	Content aware fill	เติมเต็มตามเนื้อหา
+	Conversion Options	ตัวเลือกการแปลง
+	Convert to Working CMYK	แปลงเป็น CMYK ของงาน
+	Convert to Working Gray	แปลงเป็นสีเทาของงาน
+	Convert to Working RGB	แปลงเป็น RGB ของงาน
+	Cooling Filter (80)	ฟิลเตอร์เย็น (80)
+	Cooling Filter (82)	ฟิลเตอร์เย็น (82)
+	Cooling Filter (LBB)	ฟิลเตอร์เย็น (LBB)
+	Copyright status	สถานะลิขสิทธิ์
+	Copyright url	URL ลิขสิทธิ์
+	Cylindrical	ทรงกระบอก
+	Delete Effect	ลบเอฟเฟกต์
+	Diagonal Lines	เส้นทแยง
+	Don't Enlarge	ไม่ขยาย
+	Edge extension	การขยายขอบ
+	Ellipse	วงรี
+	Equalize histogram	ปรับฮิสโตแกรมให้เท่ากัน
+	Event	เหตุการณ์
+	Everything	ทุกอย่าง
+	Export Paths to File…	ส่งออกพาธเป็นไฟล์…
+	Exposure gamma	การเปิดรับแสงและแกมมา
+	Fill from History	เติมจากประวัติ
+	Flatten	รวมเลเยอร์
+	Forced	บังคับ
+	Geometric correction	การแก้ไขทางเรขาคณิต
+	Halftone	ฮาล์ฟโทน
+	Hard light	แสงแข็ง
+	Highlight Mode	โหมดไฮไลต์
+	Highlight compression	การบีบอัดไฮไลต์
+	Image Statistics…	สถิติภาพ…
+	Intent:	ความตั้งใจ:
+	Intersect	ตัดกัน
+	Linear burn	เบิร์นเชิงเส้น
+	Linear dodge	หลบสีเชิงเส้น
+	Load Luminosity	โหลดความสว่าง
+	Local adaptation	การปรับตัวเฉพาะที่
+	Mask channel	ช่องมาสก์
+	Merged	รวมแล้ว
+	Missing Profiles:	โปรไฟล์ที่หายไป:
+	Monitor	จอภาพ
+	Monitor:	จอภาพ:
+	Monotone	โมโนโทน
+	Move Effect Down	ย้ายเอฟเฟกต์ลง
+	Move Effect Up	ย้ายเอฟเฟกต์ขึ้น
+	New channel	ช่องใหม่
+	Open document	เปิดเอกสาร
+	Palette	พาเลตต์
+	Paper Noise	นอยส์กระดาษ
+	Place across first	วางแนวนอนก่อน
+	Prefix	คำนำหน้า
+	Preserve Embedded Profiles	รักษาโปรไฟล์แบบฝัง
+	Preserve transparency	รักษามิติโปร่งใส
+	Primaries	สีปฐมภูมิ
+	Profile Mismatches:	โปรไฟล์ไม่ตรงกัน:
+	Public domain	สาธารณสมบัติ
+	Quadtone	ควอดโทน
+	Remove ghosts	ลบภาพซ้อน
+	Reposition	จัดตำแหน่งใหม่
+	Reset All Warning Dialogs	รีเซ็ตกล่องโต้ตอบคำเตือนทั้งหมด
+	Resolution Unit	หน่วยความละเอียด
+	Rotate for best fit	หมุนเพื่อให้พอดีที่สุด
+	Same	เหมือนเดิม
+	Save document	บันทึกเอกสาร
+	Script	สคริปต์
+	Selected only	เฉพาะที่เลือก
+	Shading	การแรเงา
+	Shadow Mode	โหมดเงา
+	Skin Tones	โทนสีผิว
+	Source 1 Channel	ช่องต้นทาง 1
+	Source 1 Invert	กลับด้านต้นทาง 1
+	Source 2 Channel	ช่องต้นทาง 2
+	Source 2 Invert	กลับด้านต้นทาง 2
+	Source channel	ช่องต้นทาง
+	Source invert	กลับด้านต้นทาง
+	Source layer	เลเยอร์ต้นทาง
+	Spectrum	สเปกตรัม
+	Spherical	ทรงกลม
+	Start application	เริ่มแอปพลิเคชัน
+	Stroke Emboss	นูนเส้นขอบ
+	Structure	โครงสร้าง
+	System Mac	ระบบ (Mac)
+	System Windows	ระบบ (Windows)
+	Target Layer Mask	มาสก์เลเยอร์เป้าหมาย
+	Tritone	ไตรโทน
+	Use Black Point Compensation	ใช้การชดเชยจุดดำ
+	Use Dither (8-bit/channel images)	ใช้ดิเธอร์ (ภาพ 8 บิต/ช่อง)
+	Use open documents	ใช้เอกสารที่เปิดอยู่
+	Vignette removal	การลบขอบมืด
+	Visible only	เฉพาะที่มองเห็น
+	Warming Filter (81)	ฟิลเตอร์โทนอุ่น (81)
+	Warming Filter (LBA)	ฟิลเตอร์โทนอุ่น (LBA)
+	Weave	ลายสาน
+	[Unnamed]	[ไม่มีชื่อ]
+	pixels/cm	พิกเซล/ซม.
+	pixels/inch	พิกเซล/นิ้ว
+	All warning dialogs will be shown again	กล่องโต้ตอบคำเตือนทั้งหมดจะแสดงอีกครั้ง
+	Could not use the magic wand because the target is a group.	ไม่สามารถใช้ไม้กายสิทธิ์ได้เนื่องจากเป้าหมายเป็นกลุ่ม
+	The preference could not be saved: {error}	ไม่สามารถบันทึกค่ากำหนดได้: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	คำเตือน: ไม่มีพิกเซลใดถูกเลือกมากกว่า 50% ขอบของการเลือกจะไม่ปรากฏให้เห็น
+	We created a new layer with your edits to help you make changes without affecting the original content.	เราได้สร้างเลเยอร์ใหม่ที่มีการแก้ไขของคุณ เพื่อช่วยให้คุณทำการเปลี่ยนแปลงได้โดยไม่กระทบเนื้อหาต้นฉบับ

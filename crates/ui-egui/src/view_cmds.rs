@@ -1006,6 +1006,24 @@ fn label_of(key: &str) -> String {
     if key.contains(' ') {
         return tl!(key).to_owned();
     }
+    // Keys the camelCase rule mangles ("Correct c a", "Dont enlarge", "Source1 channel"): the
+    // reference's own labels.
+    let named = match key {
+        "correctDistortion" => Some("Geometric Distortion"),
+        "correctCA" => Some("Chromatic Aberration"),
+        "correctVignette" => Some("Vignette"),
+        "autoScale" => Some("Auto Scale Image"),
+        "dontEnlarge" => Some("Don't Enlarge"),
+        "source1Channel" => Some("Source 1 Channel"),
+        "source1Invert" => Some("Source 1 Invert"),
+        "source2Channel" => Some("Source 2 Channel"),
+        "source2Invert" => Some("Source 2 Invert"),
+        "dir" => Some("Folder"),
+        _ => None,
+    };
+    if let Some(named) = named {
+        return tl!(named).to_owned();
+    }
     let mut out = String::new();
     for (i, c) in key.chars().enumerate() {
         if i == 0 {

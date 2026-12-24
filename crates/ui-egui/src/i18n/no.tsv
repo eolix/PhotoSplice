@@ -1023,7 +1023,7 @@
 	Height:	Høyde:
 	Hide Auto Slices	Skjul automatiske skiver
 	Hide Properties	Skjul egenskaper
-	Highlight Compression	Uthev Komprimering
+	Highlight Compression	Høylyskomprimering
 	Highlight Priority	Uthev prioritet
 	Highlights	Høylys
 	Home	Hjem
@@ -4399,3 +4399,118 @@ shape	Appearance	Utseende
 	Hide this layer	Skjul dette laget
 	Show this layer	Vis dette laget
 	Show/Hide all other layers	Vis/skjul alle andre lag
+	Ask When Opening	Spør ved åpning
+	Author title	Forfattertittel
+	Auto spacing	Automatisk avstand
+	Automatic (the display's profile)	Automatisk (skjermens profil)
+	Basic Paragraph	Grunnleggende avsnitt
+	Behind	Bak
+	Black Body	Svart legeme
+	Black White	Svart, hvit
+	Blend Text Colors Using Gamma:	Bland tekstfarger med gamma:
+	Bricks	Murstein
+	Classic gradient	Klassisk gradering
+	Close document	Lukk dokument
+	Collage	Collage
+	Color burn	Mørkne farge
+	Color dodge	Lysne farge
+	Content aware fill	Innholdsbevisst fyll
+	Conversion Options	Konverteringsalternativer
+	Convert to Working CMYK	Konverter til arbeids-CMYK
+	Convert to Working Gray	Konverter til arbeidsgrå
+	Convert to Working RGB	Konverter til arbeids-RGB
+	Cooling Filter (80)	Kjølefilter (80)
+	Cooling Filter (82)	Kjølefilter (82)
+	Cooling Filter (LBB)	Kjølefilter (LBB)
+	Copyright status	Opphavsrettsstatus
+	Copyright url	Opphavsretts-URL
+	Cylindrical	Sylindrisk
+	Delete Effect	Slett effekt
+	Diagonal Lines	Diagonale linjer
+	Don't Enlarge	Ikke forstørr
+	Edge extension	Kantutvidelse
+	Ellipse	Ellipse
+	Equalize histogram	Utlign histogram
+	Event	Hendelse
+	Everything	Alt
+	Export Paths to File…	Eksporter baner til fil…
+	Exposure gamma	Eksponering og gamma
+	Fill from History	Fyll fra historie
+	Flatten	Flat ut
+	Forced	Tvunget
+	Geometric correction	Geometrisk korrigering
+	Halftone	Halvtone
+	Hard light	Hardt lys
+	Highlight Mode	Høylysmodus
+	Highlight compression	Høylyskomprimering
+	Image Statistics…	Bildestatistikk…
+	Intent:	Hensikt:
+	Intersect	Kryss
+	Linear burn	Lineær mørkning
+	Linear dodge	Lineær avblending
+	Load Luminosity	Last inn luminans
+	Local adaptation	Lokal tilpasning
+	Mask channel	Maskekanal
+	Merged	Sammenslått
+	Missing Profiles:	Manglende profiler:
+	Monitor	Skjerm
+	Monitor:	Skjerm:
+	Monotone	Monoton
+	Move Effect Down	Flytt effekt ned
+	Move Effect Up	Flytt effekt opp
+	New channel	Ny kanal
+	Open document	Åpne dokument
+	Palette	Palett
+	Paper Noise	Papirstøy
+	Place across first	Plasser på tvers først
+	Prefix	Prefiks
+	Preserve Embedded Profiles	Behold innebygde profiler
+	Preserve transparency	Behold gjennomsiktighet
+	Primaries	Primærfarger
+	Profile Mismatches:	Profilavvik:
+	Public domain	Det frie domene
+	Quadtone	Kvadriton
+	Remove ghosts	Fjern spøkelsesbilder
+	Reposition	Flytt
+	Reset All Warning Dialogs	Tilbakestill alle advarselsdialoger
+	Resolution Unit	Oppløsningsenhet
+	Rotate for best fit	Roter for beste tilpasning
+	Same	Samme
+	Save document	Lagre dokument
+	Script	Skript
+	Selected only	Bare valgte
+	Shading	Skyggelegging
+	Shadow Mode	Skyggemodus
+	Skin Tones	Hudtoner
+	Source 1 Channel	Kanal for kilde 1
+	Source 1 Invert	Invertér kilde 1
+	Source 2 Channel	Kanal for kilde 2
+	Source 2 Invert	Invertér kilde 2
+	Source channel	Kildekanal
+	Source invert	Invertér kilde
+	Source layer	Kildelag
+	Spectrum	Spektrum
+	Spherical	Sfærisk
+	Start application	Start programmet
+	Stroke Emboss	Strøkpreg
+	Structure	Struktur
+	System Mac	System (Mac OS)
+	System Windows	System (Windows)
+	Target Layer Mask	Mållagmaske
+	Tritone	Triton
+	Use Black Point Compensation	Bruk svartpunktskompensasjon
+	Use Dither (8-bit/channel images)	Bruk dither (bilder med 8 biter/kanal)
+	Use open documents	Bruk åpne dokumenter
+	Vignette removal	Vignettfjerning
+	Visible only	Bare synlige
+	Warming Filter (81)	Varmefilter (81)
+	Warming Filter (LBA)	Varmefilter (LBA)
+	Weave	Vev
+	[Unnamed]	[Uten navn]
+	pixels/cm	piksler/cm
+	pixels/inch	piksler/tomme
+	All warning dialogs will be shown again	Alle advarselsdialoger vises igjen
+	Could not use the magic wand because the target is a group.	Kan ikke bruke tryllestaven fordi målet er en gruppe.
+	The preference could not be saved: {error}	Innstillingen kunne ikke lagres: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Advarsel: Ingen piksler er mer enn 50 % markert. Markeringskantene vil ikke være synlige.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Vi opprettet et nytt lag med redigeringene dine, slik at du kan gjøre endringer uten å påvirke det opprinnelige innholdet.

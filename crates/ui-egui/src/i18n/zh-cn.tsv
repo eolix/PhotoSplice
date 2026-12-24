@@ -654,7 +654,7 @@
 	Color	颜色
 	Glyphs	字形
 	Gradients	渐变
-	Histogram	立方图
+	Histogram	直方图
 	History	历史记录
 	Info	信息
 	Measurement Log	测量记录
@@ -690,7 +690,7 @@
 	Split Warp Vertically	垂直分割扭曲
 	Statistics…	统计…
 @plural	{n} item|{n} items	{n} 个项目
-	Auto	汽车
+	Auto	自动
 	(print to the printer)	（打印到打印机）
 	+ Add variable	+ 添加变量
 	30 frames @ 30 fps	30 帧 @ 30 fps
@@ -1016,7 +1016,7 @@
 	Gray	灰色
 	Gray Gamma 2.2	灰度伽玛2.2
 	Green	绿色
-	Group	集团
+	Group	组
 	Hardness	硬度
 	Heart	心
 	Height	高度
@@ -1513,7 +1513,7 @@
 	Healing Brush Tool	修复画笔工具
 	Highlights from:	亮点来自：
 	History Brush Tool	历史画笔工具
-	Horizontal Type Tool	卧式工具
+	Horizontal Type Tool	横排文字工具
 	Image Size:	图片尺寸：
 	Inches	英寸
 	Indexed	索引
@@ -4401,3 +4401,118 @@ shape	Appearance	外观
 	Hide this layer	隐藏此图层
 	Show this layer	显示此图层
 	Show/Hide all other layers	显示/隐藏所有其他图层
+	Ask When Opening	打开时询问
+	Author title	作者职务
+	Auto spacing	自动间距
+	Automatic (the display's profile)	自动（显示器的配置文件）
+	Basic Paragraph	基本段落
+	Behind	背后
+	Black Body	黑体
+	Black White	黑色、白色
+	Blend Text Colors Using Gamma:	使用伽马混合文本颜色：
+	Bricks	砖块
+	Classic gradient	古典渐变
+	Close document	关闭文档
+	Collage	拼贴
+	Color burn	颜色加深
+	Color dodge	颜色减淡
+	Content aware fill	内容感知填充
+	Conversion Options	转换选项
+	Convert to Working CMYK	转换为工作中的 CMYK
+	Convert to Working Gray	转换为工作中的灰色
+	Convert to Working RGB	转换为工作中的 RGB
+	Cooling Filter (80)	冷却滤镜 (80)
+	Cooling Filter (82)	冷却滤镜 (82)
+	Cooling Filter (LBB)	冷却滤镜 (LBB)
+	Copyright status	版权状态
+	Copyright url	版权信息 URL
+	Cylindrical	圆柱
+	Delete Effect	删除效果
+	Diagonal Lines	斜线
+	Don't Enlarge	不放大
+	Edge extension	边缘扩展
+	Ellipse	椭圆
+	Equalize histogram	色调均化直方图
+	Event	事件
+	Everything	全部
+	Export Paths to File…	将路径导出到文件…
+	Exposure gamma	曝光和伽玛
+	Fill from History	从历史记录填充
+	Flatten	拼合
+	Forced	强制
+	Geometric correction	几何扭曲校正
+	Halftone	半调
+	Hard light	强光
+	Highlight Mode	高光模式
+	Highlight compression	高光压缩
+	Image Statistics…	图像统计…
+	Intent:	呈色意图：
+	Intersect	交叉
+	Linear burn	线性加深
+	Linear dodge	线性减淡
+	Load Luminosity	载入明度
+	Local adaptation	局部适应
+	Mask channel	蒙版通道
+	Merged	合并
+	Missing Profiles:	缺少配置文件：
+	Monitor	显示器
+	Monitor:	显示器：
+	Monotone	单色调
+	Move Effect Down	下移效果
+	Move Effect Up	上移效果
+	New channel	新建通道
+	Open document	打开文档
+	Palette	调板
+	Paper Noise	纸张杂色
+	Place across first	先横向排列
+	Prefix	前缀
+	Preserve Embedded Profiles	保留嵌入的配置文件
+	Preserve transparency	保留透明区域
+	Primaries	原色
+	Profile Mismatches:	配置文件不匹配：
+	Public domain	公共领域
+	Quadtone	四色调
+	Remove ghosts	移除重影
+	Reposition	调整位置
+	Reset All Warning Dialogs	复位所有警告对话框
+	Resolution Unit	分辨率单位
+	Rotate for best fit	旋转以最佳匹配
+	Same	相同
+	Save document	保存文档
+	Script	脚本
+	Selected only	仅限选中
+	Shading	阴影
+	Shadow Mode	阴影模式
+	Skin Tones	肤色
+	Source 1 Channel	源 1 通道
+	Source 1 Invert	源 1 反相
+	Source 2 Channel	源 2 通道
+	Source 2 Invert	源 2 反相
+	Source channel	源通道
+	Source invert	源反相
+	Source layer	源图层
+	Spectrum	色谱
+	Spherical	球面
+	Start application	启动应用程序
+	Stroke Emboss	描边浮雕
+	Structure	结构
+	System Mac	系统 (Mac OS)
+	System Windows	系统 (Windows)
+	Target Layer Mask	目标图层蒙版
+	Tritone	三色调
+	Use Black Point Compensation	使用黑点补偿
+	Use Dither (8-bit/channel images)	使用抖动（8 位/通道图像）
+	Use open documents	使用打开的文档
+	Vignette removal	暗角去除
+	Visible only	仅限可见
+	Warming Filter (81)	加温滤镜 (81)
+	Warming Filter (LBA)	加温滤镜 (LBA)
+	Weave	编织
+	[Unnamed]	[未命名]
+	pixels/cm	像素/厘米
+	pixels/inch	像素/英寸
+	All warning dialogs will be shown again	所有警告对话框将再次显示
+	Could not use the magic wand because the target is a group.	无法使用魔棒工具，因为目标是组。
+	The preference could not be saved: {error}	无法保存首选项：{error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告：任何像素都不大于 50% 选择。选区边将不可见。
+	We created a new layer with your edits to help you make changes without affecting the original content.	我们已使用您的编辑创建了一个新图层，以便您在不影响原始内容的情况下进行更改。

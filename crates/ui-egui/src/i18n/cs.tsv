@@ -1023,7 +1023,7 @@
 	Height:	výška:
 	Hide Auto Slices	Skrýt automatické řezy
 	Hide Properties	Skrýt vlastnosti
-	Highlight Compression	Zvýrazněte Komprese
+	Highlight Compression	Komprese světel
 	Highlight Priority	Zvýrazněte prioritu
 	Highlights	Světla
 	Home	Domů
@@ -4406,3 +4406,118 @@ shape	Appearance	Vzhled
 	Hide this layer	Skrýt tuto vrstvu
 	Show this layer	Zobrazit tuto vrstvu
 	Show/Hide all other layers	Zobrazit/skrýt všechny ostatní vrstvy
+	Ask When Opening	Zeptat se při otevírání
+	Author title	Titul autora
+	Auto spacing	Automatické mezery
+	Automatic (the display's profile)	Automaticky (profil displeje)
+	Basic Paragraph	Základní odstavec
+	Behind	Za
+	Black Body	Černé těleso
+	Black White	Černá, bílá
+	Blend Text Colors Using Gamma:	Prolnout barvy textu pomocí gamy:
+	Bricks	Cihly
+	Classic gradient	Klasický přechod
+	Close document	Zavřít dokument
+	Collage	Koláž
+	Color burn	Ztmavit barvy
+	Color dodge	Zesvětlit barvy
+	Content aware fill	Výplň s ohledem na obsah
+	Conversion Options	Volby převodu
+	Convert to Working CMYK	Převést na pracovní CMYK
+	Convert to Working Gray	Převést na pracovní šedou
+	Convert to Working RGB	Převést na pracovní RGB
+	Cooling Filter (80)	Studený filtr (80)
+	Cooling Filter (82)	Studený filtr (82)
+	Cooling Filter (LBB)	Studený filtr (LBB)
+	Copyright status	Stav autorských práv
+	Copyright url	URL autorských práv
+	Cylindrical	Válcové
+	Delete Effect	Smazat efekt
+	Diagonal Lines	Diagonální čáry
+	Don't Enlarge	Nezvětšovat
+	Edge extension	Rozšíření okraje
+	Ellipse	Elipsa
+	Equalize histogram	Vyrovnat histogram
+	Event	Událost
+	Everything	Vše
+	Export Paths to File…	Exportovat cesty do souboru…
+	Exposure gamma	Expozice a gama
+	Fill from History	Vyplnit z historie
+	Flatten	Sloučit
+	Forced	Vynucené
+	Geometric correction	Geometrická korekce
+	Halftone	Polotón
+	Hard light	Tvrdé světlo
+	Highlight Mode	Režim světel
+	Highlight compression	Komprese světel
+	Image Statistics…	Statistika obrazu…
+	Intent:	Záměr:
+	Intersect	Průnik
+	Linear burn	Lineárně ztmavit
+	Linear dodge	Lineárně zesvětlit
+	Load Luminosity	Načíst světlost
+	Local adaptation	Místní přizpůsobení
+	Mask channel	Kanál masky
+	Merged	Sloučené
+	Missing Profiles:	Chybějící profily:
+	Monitor	Monitor
+	Monitor:	Monitor:
+	Monotone	Monotón
+	Move Effect Down	Posunout efekt dolů
+	Move Effect Up	Posunout efekt nahoru
+	New channel	Nový kanál
+	Open document	Otevřít dokument
+	Palette	Paleta
+	Paper Noise	Šum papíru
+	Place across first	Umístit nejprve napříč
+	Prefix	Předpona
+	Preserve Embedded Profiles	Zachovat vložené profily
+	Preserve transparency	Zachovat průhlednost
+	Primaries	Primární barvy
+	Profile Mismatches:	Neshody profilů:
+	Public domain	Volné dílo
+	Quadtone	Kvadritón
+	Remove ghosts	Odstranit duchy
+	Reposition	Změnit polohu
+	Reset All Warning Dialogs	Obnovit všechna dialogová okna s upozorněním
+	Resolution Unit	Jednotka rozlišení
+	Rotate for best fit	Natočit pro nejlepší přizpůsobení
+	Same	Stejný
+	Save document	Uložit dokument
+	Script	Skript
+	Selected only	Pouze vybrané
+	Shading	Stínování
+	Shadow Mode	Režim stínů
+	Skin Tones	Pleťové tóny
+	Source 1 Channel	Kanál zdroje 1
+	Source 1 Invert	Invertovat zdroj 1
+	Source 2 Channel	Kanál zdroje 2
+	Source 2 Invert	Invertovat zdroj 2
+	Source channel	Zdrojový kanál
+	Source invert	Invertovat zdroj
+	Source layer	Zdrojová vrstva
+	Spectrum	Spektrum
+	Spherical	Sférické
+	Start application	Spuštění aplikace
+	Stroke Emboss	Reliéf tahu
+	Structure	Struktura
+	System Mac	Systém (Mac OS)
+	System Windows	Systém (Windows)
+	Target Layer Mask	Maska cílové vrstvy
+	Tritone	Tritón
+	Use Black Point Compensation	Použít kompenzaci černého bodu
+	Use Dither (8-bit/channel images)	Použít rozptýlení (obrazy s 8 bity/kanál)
+	Use open documents	Použít otevřené dokumenty
+	Vignette removal	Odstranění vinětace
+	Visible only	Pouze viditelné
+	Warming Filter (81)	Teplý filtr (81)
+	Warming Filter (LBA)	Teplý filtr (LBA)
+	Weave	Tkanina
+	[Unnamed]	[Bez názvu]
+	pixels/cm	pixelů/cm
+	pixels/inch	pixelů/palec
+	All warning dialogs will be shown again	Všechna dialogová okna s upozorněním se budou znovu zobrazovat
+	Could not use the magic wand because the target is a group.	Kouzelnou hůlku nelze použít, protože cílem je skupina.
+	The preference could not be saved: {error}	Předvolbu se nepodařilo uložit: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozornění: Žádné pixely nejsou vybrány z více než 50 %. Okraje výběru nebudou viditelné.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Vytvořili jsme novou vrstvu s vašimi úpravami, abyste mohli provádět změny bez ovlivnění původního obsahu.

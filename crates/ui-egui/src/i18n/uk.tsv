@@ -1023,7 +1023,7 @@
 	Height:	Висота:
 	Hide Auto Slices	Приховати автоматичні фрагменти
 	Hide Properties	Приховати властивості
-	Highlight Compression	Виділіть «Стиснення»
+	Highlight Compression	Стиснення світлих ділянок
 	Highlight Priority	Виділіть Пріоритет
 	Highlights	Світлі тони
 	Home	додому
@@ -4406,3 +4406,118 @@ shape	Appearance	Зовнішній вигляд
 	Hide this layer	Приховати цей шар
 	Show this layer	Показати цей шар
 	Show/Hide all other layers	Показати/приховати всі інші шари
+	Ask When Opening	Запитувати під час відкриття
+	Author title	Посада автора
+	Auto spacing	Автоінтервал
+	Automatic (the display's profile)	Автоматично (профіль дисплея)
+	Basic Paragraph	Базовий абзац
+	Behind	Позаду
+	Black Body	Абсолютно чорне тіло
+	Black White	Чорний, білий
+	Blend Text Colors Using Gamma:	Змішувати кольори тексту з гамою:
+	Bricks	Цегляна кладка
+	Classic gradient	Класичний градієнт
+	Close document	Закриття документа
+	Collage	Колаж
+	Color burn	Затемнення основи
+	Color dodge	Освітлення основи
+	Content aware fill	Заливка з урахуванням вмісту
+	Conversion Options	Параметри перетворення
+	Convert to Working CMYK	Перетворити на робочий CMYK
+	Convert to Working Gray	Перетворити на робочий сірий
+	Convert to Working RGB	Перетворити на робочий RGB
+	Cooling Filter (80)	Холодний світлофільтр (80)
+	Cooling Filter (82)	Холодний світлофільтр (82)
+	Cooling Filter (LBB)	Холодний світлофільтр (LBB)
+	Copyright status	Статус авторського права
+	Copyright url	URL авторського права
+	Cylindrical	Циліндрична
+	Delete Effect	Видалити ефект
+	Diagonal Lines	Діагональні лінії
+	Don't Enlarge	Не збільшувати
+	Edge extension	Розширення країв
+	Ellipse	Еліпс
+	Equalize histogram	Вирівнювання гістограми
+	Event	Подія
+	Everything	Усе
+	Export Paths to File…	Експортувати контури у файл…
+	Exposure gamma	Експозиція і гамма
+	Fill from History	Заповнити з історії
+	Flatten	Виконати зведення
+	Forced	Примусові
+	Geometric correction	Геометрична корекція
+	Halftone	Напівтон
+	Hard light	Направлене світло
+	Highlight Mode	Режим світлих ділянок
+	Highlight compression	Стиснення світлих ділянок
+	Image Statistics…	Статистика зображення…
+	Intent:	Метод:
+	Intersect	Перетин
+	Linear burn	Лінійний затемнювач
+	Linear dodge	Лінійне освітлення
+	Load Luminosity	Завантажити яскравість
+	Local adaptation	Локальна адаптація
+	Mask channel	Канал маски
+	Merged	Об'єднане
+	Missing Profiles:	Відсутні профілі:
+	Monitor	Монітор
+	Monitor:	Монітор:
+	Monotone	Монотон
+	Move Effect Down	Перемістити ефект униз
+	Move Effect Up	Перемістити ефект угору
+	New channel	Новий канал
+	Open document	Відкриття документа
+	Palette	Палітра
+	Paper Noise	Шум паперу
+	Place across first	Спочатку по горизонталі
+	Prefix	Префікс
+	Preserve Embedded Profiles	Зберігати вбудовані профілі
+	Preserve transparency	Зберігати прозорість
+	Primaries	Основні кольори
+	Profile Mismatches:	Невідповідність профілів:
+	Public domain	Суспільне надбання
+	Quadtone	Квадротон
+	Remove ghosts	Видалити привиди
+	Reposition	Переміщення
+	Reset All Warning Dialogs	Скинути всі діалоги попереджень
+	Resolution Unit	Одиниця роздільності
+	Rotate for best fit	Обертати для найкращого припасування
+	Same	Такий самий
+	Save document	Збереження документа
+	Script	Скрипт
+	Selected only	Лише вибрані
+	Shading	Затінення
+	Shadow Mode	Режим тіней
+	Skin Tones	Тони шкіри
+	Source 1 Channel	Вихідний канал 1
+	Source 1 Invert	Інвертувати джерело 1
+	Source 2 Channel	Вихідний канал 2
+	Source 2 Invert	Інвертувати джерело 2
+	Source channel	Вихідний канал
+	Source invert	Інвертувати джерело
+	Source layer	Шар джерела
+	Spectrum	Спектр
+	Spherical	Сферична
+	Start application	Запуск програми
+	Stroke Emboss	Тиснення обведення
+	Structure	Структура
+	System Mac	Системна Mac
+	System Windows	Системна Windows
+	Target Layer Mask	Маска цільового шару
+	Tritone	Тритон
+	Use Black Point Compensation	Використовувати компенсацію чорної точки
+	Use Dither (8-bit/channel images)	Використовувати дизеринг (зображення 8 біт/канал)
+	Use open documents	Використовувати відкриті документи
+	Vignette removal	Видалення віньєтки
+	Visible only	Лише видимі
+	Warming Filter (81)	Теплий світлофільтр (81)
+	Warming Filter (LBA)	Теплий світлофільтр (LBA)
+	Weave	Плетіння
+	[Unnamed]	[Без назви]
+	pixels/cm	пікселів/см
+	pixels/inch	пікселів/дюйм
+	All warning dialogs will be shown again	Усі діалоги попереджень знову показуватимуться
+	Could not use the magic wand because the target is a group.	Не вдалося використати інструмент «Чарівна паличка», бо ціль — група.
+	The preference could not be saved: {error}	Не вдалося зберегти налаштування: {error}
+	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Попередження: жоден піксель не виділено більш ніж на 50%. Краї виділення не буде видно.
+	We created a new layer with your edits to help you make changes without affecting the original content.	Ми створили новий шар із вашими змінами, щоб ви могли вносити правки, не зачіпаючи оригінальний вміст.
