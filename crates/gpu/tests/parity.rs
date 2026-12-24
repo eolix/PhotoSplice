@@ -2321,15 +2321,21 @@ fn blend_if() {
     let Some(mut g) = gpu() else { return };
     let r = |b0: u8, b1: u8, w0: u8, w1: u8| BlendRange { black: [b0, b1], white: [w0, w1] };
     // (name, entry, [this layer, underlying], has a hard point)
-    let cases: [(&str, usize, [BlendRange; 2], bool); 8] = [
+    let cases: [(&str, usize, [BlendRange; 2], bool); 11] = [
         ("gray this hard", 0, [r(90, 90, 255, 255), BlendRange::FULL], true),
         ("gray under split", 0, [BlendRange::FULL, r(30, 140, 150, 230)], false),
         ("red both", 1, [r(0, 60, 200, 200), r(20, 20, 180, 250)], true),
         ("red both split", 1, [r(0, 60, 190, 230), r(10, 50, 180, 250)], false),
         ("green white split", 2, [r(0, 0, 100, 220), BlendRange::FULL], false),
         ("blue under hard", 3, [BlendRange::FULL, r(128, 128, 255, 255)], true),
-        ("everything hidden", 0, [r(255, 255, 0, 0), BlendRange::FULL], true),
+        // Crossed at the ends: only 0 and 255 show.
+        ("crossed at the ends", 0, [r(255, 255, 0, 0), BlendRange::FULL], true),
         ("gray split across the scale", 0, [r(0, 255, 0, 255), BlendRange::FULL], false),
+        // The black point wholly above the white point shows where either ramp passes.
+        ("gray crossed split", 0, [r(150, 200, 50, 100), BlendRange::FULL], false),
+        ("red under crossed hard", 1, [BlendRange::FULL, r(180, 180, 60, 60)], true),
+        // A pair stored out of order reads in order.
+        ("green unordered pair", 2, [r(200, 100, 255, 230), BlendRange::FULL], false),
     ];
     for depth in [SampleType::U8, SampleType::U16, SampleType::F32] {
         let fmt = PixelFormat { sample: depth, ..PixelFormat::RGBA8 };
@@ -3607,6 +3613,123 @@ fn bevels_reach_past_their_height_only_at_30_degrees() {
                 d.layers.push(l);
                 check(&mut g, &d, &format!("{style:?} {technique:?} at {altitude}° (global {global})"));
             }
+        }
+    }
+}
+
+/// Exposure's linear toe near black and the identity no-op (upstream #14635) match the CPU on
+/// every 8-bit level, in 8- and 16-bit RGB documents.
+#[test]
+fn exposure_dark_toe_matches_cpu() {
+    let Some(mut g) = gpu() else { return };
+    for (depth, fmt) in [(SampleType::U8, PixelFormat::RGBA8), (SampleType::U16, PixelFormat::RGBA16)] {
+        for (exposure, offset, gamma) in [(0.0, 0.0, 1.0), (-5.0, 0.0, 1.0), (0.0, 0.0, 0.25), (1.0, -0.1, 0.5), (-2.0, 0.0, 1.0)] {
+            let mut d = Document::new("exposure toe", Size::new(256, 1), ColorMode::Rgb, depth);
+            let mut ramp = Layer::raster("ramp", fmt);
+            let px: Vec<f32> = (0..256).flat_map(|v| { let c = v as f32 / 255.0; [c, c, c, 1.0] }).collect();
+            ramp.surface_mut().unwrap().write_region(Rect::new(0, 0, 256, 1), &px);
+            d.layers.push(ramp);
+            d.layers.push(Layer::new("exposure", LayerContent::Adjustment(Adjustment::Exposure { exposure, offset, gamma })));
+            check(&mut g, &d, &format!("Exposure {exposure},{offset},{gamma} {depth:?}"));
+        }
+    }
+}
+
+/// Half-float accumulation reads a backdrop back up to 0.125 of an 8-bit level off, which can flip
+/// a Darker or Lighter Color pick near a tie, so those modes on 8- and 16-bit documents stay on
+/// the CPU there (upstream 26002f16). 32-bit documents compare unrounded luminosities and stay on
+/// the GPU, as do other modes.
+#[test]
+fn darker_lighter_color_stay_on_the_cpu_with_half_float_accumulation() {
+    let Some((_adapter, device, _queue, _lock)) = any_device() else { return };
+    let Ok(half) = Compositor::try_new_with_format(&device, wgpu::TextureFormat::Rgba16Float) else { return };
+    let Ok(full) = Compositor::try_new_with_format(&device, wgpu::TextureFormat::Rgba32Float) else { return };
+    let doc = |mode: BlendMode, depth: SampleType| {
+        let mut d = Document::new("pick", Size::new(2, 2), ColorMode::Rgb, depth);
+        let mut top = Layer::raster("top", d.pixel_format());
+        top.surface_mut().unwrap().fill_rect(d.bounds(), &[0.4, 0.4, 0.4, 1.0]);
+        top.blend = mode;
+        d.layers.push(top);
+        d
+    };
+    for mode in [BlendMode::DarkerColor, BlendMode::LighterColor] {
+        for depth in [SampleType::U8, SampleType::U16] {
+            let d = doc(mode, depth);
+            let e = half.supports(&d).expect_err("half-float accumulation must refuse a level compare");
+            assert!(e.to_string().contains("half-float"), "{mode:?} {depth:?}: {e}");
+            assert!(full.supports(&d).is_ok(), "{mode:?} {depth:?} stays on the GPU with full-float accumulation");
+        }
+        assert!(half.supports(&doc(mode, SampleType::F32)).is_ok(), "{mode:?} 32-bit");
+    }
+    assert!(half.supports(&doc(BlendMode::Multiply, SampleType::U8)).is_ok());
+}
+
+/// 8-bit Darker and Lighter Color compare a fractional source (an undithered Gradient Fill) as
+/// the byte pixel it would be stored as, on the GPU as on the CPU (`psblend::pick_source`).
+#[test]
+fn darker_lighter_color_gradient_sources_match_cpu() {
+    let Some(mut g) = gpu() else { return };
+    let red = |r: f32| Color::rgb(r, 100.0 / 255.0, 100.0 / 255.0);
+    for mode in [BlendMode::DarkerColor, BlendMode::LighterColor] {
+        let mut d = Document::new("gradient pick", Size::new(1024, 4), ColorMode::Rgb, SampleType::U8);
+        let mut bg = Layer::raster("grey", PixelFormat::RGBA8);
+        for (row, grey) in [75.0f32, 100.0, 125.0, 145.0].into_iter().enumerate() {
+            let v = grey / 255.0;
+            bg.surface_mut().unwrap().fill_rect(Rect::new(0, row as i32, 1024, row as i32 + 1), &[v, v, v, 1.0]);
+        }
+        d.layers.push(bg);
+        let mut top = Layer::new("gradient", LayerContent::Fill(Fill::gradient(vec![(0.0, red(0.0)), (1.0, red(1.0))], 0.0, 1.0, GradientStyle::Linear, false)));
+        top.blend = mode;
+        d.layers.push(top);
+        check(&mut g, &d, &format!("{mode:?} over grey rows"));
+    }
+}
+
+/// A stroked shape's Fill fades only its interior; the vector stroke keeps full strength
+/// (`compose::split_layer_fill`): plain, masked, clipped onto a base and with effects, in Normal,
+/// Multiply and a special-eight mode at zero Fill.
+#[test]
+fn shape_stroke_keeps_full_strength_at_reduced_fill() {
+    let Some(mut g) = gpu() else { return };
+    use photosplice_doc::vector::{Path, ShapeLayer, ShapeStroke, StrokeAlign, Subpath};
+    for depth in [SampleType::U8, SampleType::U16] {
+        for (align, fill, blend) in [
+            (StrokeAlign::Inside, 0.0, BlendMode::Normal),
+            (StrokeAlign::Outside, 0.5, BlendMode::Normal),
+            (StrokeAlign::Center, 0.3, BlendMode::Multiply),
+            (StrokeAlign::Inside, 0.0, BlendMode::LinearDodge),
+        ] {
+            let shape = |d: &Document| {
+                let path = Path::new(vec![Subpath::polygon(&[(14.3, 12.6), (70.2, 18.1), (60.7, 58.4), (24.9, 50.2)])]);
+                let stroke = ShapeStroke { width: 4.0, align, paint: Fill::Solid(Color::rgb(0.1, 0.8, 0.2)), ..ShapeStroke::default() };
+                let mut sh = ShapeLayer { path, fill: Some(Fill::Solid(Color::rgb(0.9, 0.2, 0.1))), stroke: Some(stroke), ..ShapeLayer::default() };
+                sh.cache = Some(photosplice_vector::render_shape(&sh, d.pixel_format(), d.bounds()));
+                let mut l = Layer::new("shape", LayerContent::Shape(sh));
+                l.fill_opacity = fill;
+                l.opacity = 0.8;
+                l.blend = blend;
+                l
+            };
+            let what = format!("{depth:?} {align:?} fill {fill} {blend:?}");
+            let mut d = fx_doc(90, 70, depth);
+            let l = shape(&d);
+            d.layers.push(l);
+            check(&mut g, &d, &format!("{what} plain"));
+            d.layers[1].mask = Some(mask(Rect::new(0, 0, 90, 70), 7, 0.6));
+            check(&mut g, &d, &format!("{what} masked"));
+            // Clipped onto a base.
+            let mut d = fx_doc(90, 70, depth);
+            d.layers.push(noise_layer("base", d.pixel_format(), Rect::new(0, 0, 90, 40), 3, 1.0));
+            let mut l = shape(&d);
+            l.clipped = true;
+            d.layers.push(l);
+            check(&mut g, &d, &format!("{what} clipped"));
+            // With effects. (Layers clipped to a faded base composite on the CPU.)
+            let mut d = fx_doc(90, 70, depth);
+            let l = shape(&d);
+            d.layers.push(l);
+            d.layers[1].effects.items = vec![Effect::ColorOverlay { common: photosplice_doc::FxCommon::new(BlendMode::Multiply, 0.7), color: Color::rgb(0.2, 0.2, 0.9) }];
+            fx_check(&mut g, &d, &format!("{what} with effects"));
         }
     }
 }

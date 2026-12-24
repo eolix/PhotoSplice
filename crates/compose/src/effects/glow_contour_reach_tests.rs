@@ -8,8 +8,9 @@
 //! - Softer, Size 10: 255 for six pixels, 213 127 64 21, then nothing.
 //!
 //! The flat contour used to light the whole map rectangle, every pixel the glow never reached.
-//! The band's last pixels still step down differently from Reference's (ours stays solid up to
-//! the reach's end); what these tests pin is the reach and the solid band inside it.
+//! Precise fades its outer pixels as Reference does ([`PRECISE_FULL_COVERAGE`]); Softer's last
+//! pixels still step down differently from Reference's. What these tests pin is the reach, the
+//! solid band inside it and the Precise edge.
 
 use super::*;
 use photosplice_color::Color;
@@ -64,7 +65,7 @@ fn column(g: &Glow, n: i64) -> Vec<i32> {
 fn flat_contour_glows_end_where_reference_ends_them() {
     let precise = column(&glow(GlowTechnique::Precise, 4.0, &FLAT), 8);
     assert_eq!(&precise[..3], &[255; 3], "Precise Size 4, the solid band: {precise:?}");
-    assert!(precise[3] > 0 && precise[4..].iter().all(|v| *v == 0), "Precise Size 4 reaches 4 px (Reference 213 there): {precise:?}");
+    assert!((precise[3] - 213).abs() <= 1 && precise[4..].iter().all(|v| *v == 0), "Precise Size 4 reaches 4 px at 213: {precise:?}");
     let soft = column(&glow(GlowTechnique::Softer, 4.0, &FLAT), 8);
     assert_eq!(&soft[..2], &[255; 2], "Softer Size 4, the solid band: {soft:?}");
     assert!(soft[2] > 0 && soft[3..].iter().all(|v| *v == 0), "Softer Size 4 reaches 3 px (Reference 133 there): {soft:?}");
@@ -126,4 +127,28 @@ fn glow_paint_lut_leaves_linear_and_inner_glows_alone() {
             assert!(f.iter().all(|v| v.is_finite() && (0.0..=1.0).contains(v)), "{t:?} size {size}");
         }
     }
+}
+
+/// Upstream #15006, measured: a black 20 × 20 square at 20..40 in a 60 × 60 document, a black
+/// Precise Outer Glow (Size 4, Spread 0, Range 50 %, the flat contour, Anti-aliased off). Along
+/// row 30, x 14 and 15 read 0, x 16 (4 px out) 213 and x 17..19 255; on the corner's diagonal,
+/// (16, 16) reads 0, (17, 17) 161 and (18, 18) 255.
+#[test]
+fn precise_flat_contour_fades_its_outer_pixels() {
+    let n = 60;
+    let mut shape = Map::new(n, n, 0.0);
+    for y in 20..40 {
+        for x in 20..40 {
+            shape.v[y * n + x] = 1.0;
+        }
+    }
+    let m = glow_map(&shape, &glow(GlowTechnique::Precise, 4.0, &FLAT), false, (0, 0));
+    let at = |x: i64, y: i64| (m.get(x, y) * 255.0).round() as i32;
+    for (x, want) in [(14, 0), (15, 0), (17, 255), (18, 255), (19, 255)] {
+        assert_eq!(at(x, 30), want, "x {x}");
+    }
+    assert!((at(16, 30) - 213).abs() <= 3, "x 16, 4 px out: {}", at(16, 30));
+    assert_eq!(at(16, 16), 0);
+    assert_eq!(at(18, 18), 255);
+    assert!((at(17, 17) - 161).abs() <= 5, "(17, 17), √18 px out: {}", at(17, 17));
 }

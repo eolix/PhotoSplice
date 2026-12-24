@@ -483,3 +483,51 @@ fn inside_strokes_blend_onto_the_backdrop_not_the_layer() {
         assert!(close4(p, want(w)), "{name}: {p:?}");
     }
 }
+
+/// A shape's vector stroke keeps full strength at a reduced layer Fill, which fades only the
+/// interior; Opacity fades both (Reference 2022, 8-bit RGB: a 40 × 40 (60, 140, 220) document, a
+/// red rectangle 10..30 with a 4 px black stroke, read at the centre (20, 20) and on the stroke,
+/// x 11 for Inside and x 8 for Outside; clipped to a (120, 200, 80) base over rows 0..20, read at
+/// (20, 11) and (20, 25)).
+#[test]
+fn shape_stroke_keeps_full_strength_at_reduced_fill() {
+    let bg = Color::rgb(60.0 / 255.0, 140.0 / 255.0, 220.0 / 255.0);
+    let make = |align: StrokeAlign, fill: f32, opacity: f32, clipped: bool| {
+        let mut d = Document::with_background("t", Size::new(40, 40), ColorMode::Rgb, SampleType::U8, bg);
+        if clipped {
+            let mut base = Layer::raster("base", PixelFormat::RGBA8);
+            base.surface_mut().unwrap().fill_rect(Rect::new(0, 0, 40, 20), &[120.0 / 255.0, 200.0 / 255.0, 80.0 / 255.0, 1.0]);
+            d.layers.push(base);
+        }
+        let mut l = shape(10.0, 30.0, Fill::Solid(Color::rgb(1.0, 0.0, 0.0)), Some(ShapeStroke { width: 4.0, align, ..ShapeStroke::default() }));
+        l.fill_opacity = fill;
+        l.opacity = opacity;
+        l.clipped = clipped;
+        d.layers.push(l);
+        d
+    };
+    let levels = |p: [f32; 4]| p.map(|v| (v * 255.0).round() as i32);
+    let check = |d: &Document, at: (i32, i32), want: [i32; 3], what: &str| {
+        let got = levels(px(d, at.0, at.1));
+        assert!(got.iter().zip(want).all(|(g, w)| (g - w).abs() <= 1), "{what} at {at:?}: {got:?}, Reference {want:?}");
+    };
+    use StrokeAlign::{Inside, Outside};
+    for (align, fill, opacity, centre, stroke_at, stroke) in [
+        (Inside, 0.0, 1.0, [60, 140, 220], (11, 20), [0, 0, 0]),
+        (Inside, 0.5, 1.0, [158, 70, 110], (11, 20), [0, 0, 0]),
+        (Inside, 0.0, 0.5, [60, 140, 220], (11, 20), [30, 70, 110]),
+        (Inside, 0.5, 0.5, [109, 105, 165], (11, 20), [30, 70, 110]),
+        (Outside, 0.0, 1.0, [60, 140, 220], (8, 20), [0, 0, 0]),
+        (Outside, 0.5, 1.0, [158, 70, 110], (8, 20), [0, 0, 0]),
+    ] {
+        let d = make(align, fill, opacity, false);
+        let what = format!("{align:?} Fill {fill} Opacity {opacity}");
+        check(&d, (20, 20), centre, &what);
+        check(&d, stroke_at, stroke, &what);
+    }
+    for fill in [0.0, 0.5] {
+        let d = make(Inside, fill, 1.0, true);
+        check(&d, (20, 11), [0, 0, 0], &format!("clipped Fill {fill}, the stroke over the base"));
+        check(&d, (20, 25), [60, 140, 220], &format!("clipped Fill {fill}, beyond the base"));
+    }
+}

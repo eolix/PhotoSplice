@@ -661,3 +661,60 @@ fn dissolve_effects_speckle() {
     let tiled = render_tiled(&d, d.bounds(), 7);
     assert_eq!(tiled.px, out);
 }
+
+/// Blend If pairs that cross, or are stored out of order (Reference 2022, 8 bits): a grey ramp
+/// (level v at column v) over a (200, 30, 30) backdrop, This Layer's Gray set as named, the
+/// composite's green read at sample columns.
+#[test]
+fn blend_if_crossed_and_unordered_pairs_follow_reference() {
+    type Case = ([u8; 4], &'static [(i32, i32)]);
+    let cases: [Case; 3] = [
+        // Black 150/200 wholly above white 50/100: either ramp shows.
+        ([150, 200, 50, 100], &[(40, 40), (60, 54), (75, 53), (90, 43), (100, 31), (120, 30), (160, 58), (175, 104), (190, 159), (230, 230)]),
+        // Overlapping pairs keep the minimum.
+        ([100, 200, 150, 220], &[(50, 30), (120, 49), (150, 90), (175, 124), (190, 100), (200, 80), (230, 30)]),
+        // 200/100 reads as 100/200.
+        ([200, 100, 255, 255], &[(90, 30), (120, 49), (149, 89), (175, 139), (199, 197), (230, 230)]),
+    ];
+    for (bytes, samples) in cases {
+        let mut d = Document::new("t", Size::new(256, 1), ColorMode::Rgb, SampleType::U8);
+        d.layers.push(opaque_px(Rect::new(0, 0, 256, 1), px8([200, 30, 30], 1.0)));
+        let mut ramp = Layer::raster("ramp", PixelFormat::RGBA8);
+        let v: Vec<f32> = (0..256).flat_map(|x| { let c = x as f32 / 255.0; [c, c, c, 1.0] }).collect();
+        ramp.surface_mut().unwrap().write_region(Rect::new(0, 0, 256, 1), &v);
+        ramp.blend_if.set(0, [photosplice_doc::BlendRange::from_bytes(bytes), FULL]);
+        d.layers.push(ramp);
+        for &(x, want) in samples {
+            let got = levels(px(&d, x, 0))[1];
+            assert!((got - want).abs() <= 1, "{bytes:?} column {x}: green {got}, Reference {want}");
+        }
+    }
+}
+
+/// 8-bit Darker and Lighter Color compare a fractional source (an undithered gradient) as the
+/// byte pixel it would be stored as; the backdrop keeps its fractions. Reference 2022: a Gradient
+/// Fill from (0, 100, 100) to (255, 100, 100) over grey rows switches exactly between these
+/// stored red bytes, Darker over grey 75, 100, 125, 145 and Lighter over the same.
+#[test]
+fn darker_lighter_color_compare_the_source_as_bytes() {
+    let darker = [(75u8, 14u8), (100, 98), (125, 181), (145, 248)];
+    let lighter = [(75u8, 18u8), (100, 101), (125, 185), (145, 251)];
+    let pick = |mode: BlendMode, grey: u8, red: f32| {
+        let g = f32::from(grey) / 255.0;
+        let cs = [red / 255.0, 100.0 / 255.0, 100.0 / 255.0];
+        let out = psblend::with_pick_levels(SampleType::U8, || psblend::blend_rgb(mode, [g, g, g], cs));
+        out == cs
+    };
+    for (grey, last) in darker {
+        // `last` is the last red byte that shows; a fraction rounding up to the next one doesn't.
+        let r = f32::from(last);
+        assert!(pick(BlendMode::DarkerColor, grey, r) && pick(BlendMode::DarkerColor, grey, r + 0.4), "Darker over {grey}: {last}.4 shows");
+        assert!(!pick(BlendMode::DarkerColor, grey, r + 0.6) && !pick(BlendMode::DarkerColor, grey, r + 1.0), "Darker over {grey}: {last}.6 is the next byte, hidden");
+    }
+    for (grey, last) in lighter {
+        // `last` is the last red byte that stays hidden.
+        let r = f32::from(last);
+        assert!(!pick(BlendMode::LighterColor, grey, r) && !pick(BlendMode::LighterColor, grey, r + 0.4), "Lighter over {grey}: {last}.4 hidden");
+        assert!(pick(BlendMode::LighterColor, grey, r + 0.6) && pick(BlendMode::LighterColor, grey, r + 1.0), "Lighter over {grey}: {last}.6 shows");
+    }
+}

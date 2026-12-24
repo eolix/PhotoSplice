@@ -2048,15 +2048,21 @@ fn composite_layer_plain(layer: &Layer, clipped: &[Layer], backdrop: &mut Buffer
         }
         return;
     }
-    if let Some((mut content, stroke, mask)) = shape_parts(layer, clipped, rect, cx) {
+    // A knockout keeps its own path below (the stroke then fades with Fill, unmeasured).
+    let split_fill = split_layer_fill(layer) && layer.knockout == photosplice_doc::Knockout::None;
+    if (split_fill || clipped.iter().any(|c| c.visible))
+        && let Some((mut content, stroke, mask)) = split_parts(layer, rect, cx)
+    {
         for c in clipped.iter().filter(|c| c.visible) {
             composite_atop(c, &mut content, cx);
         }
-        for (i, (p, s)) in content.px.iter_mut().zip(&stroke.px).enumerate() {
-            *p = psblend::composite(BlendMode::Normal, *p, *s, 1.0);
-            p[3] *= mask_k(&mask, i);
+        merge_shape_stroke(&mut content, &stroke, &mask, if split_fill { layer.fill_opacity } else { 1.0 });
+        if split_fill {
+            // Fill has faded the interior alone; the stroke keeps the layer's full strength.
+            blend_into(backdrop, &content, layer.blend, layer.opacity);
+        } else {
+            blend_layer_into(backdrop, &content, layer, cx, 1.0);
         }
-        blend_layer_into(backdrop, &content, layer, cx, 1.0);
         return;
     }
     let Some(mut content) = render_content(layer, rect, cx) else { return };
@@ -2152,14 +2158,26 @@ pub fn text_gamma(layer: &Layer) -> f32 {
     }
 }
 
-/// A stroked shape layer with visible clipped layers: Photoshop draws the shape's vector stroke
-/// above the clipped layers, so the base content is the fill alone and the stroke is laid on top
-/// after clipping. See [`split_parts`].
-fn shape_parts(layer: &Layer, clipped: &[Layer], rect: Rect, cx: &Ctx) -> Option<(Buffer, Buffer, Option<Vec<f32>>)> {
-    if !clipped.iter().any(|c| c.visible) {
-        return None;
+/// Whether a stroked shape layer's Fill fades its interior alone: Reference keeps the vector
+/// stroke at full strength whatever the layer's Fill, which scales only the fill (Reference 2022,
+/// RGB and CMYK, Inside and Outside strokes, clipped too: at Fill 0 the stroke is solid and the
+/// interior shows the backdrop; Opacity scales both). Partial Fill in the special eight
+/// ([`psblend::fill_is_special`]) stays inside their blend.
+pub fn split_layer_fill(layer: &Layer) -> bool {
+    layer.fill_opacity < 1.0
+        && (layer.fill_opacity <= 0.0 || !psblend::fill_is_special(layer.blend))
+        && matches!(&layer.content, LayerContent::Shape(s) if s.stroke.is_some())
+}
+
+/// A stroked shape's (clipped) fill faded by `fill`, its vector stroke over it, then the masks
+/// over both. A stroked shape with visible clipped layers draws the stroke above them (see
+/// [`split_parts`]).
+fn merge_shape_stroke(content: &mut Buffer, stroke: &Buffer, mask: &Option<Vec<f32>>, fill: f32) {
+    for (i, (p, s)) in content.px.iter_mut().zip(&stroke.px).enumerate() {
+        p[3] *= fill;
+        *p = psblend::composite(BlendMode::Normal, *p, *s, 1.0);
+        p[3] *= mask_k(mask, i);
     }
-    split_parts(layer, rect, cx)
 }
 
 /// A stroked shape layer's (fill, vector stroke, mask values) over `rect`; `None` for other
@@ -2548,14 +2566,24 @@ fn composite_atop_any(layer: &Layer, base: &mut Buffer, cx: &Ctx) {
         }
         return;
     }
-    let Some(content) = render_content(layer, rect, cx) else { return };
-    let opacity = layer.opacity * layer.fill_opacity;
+    // A stroked shape's Fill fades its interior alone ([`split_layer_fill`]).
+    let (content, opacity, split) = match split_layer_fill(layer).then(|| split_parts(layer, rect, cx)).flatten() {
+        Some((mut content, stroke, mask)) => {
+            merge_shape_stroke(&mut content, &stroke, &mask, layer.fill_opacity);
+            (content, layer.opacity, true)
+        }
+        None => {
+            let Some(content) = render_content(layer, rect, cx) else { return };
+            (content, layer.opacity * layer.fill_opacity, false)
+        }
+    };
     let gamma = text_gamma(layer);
     // Clipped, the special eight take Fill inside the blend as unclipped ([`blend_layer_into`]):
     // Opacity covers the base, and with Transparency Shapes Layer off the layer's own alpha is
-    // Fill too (Reference, a Linear Light layer at Fill 40% clipped to an opaque base).
+    // Fill too (Reference, a Linear Light layer at Fill 40% clipped to an opaque base). A split
+    // shape has taken Fill already and blends its stroke in full, as unclipped.
     let fill = layer.fill_opacity.clamp(0.0, 1.0);
-    let special = psblend::fill_is_special(layer.blend) && (fill < 1.0 || !layer.transparency_shapes);
+    let special = !split && psblend::fill_is_special(layer.blend) && (fill < 1.0 || !layer.transparency_shapes);
     let mv = (special && !layer.transparency_shapes).then(|| mask_vals(layer, rect, cx)).flatten();
     for (i, p) in base.px.iter_mut().enumerate() {
         let alpha = p[3];
@@ -2680,6 +2708,8 @@ mod blending_tests;
 mod soft_shape_tests;
 #[cfg(test)]
 mod stroke_tests;
+#[cfg(test)]
+mod exposure_dark_toe_tests;
 #[cfg(test)]
 mod tests;
 

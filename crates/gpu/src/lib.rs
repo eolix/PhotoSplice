@@ -162,11 +162,11 @@ impl TexKind {
         use photosplice_color::ColorMode;
         let gray_or_rgb = matches!(f.mode, ColorMode::Rgb | ColorMode::Grayscale | ColorMode::Bitmap | ColorMode::Duotone);
         match role {
-            Role::Content | Role::Stroke if f.mode == ColorMode::Lab || f.sample == SampleType::F32 => TexKind::Rgba32F,
-            Role::Content | Role::Stroke if f == PixelFormat::RGBA8 => TexKind::Rgba8Direct,
-            Role::Content | Role::Stroke if f.sample == SampleType::U8 => TexKind::Rgba8,
-            Role::Content | Role::Stroke if unorm16 && f.sample == SampleType::U16 && gray_or_rgb => TexKind::Rgba16Unorm,
-            Role::Content | Role::Stroke => TexKind::Rgba16F,
+            Role::Content | Role::ShapeFill | Role::Stroke if f.mode == ColorMode::Lab || f.sample == SampleType::F32 => TexKind::Rgba32F,
+            Role::Content | Role::ShapeFill | Role::Stroke if f == PixelFormat::RGBA8 => TexKind::Rgba8Direct,
+            Role::Content | Role::ShapeFill | Role::Stroke if f.sample == SampleType::U8 => TexKind::Rgba8,
+            Role::Content | Role::ShapeFill | Role::Stroke if unorm16 && f.sample == SampleType::U16 && gray_or_rgb => TexKind::Rgba16Unorm,
+            Role::Content | Role::ShapeFill | Role::Stroke => TexKind::Rgba16F,
             Role::Mask if f == PixelFormat::GRAY8 => TexKind::R8Direct,
             Role::Mask => TexKind::R32F,
         }
@@ -857,7 +857,25 @@ impl Compositor {
     /// larger than the limit are built per page cell.
     pub fn supports(&self, doc: &Document) -> Result<(), Unsupported> {
         let p = plan(doc)?;
-        self.check_fx(doc, &p)
+        self.check_fx(doc, &p)?;
+        self.check_accumulation(&p)
+    }
+
+    /// Half-float accumulation keeps Darker Color and Lighter Color on 8- and 16-bit documents on
+    /// the CPU: they compare luminosities on the document's levels (`psblend::pick_lum`, 8-bit
+    /// whole levels, 16-bit 32768 levels), and a backdrop read back from half floats is up to
+    /// 0.125 of an 8-bit level off (far more of a 16-bit one), enough to flip a near-tie pick.
+    fn check_accumulation(&self, p: &Plan<'_>) -> Result<(), Unsupported> {
+        if self.acc_format != wgpu::TextureFormat::Rgba16Float {
+            return Ok(());
+        }
+        let level_compare = |pass: &plan::Pass<'_>| {
+            pass.flags & plan::F_HDR == 0 && matches!(pass.mode, photosplice_color::BlendMode::DarkerColor | photosplice_color::BlendMode::LighterColor)
+        };
+        if p.passes.iter().any(level_compare) {
+            return Err(Unsupported("Darker Color or Lighter Color on an 8- or 16-bit document with half-float accumulation (composited on the CPU)".into()));
+        }
+        Ok(())
     }
 
     /// Whether the maps of an effect region are built per page cell (it exceeds the limit).
@@ -1063,6 +1081,7 @@ impl Compositor {
         let region = region.intersect(&canvas);
         let plan = plan(doc)?;
         self.check_fx(doc, &plan)?;
+        self.check_accumulation(&plan)?;
         self.pattern_mode = doc.pixel_format().mode;
         self.pattern_doc = doc.id;
         let mut stats = Stats { passes: plan.passes.len(), slots: plan.slots, ..Default::default() };

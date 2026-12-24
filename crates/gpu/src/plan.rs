@@ -150,7 +150,9 @@ impl Kernel {
 pub enum Role {
     Content,
     Mask,
-    /// A stroked shape's stroke alone (its fill uses `Content`).
+    /// A stroked shape's interior alone, apart from the whole content Blend If reads.
+    ShapeFill,
+    /// A stroked shape's stroke alone.
     Stroke,
 }
 
@@ -949,34 +951,18 @@ impl<'a> Planner<'a> {
             return self.effects(layer, &visible_clipped, backdrop, false);
         }
 
-        if let LayerContent::Shape(sh) = &layer.content
-            && !visible_clipped.is_empty()
-            && let Some((fill, stroke)) = photosplice_compose::shape_split::split(sh, self.cx.canvas, self.cx.depth, self.cx.shape_patterns(layer))
+        // The vector stroke goes above the clipped layers, and a reduced Fill fades the interior
+        // alone (compose::composite_layer_plain, compose::split_layer_fill).
+        let split_fill = photosplice_compose::split_layer_fill(layer);
+        if (split_fill || !visible_clipped.is_empty())
+            && let Some(content) = self.stroked_shape(layer, &visible_clipped)?
         {
-            // The vector stroke goes above the clipped layers: the fill is the clipping base,
-            // the stroke is laid over the clipped result, then the masks apply to both
-            // (compose::shape_parts).
-            let mut content = self.shape_part(layer, Role::Content, fill);
-            for c in visible_clipped {
-                content = self.atop(c, content)?;
-            }
-            let stroke = self.shape_part(layer, Role::Stroke, stroke);
-            let mut p = Pass::new(Kernel::Blend, 0);
-            p.a = Some(content);
-            p.b = Some(stroke);
-            let mut content = self.emit(p);
-            if let Some(m) = self.mask_use(layer) {
-                let mut p = Pass::new(Kernel::Mask, 0);
-                p.a = Some(content);
-                p.mask = Some(m);
-                content = self.emit(p);
-            }
             let mut p = Pass::new(Kernel::Blend, 0);
             p.a = Some(backdrop);
             p.b = Some(content);
             p.mode = layer.blend;
             p.opacity = layer.opacity;
-            p.fill = layer.fill_opacity;
+            p.fill = if split_fill { 1.0 } else { layer.fill_opacity };
             return Ok(self.emit(p));
         }
 
@@ -1047,6 +1033,41 @@ impl<'a> Planner<'a> {
         self.passes.push(p);
         self.release(merged);
         dst
+    }
+
+    /// A stroked shape with `clipped` over its fill, the fill faded by a [`split_layer_fill`]
+    /// Fill, the vector stroke over that and the masks over both (compose::merge_shape_stroke).
+    /// `None` for other layers.
+    ///
+    /// [`split_layer_fill`]: photosplice_compose::split_layer_fill
+    fn stroked_shape(&mut self, layer: &'a Layer, clipped: &[&'a Layer]) -> Result<Option<Slot>, Unsupported> {
+        let LayerContent::Shape(sh) = &layer.content else { return Ok(None) };
+        let Some((fill, stroke)) = photosplice_compose::shape_split::split(sh, self.cx.canvas, self.cx.depth, self.cx.shape_patterns(layer)) else {
+            return Ok(None);
+        };
+        let mut content = self.shape_part(layer, Role::ShapeFill, fill);
+        for c in clipped {
+            content = self.atop(c, content)?;
+        }
+        if photosplice_compose::split_layer_fill(layer) {
+            let mut p = Pass::new(Kernel::FxInit, 0);
+            p.a = Some(content);
+            p.adjust_kind = INIT_SCALE;
+            p.opacity = layer.fill_opacity;
+            content = self.emit(p);
+        }
+        let stroke = self.shape_part(layer, Role::Stroke, stroke);
+        let mut p = Pass::new(Kernel::Blend, 0);
+        p.a = Some(content);
+        p.b = Some(stroke);
+        content = self.emit(p);
+        if let Some(m) = self.mask_use(layer) {
+            let mut p = Pass::new(Kernel::Mask, 0);
+            p.a = Some(content);
+            p.mask = Some(m);
+            content = self.emit(p);
+        }
+        Ok(Some(content))
     }
 
     /// A stroked shape's fill or vector stroke alone (`compose::shape_split`), unmasked.
@@ -1196,6 +1217,19 @@ impl<'a> Planner<'a> {
         if has_effects(layer) {
             return self.effects(layer, &[], base, true);
         }
+        // A stroked shape's Fill fades its interior alone; the stroke blends in full
+        // (compose::composite_atop_any).
+        if photosplice_compose::split_layer_fill(layer)
+            && let Some(content) = self.stroked_shape(layer, &[])?
+        {
+            let mut p = Pass::new(Kernel::Atop, 0);
+            p.a = Some(base);
+            p.b = Some(content);
+            p.mode = layer.blend;
+            p.opacity = layer.opacity;
+            p.fill = 1.0;
+            return Ok(self.emit(p));
+        }
         let content = self.content(layer)?;
         let mut p = Pass::new(Kernel::Atop, 0);
         p.a = Some(base);
@@ -1255,7 +1289,7 @@ impl<'a> Planner<'a> {
         };
         let (mut content, vstroke) = match split {
             Some((fill, stroke)) => {
-                let f = self.shape_part(layer, Role::Content, fill);
+                let f = self.shape_part(layer, Role::ShapeFill, fill);
                 let s = self.shape_part(layer, Role::Stroke, stroke);
                 (f, Some(s))
             }
@@ -1461,7 +1495,8 @@ impl<'a> Planner<'a> {
             p.b = Some(self.retain(content));
             p.c = Some(s);
             p.adjust_kind = INIT_VSTROKE;
-            p.opacity = layer.fill_opacity;
+            // Full strength where Fill fades only the interior (compose::split_layer_fill).
+            p.opacity = if photosplice_compose::split_layer_fill(layer) { 1.0 } else { layer.fill_opacity };
             p.clip = Some(clip);
             l = self.emit(p);
         }
