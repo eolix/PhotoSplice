@@ -437,6 +437,44 @@ fn export_preferences_drive_quick_export() {
     s.execute("prefs.reset", json!({"path": "export"})).unwrap();
 }
 
+/// The PNG chunk types of `bytes`, in order.
+fn png_chunks(bytes: &[u8]) -> Vec<[u8; 4]> {
+    let mut out = Vec::new();
+    let mut i = 8;
+    while i + 8 <= bytes.len() {
+        let n = u32::from_be_bytes(bytes[i..i + 4].try_into().unwrap()) as usize;
+        out.push(bytes[i + 4..i + 8].try_into().unwrap());
+        i += 12 + n;
+    }
+    out
+}
+
+#[test]
+fn quick_export_writes_no_resolution_as_reference_does() {
+    // Measured on Reference: a 300 ppi document's Quick Export PNG has no pHYs at any Metadata
+    // choice, and a JPEG no JFIF density; converting to sRGB embeds no profile.
+    let dir = tmp("quick_no_phys");
+    let mut s = session(8);
+    s.edit("ppi", |doc, _| {
+        doc.resolution_dpi = 300.0;
+        Ok(())
+    })
+    .unwrap();
+    for metadata in ["none", "copyright", "all"] {
+        s.execute("file.export.exportPreferences", json!({"quickExportFormat": "png", "metadata": metadata, "convertToSrgb": true})).unwrap();
+        let path = format!("{dir}/{metadata}.png");
+        s.execute("file.export.quickExport", json!({"path": path})).unwrap();
+        let chunks = png_chunks(&std::fs::read(&path).unwrap());
+        assert!(!chunks.contains(b"pHYs"), "{metadata}: no resolution");
+        assert!(!chunks.contains(b"iCCP"), "{metadata}: no profile when converting to sRGB");
+    }
+    s.execute("file.export.exportPreferences", json!({"quickExportFormat": "jpg"})).unwrap();
+    let jpg = format!("{dir}/q.jpg");
+    s.execute("file.export.quickExport", json!({"path": jpg})).unwrap();
+    assert_eq!(decode(&jpg).meta.dpi, None, "no JPEG density");
+    s.execute("prefs.reset", json!({"path": "export"})).unwrap();
+}
+
 #[test]
 fn webp_export_preferences_select_lossless_or_lossy_output() {
     let dir = tmp("quick_webp_quality");
@@ -659,7 +697,7 @@ fn previews_show_the_optimised_pixels() {
     let buf = photosplice_compose::flatten(&wd);
     for f in ["jpeg", "gif", "png8", "png24", "wbmp"] {
         let st = WebSettings::from_params(&json!({"format": f, "quality": 90, "transparency": false}), "x").unwrap();
-        let o = optimize(&buf.px, 64, wd.bounds(), &st, None, None, 72.0, true).unwrap();
+        let o = optimize(&buf.px, 64, wd.bounds(), &st, None, None, Some(72.0), true).unwrap();
         assert_eq!(o.preview.len(), 64 * 48 * 4, "{f}");
         // Red square centre stays red (WBMP: dark).
         let i = (16 * 64 + 16) * 4;
@@ -669,7 +707,7 @@ fn previews_show_the_optimised_pixels() {
         } else {
             assert!(px[0] > 200 && px[1] < 60 && px[2] < 60, "{f}: {px:?}");
         }
-        let none = optimize(&buf.px, 64, wd.bounds(), &st, None, None, 72.0, false).unwrap();
+        let none = optimize(&buf.px, 64, wd.bounds(), &st, None, None, Some(72.0), false).unwrap();
         assert!(none.preview.is_empty());
         assert_eq!(none.bytes, o.bytes);
     }
@@ -680,7 +718,7 @@ fn jpeg_preview_at_odd_sizes() {
     for (w, h, q) in [(640usize, 431usize, 90), (640, 430, 60), (333, 222, 30)] {
         let px: Vec<[f32; 4]> = (0..w * h).map(|i| [((i % w) as f32 / w as f32), 0.3, ((i / w) as f32 / h as f32), 1.0]).collect();
         let st = WebSettings::from_params(&json!({"format": "jpeg", "quality": q}), "x").unwrap();
-        let o = optimize(&px, w, Rect::new(0, 0, w as i32, h as i32), &st, None, None, 72.0, true).unwrap();
+        let o = optimize(&px, w, Rect::new(0, 0, w as i32, h as i32), &st, None, None, Some(72.0), true).unwrap();
         for &(x, y) in &[(10usize, 10usize), (w - 10, h / 2), (w / 2, h - 5)] {
             let i = (y * w + x) * 4;
             let want = [(x as f32 / w as f32 * 255.0) as i32, 76, (y as f32 / h as f32 * 255.0) as i32];

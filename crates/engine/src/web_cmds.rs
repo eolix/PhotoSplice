@@ -414,9 +414,10 @@ pub fn web_xmp(doc: &Document, m: WebMetadata) -> Option<String> {
 }
 
 /// Optimises `rect` of `px` (straight RGBA, `bw` wide) with `st`. `preview` also returns what
-/// the file looks like (the dialog's panes); exports skip it.
+/// the file looks like (the dialog's panes); exports skip it. `dpi` is the resolution written
+/// into PNG and JPEG files; `None` writes none (Quick Export).
 #[allow(clippy::too_many_arguments)]
-pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: Option<&[u8]>, xmp: Option<&str>, dpi: f32, preview: bool) -> Result<Optimized> {
+pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: Option<&[u8]>, xmp: Option<&str>, dpi: Option<f32>, preview: bool) -> Result<Optimized> {
     if bw == 0 || rect.x0 < 0 || rect.y0 < 0 || rect.is_empty() || rect.x1 as usize > bw || (rect.y1 as usize).checked_mul(bw).is_none_or(|end| end > px.len())
     {
         return Err(other("slice is outside the pixel buffer"));
@@ -450,7 +451,7 @@ pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: O
                 look = if alpha { data.clone() } else { data.as_chunks::<3>().0.iter().flat_map(|c| [c[0], c[1], c[2], 255]).collect() };
             }
             let layout = if alpha { photosplice_codecs::ChannelLayout::Rgba } else { photosplice_codecs::ChannelLayout::Rgb };
-            let meta = photosplice_codecs::Metadata { dpi: Some((dpi, dpi)), xmp: xmp.map(str::to_string), ..Default::default() };
+            let meta = photosplice_codecs::Metadata { dpi: dpi.map(|d| (d, d)), xmp: xmp.map(str::to_string), ..Default::default() };
             let img = photosplice_codecs::Image::from_u8(ww, hh, layout, data).map_err(e)?.with_icc(icc.map(<[u8]>::to_vec)).with_meta(meta);
             let opts = photosplice_codecs::EncodeOptions {
                 png_interlaced: st.interlaced,
@@ -495,7 +496,7 @@ pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: O
             }
             // Save for Web's 0–100 quality → encoder 1–100.
             let q = st.quality.max(1);
-            let bytes = photosplice_codecs::web::encode_jpeg_rgb8(ww, hh, &rgb, q, st.progressive, st.optimized, icc.filter(|_| st.embed_icc), Some(dpi), xmp)
+            let bytes = photosplice_codecs::web::encode_jpeg_rgb8(ww, hh, &rgb, q, st.progressive, st.optimized, icc.filter(|_| st.embed_icc), dpi, xmp)
                 .map_err(e)?;
             if preview {
                 // The preview shows the compression artefacts.
@@ -940,7 +941,7 @@ fn save_for_web_impl(s: &mut Session, p: &Value, write: &mut dyn FnMut(&str, &[u
     let bw = wdoc.size.width as usize;
     let icc = wdoc.icc_profile.as_deref().map(|v| v.as_slice());
     let xmp = web_xmp(&doc, st.metadata);
-    let dpi = wdoc.resolution_dpi;
+    let dpi = Some(wdoc.resolution_dpi);
     let all = slices::resolve(&doc);
     let pick = p.get("slices").and_then(Value::as_str).unwrap_or("all");
     let numbers: Option<Vec<u64>> = p.get("numbers").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).collect());
@@ -1154,16 +1155,10 @@ fn quick_export(s: &mut Session, p: &Value) -> Result<Value> {
     let (wdoc, _, _) = web_document(&doc, &json!({}), &st)?;
     let buf = photosplice_compose::flatten(&wdoc);
     let xmp = web_xmp(&doc, st.metadata);
-    let opt = optimize(
-        &buf.px,
-        wdoc.size.width as usize,
-        wdoc.bounds(),
-        &st,
-        wdoc.icc_profile.as_deref().map(|v| v.as_slice()),
-        xmp.as_deref(),
-        wdoc.resolution_dpi,
-        false,
-    )?;
+    // Reference's Quick Export writes no resolution (no PNG pHYs, no JPEG JFIF density) whatever
+    // the metadata choice, and no colour profile when it converts to sRGB.
+    let icc = if prefs.convert_to_srgb { None } else { wdoc.icc_profile.as_deref().map(|v| v.as_slice()) };
+    let opt = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, icc, xmp.as_deref(), None, false)?;
     write_file(&path, &opt.bytes)?;
     crate::automate_cmds::fire_event(s, "export");
     Ok(json!({"path": path, "format": fmt, "bytes": opt.bytes.len()}))
@@ -1495,7 +1490,7 @@ pub fn generate_assets(doc: &Document, dir: &str) -> (Vec<String>, Vec<Value>) {
                     return Ok((reported, key));
                 }
                 let buf = photosplice_compose::flatten(&wdoc);
-                let o = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, None, None, wdoc.resolution_dpi, false)?;
+                let o = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, None, None, Some(wdoc.resolution_dpi), false)?;
                 let (out, reported) = asset_output_path(dir, &rel)?;
                 write_file(&out, &o.bytes)?;
                 Ok((reported, key))

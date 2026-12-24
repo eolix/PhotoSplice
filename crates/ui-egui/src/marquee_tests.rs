@@ -321,8 +321,8 @@ fn drag_to(h: &mut Harness<'static, PhotospliceApp>, from: [f32; 2], to: [f32; 2
 }
 
 /// #2391: a one-pixel column or row shown while dragging (ants and readout) is the selection the
-/// release keeps, also when the drag starts outside a selection it replaces (Photoshop). A click
-/// without a drag still deselects.
+/// release keeps, also when the drag starts outside a selection it replaces (Reference); an
+/// elliptical one selects nothing. A click without a drag still deselects.
 #[test]
 fn a_one_pixel_column_or_row_is_kept_on_release() {
     for tool in [Tool::RectMarquee, Tool::EllipseMarquee] {
@@ -341,7 +341,9 @@ fn a_one_pixel_column_or_row_is_kept_on_release() {
                 let p = screen(&h, end[0], end[1]);
                 button(&mut h, p, false, Modifiers::NONE);
                 h.run_steps(2);
-                assert_eq!(selection(&h), want, "{tool:?} {name} (existing {existing}): the release keeps what was shown");
+                // Reference's Elliptical Marquee selects nothing one pixel wide or tall (#18105).
+                let kept = if tool == Tool::EllipseMarquee { Rect::EMPTY } else { want };
+                assert_eq!(selection(&h), kept, "{tool:?} {name} (existing {existing}): the release keeps what was shown");
                 assert!(h.query_by_label("W:").is_none(), "the readout goes away with the drag");
             }
         }

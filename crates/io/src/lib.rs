@@ -222,6 +222,9 @@ pub struct ExportOptions {
     /// `layer_document`). Off by default: a whole-document export drops the alpha of an opaque
     /// composite, and formats without an alpha channel are unaffected.
     pub layer_alpha: bool,
+    /// Write the document's resolution (PNG `pHYs`, JPEG density, TIFF tags) with the metadata.
+    /// On by default, as Save As does; Reference's Quick Export writes none.
+    pub resolution: bool,
 }
 
 impl Default for ExportOptions {
@@ -240,6 +243,7 @@ impl Default for ExportOptions {
             pdf_security: None,
             selected_layers: Vec::new(),
             layer_alpha: false,
+            resolution: true,
         }
     }
 }

@@ -474,7 +474,7 @@ fn web_pane(app: &PhotospliceApp, ui: &mut egui::Ui, size: egui::Vec2, p: Option
             let (rgba, info) = match p {
                 None => (px.iter().flat_map(|q| q.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)).collect::<Vec<u8>>(), None),
                 Some(p) => match WebSettings::from_params(p, "preview")
-                    .and_then(|st| web_cmds::optimize(&px, w as usize, photosplice_geom::Rect::new(0, 0, w as i32, h as i32), &st, None, None, 72.0, true))
+                    .and_then(|st| web_cmds::optimize(&px, w as usize, photosplice_geom::Rect::new(0, 0, w as i32, h as i32), &st, None, None, Some(72.0), true))
                 {
                     Ok(Optimized { preview, bytes, colors, ext, .. }) => (preview, Some(((bytes.len() as f64 * ratio) as usize, colors, ext))),
                     Err(_) => (vec![0; (w * h * 4) as usize], None),
@@ -616,7 +616,7 @@ fn web_crop(ui: &egui::Ui, doc: &photosplice_doc::Document, rev: u64, size_sig: 
             let rgba = match p {
                 None => buf.px.iter().flat_map(|q| q.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)).collect(),
                 Some(p) => WebSettings::from_params(p, "preview")
-                    .and_then(|st| web_cmds::optimize(&buf.px, w, photosplice_geom::Rect::new(0, 0, w as i32, h as i32), &st, None, None, 72.0, true))
+                    .and_then(|st| web_cmds::optimize(&buf.px, w, photosplice_geom::Rect::new(0, 0, w as i32, h as i32), &st, None, None, Some(72.0), true))
                     .map(|o| o.preview)
                     .ok()?,
             };

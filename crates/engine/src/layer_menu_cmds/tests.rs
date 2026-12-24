@@ -377,6 +377,34 @@ fn content_options_reports_the_editor() {
 }
 
 #[test]
+fn quick_export_layer_writes_no_resolution_as_reference_does() {
+    // Measured on Reference: Layers › Quick Export as PNG of a 300 ppi document has no pHYs; with
+    // Metadata None it has no XMP either.
+    let mut s = session(8, "rgb");
+    paint(&mut s, |x, y| if (5..15).contains(&x) && (4..10).contains(&y) { [1.0, 0.0, 0.0, 1.0] } else { [0.0; 4] });
+    s.edit("ppi", |doc, _| {
+        doc.resolution_dpi = 300.0;
+        doc.metadata.xmp = Some("<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"/>".into());
+        Ok(())
+    })
+    .unwrap();
+    let dir = std::env::temp_dir().join(format!("pc-layer-quick-phys-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("layer.png");
+    s.execute("file.export.exportPreferences", json!({"metadata": "none"})).unwrap();
+    s.execute("layer.quickExportAsPng", json!({"path": path.to_string_lossy()})).unwrap();
+    let bytes = std::fs::read(&path).unwrap();
+    assert!(!bytes.windows(4).any(|w| w == b"pHYs"), "no resolution");
+    assert!(!bytes.windows(4).any(|w| w == b"iTXt" || w == b"tEXt"), "no XMP with Metadata None");
+    // Layer › Export As keeps its resolution.
+    let path = dir.join("layer-as.png");
+    s.execute("layer.exportAs", json!({"path": path.to_string_lossy()})).unwrap();
+    assert!(std::fs::read(&path).unwrap().windows(4).any(|w| w == b"pHYs"));
+    s.execute("prefs.reset", json!({"path": "export"})).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn export_layer_trims_to_its_pixels() {
     let mut s = session(16, "rgb");
     paint(&mut s, |x, y| if (5..15).contains(&x) && (4..10).contains(&y) { [1.0, 0.0, 0.0, 1.0] } else { [0.0; 4] });

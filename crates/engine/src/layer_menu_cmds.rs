@@ -941,7 +941,15 @@ fn export_layer(s: &mut Session, p: &Value, cmd: &str, png_only: bool) -> Result
     }
     // A layer export always keeps its alpha channel, opaque layer or not (#14816); File › Export
     // As of the whole document goes on dropping an opaque composite's alpha.
-    let opts = photosplice_io::ExportOptions { layer_alpha: true, ..Default::default() };
+    let mut opts = photosplice_io::ExportOptions { layer_alpha: true, ..Default::default() };
+    if png_only {
+        // Reference's Quick Export writes no resolution, and no XMP when Export Preferences ›
+        // Metadata is None.
+        opts.resolution = false;
+        if serde_json::to_value(s.prefs().export.metadata).ok().and_then(|v| v.as_str().map(str::to_string)).is_some_and(|v| v == "none") {
+            opts.xmp = photosplice_io::XmpEmbed::None;
+        }
+    }
     let out = photosplice_io::export(&ldoc, path, &opts).map_err(|e| other(e.to_string()))?;
     write_file(path, &out.bytes)?;
     Ok(json!({"path": path, "bytes": out.bytes.len(), "width": ldoc.size.width, "height": ldoc.size.height, "warnings": out.warnings}))
