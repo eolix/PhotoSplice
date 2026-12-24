@@ -5,7 +5,8 @@
 //! document, are discarded when it closes, and are not saved to `.pcraft` or PSD. Placing, moving
 //! and removing them changes no pixels and adds no History step, so they are not journaled. Each
 //! point reads one composite pixel (no averaging); its values match the Info panel's pointer
-//! readout (RGB 0–255 and the naive device CMYK percentages, without an ICC profile).
+//! readout (RGB 0–255 and CMYK percentages: the document's own inks for a CMYK document, else the
+//! naive device CMYK of its RGB, without an ICC profile).
 
 use photosplice_doc::Document;
 use serde_json::{Value, json};
@@ -34,12 +35,50 @@ pub fn device_cmyk(r: f32, g: f32, b: f32) -> [i32; 4] {
     [f(r), f(g), f(b), k].map(|v| (v * 100.0).round() as i32)
 }
 
-/// The Info-panel values for a sample point at document pixel `pos`: composite RGB 0–255 and
-/// naive device CMYK percentages. One composite pixel, no averaging.
+/// The CMYK percentages of the sample of `size` (see [`crate::sample_cmds::SAMPLE_SIZES`]) at
+/// document point `pos`, read on a CMYK document's own **ink values**: a pure ink reads 100 % of
+/// that ink and 0 % of the rest, as Reference's readout shows a CMYK file's pixel. Read back from
+/// the RGB composite, the profile's CMYK → sRGB → CMYK round trip is lossy: a pure cyan ink
+/// (100/0/0/0) came back as 73/15/0/0, a pure black as 18/11/12/91 (#11640).
+///
+/// `None` when `doc` is not a CMYK document or the sampled pixels hold no coverage.
+pub fn ink_cmyk(doc: &Document, pos: [f64; 2], size: u32) -> Option<[i32; 4]> {
+    if doc.mode != photosplice_color::ColorMode::Cmyk {
+        return None;
+    }
+    let rect = crate::sample_cmds::sample_rect(pos[0], pos[1], size, doc.bounds())?;
+    // The same alpha-weighted mean over the square as the RGB readout, on ink values.
+    let mut sum = [0.0f64; 4];
+    let mut cover = 0.0f64;
+    let _ = photosplice_compose::render_ink_bands(doc, rect, 0, |band| {
+        for pixel in &band.px {
+            let a = if pixel[4].is_finite() { pixel[4].clamp(0.0, 1.0) } else { 0.0 };
+            if a <= 0.0 {
+                continue;
+            }
+            for (s, ink) in sum.iter_mut().zip(pixel.iter()) {
+                let ink = if ink.is_finite() { ink.clamp(0.0, 1.0) } else { 0.0 };
+                *s += f64::from(ink) * f64::from(a);
+            }
+            cover += f64::from(a);
+        }
+        Ok::<(), std::convert::Infallible>(())
+    });
+    (cover > 0.0).then(|| sum.map(|s| (s / cover * 100.0).round().clamp(0.0, 100.0) as i32))
+}
+
+/// The CMYK percentages to show for a sampled pixel: the document's own inks when it is a CMYK
+/// document ([`ink_cmyk`]), else the device CMYK of its RGB composite `rgba` ([`device_cmyk`]).
+pub fn cmyk_readout(doc: &Document, pos: [f64; 2], size: u32, rgba: [f32; 4]) -> [i32; 4] {
+    ink_cmyk(doc, pos, size).unwrap_or_else(|| device_cmyk(rgba[0], rgba[1], rgba[2]))
+}
+
+/// The Info-panel values for a sample point at document pixel `pos`: composite RGB 0–255 and CMYK
+/// percentages ([`cmyk_readout`]). One composite pixel, no averaging.
 pub fn readout(doc: &Document, pos: [f64; 2]) -> ([i32; 3], [i32; 4]) {
     let rgba = crate::sample_cmds::sample_color(doc, None, pos[0], pos[1], 1, crate::sample_cmds::SampleLayers::All);
     let q = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as i32;
-    ([q(rgba[0]), q(rgba[1]), q(rgba[2])], device_cmyk(rgba[0], rgba[1], rgba[2]))
+    ([q(rgba[0]), q(rgba[1]), q(rgba[2])], cmyk_readout(doc, pos, 1, rgba))
 }
 
 /// One point as the list command reports it.
@@ -471,5 +510,75 @@ mod tests {
         assert_eq!(pixel(&d, 0.0, 0.0), Some([0.0, 0.0]));
         assert_eq!(pixel(&d, 3.9, 3.9), Some([3.0, 3.0]));
         assert_eq!(pixel(&d, 4.0, 0.0), None);
+    }
+
+    /// The four pure inks, as a CMYK document stores them (ink fractions, 1.0 = 100 %).
+    const PURE_INKS: [[f32; 4]; 4] = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
+
+    /// A CMYK document of `depth` with one 20×20 square of each pure ink (#11640's test chart).
+    fn ink_chart(depth: u32) -> Session {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 80, "height": 20, "mode": "cmyk", "depth": depth, "background": "white"})).unwrap();
+        s.edit("paint", |doc, _| {
+            let surf = doc.layers[0].surface_mut().unwrap();
+            let ch = surf.format().channels();
+            for (i, ink) in PURE_INKS.iter().enumerate() {
+                let mut px = vec![1.0; ch];
+                px[..4].copy_from_slice(ink);
+                surf.fill_rect(Rect::new(i as i32 * 20, 0, (i as i32 + 1) * 20, 20), &px);
+            }
+            Ok(())
+        })
+        .unwrap();
+        s
+    }
+
+    /// #11640: a CMYK document's sampled colour is its own ink values, not its RGB composite
+    /// re-separated (pure C, M, Y and K read 73/15/0/0, 2/99/3/0, 5/1/92/0 and 18/11/12/91).
+    #[test]
+    fn a_cmyk_document_reads_its_own_inks() {
+        for depth in [8, 16] {
+            let mut s = ink_chart(depth);
+            for (i, ink) in PURE_INKS.iter().enumerate() {
+                let x = i as i64 * 20 + 10;
+                let r = s.execute("view.colorSamplers.add", json!({"x": x, "y": 10})).unwrap();
+                let want: Vec<i64> = ink.iter().map(|v| (v * 100.0).round() as i64).collect();
+                assert_eq!(r["point"]["cmyk"], json!(want), "depth {depth}, square {i}");
+            }
+        }
+    }
+
+    /// The ink readout averages on ink values: a flat area reads the same at every Sample Size
+    /// that stays inside its square; off the canvas or at an unknown size there is no reading.
+    #[test]
+    fn a_cmyk_ink_readout_averages_on_inks() {
+        let s = ink_chart(8);
+        let doc = &s.active().unwrap().doc;
+        for size in [1, 3, 5, 11] {
+            assert_eq!(ink_cmyk(doc, [10.5, 10.5], size), Some([100, 0, 0, 0]), "size {size}");
+        }
+        assert_eq!(ink_cmyk(doc, [900.0, 10.0], 1), None);
+        assert_eq!(ink_cmyk(doc, [10.0, 10.0], 7), None);
+        assert_eq!(ink_cmyk(doc, [f64::NAN, 10.0], 1), None);
+    }
+
+    /// Only a CMYK document has inks to read: an RGB document keeps the device CMYK of its
+    /// composite.
+    #[test]
+    fn an_rgb_document_keeps_the_converted_cmyk_readout() {
+        let mut s = session();
+        assert_eq!(ink_cmyk(&s.active().unwrap().doc, [50.0, 40.0], 1), None);
+        let r = s.execute("view.colorSamplers.add", json!({"x": 50, "y": 40})).unwrap();
+        assert_eq!(r["point"]["cmyk"], json!(device_cmyk(1.0, 1.0, 1.0)));
+    }
+
+    /// A transparent CMYK pixel has no ink to average: the readout falls back to the composite's.
+    #[test]
+    fn a_transparent_cmyk_pixel_falls_back_to_the_composite() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 8, "height": 8, "mode": "cmyk", "background": "transparent"})).unwrap();
+        let doc = &s.active().unwrap().doc;
+        assert_eq!(ink_cmyk(doc, [2.0, 2.0], 1), None);
+        assert_eq!(cmyk_readout(doc, [2.0, 2.0], 1, [0.0, 0.0, 0.0, 0.0]), device_cmyk(0.0, 0.0, 0.0));
     }
 }

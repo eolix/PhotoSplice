@@ -24,6 +24,27 @@ pub fn neutral_color(mode: BlendMode) -> Option<([f32; 3], &'static str)> {
     }
 }
 
+/// Layer › New › Layer is greyed in Indexed Color documents, as in Reference.
+pub(crate) fn enabled(s: &Session) -> std::result::Result<(), String> {
+    let d = s.active().ok_or("no document open")?;
+    match d.doc.mode {
+        photosplice_color::ColorMode::Indexed => Err("New Layer is not available in Indexed Color mode".into()),
+        _ => Ok(()),
+    }
+}
+
+/// The colour modes that can't hold a new layer: Indexed Color (greyed by [`enabled`]), Bitmap and
+/// Multichannel, where Reference's new-layer event fails as "not currently available".
+fn mode_refusal(mode: photosplice_color::ColorMode) -> Option<&'static str> {
+    use photosplice_color::ColorMode;
+    match mode {
+        ColorMode::Indexed => Some("New Layer is not available in Indexed Color mode"),
+        ColorMode::Bitmap => Some("New Layer is not available in Bitmap mode"),
+        ColorMode::Multichannel => Some("New Layer is not available in Multichannel mode"),
+        _ => None,
+    }
+}
+
 /// A New Layer call's params, checked.
 pub(crate) struct NewLayer {
     clip: bool,
@@ -39,8 +60,11 @@ pub(crate) struct NewLayer {
 /// Layers panel's ⌘/Ctrl-click), joining the clip group it lands in.
 pub fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let NewLayer { clip, mode, opacity, label, neutral, below, name } = parse(p)?;
+    if let Some(why) = s.active().and_then(|d| mode_refusal(d.doc.mode)) {
+        return Err(EngineError::Other(why.into()));
+    }
     let id = s.edit("New Layer", |doc, active| {
-        let name = name.clone().unwrap_or_else(|| doc.next_layer_name("Layer"));
+        let name = name.clone().unwrap_or_else(|| doc.next_layer_suggestion());
         let mut layer = Layer::raster(name, doc.pixel_format());
         layer.blend = mode;
         layer.opacity = opacity;
@@ -48,7 +72,23 @@ pub fn run(s: &mut Session, p: &Value) -> Result<Value> {
         if let Some(rgb) = neutral {
             let bounds = doc.bounds();
             let surface = layer.surface_mut().ok_or_else(|| bad("a new pixel layer has no pixels"))?;
-            let px = photosplice_raster::from_rgba(&surface.format(), [rgb[0], rgb[1], rgb[2], 1.0]);
+            let fmt = surface.format();
+            // An 8-bit CMYK document fills with the very neutral the dialog names for the mode
+            // (white, black, 50 % gray) read on each channel's brightness (1 − ink), which is what
+            // the CMYK composite blends channel by channel; converting the RGB neutral through the
+            // profile would paint a coloured layer that moves the composite. Other depths keep
+            // the colour-managed fill (not measured).
+            let px = if fmt.mode == photosplice_color::ColorMode::Cmyk && fmt.sample == photosplice_color::SampleType::U8 {
+                // `neutral_color` hands out a grey: rgb[0] == rgb[1] == rgb[2].
+                let neutral = (rgb[0] * 255.0).round() / 255.0;
+                let mut px = vec![1.0 - neutral; 4];
+                if fmt.alpha {
+                    px.push(1.0);
+                }
+                px
+            } else {
+                photosplice_raster::from_rgba(&fmt, [rgb[0], rgb[1], rgb[2], 1.0])
+            };
             surface.fill_rect(bounds, &px);
         }
         // Nothing may sit under the Background: below it the layer lands above it instead.
@@ -165,6 +205,72 @@ mod tests {
         }
         for m in [BlendMode::Normal, BlendMode::Dissolve, BlendMode::HardMix, BlendMode::Hue, BlendMode::Saturation, BlendMode::Color, BlendMode::Luminosity] {
             assert!(neutral_color(m).is_none(), "{m:?}");
+        }
+    }
+
+    /// In an 8-bit CMYK document the neutral fill holds the mode's neutral on every ink (white:
+    /// no ink, black: full ink, 50 % gray: half), so the composite stays as it was.
+    #[test]
+    fn cmyk8_neutral_fill_is_the_neutral_on_every_ink_and_leaves_the_composite_unchanged() {
+        for rgb in [[0x40, 0x60, 0x80], [0x80, 0xC0, 0x40]] {
+            let mut base = Session::new();
+            base.execute("file.new", json!({"width": 8, "height": 8, "mode": "cmyk", "depth": 8})).unwrap();
+            base.edit("background", |doc, active| {
+                let bounds = doc.bounds();
+                let surf = doc.layer_mut(active.unwrap()).unwrap().surface_mut().unwrap();
+                let px = photosplice_raster::from_rgba(&surf.format(), [rgb[0] as f32 / 255.0, rgb[1] as f32 / 255.0, rgb[2] as f32 / 255.0, 1.0]);
+                surf.fill_rect(bounds, &px);
+                Ok(())
+            })
+            .unwrap();
+            let doc0 = base.active().unwrap().doc.clone();
+            let shown = photosplice_compose::render(&doc0, doc0.bounds());
+            for m in BlendMode::LAYER_MODES.into_iter().filter(|m| neutral_color(*m).is_some()) {
+                let mut s = Session::new();
+                s.execute("file.new", json!({"width": 8, "height": 8, "mode": "cmyk", "depth": 8})).unwrap();
+                s.edit("background", |doc, _| {
+                    doc.layers = doc0.layers.clone();
+                    Ok(())
+                })
+                .unwrap();
+                s.execute("layer.new.layer", json!({"mode": m.label(), "fillNeutral": true})).unwrap();
+                let doc = &s.active().unwrap().doc;
+                let surf = doc.layers.last().unwrap().surface().unwrap();
+                let want = (neutral_color(m).unwrap().0[0] * 255.0).round();
+                for c in 0..4 {
+                    let level = ((1.0 - surf.sample_channel(3, 3, c)).clamp(0.0, 1.0) * 255.0).round();
+                    assert_eq!(level, want, "{m:?}: ink channel {c} shows level {level}, not {want}");
+                }
+                // Within one ink level, which the display conversion of the CMYK composite can
+                // spread to a little more than one RGB level (Vivid Light around 50 % gray).
+                let d = max_diff(&photosplice_compose::render(doc, doc.bounds()), &shown);
+                assert!(d <= 2.0 / 255.0, "{rgb:?} {m:?}: the composite moved by {d}");
+            }
+        }
+    }
+
+    /// As Reference: New Layer is greyed in Indexed Color and refused in Bitmap and
+    /// Multichannel, without making a layer; the other modes are unchanged.
+    #[test]
+    fn new_layer_is_refused_in_indexed_bitmap_and_multichannel() {
+        use photosplice_color::ColorMode;
+        for mode in [ColorMode::Indexed, ColorMode::Bitmap, ColorMode::Multichannel] {
+            let mut s = Session::new();
+            s.execute("file.new", json!({"width": 8, "height": 8})).unwrap();
+            s.edit("mode", |doc, _| {
+                doc.mode = mode;
+                Ok(())
+            })
+            .unwrap();
+            let n = s.active().unwrap().doc.layers.len();
+            assert_eq!(s.is_enabled("layer.new.layer"), mode != ColorMode::Indexed, "{mode:?}");
+            assert!(s.execute("layer.new.layer", json!({})).is_err(), "{mode:?}");
+            assert_eq!(s.active().unwrap().doc.layers.len(), n, "{mode:?}: no layer");
+        }
+        for mode in ["rgb", "gray", "cmyk", "lab"] {
+            let mut s = Session::new();
+            s.execute("file.new", json!({"width": 8, "height": 8, "mode": mode})).unwrap();
+            s.execute("layer.new.layer", json!({})).unwrap();
         }
     }
 

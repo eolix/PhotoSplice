@@ -229,6 +229,24 @@ mod tests {
         assert_eq!(px(&s, 1, 1), [1.0, 0.0, 0.0, 1.0], "state 1 is after the foreground fill");
     }
 
+    /// The default History Brush source is the document as opened, as Reference's first
+    /// snapshot is, not the oldest state still held: once the history is full that is a recent
+    /// step.
+    #[test]
+    fn fill_from_history_restores_the_opened_document_once_the_history_is_full() {
+        let mut s = session();
+        s.active_mut().unwrap().history.max_states = 2;
+        for c in ["#ff0000", "#00ff00", "#0000ff", "#ffff00"] {
+            s.execute("tools.setColors", json!({"foreground": c})).unwrap();
+            s.execute("edit.fillForeground", json!({})).unwrap();
+        }
+        assert!(s.active().unwrap().history.past_len() <= 2, "the opening state fell off");
+        s.execute("select.rect", json!({"x": 0, "y": 0, "width": 4, "height": 6})).unwrap();
+        s.execute("edit.fillHistory", json!({})).unwrap();
+        assert_eq!(px(&s, 1, 1)[3], 0.0, "the transparent layer as opened comes back");
+        assert_eq!(px(&s, 6, 1), [1.0, 1.0, 0.0, 1.0]);
+    }
+
     #[test]
     fn background_fills_only_the_selection() {
         let mut s = session();

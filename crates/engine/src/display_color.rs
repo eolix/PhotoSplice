@@ -23,7 +23,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 
 use photosplice_cms::{Builtin, ColorSpace, Curve, Intent, Profile, Transform};
 use photosplice_compose::Buffer;
-use photosplice_doc::Document;
+use photosplice_doc::{ColorMode, Document};
 use photosplice_raster::Rgba8Image;
 
 use crate::color_cmds::{ColorState, composite_profile, mode_space, profile_from_bytes, resolve_profile};
@@ -414,9 +414,13 @@ impl ColorState {
     pub fn canvas_display_for(&self, doc: &Document, display: Option<u32>) -> Result<Arc<CanvasDisplay>> {
         let space = mode_space(doc.mode);
         let own = doc.icc_profile.as_ref().and_then(|b| profile_from_bytes(b).ok()).filter(|p| p.color_space == space);
-        // An untagged gray document shows in the working gray, which Color Settings can change.
-        let working_gray = || (space == ColorSpace::Gray).then(|| photosplice_color::convert::working_gray_profile().content_hash());
-        let doc_hash = own.map(|p| p.content_hash()).or_else(working_gray).unwrap_or(0);
+        // An untagged gray or RGB document shows in the working gray or RGB, which Color Settings
+        // can change.
+        let working = || match doc.mode {
+            ColorMode::Rgb => Some(photosplice_color::convert::working_rgb_profile().content_hash()),
+            _ => (space == ColorSpace::Gray).then(|| photosplice_color::convert::working_gray_profile().content_hash()),
+        };
+        let doc_hash = own.map(|p| p.content_hash()).or_else(working).unwrap_or(0);
         let monitor = self.monitor_for(display);
         let key = (space, doc_hash, monitor.content_hash());
         if let Some(d) = self.display.canvas.lock().unwrap_or_else(|e| e.into_inner()).get(&key) {

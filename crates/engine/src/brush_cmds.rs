@@ -670,7 +670,7 @@ fn mixer_brush(s: &mut Session, p: &Value) -> Result<Value> {
             None
         };
         let (surf, lock) = crate::channel_cmds::target_surface(doc, id, p)?;
-        Ok(apply_mixer_stroke(surf, sample.as_ref(), &stroke, &m, &mut state, sel.as_ref(), lock))
+        apply_mixer_stroke(surf, sample.as_ref(), &stroke, &m, &mut state, sel.as_ref(), lock).map_err(|e| bad(cmd, e.to_string()))
     })?;
     if clean {
         state.clean();
@@ -699,6 +699,10 @@ fn color_replacement_setup(s: &Session, p: &Value) -> Result<(Stroke, ReplaceSet
         tolerance: pct(p, "tolerance", 30.0),
         anti_alias: flag(p, "antiAlias", true),
         color: brush.color,
+        // The inks the foreground was picked as, when it was picked as CMYK (the same pair a Brush
+        // stroke carries, `BrushSettings::color_cmyk`): in a CMYK document the Color blend works on
+        // those channels (#11918).
+        color_inks: brush.color_cmyk.filter(|(rgb, _)| *rgb == [brush.color[0], brush.color[1], brush.color[2]]).map(|(_, inks)| inks),
         background: s.tools.background,
     };
     let id = layer_id(s, p)?;
@@ -707,11 +711,15 @@ fn color_replacement_setup(s: &Session, p: &Value) -> Result<(Stroke, ReplaceSet
 
 fn color_replacement(s: &mut Session, p: &Value) -> Result<Value> {
     let (stroke, rs, id) = color_replacement_setup(s, p)?;
-    let dmg = s.edit("Color Replacement", |doc, _| {
-        let sel = doc.selection.clone();
-        let lock = doc.effective_locks(id).transparency;
-        let surf = paint_surface(doc, id, &json!({}))?;
-        Ok(apply_color_replacement(surf, &stroke, &rs, sel.as_ref(), lock))
+    let cmyk = doc_cmyk_space(s);
+    // The dab's colour conversions run in the document's own CMYK space, as a Brush stroke's do (#11918).
+    let dmg = photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || {
+        s.edit("Color Replacement", |doc, _| {
+            let sel = doc.selection.clone();
+            let lock = doc.effective_locks(id).transparency;
+            let surf = paint_surface(doc, id, &json!({}))?;
+            apply_color_replacement(surf, &stroke, &rs, sel.as_ref(), lock).map_err(|e| bad("paint.colorReplacement", e.to_string()))
+        })
     })?;
     Ok(damage_json(s, dmg))
 }
@@ -720,8 +728,12 @@ fn color_replacement(s: &mut Session, p: &Value) -> Result<Value> {
 /// recolouring per dab as the commit, so the preview at the last point is the committed result.
 pub fn live_color_replacement(s: &Session, p: &Value) -> Result<crate::retouch_cmds::LiveDab> {
     let (stroke, rs, id) = color_replacement_setup(s, p)?;
-    crate::retouch_cmds::LiveDab::with_effect(s, "paint.colorReplacement", &json!({}), stroke, Some(id), 0, |pre| {
-        Box::new(color_replacement_effect(pre.clone(), rs))
+    let cmyk = doc_cmyk_space(s);
+    // The same CMYK space as the commit, so the preview's dabs recolour the same device colours.
+    photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || {
+        crate::retouch_cmds::LiveDab::with_effect(s, "paint.colorReplacement", &json!({}), stroke, Some(id), 0, |pre| {
+            Box::new(color_replacement_effect(pre.clone(), rs))
+        })
     })?
     .with_tail_preview()
 }
@@ -1162,3 +1174,7 @@ pub fn specs() -> Vec<CommandSpec> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "color_replacement_cmyk_tests.rs"]
+mod color_replacement_cmyk_tests;

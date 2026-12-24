@@ -1,5 +1,6 @@
 use super::*;
 
+mod edge_coverage;
 mod selection;
 mod stack_cache;
 

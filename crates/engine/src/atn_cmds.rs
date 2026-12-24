@@ -1957,10 +1957,22 @@ fn duplicate_to(id: &str, p: &Value) -> Option<Descriptor> {
     Some(d)
 }
 
+/// Import Play Action: the child, plus the action-set qualifier Reference records beside it
+/// (`Actn`, then `ASet`). The qualifier is kept (`{"action":child, "set":set}`) because dropping it
+/// let a same-named child of another set be played instead of the recorded one (#11523).
 fn play_from(d: &Descriptor) -> Mapped {
-    match get_ref(d, "null").map(target) {
-        Some(Target::Name(n)) => step("actions.play", json!({"action": n})),
-        _ => Mapped::Unsupported { harmless: false },
+    let Some(items) = get_ref(d, "null") else { return Mapped::Unsupported { harmless: false } };
+    match items {
+        [ReferenceItem::Name { class: action, name }] if action.class_id.is("Actn") => step("actions.play", json!({"action": name.to_string_lossy()})),
+        [ReferenceItem::Name { class: action, name }, ReferenceItem::Name { class: set, name: set_name }]
+            if action.class_id.is("Actn") && set.class_id.is("ASet") =>
+        {
+            step("actions.play", json!({"action": name.to_string_lossy(), "set": set_name.to_string_lossy()}))
+        }
+        _ => match target(items) {
+            Target::Name(n) => step("actions.play", json!({"action": n})),
+            _ => Mapped::Unsupported { harmless: false },
+        },
     }
 }
 
@@ -2322,6 +2334,13 @@ fn image_size_from(d: &Descriptor) -> Mapped {
 }
 
 fn image_size_to(_: &str, p: &Value) -> Option<Descriptor> {
+    // A supplied `percent` the command itself would refuse must not be dropped here: the step would
+    // export without its size and, beside a resolution with keep-print-size, even gain the default
+    // resampler, a round trip that plays where the original step fails. A null is "left out", as
+    // for the other optional sizes (#11575).
+    if p.get("percent").is_some_and(|value| !value.is_null() && value.as_f64().is_none_or(|pc| !pc.is_finite() || pc <= 0.0)) {
+        return None;
+    }
     let mut d = desc("null");
     if let Some(pc) = jnum(p, "percent") {
         d = d.with("Wdth", pct(pc)).with("Hght", pct(pc)).with("CnsP", D::Boolean(true));
@@ -2335,7 +2354,13 @@ fn image_size_to(_: &str, p: &Value) -> Option<Descriptor> {
     if let Some(r) = jnum(p, "resolution") {
         d = d.with("Rslt", D::UnitFloat { unit: *b"#Rsl", value: r });
     }
-    if let Some(i) = jstr(p, "resample").filter(|r| *r != "none") {
+    // A resolution change that keeps the print size needs an interpolation entry: the descriptor
+    // has no keep-print-size flag, so a step carrying only `Rslt` reads back as Resample off and
+    // silently loses the resize (#11515). Bicubic is the command's own default.
+    let only_resolution = jnum(p, "resolution").is_some() && jnum(p, "width").is_none() && jnum(p, "height").is_none() && jnum(p, "percent").is_none();
+    let keep_print_size = only_resolution && jbool(p, "keepPrintSize") == Some(true);
+    let resample = jstr(p, "resample").or_else(|| keep_print_size.then_some("bicubic"));
+    if let Some(i) = resample.filter(|r| *r != "none") {
         d = d.with("Intr", enm("Intp", lookup_back(INTERPOLATION, i)?));
     }
     Some(d)
@@ -2974,7 +2999,7 @@ fn normalise(v: &mut Value) {
     }
 }
 
-fn convert_action(a: &AtnAction, set: &str, unsupported: &mut Vec<Unsupported>) -> Action {
+fn convert_action(a: &AtnAction, set: &str, own: &std::collections::HashSet<String>, unsupported: &mut Vec<Unsupported>) -> Action {
     let name = a.name.to_string_lossy();
     let mut action = Action::new(name.clone(), Vec::new());
     action.set = Some(set.to_string());
@@ -2993,6 +3018,17 @@ fn convert_action(a: &AtnAction, set: &str, unsupported: &mut Vec<Unsupported>) 
         };
         for mut s in new_steps {
             normalise(&mut s.1);
+            // A Play step qualified with the set this very file is carries no target when the file
+            // holds that child: dropping it keeps a call of a *different* set, the one that must
+            // survive. A child this set does not hold keeps the qualifier, so the load reports it
+            // and playback refuses rather than reaching another set's action (#11523).
+            if s.0 == "actions.play"
+                && s.1.get("set").and_then(Value::as_str) == Some(set)
+                && s.1.get("action").and_then(Value::as_str).is_none_or(|child| own.contains(child))
+                && let Some(object) = s.1.as_object_mut()
+            {
+                object.remove("set");
+            }
             let idx = action.steps.len();
             action.steps.push(s);
             if !enabled {
@@ -3013,8 +3049,9 @@ pub fn import(bytes: &[u8]) -> std::result::Result<Imported, String> {
     let set = file.name.to_string_lossy();
     let set = if set.trim().is_empty() { DEFAULT_SET.to_string() } else { set };
     let mut out = Imported { set: set.clone(), warnings: file.warnings.clone(), ..Default::default() };
+    let own: std::collections::HashSet<String> = file.actions.iter().map(|a| a.name.to_string_lossy()).collect();
     for a in &file.actions {
-        let action = convert_action(a, &set, &mut out.unsupported);
+        let action = convert_action(a, &set, &own, &mut out.unsupported);
         if a.function_key > 0 && !a.shift && !a.command {
             out.function_keys.push((action.name.clone(), format!("F{}", a.function_key)));
         }
@@ -3109,6 +3146,7 @@ fn load(s: &mut Session, p: &Value) -> Result<Value> {
     }
     let (bytes, _) = crate::preset_import_cmds::file_bytes(p, cmd, ".atn file")?;
     let mut imp = import(&bytes).map_err(|e| bad(cmd, e))?;
+    let original_set = imp.set.clone();
     match p.get("set") {
         None | Some(Value::Null) => {}
         Some(Value::String(n)) if !n.trim().is_empty() => {
@@ -3126,6 +3164,7 @@ fn load(s: &mut Session, p: &Value) -> Result<Value> {
     };
     if replace {
         s.actions.list.retain(|a| a.set.as_deref() != Some(imp.set.as_str()));
+        s.actions.load_renames.retain(|(set, _), _| set != &imp.set);
     }
     let mut taken: Vec<String> = s.actions.list.iter().map(|a| a.name.clone()).collect();
     let mut names = Vec::with_capacity(imp.actions.len());
@@ -3142,14 +3181,63 @@ fn load(s: &mut Session, p: &Value) -> Result<Value> {
         names.push(name);
         s.actions.list.push(a);
     }
-    // A Play step calls its action by name: follow renames within the set.
-    for (from, to) in &renamed {
-        for a in s.actions.list.iter_mut().filter(|a| a.set.as_deref() == Some(imp.set.as_str())) {
-            for (id, params) in &mut a.steps {
-                if id == "actions.play" && params.get("action").and_then(Value::as_str) == Some(from) {
-                    params["action"] = json!(to);
+    // A Play step calls its action by name: follow renames within the set. A call qualified with
+    // another action set names that set's child instead (#11523): it is bound below.
+    let mut cross_set_calls = Vec::new();
+    for (at, a) in s.actions.list.iter_mut().enumerate().filter(|(_, a)| a.set.as_deref() == Some(imp.set.as_str())) {
+        let caller = a.name.clone();
+        for (step_at, (id, params)) in a.steps.iter_mut().enumerate() {
+            if id != "actions.play" {
+                continue;
+            }
+            // A qualifier the importer kept for a child its own set lacks names this import's set,
+            // which a `set` override renamed.
+            if imp.set != original_set && params.get("set").and_then(Value::as_str) == Some(original_set.as_str()) {
+                params["set"] = json!(imp.set);
+            }
+            match params.get("set") {
+                Some(Value::String(set)) if !set.is_empty() => {
+                    if let Some(child) = params.get("action").and_then(Value::as_str) {
+                        cross_set_calls.push((at, step_at, caller.clone(), child.to_string(), set.clone()));
+                    }
+                }
+                _ => {
+                    if let Some((_, to)) = renamed.iter().find(|(from, _)| params.get("action").and_then(Value::as_str) == Some(from)) {
+                        params["action"] = json!(to);
+                    }
                 }
             }
+        }
+    }
+    // This load is what renamed these children: record each so a later load can bind a call to the
+    // name the child carries now, and follow it for the calls already in the library that named a
+    // child of this set by the name the file gave it (#11523).
+    for (from, to) in &renamed {
+        s.actions.load_renames.insert((imp.set.clone(), from.clone()), to.clone());
+    }
+    retarget_renamed_calls(&mut s.actions.list, &imp.set, &renamed);
+    // A cross-set call the session cannot answer is reported here, so it is heard of when the file
+    // loads rather than only when playback refuses to guess (#11523).
+    for (at, step_at, caller, child, set) in cross_set_calls {
+        if crate::actions_cmds::qualified_target(&s.actions.list, &child, &set).is_some() {
+            continue;
+        }
+        if let Some(loaded) = s.actions.load_renames.get(&(set.clone(), child.clone())).cloned()
+            && crate::actions_cmds::qualified_target(&s.actions.list, &loaded, &set).is_some()
+        {
+            if let Some(step) = s.actions.list.get_mut(at).and_then(|a| a.steps.get_mut(step_at)) {
+                step.1["action"] = json!(loaded);
+            }
+            continue;
+        }
+        let holds_set = s.actions.list.iter().any(|a| a.set.as_deref() == Some(set.as_str()));
+        let warning = if holds_set {
+            format!("`{caller}` plays `{child}`, which set `{set}` does not hold; playback will report that action rather than guess another set's")
+        } else {
+            format!("`{caller}` plays `{child}` in set `{set}`, which is not loaded; load that set before playing it")
+        };
+        if !imp.warnings.contains(&warning) {
+            imp.warnings.push(warning);
         }
     }
     let keys: Vec<(String, String)> =
@@ -3172,6 +3260,33 @@ fn load(s: &mut Session, p: &Value) -> Result<Value> {
         "functionKeys": keys.iter().map(|(n, k)| json!({"action": n, "key": k})).collect::<Vec<_>>(),
         "warnings": imp.warnings,
     }))
+}
+
+/// Calls already in the library that name a child of `set` by the name its file gave it, which a
+/// load renamed (`renamed`: file name to loaded name), follow the rename. A child of that name the
+/// set still holds keeps its calls (#11523).
+fn retarget_renamed_calls(list: &mut [Action], set: &str, renamed: &[(String, String)]) {
+    let holds = |list: &[Action], name: &str| list.iter().any(|a| a.set.as_deref() == Some(set) && a.name == name);
+    let mut retargeted = Vec::new();
+    for (at, a) in list.iter().enumerate() {
+        for (step_at, (id, params)) in a.steps.iter().enumerate() {
+            if id != "actions.play" || params.get("set").and_then(Value::as_str) != Some(set) {
+                continue;
+            }
+            let Some(name) = params.get("action").and_then(Value::as_str) else { continue };
+            if holds(list, name) {
+                continue;
+            }
+            if let Some((_, to)) = renamed.iter().find(|(from, _)| from == name) {
+                retargeted.push((at, step_at, to.clone()));
+            }
+        }
+    }
+    for (at, step_at, to) in retargeted {
+        if let Some(step) = list.get_mut(at).and_then(|a| a.steps.get_mut(step_at)) {
+            step.1["action"] = json!(to);
+        }
+    }
 }
 
 fn save(s: &mut Session, p: &Value) -> Result<Value> {

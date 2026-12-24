@@ -325,13 +325,68 @@ pub fn new_layer(s: &Session, doc: &Document, p: &Value) -> Result<Layer> {
     Ok(l)
 }
 
+/// The empty pixel layer a live gradient turns into the Gradient fill layer: Reference converts
+/// the active layer in place (name and place kept) instead of adding one above it when it is a
+/// visible, unlocked pixel layer with no pixels and no mask. Any other layer, and the cases not
+/// measured (hidden, locked, masked), get a new layer above as before.
+pub fn convert_target(doc: &Document, active: Option<LayerId>) -> Option<LayerId> {
+    let l = doc.layer(active?)?;
+    let LayerContent::Raster(pixels) = &l.content else { return None };
+    let plain = l.visible && l.locks == photosplice_doc::Locks::default() && l.mask.is_none() && l.vector_mask.is_none();
+    // A video layer's current frame can be empty while its other frames hold pixels.
+    (plain && l.video.is_none() && pixels.content_bounds().is_empty()).then_some(l.id)
+}
+
+/// `new` takes the place of the empty pixel layer `old`: the id, name, label, clipping, link,
+/// effects, blending options, PSD layer id, XMP packet and the PSD blocks that don't describe a
+/// content kind stay (the mode and opacity are the Gradient tool's), and the layer is revealed by
+/// a white mask unless the selection already masks it.
+pub fn convert_in_place(doc: &mut Document, old: LayerId, mut new: Layer) -> Result<LayerId> {
+    let mask = new.mask.take().unwrap_or_else(photosplice_doc::LayerMask::reveal_all);
+    let slot = doc.layer_mut(old).ok_or(EngineError::NoLayer(old))?;
+    new.id = old;
+    new.name = slot.name.clone();
+    new.label = slot.label;
+    new.clipped = slot.clipped;
+    new.link_group = slot.link_group;
+    new.effects = slot.effects.clone();
+    new.fill_opacity = slot.fill_opacity;
+    new.excluded_channels = slot.excluded_channels;
+    new.blend_if = slot.blend_if.clone();
+    new.knockout = slot.knockout;
+    new.blend_clipped = slot.blend_clipped;
+    new.blend_interior = slot.blend_interior;
+    new.mask_hides_effects = slot.mask_hides_effects;
+    new.vector_mask_hides_effects = slot.vector_mask_hides_effects;
+    new.transparency_shapes = slot.transparency_shapes;
+    new.psd_id = slot.psd_id;
+    new.xmp = slot.xmp.clone();
+    new.psd_blocks = slot.psd_blocks.iter().filter(|(k, _)| !content_block(k)).cloned().collect();
+    new.mask = Some(mask);
+    *slot = new;
+    Ok(old)
+}
+
+/// PSD blocks that describe what a layer *is* (a fill or adjustment, a shape or vector mask, type,
+/// a smart object): the converted layer is a new Gradient fill, so they would reopen it as the old
+/// kind. The others (layer version, blending extras, ...) stay with the layer.
+fn content_block(key: &[u8; 4]) -> bool {
+    crate::vector_cmds::SHAPE_BLOCKS.contains(&key) || matches!(key, b"TySh" | b"tySh" | b"lmfx" | b"SoLd" | b"PlLd" | b"SoLE" | b"pcFr")
+}
+
 fn create(s: &mut Session, p: &Value) -> Result<Value> {
     let layer = {
         let d = s.active().ok_or(EngineError::NoDocument)?;
         new_layer(s, &d.doc, p)?
     };
+    let several = s.active().is_some_and(|st| st.selected_layers().len() > 1);
     let id = s.edit("New Gradient Fill Layer", |doc, active| {
-        let id = doc.insert_above(*active, layer);
+        // Only a lone empty active layer is converted in place; several selected layers keep the
+        // new layer above.
+        let id = match convert_target(doc, *active).filter(|_| !several) {
+            Some(old) => convert_in_place(doc, old, layer)?,
+            None => doc.insert_above(*active, layer),
+        };
         *active = Some(id);
         Ok(id)
     })?;

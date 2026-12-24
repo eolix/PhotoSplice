@@ -415,10 +415,14 @@ fn contact_sheet(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad(cmd, "no images to place"));
     }
     let f = |k: &str, d: f64| p.get(k).and_then(Value::as_f64).filter(|v| v.is_finite() && *v > 0.0).unwrap_or(d);
-    let unit = p.get("units").and_then(Value::as_str).unwrap_or("inches");
+    // Reference's default units follow the rulers: inches with the rulers in inches or pixels,
+    // centimetres otherwise (20.32 × 25.4 cm at 118.11 px/cm, the same 8 × 10 in page at 300 ppi).
+    let inches = matches!(s.prefs().units_and_rulers.rulers, crate::prefs::Unit::Inches | crate::prefs::Unit::Pixels);
+    let unit = p.get("units").and_then(Value::as_str).unwrap_or(if inches { "inches" } else { "cm" });
+    let (dw, dh) = if unit == "cm" { (20.32, 25.4) } else if unit == "mm" { (203.2, 254.0) } else if matches!(unit, "px" | "pixels") { (2400.0, 3000.0) } else { (8.0, 10.0) };
     let res = f("resolution", 300.0).clamp(1.0, 10_000.0);
-    let pw = units_px(f("width", 8.0), unit, res).round().clamp(16.0, 30_000.0) as u32;
-    let ph = units_px(f("height", 10.0), unit, res).round().clamp(16.0, 30_000.0) as u32;
+    let pw = units_px(f("width", dw), unit, res).round().clamp(16.0, 30_000.0) as u32;
+    let ph = units_px(f("height", dh), unit, res).round().clamp(16.0, 30_000.0) as u32;
     let cols = f("columns", 5.0).round().clamp(1.0, 100.0) as u32;
     let rows = f("rows", 6.0).round().clamp(1.0, 100.0) as u32;
     let auto = p.get("autoSpacing").and_then(Value::as_bool).unwrap_or(true);
@@ -430,7 +434,8 @@ fn contact_sheet(s: &mut Session, p: &Value) -> Result<Value> {
     let caption = p.get("caption").and_then(Value::as_bool).unwrap_or(true);
     let font = p.get("font").and_then(Value::as_str).unwrap_or(photosplice_text::fonts::DEFAULT_FAMILY).to_string();
     let font_pt = f("fontSize", 12.0);
-    let flatten = p.get("flatten").and_then(Value::as_bool).unwrap_or(false);
+    // Flatten All Layers is on by default, as in Reference.
+    let flatten = p.get("flatten").and_then(Value::as_bool).unwrap_or(true);
     let mode = p.get("mode").and_then(Value::as_str).unwrap_or("rgb").to_string();
     let depth = crate::commands::int(p, "depth").unwrap_or(8);
     let caption_px = if caption { font_pt * res / 72.0 * 1.5 } else { 0.0 };
@@ -522,7 +527,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "file.automate.contactSheetII",
             "Contact Sheet II…",
             &["File", "Automate"],
-            r##"{"input":folder|[paths],"units":"inches|cm|mm|pixels"="inches","width":8,"height":10,"resolution":ppi=300,"mode":"rgb|gray|cmyk|lab"="rgb","depth":8|16=8,"columns":5,"rows":6,"placeAcrossFirst":bool=true,"autoSpacing":bool=true,"horizontal":units?,"vertical":units?,"rotateForBestFit":bool=false,"caption":bool=true (file name as caption),"font":family?,"fontSize":pt=12,"flatten":bool=false} → {documents, pages, images}"##,
+            r##"{"input":folder|[paths],"units":"inches|cm|mm|pixels"=inches (rulers in inches or pixels) else cm,"width":8 in|20.32 cm,"height":10 in|25.4 cm,"resolution":ppi=300,"mode":"rgb|gray|cmyk|lab"="rgb","depth":8|16=8,"columns":5,"rows":6,"placeAcrossFirst":bool=true,"autoSpacing":bool=true,"horizontal":units?,"vertical":units?,"rotateForBestFit":bool=false,"caption":bool=true (file name as caption),"font":family?,"fontSize":pt=12,"flatten":bool=true} → {documents, pages, images}"##,
             native,
             contact_sheet
         ),

@@ -48,10 +48,7 @@ pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let tile = Tile::new(&pat).ok_or_else(|| bad(CMD, "the pattern is empty or too large to paint"))?;
     reject_huge_stroke(CMD, &stroke)?;
 
-    let seed = p.get("seed").and_then(Value::as_u64).unwrap_or_else(|| {
-        let bytes = p.get("points").map(std::string::ToString::to_string).unwrap_or_default();
-        photosplice_paint::rng::seed_from_bytes(bytes.as_bytes())
-    });
+    let seed = super::stroke_seed(p);
     stroke.brush.seed = seed;
 
     let dmg = s.edit("Pattern Stamp", |doc, _| {
@@ -223,9 +220,10 @@ fn paint_impressionist(
     let tw = pat.width as f32 * scale;
     let th = pat.height as f32 * scale;
     // Halo is the dab footprint only: Impressionist jitters phase, it does not blur.
-    Ok(apply_dab_stroke(surf, stroke, sel, lock, 0, |work, fp| {
+    apply_dab_stroke(surf, stroke, sel, lock, 0, |work, fp| {
         stamp_dab(work, &fmt, tile, fp, phase, scale, angle, seed, tw, th, mode);
-    }))
+    })
+    .map_err(|e| bad("paint.patternStamp", e.to_string()))
 }
 
 fn footprint_cov(fp: &Footprint, x: i32, y: i32) -> f32 {

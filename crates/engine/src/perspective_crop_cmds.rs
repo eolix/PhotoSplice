@@ -8,11 +8,13 @@
 //! Background over the background colour where the quad reaches past the image, and pixels outside
 //! the quad are deleted (Photoshop's Perspective Crop has no Delete Cropped Pixels option).
 //!
-//! Type, shape, fill and smart object layers are rasterized first: a projective map has no
-//! editable equivalent for them. Vector masks, paths, notes, slices and guides follow the affine
-//! map closest to the homography (exact when the quad is a parallelogram).
+//! Type and smart object layers are rasterized first: a projective map has no editable equivalent
+//! for them. Shape and fill layers stay shape and fill layers when the quad is a rectangle, whose
+//! map is affine (#11800), and are rasterized for any other quad. Vector masks, paths, shapes,
+//! notes, slices and guides follow the affine map closest to the homography (exact when the quad
+//! is a parallelogram).
 
-use photosplice_algo::transform::{Homography, Interp, convex_quad, quad_size, quad_to_rect, warp_surface_clipped};
+use photosplice_algo::transform::{Homography, Interp, convex_quad, quad_size, quad_to_rect, warp_surface_clipped, warp_surface_clipped_in_canvas};
 use photosplice_color::PixelFormat;
 use photosplice_doc::{Document, Layer, LayerContent, LayerId, Size};
 use photosplice_geom::{Affine, Rect};
@@ -153,16 +155,19 @@ fn warp_gray(s: &Surface, h: &Homography, interp: Interp, clip: Rect) -> Result<
     Ok(out)
 }
 
-/// Maps every layer's pixels and masks through `h` into `clip`.
+/// Maps every layer's pixels and masks through `h` into `clip`. The pixel layers are warped with the
+/// document's old `canvas`, so a reduction up to a canvas edge repeats that edge instead of losing
+/// colour and opacity there (#18072); masks and channels keep their behaviour.
 /// `background_id` is the id of the document's Background, if it has one.
-fn warp_layers(layers: &mut [Layer], h: &Homography, interp: Interp, clip: Rect, bg: &[f32], background_id: Option<LayerId>) -> Result<()> {
+#[allow(clippy::too_many_arguments)]
+fn warp_layers(layers: &mut [Layer], h: &Homography, interp: Interp, clip: Rect, canvas: Rect, bg: &[f32], background_id: Option<LayerId>) -> Result<()> {
     for l in layers {
         crate::allocation::checkpoint("a perspective crop")?;
         let background = background_id == Some(l.id);
         match &mut l.content {
-            LayerContent::Group(g) => warp_layers(&mut g.children, h, interp, clip, bg, None)?,
+            LayerContent::Group(g) => warp_layers(&mut g.children, h, interp, clip, canvas, bg, None)?,
             LayerContent::Raster(surf) => {
-                let warped = warp_surface_clipped(surf, surf.content_bounds(), h, interp, clip)?;
+                let warped = warp_surface_clipped_in_canvas(surf, surf.content_bounds(), h, interp, clip, canvas)?;
                 *surf = if background {
                     // The Background stays opaque: the mapped pixels over the background colour.
                     let mut base = Surface::new(surf.format());
@@ -190,7 +195,9 @@ fn apply(doc: &mut Document, q: &[[f64; 2]; 4], h: &Homography, size: (u32, u32)
     let clip = Rect::from_xywh(0, 0, w, ht);
     let bg = photosplice_raster::from_rgba(&doc.pixel_format(), bg);
     let background_id = doc.background().map(|l| l.id);
-    warp_layers(&mut doc.layers, h, interp, clip, &bg, background_id)?;
+    // The document's canvas before the crop, the one a layer's edge pixels repeat up to.
+    let canvas = Rect::from_xywh(0, 0, doc.size.width, doc.size.height);
+    warp_layers(&mut doc.layers, h, interp, clip, canvas, &bg, background_id)?;
     for ch in doc.channels.iter_mut().chain(doc.quick_mask.as_mut()) {
         ch.surface = warp_gray(&ch.surface, h, interp, clip)?;
     }
@@ -201,6 +208,16 @@ fn apply(doc: &mut Document, q: &[[f64; 2]; 4], h: &Homography, size: (u32, u32)
     Ok(())
 }
 
+/// Whether the quad (TL, TR, BR, BL) is a rectangle, at any angle: its map is then affine, so
+/// shape and fill layers can follow it as they are.
+fn is_rectangle(q: &[[f64; 2]; 4]) -> bool {
+    let [tl, tr, br, bl] = *q;
+    let (u, v) = ([tr[0] - tl[0], tr[1] - tl[1]], [bl[0] - tl[0], bl[1] - tl[1]]);
+    let scale = (u[0].hypot(u[1]) * v[0].hypot(v[1])).max(1e-9);
+    let parallelogram = (tl[0] + br[0] - tr[0] - bl[0]).abs() < 1e-6 && (tl[1] + br[1] - tr[1] - bl[1]).abs() < 1e-6;
+    parallelogram && ((u[0] * v[0] + u[1] * v[1]) / scale).abs() < 1e-9
+}
+
 fn perspective_crop(s: &mut Session, p: &Value) -> Result<Value> {
     let q = corners(p)?;
     let (w, h) = out_size(p, &q)?;
@@ -208,16 +225,28 @@ fn perspective_crop(s: &mut Session, p: &Value) -> Result<Value> {
     let interp = interpolation(p)?;
     let d = s.active().ok_or(EngineError::NoDocument)?;
     crate::image_cmds::check_resample_budget(CMD, &d.doc, w, h, "")?;
-    let rasterize = d
+    // Shape and fill layers follow a rectangle's affine map as they are (#11800).
+    let keeps_vectors = is_rectangle(&q);
+    let rasterize: Vec<LayerId> = d
         .doc
         .walk()
         .iter()
-        .any(|(_, _, l)| matches!(l.content, LayerContent::Text(_) | LayerContent::Shape(_) | LayerContent::Fill(_) | LayerContent::Smart(_)));
+        .filter(|(_, _, l)| match l.content {
+            LayerContent::Text(_) | LayerContent::Smart(_) => true,
+            LayerContent::Shape(_) | LayerContent::Fill(_) => !keeps_vectors,
+            _ => false,
+        })
+        .map(|(_, _, l)| l.id)
+        .collect();
     let map = quad_to_rect(&q, f64::from(w), f64::from(h)).ok_or_else(|| bad("the corners don't define a perspective"))?;
     let bg = s.tools.background;
     crate::analysis_cmds::compound(s, "Perspective Crop", |s| {
-        if rasterize {
-            crate::extra_cmds::rasterize_all(s)?;
+        if !rasterize.is_empty() {
+            // One history entry for every layer, as Rasterize All Layers makes.
+            let key = crate::extra_cmds::step_key(s, "rasterizeAll");
+            for id in rasterize {
+                crate::extra_cmds::rasterize_one(s, id, None, &key)?;
+            }
         }
         s.edit("Perspective Crop", |doc, _| {
             apply(doc, &q, &map, (w, h), interp, bg)?;
@@ -237,12 +266,20 @@ pub fn specs() -> Vec<CommandSpec> {
         label: "Perspective Crop",
         menu: &[],
         shortcut: None,
-        params: r##"{"corners":[[x,y],[x,y],[x,y],[x,y]] (top-left, top-right, bottom-right, bottom-left; a convex quad, document px),"width":px,"height":px,"resolution":ppi,"interpolation":"bicubic|bilinear|nearest"="bicubic"} → {width,height,resolution,corners} (the quad is mapped onto an upright width x height canvas, all layers, one undo step; no width/height: the quad's mean side lengths, one alone keeps its proportions; type, shape, fill and smart object layers are rasterized)"##,
+        params: r##"{"corners":[[x,y],[x,y],[x,y],[x,y]] (top-left, top-right, bottom-right, bottom-left; a convex quad, document px),"width":px,"height":px,"resolution":ppi,"interpolation":"bicubic|bilinear|nearest"="bicubic"} → {width,height,resolution,corners} (the quad is mapped onto an upright width x height canvas, all layers, one undo step; no width/height: the quad's mean side lengths, one alone keeps its proportions; type and smart object layers are rasterized, and shape and fill layers too unless the quad is a rectangle)"##,
         enabled: has_doc,
         run: perspective_crop,
         journal: true,
     }]
 }
+
+#[cfg(test)]
+#[path = "perspective_crop_edge_reduction_tests.rs"]
+mod perspective_crop_edge_reduction_tests;
+
+#[cfg(test)]
+#[path = "perspective_crop_vector_layers_tests.rs"]
+mod perspective_crop_vector_layers_tests;
 
 #[cfg(test)]
 mod tests {

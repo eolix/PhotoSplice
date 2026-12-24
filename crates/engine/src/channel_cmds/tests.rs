@@ -73,6 +73,25 @@ fn save_selection_new_and_operations() {
     }
 }
 
+/// With no selection, Reference refuses Load Selection's Add, Subtract and Intersect ("The
+/// parameters for command … are not currently valid") and nothing gets selected; New still loads.
+#[test]
+fn load_selection_refuses_combining_with_no_selection() {
+    let mut s = session();
+    rect(&mut s, 0, 0, 20, 20, "replace");
+    s.execute("select.saveSelection", json!({})).unwrap();
+    s.execute("select.deselect", json!({})).unwrap();
+    let past = s.active().unwrap().history.past_len();
+    for op in ["add", "subtract", "intersect"] {
+        let err = s.execute("select.loadSelection", json!({"channel": 0, "operation": op})).unwrap_err();
+        assert!(err.to_string().contains("not currently valid"), "{op}: {err}");
+        assert!(s.active().unwrap().doc.selection.is_none(), "{op}: nothing selected");
+        assert_eq!(s.active().unwrap().history.past_len(), past, "{op}: no History state");
+    }
+    s.execute("select.loadSelection", json!({"channel": 0, "operation": "new"})).unwrap();
+    assert_eq!(sel_at(&s, 5, 5), 1.0);
+}
+
 #[test]
 fn load_selection_operations_and_invert() {
     let mut s = session();

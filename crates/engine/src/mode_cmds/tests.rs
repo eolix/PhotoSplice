@@ -504,3 +504,12 @@ fn color_table_rejects_an_invalid_transparent_index_without_editing() {
     s.execute("image.mode.colorTable", json!({"transparent": 0})).unwrap();
     assert_eq!(doc(&s).color_table.as_ref().unwrap().transparent, Some(0));
 }
+
+/// #14344: the Spectrum table runs from magenta at index 0 down to red at index 255, as Reference's.
+#[test]
+fn spectrum_table_runs_magenta_to_red() {
+    let t = preset_table("spectrum").unwrap();
+    assert_eq!(t.len(), 256);
+    assert_eq!(t[0], [255, 0, 255], "magenta first");
+    assert_eq!(t[255], [255, 0, 0], "red last");
+}

@@ -197,6 +197,45 @@ pub fn default_name(s: &Session) -> String {
     (2..).map(|i| format!("{base} {i}")).find(|n| !taken(n)).unwrap_or(base)
 }
 
+/// Reference's refusal when the area Define Pattern would take holds no visible pixel.
+pub const EMPTY_AREA_ERROR: &str = "Could not complete the Define Pattern command because the selected area is empty.";
+
+/// Reference's precondition on the selection: none, or one sharp-edged rectangle.
+const SELECTION_SHAPE_ERROR: &str = "Define Pattern requires no selection or a single sharp rectangular selection";
+
+/// Rows of a selection read at a time when checking its shape, so a large one isn't copied whole.
+const SHAPE_BAND_PIXELS: u32 = 1 << 20;
+
+/// Whether `sel` is a single sharp-edged rectangle: nothing selected outside its own bounds and
+/// every pixel inside fully selected.
+fn is_sharp_rect(sel: &Surface) -> bool {
+    let bounds = sel.content_bounds();
+    if bounds.is_empty() || sel.default_pixel().first().copied().unwrap_or(0.0) > 0.0 {
+        return false;
+    }
+    let n = sel.channels().max(1);
+    let band_rows = i32::try_from((SHAPE_BAND_PIXELS / bounds.width().max(1)).max(1)).unwrap_or(1);
+    let mut y = bounds.y0;
+    while y < bounds.y1 {
+        let y1 = y.saturating_add(band_rows).min(bounds.y1);
+        if !sel.read_region(Rect::new(bounds.x0, y, bounds.x1, y1)).chunks_exact(n).all(|px| px[0] >= 1.0) {
+            return false;
+        }
+        y = y1;
+    }
+    true
+}
+
+fn define_enabled(s: &Session) -> std::result::Result<(), String> {
+    let st = s.active().ok_or("no document open")?;
+    if let Some(sel) = &st.doc.selection
+        && !is_sharp_rect(sel)
+    {
+        return Err(SELECTION_SHAPE_ERROR.into());
+    }
+    Ok(())
+}
+
 fn define(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "edit.definePattern";
     let st = s.active().ok_or(EngineError::NoDocument)?;
@@ -206,7 +245,14 @@ fn define(s: &mut Session, p: &Value) -> Result<Value> {
             let v: Vec<i32> = a.iter().map(|x| x.as_f64().unwrap_or(0.0).round() as i32).collect();
             Rect::new(v[0], v[1], v[2], v[3])
         }
-        _ => doc.selection.as_ref().map_or(doc.bounds(), |m| m.content_bounds()),
+        _ => {
+            if let Some(sel) = &doc.selection
+                && !is_sharp_rect(sel)
+            {
+                return Err(bad(cmd, SELECTION_SHAPE_ERROR));
+            }
+            doc.selection.as_ref().map_or(doc.bounds(), |m| m.content_bounds())
+        }
     }
     .intersect(&doc.bounds());
     if r.is_empty() {
@@ -219,7 +265,11 @@ fn define(s: &mut Session, p: &Value) -> Result<Value> {
     // Opaque patterns drop their alpha channel (as Photoshop does).
     let fmt = surf.format();
     let px = surf.read_region(Rect::new(0, 0, r.width() as i32, r.height() as i32));
-    if px.chunks_exact(fmt.channels()).all(|q| q[fmt.channels() - 1] >= 1.0) {
+    let n = fmt.channels();
+    if !px.chunks_exact(n).any(|q| q.get(n - 1).is_some_and(|a| *a > 0.0)) {
+        return Err(bad(cmd, EMPTY_AREA_ERROR));
+    }
+    if px.chunks_exact(n).all(|q| q[n - 1] >= 1.0) {
         surf = surf.convert(PixelFormat::new(fmt.mode, fmt.sample, false));
     }
     let name = match p.get("name").and_then(Value::as_str) {
@@ -395,7 +445,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &["Edit"],
             shortcut: None,
             params: r##"{"name":text,"rect":[x0,y0,x1,y1]?} → {"pattern":id} (name: default the document's name numbered past the library's names; rect: default the selection bounds or else the canvas; added to the library from the visible composite)"##,
-            enabled: has_doc,
+            enabled: define_enabled,
             journal: true,
             run: define,
         },
@@ -471,6 +521,10 @@ pub fn specs() -> Vec<CommandSpec> {
         },
     ]
 }
+
+#[cfg(test)]
+#[path = "pattern_cmds/define_selection_tests.rs"]
+mod define_selection_tests;
 
 #[cfg(test)]
 mod tests {

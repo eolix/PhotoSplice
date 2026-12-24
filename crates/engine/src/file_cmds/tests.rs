@@ -385,6 +385,26 @@ fn file_info_round_trips_through_xmp_and_psd() {
     assert_eq!(read_file_info(Some(&out))["authorTitle"], "Artist");
 }
 
+/// XMP from other writers lays attributes out with single quotes and whitespace around `=`:
+/// File Info reads them and a rewrite replaces them, never leaving the old value behind.
+#[test]
+fn file_info_reads_and_rewrites_attributes_in_any_quoting() {
+    let xmp = "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF><rdf:Description rdf:about=''\n   photoshop:AuthorsPosition = 'Painter'\n\txmpRights:Marked=\"True\"\n   xmp:CreatorTool='Other App'/><!-- photoshop:AuthorsPosition='Comment' --></rdf:RDF></x:xmpmeta>";
+    let info = read_file_info(Some(xmp));
+    assert_eq!(info["authorTitle"], "Painter");
+    assert_eq!(info["copyrightStatus"], "copyrighted");
+    let out = write_file_info(Some(xmp), &json!({"authorTitle": "Artist"}));
+    assert!(!out.contains("'Painter'"), "{out}");
+    assert!(out.contains("xmp:CreatorTool='Other App'"), "{out}");
+    assert!(out.contains("photoshop:AuthorsPosition='Comment'"), "a comment is left alone: {out}");
+    assert_eq!(read_file_info(Some(&out))["authorTitle"], "Artist");
+    // Truncated or unbalanced packets never panic.
+    for bad in ["<a photoshop:AuthorsPosition='", "<a photoshop:AuthorsPosition =", "<!-- photoshop:AuthorsPosition", "<a b=\"photoshop:AuthorsPosition='x'"] {
+        let _ = read_file_info(Some(bad));
+        let _ = write_file_info(Some(bad), &json!({"authorTitle": "A"}));
+    }
+}
+
 fn camera_exif() -> Vec<u8> {
     photosplice_algo::exif::build(&photosplice_algo::exif::CameraInfo {
         make: Some("SONY".into()),
@@ -794,6 +814,24 @@ fn layers_to_files_writes_each_visible_layer() {
     assert!(files.iter().all(|f| std::path::Path::new(f).is_file()));
     let r = s.execute("file.export.layersToFiles", json!({"dir": dir, "visibleOnly": false, "format": "psd"})).unwrap();
     assert_eq!(r["files"].as_array().unwrap().len(), 3);
+}
+
+/// Reference's Layers to Files names TIFF output `.tif`, however the format is spelled.
+#[test]
+fn layers_to_files_names_tiff_output_tif() {
+    let mut s = session(12, 12, 8);
+    s.execute("layer.new.layer", json!({"name": "Ink"})).unwrap();
+    for format in ["tiff", "TIFF", ".tif"] {
+        let mut names = Vec::new();
+        let r = export_layers_with(&s, &json!({"prefix": "doc", "format": format}), |name, bytes| {
+            assert!(!bytes.is_empty());
+            names.push(name.to_string());
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(r, names);
+        assert!(!names.is_empty() && names.iter().all(|n| n.ends_with(".tif")), "{format}: {names:?}");
+    }
 }
 
 #[test]

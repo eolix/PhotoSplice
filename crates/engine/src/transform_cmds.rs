@@ -1,6 +1,6 @@
 //! Edit › Free Transform / Transform: projective transforms of layers (and the selection).
 
-use photosplice_algo::transform::{Homography, Interp, warp_output_bounds, warp_surface, warp_surface_with};
+use photosplice_algo::transform::{Homography, Interp, warp_output_bounds, warp_surface, warp_surface_in_canvas_with, warp_surface_with};
 use photosplice_color::PixelFormat;
 use photosplice_doc::{Document, Layer, LayerContent, LayerId, Locks};
 use photosplice_geom::{Affine, Rect};
@@ -347,9 +347,20 @@ fn transform_layer_with(
     ctl: &Interrupt,
 ) -> Result<()> {
     check_layer_budget(doc_sel, l, h)?;
-    apply_transform(doc_sel, group, l, h, affine, interp, ctl)
+    apply_transform(doc_sel, group, l, h, affine, interp, ctl, None)
 }
 
+/// [`transform_layer`] of a smart object's unpacked contents, whose canvas is `canvas`: a pixel
+/// layer that reaches the canvas edge keeps it when shrunk, as the smart object's render does
+/// (#16932).
+pub(crate) fn transform_layer_in_canvas(l: &mut Layer, h: &Homography, affine: Option<Affine>, interp: Interp, canvas: Rect) -> Result<()> {
+    check_layer_budget(None, l, h)?;
+    apply_transform(None, Locks::default(), l, h, affine, interp, &Interrupt::NONE, Some(canvas))
+}
+
+/// `canvas`: the canvas whose edge a pixel layer's downscale repeats instead of fading (Convert to
+/// Layers); `None` for an ordinary transform.
+#[allow(clippy::too_many_arguments)]
 fn apply_transform(
     doc_sel: Option<&Surface>,
     group: Locks,
@@ -358,6 +369,7 @@ fn apply_transform(
     affine: Option<Affine>,
     interp: Interp,
     ctl: &Interrupt,
+    canvas: Option<Rect>,
 ) -> Result<()> {
     crate::allocation::checkpoint("transforming pixels")?;
     let locks = transform_locks(l, group, false);
@@ -367,7 +379,7 @@ fn apply_transform(
     if h.is_identity() {
         if let LayerContent::Group(g) = &mut l.content {
             for c in g.children.iter_mut() {
-                apply_transform(None, locks, c, h, affine, interp, ctl)?;
+                apply_transform(None, locks, c, h, affine, interp, ctl, canvas)?;
             }
         }
         return Ok(());
@@ -378,7 +390,7 @@ fn apply_transform(
     match &mut l.content {
         LayerContent::Group(g) => {
             for c in g.children.iter_mut() {
-                apply_transform(None, locks, c, h, affine, interp, ctl)?;
+                apply_transform(None, locks, c, h, affine, interp, ctl, canvas)?;
             }
         }
         LayerContent::Text(t) => {
@@ -430,7 +442,11 @@ fn apply_transform(
                     }
                     None => {
                         let src = surf.content_bounds();
-                        warp_surface_with(surf, src, h, interp, ctl)?.ok_or(EngineError::Cancelled)?
+                        match canvas {
+                            Some(c) => warp_surface_in_canvas_with(surf, src, h, interp, c, ctl)?,
+                            None => warp_surface_with(surf, src, h, interp, ctl)?,
+                        }
+                        .ok_or(EngineError::Cancelled)?
                     }
                 };
             }

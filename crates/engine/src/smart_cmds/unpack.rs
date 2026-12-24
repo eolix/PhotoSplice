@@ -10,6 +10,7 @@ use photosplice_algo::transform::Interp;
 use photosplice_cms::Intent;
 use photosplice_color::BlendMode;
 use photosplice_doc::{Document, Group, Layer, LayerContent, LayerId, Metadata, SmartObject, SmartSource};
+use photosplice_geom::Rect;
 use serde_json::{Value, json};
 
 use super::{authorize_source, authorized_source_bytes, decode_source, detach_psd, other, placement, shift_layer, smart};
@@ -17,8 +18,9 @@ use crate::commands::layer_param;
 use crate::{EngineError, Result, Session};
 
 /// The smart object's contents as layers in `doc`'s colour model, profile and depth, still in
-/// source pixel coordinates. A Background becomes a normal layer (it can't sit above others).
-fn contents(s: &Session, doc: &Document, sm: &SmartObject, intent: Intent, bpc: bool) -> Result<Vec<Layer>> {
+/// source pixel coordinates, and the contents' canvas. A Background becomes a normal layer (it
+/// can't sit above others).
+fn contents(s: &Session, doc: &Document, sm: &SmartObject, intent: Intent, bpc: bool) -> Result<(Vec<Layer>, Rect)> {
     let (name, bytes) = authorized_source_bytes(s, "layer.smartObjects.convertToLayers", &doc.metadata, &sm.source)?
         .ok_or_else(|| other("the smart object's contents are unavailable (missing linked file?)"))?;
     let mut src = decode_source(&name, &bytes)?;
@@ -41,7 +43,7 @@ fn contents(s: &Session, doc: &Document, sm: &SmartObject, intent: Intent, bpc: 
         }
         embed_nested(&src.metadata, l);
     }
-    Ok(layers)
+    Ok((layers, src.bounds()))
 }
 
 /// Nested PSD placed layers find their files in the contents' own global blocks, which stay
@@ -64,8 +66,9 @@ fn embed_nested(meta: &Metadata, l: &mut Layer) {
 
 /// Moves unpacked layers from source pixels to where the smart object placed them: an exact
 /// shift for whole-pixel moves, else its transform (type, shapes and nested smart objects stay
-/// live; Distort and Perspective need them rasterized, as Free Transform does).
-fn place(s: &Session, doc: &Document, sm: &SmartObject, layers: &mut [Layer]) -> Result<()> {
+/// live; Distort and Perspective need them rasterized, as Free Transform does). Pixels repeat the
+/// contents' `canvas` edge when shrunk, as the smart object's own render does (#16932).
+fn place(s: &Session, doc: &Document, sm: &SmartObject, layers: &mut [Layer], canvas: Rect) -> Result<()> {
     if sm.warp.as_ref().is_some_and(|w| !w.is_identity()) {
         return Err(other("a warped smart object can't be converted to layers; rasterize it instead (Layer › Smart Objects › Rasterize)"));
     }
@@ -90,7 +93,7 @@ fn place(s: &Session, doc: &Document, sm: &SmartObject, layers: &mut [Layer]) ->
     let h = placement(sm);
     let affine = sm.perspective.is_none().then_some(sm.transform);
     for l in layers {
-        released(l, |l| crate::transform_cmds::transform_layer(None, photosplice_doc::Locks::default(), l, &h, affine, Interp::Bicubic))?;
+        released(l, |l| crate::transform_cmds::transform_layer_in_canvas(l, &h, affine, Interp::Bicubic, canvas))?;
         crate::transform_cmds::refresh_text(doc, l);
     }
     Ok(())
@@ -173,8 +176,8 @@ pub(super) fn convert_to_layers(s: &mut Session, p: &Value) -> Result<Value> {
     let doc = &st.doc;
     let so = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
     let sm = smart(doc, id)?;
-    let mut layers = contents(s, doc, sm, intent, bpc)?;
-    place(s, doc, sm, &mut layers)?;
+    let (mut layers, canvas) = contents(s, doc, sm, intent, bpc)?;
+    place(s, doc, sm, &mut layers, canvas)?;
     let discarded = sm.smart_filters.len();
     let out = unpacked(so, layers);
     let (new_id, group) = (out.id, out.is_group());

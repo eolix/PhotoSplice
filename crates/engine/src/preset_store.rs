@@ -592,8 +592,12 @@ pub fn open(backend: Box<dyn PresetBackend>) -> Opened {
     let mut group_files: Vec<(String, u64)> = files.iter().filter(|(n, _)| !n.contains('/') && n.ends_with(&format!(".{GROUP_EXT}"))).cloned().collect();
     group_files.sort_by(|a, b| a.0.cmp(&b.0));
     if let Some(ix) = &index {
-        let pos = |n: &str| ix.groups.iter().position(|g| g == n).unwrap_or(usize::MAX);
-        group_files.sort_by_key(|(n, _)| pos(n));
+        // A map, not a scan per file: the index and the folder can both list many groups.
+        let mut at: HashMap<&str, usize> = HashMap::with_capacity(ix.groups.len());
+        for (i, g) in ix.groups.iter().enumerate() {
+            at.entry(g.as_str()).or_insert(i);
+        }
+        group_files.sort_by_key(|(n, _)| at.get(n.as_str()).copied().unwrap_or(usize::MAX));
     }
     if group_files.len() > MAX_GROUPS {
         warnings.push(format!("brush presets: only the first {MAX_GROUPS} of {} groups were loaded", group_files.len()));
@@ -926,7 +930,8 @@ impl PresetStore {
             }
         }
         // Index: group order and deleted built-ins.
-        let hidden: Vec<String> = builtin_names().iter().filter(|n| !presets.iter().any(|p| p.name.eq_ignore_ascii_case(n))).map(|n| n.to_string()).collect();
+        let have: HashSet<String> = presets.iter().map(|p| p.name.to_ascii_lowercase()).collect();
+        let hidden: Vec<String> = builtin_names().iter().filter(|n| !have.contains(&n.to_ascii_lowercase())).map(|n| n.to_string()).collect();
         let groups: Vec<String> = files.into_iter().filter(|f| self.groups.contains_key(f)).collect();
         // The full order is only saved once it differs from the default (built-ins, then the rest).
         let order: Vec<String> = presets.iter().map(|p| p.name.clone()).collect();
@@ -1093,12 +1098,22 @@ impl Session {
     pub fn attach_preset_store(&mut self, opened: Opened) -> Vec<String> {
         let Opened { store, presets, hidden_builtins, order, mut warnings, actions: disk } = opened;
         let lib = &mut self.tools.presets;
-        lib.retain(|p| !(p.builtin && hidden_builtins.iter().any(|h| h.eq_ignore_ascii_case(&p.name))));
+        // Map lookups, not a scan per preset: a store can hold many presets and hidden names.
+        let hidden: HashSet<String> = hidden_builtins.iter().map(|h| h.to_ascii_lowercase()).collect();
+        lib.retain(|p| !(p.builtin && hidden.contains(&p.name.to_ascii_lowercase())));
+        let mut at: HashMap<String, usize> = HashMap::with_capacity(lib.len().saturating_add(presets.len()));
+        for (i, x) in lib.iter().enumerate() {
+            at.entry(x.name.to_ascii_lowercase()).or_insert(i);
+        }
         for p in presets {
-            match lib.iter_mut().find(|x| x.name.eq_ignore_ascii_case(&p.name)) {
+            let key = p.name.to_ascii_lowercase();
+            match at.get(&key).and_then(|&i| lib.get_mut(i)) {
                 Some(x) if x.builtin => *x = p,
                 Some(_) => {}
-                None => lib.push(p),
+                None => {
+                    at.insert(key, lib.len());
+                    lib.push(p);
+                }
             }
         }
         // The saved panel order (stable: presets it doesn't name keep their order, at the end).
@@ -1116,8 +1131,9 @@ impl Session {
                 st.actions_rev = 1;
             }
         } else {
+            let mut have: HashSet<String> = self.actions.list.iter().map(|a| a.name.clone()).collect();
             for action in disk {
-                if !self.actions.list.iter().any(|have| have.name == action.name) {
+                if have.insert(action.name.clone()) {
                     self.actions.list.push(action);
                 }
             }

@@ -214,7 +214,32 @@ fn enabled(s: &Session) -> std::result::Result<(), String> {
     Ok(())
 }
 
+/// A targeted mask or channel, or an adjustment layer (#12574).
+pub const NOT_PIXEL_REFUSAL: &str = "Could not use the red eye removal tool because the target is not a pixel-based layer.";
+
+/// Several layers selected, no `layer` given (#12574).
+pub const MANY_LAYERS_REFUSAL: &str = "Could not use the red eye removal tool because more than one layer is selected.";
+
+/// The targets and selections the tool refuses (#12574): a layer mask, an alpha channel or the
+/// Quick Mask ("a mask or channel target"), an adjustment layer, and several selected layers
+/// when the call names no layer (`"layer": null` names none).
+pub(crate) fn target_refusal(s: &Session, p: &Value) -> Result<()> {
+    let Some(d) = s.active() else { return Ok(()) };
+    let named = p.get("layer").is_some_and(|v| !v.is_null());
+    let p = crate::channel_cmds::inject_target(s, CMD, p.clone());
+    let id = if named { p.get("layer").and_then(Value::as_u64).map(LayerId) } else { d.active_layer };
+    let adjustment = id.and_then(|id| d.doc.layer(id)).is_some_and(|l| matches!(l.content, photosplice_doc::LayerContent::Adjustment(_)));
+    if adjustment || !matches!(crate::channel_cmds::target_of(&p), crate::channel_cmds::Target::Pixels) {
+        return Err(EngineError::Other(NOT_PIXEL_REFUSAL.into()));
+    }
+    if !named && d.selected_layers().len() > 1 {
+        return Err(EngineError::Other(MANY_LAYERS_REFUSAL.into()));
+    }
+    Ok(())
+}
+
 fn red_eye(s: &mut Session, p: &Value) -> Result<Value> {
+    target_refusal(s, p)?;
     let pts = clicks(p)?;
     let pupil_raw = num(p, "pupilSize", 50.0)?;
     let darken = num(p, "darken", 50.0)?;
@@ -443,5 +468,65 @@ mod tests {
         paint_layer(&mut s, |_, _| [0.5, 0.5, 0.5, 1.0]);
         assert_eq!(s.active().unwrap().doc.pixel_format().mode, ColorMode::Grayscale);
         assert!(s.execute("paint.redEye", json!({"x": 12, "y": 12})).is_err());
+    }
+
+    /// #12574: a mask or channel target, an adjustment layer and several selected layers (no
+    /// `layer` named) are refused with Reference's words; `"layer": null` names no layer.
+    #[test]
+    fn red_eye_refuses_non_pixel_targets_and_several_layers() {
+        let eye = || {
+            let mut s = session(64, 64, 8, "rgb");
+            paint_layer(&mut s, red_disc(32, 32, 8));
+            s
+        };
+        let refused = |s: &mut Session, p: Value, want: &str| {
+            let past = s.active().unwrap().history.past_len();
+            let err = s.execute("paint.redEye", p).unwrap_err().to_string();
+            assert!(err.contains(want), "{err}");
+            assert_eq!(s.active().unwrap().history.past_len(), past, "no History state");
+        };
+        let mut s = eye();
+        s.execute("layer.layerMask.revealAll", json!({})).unwrap();
+        refused(&mut s, json!({"x": 32, "y": 32, "target": "mask"}), NOT_PIXEL_REFUSAL);
+        let mut s = eye();
+        s.execute("channel.new", json!({"name": "Alpha 1"})).unwrap();
+        refused(&mut s, json!({"x": 32, "y": 32, "target": {"channel": 0}}), NOT_PIXEL_REFUSAL);
+        let mut s = eye();
+        s.execute("layer.newAdjustmentLayer.curves", json!({})).unwrap();
+        refused(&mut s, json!({"x": 32, "y": 32}), NOT_PIXEL_REFUSAL);
+        let mut s = eye();
+        let pupil = s.active().unwrap().active_layer.unwrap();
+        s.execute("layer.new.layer", json!({})).unwrap();
+        s.execute("layer.select", json!({"layer": pupil.0, "mode": "add"})).unwrap();
+        assert_eq!(s.active().unwrap().selected_layers().len(), 2);
+        refused(&mut s, json!({"x": 32, "y": 32}), MANY_LAYERS_REFUSAL);
+        refused(&mut s, json!({"x": 32, "y": 32, "layer": null}), MANY_LAYERS_REFUSAL);
+        let named = s.execute("paint.redEye", json!({"x": 32, "y": 32, "layer": pupil.0})).unwrap();
+        assert!(named["pixels"].as_u64().unwrap() > 0, "a named layer is corrected: {named}");
+        let r = eye().execute("paint.redEye", json!({"x": 32, "y": 32, "layer": null})).unwrap();
+        assert!(r["pixels"].as_u64().unwrap() > 0, "a null layer falls back to the active one: {r}");
+    }
+
+    /// #12574: a Red Eye click on a hidden layer changes nothing, as Reference's alert does; a
+    /// refused click leaves a floating selection floating.
+    #[test]
+    fn red_eye_refuses_a_hidden_layer_and_keeps_a_floating_selection() {
+        let mut s = session(64, 64, 8, "rgb");
+        paint_layer(&mut s, red_disc(32, 32, 8));
+        s.execute("layer.hideLayers", json!({})).unwrap();
+        let before = s.active().unwrap().doc.clone();
+        assert!(s.execute("paint.redEye", json!({"x": 32, "y": 32})).is_err());
+        assert!(std::sync::Arc::ptr_eq(&before, &s.active().unwrap().doc), "the hidden layer is untouched");
+
+        let mut s = session(64, 64, 8, "rgb");
+        paint_layer(&mut s, red_disc(32, 32, 8));
+        s.execute("select.rect", json!({"x": 28, "y": 28, "width": 8, "height": 8})).unwrap();
+        s.execute("select.float", json!({"dx": 8})).unwrap();
+        assert!(s.active().unwrap().floating.is_some());
+        let past = s.active().unwrap().history.past_len();
+        let err = s.execute("paint.redEye", json!({"x": 32, "y": 32, "target": "mask"})).unwrap_err();
+        assert!(err.to_string().contains(NOT_PIXEL_REFUSAL), "{err}");
+        assert!(s.active().unwrap().floating.is_some(), "the floating selection still floats");
+        assert_eq!(s.active().unwrap().history.past_len(), past, "no History state");
     }
 }

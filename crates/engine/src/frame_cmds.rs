@@ -21,6 +21,17 @@ fn has_layer(s: &Session) -> std::result::Result<(), String> {
     }
 }
 
+/// The Frame tool makes no frame in Bitmap or Indexed Color documents: Reference's drag does
+/// nothing there. Only `layer.new.frame` is refused; Frame from Layers keeps its behaviour.
+fn frames_enabled(s: &Session) -> std::result::Result<(), String> {
+    let st = s.active().ok_or("no document open")?;
+    match st.doc.mode {
+        photosplice_color::ColorMode::Bitmap => Err("the Frame tool does not work in Bitmap mode".into()),
+        photosplice_color::ColorMode::Indexed => Err("the Frame tool does not work in Indexed Color mode".into()),
+        _ => Ok(()),
+    }
+}
+
 /// A reveal mask that is on inside `rect` and off (hidden) everywhere else.
 fn clip_mask(rect: Rect) -> LayerMask {
     let mut mask = LayerMask::hide_all();
@@ -166,7 +177,7 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &[],
             shortcut: None,
             params: r#"{"x":i32,"y":i32,"width":u32,"height":u32,"shape":"rectangle|ellipse"="rectangle","layer":id?,"name":str?} → {layer, frame:[x,y,w,h], shape}: Frame tool; a group clipped to the shape, holding pixel, type, shape or smart object layer `layer` if given"#,
-            enabled: |s| s.active().map(|_| ()).ok_or_else(|| "no document open".into()),
+            enabled: frames_enabled,
             journal: true,
             run: new_frame,
         },
@@ -274,6 +285,25 @@ mod tests {
         for bad in [json!({"x": 0, "y": 0, "width": 0, "height": 5}), json!({"x": 0, "y": 0, "width": 5, "height": 5, "shape": "star"}), json!({"x": 0})] {
             assert!(s.execute("layer.new.frame", bad).is_err());
         }
+    }
+
+    /// Reference's Frame tool makes no frame in Bitmap or Indexed Color.
+    #[test]
+    fn new_frame_is_refused_in_bitmap_and_indexed_color() {
+        for mode in [photosplice_color::ColorMode::Bitmap, photosplice_color::ColorMode::Indexed] {
+            let (mut s, _, _) = session();
+            s.edit("mode", |doc, _| {
+                doc.mode = mode;
+                Ok(())
+            })
+            .unwrap();
+            let before = s.active().unwrap().doc.clone();
+            assert!(!s.is_enabled("layer.new.frame"), "{mode:?}");
+            assert!(s.execute("layer.new.frame", json!({"x": 10, "y": 10, "width": 40, "height": 30})).is_err(), "{mode:?}");
+            assert!(std::sync::Arc::ptr_eq(&before, &s.active().unwrap().doc), "{mode:?}: nothing changes");
+        }
+        let (mut s, _, _) = session();
+        assert!(s.execute("layer.new.frame", json!({"x": 10, "y": 10, "width": 40, "height": 30})).is_ok(), "RGB still frames");
     }
 
     /// #4435: a type layer (and the other rendered layer kinds) goes into a frame like a pixel layer.

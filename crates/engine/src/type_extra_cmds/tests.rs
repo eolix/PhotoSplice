@@ -414,3 +414,25 @@ fn exact_postscript_face_outside_the_guessed_family_is_not_missing() {
     assert!(!fonts.has_family(&photosplice_text::fonts::guess_from_postscript("UnrelatedPS30").family));
     assert_eq!((style_font_missing(&mut fonts, &style("UnrelatedPS30")), style_font_missing(&mut fonts, &style("UnrelatedPS31"))), (false, true));
 }
+
+/// #9945: trailing spaces reserve room in the new box, so a character typed after them stays on
+/// the line instead of wrapping, on every line and with the paragraph indents counted.
+#[test]
+fn point_to_paragraph_keeps_trailing_space_extent() {
+    for align in ["left", "center", "right"] {
+        for (original, edited, first_line) in [("H    ", "H    I", 0..6), ("H    \nHH", "H    I\nHH", 0..6), ("H", "HI", 0..2)] {
+            let mut s = session(8);
+            let r = s.execute("type.create", json!({"x": 150, "y": 70, "text": original, "size": 48, "align": align})).unwrap();
+            let id = LayerId(r["layer"].as_u64().unwrap());
+            let before = ink(&s, id);
+            s.execute("type.convertToParagraphText", json!({"layer": id.0})).unwrap();
+            let after = ink(&s, id);
+            assert!((after.x0 - before.x0).abs() <= 2 && (after.y0 - before.y0).abs() <= 2, "{align} {original:?}: {before:?} → {after:?}");
+            s.execute("type.edit", json!({"layer": id.0, "text": edited})).unwrap();
+            let st = s.active().unwrap();
+            let l = layout(&st.doc, text(&s, id));
+            assert_eq!(l.lines.len(), original.lines().count(), "unexpected wrap: {align} {original:?}");
+            assert_eq!(l.lines[0].range, first_line, "the typed I moved off the first line: {align} {original:?}");
+        }
+    }
+}

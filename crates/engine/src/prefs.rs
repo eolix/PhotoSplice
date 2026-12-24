@@ -1445,8 +1445,15 @@ impl Preferences {
             return Ok(());
         }
         let value = match (path.strip_prefix("shortcuts."), &value) {
-            // Normalise shortcut spelling so conflicts compare equal.
-            (Some(_), Value::String(s)) if !s.is_empty() => Value::String(normalize_shortcut(s).ok_or_else(|| format!("`{s}` is not a valid shortcut"))?),
+            // Normalise shortcut spelling so conflicts compare equal. The map takes the entry
+            // directly: a batch of thousands of bindings must not serialise and parse the whole
+            // preferences for each.
+            (Some(id), Value::String(s)) if !s.is_empty() => {
+                let normalized = normalize_shortcut(s).ok_or_else(|| format!("`{s}` is not a valid shortcut"))?;
+                check_value(path, &Value::String(normalized.clone()))?;
+                self.shortcuts.insert(id.to_string(), normalized);
+                return Ok(());
+            }
             (Some(_), Value::Null) => {
                 // null = back to the default.
                 let id = &path["shortcuts.".len()..];
@@ -1560,8 +1567,14 @@ pub fn normalize_shortcut(s: &str) -> Option<String> {
     }
     let (mut cmd, mut ctrl, mut alt, mut shift) = (false, false, false, false);
     let mut key: Option<String> = None;
-    // A trailing "+" key is spelled "Cmd++".
-    let (body, plus_key) = if s.ends_with("++") || s == "+" { (s.trim_end_matches('+'), true) } else { (s, false) };
+    // A trailing "+" key is spelled "Cmd++" or "Cmd+", a trailing "-" key "Cmd+-" or "Cmd-".
+    let (body, plus_key, minus_key) = if s.ends_with('+') {
+        (s.trim_end_matches('+'), true, false)
+    } else if s.ends_with('-') {
+        (s.trim_end_matches('-'), false, true)
+    } else {
+        (s, false, false)
+    };
     for part in body.split('+').filter(|p| !p.is_empty()) {
         match part.to_ascii_lowercase().as_str() {
             "cmd" | "command" | "⌘" | "meta" | "super" => cmd = true,
@@ -1582,6 +1595,12 @@ pub fn normalize_shortcut(s: &str) -> Option<String> {
             return None;
         }
         key = Some("+".into());
+    }
+    if minus_key {
+        if key.is_some() {
+            return None;
+        }
+        key = Some("-".into());
     }
     let key = key?;
     let mut out = Vec::new();
@@ -1828,6 +1847,7 @@ impl Session {
         merge_shipped_defaults(&mut prefs);
         if let Some(c) = color {
             let (cmyk_before, gray_before) = (self.color.settings.working_cmyk.clone(), self.color.settings.working_gray.clone());
+            let rgb_before = (self.color.settings.working_rgb.clone(), self.color.settings.intent.clone());
             self.color.settings = serde_json::from_value(c).unwrap_or_default();
             self.color.settings.migrate();
             photosplice_compose::psblend::set_text_gamma(self.color.settings.blend_text_gamma);
@@ -1836,6 +1856,9 @@ impl Session {
             }
             if self.color.settings.working_gray != gray_before {
                 self.apply_working_gray();
+            }
+            if (&self.color.settings.working_rgb, &self.color.settings.intent) != (&rgb_before.0, &rgb_before.1) {
+                self.apply_working_rgb();
             }
         }
         self.prefs.edit(|p| *p = prefs);
@@ -2028,6 +2051,9 @@ fn prefs_set(s: &mut Session, p: &Value) -> Result<Value> {
     if s.color.settings.working_gray != saved_color.working_gray {
         s.apply_working_gray();
     }
+    if s.color.settings.working_rgb != saved_color.working_rgb || s.color.settings.intent != saved_color.intent {
+        s.apply_working_rgb();
+    }
     s.apply_prefs();
     let view = s.prefs_view();
     let out: Map<String, Value> = changes.iter().map(|(k, _)| (k.clone(), get_path(&view, k).cloned().unwrap_or(Value::Null))).collect();
@@ -2037,6 +2063,7 @@ fn prefs_set(s: &mut Session, p: &Value) -> Result<Value> {
 fn prefs_reset(s: &mut Session, p: &Value) -> Result<Value> {
     let path = p.get("path").or_else(|| p.get("section")).and_then(Value::as_str);
     let (cmyk_before, gray_before) = (s.color.settings.working_cmyk.clone(), s.color.settings.working_gray.clone());
+    let rgb_before = (s.color.settings.working_rgb.clone(), s.color.settings.intent.clone());
     match path {
         Some("colorSettings") => s.color.settings = Default::default(),
         // One colour setting: `Preferences` has no `colorSettings`, so take the default
@@ -2064,6 +2091,9 @@ fn prefs_reset(s: &mut Session, p: &Value) -> Result<Value> {
     }
     if s.color.settings.working_gray != gray_before {
         s.apply_working_gray();
+    }
+    if (&s.color.settings.working_rgb, &s.color.settings.intent) != (&rgb_before.0, &rgb_before.1) {
+        s.apply_working_rgb();
     }
     s.apply_prefs();
     if path.is_some_and(|path| keyed(path).is_some()) {

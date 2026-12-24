@@ -1126,11 +1126,13 @@ pub fn move_to(s: &mut Session, p: &Value) -> Result<Value> {
     let original_active = st.active_layer;
     let background = crate::background_cmds::background_id(doc);
     let (count, copies) = s.edit(if copy { "Duplicate Layer" } else { "Reorder Layers" }, |doc, active| {
-        let before = if copy { Default::default() } else { crate::clip_group::Before::read(doc, &moved_ids) };
+        let before_move = (!copy).then(|| crate::clip_group::Before::read(doc, &moved_ids));
         let mut moved = Vec::with_capacity(moved_ids.len());
         for &id in &moved_ids {
             moved.push(if copy { crate::commands::layer_copy(doc, id)? } else { doc.remove(id).ok_or(EngineError::NoLayer(id))? });
         }
+        // Copies dropped together keep their clip group when its base is part of the drag.
+        let before = before_move.unwrap_or_else(|| crate::clip_group::Before::for_copies(doc, &moved_ids, &moved));
         let copies: Vec<LayerId> = if copy { moved.iter().map(|l| l.id).collect() } else { Vec::new() };
         // Look up the destination AFTER removing every source: its indices may have shifted.
         let path = doc.path_of(target).ok_or(EngineError::NoLayer(target))?;
@@ -1234,7 +1236,8 @@ fn lock_layers(s: &mut Session, p: &Value) -> Result<Value> {
 fn rename_layer(s: &mut Session, p: &Value) -> Result<Value> {
     let name = p.get("name").and_then(Value::as_str).filter(|n| !n.trim().is_empty()).ok_or_else(|| bad("layer.renameLayer", "missing `name`"))?.to_string();
     let id = crate::commands::layer_param(s, p)?;
-    s.edit("Rename Layer", |doc, _| {
+    // Reference names a layer rename "Name Change" in History.
+    s.edit("Name Change", |doc, _| {
         doc.layer_mut(id).ok_or(EngineError::NoLayer(id))?.name = name;
         Ok(())
     })?;
@@ -2735,5 +2738,86 @@ mod tests {
         let v = s.execute("document.inspect", json!({})).unwrap();
         assert_eq!(v["selectedLayers"], json!([a.0, b.0]));
         assert_eq!(v["layers"][0]["selected"], true);
+    }
+
+    /// Merge Down over a styled layer keeps its style live, as Reference does, where it
+    /// re-composes over the merged pixels: the glow that only surrounded the lower layer now
+    /// surrounds the union of both layers' content.
+    #[test]
+    fn merging_down_keeps_the_lower_layers_style_live_on_the_union() {
+        let probe = |s: &Session| photosplice_compose::render(doc(s), doc(s).bounds()).get(75, 26);
+        for depth in [8, 16, 32] {
+            let mut s = session(depth);
+            let lower = rect_layer(&mut s, Rect::new(10, 10, 30, 30));
+            let upper = rect_layer(&mut s, Rect::new(60, 20, 72, 32));
+            s.execute("layer.layerStyle.outerGlow", json!({"layer": lower.0, "blend": "normal", "size": 6, "color": "#000000", "add": true})).unwrap();
+            let before = probe(&s);
+            assert!(before.iter().all(|v| *v > 0.9), "depth {depth}: the glow never reaches the probe before the merge: {before:?}");
+            s.execute("layer.mergeDown", json!({"layer": upper.0})).unwrap();
+            let merged = doc(&s).layer(lower).unwrap().clone();
+            assert!(doc(&s).layer(upper).is_none());
+            assert_eq!(merged.effects.items.len(), 1, "depth {depth}: the style stays live on the merged layer");
+            let after = probe(&s);
+            assert!(after.iter().take(3).zip(&before).all(|(a, b)| *a < *b - 0.03), "depth {depth}: the glow re-applies to the merged union: {before:?} -> {after:?}");
+        }
+    }
+
+    /// With the upper layer fully inside the lower one's shape the union is the same shape, so the
+    /// merge is a pixel match: the style is neither lost nor applied twice, and Global Light
+    /// follows the document.
+    #[test]
+    fn merging_down_inside_the_shaped_layer_is_a_pixel_match() {
+        for depth in [8, 16, 32] {
+            let mut s = session(depth);
+            let lower = rect_layer(&mut s, Rect::new(10, 10, 60, 60));
+            let upper = rect_layer(&mut s, Rect::new(25, 25, 45, 45));
+            s.edit("light", |doc, _| {
+                doc.global_light = photosplice_doc::GlobalLight { angle: 20.0, altitude: 40.0 };
+                Ok(())
+            })
+            .unwrap();
+            s.execute("layer.layerStyle.dropShadow", json!({"layer": lower.0, "blend": "normal", "useGlobalLight": true, "angle": 120, "distance": 5, "spread": 0, "size": 0, "opacity": 100, "color": "#000000"}))
+                .unwrap();
+            let before = photosplice_compose::render(doc(&s), doc(&s).bounds());
+            s.execute("layer.mergeDown", json!({"layer": upper.0})).unwrap();
+            assert!(!doc(&s).layer(lower).unwrap().effects.items.is_empty());
+            let after = photosplice_compose::render(doc(&s), doc(&s).bounds());
+            let worst = before.px.iter().zip(&after.px).map(|(a, b)| a.iter().zip(b).map(|(x, y)| (x - y).abs()).fold(0.0f32, f32::max)).fold(0.0f32, f32::max);
+            assert!(worst <= 1.5 / 255.0, "depth {depth}: merge down changed the composite (off by {worst})");
+        }
+    }
+
+    /// Reference inherits the lower layer's fill onto the merged layer: merging onto a Fill-0%
+    /// layer keeps the union ink in the pixels but invisible, and only the live style, re-rendered
+    /// around the union, shows.
+    #[test]
+    fn merging_down_inherits_the_lower_layers_fill_opacity() {
+        let at = |s: &Session, x: i32, y: i32| photosplice_compose::render(doc(s), doc(s).bounds()).get(x, y);
+        for depth in [8, 16, 32] {
+            let mut s = session(depth);
+            let lower = rect_layer(&mut s, Rect::new(10, 10, 30, 30));
+            let upper = rect_layer(&mut s, Rect::new(60, 20, 72, 32));
+            s.execute("layer.layerStyle.outerGlow", json!({"layer": lower.0, "blend": "normal", "size": 6, "color": "#000000", "add": true})).unwrap();
+            s.edit("zero fill", |doc, _| {
+                doc.layer_mut(lower).unwrap().fill_opacity = 0.0;
+                Ok(())
+            })
+            .unwrap();
+            let (before_glow, before_lower_glow) = (at(&s, 75, 26), at(&s, 33, 20));
+            s.execute("layer.mergeDown", json!({"layer": upper.0})).unwrap();
+            let merged = doc(&s).layer(lower).unwrap().clone();
+            assert_eq!(merged.fill_opacity, 0.0, "depth {depth}: the fill inherits onto the merged layer");
+            assert_eq!(merged.effects.items.len(), 1, "depth {depth}: the style stays live");
+            let surf = merged.surface().unwrap();
+            for (x, y) in [(20, 20), (66, 26)] {
+                assert!(photosplice_raster::to_rgba(&surf.format(), &surf.pixel(x, y))[3] > 0.9, "depth {depth}: the union ink at {x},{y} stays in the pixels");
+            }
+            let ink = at(&s, 66, 26);
+            assert!(ink.iter().take(3).all(|v| *v > 0.9), "depth {depth}: the inherited zero fill hides the union ink: {ink:?}");
+            let glow = at(&s, 75, 26);
+            assert!(glow.iter().take(3).zip(&before_glow).all(|(a, b)| *a < *b - 0.03), "depth {depth}: the glow re-renders around the union: {before_glow:?} -> {glow:?}");
+            let lower_glow = at(&s, 33, 20);
+            assert!(lower_glow.iter().take(3).zip(&before_lower_glow).all(|(a, b)| (a - b).abs() < 0.02), "depth {depth}: the glow still surrounds the lower layer's ink");
+        }
     }
 }

@@ -628,6 +628,17 @@ fn build() -> Vec<CommandSpec> {
                     doc.selection = (!combined.content_bounds().is_empty()).then_some(combined);
                     Ok(())
                 })?;
+                // An ellipse whose result has no pixel at least half selected gets Reference's
+                // warning ("No pixels are more than 50% selected"); the reply says so, for the
+                // shell to show it. Every other result keeps the plain reply.
+                if ellipse && p.get("line").is_none() {
+                    let st = s.active().ok_or(EngineError::NoDocument)?;
+                    match st.doc.selection.as_ref() {
+                        None => return Ok(json!({"noPixels": true})),
+                        Some(m) if no_pixels_above_half(m, st.doc.bounds()) => return Ok(json!({"noPixelsAbove50Percent": true})),
+                        Some(_) => {}
+                    }
+                }
                 Ok(Value::Null)
             }
         ),
@@ -638,7 +649,7 @@ fn build() -> Vec<CommandSpec> {
             ["Layer", "New"],
             Some("Cmd+Shift+N"),
             r##"{"name":str?,"clipToPrevious":bool=false (Use Previous Layer to Create Clipping Mask; inside a clip group the layer joins it anyway),"color":"none|red|orange|yellow|green|seafoam|blue|indigo|magenta|fuchsia|violet|gray"="none","mode":"Normal|Multiply|…"="Normal","opacity":0..1=1,"fillNeutral":bool=false (fill with the mode's neutral color: modes without one are an error),"position":"above|below"="above" (below: the Layers panel's Cmd/Ctrl-click; never under the Background)}"##,
-            has_doc,
+            crate::new_layer::enabled,
             crate::new_layer::run
         ),
         cmd!("layer.new.group", "Group…", ["Layer", "New"], None, r##"{"name":str?}"##, has_doc, |s, p| {
@@ -787,7 +798,7 @@ fn build() -> Vec<CommandSpec> {
                     ["opacity"] => "Opacity Change",
                     ["fill"] => "Fill Opacity Change",
                     ["blend"] => "Blending Change",
-                    ["name"] => "Rename Layer",
+                    ["name"] => "Name Change",
                     _ => "Layer Properties",
                 };
                 let before = s.active().ok_or(EngineError::NoDocument)?.doc.clone();
@@ -1503,6 +1514,35 @@ fn build() -> Vec<CommandSpec> {
     #[cfg(test)]
     v.push(test_panic_command());
     v
+}
+
+/// A nonempty 8-bit selection with no level at least 128 on the canvas: no pixel is more than
+/// 50 % selected. Other mask formats and a nonzero default level are never reported.
+pub(crate) fn no_pixels_above_half(mask: &Surface, canvas: Rect) -> bool {
+    if mask.format() != photosplice_color::PixelFormat::GRAY8 || canvas.is_empty() || mask.default_bytes().first().copied().unwrap_or(0) > 0 {
+        return false;
+    }
+    let size = photosplice_geom::TILE_SIZE as usize;
+    let mut nonempty = false;
+    for (coord, tile) in mask.tiles() {
+        let bounds = coord.rect();
+        let overlap = bounds.intersect(&canvas);
+        if overlap.is_empty() {
+            continue;
+        }
+        let (x0, x1) = ((overlap.x0 - bounds.x0) as usize, (overlap.x1 - bounds.x0) as usize);
+        let bytes = tile.bytes();
+        for y in (overlap.y0 - bounds.y0) as usize..(overlap.y1 - bounds.y0) as usize {
+            let row = y * size;
+            if let Some(values) = bytes.get(row + x0..row + x1) {
+                if values.iter().any(|&v| v >= 128) {
+                    return false;
+                }
+                nonempty |= values.iter().any(|&v| v > 0);
+            }
+        }
+    }
+    nonempty
 }
 
 /// A command whose `run` panics on purpose, so the last-resort guard in `jobs::dispatch`

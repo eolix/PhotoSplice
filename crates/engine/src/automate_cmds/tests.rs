@@ -283,7 +283,7 @@ fn contact_sheet_places_thumbnails_with_captions() {
     for depth in [8, 16] {
         let mut s = Session::new();
         let r = s
-            .execute("file.automate.contactSheetII", json!({"input": dir, "units": "pixels", "width": 400, "height": 300, "resolution": 72, "columns": 2, "rows": 2, "depth": depth, "fontSize": 10, "rotateForBestFit": true}))
+            .execute("file.automate.contactSheetII", json!({"input": dir, "units": "pixels", "width": 400, "height": 300, "resolution": 72, "columns": 2, "rows": 2, "depth": depth, "fontSize": 10, "rotateForBestFit": true, "flatten": false}))
             .unwrap();
         assert_eq!(r["pages"], 2, "5 images on 2×2 sheets");
         assert_eq!(r["images"], 5);
@@ -297,16 +297,32 @@ fn contact_sheet_places_thumbnails_with_captions() {
         let thumb = d.layers.iter().find(|l| l.name == "img0" && matches!(l.content, LayerContent::Raster(_))).unwrap();
         let b = thumb.surface().unwrap().content_bounds();
         assert!(b.width() <= 200 && b.height() < 150, "fits its cell: {b:?}");
-        // Flattened variant.
+        // Flattened variant: Flatten All Layers is on by default, as in Reference.
         let r = s
-            .execute(
-                "file.automate.contactSheetII",
-                json!({"input": dir, "units": "pixels", "width": 200, "height": 200, "columns": 3, "rows": 2, "caption": false, "flatten": true}),
-            )
+            .execute("file.automate.contactSheetII", json!({"input": dir, "units": "pixels", "width": 200, "height": 200, "columns": 3, "rows": 2, "caption": false}))
             .unwrap();
         let d = &s.documents()[r["documents"][0].as_u64().unwrap() as usize].doc;
         assert_eq!(d.layers.len(), 1);
     }
+}
+
+/// Reference's default units follow the rulers: inches with the rulers in inches or pixels,
+/// centimetres otherwise; the default page is 8 × 10 in (20.32 × 25.4 cm) either way.
+#[test]
+fn contact_sheet_default_units_follow_the_rulers() {
+    let dir = tmp("contact-units");
+    images(&dir, 1, 8, 8);
+    let size = |s: &mut Session, p: Value| {
+        let r = s.execute("file.automate.contactSheetII", p).unwrap();
+        let d = &s.documents()[r["documents"][0].as_u64().unwrap() as usize].doc;
+        (d.size.width, d.size.height)
+    };
+    let mut s = Session::new();
+    assert_eq!(size(&mut s, json!({"input": dir, "resolution": 30, "caption": false})), (240, 300), "pixels rulers: 8 × 10 in");
+    assert_eq!(size(&mut s, json!({"input": dir, "width": 4, "height": 5, "resolution": 30, "caption": false})), (120, 150), "in inches");
+    s.execute("prefs.set", json!({"path": "unitsAndRulers.rulers", "value": "cm"})).unwrap();
+    assert_eq!(size(&mut s, json!({"input": dir, "resolution": 30, "caption": false})), (240, 300), "cm rulers: 20.32 × 25.4 cm");
+    assert_eq!(size(&mut s, json!({"input": dir, "width": 10.16, "height": 12.7, "resolution": 30, "caption": false})), (120, 150), "in cm");
 }
 
 #[test]

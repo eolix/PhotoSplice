@@ -112,7 +112,9 @@ fn quick_selection(s: &mut Session, p: &Value) -> Result<Value> {
     let enhance = b(p, "enhanceEdge", false);
     let region = with_sampler(s, b(p, "sampleAllLayers", false), |smp, doc| {
         let canvas = doc.bounds();
-        let r = quick::quick_select(smp, canvas, &pts, size)?;
+        // A 32-bit document keeps the plain bilinear edge (#12920 measured the other depths only).
+        let tuning = quick::Tuning::for_depth(doc.depth == photosplice_color::SampleType::F32);
+        let r = quick::quick_select_with(smp, canvas, &pts, size, &tuning)?;
         if enhance { matting::refine_mask(smp, &matting::region_reader(&r), r.bbox, canvas, &ENHANCE) } else { Some(r) }
     })?;
     apply(s, "Quick Selection", region.as_ref(), m)

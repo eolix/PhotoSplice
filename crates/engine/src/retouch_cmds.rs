@@ -15,7 +15,7 @@ use photosplice_algo::retouch::{ToneRange, dodge_burn, local_blur, local_sharpen
 use photosplice_color::{BlendMode, PixelFormat, SampleType};
 use photosplice_doc::{Document, LayerContent, LayerId};
 use photosplice_geom::Rect;
-use photosplice_paint::retouch::{Footprint, Region, Smudge, alpha_index, apply_coverage, apply_dab_stroke, stroke_coverage};
+use photosplice_paint::retouch::{Footprint, Region, Smudge, alpha_index, apply_coverage, apply_dab_stroke, restore_coverage, stroke_coverage};
 use photosplice_paint::{BrushSettings, Stroke, StrokePoint};
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
@@ -68,12 +68,42 @@ fn point(p: &Value, k: &str) -> Option<(f64, f64)> {
     Some((a.first()?.as_f64()?, a.get(1)?.as_f64()?))
 }
 
+/// The jitter seed of a retouching stroke: `p`'s `seed` when given, otherwise derived from its
+/// **first valid** point (the same point [`parse_brush`] keeps, skipping rows that lack numeric
+/// coordinates), so the live preview (which starts with the press point only) and the commit
+/// that receives every point scatter identically (#23964).
+pub(crate) fn stroke_seed(p: &Value) -> u64 {
+    match p.get("seed").and_then(Value::as_u64) {
+        Some(v) => v,
+        None => {
+            let first = p
+                .get("points")
+                .and_then(Value::as_array)
+                .and_then(|a| {
+                    a.iter().find_map(|row| {
+                        let row = row.as_array()?;
+                        let x = row.first()?.as_f64()?;
+                        let y = row.get(1)?.as_f64()?;
+                        Some(json!([x, y]).to_string())
+                    })
+                })
+                .unwrap_or_default();
+            photosplice_paint::rng::seed_from_bytes(first.as_bytes())
+        }
+    }
+}
+
 /// The brush a retouching stroke paints with: the tool's brush (`base`, its tip, hardness and
 /// shape dynamics) with the shared params of `p` applied. UI previews of a stroke (the Spot Healing
 /// Brush's trail) render their coverage with it, so they match what the command changes.
+///
+/// The seed is [`stroke_seed`] (`p`'s `seed` or derived from its first point): the base brush's
+/// stored seed would make every stroke scatter and jitter identically, so a second pass over the
+/// same area selected the very same pixels and added nothing (#23964).
 pub fn stroke_brush(base: &BrushSettings, p: &Value) -> BrushSettings {
     let pct = |k: &str, d: f32, lo: f32, hi: f32| num(p, k, d).clamp(lo, hi) / 100.0;
     BrushSettings {
+        seed: stroke_seed(p),
         size: num(p, "size", base.size).max(1.0),
         hardness: pct("hardness", base.hardness * 100.0, 0.0, 100.0),
         opacity: pct("opacity", 100.0, 1.0, 100.0),
@@ -539,6 +569,7 @@ impl LiveRetouch {
         if r.is_empty() {
             return Ok(r);
         }
+        let history = matches!(self.paint, LivePaint::History(_));
         let paint = match &self.paint {
             LivePaint::Clone { which, map, cmd } => {
                 clone_sample(&self.pre, self.id, &self.pre_surf, *which, r, map, *cmd == "paint.cloneStamp" && flag(&self.params, "wrap", false), cmd)?
@@ -547,7 +578,13 @@ impl LiveRetouch {
         };
         let (surf, _) = crate::channel_cmds::target_surface(std::sync::Arc::make_mut(&mut self.doc), self.id, &self.params)?;
         surf.write_region(r, &self.pre_surf.read_region(r));
-        Ok(apply_coverage(surf, r, cov, self.opacity, self.sel.as_ref(), self.lock, &paint, self.mode).union(&r))
+        let damage = if history {
+            // As the commit paints it (`history_brush`): the source state replaces the pixels (#14701).
+            restore_coverage(surf, r, cov, self.opacity, self.sel.as_ref(), self.lock, &paint, self.mode)
+        } else {
+            apply_coverage(surf, r, cov, self.opacity, self.sel.as_ref(), self.lock, &paint, self.mode)
+        };
+        Ok(damage.union(&r))
     }
 }
 
@@ -613,14 +650,14 @@ fn healing_brush(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 /// The History Brush's source: the targeted surface (pixels, mask, channel) as it was in history
-/// state `state` (default: the oldest state still held, the "Open" snapshot unless trimmed).
+/// state `state` (default: the document as opened, as Reference's first snapshot is).
 fn history_source(s: &Session, id: Option<LayerId>, p: &Value, cmd: &str) -> Result<Surface> {
     let st = s.active().ok_or(EngineError::NoDocument)?;
     let explicit = p.get("state").and_then(Value::as_u64).map(|v| v as usize);
     let source_doc = match explicit {
         Some(i) if i == st.history.past_len() => st.doc.clone(),
         Some(i) => st.history.state(i).ok_or_else(|| bad(cmd, format!("no history state {i} (0..={})", st.history.past_len())))?,
-        None => st.history.state(0).unwrap_or_else(|| st.doc.clone()),
+        None => st.opened.clone(),
     };
     crate::channel_cmds::read_target_surface(source_doc.as_ref(), id, p)
         .cloned()
@@ -643,7 +680,7 @@ fn history_brush(s: &mut Session, p: &Value) -> Result<Value> {
         let src = if src_surface.format() == fmt { src_surface } else { src_surface.convert(fmt) };
         let (bounds, cov) = stroke_coverage(&stroke);
         let paint = Region::read(&src, bounds);
-        Ok(apply_coverage(surf, bounds, &cov, stroke.brush.opacity, sel, lock, &paint, mode))
+        Ok(restore_coverage(surf, bounds, &cov, stroke.brush.opacity, sel, lock, &paint, mode))
     })?;
     let mut r = json!({ "damage": damage_json(dmg) });
     if from_live {
@@ -1012,10 +1049,11 @@ fn dab_cmd(s: &mut Session, p: &Value, cmd: &str) -> Result<Value> {
         let fmt = surf.format();
         let mut effect = tool.effect(fmt, stroke.brush.spacing);
         let mut sampler = all.then(|| AllLayers::new(pre, fmt));
-        Ok(apply_dab_stroke(surf, &stroke, sel, lock, tool.halo(), |work, fp| match &mut sampler {
+        apply_dab_stroke(surf, &stroke, sel, lock, tool.halo(), |work, fp| match &mut sampler {
             Some(all) => all.dab(work, fp, |w, f| effect(w, f)),
             None => effect(work, fp),
-        }))
+        })
+        .map_err(|e| bad(cmd, e.to_string()))
     })?;
     Ok(json!({ "damage": damage_json(dmg) }))
 }
@@ -1292,9 +1330,9 @@ pub fn specs() -> Vec<CommandSpec> {
             menu: &[],
             shortcut: None,
             params: brush_params!(
-                r#","strokes":[[[x,y,pressure?],…],…]? (several strokes removed together, as one job and one undo step; else "points"),"closeLoops":bool=true (a stroke around an object removes what it encloses),"sampleAllLayers":bool=false,"newLayer":bool=false (the fill goes to a new layer above the target, which stays as it was) → {"damage","layer"?} (a background job)"#
+                r#","strokes":[[[x,y,pressure?],…],…]? (several strokes removed together, as one job and one undo step; else "points"),"closeLoops":bool=true (a stroke around an object removes what it encloses),"sampleAllLayers":bool=false,"newLayer":bool=false (the fill goes to a new layer above the target, which stays as it was; always on for a Smart Object layer) → {"damage","layer"?,"smartObject"?:true} (a background job)"#
             ),
-            enabled: has_pixel_layer,
+            enabled: remove::enabled,
             run: remove::remove,
             journal: true,
         },
@@ -1373,3 +1411,6 @@ pub fn specs() -> Vec<CommandSpec> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod history_brush_transparency_tests;

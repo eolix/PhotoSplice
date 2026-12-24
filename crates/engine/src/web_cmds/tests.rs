@@ -547,6 +547,30 @@ fn image_assets_are_generated_now_and_on_save() {
 }
 
 #[test]
+fn image_assets_refuse_a_layer_name_that_asks_for_thousands_of_files() {
+    let dir = tmp("asset-flood");
+    let s = session(8);
+    let mut d = (*s.active().unwrap().doc).clone();
+    let id = d.layers[0].id;
+    d.layer_mut(id).unwrap().name = (0..5000).map(|i| format!("a{i}.png")).collect::<Vec<_>>().join(",");
+    let (files, errors) = generate_assets(&d, &dir);
+    assert!(files.is_empty(), "{files:?}");
+    assert_eq!(errors.len(), 1, "{errors:?}");
+}
+
+#[test]
+fn image_assets_count_a_repeated_file_name_once_against_the_cap() {
+    let dir = tmp("asset-repeats");
+    let s = session(8);
+    let mut d = (*s.active().unwrap().doc).clone();
+    let id = d.layers[1].id;
+    d.layer_mut(id).unwrap().name = vec!["a.png"; 5000].join(",");
+    let (files, errors) = generate_assets(&d, &dir);
+    assert_eq!(files.len(), 1, "the distinct file is written");
+    assert!(!errors.is_empty() && errors.iter().all(|e| e.to_string().contains("already writes")), "the repeats are reported");
+}
+
+#[test]
 fn image_assets_reject_traversal_from_names_and_defaults() {
     let base = tmp("asset-path-guard");
     let dir = format!("{base}/output");
@@ -733,3 +757,79 @@ fn overlapping_slices_keep_the_later_slice_in_html() {
 
 #[path = "color_table_tests.rs"]
 mod color_table_tests;
+
+/// The HTML table is capped by its cell count (columns × rows), not its slice count: a regular
+/// grid of many slices still lays out, while staggered slices whose edges make a table of more
+/// than `MAX_HTML_TABLE_CELLS` cells are refused before anything is written.
+#[test]
+fn html_table_is_capped_by_its_cell_count() {
+    let mut s = session(8);
+    let grid = (0..48i32)
+        .flat_map(|y| {
+            (0..32i32).map(move |x| photosplice_doc::Slice {
+                id: (y * 32 + x) as u32 + 1,
+                rect: Rect::new(x * 2, y, x * 2 + 2, y + 1),
+                kind: SliceKind::NoImage,
+                ..Default::default()
+            })
+        })
+        .collect();
+    std::sync::Arc::make_mut(&mut s.active_mut().unwrap().doc).slices.list = grid;
+    let res = save_for_web_with_writer(&mut s, &json!({"format": "png24", "dir": "out", "html": true}), &mut |_, _| Ok(())).unwrap();
+    assert_eq!(res["slices"].as_u64(), Some(1536));
+
+    // 1,001 staggered 1×1 slices on a 2002×2002 canvas: 2,003 distinct x and y edges, a table
+    // of 2,002 × 2,002 = 4,008,004 cells.
+    {
+        let doc = std::sync::Arc::make_mut(&mut s.active_mut().unwrap().doc);
+        doc.size = photosplice_geom::Size::new(2002, 2002);
+        doc.slices.list =
+            (0..1001i32).map(|i| photosplice_doc::Slice { id: i as u32 + 1, rect: Rect::new(2 * i, 2 * i, 2 * i + 1, 2 * i + 1), ..Default::default() }).collect();
+    }
+    let before = s.active().unwrap().doc.clone();
+    let mut wrote = 0;
+    let err = save_for_web_with_writer(&mut s, &json!({"format": "png24", "dir": "out", "html": true}), &mut |_, _| {
+        wrote += 1;
+        Ok(())
+    })
+    .unwrap_err();
+    assert!(err.to_string().contains("exceeds the"), "{err}");
+    assert_eq!(wrote, 0, "nothing is written");
+    assert!(std::sync::Arc::ptr_eq(&before, &s.active().unwrap().doc));
+}
+
+/// The writer API runs outside `Session::execute`: the session's gate must still reach the
+/// temporary session that resizes the document, so a linked file it refuses is not re-read.
+#[test]
+fn platform_writer_resizes_under_the_sessions_source_policy() {
+    fn deny_png_paths(_: &str, p: &Value) -> Result<()> {
+        match p.get("path").and_then(Value::as_str) {
+            Some(path) if path.ends_with(".png") => Err(other(format!("source path refused: {path}"))),
+            _ => Ok(()),
+        }
+    }
+    let dir = tmp("writer_policy");
+    let link = format!("{dir}/art.png");
+    let mut src = Session::new();
+    src.execute("file.new", json!({"width": 64, "height": 48, "background": "#ff0000"})).unwrap();
+    crate::file_cmds::save_doc(&src.active().unwrap().doc, &link, None).unwrap();
+    let mut s = Session::new();
+    s.execute("file.new", json!({"width": 64, "height": 48, "background": "#ffffff"})).unwrap();
+    s.execute("file.placeLinked", json!({"path": link})).unwrap();
+    // The file changes to blue after it was placed: a resize that re-reads it would show blue.
+    src.execute("edit.fill", json!({"contents": "color", "color": "#0000ff"})).unwrap();
+    crate::file_cmds::save_doc(&src.active().unwrap().doc, &link, None).unwrap();
+    s.authorize = Some(deny_png_paths);
+    let params = json!({"format": "png24", "path": "small.png", "width": 32});
+    let mut output = Vec::new();
+    if save_for_web_with_writer(&mut s, &params, &mut |_, bytes| {
+        output.extend_from_slice(bytes);
+        Ok(())
+    })
+    .is_ok()
+    {
+        let img = photosplice_codecs::decode(&output).unwrap().convert(photosplice_codecs::ChannelLayout::Rgba, photosplice_codecs::SampleType::U8);
+        let i = (12 * 32 + 16) * 4;
+        assert_ne!(&img.data()[i..i + 3], &[0, 0, 255], "the refused file must not be re-read into the export");
+    }
+}

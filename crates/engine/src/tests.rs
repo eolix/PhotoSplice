@@ -406,6 +406,31 @@ fn marquee_dragged_past_the_canvas_stops_at_its_edge() {
     assert_eq!(bounds(&mut s), Value::Null);
 }
 
+/// Reference warns "No pixels are more than 50% selected" after an ellipse whose result has no
+/// pixel at least half selected; the reply says so (and that nothing was selected), the shell
+/// shows the alert. A normal ellipse and a rectangle keep the plain reply.
+#[test]
+fn elliptical_marquee_reports_when_no_pixel_is_half_selected() {
+    let mut s = session_with_doc();
+    let r = s.execute("select.rect", json!({"x": 10, "y": 10, "width": 20, "height": 10, "ellipse": true})).unwrap();
+    assert_eq!(r, Value::Null);
+    let r = s.execute("select.rect", json!({"x": 100, "y": 100, "width": 20, "height": 20, "ellipse": true})).unwrap();
+    assert_eq!(r, json!({"noPixels": true}));
+    assert!(s.active().unwrap().doc.selection.is_none());
+    let r = s.execute("select.rect", json!({"x": 100, "y": 100, "width": 20, "height": 20})).unwrap();
+    assert_eq!(r, Value::Null, "a rectangle keeps the plain reply");
+    // A selection whose every level is below half is reported; one level at half is not.
+    let faint = |v: f32| {
+        let mut m = photosplice_raster::Surface::new(photosplice_color::PixelFormat::GRAY8);
+        m.fill_rect(photosplice_geom::Rect::new(2, 2, 6, 6), &[v]);
+        m
+    };
+    let canvas = photosplice_geom::Rect::new(0, 0, 64, 48);
+    assert!(crate::commands::no_pixels_above_half(&faint(0.3), canvas));
+    assert!(!crate::commands::no_pixels_above_half(&faint(0.5), canvas));
+    assert!(!crate::commands::no_pixels_above_half(&photosplice_raster::Surface::new(photosplice_color::PixelFormat::GRAY8), canvas), "empty");
+}
+
 #[test]
 fn marquee_steps_are_named_after_their_tool() {
     // #513: the elliptical marquee shares `select.rect` but records its own step name.

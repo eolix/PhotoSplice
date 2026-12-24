@@ -442,3 +442,81 @@ fn stop_edits_leave_the_files_gradient_definition_behind() {
     assert!(matches!(active_fill(&s), Fill::Gradient { source: Some(_), .. }), "the stale definition stays");
     assert!(!written_method(&s), "edited: the baked stops are written, Classic");
 }
+
+fn add_layer(s: &mut Session, name: &str) -> LayerId {
+    LayerId(s.execute("layer.new.layer", json!({"name": name})).unwrap()["layer"].as_u64().unwrap())
+}
+
+fn names(s: &Session) -> Vec<String> {
+    s.active().unwrap().doc.layers.iter().map(|l| l.name.clone()).collect()
+}
+
+/// As Reference does: a live gradient on an empty pixel layer turns that layer into the Gradient
+/// fill layer (same name, id and place, a white mask) instead of adding one above it.
+#[test]
+fn create_converts_an_empty_pixel_layer_in_place() {
+    let mut s = session(8, "white");
+    let top = add_layer(&mut s, "Top");
+    s.edit("style", |doc, _| {
+        let l = doc.layer_mut(top).unwrap();
+        l.fill_opacity = 0.4;
+        l.psd_id = Some(77);
+        l.xmp = Some("<x/>".into());
+        l.psd_blocks = vec![(*b"lyvr", std::sync::Arc::new(vec![0, 0, 0, 1])), (*b"TySh", std::sync::Arc::new(vec![1]))];
+        Ok(())
+    })
+    .unwrap();
+    let steps = s.active().unwrap().history.past_len();
+    let r = s.execute(CREATE, json!({"from": [0, 0], "to": [48, 0]})).unwrap();
+    assert_eq!(r["layer"].as_u64(), Some(top.0));
+    assert_eq!(names(&s), ["Background", "Top"], "the layer count and names do not change");
+    let d = s.active().unwrap();
+    assert_eq!(d.active_layer, Some(top));
+    let l = d.doc.layer(top).unwrap();
+    assert!(matches!(l.content, LayerContent::Fill(_)), "{}", l.content.kind_name());
+    let m = l.mask.as_ref().expect("a white mask");
+    assert_eq!((m.value(0, 0), m.value(47, 31)), (1.0, 1.0));
+    assert_eq!((l.fill_opacity, l.psd_id, l.xmp.as_deref()), (0.4, Some(77), Some("<x/>")), "blending options, PSD id and XMP stay");
+    assert_eq!(l.psd_blocks.iter().map(|(k, _)| *k).collect::<Vec<_>>(), vec![*b"lyvr"], "a content block goes, the others stay");
+    assert_eq!(d.history.past_len(), steps + 1, "one history state");
+    s.execute("edit.undo", json!({})).unwrap();
+    let l = s.active().unwrap().doc.layer(top).unwrap();
+    assert!(matches!(l.content, LayerContent::Raster(_)) && l.mask.is_none(), "undo restores the empty pixel layer");
+}
+
+/// A layer with pixels, the Background, a locked or masked empty layer and several selected
+/// layers keep getting a new layer above.
+#[test]
+fn create_adds_a_layer_above_anything_but_a_lone_plain_empty_layer() {
+    let drag = json!({"from": [0, 0], "to": [48, 0]});
+    let mut s = session(8, "white");
+    s.execute(CREATE, drag.clone()).unwrap();
+    assert_eq!(names(&s).len(), 2);
+
+    let mut s = session(8, "white");
+    let top = add_layer(&mut s, "Top");
+    s.execute("edit.fill", json!({"color": "#ff0000"})).unwrap();
+    s.execute(CREATE, drag.clone()).unwrap();
+    assert_eq!(names(&s).len(), 3);
+    assert!(matches!(s.active().unwrap().doc.layer(top).unwrap().content, LayerContent::Raster(_)));
+
+    let mut s = session(8, "white");
+    let top = add_layer(&mut s, "Top");
+    s.execute("layer.setProps", json!({"layer": top.0, "locks": {"all": true}})).unwrap();
+    let _ = s.execute(CREATE, drag.clone());
+    assert!(matches!(s.active().unwrap().doc.layer(top).unwrap().content, LayerContent::Raster(_)), "a locked layer");
+
+    let mut s = session(8, "white");
+    let top = add_layer(&mut s, "Top");
+    s.execute("layer.layerMask.revealAll", json!({})).unwrap();
+    s.execute(CREATE, drag.clone()).unwrap();
+    assert!(matches!(s.active().unwrap().doc.layer(top).unwrap().content, LayerContent::Raster(_)), "a masked layer");
+
+    let mut s = session(8, "white");
+    let a = add_layer(&mut s, "A");
+    let b = add_layer(&mut s, "B");
+    s.execute("layer.select", json!({"layer": a.0, "mode": "add"})).unwrap();
+    s.execute(CREATE, drag).unwrap();
+    assert_eq!(names(&s).len(), 4, "several selected layers");
+    assert!(matches!(s.active().unwrap().doc.layer(b).unwrap().content, LayerContent::Raster(_)));
+}

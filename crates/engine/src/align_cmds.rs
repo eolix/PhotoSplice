@@ -1,4 +1,5 @@
-//! Edit › Auto-Align Layers and Auto-Blend Layers, on the selected pixel layers.
+//! Edit › Auto-Align Layers and Auto-Blend Layers, on the selected pixel layers; Auto-Blend also
+//! takes the pixels a selected group lends it (#14206).
 //!
 //! Both share Photomerge's registration and blending ([`photosplice_algo::panorama`] via
 //! `photo_cmds`). Auto-Align matches Harris / steered-BRIEF features between every pair of
@@ -46,6 +47,95 @@ fn selected_pixel_layers(s: &Session) -> Vec<LayerId> {
 fn two_layers(s: &Session) -> std::result::Result<(), String> {
     s.active().ok_or("no document open")?;
     if selected_pixel_layers(s).len() < 2 { Err("select two or more pixel layers in the Layers panel".into()) } else { Ok(()) }
+}
+
+/// Auto-Blend's message when a type layer or a smart object is among the selected layers (#14204).
+const BLEND_UNAVAILABLE: &str = "The command \"Auto-Blend Layers\" is not currently available.";
+
+/// Whether a type layer or a smart object is among the selected layers. Auto-Blend is unavailable
+/// then, as in Reference, instead of quietly blending only the pixel layers; shape, adjustment and
+/// group layers in the selection were not measured and keep today's behaviour.
+fn has_type_or_smart_object(s: &Session) -> bool {
+    let Some(st) = s.active() else { return false };
+    st.selected_layers().iter().any(|id| st.doc.layer(*id).is_some_and(|l| matches!(l.content, LayerContent::Text(_) | LayerContent::Smart(_))))
+}
+
+fn blend_enabled(s: &Session) -> std::result::Result<(), String> {
+    if has_type_or_smart_object(s) {
+        return Err(BLEND_UNAVAILABLE.into());
+    }
+    s.active().ok_or("no document open")?;
+    // Auto-Blend counts what [`blend_layers`] collects, which is more than `two_layers` sees when a
+    // group is selected (#14206).
+    if blend_layers(s).0.len() < 2 { Err("select two or more pixel layers in the Layers panel".into()) } else { Ok(()) }
+}
+
+/// The layers Auto-Blend works on, and the entry the layers it adds sit above.
+///
+/// The selected pixel layers, plus the pixels of a selected group (#14206): with a group and a
+/// pixel layer selected, Reference blends the group's pixels in and masks them to their side of
+/// the seam, while the group itself takes no mask. A group lends its pixels only when
+/// [`blend_donor`] accepts it. A group whose own pixel layer is selected next to it lends that
+/// layer once: `selected_layers` puts the group before its child, and the child is then skipped
+/// where it appears, so the group stays the entry the added layers sit above. The anchor is the
+/// top entry that took part, so a selected group keeps the merged layer beside it instead of
+/// gaining one inside; for a selection of pixel layers that is the top blended layer.
+fn blend_layers(s: &Session) -> (Vec<LayerId>, Option<LayerId>) {
+    let Some(st) = s.active() else { return (Vec::new(), None) };
+    let selected = st.selected_layers();
+    let donor = blend_donor(&st.doc, &selected);
+    let mut ids: Vec<LayerId> = Vec::with_capacity(selected.len());
+    let mut top: Option<LayerId> = None;
+    for id in &selected {
+        let Some(l) = st.doc.layer(*id) else { continue };
+        match &l.content {
+            LayerContent::Raster(_) if Some(*id) == donor.map(|(_, child)| child) => {}
+            LayerContent::Raster(_) => {
+                ids.push(*id);
+                top = Some(*id);
+            }
+            LayerContent::Group(_) if donor.is_some_and(|(group, _)| group == *id) => {
+                if let Some((_, child)) = donor {
+                    ids.push(child);
+                }
+                top = Some(*id);
+            }
+            _ => {}
+        }
+    }
+    (ids, top)
+}
+
+/// The group whose pixels join the blend and the layer it lends, or `None` when no selected group
+/// does. The measured case of #14206: the selection holds exactly one group, that group sits at the
+/// top level of the stack, it holds exactly one pixel layer, and it is a plain group: shown, with
+/// no mask of its own, not clipped to the layer below, and not an artboard or a frame; its pixel
+/// layer is shown too.
+///
+/// The refusals keep today's behaviour for the shapes the issue did not measure. A group holding
+/// several layers or none that is a pixel layer, a group inside another group and a second selected
+/// group lend nothing. A hidden group shows no pixels, and neither does a group whose only pixel
+/// layer is hidden. A masked group multiplies Auto-Blend's mask, which lands on the layer inside
+/// it, with its own, so the two sides would no longer cover the seam once. A clipped group shows
+/// only where the layer below does, while the blend reads its raw pixels. An artboard clips its
+/// children to its rect and a frame (a group with a vector mask) draws over them. Group opacity,
+/// Fill and a non-Pass-Through blend mode are not measured either and are left alone.
+fn blend_donor(doc: &Document, selected: &[LayerId]) -> Option<(LayerId, LayerId)> {
+    let groups: Vec<LayerId> = selected.iter().copied().filter(|id| doc.layer(*id).is_some_and(Layer::is_group)).collect();
+    let [g] = groups.as_slice() else { return None };
+    let l = doc.layers.iter().find(|l| l.id == *g)?;
+    if !l.visible || l.clipped || l.mask.is_some() || l.vector_mask.is_some() {
+        return None;
+    }
+    let LayerContent::Group(group) = &l.content else { return None };
+    if group.artboard.is_some() {
+        return None;
+    }
+    let [child] = group.children.as_slice() else { return None };
+    if !child.visible || !matches!(child.content, LayerContent::Raster(_)) {
+        return None;
+    }
+    Some((*g, child.id))
 }
 
 fn auto_align(s: &mut Session, p: &Value) -> Result<Value> {
@@ -156,7 +246,10 @@ fn pixels(l: &Layer, area: Rect) -> Option<(Vec<f32>, photosplice_color::PixelFo
 
 fn auto_blend(s: &mut Session, p: &Value) -> Result<Value> {
     let cmd = "edit.autoBlendLayers";
-    let ids = selected_pixel_layers(s);
+    if has_type_or_smart_object(s) {
+        return Err(EngineError::Other(BLEND_UNAVAILABLE.into()));
+    }
+    let (ids, added_above) = blend_layers(s);
     if ids.len() < 2 {
         return Err(bad(cmd, "select two or more pixel layers"));
     }
@@ -254,7 +347,9 @@ fn auto_blend(s: &mut Session, p: &Value) -> Result<Value> {
         }
         out
     });
-    let top = *ids.last().ok_or_else(|| EngineError::Other("Auto-Blend needs two or more layers".into()))?;
+    // The merged and Depth layers go above the top entry that took part: above a selected group
+    // rather than inside it (#14206); with pixel layers only, that entry is the top blended layer.
+    let top = added_above.ok_or_else(|| EngineError::Other("Auto-Blend needs two or more layers".into()))?;
     let label = "Auto-Blend Layers";
     let (new_layer, depth_layer) = s.edit(label, |doc, active| {
         for (id, wt) in ids.iter().zip(&weights) {
@@ -294,8 +389,8 @@ fn auto_blend(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 macro_rules! spec {
-    ($id:literal, $label:literal, $params:literal, $run:expr) => {
-        CommandSpec { id: $id, label: $label, menu: &["Edit"], shortcut: None, params: $params, enabled: two_layers, run: $run, journal: true }
+    ($id:literal, $label:literal, $params:literal, $enabled:expr, $run:expr) => {
+        CommandSpec { id: $id, label: $label, menu: &["Edit"], shortcut: None, params: $params, enabled: $enabled, run: $run, journal: true }
     };
 }
 
@@ -305,16 +400,21 @@ pub fn specs() -> Vec<CommandSpec> {
             "edit.autoAlignLayers",
             "Auto-Align Layers…",
             r##"{"projection":"auto|perspective|cylindrical|spherical|collage|reposition","reference":layer id?=bottom selected layer,"geometricCorrection":bool=false,"interpolation":"bicubic|bilinear|nearest","registration":"auto|features|intensity"}"##,
+            two_layers,
             auto_align
         ),
         spec!(
             "edit.autoBlendLayers",
             "Auto-Blend Layers…",
             r##"{"method":"panorama|stack","seamlessTones":bool=true,"haloControl":0..8=2,"depthMap":bool=false}"##,
+            blend_enabled,
             auto_blend
         ),
     ]
 }
+
+#[cfg(test)]
+mod auto_blend_group_tests;
 
 #[cfg(test)]
 mod tests {

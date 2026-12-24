@@ -144,7 +144,7 @@ fn gradient(s: &mut Session, p: &Value) -> Result<Value> {
     let opacity = opacity(p, "paint.gradient")?;
     let blend = p.get("mode").and_then(Value::as_str).and_then(blend_from_str).unwrap_or(photosplice_color::BlendMode::Normal);
     let dither = b(p, "dither", true); // Photoshop dithers gradients by default (reduces banding).
-    s.edit("Gradient", |doc, active| {
+    s.edit(gradient_step_name(p), |doc, active| {
         let sel = doc.selection.clone();
         let area = sel.as_ref().map(|m| m.content_bounds()).filter(|r| !r.is_empty()).unwrap_or_else(|| doc.bounds()).intersect(&doc.bounds());
         let (surf, lock) = crate::channel_cmds::target_surface(doc, *active, p)?;
@@ -153,6 +153,20 @@ fn gradient(s: &mut Session, p: &Value) -> Result<Value> {
     })?;
     Ok(Value::Null)
 }
+
+/// The History step `p` makes: a drag into a layer mask names the mask (#17519); every other
+/// target keeps the command's own name.
+pub(crate) fn gradient_step_name(p: &Value) -> &'static str {
+    match crate::channel_cmds::target_of(p) {
+        crate::channel_cmds::Target::Mask => GRADIENT_MASK_STEP,
+        _ => GRADIENT_STEP,
+    }
+}
+
+/// The Gradient tool's step on a layer's own pixels.
+pub(crate) const GRADIENT_STEP: &str = "Gradient";
+/// The Gradient tool's step on a layer mask (#17519).
+pub(crate) const GRADIENT_MASK_STEP: &str = "Draw gradient on mask";
 
 /// Paint helper command specs.
 pub fn specs() -> Vec<CommandSpec> {
@@ -485,5 +499,38 @@ mod tests {
             s.execute(cmd, grey_fill(cmd, Value::Null)).unwrap();
             assert!((px(&s, 5, 5)[0] - 128.0 / 255.0).abs() < 0.01, "{cmd}: null opacity is 100%");
         }
+    }
+
+    /// #17519: a Gradient drag into a layer mask records "Draw gradient on mask"; the same drag on
+    /// a layer's pixels or an alpha channel keeps the command's own name.
+    #[test]
+    fn a_gradient_drag_into_a_layer_mask_is_draw_gradient_on_mask() {
+        let drag = |target: Value| {
+            let mut s = Session::new();
+            s.execute("file.new", json!({"width": 80, "height": 40, "background": "white"})).unwrap();
+            s.execute("layer.new.layer", json!({})).unwrap();
+            let mut p = json!({"from": [0, 20], "to": [80, 20], "colors": ["#000000", "#ffffff"], "dither": false});
+            if target == json!("mask") {
+                s.execute("layer.layerMask.revealAll", json!({})).unwrap();
+            }
+            if target == json!({"channel": 0}) {
+                s.execute("channel.new", json!({"name": "Alpha 1"})).unwrap();
+            }
+            if !target.is_null() {
+                p["target"] = target;
+            }
+            s.execute("paint.gradient", p).unwrap();
+            let step = s.active().unwrap().history.entries().last().expect("one History state").to_string();
+            (s, step)
+        };
+        let (s, step) = drag(json!("mask"));
+        assert_eq!(step, "Draw gradient on mask");
+        let st = s.active().unwrap();
+        let layer = st.doc.layer(st.active_layer.unwrap()).unwrap();
+        assert!(layer.mask.as_ref().expect("a layer mask").surface.pixel(40, 20)[0] < 0.6, "the mask took the paint");
+        assert_eq!(layer.surface().unwrap().pixel(40, 20)[3], 0.0, "the pixels stay transparent");
+        assert_eq!(drag(Value::Null).1, "Gradient");
+        assert_eq!(drag(json!({"channel": 0})).1, "Gradient");
+        assert_eq!(crate::commands::find("paint.gradient").unwrap().label, "Gradient", "the recorded command keeps its label");
     }
 }

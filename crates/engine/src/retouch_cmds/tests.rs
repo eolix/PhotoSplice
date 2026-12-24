@@ -907,28 +907,41 @@ fn patch_source_repairs_the_selection_with_texture_from_the_drag_target() {
 }
 
 #[test]
-fn patch_content_aware_copies_the_dragged_to_content_into_the_selection() {
-    // Photoshop's Patch: Content-Aware (measured on 25.4): only the selection changes; its middle
-    // is the dragged-to content (Color 0 keeps its level), the edge band blends.
-    for depth in [8, 16] {
-        let mut s = session(128, 64, depth, "rgb");
-        paint_layer(&mut s, blemished(40));
-        s.execute("select.rect", json!({"x": 32, "y": 12, "width": 24, "height": 24})).unwrap();
-        let r = s.execute("paint.patch", json!({"offset": [-30, 2], "contentAware": true, "structure": 7, "color": 0})).unwrap();
+fn patch_content_aware_fills_the_selection_from_its_surroundings() {
+    // Reference's Patch: Content-Aware (measured on 25.4): the selection is filled to match its
+    // surroundings, never pasted from the dragged-to place. A black spot on grey dragged onto a
+    // checker stays grey 128, for every Structure and Color; only the selection changes.
+    let grey = 128.0 / 255.0;
+    let scene = |x: i32, y: i32| {
+        if (36..44).contains(&x) && (36..44).contains(&y) {
+            [0.0, 0.0, 0.0, 1.0]
+        } else if (196..244).contains(&x) && (24..56).contains(&y) {
+            let v = if ((x / 8) + (y / 8)) % 2 == 0 { 0.0 } else { 1.0 };
+            [v, v, v, 1.0]
+        } else {
+            [grey, grey, grey, 1.0]
+        }
+    };
+    for (depth, structure, color) in [(8, 1, 0), (8, 7, 10), (16, 4, 5)] {
+        let mut s = session(256, 80, depth, "rgb");
+        paint_layer(&mut s, scene);
+        s.execute("select.rect", json!({"x": 32, "y": 32, "width": 16, "height": 16})).unwrap();
+        let r = s.execute("paint.patch", json!({"offset": [168, 0], "contentAware": true, "structure": structure, "color": color})).unwrap();
         assert_eq!(r["contentAware"], json!(true));
-        for (x, y) in [(42, 22), (44, 24), (46, 26)] {
-            let (got, want) = (rgba(&s, x, y), texture(x - 30, y + 2));
-            for c in 0..4 {
-                assert!((got[c] - want[c]).abs() <= tol(depth), "depth {depth}: middle copied at {x},{y}: {got:?} vs {want:?}");
+        for (x, y) in [(36, 36), (40, 40), (43, 43), (33, 46)] {
+            let got = rgba(&s, x, y);
+            for c in 0..3 {
+                assert!((got[c] - grey).abs() <= 3.0 / 255.0 + 1e-4, "depth {depth} S{structure} C{color}: {x},{y} is {got:?}, not grey 128");
             }
         }
-        for (x, y) in [(31, 20), (56, 25), (12, 20), (44, 40)] {
-            let (got, want) = (rgba(&s, x, y), texture(x, y));
+        for (x, y) in [(31, 40), (48, 40), (200, 30), (204, 30)] {
+            let (got, want) = (rgba(&s, x, y), scene(x, y));
             assert!((got[0] - want[0]).abs() <= tol(depth), "depth {depth}: untouched {x},{y}: {got:?}");
         }
+        assert!(s.active().unwrap().doc.selection.is_some(), "the selection stays");
         assert_eq!(s.active().unwrap().history.undo_label(), Some("Patch (Content-Aware)"));
         s.execute("edit.undo", json!({})).unwrap();
-        assert_eq!(rgba(&s, 44, 24)[1], 0.0, "depth {depth}: undo brings the blemish back");
+        assert_eq!(rgba(&s, 40, 40)[0], 0.0, "depth {depth}: undo brings the spot back");
     }
     // Bad options are refused before any work.
     let mut s = session(96, 48, 8, "rgb");
@@ -2053,4 +2066,53 @@ fn periodic_clone_interior_matches_ordinary_brush_masks_and_transparency() {
             assert!(error <= tolerance, "depth={depth}, brush={brush}, max native-channel error={error}");
         }
     }
+}
+
+/// #23964: a retouching stroke's seed comes from its params or its first valid point — not from
+/// the base brush's stored seed, which made every stroke scatter identically. Deriving from the
+/// first point keeps a live preview (press point only) and its commit (every point) on one seed.
+#[test]
+fn stroke_brush_takes_its_seed_from_the_params_or_the_first_point() {
+    let base = BrushSettings::default();
+    let explicit = stroke_brush(&base, &json!({"seed": 42, "points": [[1, 2], [3, 4]]}));
+    assert_eq!(explicit.seed, 42, "an explicit seed wins");
+    let first = stroke_brush(&base, &json!({"points": [[10, 10, 1.0], [20, 10, 1.0]]}));
+    let again = stroke_brush(&base, &json!({"points": [[10, 10, 1.0], [20, 10, 1.0]]}));
+    assert_eq!(first.seed, again.seed, "the same points replay with the same seed");
+    let press = stroke_brush(&base, &json!({"points": [[10, 10, 0.5]]}));
+    assert_eq!(first.seed, press.seed, "the live preview's press point gives the commit's seed");
+    let other = stroke_brush(&base, &json!({"points": [[11, 10, 1.0], [20, 10, 1.0]]}));
+    assert_ne!(first.seed, other.seed, "a different stroke scatters differently");
+    // A leading row the parser skips doesn't choose the seed.
+    let skipped = stroke_brush(&base, &json!({"points": [["x", 1], [10, 10, 1.0], [20, 10, 1.0]]}));
+    assert_eq!(skipped.seed, first.seed);
+    let mut stored = base.clone();
+    stored.seed = 7;
+    assert_eq!(stroke_brush(&stored, &json!({"points": [[10, 10]]})).seed, first.seed, "the stored brush seed is not used");
+}
+
+/// #12555: a Remove stroke on a smart object fills a new layer above it, with Create new layer off
+/// too, and the smart object keeps its content; the result says so.
+#[test]
+fn remove_on_a_smart_object_fills_a_new_layer_above_it() {
+    let mut s = square_session(8, "rgb");
+    let bg = rgba(&s, 10, 10);
+    s.execute("layer.smartObjects.convertToSmartObject", json!({})).unwrap();
+    let smart = s.active().unwrap().active_layer.unwrap();
+    assert!(s.is_enabled("paint.remove"), "a smart object takes the Remove tool");
+    let before = s.active().unwrap().doc.layer(smart).unwrap().content.clone();
+    let r = s.execute("paint.remove", json!({"points": [[38, 30], [54, 30]], "size": 16})).unwrap();
+    assert_eq!(r["smartObject"], json!(true), "{r}");
+    let nid = photosplice_doc::LayerId(r["layer"].as_u64().unwrap());
+    let d = s.active().unwrap();
+    assert_eq!(d.doc.layer(smart).unwrap().content, before, "the smart object keeps its content");
+    let new = d.doc.layer(nid).unwrap().surface().unwrap();
+    assert!(near(new.rgba(46, 30), bg, 0.03), "{:?}", new.rgba(46, 30));
+    assert_eq!(new.rgba(10, 10)[3], 0.0, "transparent away from the hole");
+    let path = |id| d.doc.path_of(id).unwrap();
+    assert!(path(nid) > path(smart), "the new layer sits above the smart object");
+    // Locked pixels keep the stroke off it, as for a pixel layer.
+    s.execute("layer.select", json!({"layer": smart.0})).unwrap();
+    s.execute("layer.setProps", json!({"locks": {"pixels": true}})).unwrap();
+    assert!(s.execute("paint.remove", json!({"points": [[38, 30], [54, 30]], "size": 16})).is_err());
 }

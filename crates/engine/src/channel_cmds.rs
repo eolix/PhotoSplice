@@ -24,6 +24,8 @@ use crate::commands::CommandSpec;
 use crate::{DocState, EngineError, Result, Session};
 
 #[cfg(test)]
+mod apply_image_scale_rounding_tests;
+#[cfg(test)]
 mod tests;
 
 // ---------------------------------------------------------------------------------------------
@@ -564,6 +566,33 @@ impl Blending {
         }
         .clamp(0.0, 1.0)
     }
+
+    /// The same blend for Apply Image's 8-bit path, where Reference divides in whole levels and
+    /// drops the remainder: (50 + 255) / 2 = 152.5 becomes 152, not 153 (#14490). Only that case
+    /// is measured, so Calculations, 16 and 32-bit targets, a blend mode and every attenuated
+    /// blend keep [`Blending::apply`].
+    pub fn apply_truncated_at_8bit(self, base: f32, top: f32) -> f32 {
+        let v = self.apply(base, top);
+        match self {
+            Blending::Add { .. } | Blending::Subtract { .. } => {
+                // `apply` already clamped to 0..=1, so this keeps the whole levels at or below the
+                // quotient. The 1e-3 of a level is tolerance, not a bias: `base` and `top` are whole
+                // levels already, so a quotient that is one exactly (328 / 2 = 164) only misses it
+                // by f32 noise and must not drop to the level below.
+                ((f64::from(v) * 255.0 + 1e-3).trunc() / 255.0) as f32
+            }
+            // A blend mode divides nothing, so there is nothing to truncate.
+            Blending::Mode(_) => v,
+        }
+    }
+}
+
+/// Whether `v` sits on a whole 8-bit level, within the 1e-3-of-a-level tolerance of
+/// [`Blending::apply_truncated_at_8bit`]: the measured case (#14490) divides whole levels, while
+/// a merged composite or a vector-mask plane can carry fractions through an 8-bit document.
+fn whole_level_at_8bit(v: f32) -> bool {
+    let level = f64::from(v) * 255.0;
+    (level - level.round()).abs() <= 1e-3
 }
 
 /// A source spec from `p[key]`, or from flat `<prefix>Document` / `<prefix>Layer` /
@@ -996,6 +1025,11 @@ fn load_selection(s: &mut Session, p: &Value) -> Result<Value> {
         Some(ChanRef::LayerMask) => "Load Layer Mask",
         _ => "Load Selection",
     };
+    // Add, Subtract and Intersect need a selection to combine with: with none, Reference
+    // refuses the command and nothing is selected.
+    if mode != SelectionMode::Replace && doc.selection.is_none() {
+        return Err(EngineError::Other(format!("The parameters for command \"{label}\" are not currently valid: there is no selection to combine with.")));
+    }
     let selected = s.edit(label, |doc, _| {
         doc.selection = sel::combine(doc.selection.as_ref(), &plane, doc.bounds(), mode);
         Ok(doc.selection.is_some())
@@ -1661,6 +1695,8 @@ fn apply_image(s: &mut Session, p: &Value) -> Result<Value> {
     let opacity = p.get("opacity").and_then(Value::as_f64).unwrap_or(100.0).clamp(0.0, 100.0) as f32 / 100.0;
     let preserve = p.get("preserveTransparency").and_then(Value::as_bool).unwrap_or(false);
     let src_spec = source_spec(p, "source", "source").unwrap_or_else(|| json!({}));
+    let (src_fmt, src_doc_mode) =
+        s.documents().get(doc_index(s, &src_spec, "document")?).map(|d| (d.doc.pixel_format(), d.doc.mode)).ok_or(EngineError::NoDocument)?;
     let src = source(s, &src_spec, cmd, false)?;
     let mask = mask_plane(s, p, cmd)?;
     let layer = s.active().and_then(|d| d.active_layer);
@@ -1680,6 +1716,9 @@ fn apply_image(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let id = layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
         let fmt = doc.pixel_format();
+        // The document's own mode, read before `paint_surface` borrows the doc: the pixel format
+        // folds Indexed and Multichannel to Rgb, and only plain RGB was measured (#14490).
+        let doc_mode = doc.mode;
         let surf = crate::commands::paint_surface(doc, id, &Value::Null)?;
         let sf = surf.format();
         if sf != fmt {
@@ -1687,6 +1726,21 @@ fn apply_image(s: &mut Session, p: &Value) -> Result<Value> {
         }
         let n = sf.channels();
         let colors = sf.mode.color_channels();
+        // #14490: at 8 bit Apply Image truncates the Add/Subtract quotient instead of rounding it
+        // to the nearest level. Nothing else is measured, so only that exact configuration takes
+        // the new path: an RGB8 target and an RGB8 source document (Indexed and Multichannel,
+        // whose pixels fold to Rgb, stay on the old path), Add or Subtract with Offset 0, neither
+        // a mask nor a selection, and only where the values blended are whole 8-bit levels (a
+        // merged composite still mixes layers in f32 inside an 8-bit document).
+        let truncates = match blending {
+            Blending::Add { offset, .. } | Blending::Subtract { offset, .. } => offset == 0.0,
+            Blending::Mode(_) => false,
+        } && sf.sample == photosplice_color::SampleType::U8
+            && doc_mode == ColorMode::Rgb
+            && src_fmt.sample == photosplice_color::SampleType::U8
+            && src_doc_mode == ColorMode::Rgb
+            && mask.is_none()
+            && selection.is_none();
         let mut v = surf.read_region(area);
         for (i, px) in v.chunks_exact_mut(n).enumerate() {
             let base_a = if sf.alpha { px[colors].clamp(0.0, 1.0) } else { 1.0 };
@@ -1701,9 +1755,14 @@ fn apply_image(s: &mut Session, p: &Value) -> Result<Value> {
             // pixels (where it is transparent the source shows as is), and the alpha grows by
             // source-over, so applying to an empty layer copies the source in any mode.
             let out_a = if preserve { base_a } else { w + base_a * (1.0 - w) };
+            let top_at = |c: usize| src.get(c).or(src.first()).and_then(|pl| pl.get(i)).copied().unwrap_or(0.0);
+            // The truncation only replaces the rounding where the blend is what lands on the
+            // pixel: at full weight on an opaque pixel, with whole 8-bit source levels (#14490).
+            let lands_whole = truncates && w >= 1.0 && base_a >= 1.0 && (0..colors).all(|c| whole_level_at_8bit(top_at(c)));
             for (c, b) in px[..colors].iter_mut().enumerate() {
-                let top = src.get(c).unwrap_or(&src[0])[i];
-                let blended = top + (blending.apply(*b, top) - top) * base_a;
+                let top = top_at(c);
+                let applied = if lands_whole { blending.apply_truncated_at_8bit(*b, top) } else { blending.apply(*b, top) };
+                let blended = top + (applied - top) * base_a;
                 *b = if preserve { *b + (blended - *b) * w } else { (w * blended + base_a * (1.0 - w) * *b) / out_a };
             }
             if sf.alpha {

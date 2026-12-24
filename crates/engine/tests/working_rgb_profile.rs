@@ -28,6 +28,15 @@ fn directional_profile(source: bool, destination: bool) -> Profile {
     p
 }
 
+/// Changing the working RGB moves the process-wide working RGB untagged documents are in
+/// (`photosplice_color::convert::set_working_rgb`): the tests here take turns, each from sRGB.
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let guard = LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    photosplice_color::convert::set_working_rgb(None);
+    guard
+}
+
 struct ProfileFile {
     path: std::path::PathBuf,
     profile: Profile,
@@ -70,11 +79,13 @@ fn reject_one_way_setting(source: bool, destination: bool, missing_direction: &s
 
 #[test]
 fn a_source_only_rgb_working_space_is_rejected_atomically() {
+    let _serial = serial();
     reject_one_way_setting(true, false, "destination");
 }
 
 #[test]
 fn a_destination_only_rgb_working_space_is_rejected_atomically() {
+    let _serial = serial();
     reject_one_way_setting(false, true, "source");
 }
 
@@ -123,16 +134,19 @@ fn legacy_untagged_workflow(source: bool, destination: bool) {
 
 #[test]
 fn legacy_source_only_working_rgb_keeps_untagged_display_and_copy_usable() {
+    let _serial = serial();
     legacy_untagged_workflow(true, false);
 }
 
 #[test]
 fn legacy_destination_only_working_rgb_keeps_untagged_display_and_copy_usable() {
+    let _serial = serial();
     legacy_untagged_workflow(false, true);
 }
 
 #[test]
 fn legacy_one_way_working_spaces_keep_new_document_controls_usable() {
+    let _serial = serial();
     for (source, destination) in [(true, false), (false, true)] {
         let file = ProfileFile::new(directional_profile(source, destination));
         for intent in Intent::ALL {
@@ -152,6 +166,7 @@ fn legacy_one_way_working_spaces_keep_new_document_controls_usable() {
 
 #[test]
 fn valid_input_matrix_and_lut_working_profiles_use_the_configured_intent() {
+    let _serial = serial();
     let mut matrix = Builtin::DisplayP3.profile().clone();
     matrix.class = ProfileClass::Input;
     let mut colorimetric_lut = directional_profile(true, true);
@@ -198,6 +213,7 @@ fn colorimetric_session(file: &ProfileFile) -> Session {
 
 #[test]
 fn valid_cross_field_profile_and_intent_changes_validate_the_final_batch() {
+    let _serial = serial();
     let file = intent_lut(Intent::RelativeColorimetric);
     let cases = [
         ("edit.colorSettings", json!({"workingRgb": "display-p3", "intent": "perceptual"})),
@@ -221,6 +237,7 @@ fn valid_cross_field_profile_and_intent_changes_validate_the_final_batch() {
 
 #[test]
 fn invalid_batches_restore_colour_and_unrelated_preferences_for_both_apis() {
+    let _serial = serial();
     let working = intent_lut(Intent::RelativeColorimetric);
     let invalid = ProfileFile::new(directional_profile(true, false));
     let cases = [
@@ -244,6 +261,7 @@ fn invalid_batches_restore_colour_and_unrelated_preferences_for_both_apis() {
 
 #[test]
 fn incompatible_single_intent_reset_preserves_the_original_colour_settings() {
+    let _serial = serial();
     let file = intent_lut(Intent::Saturation);
     let mut s = Session::new();
     s.execute("edit.colorSettings", json!({"workingRgb": file.spec(), "intent": "saturation"})).unwrap();
@@ -254,6 +272,7 @@ fn incompatible_single_intent_reset_preserves_the_original_colour_settings() {
 
 #[test]
 fn unrelated_preference_batches_still_work_with_legacy_invalid_colour_settings() {
+    let _serial = serial();
     let invalid = ProfileFile::new(directional_profile(true, false));
     let mut s = legacy_session(&invalid, Intent::RelativeColorimetric);
     let before = s.color.settings.clone();

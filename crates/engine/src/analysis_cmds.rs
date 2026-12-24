@@ -279,7 +279,9 @@ fn set_scale(s: &mut Session, p: &Value) -> Result<Value> {
     };
     if next != cur {
         let n = next.clone();
-        s.edit("Set Measurement Scale", move |d, _| {
+        // Reference names the step after the submenu entry that made it.
+        let label = if preset == "default" { "Set Default Measurement Scale" } else { "Custom Measurement Scale" };
+        s.edit(label, move |d, _| {
             d.measurement.scale = n;
             Ok(())
         })?;

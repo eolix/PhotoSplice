@@ -1071,3 +1071,32 @@ fn shapes_paint_library_patterns_and_keep_them_in_the_document() {
         assert!(doc(&s) == &snapshot, "{bad} changed the document");
     }
 }
+
+/// A CMYK document tagged with its own profile converts a shape's RGB colours through that
+/// profile, as its pixels display: not through the built-in coated CMYK, which the render's
+/// worker threads fell back to and which refreshing the shape never left.
+#[test]
+fn a_cmyk_documents_shapes_convert_through_its_own_profile() {
+    use photosplice_cms::synth::{CmykParams, cmyk_profile};
+    use photosplice_color::convert::{rgb_to_cmyk, with_cmyk_space};
+    let mut s = Session::new();
+    // Large enough for the render to split into bands that run on worker threads.
+    s.execute("file.new", json!({"width": 1024, "height": 1024, "mode": "cmyk", "background": "white"})).unwrap();
+    let press = CmykParams { description: "Press Test CMYK".into(), tvi: [0.26, 0.26, 0.26, 0.3], grid_a2b: 5, grid_b2a: 9, ..Default::default() };
+    let mut d = doc(&s).clone();
+    d.icc_profile = Some(cmyk_profile(&press).to_bytes());
+    let space = photosplice_compose::cmyk_space(&d);
+    assert!(space.is_some(), "the document's own profile, not the built-in one");
+    let rgb = [0.2, 0.6, 0.3];
+    let want = with_cmyk_space(space.as_ref(), || rgb_to_cmyk(rgb));
+    let builtin = rgb_to_cmyk(rgb);
+    assert!(want.iter().zip(builtin).any(|(a, b)| (a - b).abs() > 0.02), "the profiles separate differently: {want:?} {builtin:?}");
+    let mut sh = ShapeLayer { path: vector::shapes::rect(8.0, 8.0, 1008.0, 1008.0), fill: Some(Fill::Solid(Color::rgb(rgb[0], rgb[1], rgb[2]))), ..Default::default() };
+    refresh_shape(&d, None, &mut sh);
+    for (x, y) in [(20, 20), (500, 520), (1000, 1000), (20, 1000)] {
+        let got = sh.cache.as_ref().unwrap().pixel(x, y);
+        for c in 0..4 {
+            assert!((got[c] - want[c]).abs() <= 1.0 / 255.0 + 1e-4, "({x}, {y}) ink {c}: {got:?}, the document's profile gives {want:?}, the built-in one {builtin:?}");
+        }
+    }
+}

@@ -700,9 +700,8 @@ fn auto_adjust(s: &mut Session, kind: &str) -> Result<Value> {
 }
 
 fn toggle_last_state(s: &mut Session) -> Result<Value> {
-    let st = s.active().ok_or(EngineError::NoDocument)?;
-    let redo = st.history.can_redo();
-    Ok(json!(if redo { s.redo() } else { s.undo() }))
+    s.active().ok_or(EngineError::NoDocument)?;
+    Ok(json!(s.toggle_last_state()))
 }
 
 /// Edit › Transform › Again: replay the last `edit.transform` on the active layer.
@@ -1993,6 +1992,23 @@ mod tests {
         let mut s = session();
         s.execute("edit.transform", json!({"matrix": [1, 0, 0, 1, 10, 0]})).unwrap();
         s.execute("edit.transform.again", json!({})).unwrap();
+        assert_eq!(active_bounds(&s), Rect::new(30, 10, 70, 30));
+        s.execute("edit.toggleLastState", json!({})).unwrap();
+        assert_eq!(active_bounds(&s), Rect::new(20, 10, 60, 30));
+        s.execute("edit.toggleLastState", json!({})).unwrap();
+        assert_eq!(active_bounds(&s), Rect::new(30, 10, 70, 30));
+    }
+
+    /// #25967: at History States 1 Edit › Undo has nothing to step back to, as in Reference, but
+    /// Toggle Last State still flips the last step.
+    #[test]
+    fn toggle_last_state_works_at_one_history_state() {
+        let mut s = session();
+        s.active_mut().unwrap().history.max_states = 1;
+        s.execute("edit.transform", json!({"matrix": [1, 0, 0, 1, 10, 0]})).unwrap();
+        s.execute("edit.transform.again", json!({})).unwrap();
+        assert_eq!(active_bounds(&s), Rect::new(30, 10, 70, 30));
+        assert!(!s.undo(), "no undo at one state");
         assert_eq!(active_bounds(&s), Rect::new(30, 10, 70, 30));
         s.execute("edit.toggleLastState", json!({})).unwrap();
         assert_eq!(active_bounds(&s), Rect::new(20, 10, 60, 30));

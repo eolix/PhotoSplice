@@ -550,7 +550,7 @@ fn is_empty_layer(l: &Layer) -> bool {
 
 fn ungroup(s: &mut Session, p: &Value) -> Result<Value> {
     let id = layer_param(s, p)?;
-    s.edit("Ungroup Layers", |doc, active| {
+    let former = s.edit("Ungroup Layers", |doc, active| {
         let path = doc.path_of(id).ok_or(EngineError::NoLayer(id))?;
         let g = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
         let LayerContent::Group(group) = &g.content else {
@@ -561,12 +561,18 @@ fn ungroup(s: &mut Session, p: &Value) -> Result<Value> {
         let sib = if parent.is_empty() { &mut doc.layers } else { doc.layer_at_mut(parent).and_then(Layer::children_mut).ok_or(EngineError::NoLayer(id))? };
         sib.remove(idx);
         let top = children.last().map(|l| l.id);
+        let ids: Vec<LayerId> = children.iter().map(|l| l.id).collect();
         for (k, l) in children.into_iter().enumerate() {
             sib.insert(idx + k, l);
         }
         *active = top.or_else(|| doc.top_layer());
-        Ok(())
+        Ok(ids)
     })?;
+    // As Reference does: every former direct child is selected and the topmost one is active;
+    // any other selection is replaced. An empty group leaves the fallback target (not measured).
+    if let Some(top) = former.last().copied() {
+        crate::layer_multi_cmds::reselect(s, former, Some(top));
+    }
     Ok(Value::Null)
 }
 
@@ -575,7 +581,8 @@ fn set_visible(s: &mut Session, p: &Value, visible: bool) -> Result<Value> {
         return crate::layer_multi_cmds::set_visible_selected(s, visible);
     }
     let id = layer_param(s, p)?;
-    s.edit(if visible { "Show Layer" } else { "Hide Layer" }, |doc, _| {
+    // Reference names hiding a layer "Layer Visibility"; showing one is unmeasured.
+    s.edit(if visible { "Show Layer" } else { "Layer Visibility" }, |doc, _| {
         doc.layer_mut(id).ok_or(EngineError::NoLayer(id))?.visible = visible;
         Ok(())
     })?;
@@ -1709,6 +1716,33 @@ mod tests {
         assert_eq!(s.active().unwrap().active_layer, Some(a));
         assert!(doc(&s).layers.iter().all(|l| !l.is_group()));
         assert_eq!(doc(&s).layers.len(), 2);
+    }
+
+    /// As Reference does: Ungroup selects every former direct child with the topmost one
+    /// active, replacing any other selection; undo restores the group and its selection.
+    #[test]
+    fn ungroup_selects_every_former_child_topmost_active() {
+        let mut s = session(8);
+        let a = active(&s).id;
+        s.execute("layer.new.layer", json!({})).unwrap();
+        let b = active(&s).id;
+        s.execute("layer.select", json!({"layer": a.0})).unwrap();
+        s.execute("layer.select", json!({"layer": b.0, "mode": "add"})).unwrap();
+        s.execute("layer.groupLayers", json!({})).unwrap();
+        let group = active(&s).id;
+        s.execute("layer.new.layer", json!({})).unwrap();
+        let other = active(&s).id;
+        s.execute("layer.select", json!({"layer": group.0})).unwrap();
+        s.execute("layer.select", json!({"layer": other.0, "mode": "add"})).unwrap();
+        s.execute("layer.select", json!({"layer": group.0, "mode": "add"})).unwrap();
+        let before = s.active().unwrap().selected_layers();
+        s.execute("layer.ungroupLayers", json!({"layer": group.0})).unwrap();
+        let st = s.active().unwrap();
+        assert_eq!(st.active_layer, Some(b), "the topmost former child is active");
+        assert_eq!(st.selected_layers(), vec![a, b], "every former child, and nothing else");
+        s.execute("edit.undo", json!({})).unwrap();
+        assert!(doc(&s).layer(group).is_some_and(|l| l.is_group()));
+        assert_eq!(s.active().unwrap().selected_layers(), before, "undo restores the selection");
     }
 
     #[test]

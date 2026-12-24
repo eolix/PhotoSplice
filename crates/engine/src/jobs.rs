@@ -716,6 +716,12 @@ impl Session {
         }
         crate::param_check::check(spec, &params)?;
         crate::filters::validate_params(id, &params)?;
+        // The Red Eye tool's refusals (a layer mask, an adjustment layer, several selected
+        // layers), the same errors its `run` gives: checked before the drop too, so a refused
+        // click leaves a floating selection floating (#12574).
+        if id == "paint.redEye" {
+            crate::redeye_cmds::target_refusal(self, &params)?;
+        }
         // A floating selection drops before any other command (Undo puts it back instead).
         if let Some(v) = crate::float_cmds::before_command(self, id)? {
             return Ok(Started::Done(v));
