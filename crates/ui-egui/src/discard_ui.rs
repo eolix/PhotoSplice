@@ -269,15 +269,14 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
     let mut answer = ctx.input_mut(|i| buttons.iter().find(|b| b.2.is_some_and(|k| i.consume_key(egui::Modifiers::NONE, k))).map(|b| b.4));
     let labels = button_labels(mac, &buttons.iter().map(|b| (b.1, b.2)).collect::<Vec<_>>());
     let row: Vec<DialogButton> = buttons.iter().zip(&labels).map(|(b, label)| DialogButton::new(b.0, label, b.3)).collect();
-    let modal = egui::Modal::new(egui::Id::new("discard-prompt")).show(ctx, |ui| {
-        ui.set_max_width(420.0);
-        ui.label(egui::RichText::new(tl!(&title)).font(crate::theme::semibold(15.0)));
-        ui.add_space(4.0);
-        crate::widgets::hairline(ui);
-        ui.add_space(8.0);
-        ui.label(message);
-        ui.add_space(12.0);
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+    // Every dialog's frame (title bar, margins, dragging), laid out like the dialog loop's: the
+    // message, then the answers along the bottom right.
+    let size = crate::dialogs::FrameSize::Width(380.0, 420.0);
+    let modal = crate::dialogs::frame(ctx, egui::Id::new("discard-prompt"), tl!(&title), size, |ui, _| {
+        ui.add(egui::Label::new(message).wrap());
+        ui.add_space(16.0);
+        // Align::Min, not Center: a centred row fills the height left over from last frame's.
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Min), |ui| {
             ui.spacing_mut().item_spacing.x = 10.0;
             if let Some(role) = crate::widgets::dialog_buttons(ui, &row) {
                 answer = buttons.iter().find(|b| b.0 == role).map(|b| b.4);

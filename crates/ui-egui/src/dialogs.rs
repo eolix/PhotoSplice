@@ -435,7 +435,8 @@ fn frame_with<R>(
         let r = ui.visuals().menu_corner_radius;
         strip.set(strip_bg, egui::Shape::rect_filled(band, egui::CornerRadius { nw: r.nw, ne: r.ne, sw: 0, se: 0 }, tk.chrome));
         strip.line_segment([band.left_bottom(), band.right_bottom()], egui::Stroke::new(1.0, tk.separator));
-        drag = ui.interact(band, id.with("title"), egui::Sense::drag()).drag_delta();
+        // Drag only, not focusable: Tab walks the dialog's controls, never its title bar.
+        drag = ui.interact(band, id.with("title"), egui::Sense::DRAG).drag_delta();
         out
     });
     // Pin once laid out at its real size (the first frame is an invisible sizing pass). A drag
