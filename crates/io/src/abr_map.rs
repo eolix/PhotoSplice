@@ -18,6 +18,8 @@ use photosplice_psd::patterns::PsdPattern;
 
 /// Largest sampled tip edge kept as is; bigger tips are downsampled to it.
 pub const MAX_TIP_EDGE: u32 = 2500;
+/// Longest group name an import takes, in bytes: every preset carries a copy of it.
+pub const MAX_GROUP_NAME_BYTES: usize = 256;
 /// Largest texture pattern edge kept as is; bigger patterns are downsampled to it.
 pub const MAX_PATTERN_EDGE: u32 = 1024;
 
@@ -54,8 +56,18 @@ pub fn map_file(f: &AbrFile, group: &str) -> AbrImport {
     map_file_with(f, group, &photosplice_raster::Interrupt::NONE).unwrap_or_default()
 }
 
+/// `group` cut to at most [`MAX_GROUP_NAME_BYTES`] bytes, on a character boundary.
+fn bound_group_name(group: &str) -> &str {
+    let mut end = group.len().min(MAX_GROUP_NAME_BYTES);
+    while !group.is_char_boundary(end) {
+        end = end.saturating_sub(1);
+    }
+    group.get(..end).unwrap_or_default()
+}
+
 /// [`map_file`] that checks `ctl` before each brush.
 pub fn map_file_with(f: &AbrFile, group: &str, ctl: &photosplice_raster::Interrupt) -> Result<AbrImport, photosplice_raster::Cancelled> {
+    let group = bound_group_name(group);
     let mut out = AbrImport { version: f.version, warnings: f.warnings.clone(), ..Default::default() };
     let mut m = Mapper { file: f, warnings: BTreeSet::new(), unknown: BTreeSet::new() };
     let total = f.legacy.len().max(f.samples.len()).max(f.presets.len()).max(1) as f32;

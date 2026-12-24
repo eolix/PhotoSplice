@@ -340,11 +340,21 @@ pub(crate) fn csample(s: SampleType) -> CSample {
 
 /// Renders the document to a flat codec image (native pixels when possible).
 pub fn document_to_image(doc: &Document, warnings: &mut Vec<String>) -> Result<Image, IoError> {
-    document_to_image_for(doc, warnings, true, false)
+    document_to_image_for(doc, warnings, true, false, false)
 }
 
-/// `cmyk_target` / `lab_target`: the format stores CMYK / Lab pixels.
-fn document_to_image_for(doc: &Document, warnings: &mut Vec<String>, cmyk_target: bool, lab_target: bool) -> Result<Image, IoError> {
+/// Whether an export keeps the document's alpha channel however opaque its pixels are: asked
+/// by a layer export ([`ExportOptions::layer_alpha`], #14816) of an RGB 8-bit document, the case
+/// measured on Reference. Grayscale and CMYK documents and 16- and 32-bit depths keep the usual
+/// rule (alpha dropped when every pixel is opaque).
+fn keep_layer_alpha(asked: bool, doc: &Document) -> bool {
+    asked && doc.mode == ColorMode::Rgb && doc.depth == SampleType::U8
+}
+
+/// `cmyk_target` / `lab_target`: the format stores CMYK / Lab pixels. `layer_alpha`: keep the
+/// alpha channel of a layer export ([`keep_layer_alpha`]).
+fn document_to_image_for(doc: &Document, warnings: &mut Vec<String>, cmyk_target: bool, lab_target: bool, layer_alpha: bool) -> Result<Image, IoError> {
+    let keep_alpha = keep_layer_alpha(layer_alpha, doc);
     let (w, h) = (doc.size.width, doc.size.height);
     let canvas = doc.bounds();
     let fmt = doc.pixel_format();
@@ -358,7 +368,7 @@ fn document_to_image_for(doc: &Document, warnings: &mut Vec<String>, cmyk_target
         // Native path: keep model and depth. The surface's encoded samples are the codec's raw
         // native-endian samples, copied a band of rows at a time (alpha dropped when opaque).
         let ch = fmt.channels();
-        let opaque = opaque_surface(s, canvas);
+        let opaque = !keep_alpha && opaque_surface(s, canvas);
         let layout = layout_for(fmt.mode, !opaque);
         let bps = fmt.sample.bytes();
         let keep = if opaque { (ch - 1) * bps } else { ch * bps };
@@ -465,6 +475,7 @@ fn document_to_image_for(doc: &Document, warnings: &mut Vec<String>, cmyk_target
             }
             Ok(())
         });
+        let opaque = opaque && !keep_alpha;
         if opaque {
             drop_alpha(&mut data, colors * cs.bytes(), cs.bytes());
         }
@@ -556,7 +567,7 @@ pub(crate) fn export_flat_with(doc: &Document, format: Format, opts: &ExportOpti
     let mut warnings = Vec::new();
     let cmyk_target = format.caps().layouts.iter().any(|layout| layout.is_cmyk());
     let lab_target = format.caps().layouts.iter().any(|layout| layout.is_lab());
-    let mut img = document_to_image_for(doc, &mut warnings, cmyk_target, lab_target)?;
+    let mut img = document_to_image_for(doc, &mut warnings, cmyk_target, lab_target, opts.layer_alpha && format.caps().alpha)?;
     ctl.check().map_err(|_| IoError::Cancelled)?;
     ctl.progress(composite_share(format));
     if opts.xmp == XmpEmbed::None {

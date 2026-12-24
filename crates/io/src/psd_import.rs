@@ -1043,7 +1043,7 @@ pub(crate) fn psd_to_document_decoded_integrity(
                     // Kept for its display units (pixels/cm, width in cm…) when export wouldn't
                     // write it the same, see `resolution_resource`.
                     if r.data != photosplice_psd::ResolutionInfo::from_dpi(f64::from(doc.resolution_dpi)).to_bytes() {
-                        doc.metadata.psd_resources.push((r.id, String::from_utf8_lossy(&r.name).into_owned(), Arc::new(r.data.clone())));
+                        doc.metadata.psd_resources.push((r.id, photosplice_psd::resources::decode_resource_name(&r.name), Arc::new(r.data.clone())));
                     }
                 }
             }
@@ -1067,7 +1067,7 @@ pub(crate) fn psd_to_document_decoded_integrity(
                     path,
                     psd_raw: Some(Arc::new(r.data.clone())),
                 }),
-                None => doc.metadata.psd_resources.push((id, String::from_utf8_lossy(&r.name).into_owned(), Arc::new(r.data.clone()))),
+                None => doc.metadata.psd_resources.push((id, photosplice_psd::resources::decode_resource_name(&r.name), Arc::new(r.data.clone()))),
             },
             crate::vector_map::WORK_PATH => {
                 doc.work_path = crate::vector_map::path_from_resource(&r.data, h.width, h.height);
@@ -1077,7 +1077,7 @@ pub(crate) fn psd_to_document_decoded_integrity(
                 let n = usize::from(r.data.first().copied().unwrap_or(0));
                 let name = r.data.get(1..1 + n).map(|b| String::from_utf8_lossy(b).into_owned()).unwrap_or_default();
                 doc.clipping_path = Some(photosplice_doc::ClippingPath { name, flatness: 0.0 });
-                doc.metadata.psd_resources.push((r.id, String::from_utf8_lossy(&r.name).into_owned(), Arc::new(r.data.clone())));
+                doc.metadata.psd_resources.push((r.id, photosplice_psd::resources::decode_resource_name(&r.name), Arc::new(r.data.clone())));
             }
             id if MAPPED_RESOURCES.contains(&id) => {}
             // The older DisplayInfo is regenerated from the channels on export; kept only as the
@@ -1097,7 +1097,7 @@ pub(crate) fn psd_to_document_decoded_integrity(
                         file.merged_has_alpha(),
                         file.resource(ids::UNICODE_ALPHA_NAMES).map_or(0, |n| photosplice_psd::resources::unicode_names(&n.data).len()),
                     ) => {}
-            id => doc.metadata.psd_resources.push((id, String::from_utf8_lossy(&r.name).into_owned(), Arc::new(r.data.clone()))),
+            id => doc.metadata.psd_resources.push((id, photosplice_psd::resources::decode_resource_name(&r.name), Arc::new(r.data.clone()))),
         }
     }
     crate::guides_map::apply_colors(&mut doc);

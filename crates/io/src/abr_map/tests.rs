@@ -451,3 +451,15 @@ fn dual_brush_spacing_comes_from_its_tip() {
     assert!((spacing(dual(tip.clone().with("Spcn", prc(10.0)))) - 0.10).abs() < 1e-6, "the tip's 10 %, not the outer 100 %");
     assert!((spacing(dual(tip)) - 1.0).abs() < 1e-6, "no tip spacing: the outer value");
 }
+
+/// Every preset copies the import's group name: a long one is cut at a character boundary.
+#[test]
+fn long_group_name_is_truncated_at_a_character_boundary() {
+    let brushes = vec![LegacyBrush { name: String::new(), spacing: 25, anti_alias: true, tip: LegacyTip::Computed { diameter: 13, hardness: 50, angle: 0, roundness: 100 } }];
+    let cjk = "筆".repeat(100);
+    let imp = read_abr(&write_v12(1, &brushes, true).unwrap(), &cjk).unwrap();
+    let [preset] = imp.presets.as_slice() else { panic!("one preset") };
+    assert_eq!(preset.group, "筆".repeat(85));
+    assert!(preset.group.len() <= MAX_GROUP_NAME_BYTES);
+    assert_eq!(bound_group_name("short"), "short");
+}

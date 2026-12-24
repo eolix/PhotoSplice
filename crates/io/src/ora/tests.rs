@@ -478,3 +478,14 @@ fn plain_documents_lose_nothing() {
     cmyk.mode = ColorMode::Cmyk;
     assert_eq!(losses(&cmyk).len(), 1, "a document OpenRaster can't hold at all");
 }
+
+/// OpenRaster has no default pixel: a layer filled only by its default pixel (no stored tiles)
+/// is written across the canvas, not saved empty.
+#[test]
+fn default_filled_raster_layers_round_trip_over_the_whole_canvas() {
+    let mut d = Document::new("default.ora", Size { width: 8, height: 6 }, ColorMode::Rgb, SampleType::U8);
+    let background = Surface::with_default(PixelFormat::RGBA8, &[1.0, 1.0, 1.0, 1.0]);
+    d.layers = vec![Layer::new("Background", LayerContent::Raster(background))];
+    let (back, _, _) = round_trip(&d);
+    assert_eq!(photosplice_compose::flatten(&d).px, photosplice_compose::flatten(&back).px);
+}

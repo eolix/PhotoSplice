@@ -215,6 +215,13 @@ pub struct ExportOptions {
     /// The path of the document's own file, which linked smart objects that PSD/PSB and layered
     /// TIFF embed are resolved against ([`doc_path::resolve`]).
     pub document_path: Option<std::path::PathBuf>,
+    /// A flat export of a single layer (Layer › Export As, Quick Export as PNG; #14816): keep the
+    /// alpha channel even when every pixel turns out opaque, as Reference does for an RGB 8-bit
+    /// document. The document such a caller passes already stores the area its layer never
+    /// painted as white with a zero alpha (#14990: decided where the layer is known, the engine's
+    /// `layer_document`). Off by default: a whole-document export drops the alpha of an opaque
+    /// composite, and formats without an alpha channel are unaffected.
+    pub layer_alpha: bool,
 }
 
 impl Default for ExportOptions {
@@ -232,6 +239,7 @@ impl Default for ExportOptions {
             pdf: pdf::export::PdfOptions::default(),
             pdf_security: None,
             selected_layers: Vec::new(),
+            layer_alpha: false,
         }
     }
 }

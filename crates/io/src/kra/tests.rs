@@ -301,3 +301,13 @@ fn deeply_nested_maindoc_is_an_error_not_a_stack_overflow() {
         assert!(matches!(&e, Some(IoError::Kra(m)) if m.contains(why)), "{why}: {e:?}");
     }
 }
+
+/// A default pixel is one pixel: a member declaring more is refused before it is inflated, not
+/// read up to the generic layer-file limit first.
+#[test]
+fn an_oversized_default_pixel_is_refused_before_inflating() {
+    let doc = maindoc("RGBA", r#"<layer nodetype="paintlayer" name="L" colorspacename="RGBA" filename="l"/>"#);
+    let files = [("img/layers/l", tile_file(4, &[])), ("img/layers/l.defaultpixel", vec![0; 1 << 20])];
+    let e = crate::import("a.kra", &archive(&doc, &files)).err().map(|e| e.to_string()).unwrap_or_default();
+    assert!(e.contains("max 4"), "{e}");
+}
