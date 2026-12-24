@@ -9,7 +9,8 @@
 //! Documents without a CMYK profile are in the working CMYK ([`set_working_cmyk`]: Reference's
 //! Coated FOGRA39 when the application finds it installed), which
 //! [`CmykSpace::for_profile`] hands out the same way. Gray documents without a profile are in the
-//! working gray ([`set_working_gray`]), which the engine's colour management reads.
+//! working gray ([`set_working_gray`]), and RGB ones in the working RGB ([`set_working_rgb`]),
+//! which the engine's colour management reads.
 //! Lab uses the exact D50 formulas; gray is treated as sGray (gray `v` = sRGB `(v, v, v)`).
 
 use std::cell::RefCell;
@@ -149,6 +150,35 @@ fn builtin_gray() -> &'static Arc<Profile> {
 /// [`set_working_gray`] chose another).
 pub fn working_gray_profile() -> Arc<Profile> {
     gray_slot().read().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_else(|| builtin_gray().clone())
+}
+
+fn rgb_slot() -> &'static RwLock<Option<Arc<Profile>>> {
+    static WORKING: OnceLock<RwLock<Option<Arc<Profile>>>> = OnceLock::new();
+    WORKING.get_or_init(Default::default)
+}
+
+/// Sets the working RGB: the profile RGB documents without one of their own are in (Edit › Color
+/// Settings › Working RGB), as in Reference. `None` or a profile that is not RGB mean the built-in
+/// sRGB. Process-wide like [`set_working_gray`]. Returns whether it changed.
+pub fn set_working_rgb(profile: Option<Arc<Profile>>) -> bool {
+    let next = profile.filter(|p| p.color_space == ColorSpace::Rgb);
+    let mut w = rgb_slot().write().unwrap_or_else(|e| e.into_inner());
+    let id = |w: &Option<Arc<Profile>>| w.as_ref().map_or_else(|| builtin_rgb().content_hash(), |p| p.content_hash());
+    if id(&w) == id(&next) {
+        return false;
+    }
+    *w = next;
+    true
+}
+
+fn builtin_rgb() -> &'static Arc<Profile> {
+    static BUILTIN: OnceLock<Arc<Profile>> = OnceLock::new();
+    BUILTIN.get_or_init(|| Arc::new(Builtin::Srgb.profile().clone()))
+}
+
+/// The working RGB profile (the built-in sRGB unless [`set_working_rgb`] chose another).
+pub fn working_rgb_profile() -> Arc<Profile> {
+    rgb_slot().read().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_else(|| builtin_rgb().clone())
 }
 
 thread_local! {

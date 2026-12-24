@@ -258,8 +258,7 @@ impl BrushContext {
             (pc, ps, 1.0 / d.proj_scale.max(0.05) - 1.0)
         });
         let r = d.radius;
-        let ro = d.roundness.max(0.5 / r).min(1.0);
-        let rm = (r * ro).max(0.5);
+        let (ro, rm) = dab_axes(d, aliased, mips.is_some());
         let reach = if aliased || mips.is_some() { rm } else { crate::tip_reach(rm, hardness).max(rm) };
         let reach2 = (reach + 0.5) * (reach + 0.5);
         // Sampled-tip mapping.
@@ -1082,12 +1081,20 @@ pub fn render_stroke(
     r.composite(&pre, target, selection, lock_transparency, true)
 }
 
+/// Effective roundness and minor semi-axis of `d`. A 2 or 3 px computed Pencil tip is always the
+/// full square, whatever its angle and roundness, as in Reference (#17758); sampled tips keep theirs.
+fn dab_axes(d: &Dab, aliased: bool, sampled: bool) -> (f32, f32) {
+    let small_pencil = aliased && !sampled && (2.0..=3.0).contains(&(2.0 * d.radius).round());
+    let ro = if small_pencil { 1.0 } else { d.roundness.max(0.5 / d.radius).min(1.0) };
+    let rm = if small_pencil { d.radius.max(0.5) } else { (d.radius * ro).max(0.5) };
+    (ro, rm)
+}
+
 // The zero-angle transform only changes signs; squaring gives the same radial distance.
 #[inline(never)]
 fn rasterize_round(d: &Dab, rect: Rect, out: &mut [f32], hardness: f32, aliased: bool) {
     let (cx, cy) = if aliased { grid_center(d.center.x, d.center.y, 2.0 * d.radius) } else { (d.center.x as f32, d.center.y as f32) };
-    let ro = d.roundness.max(0.5 / d.radius).min(1.0);
-    let rm = (d.radius * ro).max(0.5);
+    let (ro, rm) = dab_axes(d, aliased, false);
     let w = rect.width() as usize;
     let reach = if aliased { rm } else { tip_reach(rm, hardness).max(rm) };
     let reach2 = (reach + 0.5) * (reach + 0.5);

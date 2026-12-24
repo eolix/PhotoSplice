@@ -18,6 +18,7 @@ use photosplice_psd::descriptor::{Descriptor, Id, UnicodeString, Value as D, Ver
 use crate::engine_data::{self as ed, Value as E};
 use crate::fonts::guess_from_postscript;
 
+mod copy_budget;
 mod fresh;
 mod legacy_view;
 pub use fresh::{fill_txt2_fonts, new_txt2};
@@ -2024,6 +2025,13 @@ fn with_modes(runs: &[E], modes: &[(i64, usize)]) -> Option<Vec<E>> {
     Some(out)
 }
 
+/// The index of the template run covering UTF-16 offset `at` (the last one past the old text's
+/// end), in runs sorted by start.
+fn run_index(runs: &[(i64, E)], at: i64) -> Option<usize> {
+    let i = runs.partition_point(|(start, _)| *start <= at);
+    (i > 0).then(|| i - 1)
+}
+
 /// Updates (or creates) an EngineData tree for `layer`.
 pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E {
     let k = 72.0 / if dpi.is_finite() && dpi > 0.0 { dpi } else { 72.0 };
@@ -2056,7 +2064,6 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
             })
             .collect()
     };
-    let run_at = |runs: &[(i64, E)], offset: i64| runs.iter().rev().find(|(start, _)| *start <= offset).map(|(_, r)| r.clone());
     let (old_styles, old_paras) = (template_runs("StyleRun"), template_runs("ParagraphRun"));
     let old_fonts: Vec<E> = e.path(&["ResourceDict", "FontSet"]).and_then(E::as_array).map(<[E]>::to_vec).unwrap_or_default();
     // Fonts: keep the template's font list and append new PostScript names.
@@ -2072,8 +2079,23 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
             fonts.len() - 1
         }
     };
-    let mut sruns = Vec::new();
-    let mut slens = Vec::new();
+    // A model run splits where the template's runs do, so keys the model doesn't hold (no-break,
+    // language, ...) stay per character. The template's starts are offsets in the old text: one
+    // inside a surrogate pair of the new text can't be a cut, or the importer would read that
+    // run as a whole character.
+    let mut pair_halves = Vec::new();
+    let mut at16 = 0i64;
+    for c in ed_text.chars() {
+        if c.len_utf16() == 2 {
+            pair_halves.push(at16.saturating_add(1));
+        }
+        at16 = at16.saturating_add(c.len_utf16() as i64);
+    }
+    // Each output run is a piece of a model run: the model run (`models`: its regenerated run and
+    // the index of its style), the template run it keeps keys from, whether it starts the model
+    // run, and its UTF-16 length.
+    let mut models = Vec::new();
+    let mut pieces = Vec::new();
     let mut offset = 0i64;
     for (ri, pair, n) in pair_runs(&ed_text, &runs) {
         let Some(r) = runs.get(ri) else { continue };
@@ -2081,34 +2103,69 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
         let mut data = style_sheet_data(&r.style, fi, k);
         data.set("AutoKerning", E::Bool(pair.0));
         data.set("Kerning", E::Int(pair.1));
-        let run = E::Dict(vec![("StyleSheet".into(), E::Dict(vec![("StyleSheetData".into(), data)]))]);
-        let mut run = match run_at(&old_styles, offset) {
-            Some(old) => ed::merge(&old, run),
-            None => run,
+        let end = offset.saturating_add(n as i64);
+        let first = old_styles.partition_point(|(start, _)| *start <= offset);
+        let cuts = old_styles.get(first..).unwrap_or_default().iter().map(|(start, _)| *start).take_while(|s| *s < end).filter(|s| pair_halves.binary_search(s).is_err());
+        let mut from = offset;
+        for to in cuts.chain([end]) {
+            // Zero-length template runs start where the next one does: no piece of their own.
+            if to <= from && to != end {
+                continue;
+            }
+            pieces.push((models.len(), run_index(&old_styles, from), from == offset, to.saturating_sub(from)));
+            from = to;
+        }
+        models.push((E::Dict(vec![("StyleSheet".into(), E::Dict(vec![("StyleSheetData".into(), data)]))]), ri));
+        offset = end;
+    }
+    // Every piece copies its template run's keys: within the copy budget, whole, else compacted.
+    let old_style_runs: Vec<&E> = old_styles.iter().map(|(_, r)| r).collect();
+    let kept = copy_budget::affordable(&old_style_runs, &["StyleSheet", "StyleSheetData"], pieces.iter().map(|p| p.1));
+    let mut sruns: Vec<E> = Vec::new();
+    let mut slens: Vec<E> = Vec::new();
+    for (mi, old, starts_model_run, len) in pieces {
+        let Some((model, ri)) = models.get(mi) else { continue };
+        let mut run = match old.and_then(|i| kept.get(i)).and_then(Option::as_ref) {
+            Some(old) => ed::merge(old, model.clone()),
+            None => model.clone(),
         };
         // OpenType keys are written only when on; one the file had on but the model has off is
         // switched off rather than kept from the merge.
         if let Some(data) = run.get_mut("StyleSheet").and_then(|s| s.get_mut("StyleSheetData")) {
+            let features = runs.get(*ri).map(|r| r.style.features.as_slice()).unwrap_or_default();
             for (key, tag) in OPENTYPE_KEYS {
-                if data.get(key).is_some() && !r.style.features.iter().any(|f| f.tag == tag && f.value > 0) {
+                if data.get(key).is_some() && !features.iter().any(|f| f.tag == tag && f.value > 0) {
                     data.set(key, E::Bool(false));
                 }
             }
         }
-        sruns.push(run);
-        slens.push(E::Int(n as i64));
-        offset = offset.saturating_add(n as i64);
+        match (sruns.last(), slens.last_mut()) {
+            (Some(last), Some(E::Int(n))) if *last == run && !starts_model_run => *n = n.saturating_add(len),
+            _ => {
+                sruns.push(run);
+                slens.push(E::Int(len));
+            }
+        }
     }
-    let mut pruns = Vec::new();
-    let mut plens = Vec::new();
+    // Paragraphs keep the keys of the template paragraph their text starts in.
+    let mut para_at = Vec::with_capacity(paras.len());
     let mut at = 0usize;
+    let mut at16 = 0i64;
     for (i, p) in paras.iter().enumerate() {
-        let piece = &text[at..at + p.len];
-        at += p.len;
+        let piece = text.get(at..at.saturating_add(p.len)).unwrap_or_default();
+        at = at.saturating_add(p.len);
         let mut n = utf16_len(piece);
         if i + 1 == paras.len() {
             n += 1;
         }
+        para_at.push((run_index(&old_paras, at16), n));
+        at16 = at16.saturating_add(n);
+    }
+    let old_para_runs: Vec<&E> = old_paras.iter().map(|(_, r)| r).collect();
+    let kept = copy_budget::affordable(&old_para_runs, &["ParagraphSheet", "Properties"], para_at.iter().map(|p| p.0));
+    let mut pruns = Vec::new();
+    let mut plens = Vec::new();
+    for (p, (old, n)) in paras.iter().zip(para_at) {
         // The model has no leading type: a run keeps the one it was read with (older files use
         // 1, top-to-top), else the normal sheet's.
         let mut props = paragraph_properties(&p.style, k);
@@ -2116,9 +2173,8 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
             d.retain(|(key, _)| key != "LeadingType");
         }
         let run = E::Dict(vec![("ParagraphSheet".into(), E::Dict(vec![("DefaultStyleSheet".into(), E::Int(0)), ("Properties".into(), props)]))]);
-        let start = plens.iter().filter_map(E::as_i64).sum::<i64>();
-        pruns.push(match run_at(&old_paras, start) {
-            Some(old) => ed::merge(&old, run),
+        pruns.push(match old.and_then(|i| kept.get(i)).and_then(Option::as_ref) {
+            Some(old) => ed::merge(old, run),
             None => run,
         });
         plens.push(E::Int(n));

@@ -56,6 +56,7 @@ pub fn sample_stops(stops: &[(f32, [f32; 4])], t: f32) -> [f32; 4] {
 }
 
 /// Composites `color(i)` over `area` of the surface with per-pixel coverage.
+#[allow(clippy::too_many_arguments)]
 fn composite_area(
     s: &mut Surface,
     area: Rect,
@@ -64,11 +65,14 @@ fn composite_area(
     color: impl Fn(i32, i32) -> [f32; 4] + Sync,
     lock_transparency: bool,
     inks: Option<[f32; 4]>,
+    float_unclamped: bool,
 ) {
     // Composite tile by tile (in parallel on native); tiles with zero coverage are left untouched,
     // so their copy-on-write storage (and GPU residency) survives.
     let fmt = s.format();
     let n = fmt.channels();
+    // A 32-bit RGB gradient keeps its blend's values outside 0..1 (#18661).
+    let float_rgb = float_unclamped && fmt.sample == photosplice_color::SampleType::F32 && fmt.mode == photosplice_color::ColorMode::Rgb;
     let tiles: Vec<Rect> = area.tiles().map(|tc| tc.rect().intersect(&area)).filter(|r| !r.is_empty()).collect();
     let src: &Surface = s;
     let work = |r: &Rect| -> Option<(Rect, Vec<f32>)> {
@@ -89,7 +93,11 @@ fn composite_area(
                 let i = ((y - r.y0) as usize * w + (x - r.x0) as usize) * n;
                 let px = &mut region[i..i + n];
                 let d = photosplice_raster::to_rgba(&fmt, px);
-                let mut o = blend::composite(blend_mode, d, color(x, y), k);
+                let c = color(x, y);
+                let mut o = match float_rgb.then(|| blend_unclamped(blend_mode, rgb(d), rgb(c))).flatten() {
+                    Some(b) => composite_blended(b, d, c, k),
+                    None => blend::composite(blend_mode, d, c, k),
+                };
                 if lock_transparency {
                     o[3] = d[3];
                 }
@@ -154,7 +162,81 @@ pub fn paint_gradient(
         },
         lock_transparency,
         None,
+        true,
     );
+}
+
+fn rgb(c: [f32; 4]) -> [f32; 3] {
+    [c[0], c[1], c[2]]
+}
+
+/// The 32-bit RGB gradient's blend (#18661): the plain formulas on the stored floats, nothing
+/// clamped, as Reference does. Divide by a source of exactly 0 gives `b × 2^39` (a base of 0 stays
+/// 0); Hue, Saturation, Color and Luminosity are SetLum / SetSat without ClipColor. `None` for the
+/// modes that weren't measured, which keep [`blend::composite`].
+fn blend_unclamped(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> Option<[f32; 3]> {
+    fn lum(c: [f32; 3]) -> f32 {
+        0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+    }
+    fn set_lum(c: [f32; 3], l: f32) -> [f32; 3] {
+        let d = l - lum(c);
+        c.map(|v| v + d)
+    }
+    fn sat(c: [f32; 3]) -> f32 {
+        c[0].max(c[1]).max(c[2]) - c[0].min(c[1]).min(c[2])
+    }
+    fn set_sat(c: [f32; 3], s: f32) -> [f32; 3] {
+        let mut i = [0, 1, 2];
+        i.sort_by(|&a, &b| c[a].total_cmp(&c[b]));
+        let (lo, mid, hi) = (i[0], i[1], i[2]);
+        let mut out = [0.0; 3];
+        if c[hi] > c[lo] {
+            out[mid] = (c[mid] - c[lo]) * s / (c[hi] - c[lo]);
+            out[hi] = s;
+        }
+        out
+    }
+    let each = |f: fn(f32, f32) -> f32| Some(std::array::from_fn(|i| f(cb[i], cs[i])));
+    match mode {
+        BlendMode::Darken => each(f32::min),
+        BlendMode::Lighten => each(f32::max),
+        BlendMode::Multiply => each(|b, s| b * s),
+        BlendMode::Difference => each(|b, s| (b - s).abs()),
+        BlendMode::LinearDodge => each(|b, s| b + s),
+        BlendMode::Subtract => each(|b, s| b - s),
+        BlendMode::Divide => each(|b, s| {
+            if s != 0.0 {
+                b / s
+            } else if b == 0.0 {
+                0.0
+            } else {
+                b * 2f32.powi(39)
+            }
+        }),
+        BlendMode::Hue => Some(set_lum(set_sat(cs, sat(cb)), lum(cb))),
+        BlendMode::Saturation => Some(set_lum(set_sat(cb, sat(cs)), lum(cb))),
+        BlendMode::Color => Some(set_lum(cs, lum(cb))),
+        BlendMode::Luminosity => Some(set_lum(cb, lum(cs))),
+        _ => None,
+    }
+}
+
+/// [`blend::composite`] with the blend result `b` already worked out (W3C source-over).
+fn composite_blended(b: [f32; 3], backdrop: [f32; 4], source: [f32; 4], coverage: f32) -> [f32; 4] {
+    let (ab, a_s) = (backdrop[3], source[3] * coverage);
+    if a_s <= 0.0 {
+        return backdrop;
+    }
+    let ao = a_s + ab * (1.0 - a_s);
+    if ao <= 0.0 {
+        return [0.0; 4];
+    }
+    // Over a transparent pixel the result is the source; its hidden colour must not reach `b`'s
+    // term as inf × 0.
+    if ab <= 0.0 {
+        return [source[0], source[1], source[2], ao];
+    }
+    [0, 1, 2, 3].map(|i| if i == 3 { ao } else { ((1.0 - a_s) * ab * backdrop[i] + (1.0 - ab) * a_s * source[i] + a_s * ab * b[i]) / ao })
 }
 
 /// Paint bucket: fills the region similar to the seed pixel (on the layer's
@@ -252,8 +334,13 @@ pub fn bucket_fill_region_inks(
         src,
         lock_transparency,
         inks,
+        false,
     );
 }
+
+#[cfg(test)]
+#[path = "gradient_32bit_unclamped_tests.rs"]
+mod gradient_32bit_unclamped_tests;
 
 #[cfg(test)]
 mod tests {

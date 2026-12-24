@@ -1375,6 +1375,24 @@ impl Document {
         (1..=names.len() + 1).map(|n| format!("{base} {n}")).find(|n| !names.contains(n.as_str())).unwrap_or_else(|| base.to_string())
     }
 
+    /// The "Layer N" a new plain layer is suggested: N is one above the highest number among the
+    /// top-level names that are exactly "Layer <number>", or 1 when no top-level layer has such a
+    /// name (upstream #17366, measured). Only Layer › New › Layer uses this; other callers keep
+    /// [`Self::next_layer_name`]. Whether numbered layers inside groups count is unmeasured, so
+    /// nested names don't raise the count; a nested layer already holding the suggested name
+    /// moves it up to the next free number, so layers made one after another inside a group
+    /// still get Layer 1, Layer 2. A number too large to hold is not counted.
+    pub fn next_layer_suggestion(&self) -> String {
+        let highest = self.layers.iter().filter_map(|l| l.name.strip_prefix("Layer ")).filter_map(|digits| digits.parse::<u64>().ok()).max();
+        let first = highest.unwrap_or(0).saturating_add(1);
+        let names: std::collections::HashSet<&str> = self.walk().into_iter().map(|(_, _, l)| l.name.as_str()).collect();
+        // At most `names.len() + 1` candidates are needed.
+        (0..=names.len() as u64)
+            .map(|k| format!("Layer {}", first.saturating_add(k)))
+            .find(|n| !names.contains(n.as_str()))
+            .unwrap_or_else(|| format!("Layer {first}"))
+    }
+
     /// Name for a copy of a layer named `name`, unique in the document: "Layer 1 copy", then
     /// "Layer 1 copy 2", "Layer 1 copy 3"… A name that already ends in "copy" (or "copy N") is
     /// numbered from its root rather than growing another "copy".

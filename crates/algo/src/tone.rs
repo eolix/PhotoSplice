@@ -170,12 +170,14 @@ pub struct HdrToning {
     pub radius: f32,
     /// Edge glow strength 0.1..=4.
     pub strength: f32,
-    /// 0.1..=2 (1 = neutral; lower = more contrast).
+    /// 0.01..=9.99 (1 = neutral; lower = more contrast).
     pub gamma: f32,
     /// -5..=5 stops.
     pub exposure: f32,
     /// -100..=300 %.
     pub detail: f32,
+    /// Accepted, and has no effect: Reference's Shadow changed neither measured document, and
+    /// what it does on high-dynamic-range data isn't measured yet (#14724).
     pub shadow: f32,
     pub highlight: f32,
     /// -100..=100.
@@ -188,8 +190,10 @@ pub struct HdrToning {
 impl Default for HdrToning {
     fn default() -> Self {
         HdrToning {
-            radius: 30.0,
-            strength: 0.5,
+            // What Reference's Local Adaptation takes for values a scripted call leaves out, at
+            // every document size (radius 16, threshold 0.23); the rest below match it too.
+            radius: 16.0,
+            strength: 0.23,
             gamma: 1.0,
             exposure: 0.0,
             detail: 30.0,
@@ -218,11 +222,64 @@ fn curve_eval(pts: &[(f32, f32)], x: f32) -> f32 {
     pts[pts.len() - 1].1
 }
 
+/// HDR Toning's Highlight on the tone-mapped luminance (#14724): `l + c·l³`, so -100 compresses
+/// the highlights and +100 lifts them (the sign used to be the other way round). +100 is c = 0.5.
+/// -100 is c = -1/3, the strongest darkening whose slope stays at or above 0 up to white, so a
+/// brighter input never comes out darker: the bare cubic at c = -0.5 turned back down past 0.82
+/// and went black past 1.41. White comes out at 2/3, near Reference's 253 → 156. A darkening
+/// holds its peak past the turning point 1/√(-3c), which is 1.0 at -100 and further out for milder
+/// settings, so a high-dynamic-range value above 1.0 still maps below white while it can.
+#[derive(Clone, Copy)]
+pub(crate) struct HdrHighlight {
+    c: f64,
+    knee: f64,
+}
+
+impl HdrHighlight {
+    pub(crate) fn new(highlight: f32) -> Self {
+        let h = f64::from(highlight);
+        let c = if h < 0.0 { h / 300.0 } else { h / 200.0 };
+        Self { c, knee: if c < 0.0 { (-1.0 / (3.0 * c)).sqrt() } else { f64::INFINITY } }
+    }
+
+    pub(crate) fn apply(self, l: f64) -> f64 {
+        if self.c == 0.0 || l.is_nan() {
+            return l;
+        }
+        let l = l.min(self.knee);
+        l + self.c * l.powi(3)
+    }
+}
+
 /// Local adaptation tone mapping (Durand–Dorsey style base/detail split in log luminance): the
-/// blurred log luminance (radius) is the base layer, compressed toward its mean by `strength`;
-/// detail is boosted; then exposure, gamma, shadow/highlight lift, the toning curve, and
-/// vibrance/saturation. Like Photoshop the result is a flattened, low-dynamic-range image.
+/// blurred log luminance (radius) is the base layer, compressed by `strength` toward its brightest
+/// value, which becomes white, so an ordinary image is stretched to the full range and its dark
+/// tones are lifted (#14723); the detail (log luminance less the base, boosted by `detail`) is
+/// compressed with it, so a darker tone never comes out brighter on a smooth gradient; then
+/// exposure, gamma, the highlight curve, the toning curve, and vibrance/saturation. Like
+/// Reference the result is a flattened, low-dynamic-range image.
 pub fn hdr_toning(px: &mut [[f32; 4]], w: usize, h: usize, p: &HdrToning) {
+    local_adaptation(px, w, h, p, Anchor::White);
+}
+
+/// Merge to HDR Pro's Local Adaptation until the merge moves to Reference's radiance and
+/// [`hdr_toning`] (#14023, #14021): the base is compressed toward its mean, which stays put, and
+/// the detail is not compressed. On today's merge radiance this is closer to Reference than the
+/// white-anchored map (#14723).
+pub(crate) fn hdr_toning_mean_anchored(px: &mut [[f32; 4]], w: usize, h: usize, p: &HdrToning) {
+    local_adaptation(px, w, h, p, Anchor::Mean);
+}
+
+/// The log luminance a Local Adaptation base is compressed toward.
+#[derive(Clone, Copy)]
+enum Anchor {
+    /// The brightest visible base, which becomes white.
+    White,
+    /// The mean visible base, which stays put.
+    Mean,
+}
+
+fn local_adaptation(px: &mut [[f32; 4]], w: usize, h: usize, p: &HdrToning, anchor: Anchor) {
     if px.is_empty() {
         return;
     }
@@ -233,14 +290,23 @@ pub fn hdr_toning(px: &mut [[f32; 4]], w: usize, h: usize, p: &HdrToning) {
     });
     let mut base = logl.clone();
     gauss_blur_n(&mut base, w, h, 1, p.radius.max(1.0) / 2.0);
-    let n = px.iter().filter(|q| q[3] > 0.0).count().max(1) as f32;
-    let mean = base.iter().zip(px.iter()).filter(|(_, q)| q[3] > 0.0).map(|(b, _)| *b).sum::<f32>() / n;
-    let compress = 1.0 / (1.0 + p.strength.max(0.0));
+    // Only visible pixels are toned, so only they set the anchor.
+    let visible = || base.iter().zip(px.iter()).filter(|(_, q)| q[3] > 0.0).map(|(b, _)| *b);
+    let (anchor_log, compress) = match anchor {
+        // Fitted to Reference's samples (#14723): Strength 0.5296 compresses the base's log range
+        // to about 0.39 of its span.
+        Anchor::White => (visible().fold(f32::NEG_INFINITY, f32::max), 1.0 / (1.0 + 3.0 * p.strength.max(0.0))),
+        Anchor::Mean => {
+            let n = visible().count().max(1) as f32;
+            (visible().sum::<f32>() / n, 1.0 / (1.0 + p.strength.max(0.0)))
+        }
+    };
     let detail = 1.0 + p.detail / 100.0;
     let exposure = 2f32.powf(p.exposure);
-    let gamma = p.gamma.clamp(0.1, 4.0);
+    let gamma = p.gamma.clamp(0.01, 9.99);
     let mut sorted = p.curve.clone();
     sorted.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let highlight = HdrHighlight::new(p.highlight);
     // Per-pixel tone map: embarrassingly parallel (base/logl read by index).
     par_rows(px, w, 1, |y, row| {
         for (x, q) in row.iter_mut().enumerate() {
@@ -250,11 +316,18 @@ pub fn hdr_toning(px: &mut [[f32; 4]], w: usize, h: usize, p: &HdrToning) {
             }
             let c = [q[0], q[1], q[2]];
             let l0 = luma(c).max(0.0) + EPS;
-            let new_log = mean + (base[i] - mean) * compress + (logl[i] - base[i]) * detail;
+            let new_log = match anchor {
+                Anchor::White => ((base[i] - anchor_log) + (logl[i] - base[i]) * detail) * compress,
+                Anchor::Mean => anchor_log + (base[i] - anchor_log) * compress + (logl[i] - base[i]) * detail,
+            };
             // The contract is "lower = more contrast", i.e. gamma is the divisor of
             // the exponent, matching the crate's other gamma controls (hdr.rs, proof_sim.rs).
             let mut l1 = (new_log.exp() * exposure).max(0.0).powf(1.0 / gamma);
-            l1 += p.shadow / 100.0 * (1.0 - l1).powi(3) * 0.5 - p.highlight / 100.0 * l1.powi(3) * 0.5;
+            l1 = highlight.apply(f64::from(l1)) as f32;
+            // A tone past f32 (a low Gamma or a strong local contrast) saturates at white (#14723).
+            if !l1.is_finite() {
+                l1 = if l1.is_nan() { 0.0 } else { l1.signum() };
+            }
             l1 = curve_eval(&sorted, l1.clamp(0.0, 1.0));
             let ratio = l1 / l0;
             let mut out = c.map(|v| v * ratio);
@@ -328,3 +401,9 @@ mod tests {
         assert!(luma([px[2][0], px[2][1], px[2][2]]) > luma([px[38][0], px[38][1], px[38][2]]));
     }
 }
+
+#[cfg(test)]
+mod hdr_toning_highlight_tests;
+
+#[cfg(test)]
+mod hdr_toning_range_tests;

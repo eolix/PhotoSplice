@@ -15,7 +15,7 @@
 //! model); colour-space-specific work happens in the callbacks.
 
 use photosplice_color::{BlendMode, PixelFormat};
-use photosplice_geom::Rect;
+use photosplice_geom::{Rect, TILE_SIZE};
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 
 use crate::{Dab, Stroke, dab_coverage, dabs};
@@ -176,6 +176,39 @@ pub fn apply_coverage(
     paint: &Region,
     blend: BlendMode,
 ) -> Rect {
+    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, blend, false)
+}
+
+/// [`apply_coverage`] for the History Brush (#14701): in Normal mode the paint image *replaces*
+/// the pixels at the per-pixel weight (a premultiplied mix, alpha included), so a transparent
+/// source pixel clears what is there instead of leaving it under the restored pixels. Other
+/// modes, locked transparency and targets without alpha composite as [`apply_coverage`] does.
+#[allow(clippy::too_many_arguments)]
+pub fn restore_coverage(
+    target: &mut Surface,
+    rect: Rect,
+    cov: &[f32],
+    opacity: f32,
+    selection: Option<&Surface>,
+    lock_transparency: bool,
+    paint: &Region,
+    blend: BlendMode,
+) -> Rect {
+    composite_coverage(target, rect, cov, opacity, selection, lock_transparency, paint, blend, true)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn composite_coverage(
+    target: &mut Surface,
+    rect: Rect,
+    cov: &[f32],
+    opacity: f32,
+    selection: Option<&Surface>,
+    lock_transparency: bool,
+    paint: &Region,
+    blend: BlendMode,
+    replace: bool,
+) -> Rect {
     if rect.is_empty() {
         return Rect::EMPTY;
     }
@@ -198,7 +231,10 @@ pub fn apply_coverage(
         }
         let src = paint.px(x, y);
         if blend == BlendMode::Normal {
-            over_native(&fmt, px, src, k, lock_transparency);
+            match a {
+                Some(a) if replace && !lock_transparency => mix_premultiplied(px, src, a, k),
+                _ => over_native(&fmt, px, src, k, lock_transparency),
+            }
         } else {
             let d = to_rgba(&fmt, px);
             let s = to_rgba(&fmt, src);
@@ -220,7 +256,8 @@ pub fn apply_coverage(
 ///
 /// The working copy covers the stroke bounds grown by `halo` pixels so neighbourhood effects (blur,
 /// sharpen) can read around each dab; only the stroke bounds are written back. With
-/// `lock_transparency`, alpha is preserved. Returns the damaged rectangle.
+/// `lock_transparency`, alpha is preserved. Returns the damaged rectangle, or [`StrokeTooLarge`]
+/// when the working copy would not fit the budget (nothing is painted).
 pub fn apply_dab_stroke(
     target: &mut Surface,
     stroke: &Stroke,
@@ -228,21 +265,118 @@ pub fn apply_dab_stroke(
     lock_transparency: bool,
     halo: i32,
     mut effect: impl FnMut(&mut Region, &Footprint),
-) -> Rect {
+) -> Result<Rect, StrokeTooLarge> {
     let ds = dabs(stroke);
     if ds.is_empty() {
-        return Rect::EMPTY;
+        return Ok(Rect::EMPTY);
     }
     let ctx = crate::BrushContext::new(&stroke.brush);
     let bounds = ds.iter().fold(Rect::EMPTY, |r, d| r.union(&ctx.dab_rect(d, false)));
-    let outer = Rect::new(bounds.x0 - halo, bounds.y0 - halo, bounds.x1 + halo, bounds.y1 + halo);
-    let orig = Region::read(target, outer);
-    let mut work = orig.clone();
+    let outer = Rect::new(
+        bounds.x0.saturating_sub(halo),
+        bounds.y0.saturating_sub(halo),
+        bounds.x1.saturating_add(halo),
+        bounds.y1.saturating_add(halo),
+    );
+    // The working copy is dense over the whole stroke rectangle, so two distant dabs ask for the
+    // area between them. Refuse before reading it (#11070).
+    if !fits_dab_stroke_budget(outer, target.channels()) {
+        return Err(StrokeTooLarge);
+    }
+    // One dense working plane over the grown bounds and nothing else: the originals stay in
+    // `target`, which no effect writes, and the mix-back re-reads them a tile row at a time. An
+    // `orig` plane and a cropped mix buffer used to ride along and dominated a long thin stroke's
+    // memory (#11135).
+    let mut work = Region::read(target, outer);
     for (i, d) in ds.iter().enumerate() {
         effect(&mut work, &ctx.footprint(d, i));
     }
-    mix_back(target, &orig, &work, bounds, stroke.brush.opacity, selection, lock_transparency);
-    bounds
+    mix_back_banded(target, &work, bounds, stroke.brush.opacity, selection, lock_transparency);
+    Ok(bounds)
+}
+
+/// A sequential-dab stroke whose dense working copy would exceed the memory budget.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StrokeTooLarge;
+
+impl std::fmt::Display for StrokeTooLarge {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("stroke too large")
+    }
+}
+
+impl std::error::Error for StrokeTooLarge {}
+
+/// Bytes a sequential-dab stroke's dense working copy over the grown stroke rectangle may take,
+/// `f32` samples. The mix back adds at most one tile row of the stroke bounds (#11135).
+const MAX_DAB_STROKE_BYTES: u64 = if cfg!(target_pointer_width = "64") { 4 << 30 } else { 1 << 30 };
+
+/// Whether [`apply_dab_stroke`]'s `channels`-deep working plane over `outer` fits [`MAX_DAB_STROKE_BYTES`].
+fn fits_dab_stroke_budget(outer: Rect, channels: usize) -> bool {
+    (outer.width() as u64)
+        .checked_mul(outer.height() as u64)
+        .and_then(|px| px.checked_mul(channels as u64)?.checked_mul(size_of::<f32>() as u64))
+        .is_some_and(|b| b <= MAX_DAB_STROKE_BYTES)
+}
+
+/// [`mix_back`] without keeping the originals: `target` still holds them untouched when this
+/// runs, so it walks `rect` in bands, reading each band of originals straight from `target`,
+/// mixing the working pixels over it at `opacity × selection`, and writing the band back. The
+/// arithmetic is bit-for-bit [`mix_back`]'s, with a band of scratch instead of a second full plane
+/// (#11135).
+///
+/// The bands follow the tile rows, so each tile of `target` is read and written once, as with a
+/// whole plane. The selection is read a row at a time (one tile lookup per tile run).
+fn mix_back_banded(target: &mut Surface, work: &Region, rect: Rect, opacity: f32, selection: Option<&Surface>, lock_transparency: bool) {
+    let fmt = target.format();
+    let a = alpha_index(&fmt);
+    let n = work.ch;
+    let w = rect.width() as usize;
+    let opacity = opacity.clamp(0.0, 1.0);
+    let mut band = Vec::new();
+    let mut sel_row = vec![1.0f32; if selection.is_some() { w } else { 0 }];
+    let mut y0 = rect.y0;
+    while y0 < rect.y1 {
+        // The start of the next tile row; saturating, so the last tile row of the plane ends there.
+        let y1 = (y0.div_euclid(TILE_SIZE) + 1).saturating_mul(TILE_SIZE).min(rect.y1);
+        let rows = Rect::new(rect.x0, y0, rect.x1, y1);
+        target.read_region_into(rows, &mut band);
+        for y in y0..y1 {
+            let row_off = (y - y0) as usize * w * n;
+            if let Some(s) = selection {
+                s.sample_row_strided(y, rect.x0, 1, 0, &mut sel_row);
+            }
+            for x in rect.x0..rect.x1 {
+                let sel = if selection.is_some() { sel_row.get((x - rect.x0) as usize).copied().unwrap_or(1.0) } else { 1.0 };
+                let k = opacity * sel;
+                if k <= 0.0 {
+                    continue;
+                }
+                let i = row_off + (x - rect.x0) as usize * n;
+                let Some(o) = band.get_mut(i..i + n) else { continue };
+                mix_px(o, work.px(x, y), a, k, lock_transparency);
+            }
+        }
+        target.write_region(rows, &band);
+        y0 = y1;
+    }
+}
+
+/// One pixel of the sequential-dab mix back: `o ← lerp(o, wv, k)`, premultiplied when alpha changes.
+#[inline]
+fn mix_px(o: &mut [f32], wv: &[f32], a: Option<usize>, k: f32, lock_transparency: bool) {
+    match a {
+        // Alpha changes: mix premultiplied, so colour under transparent pixels doesn't bleed in.
+        Some(a) if !lock_transparency => mix_premultiplied(o, wv, a, k),
+        _ => {
+            for (c, (o, w)) in o.iter_mut().zip(wv).enumerate() {
+                if lock_transparency && Some(c) == a {
+                    continue;
+                }
+                *o += (w - *o) * k;
+            }
+        }
+    }
 }
 
 /// Mix a sequential-dab stroke's working pixels `work` back over the original `orig` at
@@ -263,18 +397,7 @@ pub fn mix_back(target: &mut Surface, orig: &Region, work: &Region, rect: Rect, 
             let wv = work.px(x, y);
             let i = out.index(x, y) * n;
             let o = &mut out.data[i..i + n];
-            match a {
-                // Alpha changes: mix premultiplied, so colour under transparent pixels doesn't bleed in.
-                Some(a) if !lock_transparency => mix_premultiplied(o, wv, a, k),
-                _ => {
-                    for c in 0..n {
-                        if lock_transparency && Some(c) == a {
-                            continue;
-                        }
-                        o[c] += (wv[c] - o[c]) * k;
-                    }
-                }
-            }
+            mix_px(o, wv, a, k, lock_transparency);
         }
     }
     out.write(target);
@@ -285,12 +408,14 @@ pub fn mix_back(target: &mut Surface, orig: &Region, work: &Region, rect: Rect, 
 #[inline]
 pub fn mix_premultiplied(dst: &mut [f32], src: &[f32], a: usize, k: f32) {
     let (Some(&da), Some(&sa)) = (dst.get(a), src.get(a)) else { return };
-    let oa = da + (sa - da) * k;
+    // Weighted, not `d + (s - d) * k`: at k = 1 the destination drops out exactly, even for
+    // large 32-bit values (or a tiny alpha next to 1) where the difference would round away the source.
+    let oa = da * (1.0 - k) + sa * k;
     for (c, (d, s)) in dst.iter_mut().zip(src).enumerate() {
         if c == a {
             continue;
         }
-        *d = if oa > 1e-6 { (*d * da + (*s * sa - *d * da) * k) / oa } else { *d + (*s - *d) * k };
+        *d = if oa > 0.0 { (*d * da * (1.0 - k) + *s * sa * k) / oa } else { *d * (1.0 - k) + *s * k };
     }
     if let Some(d) = dst.get_mut(a) {
         *d = oa;
@@ -479,7 +604,8 @@ mod tests {
                     }
                 }
             }
-        });
+        })
+        .unwrap();
         assert!(seen.windows(2).all(|w| w[1] == w[0] + 1));
         assert!(s.pixel(20, 10)[0] > 0.1, "dabs accumulate");
         assert_eq!(s.pixel(40, 10)[0], 0.0, "outside the selection untouched");
@@ -493,7 +619,7 @@ mod tests {
             s.fill_rect(Rect::new(0, 0, 30, 40), &[1.0, 0.0, 0.0, 1.0]);
             let st = stroke(&[(20.0, 20.0), (70.0, 20.0)], 12.0, 1.0);
             let mut sm = Smudge::new(0.8, None, 12.0);
-            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp));
+            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp)).unwrap();
             // Red dragged to the right of the edge, fading with distance.
             let g = |x| s.pixel(x, 20)[1];
             assert!(g(35) < 0.5, "{fmt:?} {}", g(35));
@@ -503,7 +629,7 @@ mod tests {
             let mut s2 = Surface::new(fmt);
             s2.fill_rect(Rect::new(0, 0, 100, 40), &[1.0, 1.0, 1.0, 1.0]);
             let mut fg = Smudge::new(0.8, Some(vec![0.0, 0.0, 1.0, 1.0]), 12.0);
-            apply_dab_stroke(&mut s2, &st, None, false, 0, |w, fp| fg.dab(w, fp));
+            apply_dab_stroke(&mut s2, &st, None, false, 0, |w, fp| fg.dab(w, fp)).unwrap();
             assert!(s2.pixel(22, 20)[0] < 0.5);
         }
     }
@@ -516,7 +642,7 @@ mod tests {
             s.fill_rect(Rect::new(0, 0, 30, 40), &[1.0, 0.8, 0.0, 1.0]);
             let st = stroke(&[(20.0, 20.0), (70.0, 20.0)], 12.0, 0.5);
             let mut sm = Smudge::new(0.8, None, 12.0).with_alpha(Some(3));
-            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp));
+            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp)).unwrap();
             let mut smudged = 0;
             for x in 30..80 {
                 for y in 14..27 {
@@ -534,7 +660,7 @@ mod tests {
             let mut st = st.clone();
             st.brush.opacity = 0.5;
             let mut sm = Smudge::new(0.8, None, 12.0).with_alpha(Some(3));
-            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp));
+            apply_dab_stroke(&mut s, &st, None, false, 0, |w, fp| sm.dab(w, fp)).unwrap();
             let p = s.rgba(34, 20);
             assert!(p[3] > 0.02 && p[0] > 0.97, "{fmt:?}: {p:?}");
         }
@@ -552,6 +678,28 @@ mod tests {
         let mut d = [0.5, 0.5];
         mix_premultiplied(&mut d, &[1.0, 1.0], 7, 0.5);
         assert_eq!(d, [0.5, 0.5]);
+    }
+
+    #[test]
+    fn premultiplied_mix_at_full_weight_keeps_the_source_exactly() {
+        let mut d = [67_108_864.0, 0.0, 0.0, 1.0];
+        mix_premultiplied(&mut d, &[1.0, 0.0, 0.0, 1.0], 3, 1.0);
+        assert_eq!(d, [1.0, 0.0, 0.0, 1.0]);
+    }
+
+    #[test]
+    fn premultiplied_mix_keeps_colour_at_tiny_alpha() {
+        // Half of a barely-there 32-bit red over transparent black is still that red, not half of it.
+        let mut d = [0.0, 0.0, 0.0, 0.0];
+        mix_premultiplied(&mut d, &[1.0e6, 0.0, 0.0, 5.0e-7], 3, 0.5);
+        assert_eq!(d, [1.0e6, 0.0, 0.0, 2.5e-7]);
+    }
+
+    #[test]
+    fn premultiplied_mix_at_full_weight_keeps_a_tiny_source_alpha() {
+        let mut d = [0.0, 0.0, 0.0, 1.0];
+        mix_premultiplied(&mut d, &[1.0, 0.0, 0.0, 1.0e-8], 3, 1.0);
+        assert_eq!(d, [1.0, 0.0, 0.0, 1.0e-8]);
     }
 
     #[test]
@@ -586,6 +734,92 @@ mod tests {
                     "a hard tip painted only {farthest} px out, so the Full \
                      Size ring at {radius} px is never reached"
                 );
+            }
+        }
+    }
+
+    #[test]
+    fn a_dab_stroke_between_distant_points_is_refused_before_reading() {
+        assert!(fits_dab_stroke_budget(Rect::new(0, 0, 4096, 4096), 4));
+        assert!(!fits_dab_stroke_budget(Rect::new(0, 0, 300_000, 300_000), 1));
+        assert!(!fits_dab_stroke_budget(Rect::new(i32::MIN, i32::MIN, i32::MAX, i32::MAX), usize::MAX));
+        // Two small dabs 40000 px apart on both axes: a 1.6 Gpx working rectangle.
+        let mut s = Surface::new(PixelFormat::GRAY8);
+        let st = stroke(&[(0.0, 0.0), (40_000.0, 40_000.0)], 6.0, 1.0);
+        let mut called = false;
+        assert_eq!(apply_dab_stroke(&mut s, &st, None, false, 2, |_, _| called = true), Err(StrokeTooLarge));
+        assert!(!called);
+    }
+
+    /// `apply_dab_stroke` as it was before #11135: an `orig` plane, a cloned working plane and
+    /// the plane-based `mix_back`. Kept as the oracle for the banded commit.
+    fn three_plane_apply_dab_stroke(
+        target: &mut Surface,
+        stroke: &Stroke,
+        selection: Option<&Surface>,
+        lock: bool,
+        halo: i32,
+        mut effect: impl FnMut(&mut Region, &Footprint),
+    ) -> Rect {
+        let ds = dabs(stroke);
+        let ctx = crate::BrushContext::new(&stroke.brush);
+        let bounds = ds.iter().fold(Rect::EMPTY, |r, d| r.union(&ctx.dab_rect(d, false)));
+        let outer = Rect::new(bounds.x0 - halo, bounds.y0 - halo, bounds.x1 + halo, bounds.y1 + halo);
+        let orig = Region::read(target, outer);
+        let mut work = orig.clone();
+        for (i, d) in ds.iter().enumerate() {
+            effect(&mut work, &ctx.footprint(d, i));
+        }
+        mix_back(target, &orig, &work, bounds, stroke.brush.opacity, selection, lock);
+        bounds
+    }
+
+    /// #11135: the banded commit paints what the three-plane one did, bit for bit, on a stroke
+    /// whose bounds cross tile rows and columns at negative coordinates, over pixels partly in
+    /// missing tiles (a non-zero default pixel), with a graded selection, at every depth.
+    #[test]
+    fn apply_dab_stroke_matches_the_three_plane_commit() {
+        use photosplice_color::{ColorMode, SampleType};
+        let lab16 = PixelFormat { mode: ColorMode::Lab, sample: SampleType::U16, alpha: true };
+        let mut st = stroke(&[(-37.0, -251.0), (300.0, 513.0)], 24.0, 0.5);
+        let mut sel = Surface::new(PixelFormat::GRAY8);
+        let sel_rect = Rect::new(-60, -200, 150, 400);
+        let sel_px: Vec<f32> =
+            (sel_rect.y0..sel_rect.y1).flat_map(|y| (sel_rect.x0..sel_rect.x1).map(move |x| (x * 3 + y * 5).rem_euclid(17) as f32 / 16.0)).collect();
+        sel.write_region(sel_rect, &sel_px);
+        // Inverts each pixel towards `1 - v` by the dab's coverage.
+        let invert = |w: &mut Region, fp: &Footprint| {
+            let r = fp.rect.intersect(&w.rect);
+            for y in r.y0..r.y1 {
+                for x in r.x0..r.x1 {
+                    let k = fp.at(x, y);
+                    for v in w.px_mut(x, y) {
+                        *v += (1.0 - 2.0 * *v) * k;
+                    }
+                }
+            }
+        };
+        for fmt in [PixelFormat::RGBA8, PixelFormat::RGBA16, PixelFormat::RGBA32F, PixelFormat::GRAYA8, PixelFormat::GRAY8, PixelFormat::CMYKA8, lab16] {
+            let n = fmt.channels();
+            let mut base = Surface::with_default(fmt, &vec![0.25; n]);
+            // Painted only left of x = 200: the tiles right of it stay missing.
+            let fill = Rect::new(-80, -300, 200, 560);
+            let px: Vec<f32> = (fill.y0..fill.y1)
+                .flat_map(|y| (fill.x0..fill.x1).flat_map(move |x| (0..n as i32).map(move |c| (x * 7 + y * 13 + c * 31).rem_euclid(101) as f32 / 100.0)))
+                .collect();
+            base.write_region(fill, &px);
+            for (opacity, use_sel, lock) in [(1.0, false, false), (0.6, true, false), (0.6, true, true), (1.0, true, false)] {
+                st.brush.opacity = opacity;
+                let selection = if use_sel { Some(&sel) } else { None };
+                let mut want = base.clone();
+                let mut got = base.clone();
+                let want_rect = three_plane_apply_dab_stroke(&mut want, &st, selection, lock, 3, invert);
+                let got_rect = apply_dab_stroke(&mut got, &st, selection, lock, 3, invert).unwrap();
+                assert_eq!(got_rect, want_rect);
+                assert!(want_rect.y0 < -256 && want_rect.y1 > 512 && want_rect.x0 < 0 && want_rect.x1 > 256, "the stroke crosses tiles: {want_rect:?}");
+                let all = Rect::new(want_rect.x0 - 2, want_rect.y0 - 2, want_rect.x1 + 2, want_rect.y1 + 2);
+                let (w, g) = (want.read_region(all), got.read_region(all));
+                assert!(w.iter().map(|v| v.to_bits()).eq(g.iter().map(|v| v.to_bits())), "{fmt:?} opacity {opacity} selection {use_sel} lock {lock}");
             }
         }
     }

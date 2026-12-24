@@ -168,7 +168,34 @@ pub(crate) fn bicubic(t: f64) -> [f64; 4] {
 /// The result has the same format as `src`, with alpha added if `src` had none; pixels outside
 /// the warped quad are transparent.
 pub fn warp_surface(src: &Surface, src_rect: Rect, h: &Homography, interp: Interp) -> Result<Surface, photosplice_raster::AllocationError> {
-    warp(src, src_rect, h, interp, None, &Interrupt::NONE)
+    warp(src, src_rect, h, interp, None, &Interrupt::NONE, None)
+}
+
+/// [`warp_surface`] for content whose canvas is `canvas` (a smart object's source): a bicubic
+/// downscale's pre-reduction repeats the canvas edge instead of fading into transparency, so an
+/// opaque edge stays opaque where the placed edge falls on a pixel boundary (#16932).
+pub fn warp_surface_in_canvas(
+    src: &Surface,
+    src_rect: Rect,
+    h: &Homography,
+    interp: Interp,
+    canvas: Rect,
+) -> Result<Surface, photosplice_raster::AllocationError> {
+    warp(src, src_rect, h, interp, None, &Interrupt::NONE, Some(canvas))
+}
+
+/// [`warp_surface_in_canvas`] reporting progress per destination tile; `Ok(None)` once `ctl` is
+/// cancelled.
+pub fn warp_surface_in_canvas_with(
+    src: &Surface,
+    src_rect: Rect,
+    h: &Homography,
+    interp: Interp,
+    canvas: Rect,
+    ctl: &Interrupt,
+) -> Result<Option<Surface>, photosplice_raster::AllocationError> {
+    let out = warp(src, src_rect, h, interp, None, ctl, Some(canvas))?;
+    Ok((!ctl.cancelled()).then_some(out))
 }
 
 /// [`warp_surface`] reporting progress per destination tile; `Ok(None)` once `ctl` is cancelled.
@@ -179,7 +206,7 @@ pub fn warp_surface_with(
     interp: Interp,
     ctl: &Interrupt,
 ) -> Result<Option<Surface>, photosplice_raster::AllocationError> {
-    let out = warp(src, src_rect, h, interp, None, ctl)?;
+    let out = warp(src, src_rect, h, interp, None, ctl, None)?;
     Ok((!ctl.cancelled()).then_some(out))
 }
 
@@ -187,7 +214,21 @@ pub fn warp_surface_with(
 /// `clip` even when part of the source lies at or beyond the map's horizon (a Perspective Crop of a
 /// layer that reaches far past the crop quad), which would make the full warped extent unbounded.
 pub fn warp_surface_clipped(src: &Surface, src_rect: Rect, h: &Homography, interp: Interp, clip: Rect) -> Result<Surface, photosplice_raster::AllocationError> {
-    warp(src, src_rect, h, interp, Some(clip), &Interrupt::NONE)
+    warp(src, src_rect, h, interp, Some(clip), &Interrupt::NONE, None)
+}
+
+/// [`warp_surface_clipped`] for a layer of a document whose canvas is `canvas` (Perspective Crop):
+/// the Bicubic pre-reduction repeats the canvas edge instead of fading into transparency there, as
+/// Image Size's [`crate::resample::resize_surface_in_canvas`] does (#18072).
+pub fn warp_surface_clipped_in_canvas(
+    src: &Surface,
+    src_rect: Rect,
+    h: &Homography,
+    interp: Interp,
+    clip: Rect,
+    canvas: Rect,
+) -> Result<Surface, photosplice_raster::AllocationError> {
+    warp(src, src_rect, h, interp, Some(clip), &Interrupt::NONE, Some(canvas))
 }
 
 /// Is `q` (TL, TR, BR, BL) a usable Perspective Crop quad: finite, strictly convex with every
@@ -253,7 +294,8 @@ fn corner_bounds(corners: &[(f64, f64); 4]) -> Option<Rect> {
     Some(Rect::new(bx0, by0, bx1, by1))
 }
 
-/// A cancelled `ctl` skips the remaining tiles; the caller discards the result.
+/// A cancelled `ctl` skips the remaining tiles; the caller discards the result. With the content's
+/// `canvas`, a Bicubic pre-reduction repeats the canvas edge (#18072, #16932).
 fn warp(
     src: &Surface,
     src_rect: Rect,
@@ -261,6 +303,7 @@ fn warp(
     interp: Interp,
     clip: Option<Rect>,
     ctl: &Interrupt,
+    canvas: Option<Rect>,
 ) -> Result<Surface, photosplice_raster::AllocationError> {
     let mut fmt = src.format();
     let converted;
@@ -291,7 +334,13 @@ fn warp(
     // Bilinear samples the source directly, as Photoshop's does (exact at 50 % without a prefilter).
     if interp == Interp::Bicubic && scale < 0.999 && scale > 0.0 {
         let f = scale.max(1.0 / 64.0);
-        reduced = resize_surface(src, f, f, Resample::Bicubic);
+        // With the canvas, the pre-reduction repeats its edge instead of mixing in the default
+        // pixel, so content that fills the canvas to an edge keeps its edge colour and opacity
+        // (#18072, #16932); without one (a layer on its own) the outside stays transparent.
+        reduced = match canvas {
+            Some(c) => crate::resample::resize_surface_in_canvas(src, f, f, Resample::Bicubic, c),
+            None => resize_surface(src, f, f, Resample::Bicubic),
+        };
         src = &reduced;
         h = h.mul(&Homography([1.0 / f, 0.0, 0.0, 0.0, 1.0 / f, 0.0, 0.0, 0.0, 1.0]));
         src_rect = crate::resample::scaled_rect(src_rect, f, f);

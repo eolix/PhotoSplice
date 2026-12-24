@@ -237,6 +237,38 @@ fn render_shape_formats_and_paint() {
     assert_eq!(s.content_bounds(), Rect::new(1, 1, 5, 5));
 }
 
+/// A CMYK solid fill and stroke in a CMYK document keep their inks exactly (a 0/0/0/100 black
+/// stays plain black, not the rich black an RGB round trip separates); a pixel fully transparent
+/// holds no ink, so an alpha-free surface doesn't keep it.
+#[test]
+fn native_cmyk_shape_paint_keeps_its_inks() {
+    let cmyk = |c: [f32; 4], alpha: f32| Color { mode: photosplice_color::ColorMode::Cmyk, c, alpha };
+    let black = [0.0, 0.0, 0.0, 1.0];
+    let cyan = [1.0, 0.0, 0.0, 0.0];
+    let sh = ShapeLayer {
+        path: shapes::rect(2.0, 2.0, 10.0, 10.0),
+        fill: Some(Fill::Solid(cmyk(black, 1.0))),
+        stroke: Some(ShapeStroke { width: 2.0, paint: Fill::Solid(cmyk(cyan, 1.0)), ..Default::default() }),
+        ..Default::default()
+    };
+    for sample in SampleType::ALL {
+        let fmt = PixelFormat::new(photosplice_color::ColorMode::Cmyk, sample, true);
+        let s = render_shape(&sh, fmt, Rect::new(0, 0, 20, 20));
+        let close = |a: &[f32], b: &[f32]| a.iter().zip(b).all(|(x, y)| (x - y).abs() < 1e-3);
+        assert!(close(&s.pixel(7, 7), &[0.0, 0.0, 0.0, 1.0, 1.0]), "{sample:?} fill {:?}", s.pixel(7, 7));
+        assert!(close(&s.pixel(1, 7), &[1.0, 0.0, 0.0, 0.0, 1.0]), "{sample:?} stroke {:?}", s.pixel(1, 7));
+        assert_eq!(s.content_bounds(), Rect::new(1, 1, 13, 13));
+    }
+    let canvas = Rect::new(0, 0, 20, 20);
+    let opaque_free = PixelFormat::new(photosplice_color::ColorMode::Cmyk, SampleType::U8, false);
+    let clear = ShapeLayer { path: shapes::rect(2.0, 2.0, 10.0, 10.0), fill: Some(Fill::Solid(cmyk(cyan, 0.0))), ..Default::default() };
+    let s = render_shape(&clear, opaque_free, canvas);
+    assert_eq!(s.pixel(7, 7), vec![0.0; 4]);
+    assert!(s.content_bounds().is_empty());
+    let solid = ShapeLayer { fill: Some(Fill::Solid(cmyk(cyan, 1.0))), ..clear };
+    assert_eq!(render_shape(&solid, opaque_free, canvas).pixel(7, 7), cyan.to_vec());
+}
+
 #[test]
 fn gradient_fill_spans_bounds() {
     let sh = ShapeLayer {

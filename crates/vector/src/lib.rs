@@ -206,15 +206,18 @@ fn band_tiles(band: Rect, data: &[f32], channels: usize, keep: impl Fn(&[f32]) -
 }
 
 /// Runs `f` over the bands of `r` (in parallel groups on native targets) and writes the
-/// resulting pieces into `surface`.
+/// resulting pieces into `surface`. The workers convert colours in the CMYK space active on the
+/// calling thread (`photosplice_color::convert::with_cmyk_space`): a CMYK document's own profile
+/// rather than the built-in coated CMYK a worker thread has by default.
 fn render_bands(surface: &mut Surface, r: Rect, f: &(dyn Fn(Rect) -> Vec<(Rect, Vec<f32>)> + Sync)) {
     let bands = tile_bands(r);
     #[cfg(not(target_arch = "wasm32"))]
     {
         use rayon::prelude::*;
+        let space = photosplice_color::convert::active_cmyk_space();
         let group = rayon::current_num_threads().max(1) * 2;
         for chunk in bands.chunks(group) {
-            let parts: Vec<Vec<(Rect, Vec<f32>)>> = chunk.par_iter().map(|b| f(*b)).collect();
+            let parts: Vec<Vec<(Rect, Vec<f32>)>> = chunk.par_iter().map(|b| photosplice_color::convert::with_cmyk_space(space.as_ref(), || f(*b))).collect();
             for (tr, v) in parts.into_iter().flatten() {
                 surface.write_region(tr, &v);
             }
@@ -272,6 +275,10 @@ pub enum Paint {
     Pattern(PatternSource),
     /// Straight RGBA.
     Solid([f32; 4]),
+    /// Straight CMYK inks (1 = full ink) and a separate alpha: a CMYK solid colour, which a CMYK
+    /// document renders on its inks rather than through an RGB round trip (that turned a
+    /// 0/0/0/100 black into rich black).
+    Cmyk([f32; 4], f32),
     Gradient {
         /// Colour stops (sorted by location, straight RGBA).
         stops: Vec<(f32, [f32; 4])>,
@@ -313,6 +320,7 @@ impl Paint {
             [v[0], v[1], v[2], c.alpha]
         };
         match f {
+            Fill::Solid(c) if c.mode == ColorMode::Cmyk => Paint::Cmyk([c.c[0], c.c[1], c.c[2], c.c[3]], c.alpha),
             Fill::Solid(c) => Paint::Solid(rgba(c)),
             // No `..` here on purpose: a new gradient field must fail to compile until the
             // shape renderer honours it (the same sentinel the document/compositor pair uses).
@@ -348,6 +356,10 @@ impl Paint {
             Paint::None => [0.0; 4],
             Paint::Pattern(p) => p.0.at(px_of(x), px_of(y)),
             Paint::Solid(c) => *c,
+            Paint::Cmyk(inks, alpha) => {
+                let [r, g, b] = photosplice_color::convert::cmyk_to_rgb(*inks);
+                [r, g, b, *alpha]
+            }
             Paint::Gradient { style, angle, scale, reverse, offset, dither: dith, frame, .. } => {
                 let mut c = self.sample(gradient::gradient_t(*style, *angle, *scale, *reverse, *offset, *frame, x as f32, y as f32));
                 if *dith {
@@ -358,12 +370,27 @@ impl Paint {
         }
     }
 
+    /// Straight CMYK inks and alpha at pixel centre `(x, y)`: a CMYK paint's own inks, any other
+    /// paint's colour separated through the active CMYK space.
+    fn cmyka_at(&self, x: f64, y: f64) -> [f32; 5] {
+        if let Paint::Cmyk([c, m, y, k], alpha) = *self {
+            return [c, m, y, k, alpha];
+        }
+        let [r, g, b, alpha] = self.at(x, y);
+        let [c, m, y, k] = photosplice_color::convert::rgb_to_cmyk([r, g, b]);
+        [c, m, y, k, alpha]
+    }
+
     /// Straight RGBA at gradient position `t` (`0..=1`); a solid paint's colour (a pattern,
     /// which has no gradient position, is transparent).
     pub fn sample(&self, t: f32) -> [f32; 4] {
         match self {
             Paint::None | Paint::Pattern(_) => [0.0; 4],
             Paint::Solid(c) => *c,
+            Paint::Cmyk(inks, alpha) => {
+                let [r, g, b] = photosplice_color::convert::cmyk_to_rgb(*inks);
+                [r, g, b, *alpha]
+            }
             Paint::Gradient { stops, mids, opacity, .. } => gradient::sample(stops, mids, opacity, t),
         }
     }
@@ -550,16 +577,25 @@ impl CompiledShape {
 
     /// Straight RGBA for every pixel of `rect`.
     pub fn render_rgba(&self, rect: Rect) -> Vec<[f32; 4]> {
+        self.render_components(rect, Paint::at)
+    }
+
+    /// Every pixel of `rect` as `N` straight components, the last one alpha, with each paint read
+    /// through `at` (straight RGBA, or CMYK inks for a CMYK document's native render).
+    fn render_components<const N: usize>(&self, rect: Rect, at: impl Fn(&Paint, f64, f64) -> [f32; N]) -> Vec<[f32; N]> {
         let n = rect.width() as usize * rect.height() as usize;
-        let mut out = vec![[0.0f32; 4]; n];
+        let mut out = vec![[0.0f32; N]; n];
+        let alpha = N.saturating_sub(1);
         let w = rect.width() as usize;
         if let Some((r, paint)) = &self.fill {
             let cov = r.render(rect);
             for (i, (o, c)) in out.iter_mut().zip(&cov).enumerate() {
                 if *c > 0.0 {
                     let (x, y) = ((rect.x0 + (i % w) as i32) as f64 + 0.5, (rect.y0 + (i / w) as i32) as f64 + 0.5);
-                    let mut p = paint.at(x, y);
-                    p[3] *= c;
+                    let mut p = at(paint, x, y);
+                    if let Some(a) = p.get_mut(alpha) {
+                        *a *= c;
+                    }
                     *o = p;
                 }
             }
@@ -581,8 +617,8 @@ impl CompiledShape {
                     continue;
                 }
                 let (x, y) = ((rect.x0 + (i % w) as i32) as f64 + 0.5, (rect.y0 + (i / w) as i32) as f64 + 0.5);
-                let s = paint.at(x, y);
-                let mut sa = s[3] * c * opacity;
+                let s = at(paint, x, y);
+                let mut sa = s.get(alpha).copied().unwrap_or(0.0) * c * opacity;
                 let split = area.as_ref().map(|(a, inside)| (a.get(i).copied().unwrap_or(0.0), *inside));
                 let split = match split {
                     Some((a, inside)) if soft => {
@@ -597,34 +633,34 @@ impl CompiledShape {
                             continue;
                         }
                         // The fill's own alpha before the path's coverage scaled it.
-                        let fa = (o[3] / a).min(1.0);
+                        let fa = (o[alpha] / a).min(1.0);
                         let ia = sa + fa * (1.0 - sa);
                         if ia > 0.0 {
-                            for k in 0..3 {
+                            for k in 0..alpha {
                                 o[k] = (s[k] * sa + o[k] * fa * (1.0 - sa)) / ia;
                             }
                         }
-                        o[3] = ia * a;
+                        o[alpha] = ia * a;
                     }
                     Some((a, false)) => {
                         let sa = sa * (1.0 - a).max(0.0);
-                        let t = o[3] + sa;
+                        let t = o[alpha] + sa;
                         if t > 0.0 {
-                            for k in 0..3 {
-                                o[k] = (o[k] * o[3] + s[k] * sa) / t;
+                            for k in 0..alpha {
+                                o[k] = (o[k] * o[alpha] + s[k] * sa) / t;
                             }
                         }
-                        o[3] = t.min(1.0);
+                        o[alpha] = t.min(1.0);
                     }
                     None => {
-                        let da = o[3];
+                        let da = o[alpha];
                         let a = sa + da * (1.0 - sa);
                         if a > 0.0 {
-                            for k in 0..3 {
+                            for k in 0..alpha {
                                 o[k] = (s[k] * sa + o[k] * da * (1.0 - sa)) / a;
                             }
                         }
-                        o[3] = a;
+                        o[alpha] = a;
                     }
                 }
             }
@@ -639,7 +675,23 @@ impl CompiledShape {
         let Some(b) = self.bounds else { return s };
         let area = b.intersect(&clip);
         let ch = format.channels();
+        // A CMYK solid fill or stroke in a CMYK document renders on its inks, exactly as given.
+        let native_cmyk = format.mode == ColorMode::Cmyk
+            && (self.fill.as_ref().is_some_and(|(_, paint)| matches!(paint, Paint::Cmyk(..)))
+                || self.stroke.as_ref().is_some_and(|(_, paint, _)| matches!(paint, Paint::Cmyk(..))));
         render_bands(&mut s, area, &|band| {
+            if native_cmyk {
+                let mut cmyka = self.render_components(band, Paint::cmyka_at);
+                // Fully transparent pixels hold no ink: an alpha-free surface keeps no trace of them.
+                for pixel in &mut cmyka {
+                    if pixel[4] <= 0.0 {
+                        *pixel = [0.0; 5];
+                    }
+                }
+                let vals: Vec<f32> = cmyka.iter().flat_map(|p| p.iter().take(ch).copied()).collect();
+                let alpha = format.alpha;
+                return band_tiles(band, &vals, ch, |px| if alpha { px.get(4).is_some_and(|a| *a > 0.0) } else { px.iter().any(|v| *v != 0.0) });
+            }
             let rgba = self.render_rgba(band);
             let mut vals = vec![0.0f32; rgba.len() * ch];
             for (p, o) in rgba.iter().zip(vals.chunks_exact_mut(ch)) {
