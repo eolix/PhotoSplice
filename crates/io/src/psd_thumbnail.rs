@@ -78,7 +78,7 @@ fn thumbnail_bytes(w: u32, h: u32, jfif: &[u8]) -> Result<Vec<u8>, IoError> {
 }
 
 /// The profile of the compositor's RGB output for `doc`: an RGB document's own (embedded when it
-/// parses, else sRGB), a gray document's gray profile seen as RGB, and sRGB for CMYK and Lab
+/// parses, else the working RGB; Indexed sRGB), a gray document's gray profile seen as RGB, and sRGB for CMYK and Lab
 /// (which the compositor renders in sRGB).
 fn composite_profile(doc: &Document) -> Profile {
     let space = match doc.mode {
@@ -93,6 +93,9 @@ fn composite_profile(doc: &Document) -> Profile {
             let own = own.unwrap_or_else(|| (*photosplice_color::convert::working_gray_profile()).clone());
             own.gray_as_rgb().or_else(|| Builtin::SGray.profile().gray_as_rgb()).unwrap_or_else(|| Builtin::Srgb.profile().clone())
         }
+        // Untagged RGB is in the working RGB, as on the canvas: Reference converts the preview to
+        // sRGB from the profile the document is shown in. Indexed keeps sRGB, as it displays.
+        _ if doc.mode == ColorMode::Rgb => own.unwrap_or_else(|| (*photosplice_color::convert::working_rgb_profile()).clone()),
         _ => own.unwrap_or_else(|| Builtin::Srgb.profile().clone()),
     }
 }

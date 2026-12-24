@@ -174,7 +174,9 @@ fn image_size(s: &mut Session, p: &Value) -> Result<Value> {
     let mut pw = p.get("width").and_then(Value::as_f64);
     let mut ph = p.get("height").and_then(Value::as_f64);
     // `percent` scales both sides (what a Photoshop action records as "200%"); an explicit side wins.
-    if let Some(pc) = p.get("percent") {
+    // A null means "left out", so a step that carries its empty fields as nulls behaves like one
+    // that omits them (and like its .atn round trip).
+    if let Some(pc) = p.get("percent").filter(|value| !value.is_null()) {
         let pc = pc.as_f64().filter(|v| v.is_finite() && *v > 0.0).ok_or_else(|| bad("image.imageSize", "`percent` must be a positive number"))?;
         pw = pw.or(Some(ow as f64 * pc / 100.0));
         ph = ph.or(Some(oh as f64 * pc / 100.0));
@@ -748,6 +750,11 @@ fn duplicate(s: &mut Session, p: &Value) -> Result<Value> {
     reidentify_copied_layers(&mut doc);
     let name = doc.name.clone();
     let index = s.add_document(doc, None);
+    if let Some(st) = s.active_mut() {
+        st.history.set_current_label("Duplicate Image");
+        // The copy has never been saved; closing it must ask before discarding its content.
+        st.saved_revision = 0;
+    }
     Ok(json!({ "document": index, "name": name }))
 }
 
@@ -804,7 +811,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "image.mode.grayscale",
             "Grayscale",
             ["Image", "Mode"],
-            r##"{"profile":"<builtin id>|working|/path/to/profile.icc"=working,"intent":"perceptual|relative|saturation|absolute"="relative","bpc":bool=true}"##,
+            r##"{"profile":"<builtin id>|working|/path/to/profile.icc"=working,"intent":"perceptual|relative|saturation|absolute"="relative","bpc":bool=true,"flatten":bool=false (an 8-bit RGB document with Vibrance layers: flatten first; else they are discarded)}"##,
             has_doc,
             |s, p| convert_mode(s, ColorMode::Grayscale, p)
         ),
@@ -1501,5 +1508,61 @@ mod tests {
         assert_eq!(s.documents().len(), 2);
         assert_eq!(doc(&s).layers.len(), 1);
         assert!(doc(&s).name.ends_with("copy"));
+    }
+
+    /// Vibrance works on RGB only: converting an 8-bit RGB document with Vibrance layers to
+    /// Grayscale, CMYK or Lab discards them; Grayscale flattens first when asked. Other depths and
+    /// other adjustments are left alone.
+    #[test]
+    fn mode_change_discards_vibrance_layers_or_flattens() {
+        let vibrance = |s: &Session| doc(s).walk().iter().filter(|(_, _, l)| matches!(l.content, LayerContent::Adjustment(photosplice_doc::Adjustment::Vibrance { .. }))).count();
+        for mode in ["image.mode.grayscale", "image.mode.cmyk", "image.mode.lab"] {
+            let mut s = session();
+            s.execute("layer.newAdjustmentLayer.vibrance", json!({})).unwrap();
+            s.execute("layer.newAdjustmentLayer.curves", json!({})).unwrap();
+            assert_eq!(vibrance(&s), 1);
+            let n = doc(&s).layers.len();
+            s.execute(mode, json!({})).unwrap();
+            assert_eq!(vibrance(&s), 0, "{mode}: discarded");
+            assert_eq!(doc(&s).layers.len(), n - 1, "{mode}: only the Vibrance layer goes");
+            assert!(s.active().unwrap().active_layer.is_some_and(|id| doc(&s).layer(id).is_some()));
+            s.execute("edit.undo", json!({})).unwrap();
+            assert_eq!(vibrance(&s), 1, "{mode}: one undo brings it back");
+        }
+        let mut s = session();
+        s.execute("layer.newAdjustmentLayer.vibrance", json!({})).unwrap();
+        s.execute("image.mode.grayscale", json!({"flatten": true})).unwrap();
+        assert_eq!(doc(&s).layers.len(), 1, "flattened");
+        assert!(s.execute("image.mode.cmyk", json!({"flatten": "yes"})).is_err());
+        // 16-bit RGB keeps its Vibrance layer (not this case).
+        let mut s = session();
+        s.execute("layer.newAdjustmentLayer.vibrance", json!({})).unwrap();
+        s.execute("image.mode.bits16", json!({})).unwrap();
+        s.execute("image.mode.lab", json!({})).unwrap();
+        assert_eq!(vibrance(&s), 1);
+    }
+
+    #[test]
+    fn duplicate_is_unsaved_with_its_own_duplicate_image_state() {
+        for merged in [false, true] {
+            let mut s = session();
+            s.execute("layer.new.layer", json!({})).unwrap();
+            let source = s.active().unwrap();
+            let (entries, dirty, src_doc) = (source.history.entries(), source.is_dirty(), source.doc.clone());
+            s.execute("image.duplicate", json!({"mergedOnly": merged})).unwrap();
+            let copy = s.active().unwrap();
+            assert_eq!(copy.history.entries(), vec!["Duplicate Image".to_string()], "merged={merged}");
+            assert!(!copy.history.can_undo());
+            assert!(copy.is_dirty(), "closing the copy must ask before discarding it");
+            assert!(copy.path.is_none());
+            let source = &s.documents()[0];
+            assert_eq!(source.history.entries(), entries, "the source keeps its history");
+            assert_eq!(source.is_dirty(), dirty);
+            assert!(std::sync::Arc::ptr_eq(&source.doc, &src_doc));
+            s.execute("layer.new.layer", json!({})).unwrap();
+            s.execute("edit.undo", json!({})).unwrap();
+            assert!(s.active().unwrap().is_dirty(), "undoing back to the baseline keeps the copy unsaved");
+            assert_eq!(s.active().unwrap().history.entries(), vec!["Duplicate Image".to_string()]);
+        }
     }
 }

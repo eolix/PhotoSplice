@@ -263,13 +263,14 @@ pub fn authorize_engine_command(id: &str, params: &Value) -> Result<(), Automati
     }
     // Contents commands re-check the resolved source in the engine before any disk read.
     // Photoshop's embedded linked-layer blocks count as in-memory sources too.
+    // Stack Mode renders from layers already in the smart object; it never opens a path (#18298).
     let in_memory_smart_command = matches!(
         id,
         "layer.smartObjects.convertToSmartObject"
             | "layer.smartObjects.editContents"
             | "layer.smartObjects.convertToLayers"
             | "layer.smartObjects.saveContents"
-    );
+    ) || id.starts_with("layer.smartObjects.stackMode.");
     if (id.starts_with("layer.smartObjects.") && !in_memory_smart_command)
         || matches!(
             id,
@@ -845,5 +846,29 @@ mod tests {
         assert!(workspace.read(&target.to_string_lossy()).is_err(), "not under the read root");
         let none = AuthorizedWorkspace::default();
         assert!(none.read(&target.to_string_lossy()).is_err());
+    }
+
+    /// Stack Mode commands are in-memory on an embedded smart object (#18298).
+    #[test]
+    fn stack_mode_commands_are_allowed_without_a_path() {
+        for mode in [
+            "none", "entropy", "kurtosis", "maximum", "mean", "median", "minimum", "range", "skewness",
+            "standardDeviation", "summation", "variance",
+        ] {
+            let id = format!("layer.smartObjects.stackMode.{mode}");
+            assert!(authorize_engine_command(&id, &serde_json::json!({})).is_ok(), "{id} should run over automation");
+        }
+    }
+
+    #[test]
+    fn path_taking_smart_object_commands_stay_refused() {
+        for id in [
+            "layer.smartObjects.exportContents",
+            "layer.smartObjects.replaceContents",
+            "layer.smartObjects.relinkToFile",
+            "layer.smartObjects.convertToLinked",
+        ] {
+            assert!(authorize_engine_command(id, &serde_json::json!({})).is_err(), "{id} still needs a scoped path");
+        }
     }
 }

@@ -78,11 +78,15 @@ fn fill(s: &mut Session, p: &Value, cmd: &str, background: bool, preserve: bool)
     }
 
     // The colour and transparency handling are what the key means; don't let params override them.
-    for k in ["color", "contents", "pattern", "preserveTransparency", "opacity"] {
+    for k in ["color", "colorCmyk", "contents", "pattern", "preserveTransparency", "opacity"] {
         q.remove(k);
     }
     let c = if background { s.tools.background } else { s.tools.foreground };
     q.insert("color".into(), json!([c[0], c[1], c[2], 1.0]));
+    // The role's own inks: a foreground and background of one stand-in can hold different inks.
+    if let Some(inks) = s.tools.picked_role_cmyk(usize::from(background)) {
+        q.insert("colorCmyk".into(), json!(inks));
+    }
     q.insert("preserveTransparency".into(), json!(preserve));
     let edit_fill = crate::commands::find("edit.fill").ok_or_else(|| EngineError::Other("Fill is unavailable".into()))?;
     (edit_fill.run)(s, &Value::Object(q))
@@ -229,6 +233,24 @@ mod tests {
         assert_eq!(px(&s, 1, 1), [1.0, 0.0, 0.0, 1.0], "state 1 is after the foreground fill");
     }
 
+    /// The default History Brush source is the document as opened, as Reference's first
+    /// snapshot is, not the oldest state still held: once the history is full that is a recent
+    /// step.
+    #[test]
+    fn fill_from_history_restores_the_opened_document_once_the_history_is_full() {
+        let mut s = session();
+        s.active_mut().unwrap().history.max_states = 2;
+        for c in ["#ff0000", "#00ff00", "#0000ff", "#ffff00"] {
+            s.execute("tools.setColors", json!({"foreground": c})).unwrap();
+            s.execute("edit.fillForeground", json!({})).unwrap();
+        }
+        assert!(s.active().unwrap().history.past_len() <= 2, "the opening state fell off");
+        s.execute("select.rect", json!({"x": 0, "y": 0, "width": 4, "height": 6})).unwrap();
+        s.execute("edit.fillHistory", json!({})).unwrap();
+        assert_eq!(px(&s, 1, 1)[3], 0.0, "the transparent layer as opened comes back");
+        assert_eq!(px(&s, 6, 1), [1.0, 1.0, 0.0, 1.0]);
+    }
+
     #[test]
     fn background_fills_only_the_selection() {
         let mut s = session();
@@ -319,6 +341,64 @@ mod tests {
         s.execute("edit.fillForeground", json!({})).unwrap();
         let got = inks(&s);
         assert!(got.iter().zip([1.0, 0.0, 0.0, 0.0]).all(|(a, b)| (a - b).abs() < 0.01), "{got:?}");
+    }
+
+    /// Foreground and background keep their own inks even when their sRGB stand-ins are the same
+    /// (a rich black and a plain black), a swap swaps them, D clears them, and a colour set again
+    /// without inks is a new colour, not the old inks resurrected.
+    #[test]
+    fn each_colour_role_keeps_its_own_inks() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        s.execute("image.mode.cmyk", json!({})).unwrap();
+        let (fg, bg) = ([0.0, 0.0, 0.0, 1.0], [0.6, 0.4, 0.4, 1.0]);
+        s.execute("tools.setColors", json!({"foreground": "#000000", "background": "#000000", "foregroundCmyk": fg, "backgroundCmyk": bg})).unwrap();
+        let close = |got: Vec<f32>, want: [f32; 4]| got.iter().zip(want).all(|(a, b)| (a - b).abs() < 0.01);
+        for (cmd, want) in [("edit.fillForeground", fg), ("edit.fillBackground", bg)] {
+            s.execute(cmd, json!({})).unwrap();
+            let got = inks(&s);
+            assert!(close(got.clone(), want), "{cmd}: {got:?}");
+        }
+        assert_eq!(s.tools.matching_cmyk([0.0; 3]), None, "never a guess between two roles' inks");
+        s.execute("tools.swapColors", json!({})).unwrap();
+        assert_eq!((s.tools.picked_role_cmyk(0), s.tools.picked_role_cmyk(1)), (Some(bg), Some(fg)));
+        // A mask target has its own pair, inks included.
+        assert!(s.tools.target_mask(true));
+        assert_eq!(s.tools.picked_role_cmyk(0), None);
+        assert!(s.tools.target_mask(false));
+        assert_eq!(s.tools.picked_role_cmyk(0), Some(bg));
+        s.execute("tools.defaultColors", json!({})).unwrap();
+        assert_eq!((s.tools.picked_role_cmyk(0), s.tools.picked_role_cmyk(1)), (None, None));
+        // The same stand-in typed as RGB afterwards carries no inks.
+        s.execute("tools.setColors", json!({"foreground": "#000000", "foregroundCmyk": bg})).unwrap();
+        s.execute("tools.setColors", json!({"foreground": "#000000"})).unwrap();
+        assert_eq!(s.tools.picked_role_cmyk(0), None);
+        // A null colour leaves the role alone.
+        s.execute("tools.setColors", json!({"foreground": "#000000", "foregroundCmyk": bg})).unwrap();
+        s.execute("tools.setColors", json!({"foreground": null, "background": "#ffffff"})).unwrap();
+        assert_eq!(s.tools.picked_role_cmyk(0), Some(bg));
+        // Edit › Fill with explicit inks fills with them.
+        s.execute("edit.fill", json!({"contents": "color", "color": "#000000", "colorCmyk": [0.2, 0.3, 0.4, 0.5]})).unwrap();
+        let got = inks(&s);
+        assert!(close(got.clone(), [0.2, 0.3, 0.4, 0.5]), "{got:?}");
+        assert!(s.execute("edit.fill", json!({"contents": "color", "colorCmyk": [1.0]})).is_err());
+        assert!(s.execute("edit.fill", json!({"contents": "color", "color": [0.0, 0.0, 0.0, 0.5], "colorCmyk": [1.0, 0.0, 0.0, 0.0]})).is_err());
+    }
+
+    /// A solid colour fill layer in a CMYK document takes the foreground's inks exactly.
+    #[test]
+    fn solid_colour_fill_layer_takes_the_foreground_inks() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        s.execute("image.mode.cmyk", json!({})).unwrap();
+        let cyan = [1.0, 0.0, 0.0, 0.0];
+        let rgb = photosplice_color::convert::cmyk_to_rgb(cyan).map(|c| c.clamp(0.0, 1.0));
+        s.execute("tools.setColors", json!({"foreground": rgb, "foregroundCmyk": cyan})).unwrap();
+        s.execute("layer.newFillLayer.solidColor", json!({})).unwrap();
+        let st = s.active().unwrap();
+        let l = st.doc.layer(st.active_layer.unwrap()).unwrap();
+        let photosplice_doc::LayerContent::Fill(photosplice_doc::Fill::Solid(c)) = &l.content else { panic!("not a solid fill") };
+        assert_eq!((c.mode, c.c), (photosplice_color::ColorMode::Cmyk, cyan));
     }
 
     #[test]

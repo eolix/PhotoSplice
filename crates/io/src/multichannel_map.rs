@@ -170,7 +170,7 @@ pub(crate) fn document_to_psd(doc: &Document, force_psb: bool, size_limit: u64) 
             continue;
         }
         let mut r = ImageResource::new(*id, data.to_vec());
-        r.name = crate::psd_export::legacy_name(name);
+        r.name = photosplice_psd::resources::encode_resource_name(name);
         resources.push(r);
     }
     resources.push(version_info_resource(true));

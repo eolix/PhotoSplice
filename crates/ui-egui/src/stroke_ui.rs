@@ -59,7 +59,9 @@ pub fn open(app: &mut PhotospliceApp) -> u64 {
 
 /// Only Stroke params are passed to the engine; private UI markers are ignored.
 pub fn params(f: &Map<String, Value>) -> Value {
-    Value::Object(KEYS.iter().filter_map(|k| f.get(*k).map(|v| (k.to_string(), v.clone()))).collect())
+    let mut p = Value::Object(KEYS.iter().filter_map(|k| f.get(*k).map(|v| (k.to_string(), v.clone()))).collect());
+    crate::dialog_blend_ui::params_mode(&mut p);
+    p
 }
 
 pub fn confirm(app: &mut PhotospliceApp, f: &Map<String, Value>) -> Result<Value, String> {
@@ -77,7 +79,7 @@ fn label(ui: &mut egui::Ui, text: &str) {
     ui.painter().text(pos2(r.right() - 6.0, r.center().y), Align2::RIGHT_CENTER, text, egui::FontId::proportional(12.0), t.text_dim);
 }
 
-pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
+pub fn body(app: &PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String, Value>) {
     ui.spacing_mut().item_spacing.y = 6.0;
     crate::widgets::section_label(ui, tl!("Stroke"));
     crate::widgets::hairline(ui);
@@ -109,7 +111,7 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>) {
             f.insert("location".into(), json!(location));
         }
     });
-    crate::dialog_blend_ui::body(ui, f, "stroke");
+    crate::dialog_blend_ui::body(ui, f, "stroke", crate::paint_modes::layer_has_transparency(app));
 }
 
 #[cfg(test)]

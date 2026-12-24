@@ -2,7 +2,9 @@
 //!
 //! A group's open/closed state is document data ([`photosplice_doc::Group::expanded`], the PSD
 //! section divider's open/closed folder type, saved in `.pcraft` too) but, as in Photoshop,
-//! toggling it is a view change: no history step, and a clean document stays clean.
+//! toggling it is a view change: no history step, and a clean document stays clean. The panel's
+//! Collapse All Groups is the one exception: it adds a single `Collapse All Groups` history step,
+//! as Reference does, so one undo reopens the groups that were open.
 
 use std::sync::Arc;
 
@@ -43,7 +45,9 @@ fn set_all(layers: &mut [Layer], expanded: bool) -> usize {
 
 /// `{"layer":id?,"expanded":bool?,"all":bool?}`: open or close a group (no `expanded`: toggle).
 /// With `all`, every group in the document takes the new state (Photoshop's ⌥-click on a
-/// disclosure triangle); without a layer, `all` toggles from "any group open".
+/// disclosure triangle); without a layer, `all` toggles from "any group open". Without a layer,
+/// closing every group is the panel's Collapse All Groups: one `Collapse All Groups` history
+/// step; the row-addressed form and a single toggle stay view changes.
 fn set_expanded(s: &mut Session, p: &Value) -> Result<Value> {
     let want = opt_bool(p, "expanded")?;
     let all = opt_bool(p, "all")?.unwrap_or(false);
@@ -61,6 +65,13 @@ fn set_expanded(s: &mut Session, p: &Value) -> Result<Value> {
         None => st.doc.walk().iter().any(|(_, _, l)| matches!(&l.content, LayerContent::Group(g) if g.expanded)),
     };
     let expanded = want.unwrap_or(!current);
+    if all && layer.is_none() && !expanded && current {
+        // The panel's Collapse All Groups, unlike any other use of this command: one history
+        // step named like the menu entry. `current` here means "some group is open"; over an
+        // already-closed tree the command stays a view change and records no empty step.
+        let changed = s.edit("Collapse All Groups", |doc, _| Ok(set_all(&mut doc.layers, false)))?;
+        return Ok(json!({"expanded": expanded, "groups": changed}));
+    }
     let st = s.active_mut().ok_or(EngineError::NoDocument)?;
     // Copy-on-write: history snapshots keep their own state (layers share tiles, so this is cheap).
     let doc = Arc::make_mut(&mut st.doc);
@@ -85,7 +96,7 @@ pub fn specs() -> Vec<CommandSpec> {
         label: "Expand/Collapse Group",
         menu: &[],
         shortcut: None,
-        params: r##"{"layer":id?,"expanded":bool?,"all":bool?} (no expanded: toggle; all: every group; not an undo step)"##,
+        params: r##"{"layer":id?,"expanded":bool?,"all":bool?} (no expanded: toggle; all: every group; the layer-less close-all is the panel's Collapse All Groups, one undo step; a single or row-addressed toggle is not)"##,
         enabled: has_group,
         run: set_expanded,
         journal: false,
@@ -134,6 +145,31 @@ mod tests {
         assert!(!expanded(&s, inner) && !expanded(&s, outer));
         assert_eq!(s.execute(ID, json!({"all": true})).unwrap()["groups"], 2);
         assert!(expanded(&s, inner) && expanded(&s, outer));
+    }
+
+    #[test]
+    fn collapse_all_groups_is_one_undo_step() {
+        let (mut s, inner, outer) = session();
+        // Only the inner group open: undo must bring back exactly that.
+        s.execute(ID, json!({"layer": outer, "expanded": false})).unwrap();
+        let steps = s.active().unwrap().history.entries().len();
+        assert_eq!(s.execute(ID, json!({"all": true, "expanded": false})).unwrap()["groups"], 2);
+        assert!(!expanded(&s, inner) && !expanded(&s, outer));
+        let entries = s.active().unwrap().history.entries();
+        assert_eq!(entries.len(), steps + 1, "one step: {entries:?}");
+        assert_eq!(entries.last().map(String::as_str), Some("Collapse All Groups"));
+        assert!(s.active().unwrap().is_dirty());
+        s.execute("edit.undo", json!({})).unwrap();
+        assert!(expanded(&s, inner) && !expanded(&s, outer), "undo reopens the group that was open");
+        // Over an already-closed tree it records nothing.
+        s.execute("edit.redo", json!({})).unwrap();
+        let steps = s.active().unwrap().history.entries().len();
+        s.execute(ID, json!({"all": true, "expanded": false})).unwrap();
+        assert_eq!(s.active().unwrap().history.entries().len(), steps, "no empty step");
+        // The row-addressed close-all stays a view change.
+        s.execute(ID, json!({"all": true, "expanded": true})).unwrap();
+        s.execute(ID, json!({"layer": outer, "all": true, "expanded": false})).unwrap();
+        assert_eq!(s.active().unwrap().history.entries().len(), steps, "row-addressed: no step");
     }
 
     #[test]

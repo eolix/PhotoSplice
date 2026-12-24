@@ -212,7 +212,10 @@ pub fn resolve_brush(s: &Session, p: &Value, cmd: &str) -> Result<BrushSettings>
         b.smoothing.amount = v.clamp(0.0, 1.0);
     }
     b.color = color(p.get("color"), s.tools.foreground);
-    b.color_cmyk = s.tools.picked_cmyk([b.color[0], b.color[1], b.color[2]]).map(|k| ([b.color[0], b.color[1], b.color[2]], k));
+    // The inks the foreground was typed or picked as; an explicit colour only when they can't be
+    // another role's (#4196).
+    let rgb = [b.color[0], b.color[1], b.color[2]];
+    b.color_cmyk = if p.get("color").is_none_or(Value::is_null) { s.tools.picked_role_cmyk(0) } else { s.tools.matching_cmyk(rgb) }.map(|k| (rgb, k));
     b.background = s.tools.background;
     b.erase = flag(p, "erase", false);
     b.seed = match p.get("seed").and_then(Value::as_u64) {
@@ -392,23 +395,72 @@ fn clear_mode(p: &Value) -> bool {
     p.get("mode").and_then(Value::as_str).is_some_and(|m| m.eq_ignore_ascii_case("clear"))
 }
 
+/// Is `p`'s `"mode"` Reference's painting-only Behind (`"behind"`, any case)?
+pub(crate) fn behind_mode(p: &Value) -> bool {
+    p.get("mode").and_then(Value::as_str).is_some_and(|m| m.eq_ignore_ascii_case("behind"))
+}
+
 /// Applies the options-bar blend `mode` to a brush. `"mode"` accepts any blend-mode name
-/// (normal|multiply|screen|…), or `clear` to erase with the brush. The Eraser has no blend mode in
-/// Photoshop, so it is forced to Normal.
+/// (normal|multiply|screen|…), `behind` to paint beneath the layer's pixels, or `clear` to erase
+/// with the brush. Without one the brush keeps its own mode, Behind included. The Eraser has no
+/// blend mode in Reference, so it is forced to Normal.
 fn with_blend_mode(mut b: BrushSettings, p: &Value) -> BrushSettings {
     b.erase |= clear_mode(p);
     if b.erase {
         b.mode = photosplice_color::BlendMode::Normal;
+        b.behind = false;
+    } else if behind_mode(p) {
+        // Behind names no blend: the mode reads Normal while it is on.
+        b.mode = photosplice_color::BlendMode::Normal;
+        b.behind = true;
     } else if let Some(m) = p.get("mode").and_then(Value::as_str).and_then(crate::commands::blend_from_str) {
         b.mode = m;
+        b.behind = false;
     }
     b
+}
+
+/// Reference greys its painting-only Behind and Clear wherever the target has no transparency for
+/// them to change: the Background layer, a layer whose transparency is locked (on it or on an
+/// enclosing group), a layer without alpha, a layer mask, an alpha channel and the Quick Mask. A
+/// command asked for one there refuses rather than painting something else. `layer` is the
+/// targeted layer (`None` for a channel), `what` the mode's name.
+pub(crate) fn refuse_without_transparency(s: &Session, p: &Value, layer: Option<photosplice_doc::LayerId>, cmd: &str, what: &str) -> Result<()> {
+    let st = s.active().ok_or(EngineError::NoDocument)?;
+    let refusal = || {
+        bad(
+            cmd,
+            format!(
+                "{what} needs layer pixels with transparency; the Background layer, a layer with locked transparency, a layer mask, an alpha channel and the Quick Mask have none"
+            ),
+        )
+    };
+    let id = match (crate::channel_cmds::target_of(p), layer) {
+        (crate::channel_cmds::Target::Pixels, Some(id)) => id,
+        _ => return Err(refusal()),
+    };
+    let l = st.doc.layer(id).ok_or(EngineError::NoLayer(id))?;
+    if st.doc.effective_locks(id).transparency || l.surface().is_some_and(|surf| !surf.format().alpha) {
+        return Err(refusal());
+    }
+    Ok(())
+}
+
+/// A Brush or Pencil stroke in Behind refuses a target without transparency
+/// ([`refuse_without_transparency`]).
+fn check_behind(s: &Session, p: &Value, cmd: &str, brush: &BrushSettings) -> Result<()> {
+    if !brush.behind || brush.erase {
+        return Ok(());
+    }
+    let layer = if crate::channel_cmds::is_channel_target(p) { None } else { Some(layer_id(s, p)?) };
+    refuse_without_transparency(s, p, layer, cmd, "Behind")
 }
 
 /// `paint.stroke`: the Brush (and Eraser) tool.
 pub fn paint_stroke(s: &mut Session, p: &Value) -> Result<Value> {
     let pts = parse_points(p, "paint.stroke")?;
     let brush = with_blend_mode(resolve_brush(s, p, "paint.stroke")?, p);
+    check_behind(s, p, "paint.stroke", &brush)?;
     let label = if brush.erase && !clear_mode(p) { "Eraser" } else { "Brush Tool" };
     stroke_with(s, "paint.stroke", p, label, brush, pts, false)
 }
@@ -498,6 +550,7 @@ impl LiveStroke {
             other => return Err(bad(other, "live strokes are `paint.stroke` or `paint.pencil`")),
         };
         let brush = if pencil { pencil_brush(s, p)? } else { with_blend_mode(resolve_brush(s, p, cmd)?, p) };
+        check_behind(s, p, cmd, &brush)?;
         let (seed, fg) = (brush.seed, brush.color);
         let (layer, mut brush, zoom) = stroke_target(s, p, brush)?;
         let st = s.active().ok_or(EngineError::NoDocument)?;
@@ -624,6 +677,7 @@ impl LiveStroke {
 fn pencil(s: &mut Session, p: &Value) -> Result<Value> {
     let pts = parse_points(p, "paint.pencil")?;
     let brush = pencil_brush(s, p)?;
+    check_behind(s, p, "paint.pencil", &brush)?;
     let label = if brush.erase && !clear_mode(p) { "Eraser" } else { "Pencil" };
     stroke_with(s, "paint.pencil", p, label, brush, pts, flag(p, "autoErase", false))
 }
@@ -670,7 +724,7 @@ fn mixer_brush(s: &mut Session, p: &Value) -> Result<Value> {
             None
         };
         let (surf, lock) = crate::channel_cmds::target_surface(doc, id, p)?;
-        Ok(apply_mixer_stroke(surf, sample.as_ref(), &stroke, &m, &mut state, sel.as_ref(), lock))
+        apply_mixer_stroke(surf, sample.as_ref(), &stroke, &m, &mut state, sel.as_ref(), lock).map_err(|e| bad(cmd, e.to_string()))
     })?;
     if clean {
         state.clean();
@@ -699,6 +753,10 @@ fn color_replacement_setup(s: &Session, p: &Value) -> Result<(Stroke, ReplaceSet
         tolerance: pct(p, "tolerance", 30.0),
         anti_alias: flag(p, "antiAlias", true),
         color: brush.color,
+        // The inks the foreground was picked as, when it was picked as CMYK (the same pair a Brush
+        // stroke carries, `BrushSettings::color_cmyk`): in a CMYK document the Color blend works on
+        // those channels (#11918).
+        color_inks: brush.color_cmyk.filter(|(rgb, _)| *rgb == [brush.color[0], brush.color[1], brush.color[2]]).map(|(_, inks)| inks),
         background: s.tools.background,
     };
     let id = layer_id(s, p)?;
@@ -707,11 +765,15 @@ fn color_replacement_setup(s: &Session, p: &Value) -> Result<(Stroke, ReplaceSet
 
 fn color_replacement(s: &mut Session, p: &Value) -> Result<Value> {
     let (stroke, rs, id) = color_replacement_setup(s, p)?;
-    let dmg = s.edit("Color Replacement", |doc, _| {
-        let sel = doc.selection.clone();
-        let lock = doc.effective_locks(id).transparency;
-        let surf = paint_surface(doc, id, &json!({}))?;
-        Ok(apply_color_replacement(surf, &stroke, &rs, sel.as_ref(), lock))
+    let cmyk = doc_cmyk_space(s);
+    // The dab's colour conversions run in the document's own CMYK space, as a Brush stroke's do (#11918).
+    let dmg = photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || {
+        s.edit("Color Replacement", |doc, _| {
+            let sel = doc.selection.clone();
+            let lock = doc.effective_locks(id).transparency;
+            let surf = paint_surface(doc, id, &json!({}))?;
+            apply_color_replacement(surf, &stroke, &rs, sel.as_ref(), lock).map_err(|e| bad("paint.colorReplacement", e.to_string()))
+        })
     })?;
     Ok(damage_json(s, dmg))
 }
@@ -720,8 +782,12 @@ fn color_replacement(s: &mut Session, p: &Value) -> Result<Value> {
 /// recolouring per dab as the commit, so the preview at the last point is the committed result.
 pub fn live_color_replacement(s: &Session, p: &Value) -> Result<crate::retouch_cmds::LiveDab> {
     let (stroke, rs, id) = color_replacement_setup(s, p)?;
-    crate::retouch_cmds::LiveDab::with_effect(s, "paint.colorReplacement", &json!({}), stroke, Some(id), 0, |pre| {
-        Box::new(color_replacement_effect(pre.clone(), rs))
+    let cmyk = doc_cmyk_space(s);
+    // The same CMYK space as the commit, so the preview's dabs recolour the same device colours.
+    photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || {
+        crate::retouch_cmds::LiveDab::with_effect(s, "paint.colorReplacement", &json!({}), stroke, Some(id), 0, |pre| {
+            Box::new(color_replacement_effect(pre.clone(), rs))
+        })
     })?
     .with_tail_preview()
 }
@@ -1114,7 +1180,7 @@ pub fn specs() -> Vec<CommandSpec> {
         spec!(
             "paint.pencil",
             "Pencil",
-            r##"{"points":[[x,y,pressure?,tiltX?,tiltY?,rotation?,timeMs?,wheel?],…],"brush":{…}?,"preset":name?,"size":0.5..5000 px?,"opacity":0..1?,"color":"#rrggbb"?=foreground,"mode":"normal|multiply|screen|…|clear (erases with this brush)"="normal","erase":bool?,"block":bool=false (a hard 16×16 screen-px square, 16/zoom doc px; size, opacity, flow, hardness and dynamics ignored: the Eraser's Block mode),"zoom":view zoom=1,"autoErase":bool=false,"seed":u64?,"target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
+            r##"{"points":[[x,y,pressure?,tiltX?,tiltY?,rotation?,timeMs?,wheel?],…],"brush":{…}?,"preset":name?,"size":0.5..5000 px?,"opacity":0..1?,"color":"#rrggbb"?=foreground,"mode":"normal|multiply|screen|…|behind (paints beneath the layer's pixels; refused without transparency)|clear (erases with this brush)"=the brush's,"erase":bool?,"block":bool=false (a hard 16×16 screen-px square, 16/zoom doc px; size, opacity, flow, hardness and dynamics ignored: the Eraser's Block mode),"zoom":view zoom=1,"autoErase":bool=false,"seed":u64?,"target":"pixels"|"mask"|"quickMask"|{"channel":i}=Channels panel target}"##,
             has_paintable,
             pencil,
             true
@@ -1162,3 +1228,11 @@ pub fn specs() -> Vec<CommandSpec> {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+#[path = "color_replacement_cmyk_tests.rs"]
+mod color_replacement_cmyk_tests;
+
+#[cfg(test)]
+#[path = "painting_modes_tests.rs"]
+mod painting_modes_tests;

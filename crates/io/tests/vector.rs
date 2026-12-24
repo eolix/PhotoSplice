@@ -438,3 +438,38 @@ fn corpus_vector_blocks_survive_roundtrip() {
     }
     eprintln!("vector corpus: {checked} vector blocks byte-identical after round trip");
 }
+
+/// #1281: a shape saved by an earlier writer keeps its fill in `vscg` and also in a standalone
+/// `SoCo`/`GdFl` block. After the fill is edited, PSD and PSB saves hold the edited fill in `vscg`
+/// alone: the standalone block, which would still hold the old fill, is dropped.
+#[test]
+fn vscg_shape_drops_a_stale_standalone_fill_block() {
+    use photosplice_doc::GradientStyle;
+    let (red, blue, green) = (Color::rgb(1.0, 0.0, 0.0), Color::rgb(0.0, 0.0, 1.0), Color::rgb(0.0, 1.0, 0.0));
+    let gradient = Fill::gradient(vec![(0.0, red), (1.0, blue)], 45.0, 0.5, GradientStyle::Radial, true);
+    for (fill, edited) in [(Fill::Solid(red), Fill::Solid(blue)), (gradient, Fill::Solid(green))] {
+        let mut d = doc();
+        let mut layer = shape_layer(ShapeLayer { path: path(), fill: Some(fill.clone()), ..Default::default() });
+        layer.psd_blocks.push((*b"vscg", std::sync::Arc::new(photosplice_io::vector_map::vscg_bytes(&fill))));
+        let (key, mut stale) = photosplice_io::blocks::write_fill(&fill);
+        stale.resize(stale.len().next_multiple_of(4), 0);
+        layer.psd_blocks.push((key, std::sync::Arc::new(stale)));
+        let LayerContent::Shape(s) = &mut layer.content else { panic!("not a shape") };
+        s.fill = Some(edited.clone());
+        s.cache = Some(photosplice_vector::render_shape(s, photosplice_color::PixelFormat::RGBA8, Rect::new(0, 0, 256, 256)));
+        let at = d.layers.len();
+        d.layers.push(layer);
+        for psb in [false, true] {
+            let name = if psb { "x.psb" } else { "x.psd" };
+            let out = export(&d, name, &ExportOptions { force_psb: psb, ..Default::default() }).unwrap();
+            let f = photosplice_psd::PsdFile::from_bytes(&out.bytes).unwrap();
+            let l = f.layers().iter().find(|l| l.name() == "Shape").expect("shape record");
+            let fills: Vec<_> = l.blocks.iter().filter(|b| matches!(&b.key, b"vscg" | b"SoCo" | b"GdFl" | b"PtFl")).collect();
+            assert_eq!(fills.iter().map(|b| b.key).collect::<Vec<_>>(), vec![*b"vscg"], "{name}: {key:?}");
+            assert_eq!(photosplice_io::vector_map::fill_from_vscg(&fills[0].data).as_ref(), Some(&edited), "{name}: vscg");
+            let back = import(name, &out.bytes).unwrap().document;
+            let LayerContent::Shape(s) = &back.layers[at].content else { panic!("{name}: not a shape") };
+            assert_eq!(s.fill.as_ref(), Some(&edited), "{name}");
+        }
+    }
+}

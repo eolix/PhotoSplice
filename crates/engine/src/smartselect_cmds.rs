@@ -112,7 +112,9 @@ fn quick_selection(s: &mut Session, p: &Value) -> Result<Value> {
     let enhance = b(p, "enhanceEdge", false);
     let region = with_sampler(s, b(p, "sampleAllLayers", false), |smp, doc| {
         let canvas = doc.bounds();
-        let r = quick::quick_select(smp, canvas, &pts, size)?;
+        // A 32-bit document keeps the plain bilinear edge (#12920 measured the other depths only).
+        let tuning = quick::Tuning::for_depth(doc.depth == photosplice_color::SampleType::F32);
+        let r = quick::quick_select_with(smp, canvas, &pts, size, &tuning)?;
         if enhance { matting::refine_mask(smp, &matting::region_reader(&r), r.bbox, canvas, &ENHANCE) } else { Some(r) }
     })?;
     apply(s, "Quick Selection", region.as_ref(), m)
@@ -174,7 +176,11 @@ impl ObjectFinderCache {
             return None;
         }
         let (px, py) = (x.floor() as i32, y.floor() as i32);
-        self.regions.iter().find(|r| r.at(px, py) >= 0.5).cloned()
+        let region = self.regions.iter().find(|r| r.at(px, py) >= 0.5)?;
+        // A remembered object never answers for a transparent pixel of the sampled layer (a hole
+        // inside it): the click there takes the flat-target answer, and the hover agrees.
+        let can_seed = with_doc_sampler(doc, target, false, |smp, doc| grabcut::can_seed_object(smp, doc.bounds(), px, py));
+        can_seed.then(|| region.clone())
     }
 
     /// Remembers `region`, found in `doc` sampling `target`. A different document or pixels
@@ -229,24 +235,300 @@ fn check_sampled_pixels(doc: &Document, layer: Option<LayerId>, all_layers: bool
     Ok(())
 }
 
-/// `select.object` with `"point"`: the Object Finder's object under the point (cached).
+/// A plain group: no artboard and no vector mask (a frame's outline). The group kind whose
+/// Object Selection clicks are measured (#12863); artboards and frames keep the old answer.
+fn plain_group(l: &Layer) -> bool {
+    l.vector_mask.is_none() && matches!(&l.content, LayerContent::Group(g) if g.artboard.is_none())
+}
+
+/// Whether `select.object` with `"point"` answers the whole-canvas area for this target
+/// (#12863): a plain group active with Sample All Layers off. The Object Finder hover uses the
+/// same predicate, so its highlight never names an object the click will not commit.
+pub fn plain_group_active(doc: &Document, layer: Option<LayerId>, all_layers: bool) -> bool {
+    !all_layers && layer.and_then(|id| doc.layer(id)).is_some_and(plain_group)
+}
+
+/// Whether the layer's own pixels are the edit target. Object Selection's area answers (#12863)
+/// were measured there; with a targeted layer mask or a single channel a click keeps the plain
+/// nothing-found.
+fn pixels_targeted(s: &Session) -> bool {
+    !s.tools.mask_targeted && !crate::channel_cmds::edits_channel(s) && s.active().is_some_and(|d| d.channel_view.target == crate::channel_cmds::ChannelTarget::Composite)
+}
+
+/// What [`check_sampled_pixels`] reports for `area`, without failing: `None` when the sampled
+/// layer has pixels there (or the composite is sampled).
+fn empty_sampled_area(doc: &Document, layer: Option<LayerId>, all_layers: bool, area: Rect) -> Option<&'static str> {
+    let surf = sampled_target(doc, layer, all_layers).and_then(|id| doc.layer(id)).and_then(Layer::surface)?;
+    if !surf.content_bounds().intersect(&area).is_empty() {
+        return None;
+    }
+    Some(if surf.content_bounds().is_empty() { "the active layer is empty" } else { "the active layer has no pixels in that area" })
+}
+
+/// Where `select.object` with `"point"` answers #5246's error instead of #12863's area answer or
+/// silence: a completely empty sampled layer, a point outside the canvas that the sampled layer's
+/// pixels don't reach, or a spot with no pixels on a Smart Object or type target (those keep
+/// their answer from before #12863). The Object Finder hover hints at exactly these points, so
+/// hover and click agree.
+pub fn point_reports_sampled_pixels_error(doc: &Document, layer: Option<LayerId>, all_layers: bool, area: Rect) -> bool {
+    let Some(target) = sampled_target(doc, layer, all_layers) else { return false };
+    let Some(l) = doc.layer(target) else { return false };
+    if matches!(l.content, LayerContent::Smart(_) | LayerContent::Text(_)) {
+        return empty_sampled_area(doc, layer, all_layers, area).is_some();
+    }
+    // Layer pixels can hang past the canvas edge; there #5246's own content test has nothing to
+    // report, and this must not promise a message the checker stays silent about.
+    let Some(surf) = l.surface() else { return false };
+    let content = surf.content_bounds();
+    content.is_empty() || (!doc.bounds().contains(area.x0, area.y0) && content.intersect(&area).is_empty())
+}
+
+/// #12863's partly-selected coverage: Reference's area answers never mark a pixel fully
+/// selected; every touched pixel sits at 254 (99.6 %).
+const MODEL_AREA_COVERAGE: u8 = 254;
+
+/// Rows of a surface read at once by the area scans, so a large layer is never held whole.
+const AREA_BAND: i32 = 64;
+
+/// `r` (`w` pixels wide) cut down to its selected pixels, so the reported bounds are the
+/// selection's. The kept rows and columns are compacted in the buffer already owned, so trimming
+/// a canvas-sized mask never needs a second one. Empty rows and columns inside the used extent
+/// stay.
+fn trimmed(mut r: Region, w: usize) -> Region {
+    let empty = Region { bbox: Rect::new(r.bbox.x0, r.bbox.y0, r.bbox.x0, r.bbox.y0), mask: Vec::new() };
+    if w == 0 {
+        return empty;
+    }
+    let rows = r.mask.len() / w;
+    let row_used = |y: usize| r.mask.get(y * w..(y + 1) * w).is_some_and(|row| row.iter().any(|v| *v > 0));
+    let col_used = |x: usize| r.mask.chunks_exact(w).any(|row| row.get(x).is_some_and(|v| *v > 0));
+    let (Some(y0), Some(y1), Some(x0), Some(x1)) =
+        ((0..rows).find(|&y| row_used(y)), (0..rows).rev().find(|&y| row_used(y)), (0..w).find(|&x| col_used(x)), (0..w).rev().find(|&x| col_used(x)))
+    else {
+        return empty;
+    };
+    let at = |d: usize| i32::try_from(d).unwrap_or(i32::MAX);
+    let bbox = Rect::new(
+        r.bbox.x0.saturating_add(at(x0)),
+        r.bbox.y0.saturating_add(at(y0)),
+        r.bbox.x0.saturating_add(at(x1 + 1)),
+        r.bbox.y0.saturating_add(at(y1 + 1)),
+    );
+    let whole_buffer = y0 == 0 && x0 == 0 && y1 + 1 == rows && x1 + 1 == w && r.mask.len() == rows * w;
+    if !whole_buffer {
+        // Kept row `y` lands at row `y - y0` and its kept columns start at `x0`, so every copy
+        // moves towards the front of the buffer (`copy_within` handles the overlap).
+        let (kept, mut write) = (x1 - x0 + 1, 0usize);
+        for y in y0..=y1 {
+            let from = y * w + x0;
+            if from + kept > r.mask.len() {
+                break;
+            }
+            r.mask.copy_within(from..from + kept, write);
+            write += kept;
+        }
+        r.mask.truncate(write);
+    }
+    Region { bbox, mask: r.mask }
+}
+
+/// The whole canvas at [`MODEL_AREA_COVERAGE`], with `cut`'s at-least-half-opaque pixels at 0
+/// (the canvas minus the sampled layer's own pixels). The mask is reserved fallibly: a canvas
+/// whose coverage doesn't fit in memory answers `None` (the plain nothing-found). A cut answer
+/// reports [`trimmed`]'s bounds; the uncut canvas keeps the whole canvas.
+fn area_region(canvas: Rect, cut: Option<&photosplice_raster::Surface>) -> Option<Region> {
+    let (cw, ch) = (canvas.width() as usize, canvas.height() as usize);
+    let len = cw.checked_mul(ch)?;
+    let mut mask = Vec::new();
+    mask.try_reserve_exact(len).ok()?;
+    mask.resize(len, MODEL_AREA_COVERAGE);
+    let Some(surf) = cut else { return Some(Region { bbox: canvas, mask }) };
+    let part = surf.content_bounds().intersect(&canvas);
+    let smp = SurfaceSampler(surf);
+    for y0 in (part.y0..part.y1).step_by(AREA_BAND as usize) {
+        let band = Rect::new(part.x0, y0, part.x1, y0.saturating_add(AREA_BAND).min(part.y1));
+        let bw = band.width() as usize;
+        if bw == 0 {
+            continue;
+        }
+        for (i, p) in smp.rgba(band).iter().enumerate() {
+            if p[3] >= 0.5 {
+                let (x, y) = (band.x0 + (i % bw) as i32, band.y0 + (i / bw) as i32);
+                if let Some(m) = mask.get_mut((y - canvas.y0) as usize * cw + (x - canvas.x0) as usize) {
+                    *m = 0;
+                }
+            }
+        }
+    }
+    Some(trimmed(Region { bbox: canvas, mask }, cw))
+}
+
+/// Opaque 8-connected areas in the `w` x `h` scan, counting up to `stop + 1` and stopping.
+fn opaque_areas(opaque: &[bool], w: usize, h: usize, stop: usize) -> usize {
+    let n = opaque.len().min(w.saturating_mul(h));
+    let mut seen = vec![false; n];
+    let mut areas = 0;
+    for start in 0..n {
+        if !opaque.get(start).copied().unwrap_or(false) || seen.get(start).copied().unwrap_or(true) {
+            continue;
+        }
+        areas += 1;
+        if areas > stop {
+            return areas;
+        }
+        let mut stack = vec![start];
+        if let Some(v) = seen.get_mut(start) {
+            *v = true;
+        }
+        while let Some(j) = stack.pop() {
+            let (jx, jy) = ((j % w) as i64, (j / w) as i64);
+            for dy in -1..=1i64 {
+                for dx in -1..=1i64 {
+                    let (nx, ny) = (jx + dx, jy + dy);
+                    if nx < 0 || ny < 0 || nx >= w as i64 || ny >= h as i64 {
+                        continue;
+                    }
+                    let k = (ny * w as i64 + nx) as usize;
+                    if opaque.get(k).copied().unwrap_or(false)
+                        && let Some(v) = seen.get_mut(k)
+                        && !*v
+                    {
+                        *v = true;
+                        stack.push(k);
+                    }
+                }
+            }
+        }
+    }
+    areas
+}
+
+/// Whether every raw pixel of `area` on `surf` is at least half opaque and identical: one flat
+/// area. Identical stored samples convert to identical floats, so the exact compare is honest on
+/// the full-resolution pixels (a box-averaged scan is not: edge boxes average over different
+/// counts). Read in row bands, giving up at the first difference.
+fn surface_is_flat(surf: &photosplice_raster::Surface, area: Rect) -> bool {
+    let smp = SurfaceSampler(surf);
+    let mut first: Option<[f32; 4]> = None;
+    for y0 in (area.y0..area.y1).step_by(AREA_BAND as usize) {
+        let band = Rect::new(area.x0, y0, area.x1, y0.saturating_add(AREA_BAND).min(area.y1));
+        for p in smp.rgba(band) {
+            if p[3] < 0.5 {
+                return false;
+            }
+            match first {
+                None => first = Some(p),
+                Some(f) if f == p => {}
+                Some(_) => return false,
+            }
+        }
+    }
+    first.is_some()
+}
+
+/// The opaque cells of `area` on `surf` at working step `step` (a cell is opaque when its mean
+/// alpha is at least half), `(w, h)` cells, read in row bands.
+fn opaque_cells(surf: &photosplice_raster::Surface, area: Rect, step: usize) -> (Vec<bool>, usize, usize) {
+    let step = step.max(1);
+    let (w, h) = ((area.width() as usize).div_ceil(step), (area.height() as usize).div_ceil(step));
+    let mut sum = vec![0.0f32; w.saturating_mul(h)];
+    let mut count = vec![0u32; sum.len()];
+    let smp = SurfaceSampler(surf);
+    let band_rows = (AREA_BAND as usize).div_ceil(step).max(1).saturating_mul(step) as i32;
+    for y0 in (area.y0..area.y1).step_by(band_rows as usize) {
+        let band = Rect::new(area.x0, y0, area.x1, y0.saturating_add(band_rows).min(area.y1));
+        let bw = band.width() as usize;
+        if bw == 0 {
+            continue;
+        }
+        for (i, p) in smp.rgba(band).iter().enumerate() {
+            let (x, y) = (i % bw, (band.y0 - area.y0) as usize + i / bw);
+            let c = (y / step) * w + x / step;
+            if let (Some(s), Some(n)) = (sum.get_mut(c), count.get_mut(c)) {
+                *s += p[3];
+                *n += 1;
+            }
+        }
+    }
+    let opaque = sum.iter().zip(&count).map(|(s, n)| *n > 0 && *s / *n as f32 >= 0.5).collect();
+    (opaque, w, h)
+}
+
+/// The click answers Reference gives on flat targets (#12863): with a sampled layer uniform over
+/// the whole canvas, or with a plain group active and Sample All Layers off, the whole canvas;
+/// on an empty spot of a sampled layer holding exactly one opaque object, the canvas with that
+/// layer's pixels cut out. A click on an opaque pixel of the layer, a layer with several objects
+/// (measured on shapes: nothing found), and every other target (composite, adjustment, Smart
+/// Object, type) answer `None`, the plain nothing-found. Smart Object and type layers are
+/// filtered by content kind, because [`Layer::surface`] hands their rendered cache here. The
+/// object areas are counted at the Object Finder's working resolution.
+fn flat_area_answer(doc: &Document, target: Option<LayerId>, group: bool, x: f32, y: f32) -> Option<Region> {
+    let canvas = doc.bounds();
+    let (px, py) = (x.floor() as i32, y.floor() as i32);
+    if !canvas.contains(px, py) {
+        return None;
+    }
+    if group {
+        return area_region(canvas, None);
+    }
+    let surf = target.and_then(|id| doc.layer(id)).filter(|l| !matches!(l.content, LayerContent::Smart(_) | LayerContent::Text(_))).and_then(Layer::surface)?;
+    let content = surf.content_bounds().intersect(&canvas);
+    if content.is_empty() {
+        return None;
+    }
+    if surface_is_flat(surf, canvas) {
+        return area_region(canvas, None);
+    }
+    // The clicked pixel itself, as the Object Finder's seed check reads it: a small transparent
+    // spot inside an opaque area would average to opaque in a working cell.
+    if grabcut::can_seed_object(&SurfaceSampler(surf), canvas, px, py) {
+        return None;
+    }
+    let step = photosplice_algo::segment::scale_for(content, grabcut::OBJECT_AT_WORK_PX);
+    let (opaque, w, h) = opaque_cells(surf, content, step);
+    if w == 0 || h == 0 || opaque_areas(&opaque, w, h, 1) != 1 {
+        return None;
+    }
+    area_region(canvas, Some(surf))
+}
+
+/// `select.object` with `"point"`: the Object Finder's object under the point (cached), else
+/// Reference's area answer for a flat target (#12863).
 fn object_at_point(s: &mut Session, p: &Value, (x, y): (f32, f32)) -> Result<Value> {
     let all_layers = b(p, "sampleAllLayers", false);
     let d = s.active().ok_or(EngineError::NoDocument)?;
-    check_sampled_pixels(&d.doc, d.active_layer, all_layers, Rect::from_xywh(x.floor() as i32, y.floor() as i32, 1, 1))?;
+    let (px, py) = (x.floor() as i32, y.floor() as i32);
     let target = sampled_target(&d.doc, d.active_layer, all_layers);
-    let region = match s.object_finder.lookup(&d.doc, target, x, y) {
-        Some(r) => Some(r),
-        None => {
-            let doc = std::sync::Arc::clone(&d.doc);
-            let found = find_object(&doc, d.active_layer, all_layers, x, y).map(std::sync::Arc::new);
-            if let Some(r) = &found {
-                s.object_finder.insert(&doc, target, std::sync::Arc::clone(r));
+    // #5246's clear answer stands where [`point_reports_sampled_pixels_error`] says; inside the
+    // canvas a pixel layer with pixels elsewhere is answered as Reference does instead (#12863).
+    let here = Rect::from_xywh(px, py, 1, 1);
+    if point_reports_sampled_pixels_error(&d.doc, d.active_layer, all_layers, here) {
+        check_sampled_pixels(&d.doc, d.active_layer, all_layers, here)?;
+    }
+    let group = plain_group_active(&d.doc, d.active_layer, all_layers);
+    let doc = std::sync::Arc::clone(&d.doc);
+    let active = d.active_layer;
+    let found = if group {
+        // A plain group's click answers from the whole canvas (#12863), not from the composite
+        // fallback `with_doc_sampler` gives it; the hover cache holds composite objects.
+        None
+    } else {
+        match s.object_finder.lookup(&doc, target, x, y) {
+            Some(r) => Some(r),
+            None => {
+                let found = find_object(&doc, active, all_layers, x, y).map(std::sync::Arc::new);
+                if let Some(r) = &found {
+                    s.object_finder.insert(&doc, target, std::sync::Arc::clone(r));
+                }
+                found
             }
-            found
         }
     };
-    let out = apply(s, "Object Selection", region.as_deref(), mode(p, "replace"))?;
+    // A found object wins. The area answer isn't cached (a canvas-sized mask in the cache would
+    // swallow later clicks), and only applies with the layer's pixels as the edit target.
+    let area = if found.is_none() && pixels_targeted(s) { flat_area_answer(&doc, target, group, x, y) } else { None };
+    let region = found.as_deref().or(area.as_ref());
+    let out = apply(s, "Object Selection", region, mode(p, "replace"))?;
     if let Some(d) = s.active() {
         let doc = std::sync::Arc::clone(&d.doc);
         s.object_finder.follow(&doc);
@@ -538,6 +820,10 @@ pub fn specs() -> Vec<CommandSpec> {
         ),
     ]
 }
+
+#[cfg(test)]
+#[path = "smartselect_cmds/object_uniform_target_tests.rs"]
+mod object_uniform_target_tests;
 
 #[cfg(test)]
 mod tests {

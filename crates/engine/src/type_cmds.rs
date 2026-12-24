@@ -85,7 +85,7 @@ fn range_param(text: &str, p: &Value) -> (usize, usize) {
 /// Photoshop's manual kerning range (1/1000 em).
 pub const KERN_MIN: f64 = -1000.0;
 pub const KERN_MAX: f64 = 10_000.0;
-pub const TYPE_SIZE_MIN_PT: f64 = 0.1;
+pub const TYPE_SIZE_MIN_PT: f64 = 0.01;
 pub const TYPE_SIZE_MAX_PT: f64 = 1296.0;
 pub const TRACKING_MIN: f64 = -1000.0;
 pub const TRACKING_MAX: f64 = 10_000.0;
@@ -107,8 +107,11 @@ pub fn check_kerning(p: &Value) -> std::result::Result<(), String> {
 /// Validates text metrics that can otherwise exceed the rasterizer's supported range.
 pub fn check_size_tracking(p: &Value) -> std::result::Result<(), String> {
     if let Some(v) = p.get("size") {
+        // Sizes are stored as `f32`, and the controls send that `f32` widened to a number: 0.01 as an `f32` reads
+        // just below the 0.01 it was typed as. Validate in the `f32` domain the size is kept in, as the step
+        // keys' clamp already does.
         match v.as_f64() {
-            Some(size) if size.is_finite() && (TYPE_SIZE_MIN_PT..=TYPE_SIZE_MAX_PT).contains(&size) => {}
+            Some(size) if size.is_finite() && (TYPE_SIZE_MIN_PT as f32..=TYPE_SIZE_MAX_PT as f32).contains(&(size as f32)) => {}
             _ => return Err(format!("size must be between {TYPE_SIZE_MIN_PT} and {TYPE_SIZE_MAX_PT} pt")),
         }
     }
@@ -702,17 +705,32 @@ fn shown_style_params<'a>(t: &TextLayer, p: &'a Value) -> Result<std::borrow::Co
 }
 
 /// Whether a type layer still has the name it got from its text, so the name follows edits to
-/// the text. A layer renamed to anything else keeps its name (#483).
+/// the text. A layer renamed to anything else keeps its name (#483). A name the previous rule
+/// gave (documents saved before #12047) still counts.
 pub(crate) fn is_auto_named(l: &Layer) -> bool {
-    matches!(&l.content, LayerContent::Text(t) if l.name == layer_name(&t.text))
+    matches!(&l.content, LayerContent::Text(t) if l.name == layer_name(&t.text) || l.name == previous_layer_name(&t.text))
 }
 
-/// The name a type layer gets from its text: its first non-empty line, at most 40 characters.
-/// The Type tool names new layers with this too, so `is_auto_named` recognises them.
+/// How long a name taken from the text may be: Reference cuts it at 63 *characters*, not bytes
+/// (#12047).
+const LAYER_NAME_MAX_CHARS: usize = 63;
+
+/// The name a type layer gets from its text: every line, trimmed, joined by single spaces and
+/// cut at [`LAYER_NAME_MAX_CHARS`] characters, as Reference names it (measured: three lines of 82
+/// characters give "The quick brown fox jumps over the lazy dog again and again unt"). A blank
+/// line adds nothing; text with nothing in it falls back to "Type Layer". The Type tool names
+/// new layers with this too, so `is_auto_named` recognises them.
 pub fn layer_name(text: &str) -> String {
-    let first = text.lines().map(str::trim).find(|l| !l.is_empty()).unwrap_or("");
-    let name: String = first.chars().take(40).collect();
+    let joined = text.split(['\n', '\r']).map(str::trim).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" ");
+    let name: String = joined.chars().take(LAYER_NAME_MAX_CHARS).collect();
     if name.is_empty() { "Type Layer".into() } else { name }
+}
+
+/// The name the rule before #12047 gave a type layer: its first non-empty line, at most 40
+/// characters. Documents saved with it keep following their text.
+fn previous_layer_name(text: &str) -> String {
+    let first = text.split(['\n', '\r']).map(str::trim).find(|l| !l.is_empty()).unwrap_or("");
+    first.chars().take(40).collect()
 }
 
 fn info(s: &Session, p: &Value) -> Result<Value> {
@@ -818,7 +836,7 @@ pub(crate) fn new_text_layer(s: &Session, p: &Value, cmd: &str) -> Result<TextLa
     Ok(t)
 }
 
-const CHAR_PARAMS: &str = r##""font":str,"fontStyle":str,"weight":100..900,"italic":bool,"size":0.1..=1296 pt,"color":"#rrggbb"|[r,g,b,a],"tracking":-1000..=10000 (1/1000 em),"leading":pt|"auto","baselineShift":pt,"horizontalScale":%,"verticalScale":%,"underline":bool,"strikethrough":bool,"fauxBold":bool,"fauxItalic":bool,"kerning":1/1000em (manual, after each character)|"metrics"|"optical"|"off","caps":"normal|small|all","baseline":"normal|superscript|subscript","ligatures":bool,"discretionaryLigatures":bool,"features":{"ss01":1},"variations":{"wght":650},"language":str"##;
+const CHAR_PARAMS: &str = r##""font":str,"fontStyle":str,"weight":100..900,"italic":bool,"size":0.01..=1296 pt,"color":"#rrggbb"|[r,g,b,a],"tracking":-1000..=10000 (1/1000 em),"leading":pt|"auto","baselineShift":pt,"horizontalScale":%,"verticalScale":%,"underline":bool,"strikethrough":bool,"fauxBold":bool,"fauxItalic":bool,"kerning":1/1000em (manual, after each character)|"metrics"|"optical"|"off","caps":"normal|small|all","baseline":"normal|superscript|subscript","ligatures":bool,"discretionaryLigatures":bool,"features":{"ss01":1},"variations":{"wght":650},"language":str"##;
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -1354,7 +1372,7 @@ mod tests {
         assert_eq!(layer_name_of(&s, id), "Lorem Ipsum");
         s.execute("type.edit", json!({"layer": id, "replace": {"start": 0, "end": 11, "text": "H"}, "coalesce": "k"})).unwrap();
         s.execute("type.edit", json!({"layer": id, "replace": {"start": 1, "end": 1, "text": "eading\nsecond line"}, "coalesce": "k"})).unwrap();
-        assert_eq!(layer_name_of(&s, id), "Heading");
+        assert_eq!(layer_name_of(&s, id), "Heading second line");
         // Emptied, the name is the default one and keeps following.
         s.execute("type.edit", json!({"layer": id, "text": ""})).unwrap();
         assert_eq!(layer_name_of(&s, id), "Type Layer");
@@ -1362,6 +1380,41 @@ mod tests {
         assert_eq!(layer_name_of(&s, id), "Title");
         assert!(s.undo());
         assert_eq!(layer_name_of(&s, id), "Type Layer");
+    }
+
+    /// #12047: every line joined by single spaces, cut at 63 characters (measured in Reference).
+    #[test]
+    fn a_layer_name_takes_every_line_and_cuts_at_63_characters() {
+        let text = "The quick brown fox jumps over\nthe lazy dog again and again\nuntil the very end.";
+        assert_eq!(layer_name(text), "The quick brown fox jumps over the lazy dog again and again unt");
+        assert_eq!(layer_name("  Hello \n\n world\r"), "Hello world");
+        assert_eq!(layer_name(&"é".repeat(200)), "é".repeat(63), "characters, not bytes");
+        assert_eq!(layer_name(" \n "), "Type Layer");
+    }
+
+    /// #12047: a layer named by the previous rule (first non-empty line, cut at 40 characters) came
+    /// from its text too, so it keeps following the text after the rule changed.
+    #[test]
+    fn a_name_the_previous_rule_gave_still_follows_the_text() {
+        let mut s = session();
+        let multi = s.execute("type.create", json!({"x": 0, "y": 0, "text": "Hello\nworld"})).unwrap()["layer"].as_u64().unwrap();
+        assert_eq!(layer_name_of(&s, multi), "Hello world");
+        let long = s.execute("type.create", json!({"x": 0, "y": 40, "text": "x".repeat(50)})).unwrap()["layer"].as_u64().unwrap();
+        // As a document saved before the rule changed has them.
+        s.execute("layer.renameLayer", json!({"layer": multi, "name": "Hello"})).unwrap();
+        s.execute("layer.renameLayer", json!({"layer": long, "name": "x".repeat(40)})).unwrap();
+        for id in [multi, long] {
+            let l = s.active().unwrap().doc.layer(LayerId(id)).unwrap();
+            assert!(is_auto_named(l), "layer {id}: {} was its text's name", l.name);
+        }
+        s.execute("type.edit", json!({"layer": multi, "text": "Bye"})).unwrap();
+        assert_eq!(layer_name_of(&s, multi), "Bye");
+        s.execute("type.edit", json!({"layer": long, "text": "Short"})).unwrap();
+        assert_eq!(layer_name_of(&s, long), "Short");
+        // A name that is neither rule's is still the user's.
+        let mine = s.execute("type.create", json!({"x": 0, "y": 80, "text": "Hello\nworld"})).unwrap()["layer"].as_u64().unwrap();
+        s.execute("layer.renameLayer", json!({"layer": mine, "name": "Hell"})).unwrap();
+        assert!(!is_auto_named(s.active().unwrap().doc.layer(LayerId(mine)).unwrap()));
     }
 
     #[test]
@@ -1387,6 +1440,20 @@ mod tests {
         assert_eq!(text_layer(&s, scaled).char_runs()[0].style.size_pt, 13.0, "a 200% layer shows 24 pt and steps to 26 pt");
     }
 
+    /// #12053: Reference's type-size range starts at 0.01 pt.
+    #[test]
+    fn a_type_size_down_to_001_pt_is_accepted_and_below_it_refused() {
+        let mut s = session();
+        let id = s.execute("type.create", json!({"x": 0, "y": 40, "text": "Tiny", "size": 0.01})).unwrap()["layer"].as_u64().unwrap();
+        assert_eq!(text_layer(&s, id).char_runs()[0].style.size_pt, 0.01, "a new type layer takes the 0.01 pt minimum");
+        s.execute("type.setStyle", json!({"layer": id, "size": 0.05})).unwrap();
+        assert_eq!(text_layer(&s, id).char_runs()[0].style.size_pt, 0.05, "type.setStyle keeps a hundredth of a point");
+        s.execute("type.setStyle", json!({"layer": id, "size": f64::from(0.01f32)})).unwrap();
+        assert_eq!(text_layer(&s, id).char_runs()[0].style.size_pt, 0.01, "a 0.01 that arrives widened from f32 is the minimum, not below it");
+        let e = s.execute("type.setStyle", json!({"layer": id, "size": 0.009})).unwrap_err();
+        assert!(e.to_string().contains("size must be between 0.01 and 1296 pt"), "{e}: just below the minimum stays a parameter error");
+    }
+
     #[test]
     fn size_keys_need_a_type_layer() {
         let mut s = session();
@@ -1404,7 +1471,7 @@ mod tests {
     fn auto_name_skips_leading_blank_lines() {
         let mut s = session();
         let id = s.execute("type.create", json!({"x": 0, "y": 40, "text": "\n  \nHello\nworld"})).unwrap()["layer"].as_u64().unwrap();
-        assert_eq!(layer_name_of(&s, id), "Hello");
+        assert_eq!(layer_name_of(&s, id), "Hello world");
         s.execute("type.edit", json!({"layer": id, "replace": {"start": 0, "end": 0, "text": "\n"}})).unwrap();
         s.execute("type.edit", json!({"layer": id, "text": "\n\nGoodbye"})).unwrap();
         assert_eq!(layer_name_of(&s, id), "Goodbye");

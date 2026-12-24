@@ -489,6 +489,14 @@ fn on_event(app: &mut PhotospliceApp, ctx: &egui::Context, e: JobEvent) {
         end_batch(&mut app.jobs);
         return;
     }
+    // A removal that put its fill on a new layer above a Smart Object explains that layer once the
+    // job lands: its result is the first thing that says what landed (#12555).
+    if e.command == "paint.remove"
+        && let JobOutcome::Done(v) = &e.outcome
+        && crate::retouch_ui::removal_edits_a_smart_object(v)
+    {
+        crate::retouch_ui::notice_edits_layer(app);
+    }
     match e.outcome {
         JobOutcome::Done(v) if e.command == "brush.presets.importAbr" => {
             let n = v.get("count").and_then(Value::as_u64).unwrap_or(0);

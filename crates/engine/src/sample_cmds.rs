@@ -175,6 +175,35 @@ pub fn sample_color(doc: &Document, active: Option<LayerId>, x: f64, y: f64, siz
     average(&buf.px, averaging_model(doc), doc.depth)
 }
 
+/// The inks the Eyedropper picks in a CMYK document at document point (`x`, `y`), with Sample Size
+/// `size` from the layers `which` names: the composite's own ink values (alpha-weighted over the
+/// square, rounded to the document's depth), not the CMYK of its screen RGB, so a pure 100/0/0/0
+/// cyan is picked as that, as Reference's picker shows it (#11640). `None` for other documents,
+/// off the canvas or over transparency.
+pub fn sample_inks(doc: &Document, active: Option<LayerId>, x: f64, y: f64, size: u32, which: SampleLayers) -> Option<[f32; 4]> {
+    if doc.mode != ColorMode::Cmyk {
+        return None;
+    }
+    let rect = sample_rect(x, y, size, doc.bounds())?;
+    let src = sampled_document(doc, active, which)?;
+    let mut sum = [0.0f64; 4];
+    let mut cover = 0.0f64;
+    let _ = photosplice_compose::render_ink_bands(&src, rect, 0, |band| {
+        for px in &band.px {
+            let a = if px[4].is_finite() { px[4].clamp(0.0, 1.0) } else { 0.0 };
+            if a <= 0.0 {
+                continue;
+            }
+            for (s, ink) in sum.iter_mut().zip(px.iter()) {
+                *s += f64::from(if ink.is_finite() { ink.clamp(0.0, 1.0) } else { 0.0 }) * f64::from(a);
+            }
+            cover += f64::from(a);
+        }
+        Ok::<(), std::convert::Infallible>(())
+    });
+    (cover > 0.0).then(|| sum.map(|s| quantize((s / cover) as f32, doc.depth)))
+}
+
 /// The colour model the averages are taken in: the document's, except CMYK. CMYK documents are
 /// composited in RGB (see `photosplice_compose`), and the profile's RGB → CMYK → RGB round trip
 /// is not exact (deep shadows move by several levels), so averaging in CMYK would make a 3×3
@@ -458,5 +487,28 @@ mod tests {
         ] {
             assert!(matches!(s.execute("document.sampleColor", bad.clone()), Err(EngineError::BadParams { .. })), "{bad}");
         }
+    }
+
+    #[test]
+    fn cmyk_picks_keep_the_pure_inks_at_every_depth() {
+        const INKS: [[f32; 4]; 4] = [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]];
+        for depth in [SampleType::U8, SampleType::U16] {
+            let mut d = Document::new("t", Size::new(32, 8), ColorMode::Cmyk, depth);
+            let mut layer = Layer::raster("Chart", d.pixel_format());
+            for (i, ink) in INKS.iter().enumerate() {
+                layer.surface_mut().unwrap().fill_rect(Rect::new(i as i32 * 8, 0, (i as i32 + 1) * 8, 8), &[ink[0], ink[1], ink[2], ink[3], 1.0]);
+            }
+            d.layers.push(layer);
+            for (i, ink) in INKS.iter().enumerate() {
+                for size in [1, 3] {
+                    assert_eq!(sample_inks(&d, None, (i * 8 + 3) as f64, 3.0, size, SampleLayers::All), Some(*ink), "{depth:?} {i} {size}");
+                }
+            }
+            assert_eq!(sample_inks(&d, None, -1.0, 3.0, 1, SampleLayers::All), None, "off the canvas");
+            assert_eq!(sample_inks(&d, None, f64::NAN, 3.0, 1, SampleLayers::All), None);
+            assert_eq!(sample_inks(&d, None, 3.0, 3.0, 1, SampleLayers::Current), None, "no active layer");
+        }
+        let rgb = doc(4, 4, ColorMode::Rgb, SampleType::U8, |_, _| [1.0, 0.0, 0.0, 1.0]);
+        assert_eq!(sample_inks(&rgb, None, 1.0, 1.0, 1, SampleLayers::All), None, "RGB documents have no inks to keep");
     }
 }

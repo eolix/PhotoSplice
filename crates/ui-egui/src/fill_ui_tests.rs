@@ -280,3 +280,57 @@ fn the_pattern_is_picked_from_its_swatches() {
     assert_eq!(pattern(&h), json!(sky));
     assert!(h.query_by_label("Brick").is_none(), "the grid closes after a pick");
 }
+
+/// Contents › Color… in a CMYK document: the CMYK values picked or typed in the Color Picker are
+/// the inks Edit › Fill writes (a pure cyan stays 100/0/0/0, not its sRGB round trip), and the
+/// picker reopens on them. A colour chosen without inks drops them.
+#[test]
+fn a_picked_cmyk_fill_colour_keeps_its_inks() {
+    let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), Default::default());
+    app.run("file.new", json!({"width": 8, "height": 8})).unwrap();
+    app.run("image.mode.cmyk", json!({})).unwrap();
+    let cyan = [1.0f32, 0.0, 0.0, 0.0];
+    let rgb = photosplice_color::convert::cmyk_to_rgb(cyan);
+    let fill = open(&mut app);
+    let pick = |app: &mut PhotospliceApp, color: String, inks: Option<[f32; 4]>| {
+        let d = app.ui.dialog_mut(fill).unwrap();
+        d.fields.insert("contents".into(), json!("color"));
+        crate::color_picker_ui::request(&mut d.fields, "Color Picker (Fill Color)");
+        crate::color_picker_ui::open_requested(app, fill);
+        let picker = crate::color_picker_ui::top(app).unwrap();
+        let p = app.ui.dialog_mut(picker).unwrap();
+        let shown = p.fields.get("__cmyk").cloned();
+        p.fields.insert("color".into(), json!(color));
+        p.fields.remove("__cmyk");
+        if let Some(k) = inks {
+            p.fields.insert("__cmyk".into(), json!(k));
+        }
+        crate::dialogs::confirm(app, picker).unwrap();
+        shown
+    };
+    let cyan_hex = hex([rgb[0], rgb[1], rgb[2], 1.0]);
+    pick(&mut app, cyan_hex.clone(), Some(cyan));
+    let fields = app.ui.dialogs.iter().find(|d| d.id == fill).unwrap().fields.clone();
+    assert_eq!(fields["colorCmyk"], json!(cyan));
+    assert_eq!(params(&fields)["colorCmyk"], json!(cyan));
+    assert_eq!(pick(&mut app, cyan_hex.clone(), Some(cyan)), Some(json!(cyan)), "the picker reopens on the inks");
+    crate::dialogs::confirm(&mut app, fill).unwrap();
+    let st = app.session.active().unwrap();
+    let got: Vec<f32> = st.doc.layer(st.active_layer.unwrap()).unwrap().surface().unwrap().read_region(photosplice_geom::Rect::new(2, 2, 3, 3)).into_iter().take(4).collect();
+    assert!(got.iter().zip(cyan).all(|(a, b)| (a - b).abs() < 0.01), "{got:?}");
+    // Picked again as plain RGB: no inks go with it.
+    let fill = open(&mut app);
+    let d = app.ui.dialog_mut(fill).unwrap();
+    assert_eq!(d.fields["colorCmyk"], json!(cyan), "remembered with the colour");
+    d.fields.insert("contents".into(), json!("color"));
+    crate::color_picker_ui::request(&mut d.fields, "Color Picker (Fill Color)");
+    crate::color_picker_ui::open_requested(&mut app, fill);
+    let picker = crate::color_picker_ui::top(&app).unwrap();
+    let p = app.ui.dialog_mut(picker).unwrap();
+    p.fields.insert("color".into(), json!("#336699"));
+    p.fields.remove("__cmyk");
+    crate::dialogs::confirm(&mut app, picker).unwrap();
+    let fields = app.ui.dialogs.iter().find(|d| d.id == fill).unwrap().fields.clone();
+    assert!(fields.get("colorCmyk").is_none());
+    assert!(params(&fields).get("colorCmyk").is_none());
+}

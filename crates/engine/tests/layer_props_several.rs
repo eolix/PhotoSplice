@@ -35,7 +35,7 @@ fn one_change_reaches_every_listed_layer_in_one_step() {
     s.execute("layer.setProps", json!({"layers": [ids[0]], "fill": 0.5})).unwrap();
     assert_eq!(last_step(&s), "Fill Opacity Change");
     s.execute("layer.setProps", json!({"layer": ids[0], "name": "Sky"})).unwrap();
-    assert_eq!(last_step(&s), "Rename Layer");
+    assert_eq!(last_step(&s), "Name Change");
     s.execute("layer.setProps", json!({"layer": ids[0], "opacity": 0.3, "fill": 0.3})).unwrap();
     assert_eq!(last_step(&s), "Layer Properties", "a mix keeps the general name");
 }

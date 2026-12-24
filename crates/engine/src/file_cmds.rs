@@ -918,13 +918,52 @@ fn li_values(inner: &str) -> Vec<String> {
     out
 }
 
-/// Attribute form `prop="value"` on an `rdf:Description`.
+/// Attribute form `prop="…"` with either quote and XML whitespace before the name and around `=`,
+/// as XMP writers lay attributes out. Only names inside a tag count, not text in another
+/// attribute's value, element text, a comment or CDATA. The span includes the whitespace before the
+/// name, so rewriting removes what is read.
 fn find_attr<'a>(xmp: &'a str, prop: &str) -> Option<(usize, usize, &'a str)> {
-    let key = format!(" {prop}=\"");
-    let i = xmp.find(&key)?;
-    let v0 = i + key.len();
-    let v1 = xmp[v0..].find('"')? + v0;
-    Some((i, v1 + 1, &xmp[v0..v1]))
+    // Packets can be megabytes: walk only when the name is there.
+    if !xmp.contains(prop) {
+        return None;
+    }
+    let b = xmp.as_bytes();
+    let (mut i, mut in_tag, mut quote) = (0, false, None);
+    while let Some(&c) = b.get(i) {
+        match (in_tag, quote) {
+            (_, Some(q)) => quote = (c != q).then_some(q),
+            (false, None) if c == b'<' => {
+                let rest = xmp.get(i..).unwrap_or("");
+                let skip = [("<!--", "-->"), ("<![CDATA[", "]]>")].into_iter().find(|(open, _)| rest.starts_with(open));
+                match skip {
+                    Some((_, close)) => i += rest.find(close).map_or(rest.len(), |e| e + close.len()).saturating_sub(1),
+                    None => in_tag = true,
+                }
+            }
+            (false, None) => {}
+            (true, None) => match c {
+                b'>' => in_tag = false,
+                b'"' | b'\'' => quote = Some(c),
+                _ if c.is_ascii_whitespace() => {
+                    if let Some((end, v)) = attr_value(xmp, i + 1, prop) {
+                        return Some((i, end, v));
+                    }
+                }
+                _ => {}
+            },
+        }
+        i += 1;
+    }
+    None
+}
+
+/// `prop = "value"` starting at byte `at`: (end after the closing quote, value).
+fn attr_value<'a>(xmp: &'a str, at: usize, prop: &str) -> Option<(usize, &'a str)> {
+    let rest = xmp.get(at..)?.strip_prefix(prop)?.trim_start().strip_prefix('=')?.trim_start();
+    let quote = rest.chars().next().filter(|&c| c == '"' || c == '\'')?;
+    let v0 = xmp.len() - rest.len() + 1;
+    let v1 = xmp.get(v0..)?.find(quote)? + v0;
+    Some((v1 + 1, xmp.get(v0..v1)?))
 }
 
 /// File Info fields read from an XMP packet.
@@ -1616,6 +1655,8 @@ fn layers_to_files(s: &mut Session, p: &Value) -> Result<Value> {
 pub fn export_layers_with(s: &Session, p: &Value, mut write: impl FnMut(&str, &[u8]) -> Result<()>) -> Result<Vec<String>> {
     let cmd = "file.export.layersToFiles";
     let format = p.get("format").and_then(Value::as_str).unwrap_or("png").trim_start_matches('.').to_ascii_lowercase();
+    // Reference's Layers to Files names TIFF output `.tif`.
+    let format = if format == "tiff" { "tif".to_string() } else { format };
     let visible_only = p.get("visibleOnly").and_then(Value::as_bool).unwrap_or(true);
     let save = SaveOpts::from_params(s, p, cmd)?;
     let d = s.active().ok_or(EngineError::NoDocument)?;

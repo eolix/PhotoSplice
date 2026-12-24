@@ -891,18 +891,22 @@ fn glow_reach_edge(per_coverage: f32, v: f32) -> f32 {
     if edge.is_finite() { edge.clamp(0.0, 1.0) } else { 1.0 }
 }
 
+/// The Precise coverage at which a high contour's reach edge paints in full (upstream #15006),
+/// on the ramp `v = 1 − (d − solid) / soft` the Precise map draws: Reference paints `v / 0.24`.
+/// Measured at Range 50 %, Spread 0, Size 4: 213 of 255 at 4 px out from a pixel-aligned edge
+/// (`v` 0.2) and 161 on a corner's diagonal (√18 px, `v` 0.15). Other Ranges and Spreads are
+/// unmeasured. Tying the knee to the distance left to the reach's end (`1 / soft`) left the pixel
+/// at Size px out solid.
+const PRECISE_FULL_COVERAGE: f32 = 0.24;
+
 /// The slope of [`glow_reach_edge`]: `1 / (the coverage at which the edge reaches 1)`, rounded
 /// down to a whole step of the 4096-entry table so the knee lands on an entry.
-/// - Precise: the ramp `1 − (d − solid) / soft` ends at `d = solid + soft`, so the distance left
-///   to the reach's end is `soft · v`: full at `v = 1 / soft`.
+/// - Precise: full at [`PRECISE_FULL_COVERAGE`], whatever the Size.
 /// - Softer: full at the coverage one opaque pixel gives one pixel inside the tent's reach along
 ///   a row, the tent's centre tap times its last but one.
 fn glow_edge_per_coverage(g: &Glow) -> f32 {
     let full = match g.technique {
-        GlowTechnique::Precise => {
-            let solid = (g.size * g.spread).floor();
-            1.0 / (g.size + 1.0 - solid).max(1e-3)
-        }
+        GlowTechnique::Precise => PRECISE_FULL_COVERAGE,
         GlowTechnique::Softer => {
             let (r, t) = tent_kernel(glow_blur_width(g, false));
             let at = |i: i32| usize::try_from(i).ok().and_then(|i| t.get(i)).copied().unwrap_or(0.0);
@@ -2479,10 +2483,12 @@ pub(crate) fn composite_with_effects_prepared(
     }
     // A stroked shape's vector stroke: Photoshop draws it above the fill's clipped layers and
     // interior effects, below the stroke effect (psd-tools stroke-composite).
+    // Layer Fill leaves it at full strength where it fades only the interior (`split_layer_fill`).
     if let Some(vs) = &vstroke {
+        let stroke_fill = if crate::split_layer_fill(layer) { 1.0 } else { layer.fill_opacity };
         for (i, ((p, s), a)) in lay.px.iter_mut().zip(&vs.stroke.px).zip(&shape.v).enumerate() {
             if s[3] > 0.0 && inside(*a) {
-                *p = psblend::composite(BlendMode::Normal, *p, [s[0], s[1], s[2], layer.fill_opacity * (kmask(i) * s[3] / a).min(1.0)], 1.0);
+                *p = psblend::composite(BlendMode::Normal, *p, [s[0], s[1], s[2], stroke_fill * (kmask(i) * s[3] / a).min(1.0)], 1.0);
             }
         }
     }

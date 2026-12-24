@@ -437,6 +437,44 @@ fn export_preferences_drive_quick_export() {
     s.execute("prefs.reset", json!({"path": "export"})).unwrap();
 }
 
+/// The PNG chunk types of `bytes`, in order.
+fn png_chunks(bytes: &[u8]) -> Vec<[u8; 4]> {
+    let mut out = Vec::new();
+    let mut i = 8;
+    while i + 8 <= bytes.len() {
+        let n = u32::from_be_bytes(bytes[i..i + 4].try_into().unwrap()) as usize;
+        out.push(bytes[i + 4..i + 8].try_into().unwrap());
+        i += 12 + n;
+    }
+    out
+}
+
+#[test]
+fn quick_export_writes_no_resolution_as_reference_does() {
+    // Measured on Reference: a 300 ppi document's Quick Export PNG has no pHYs at any Metadata
+    // choice, and a JPEG no JFIF density; converting to sRGB embeds no profile.
+    let dir = tmp("quick_no_phys");
+    let mut s = session(8);
+    s.edit("ppi", |doc, _| {
+        doc.resolution_dpi = 300.0;
+        Ok(())
+    })
+    .unwrap();
+    for metadata in ["none", "copyright", "all"] {
+        s.execute("file.export.exportPreferences", json!({"quickExportFormat": "png", "metadata": metadata, "convertToSrgb": true})).unwrap();
+        let path = format!("{dir}/{metadata}.png");
+        s.execute("file.export.quickExport", json!({"path": path})).unwrap();
+        let chunks = png_chunks(&std::fs::read(&path).unwrap());
+        assert!(!chunks.contains(b"pHYs"), "{metadata}: no resolution");
+        assert!(!chunks.contains(b"iCCP"), "{metadata}: no profile when converting to sRGB");
+    }
+    s.execute("file.export.exportPreferences", json!({"quickExportFormat": "jpg"})).unwrap();
+    let jpg = format!("{dir}/q.jpg");
+    s.execute("file.export.quickExport", json!({"path": jpg})).unwrap();
+    assert_eq!(decode(&jpg).meta.dpi, None, "no JPEG density");
+    s.execute("prefs.reset", json!({"path": "export"})).unwrap();
+}
+
 #[test]
 fn webp_export_preferences_select_lossless_or_lossy_output() {
     let dir = tmp("quick_webp_quality");
@@ -547,6 +585,30 @@ fn image_assets_are_generated_now_and_on_save() {
 }
 
 #[test]
+fn image_assets_refuse_a_layer_name_that_asks_for_thousands_of_files() {
+    let dir = tmp("asset-flood");
+    let s = session(8);
+    let mut d = (*s.active().unwrap().doc).clone();
+    let id = d.layers[0].id;
+    d.layer_mut(id).unwrap().name = (0..5000).map(|i| format!("a{i}.png")).collect::<Vec<_>>().join(",");
+    let (files, errors) = generate_assets(&d, &dir);
+    assert!(files.is_empty(), "{files:?}");
+    assert_eq!(errors.len(), 1, "{errors:?}");
+}
+
+#[test]
+fn image_assets_count_a_repeated_file_name_once_against_the_cap() {
+    let dir = tmp("asset-repeats");
+    let s = session(8);
+    let mut d = (*s.active().unwrap().doc).clone();
+    let id = d.layers[1].id;
+    d.layer_mut(id).unwrap().name = vec!["a.png"; 5000].join(",");
+    let (files, errors) = generate_assets(&d, &dir);
+    assert_eq!(files.len(), 1, "the distinct file is written");
+    assert!(!errors.is_empty() && errors.iter().all(|e| e.to_string().contains("already writes")), "the repeats are reported");
+}
+
+#[test]
 fn image_assets_reject_traversal_from_names_and_defaults() {
     let base = tmp("asset-path-guard");
     let dir = format!("{base}/output");
@@ -635,7 +697,7 @@ fn previews_show_the_optimised_pixels() {
     let buf = photosplice_compose::flatten(&wd);
     for f in ["jpeg", "gif", "png8", "png24", "wbmp"] {
         let st = WebSettings::from_params(&json!({"format": f, "quality": 90, "transparency": false}), "x").unwrap();
-        let o = optimize(&buf.px, 64, wd.bounds(), &st, None, None, 72.0, true).unwrap();
+        let o = optimize(&buf.px, 64, wd.bounds(), &st, None, None, Some(72.0), true).unwrap();
         assert_eq!(o.preview.len(), 64 * 48 * 4, "{f}");
         // Red square centre stays red (WBMP: dark).
         let i = (16 * 64 + 16) * 4;
@@ -645,7 +707,7 @@ fn previews_show_the_optimised_pixels() {
         } else {
             assert!(px[0] > 200 && px[1] < 60 && px[2] < 60, "{f}: {px:?}");
         }
-        let none = optimize(&buf.px, 64, wd.bounds(), &st, None, None, 72.0, false).unwrap();
+        let none = optimize(&buf.px, 64, wd.bounds(), &st, None, None, Some(72.0), false).unwrap();
         assert!(none.preview.is_empty());
         assert_eq!(none.bytes, o.bytes);
     }
@@ -656,7 +718,7 @@ fn jpeg_preview_at_odd_sizes() {
     for (w, h, q) in [(640usize, 431usize, 90), (640, 430, 60), (333, 222, 30)] {
         let px: Vec<[f32; 4]> = (0..w * h).map(|i| [((i % w) as f32 / w as f32), 0.3, ((i / w) as f32 / h as f32), 1.0]).collect();
         let st = WebSettings::from_params(&json!({"format": "jpeg", "quality": q}), "x").unwrap();
-        let o = optimize(&px, w, Rect::new(0, 0, w as i32, h as i32), &st, None, None, 72.0, true).unwrap();
+        let o = optimize(&px, w, Rect::new(0, 0, w as i32, h as i32), &st, None, None, Some(72.0), true).unwrap();
         for &(x, y) in &[(10usize, 10usize), (w - 10, h / 2), (w / 2, h - 5)] {
             let i = (y * w + x) * 4;
             let want = [(x as f32 / w as f32 * 255.0) as i32, 76, (y as f32 / h as f32 * 255.0) as i32];
@@ -733,3 +795,79 @@ fn overlapping_slices_keep_the_later_slice_in_html() {
 
 #[path = "color_table_tests.rs"]
 mod color_table_tests;
+
+/// The HTML table is capped by its cell count (columns × rows), not its slice count: a regular
+/// grid of many slices still lays out, while staggered slices whose edges make a table of more
+/// than `MAX_HTML_TABLE_CELLS` cells are refused before anything is written.
+#[test]
+fn html_table_is_capped_by_its_cell_count() {
+    let mut s = session(8);
+    let grid = (0..48i32)
+        .flat_map(|y| {
+            (0..32i32).map(move |x| photosplice_doc::Slice {
+                id: (y * 32 + x) as u32 + 1,
+                rect: Rect::new(x * 2, y, x * 2 + 2, y + 1),
+                kind: SliceKind::NoImage,
+                ..Default::default()
+            })
+        })
+        .collect();
+    std::sync::Arc::make_mut(&mut s.active_mut().unwrap().doc).slices.list = grid;
+    let res = save_for_web_with_writer(&mut s, &json!({"format": "png24", "dir": "out", "html": true}), &mut |_, _| Ok(())).unwrap();
+    assert_eq!(res["slices"].as_u64(), Some(1536));
+
+    // 1,001 staggered 1×1 slices on a 2002×2002 canvas: 2,003 distinct x and y edges, a table
+    // of 2,002 × 2,002 = 4,008,004 cells.
+    {
+        let doc = std::sync::Arc::make_mut(&mut s.active_mut().unwrap().doc);
+        doc.size = photosplice_geom::Size::new(2002, 2002);
+        doc.slices.list =
+            (0..1001i32).map(|i| photosplice_doc::Slice { id: i as u32 + 1, rect: Rect::new(2 * i, 2 * i, 2 * i + 1, 2 * i + 1), ..Default::default() }).collect();
+    }
+    let before = s.active().unwrap().doc.clone();
+    let mut wrote = 0;
+    let err = save_for_web_with_writer(&mut s, &json!({"format": "png24", "dir": "out", "html": true}), &mut |_, _| {
+        wrote += 1;
+        Ok(())
+    })
+    .unwrap_err();
+    assert!(err.to_string().contains("exceeds the"), "{err}");
+    assert_eq!(wrote, 0, "nothing is written");
+    assert!(std::sync::Arc::ptr_eq(&before, &s.active().unwrap().doc));
+}
+
+/// The writer API runs outside `Session::execute`: the session's gate must still reach the
+/// temporary session that resizes the document, so a linked file it refuses is not re-read.
+#[test]
+fn platform_writer_resizes_under_the_sessions_source_policy() {
+    fn deny_png_paths(_: &str, p: &Value) -> Result<()> {
+        match p.get("path").and_then(Value::as_str) {
+            Some(path) if path.ends_with(".png") => Err(other(format!("source path refused: {path}"))),
+            _ => Ok(()),
+        }
+    }
+    let dir = tmp("writer_policy");
+    let link = format!("{dir}/art.png");
+    let mut src = Session::new();
+    src.execute("file.new", json!({"width": 64, "height": 48, "background": "#ff0000"})).unwrap();
+    crate::file_cmds::save_doc(&src.active().unwrap().doc, &link, None).unwrap();
+    let mut s = Session::new();
+    s.execute("file.new", json!({"width": 64, "height": 48, "background": "#ffffff"})).unwrap();
+    s.execute("file.placeLinked", json!({"path": link})).unwrap();
+    // The file changes to blue after it was placed: a resize that re-reads it would show blue.
+    src.execute("edit.fill", json!({"contents": "color", "color": "#0000ff"})).unwrap();
+    crate::file_cmds::save_doc(&src.active().unwrap().doc, &link, None).unwrap();
+    s.authorize = Some(deny_png_paths);
+    let params = json!({"format": "png24", "path": "small.png", "width": 32});
+    let mut output = Vec::new();
+    if save_for_web_with_writer(&mut s, &params, &mut |_, bytes| {
+        output.extend_from_slice(bytes);
+        Ok(())
+    })
+    .is_ok()
+    {
+        let img = photosplice_codecs::decode(&output).unwrap().convert(photosplice_codecs::ChannelLayout::Rgba, photosplice_codecs::SampleType::U8);
+        let i = (12 * 32 + 16) * 4;
+        assert_ne!(&img.data()[i..i + 3], &[0, 0, 255], "the refused file must not be re-read into the export");
+    }
+}

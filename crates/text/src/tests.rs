@@ -1438,6 +1438,10 @@ fn word_and_line_navigation() {
     assert_eq!(word_boundary("hello big world", 7, false), 6);
     assert_eq!(word_boundary("hello big world", 15, false), 10);
     assert_eq!(word_boundary("hello", 0, false), 0);
+    // Thai vowels and tone marks stay in their word: กี่ปี is one word, น้ำ another.
+    assert_eq!(word_boundary("กี่ปี น้ำ", 0, true), 5);
+    assert_eq!(word_boundary("กี่ปี น้ำ", 9, false), 6);
+    assert_eq!(word_boundary("กี่ปี น้ำ", 5, false), 0);
     assert_eq!(word_boundary("hello", 5, true), 5);
     assert_eq!(word_boundary("", 4, true), 0);
     assert_eq!(word_boundary("ab", 100, true), 2);
@@ -2677,4 +2681,101 @@ fn hanging_leaves_plain_paragraphs_untouched() {
     for (a, b) in off.lines.iter().zip(&on.lines) {
         assert!((a.x0 - b.x0).abs() < 1e-3 && (a.x1 - b.x1).abs() < 1e-3, "same place: {a:?} vs {b:?}");
     }
+}
+
+/// The value of style key `key` at UTF-16 offset `at` of EngineData `e`.
+fn style_key_at(e: &crate::engine_data::Value, key: &str, at: i64) -> Option<crate::engine_data::Value> {
+    use crate::engine_data::Value as E;
+    let lens = e.path(&["EngineDict", "StyleRun", "RunLengthArray"]).and_then(E::as_array)?;
+    let runs = e.path(&["EngineDict", "StyleRun", "RunArray"]).and_then(E::as_array)?;
+    let mut end = 0;
+    for (r, n) in runs.iter().zip(lens) {
+        end += n.as_i64()?;
+        if at < end {
+            return r.path(&["StyleSheet", "StyleSheetData", key]).cloned();
+        }
+    }
+    None
+}
+
+/// `template` with its style runs replaced by copies of the first one, each with `NoBreak` set
+/// as `no_break` says, over `lens` UTF-16 units.
+fn with_no_break_runs(mut template: crate::engine_data::Value, no_break: &[bool], lens: &[i64]) -> crate::engine_data::Value {
+    use crate::engine_data::Value as E;
+    let sr = template.get_mut("EngineDict").and_then(|d| d.get_mut("StyleRun")).unwrap();
+    let Some(E::Array(runs)) = sr.get_mut("RunArray") else { panic!("style runs") };
+    let first = runs[0].clone();
+    *runs = no_break
+        .iter()
+        .map(|nb| {
+            let mut r = first.clone();
+            r.get_mut("StyleSheet").and_then(|s| s.get_mut("StyleSheetData")).unwrap().set("NoBreak", E::Bool(*nb));
+            r
+        })
+        .collect();
+    sr.set("RunLengthArray", E::Array(lens.iter().map(|n| E::Int(*n)).collect()));
+    template
+}
+
+/// #6129: the model can merge characters whose file runs differ only in keys it doesn't hold.
+/// A rebuild splits its run where the file's runs split, so each character keeps its own value,
+/// and a second rebuild from that output keeps them too.
+#[test]
+fn tysh_rebuild_splits_runs_where_the_file_runs_differ() {
+    use crate::engine_data::Value as E;
+    let template = with_no_break_runs(crate::psd::build_engine_data(&point("AB", 20.0), None, 72.0), &[true, false], &[1, 2]);
+    let mut edited = point("AB", 20.0);
+    edited.paragraphs = vec![ParagraphRun { len: 2, style: ParagraphStyle { align: TextAlign::Center, ..Default::default() } }];
+    let e = crate::psd::build_engine_data(&edited, Some(template), 72.0);
+    assert_eq!((style_key_at(&e, "NoBreak", 0), style_key_at(&e, "NoBreak", 1)), (Some(E::Bool(true)), Some(E::Bool(false))));
+    let again = crate::psd::build_engine_data(&edited, Some(e), 72.0);
+    assert_eq!((style_key_at(&again, "NoBreak", 0), style_key_at(&again, "NoBreak", 1)), (Some(E::Bool(true)), Some(E::Bool(false))), "a second rebuild keeps them");
+}
+
+/// #6129: the file's run starts are offsets in the old text. After `A` becomes an emoji, the
+/// start at 1 lands inside the emoji's surrogate pair: no run may start there, or the importer
+/// reads half a character as a whole one.
+#[test]
+fn tysh_rebuild_never_cuts_a_character_in_two() {
+    use crate::engine_data::Value as E;
+    let template = with_no_break_runs(crate::psd::build_engine_data(&point("AB", 20.0), None, 72.0), &[true, false], &[1, 2]);
+    let sized = |size_pt| CharStyle { font_family: "Inter".into(), size_pt, ..Default::default() };
+    let edited = TextLayer { runs: vec![TextRun { len: 4, style: sized(20.0) }, TextRun { len: 1, style: sized(30.0) }], ..point("\u{1F600}B", 20.0) };
+    let e = crate::psd::build_engine_data(&edited, Some(template), 72.0);
+    let lens: Vec<i64> = e.path(&["EngineDict", "StyleRun", "RunLengthArray"]).and_then(E::as_array).unwrap().iter().filter_map(E::as_i64).collect();
+    let starts: Vec<i64> = lens.iter().scan(0, |at, n| {
+        let start = *at;
+        *at += n;
+        Some(start)
+    }).collect();
+    assert!(!starts.contains(&1), "a run starts inside the emoji: {lens:?}");
+    assert_eq!(lens.iter().sum::<i64>(), 4, "the emoji, B and the closing return");
+    let back = crate::psd::text_layer_from_tysh(&crate::psd::build_tysh(&edited, 72.0, None), 72.0).unwrap();
+    let runs = back.char_runs();
+    assert_eq!(runs.first().map(|r| (r.len, r.style.size_pt)), Some((4, 20.0)), "{runs:?}");
+}
+
+/// #6129: every rebuilt style run copies the keys its template run holds that the model doesn't.
+/// A large kept value, copied into each of many runs, stays within the copy budget: the oversized
+/// value is left out, while the small kept keys still come through.
+#[test]
+fn tysh_rebuild_bounds_the_kept_keys_copied_into_each_run() {
+    use crate::engine_data::Value as E;
+    let text = "x".repeat(200);
+    let sized = |size_pt| CharStyle { font_family: "Inter".into(), size_pt, ..Default::default() };
+    let mut template = crate::psd::build_engine_data(&point(&text, 20.0), None, 72.0);
+    let Some(E::Array(runs)) = template.get_mut("EngineDict").and_then(|d| d.get_mut("StyleRun")).and_then(|r| r.get_mut("RunArray")) else {
+        panic!("style runs")
+    };
+    let sheet = runs[0].get_mut("StyleSheet").and_then(|s| s.get_mut("StyleSheetData")).unwrap();
+    sheet.set("NoBreak", E::Bool(true));
+    sheet.set("Huge", E::String("y".repeat(1 << 20)));
+    let edited = TextLayer { runs: (0..200).map(|i| TextRun { len: 1, style: sized(if i % 2 == 0 { 20.0 } else { 30.0 }) }).collect(), ..point(&text, 20.0) };
+    let e = crate::psd::build_engine_data(&edited, Some(template), 72.0);
+    let runs = e.path(&["EngineDict", "StyleRun", "RunArray"]).and_then(E::as_array).unwrap();
+    let sheets: Vec<_> = runs.iter().filter_map(|r| r.path(&["StyleSheet", "StyleSheetData"])).collect();
+    assert!(sheets.len() > 100, "the edit splits the run: {}", sheets.len());
+    let huge = sheets.iter().filter(|s| s.get("Huge").is_some()).count();
+    assert!(huge < sheets.len(), "the 1 MiB value is not copied into all {} runs", sheets.len());
+    assert!(sheets.iter().all(|s| s.get("NoBreak").and_then(E::as_bool) == Some(true)), "small kept keys stay");
 }

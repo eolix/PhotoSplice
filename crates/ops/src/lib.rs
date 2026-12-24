@@ -50,6 +50,10 @@ pub struct History {
     current_label: String,
     /// The layers targeted when the current document was created (opened or edited).
     current_layers: LayerTarget,
+    /// With History States at 1 no past state is listed or undoable, yet Reference's Toggle Last
+    /// State still steps back once: the state before the current one, held outside the list
+    /// (#25967). Always `None` at any other limit.
+    toggle_back: Option<HistoryState>,
 }
 
 impl Default for History {
@@ -68,6 +72,7 @@ impl History {
             max_bytes: 0,
             current_label: "Open".into(),
             current_layers: LayerTarget::default(),
+            toggle_back: None,
         }
     }
 
@@ -84,13 +89,49 @@ impl History {
         let prev_layers = std::mem::replace(&mut self.current_layers, layers);
         self.undo.push_back(HistoryState { label: prev_label, doc: before, layers: prev_layers });
         self.clear_redo();
-        while self.undo.len() > self.max_states {
-            if let Some(state) = self.undo.pop_front()
-                && let Some(tiles) = &mut self.tiles
-            {
+        self.evict_over_limit();
+    }
+
+    /// Drop the oldest past states beyond the History States limit. The limit counts the current
+    /// state, as Reference's does: N states are N rows, the current one included, so N - 1 can be
+    /// undone (#25967). At 1 the newest dropped state is held for [`Self::toggle_last`].
+    fn evict_over_limit(&mut self) {
+        let max_past = self.max_states.saturating_sub(1);
+        self.toggle_back = None;
+        while self.undo.len() > max_past {
+            let Some(state) = self.undo.pop_front() else { break };
+            if let Some(tiles) = &mut self.tiles {
                 tiles.remove(&state.doc);
             }
+            if max_past == 0 {
+                self.toggle_back = Some(state);
+            }
         }
+    }
+
+    /// Whether the current document was made by a recorded step that later steps can still fold
+    /// into: it can be undone, or (History States 1) Toggle Last State can still step back.
+    pub fn has_recorded_step(&self) -> bool {
+        self.can_undo() || self.toggle_back.is_some()
+    }
+
+    /// Edit › Toggle Last State: redo when there is something to redo, else undo, else (History
+    /// States 1, where nothing can be undone) step back once to the state held outside the list.
+    pub fn toggle_last(&mut self, current: Arc<Document>) -> Option<(Arc<Document>, LayerTarget)> {
+        if self.can_redo() {
+            return self.redo(current);
+        }
+        if self.can_undo() {
+            return self.undo(current);
+        }
+        let prev = self.toggle_back.take()?;
+        if let Some(tiles) = &mut self.tiles {
+            tiles.add(&current);
+        }
+        let label = std::mem::replace(&mut self.current_label, prev.label);
+        let layers = std::mem::replace(&mut self.current_layers, prev.layers.clone());
+        self.redo.push(HistoryState { label, doc: current, layers });
+        Some((prev.doc, prev.layers))
     }
 
     pub fn can_undo(&self) -> bool {
@@ -140,6 +181,10 @@ impl History {
         let label = std::mem::replace(&mut self.current_label, next.label);
         let layers = std::mem::replace(&mut self.current_layers, next.layers.clone());
         self.undo.push_back(HistoryState { label, doc: current, layers });
+        // At History States 1 the state redone from goes back outside the list.
+        if self.undo.len() > self.max_states.saturating_sub(1) {
+            self.evict_over_limit();
+        }
         Some((next.doc, next.layers))
     }
 
@@ -168,6 +213,9 @@ impl History {
     /// last step can no longer be undone and its pixels are released.
     pub fn purge_last(&mut self) -> bool {
         self.clear_redo();
+        if self.toggle_back.take().is_some() && self.undo.is_empty() {
+            return true;
+        }
         let Some(state) = self.undo.pop_back() else { return false };
         if let Some(tiles) = &mut self.tiles {
             tiles.remove(&state.doc);
@@ -188,6 +236,7 @@ impl History {
     pub fn clear(&mut self) {
         self.undo.clear();
         self.redo.clear();
+        self.toggle_back = None;
         self.tiles = None;
     }
 
@@ -404,8 +453,52 @@ mod tests {
             cur = d;
             n += 1;
         }
-        assert_eq!(n, 3);
-        assert_eq!(cur.name, "6");
+        // Three states, the current one included: two can be undone (#25967).
+        assert_eq!(n, 2);
+        assert_eq!(cur.name, "7");
+    }
+
+    /// #25967: History States N keeps N rows including the current state, so N - 1 undo steps, as
+    /// Reference measures at N = 1, 2 and 3.
+    #[test]
+    fn history_states_count_the_current_state() {
+        for limit in 1..=3usize {
+            let mut h = History::new(limit);
+            let mut cur = Arc::new(base());
+            for i in 0..6 {
+                edit(&mut h, &mut cur, &format!("step {i}"), |d| d.name = format!("{i}"));
+            }
+            assert_eq!(h.entries().len(), limit, "limit {limit}");
+            let mut n = 0;
+            while let Some((d, _)) = h.undo(cur.clone()) {
+                cur = d;
+                n += 1;
+            }
+            assert_eq!(n, limit - 1, "limit {limit}");
+        }
+    }
+
+    /// At History States 1 nothing can be undone, but Toggle Last State still steps back once and
+    /// forward again.
+    #[test]
+    fn a_limit_of_one_still_toggles_the_last_state() {
+        let mut h = History::new(1);
+        let mut cur = Arc::new(base());
+        edit(&mut h, &mut cur, "A", |d| d.name = "a".into());
+        edit(&mut h, &mut cur, "B", |d| d.name = "b".into());
+        assert_eq!(h.entries(), ["B"]);
+        assert!(!h.can_undo() && h.has_recorded_step());
+        assert!(h.undo(cur.clone()).is_none());
+        cur = h.toggle_last(cur).unwrap().0;
+        assert_eq!(cur.name, "a");
+        assert!(!h.can_undo() && h.can_redo());
+        cur = h.toggle_last(cur).unwrap().0;
+        assert_eq!(cur.name, "b");
+        assert!(!h.can_undo(), "the redone-from state is back outside the list");
+        cur = h.toggle_last(cur).unwrap().0;
+        assert_eq!(cur.name, "a", "and toggles again");
+        h.clear();
+        assert!(h.toggle_last(cur).is_none() && !h.has_recorded_step());
     }
 
     #[test]

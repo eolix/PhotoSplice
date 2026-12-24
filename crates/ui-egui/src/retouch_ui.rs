@@ -32,6 +32,7 @@ pub(crate) fn clone_params(app: &PhotospliceApp) -> Option<Value> {
         p["wrap"] = json!(app.ui.view.pattern_preview);
         p["opacity"] = json!(app.session.tools.brush.opacity * 100.0);
         p["flow"] = json!(app.session.tools.brush.flow * 100.0);
+        with_mode(app, Tool::CloneStamp, &mut p);
     }
     // The Clone Source panel's active slot (set by ⌥-click) drives the stroke: the engine keeps
     // the aligned pairing and applies the slot's scale/rotation/flip.
@@ -43,6 +44,23 @@ pub(crate) fn clone_params(app: &PhotospliceApp) -> Option<Value> {
         (None, None) => return None,
     }
     Some(p)
+}
+
+/// The options bar's Mode on `p` for the stamps and the History Brush, as `paint_modes` shows it (a
+/// greyed Behind paints Normal); Normal, the commands' default, is left out.
+fn with_mode(app: &PhotospliceApp, tool: Tool, p: &mut Value) {
+    let mode = crate::paint_modes::shown(app, tool);
+    if mode != crate::paint_modes::PaintMode::Blend(photosplice_color::BlendMode::Normal) {
+        p["mode"] = json!(mode.word());
+    }
+}
+
+/// History Brush params from the options bar (without `points` and `target`): shared by the live
+/// preview and the commit.
+pub(crate) fn history_params(app: &PhotospliceApp) -> Value {
+    let mut p = json!({});
+    with_mode(app, Tool::HistoryBrush, &mut p);
+    p
 }
 
 /// The command and options-bar params (without `points` and `target`) of a sequential-dab tool:
@@ -109,6 +127,7 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
             if let Some(id) = photosplice_engine::presets::patterns::current(&app.session).or(app.session.patterns.items.first()).map(|x| x.id.clone()) {
                 p["pattern"] = json!(id);
             }
+            with_mode(app, Tool::PatternStamp, &mut p);
             ("paint.patternStamp", p)
         }
         Tool::Healing | Tool::CloneStamp => {
@@ -125,7 +144,7 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
             };
             (if tool == Tool::Healing { "paint.healingBrush" } else { "paint.cloneStamp" }, p)
         }
-        Tool::HistoryBrush => ("paint.historyBrush", json!({})),
+        Tool::HistoryBrush => ("paint.historyBrush", history_params(app)),
         Tool::Blur | Tool::Sharpen | Tool::Smudge | Tool::Dodge | Tool::Burn | Tool::Sponge => match dab_params(app, tool) {
             Some(cp) => cp,
             None => return false,
@@ -152,6 +171,9 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
         Ok(r) if tool == Tool::PatternStamp => {
             app.ui.pattern_stamp_phase = r.get("phase").and_then(|v| serde_json::from_value(v.clone()).ok()).filter(|_| o.pattern_stamp_aligned);
         }
+        // A removal that wrote to a new layer above a Smart Object says so in its result: an inline
+        // run lands here, a background job in `jobs_ui`'s job end (#12555).
+        Ok(r) if removal_edits_a_smart_object(&r) => notice_edits_layer(app),
         Ok(_) => {}
         Err(e) => {
             app.ui.status = e;
@@ -164,6 +186,32 @@ pub fn finish_stroke(app: &mut PhotospliceApp, tool: Tool, points: &[[f64; 3]], 
 /// `paint.remove` params from the options bar (without the strokes).
 fn remove_params(o: &crate::state::ToolOptions) -> Value {
     json!({"sampleAllLayers": o.sample_all_layers, "newLayer": o.remove_new_layer})
+}
+
+/// The dismiss key of [`notice_edits_layer`]'s card: closing it stores the key, and later removals
+/// on a Smart Object stay quiet.
+pub(crate) const EDITS_NOTICE_PREF: &str = "removeTool.newLayerNotice";
+
+/// Whether a finished `paint.remove` wrote its fill to a new layer above a Smart Object, which kept
+/// its own pixels (#12555). The engine's result says so, which is how a background job tells it.
+pub(crate) fn removal_edits_a_smart_object(result: &Value) -> bool {
+    result.get("smartObject").and_then(Value::as_bool) == Some(true)
+}
+
+/// What Reference says when the Remove tool keeps a Smart Object intact and puts the fill on a new
+/// layer above it (#12555). One card at a time; once closed it isn't shown again.
+pub(crate) fn notice_edits_layer(app: &mut PhotospliceApp) {
+    let dismissed = app.session.prefs().dialogs.get(EDITS_NOTICE_PREF).and_then(Value::as_bool) == Some(true);
+    if dismissed || app.ui.notices.iter().any(|n| n.dismiss_pref.as_deref() == Some(EDITS_NOTICE_PREF)) {
+        return;
+    }
+    crate::notices::post(
+        app,
+        tl!("We created a new layer with your edits to help you make changes without affecting the original content."),
+        Vec::new(),
+        false,
+        Some(EDITS_NOTICE_PREF),
+    );
 }
 
 /// Remove after each stroke off: a finished stroke waits with the others, tinted on the canvas,
@@ -195,9 +243,14 @@ pub fn remove_pending_commit(app: &mut PhotospliceApp) -> bool {
     p["strokes"] = json!(strokes);
     p["target"] = crate::canvas::paint_target(app);
     app.ui.status.clear();
-    if let Err(e) = app.run("paint.remove", p) {
-        app.ui.status = e;
-        app.ui.status_error = true;
+    match app.run("paint.remove", p) {
+        // Inline (the web build, tests); a background job posts the same notice when it ends.
+        Ok(r) if removal_edits_a_smart_object(&r) => notice_edits_layer(app),
+        Ok(_) => {}
+        Err(e) => {
+            app.ui.status = e;
+            app.ui.status_error = true;
+        }
     }
     true
 }
@@ -360,9 +413,10 @@ pub fn finish_object_selection(app: &mut PhotospliceApp, start: [f64; 2], end: [
             (false, true) => "subtract",
             (false, false) => "replace",
         };
-        let r = app.run("select.object", json!({"point": [end[0], end[1]], "mode": mode, "sampleAllLayers": sample_all}));
+        // A click that finds nothing stays silent, as in Reference (#12863); a completely empty
+        // active layer still gets the engine's error through `run`.
+        let _ = app.run("select.object", json!({"point": [end[0], end[1]], "mode": mode, "sampleAllLayers": sample_all}));
         crate::object_finder::clear(app);
-        report_smart_result(app, r, tl!("No object found there — drag a rectangle around it"));
         return;
     }
     if w < 2.0 || h < 2.0 {

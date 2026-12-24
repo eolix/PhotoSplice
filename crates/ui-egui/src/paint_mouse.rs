@@ -31,8 +31,9 @@ pub fn sync_tool_brush(app: &mut PhotospliceApp) {
     save_brush(app, app.ui.brush_tool, current.clone());
     app.session.tools.brush = match app.ui.tool_brushes.iter().find(|(t, _)| *t == tool) {
         Some((_, b)) => session_fields(&current, b),
-        // A tool seen for the first time takes what the brush has, at Photoshop's smoothing.
-        None => BrushSettings { smoothing: first_smoothing(), ..current },
+        // A tool seen for the first time takes what the brush has, at Reference's smoothing, in
+        // Normal mode: each tool's Mode starts at Normal, Behind included (Reference).
+        None => BrushSettings { smoothing: first_smoothing(), mode: photosplice_color::BlendMode::Normal, behind: false, ..current },
     };
     // The picked preset was the outgoing tool's brush: forget it, so Update Brush can't overwrite
     // that preset with this tool's brush.
@@ -66,14 +67,11 @@ fn first_smoothing() -> photosplice_engine::paint::brush::Smoothing {
     photosplice_engine::paint::brush::Smoothing { amount: 0.1, ..Default::default() }
 }
 
-/// Does a stroke with `tool` starting now paint in Photoshop's Clear mode, erasing with its own
-/// brush (#3439)? Clear chosen in its Mode dropdown, or `~` held (`hold_keys::erase_held`).
+/// Does a stroke with `tool` starting now paint in Reference's Clear mode, erasing with its own
+/// brush (#3439)? Clear chosen in its Mode dropdown (and not greyed for the target, where it paints
+/// Normal: `paint_modes::shown`), or `~` held (`hold_keys::erase_held`).
 pub fn clears(app: &PhotospliceApp, tool: Tool) -> bool {
-    let chosen = match tool {
-        Tool::Brush => app.ui.tool_options.brush_clear,
-        Tool::Pencil => app.ui.tool_options.pencil_clear,
-        _ => false,
-    };
+    let chosen = matches!(tool, Tool::Brush | Tool::Pencil) && crate::paint_modes::shown(app, tool) == crate::paint_modes::PaintMode::Clear;
     crate::hold_keys::erases_while_held(tool) && (chosen || app.held_erase)
 }
 

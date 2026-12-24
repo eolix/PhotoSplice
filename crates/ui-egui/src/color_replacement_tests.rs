@@ -238,11 +238,13 @@ fn it_paints_like_the_brush_tools() {
     let mut a = app(8);
     let ctx = egui::Context::default();
     let size = a.session.tools.brush.size;
-    // ] and [ step the size of the tool's brush.
+    // ] and [ step the size of the tool's brush, along Reference's size table (12 → 15 → 10).
     a.run("tools.increaseBrushSize", json!({})).unwrap();
-    assert!(a.session.tools.brush.size > size);
+    let up = a.session.tools.brush.size;
+    assert!(up > size);
     a.run("tools.decreaseBrushSize", json!({})).unwrap();
-    assert_eq!(a.session.tools.brush.size, size);
+    assert!(a.session.tools.brush.size < up);
+    let size = a.session.tools.brush.size;
     // Alt+right drag resizes and paints nothing.
     let events = json!([{"kind": "down", "x": 40, "y": 20}, {"kind": "move", "x": 60, "y": 20}, {"kind": "up", "x": 70, "y": 20}]);
     let (req, _rx) = crate::control::ControlRequest::new("ui.pointer", json!({"tool": "colorReplacement", "button": "right", "alt": true, "events": events}));

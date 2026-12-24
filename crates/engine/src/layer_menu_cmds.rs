@@ -580,7 +580,7 @@ fn blend_if_entries(v: &Value, mode: ColorMode) -> Result<Option<Vec<BlendIfEntr
                 Some(r) => blend_range(r).map(Some).ok_or_else(|| {
                     bad(
                         CMD,
-                        format!("blendIf.{key}: expected [black, white] or [blackLow, blackHigh, whiteLow, whiteHigh], 0..255, in increasing order (got {r})"),
+                        format!("blendIf.{key}: expected [black, white] or [blackLow, blackHigh, whiteLow, whiteHigh], 0..255, each pair in increasing order (got {r})"),
                     )
                 }),
             }
@@ -612,7 +612,8 @@ fn blend_if_channel(v: &Value, mode: ColorMode) -> Option<usize> {
 }
 
 /// `[black, white]` (unsplit) or `[blackLow, blackHigh, whiteLow, whiteHigh]`, each 0..=255 and
-/// in increasing order (the dialog's sliders can't cross).
+/// ordered within its pair only: the black pair may run past the white pair, as in Reference,
+/// whose two sliders each move freely from 0 to 255 (upstream #23998).
 fn blend_range(v: &Value) -> Option<BlendRange> {
     let a = v.as_array()?;
     let n: Vec<u8> = a.iter().map(|x| x.as_f64().filter(|f| (0.0..=255.0).contains(f)).map(|f| f.round() as u8)).collect::<Option<_>>()?;
@@ -621,7 +622,7 @@ fn blend_range(v: &Value) -> Option<BlendRange> {
         [a, b, c, d] => [*a, *b, *c, *d],
         _ => return None,
     };
-    q.windows(2).all(|w| w[0] <= w[1]).then(|| BlendRange::from_bytes(q))
+    (q[0] <= q[1] && q[2] <= q[3]).then(|| BlendRange::from_bytes(q))
 }
 
 fn global_light(s: &mut Session, p: &Value) -> Result<Value> {
@@ -848,10 +849,10 @@ pub fn layer_document(doc: &Document, id: LayerId) -> Result<Document> {
     alone.blend = if alone.is_group() { BlendMode::PassThrough } else { BlendMode::Normal };
     alone.clipped = false;
     let mut tmp = doc.clone();
-    tmp.layers = vec![alone];
+    tmp.layers = vec![alone.clone()];
     tmp.selection = None;
     let area = doc.bounds();
-    let buf = photosplice_compose::render(&tmp, area);
+    let mut buf = photosplice_compose::render(&tmp, area);
     let w = area.width() as usize;
     let mut b = Rect::EMPTY;
     for (i, q) in buf.px.iter().enumerate() {
@@ -862,6 +863,14 @@ pub fn layer_document(doc: &Document, id: LayerId) -> Result<Document> {
     }
     if b.is_empty() {
         return Err(other("the layer is empty"));
+    }
+    // #14990: the area a group's children never painted is empty, and Reference stores it as
+    // 255,255,255,0, right up to a child's edge, which no rule read from the flattened pixels can
+    // tell apart from a pixel an effect reached. Inside a leaf's own pixels, grown by the margin
+    // its effects reach, the painted colour stays: that keeps the fully clear outer corner of a
+    // 5 px outside stroke its black (#14816). Only groups were measured; other layers keep theirs.
+    if alone.is_group() {
+        never_painted_to_white(&mut buf.px, w, area, b, &alone);
     }
     let fmt = doc.pixel_format();
     let mut out = Document::new(l.name.clone(), photosplice_doc::Size::new(b.width(), b.height()), doc.mode, doc.depth);
@@ -878,6 +887,39 @@ pub fn layer_document(doc: &Document, id: LayerId) -> Result<Document> {
     surf.write_region(Rect::from_xywh(0, 0, b.width(), b.height()), &rows);
     out.layers.push(Layer::new(l.name.clone(), LayerContent::Raster(surf)));
     Ok(out)
+}
+
+/// The boxes a group's leaves paint, each grown by the margin its own effects reach: inside one,
+/// a transparent pixel is a hole in the layer or an effect's edge and keeps the colour written
+/// there. Pixels of the exported bounds `b` outside every box were never painted by anything and
+/// are stored white with a zero alpha (#14990).
+fn never_painted_to_white(px: &mut [[f32; 4]], w: usize, area: Rect, b: Rect, group: &Layer) {
+    let mut reach: Vec<Rect> = Vec::new();
+    let mut stack: Vec<(&Layer, usize)> = group.children().map_or(Vec::new(), |kids| kids.iter().filter(|k| k.visible).map(|k| (k, 1)).collect());
+    while let Some((l, depth)) = stack.pop() {
+        if let Some(kids) = l.children() {
+            if depth < photosplice_doc::MAX_GROUP_DEPTH {
+                stack.extend(kids.iter().filter(|k| k.visible).map(|k| (k, depth + 1)));
+            }
+            continue;
+        }
+        let own = photosplice_compose::layer_bounds(l, area);
+        if own.is_empty() {
+            continue;
+        }
+        let margin = if photosplice_compose::effects::has_effects(l) { photosplice_compose::effects::margin(l) } else { 0 };
+        reach.push(own.inflate(margin));
+    }
+    for y in b.y0..b.y1 {
+        for x in b.x0..b.x1 {
+            let i = (y - area.y0) as usize * w + (x - area.x0) as usize;
+            let Some(q) = px.get_mut(i) else { continue };
+            if q[3] > 0.0 || reach.iter().any(|r| r.contains(x, y)) {
+                continue;
+            }
+            *q = [1.0, 1.0, 1.0, 0.0];
+        }
+    }
 }
 
 fn export_layer(s: &mut Session, p: &Value, cmd: &str, png_only: bool) -> Result<Value> {
@@ -897,7 +939,18 @@ fn export_layer(s: &mut Session, p: &Value, cmd: &str, png_only: bool) -> Result
         tmp.execute("image.imageSize", json!({"width": w}))?;
         ldoc = (*tmp.active().ok_or(EngineError::NoDocument)?.doc).clone();
     }
-    let out = photosplice_io::export(&ldoc, path, &Default::default()).map_err(|e| other(e.to_string()))?;
+    // A layer export always keeps its alpha channel, opaque layer or not (#14816); File › Export
+    // As of the whole document goes on dropping an opaque composite's alpha.
+    let mut opts = photosplice_io::ExportOptions { layer_alpha: true, ..Default::default() };
+    if png_only {
+        // Reference's Quick Export writes no resolution, and no XMP when Export Preferences ›
+        // Metadata is None.
+        opts.resolution = false;
+        if serde_json::to_value(s.prefs().export.metadata).ok().and_then(|v| v.as_str().map(str::to_string)).is_some_and(|v| v == "none") {
+            opts.xmp = photosplice_io::XmpEmbed::None;
+        }
+    }
+    let out = photosplice_io::export(&ldoc, path, &opts).map_err(|e| other(e.to_string()))?;
     write_file(path, &out.bytes)?;
     Ok(json!({"path": path, "bytes": out.bytes.len(), "width": ldoc.size.width, "height": ldoc.size.height, "warnings": out.warnings}))
 }

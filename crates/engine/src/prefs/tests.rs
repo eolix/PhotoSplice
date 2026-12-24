@@ -154,7 +154,8 @@ fn get_set_reset_by_path() {
     assert_eq!(s.execute("prefs.get", json!({"path": "performance.historyStates"})).unwrap(), json!(50));
     s.execute("prefs.set", json!({"path": "performance.historyStates", "value": 3})).unwrap();
     assert_eq!(s.prefs().performance.history_states, 3);
-    // Applied to open documents: only three undo steps remain.
+    // Applied to open documents: three states, the current one included, so two undo steps
+    // remain (#25967).
     for i in 0..6 {
         s.execute("layer.new.layer", json!({"name": format!("L{i}")})).unwrap();
     }
@@ -162,7 +163,7 @@ fn get_set_reset_by_path() {
     while s.undo() {
         n += 1;
     }
-    assert_eq!(n, 3);
+    assert_eq!(n, 2);
     // New documents too.
     s.execute("file.new", json!({"width": 8, "height": 8})).unwrap();
     assert_eq!(s.active().unwrap().history.max_states, 3);
@@ -174,11 +175,12 @@ fn get_set_reset_by_path() {
 #[test]
 fn reset_one_colour_setting() {
     let mut s = session();
-    s.execute("prefs.set", json!({"values": {"colorSettings.bpc": false, "colorSettings.workingRgb": "display-p3"}})).unwrap();
+    // (Not the working RGB: it moves the process-wide working RGB, `tests/working_rgb.rs`.)
+    s.execute("prefs.set", json!({"values": {"colorSettings.bpc": false, "colorSettings.policyRgb": "convert"}})).unwrap();
     assert_eq!(s.execute("prefs.reset", json!({"path": "colorSettings.bpc"})).unwrap(), json!(true));
     assert!(s.color.settings.bpc);
-    assert_eq!(s.color.settings.working_rgb, "display-p3", "other colour settings are untouched");
-    s.execute("prefs.reset", json!({"path": "colorSettings.workingRgb"})).unwrap();
+    assert_eq!(s.color.settings.policy_rgb, crate::color_cmds::Policy::Convert, "other colour settings are untouched");
+    s.execute("prefs.reset", json!({"path": "colorSettings.policyRgb"})).unwrap();
     assert_eq!(s.color.settings, crate::color_cmds::ColorSettings::default());
     assert!(s.execute("prefs.reset", json!({"path": "colorSettings.notAField"})).is_err());
 }
@@ -298,12 +300,13 @@ fn json_round_trip_tolerates_unknown_and_missing_keys() {
     let mut s = session();
     s.execute("prefs.set", json!({"values": {"interface.theme": "pearl", "fileHandling.autosaveMinutes": 5, "shortcuts.edit.fill": "Cmd+Shift+F"}}))
         .unwrap();
-    s.execute("edit.colorSettings", json!({"workingRgb": "display-p3", "policyRgb": "convert"})).unwrap();
+    // (Not the working RGB: it moves the process-wide working RGB, `tests/working_rgb.rs`.)
+    s.execute("edit.colorSettings", json!({"intent": "perceptual", "policyRgb": "convert"})).unwrap();
     let text = s.prefs_to_json();
     let mut t = Session::new();
     t.load_prefs_json(&text).unwrap();
     assert_eq!(t.prefs(), s.prefs());
-    assert_eq!(t.color.settings.working_rgb, "display-p3");
+    assert_eq!(t.color.settings.intent, "perceptual");
     assert_eq!(t.color.settings.policy_rgb, crate::color_cmds::Policy::Convert);
     // Older/newer files: unknown keys ignored, missing ones default.
     let mut u = Session::new();
@@ -344,6 +347,12 @@ fn shortcuts_normalise_and_detect_conflicts() {
     assert_eq!(normalize_shortcut("shift+cmd+n").as_deref(), Some("Cmd+Shift+N"));
     assert_eq!(normalize_shortcut("Alt+Cmd+f7").as_deref(), Some("Cmd+Alt+F7"));
     assert_eq!(normalize_shortcut("Cmd++").as_deref(), Some("Cmd++"));
+    // A single trailing "+" or "-" is the plus or minus key.
+    assert_eq!(normalize_shortcut("Cmd+").as_deref(), Some("Cmd++"));
+    assert_eq!(normalize_shortcut("Cmd-").as_deref(), Some("Cmd+-"));
+    assert_eq!(normalize_shortcut("Cmd+-").as_deref(), Some("Cmd+-"));
+    assert_eq!(normalize_shortcut("Cmd+Shift-").as_deref(), Some("Cmd+Shift+-"));
+    assert_eq!(normalize_shortcut("Cmd+A-"), None);
     assert_eq!(normalize_shortcut("Cmd+Shift"), None);
     assert_eq!(normalize_shortcut("Cmd+A+B"), None);
     let c = conflicts([("a", "Cmd+J"), ("b", "cmd+j"), ("c", "Cmd+K")]);
@@ -983,4 +992,21 @@ fn a_stranded_backup_is_named_in_the_error() {
     assert_eq!(std::fs::read_to_string(&backup[0]).unwrap(), "old A");
     assert_eq!(std::fs::read_to_string(&b).unwrap(), "old B");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Reset All Warning Dialogs brings back every silenced "Don't show again" warning and leaves the
+/// other remembered dialog choices alone.
+#[test]
+fn reset_warning_dialogs_clears_only_silenced_warnings() {
+    let mut s = Session::new();
+    s.edit_prefs(|p| {
+        p.dialogs.insert("ellipseMarquee.noPixelsSelected".into(), json!({"skip": true}));
+        p.dialogs.insert("layer.delete.confirmation".into(), json!({"skip": false}));
+        p.dialogs.insert("edit.fill".into(), json!({"using": "black"}));
+    });
+    assert_eq!(s.execute(RESET_WARNING_DIALOGS, json!({})).unwrap(), json!({"reset": 1}));
+    assert!(!s.prefs().dialogs.contains_key("ellipseMarquee.noPixelsSelected"));
+    assert_eq!(s.prefs().dialogs.get("edit.fill"), Some(&json!({"using": "black"})), "remembered choices are not warnings");
+    assert_eq!(s.execute(RESET_WARNING_DIALOGS, Value::Null).unwrap(), json!({"reset": 0}), "nothing left to reset");
+    assert!(s.execute(RESET_WARNING_DIALOGS, json!({"all": true})).is_err(), "no parameters");
 }

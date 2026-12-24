@@ -173,7 +173,7 @@ pub fn open(app: &mut PhotospliceApp, target: &str) -> u64 {
     let label = if target == "background" { "Color Picker (Background Color)" } else { "Color Picker (Foreground Color)" };
     let mut fields = initial_fields(target, label, rgb);
     // A colour that was picked as CMYK shows the inks it was picked as, not what its sRGB stand-in converts to (#4196).
-    if let Some(cmyk) = app.session.tools.picked_cmyk(rgb) {
+    if let Some(cmyk) = app.session.tools.picked_role_cmyk(usize::from(target == "background")) {
         fields.insert("__cmyk".into(), json!(cmyk));
     }
     app.ui.open_dialog(DialogKind::Command, fields)
@@ -296,7 +296,13 @@ pub fn open_requested(app: &mut PhotospliceApp, id: u64) {
         _ => return,
     };
     let rgb = field_value(&d.fields, &field).and_then(parse_hex).unwrap_or([0.0; 3]);
-    open_for_field(app, &title, rgb, id, &field);
+    // The Fill dialog's colour reopens on the inks it was picked or typed as (#4196).
+    let inks = (field == "color" && crate::fill_ui::owns(&d.fields)).then(|| d.fields.get("colorCmyk").cloned()).flatten();
+    let picker = open_for_field(app, &title, rgb, id, &field);
+    if let (Some(inks), Some(p)) = (inks, app.ui.dialog_mut(picker)) {
+        // Shown only while they still give the colour (see `current`).
+        p.fields.insert("__cmyk".into(), inks);
+    }
 }
 
 pub fn owns(f: &Map<String, Value>) -> bool {
@@ -321,9 +327,16 @@ pub fn top(app: &PhotospliceApp) -> Option<u64> {
 /// point (x, y). Off the image or over transparency nothing changes.
 pub fn sample_at(app: &mut PhotospliceApp, x: f64, y: f64) {
     let Some(id) = top(app) else { return };
-    let Some(rgb) = crate::canvas::composite_color(app, x, y) else { return };
+    // A CMYK document gives its pixel's own inks, as Reference's picker shows them.
+    let (rgb, keep) = match crate::canvas::composite_inks(app, x, y) {
+        Some((rgb, inks)) => (rgb, Keep::Cmyk(inks)),
+        None => {
+            let Some(rgb) = crate::canvas::composite_color(app, x, y) else { return };
+            (rgb, Keep::Nothing)
+        }
+    };
     if let Some(d) = app.ui.dialog_mut(id) {
-        set_rgb(&mut d.fields, rgb, Keep::Nothing);
+        set_rgb(&mut d.fields, rgb, keep);
     }
 }
 
@@ -665,7 +678,8 @@ fn fields(ui: &mut egui::Ui, f: &mut Map<String, Value>, mode: &str, now: &Compo
                 label(ui, l);
                 let mut x = (cmyk[i] * 100.0).round();
                 if widgets::value_field(ui, &mut x, 0.0..=100.0, "", 46.0).changed() {
-                    let mut k = cmyk;
+                    // The other inks stay the whole percentages shown: what is typed is kept exactly.
+                    let mut k = cmyk.map(|v| (v * 100.0).round() / 100.0);
                     k[i] = x / 100.0;
                     edit = Some((photosplice_color::convert::cmyk_to_rgb(k).map(|c| c.clamp(0.0, 1.0)), Keep::Cmyk(k)));
                 }
@@ -731,8 +745,16 @@ pub fn confirm(app: &mut PhotospliceApp, f: &Map<String, Value>) -> Result<Value
         let (Some(dialog), Some(field)) = (f.get("__dialog").and_then(Value::as_u64), f.get("__field").and_then(Value::as_str)) else {
             return Err("the Color Picker has no field to set".into());
         };
+        let inks = parse_hex(color).and_then(|rgb| kept::<4>(f, "__cmyk", rgb, photosplice_color::convert::cmyk_to_rgb));
         let d = app.ui.dialog_mut(dialog).ok_or("the dialog this colour was for is closed")?;
         set_field(&mut d.fields, field, json!(color))?;
+        // Edit › Fill keeps the CMYK values entered or picked: a CMYK document is filled with them.
+        if field == "color" && crate::fill_ui::owns(&d.fields) {
+            match inks {
+                Some(k) => d.fields.insert("colorCmyk".into(), json!(k)),
+                None => d.fields.remove("colorCmyk"),
+            };
+        }
         return Ok(json!({ "color": color }));
     }
     if target == "cropShield" {
@@ -1089,6 +1111,28 @@ mod tests {
         let id = open(&mut app, "foreground");
         let again = current(&app.ui.dialogs.iter().find(|d| d.id == id).unwrap().fields);
         assert_eq!(again.cmyk, cyan);
+    }
+
+    /// In a CMYK document the picker's eyedropper takes the pixel's own inks, OK keeps them as the
+    /// foreground's, and reopening shows them: a pure cyan stays 100/0/0/0, not its sRGB round trip.
+    #[test]
+    fn cmyk_picks_and_typed_inks_are_kept_exactly() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), Default::default());
+        app.run("file.new", json!({"width": 8, "height": 8})).unwrap();
+        app.run("image.mode.cmyk", json!({})).unwrap();
+        let cyan = [1.0, 0.0, 0.0, 0.0];
+        let rgb = photosplice_color::convert::cmyk_to_rgb(cyan).map(|c| c.clamp(0.0, 1.0));
+        app.run("tools.setColors", json!({"foreground": rgb, "foregroundCmyk": cyan})).unwrap();
+        app.run("edit.fillForeground", json!({})).unwrap();
+        app.run("tools.defaultColors", json!({})).unwrap();
+        let id = open(&mut app, "foreground");
+        sample_at(&mut app, 3.5, 3.5);
+        let fields = app.ui.dialogs.iter().find(|d| d.id == id).unwrap().fields.clone();
+        assert_eq!(current(&fields).cmyk, cyan);
+        confirm(&mut app, &fields).unwrap();
+        assert_eq!(app.session.tools.picked_role_cmyk(0), Some(cyan));
+        let id = open(&mut app, "background");
+        assert_ne!(current(&app.ui.dialogs.iter().find(|d| d.id == id).unwrap().fields).cmyk, cyan, "the background has its own inks");
     }
 
     fn dialog_color(app: &PhotospliceApp, id: u64) -> &str {

@@ -319,6 +319,13 @@ pub fn pointer_up(app: &mut PhotospliceApp, start: [f64; 2], end: [f64; 2]) {
         "align": o.type_align,
         "color": hex(app.session.tools.foreground),
     });
+    // Reference shows a new type layer under the document's generic "Layer N" name while its text
+    // is still being edited and names it after the text only at the first commit (`commit_with`
+    // sends `type.edit` with `name`). A name given here isn't one the text derived, so the engine
+    // leaves it alone while typing.
+    if let Some(st) = app.session.active() {
+        p["name"] = json!(st.doc.next_layer_name("Layer"));
+    }
     if w >= min && h >= min {
         p["box"] = json!([start[0].min(end[0]).round(), start[1].min(end[1]).round(), w.round(), h.round()]);
     } else {
@@ -1746,7 +1753,7 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
     crate::icons::paint(ui, r, "type", 13.0, t.icon);
     let (unit, label) = type_unit(app);
     let mut display = size * unit;
-    if crate::widgets::value_field(ui, &mut display, unit..=1296.0 * unit, label, 66.0).changed() {
+    if crate::widgets::value_field_prec(ui, &mut display, TYPE_SIZE_MIN * unit..=1296.0 * unit, label, 66.0, TYPE_SIZE_DECIMALS).changed() {
         let size = display / unit;
         app.ui.tool_options.type_size = size;
         apply(app, ui.ctx(), json!({"size": size, "metricsAsShown": true}));
@@ -1940,6 +1947,17 @@ fn icon_label(ui: &mut egui::Ui, icon: &str, tip: &str) {
 
 /// Labelled numeric field (Photoshop's icon + value pairs). Returns the new value when edited.
 fn num_field(ui: &mut egui::Ui, label: &str, tip: &str, v: f32, range: std::ops::RangeInclusive<f32>, unit: &str, width: f32) -> Option<f32> {
+    num_field_prec(ui, label, tip, v, range, unit, width, None)
+}
+
+/// The smallest type size, 0.01 pt as in Reference (the engine's `TYPE_SIZE_MIN_PT`).
+pub(crate) const TYPE_SIZE_MIN: f32 = photosplice_engine::type_cmds::TYPE_SIZE_MIN_PT as f32;
+/// Reference shows a type size with up to two decimals, trailing zeros dropped (12, 12.5, 0.01).
+pub(crate) const TYPE_SIZE_DECIMALS: u32 = 2;
+
+/// [`num_field`] showing `decimals` places (`None`: the field's usual one or two).
+#[allow(clippy::too_many_arguments)]
+fn num_field_prec(ui: &mut egui::Ui, label: &str, tip: &str, v: f32, range: std::ops::RangeInclusive<f32>, unit: &str, width: f32, decimals: Option<u32>) -> Option<f32> {
     let t = crate::theme::Tokens::get(ui.ctx());
     let mut v = v;
     let mut out = None;
@@ -1948,7 +1966,10 @@ fn num_field(ui: &mut egui::Ui, label: &str, tip: &str, v: f32, range: std::ops:
         let (r, resp) = ui.allocate_exact_size(egui::vec2(22.0, 22.0), egui::Sense::hover());
         ui.painter().text(r.center(), egui::Align2::CENTER_CENTER, label, crate::theme::semibold(10.0), t.text_dim);
         crate::widgets::scrub_label(ui, &resp.on_hover_text(tl!(tip)));
-        let response = crate::widgets::value_field(ui, &mut v, range, unit, width);
+        let response = match decimals {
+            Some(d) => crate::widgets::value_field_prec(ui, &mut v, range, unit, width, d),
+            None => crate::widgets::value_field(ui, &mut v, range, unit, width),
+        };
         response.widget_info(|| {
             let mut info = egui::WidgetInfo::drag_value(ui.is_enabled(), f64::from(v));
             info.label = Some(tl!(tip).to_owned());
@@ -2167,7 +2188,7 @@ fn type_sections(app: &mut PhotospliceApp, ui: &mut egui::Ui, character: bool, p
             let k = shown_scale(app);
             // Hover tips stay English until wired through `tl!` in a multi-locale change
             // (`every_tl_literal_is_translated` requires every complete catalog).
-            if let Some(v) = num_field(ui, "tT", "Font size", c.size_pt * k, 0.1..=1296.0, "pt", w) {
+            if let Some(v) = num_field_prec(ui, "tT", "Font size", c.size_pt * k, TYPE_SIZE_MIN..=1296.0, "pt", w, Some(TYPE_SIZE_DECIMALS)) {
                 app.ui.tool_options.type_size = v;
                 apply(app, ui.ctx(), json!({"size": v, "metricsAsShown": true}));
             }
@@ -2638,6 +2659,26 @@ mod tests {
         // Edited later, outside the session that created it (#483).
         app.run("type.edit", json!({"layer": id, "text": "\nSubtitle"})).unwrap();
         assert_eq!(name(&app), "Subtitle");
+    }
+
+    /// A new type layer keeps the document's generic "Layer N" name while its text is still being
+    /// edited, as Reference does, and takes its name from every line of the text at the first commit.
+    #[test]
+    fn a_new_type_layer_is_named_layer_n_until_the_first_commit() {
+        let mut app = app();
+        let generic = app.session.active().unwrap().doc.next_layer_name("Layer");
+        assert_eq!(generic, "Layer 1", "the first new layer of a fresh document");
+        pointer_up(&mut app, [50.0, 100.0], [50.0, 100.0]);
+        let id = LayerId(app.ui.text_edit.as_ref().unwrap().layer);
+        let name = |app: &PhotospliceApp| app.session.active().unwrap().doc.layer(id).unwrap().name.clone();
+        assert_eq!(name(&app), generic, "the placeholder doesn't name it");
+        insert(&mut app, "Hello\nB CA");
+        assert_eq!(name(&app), generic, "still being edited, so the panel still reads {generic}");
+        commit(&mut app);
+        assert_eq!(name(&app), "Hello B CA", "the first commit names it after every line of its text");
+        // From then on the name follows the text, as any automatic one does.
+        app.run("type.edit", json!({"layer": id.0, "text": "Goodbye"})).unwrap();
+        assert_eq!(name(&app), "Goodbye");
     }
 
     #[test]

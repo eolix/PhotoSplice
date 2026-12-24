@@ -314,6 +314,14 @@ fn pick_lum(c: vec3<f32>) -> f32 {
     if (all(abs(l - r) < vec3(1e-3))) { return floor((dot(r, w) + 16384.0) / 32768.0); }
     return floor(dot(l, w / 32768.0) + 0.5);
 }
+// pick_lum of a source (psblend::pick_source): on 8-bit documents, of the byte pixel nearest it;
+// the backdrop keeps its fractions. floor plus the fraction's own test, as the CPU's round()
+// (WGSL's round() takes halves to even).
+fn source_pick_lum(c: vec3<f32>) -> f32 {
+    if ((op.flags & F_DEEP) != 0u) { return pick_lum(c); }
+    let s = clamp(c, vec3(0.0), vec3(1.0)) * 255.0;
+    return pick_lum((floor(s) + select(vec3(0.0), vec3(1.0), fract(s) >= vec3(0.5))) / 255.0);
+}
 fn sat(c: vec3<f32>) -> f32 { return max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b); }
 fn set_sat(c: vec3<f32>, s: f32) -> vec3<f32> {
     let mx = max(max(c.r, c.g), c.b);
@@ -332,11 +340,11 @@ fn blend_rgb(mode: i32, cb: vec3<f32>, cs: vec3<f32>) -> vec3<f32> {
         case 27: { return set_lum(cb, lum(cs), top); }                  // Luminosity
         case 7: { // DarkerColor
             if (top > 1.0) { return select(cb, cs, lum(cs) < lum(cb)); }
-            return select(cb, cs, pick_lum(cs) < pick_lum(cb));
+            return select(cb, cs, source_pick_lum(cs) < pick_lum(cb));
         }
         case 12: { // LighterColor
             if (top > 1.0) { return select(cb, cs, lum(cs) > lum(cb)); }
-            return select(cb, cs, pick_lum(cs) > pick_lum(cb));
+            return select(cb, cs, source_pick_lum(cs) > pick_lum(cb));
         }
         default: {
             return vec3(blend_channel(mode, cb.r, cs.r), blend_channel(mode, cb.g, cs.g), blend_channel(mode, cb.b, cs.b));
@@ -664,8 +672,16 @@ fn exposure(v: f32, p: vec4<f32>) -> f32 {
         if (p.z == 1.0) { return lin; }
         return sign(lin) * pow(abs(lin), 1.0 / p.z);
     }
+    if (p.x == 1.0 && p.y == 0.0 && p.z == 1.0) { return v; }
     let lin = pow(max(t_decode(v, p.w) * p.x + p.y, 0.0), 1.0 / p.z);
+    if (p.w == 2.2) { return clamp(exposure_encode(lin), 0.0, 1.0); }
     return clamp(t_encode(lin, p.w), 0.0, 1.0);
+}
+
+// compose::adjust::exposure_encode: an RGB document's 2.2 power with a linear toe near black.
+fn exposure_encode(v: f32) -> f32 {
+    if (v < 2.44e-4) { return max(v, 0.0) * 93.4; }
+    return pow(v, 1.0 / 2.2);
 }
 
 // Mirrors compose::adjust::levels_float; coefficients are master, R, G, B in LUT row 0.
@@ -1202,16 +1218,21 @@ fn bi_weight(e: u32, s: u32, v: f32) -> f32 {
     let i = (e * 2u + s) * 2u;
     let black = f[i / 4u][i % 4u];
     let white = f[(i + 1u) / 4u][(i + 1u) % 4u];
-    let b_lo = floor(black / 256.0);
-    let b_hi = black - b_lo * 256.0;
-    let w_lo = floor(white / 256.0);
-    let w_hi = white - w_lo * 256.0;
-    // BlendRange::weight_at: each ramp widened by the document's step (`p4.z`), meeting by their
-    // minimum.
+    let b_a = floor(black / 256.0);
+    let b_b = black - b_a * 256.0;
+    let w_a = floor(white / 256.0);
+    let w_b = white - w_a * 256.0;
+    // BlendRange::weight_at: each pair read in order, each ramp widened by the document's step
+    // (`p4.z`), meeting by their minimum, or their maximum when the black point lies wholly above
+    // the white point.
+    let b_lo = min(b_a, b_b);
+    let b_hi = max(b_a, b_b);
+    let w_lo = min(w_a, w_b);
+    let w_hi = max(w_a, w_b);
     let step = op.p4.z;
     let lo = bi_ramp(min(max(b_lo - step, 0.0), b_lo), b_hi, v);
     let hi = bi_ramp(255.0 - max(min(w_hi + step, 255.0), w_hi), 255.0 - w_lo, 255.0 - v);
-    return min(lo, hi);
+    return select(min(lo, hi), max(lo, hi), b_lo > w_hi);
 }
 
 // The product of every range over the layer's own colour and the colour beneath it (a side

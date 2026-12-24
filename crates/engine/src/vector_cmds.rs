@@ -30,7 +30,7 @@ use crate::commands::{CommandSpec, blend_from_str};
 use crate::{EngineError, Result, Session};
 
 /// Keys PSD uses for a shape layer's vector data; dropped when a shape is rasterized.
-const SHAPE_BLOCKS: [&[u8; 4]; 8] = [b"vmsk", b"vsms", b"vogk", b"vstk", b"vscg", b"SoCo", b"GdFl", b"PtFl"];
+pub(crate) const SHAPE_BLOCKS: [&[u8; 4]; 8] = [b"vmsk", b"vsms", b"vogk", b"vstk", b"vscg", b"SoCo", b"GdFl", b"PtFl"];
 
 pub(crate) fn bad(cmd: &str, msg: impl Into<String>) -> EngineError {
     EngineError::BadParams { cmd: cmd.into(), msg: msg.into() }
@@ -471,9 +471,14 @@ fn live_kind(l: &LiveShape) -> &'static str {
 /// Re-renders a shape layer's cache for `doc` (canvas-clipped, document pixel format). Pattern
 /// paint samples the document's patterns, a linked one tiled from `reference`: the layer's
 /// effects reference point (`Layer::effects.reference`, see `photosplice_compose::shape_paint`).
+/// A CMYK document's colours convert through its own CMYK profile, as its pixels do.
 pub fn refresh_shape(doc: &Document, reference: Option<(f64, f64)>, sh: &mut ShapeLayer) {
     let patterns = photosplice_compose::shape_paint::ShapePatterns::in_doc(doc, reference);
-    sh.cache = Some(photosplice_compose::shape_paint::render_shape(sh, doc.pixel_format(), doc.bounds(), patterns));
+    let space = photosplice_compose::cmyk_space(doc);
+    let cache = photosplice_color::convert::with_cmyk_space(space.as_ref(), || {
+        photosplice_compose::shape_paint::render_shape(sh, doc.pixel_format(), doc.bounds(), patterns)
+    });
+    sh.cache = Some(cache);
 }
 
 /// The patterns a shape command's params name (`fill`, and the stroke's `color` / `fill`, as
@@ -948,6 +953,11 @@ fn path_set(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn path_delete(s: &mut Session, p: &Value) -> Result<Value> {
     let name = p.get("name").and_then(Value::as_str).map(str::to_string);
+    // Deleting the path painting symmetry mirrors across leaves symmetry off. The work path
+    // answers to "work", "" and "Work Path", while symmetry stores it as "work".
+    let deleted = name.as_deref().unwrap_or("work");
+    let source = if is_work(Some(deleted)) { "work" } else { deleted };
+    let symmetry = crate::symmetry_cmds::symmetry_before_path_delete(s, source);
     s.edit("Delete Path", |doc, _| {
         if is_work(name.as_deref()) {
             return doc.work_path.take().map(|_| ()).ok_or_else(|| EngineError::Other("no work path".into()));
@@ -963,6 +973,7 @@ fn path_delete(s: &mut Session, p: &Value) -> Result<Value> {
         }
         Ok(())
     })?;
+    crate::symmetry_cmds::path_deleted(s, symmetry);
     Ok(Value::Null)
 }
 

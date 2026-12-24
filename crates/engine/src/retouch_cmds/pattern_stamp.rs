@@ -8,12 +8,12 @@ use photosplice_color::{BlendMode, PixelFormat};
 use photosplice_compose::pattern::{Placement, Tile, render};
 use photosplice_doc::Pattern;
 use photosplice_geom::Rect;
-use photosplice_paint::retouch::{Footprint, Region, apply_coverage, apply_dab_stroke, over_native, stroke_coverage};
+use photosplice_paint::retouch::{Footprint, PaintMode, Region, apply_coverage, apply_dab_stroke, over_native, stroke_coverage};
 use photosplice_paint::{Stroke, StrokePoint};
 use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
 
-use super::{bad, blend_param, damage_json, flag, has_pixel_layer, parse_brush};
+use super::{bad, damage_json, flag, has_pixel_layer, paint_mode_param, parse_brush};
 use crate::{Result, Session};
 
 /// A single stroke's accumulated coverage must stay at or under this many pixels (8192², so a
@@ -32,7 +32,7 @@ pub(super) fn enabled(s: &Session) -> std::result::Result<(), String> {
 pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
     const CMD: &str = "paint.patternStamp";
     let (mut stroke, id) = parse_brush(s, p, CMD)?;
-    let mode = blend_param(p, CMD)?;
+    let mode = paint_mode_param(s, p, id, CMD)?;
     let aligned = flag(p, "aligned", true);
     let impressionist = flag(p, "impressionist", false);
     let pat = crate::pattern_cmds::resolve_param(s, CMD, p)?;
@@ -48,10 +48,7 @@ pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
     let tile = Tile::new(&pat).ok_or_else(|| bad(CMD, "the pattern is empty or too large to paint"))?;
     reject_huge_stroke(CMD, &stroke)?;
 
-    let seed = p.get("seed").and_then(Value::as_u64).unwrap_or_else(|| {
-        let bytes = p.get("points").map(std::string::ToString::to_string).unwrap_or_default();
-        photosplice_paint::rng::seed_from_bytes(bytes.as_bytes())
-    });
+    let seed = super::stroke_seed(p);
     stroke.brush.seed = seed;
 
     let dmg = s.edit("Pattern Stamp", |doc, _| {
@@ -60,7 +57,9 @@ pub(super) fn run(s: &mut Session, p: &Value) -> Result<Value> {
         let (surf, lock) = crate::channel_cmds::target_surface(doc, id, p)?;
         let sel = pre.selection.as_ref();
         if impressionist {
-            paint_impressionist(surf, &stroke, sel, lock, &tile, &pat, phase, scale, angle, seed, mode)
+            // Behind with Impressionist was not measured: it paints the pixels Normal gives.
+            let blend = if let PaintMode::Blend(b) = mode { b } else { BlendMode::Normal };
+            paint_impressionist(surf, &stroke, sel, lock, &tile, &pat, phase, scale, angle, seed, blend)
         } else {
             paint_aligned(surf, &stroke, sel, lock, &tile, phase, scale, angle, mode, CMD)
         }
@@ -191,7 +190,7 @@ fn paint_aligned(
     phase: (f32, f32),
     scale: f32,
     angle: f32,
-    mode: BlendMode,
+    mode: PaintMode,
     cmd: &str,
 ) -> Result<Rect> {
     let (bounds, cov) = stroke_coverage(stroke);
@@ -223,9 +222,10 @@ fn paint_impressionist(
     let tw = pat.width as f32 * scale;
     let th = pat.height as f32 * scale;
     // Halo is the dab footprint only: Impressionist jitters phase, it does not blur.
-    Ok(apply_dab_stroke(surf, stroke, sel, lock, 0, |work, fp| {
+    apply_dab_stroke(surf, stroke, sel, lock, 0, |work, fp| {
         stamp_dab(work, &fmt, tile, fp, phase, scale, angle, seed, tw, th, mode);
-    }))
+    })
+    .map_err(|e| bad("paint.patternStamp", e.to_string()))
 }
 
 fn footprint_cov(fp: &Footprint, x: i32, y: i32) -> f32 {

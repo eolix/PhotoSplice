@@ -960,6 +960,11 @@ impl Ex {
                 // Shapes keep their fill in `vscg` (updated by `shape_blocks`); only shapes from
                 // files older than Photoshop CS6 have a top-level fill block, kept in that form.
                 let legacy = !raw.iter().any(|(k, _)| k == b"vscg") && raw.iter().any(|(k, _)| matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
+                // A standalone fill block next to a `vscg` that holds the fill (an earlier save
+                // left one) would go stale once the fill changes: Reference never writes both.
+                if raw.iter().any(|(k, d)| k == b"vscg" && crate::vector_map::fill_from_vscg(d).is_some()) {
+                    raw.retain(|(k, _)| !matches!(k, b"SoCo" | b"GdFl" | b"PtFl"));
+                }
                 let (w, h) = (self.canvas.width(), self.canvas.height());
                 crate::vector_map::shape_blocks(sh, &mut raw, w, h, self.dpi);
                 if legacy && let Some(f) = &sh.fill {
@@ -2428,7 +2433,7 @@ fn document_to_psd_sized(doc: &Document, opts: &PsdExportOptions, depth: u32, ct
             continue;
         }
         let mut r = ImageResource::new(*id, data.to_vec());
-        r.name = legacy_name(name);
+        r.name = photosplice_psd::resources::encode_resource_name(name);
         resources.push(r);
     }
     if let Some(data) = crate::annotations_map::fresh_scale_resource(doc) {

@@ -8,7 +8,7 @@ use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 use serde::{Deserialize, Serialize};
 
 use crate::Stroke;
-use crate::retouch::{Footprint, Region, apply_dab_stroke};
+use crate::retouch::{Footprint, Region, StrokeTooLarge, apply_dab_stroke};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -55,6 +55,11 @@ pub struct ReplaceSettings {
     pub anti_alias: bool,
     /// Replacement (foreground) colour, straight RGBA.
     pub color: [f32; 4],
+    /// The inks [`ReplaceSettings::color`] was picked as, when it was picked as CMYK (the same pair
+    /// a Brush stroke carries, `BrushSettings::color_cmyk`). In a CMYK document the ink channels of
+    /// the Color blend come from these rather than from converting `color` again (#11918).
+    #[serde(skip)]
+    pub color_inks: Option<[f32; 4]>,
     /// Background swatch for [`Sampling::BackgroundSwatch`].
     pub background: [f32; 4],
 }
@@ -68,6 +73,7 @@ impl Default for ReplaceSettings {
             tolerance: 0.3,
             anti_alias: true,
             color: [1.0, 0.0, 0.0, 1.0],
+            color_inks: None,
             background: [1.0; 4],
         }
     }
@@ -77,8 +83,14 @@ fn dist(a: &[f32; 4], b: [f32; 3]) -> f32 {
     (a[0] - b[0]).abs().max((a[1] - b[1]).abs()).max((a[2] - b[2]).abs())
 }
 
-/// Replace colours along a stroke. Returns the damaged rectangle.
-pub fn apply_color_replacement(target: &mut Surface, stroke: &Stroke, rs: &ReplaceSettings, selection: Option<&Surface>, lock_transparency: bool) -> Rect {
+/// Replace colours along a stroke. Returns the damaged rectangle, or [`StrokeTooLarge`].
+pub fn apply_color_replacement(
+    target: &mut Surface,
+    stroke: &Stroke,
+    rs: &ReplaceSettings,
+    selection: Option<&Surface>,
+    lock_transparency: bool,
+) -> Result<Rect, StrokeTooLarge> {
     let effect = color_replacement_effect(target.clone(), rs.clone());
     apply_dab_stroke(target, stroke, selection, lock_transparency, 0, effect)
 }
@@ -96,6 +108,19 @@ pub fn color_replacement_effect(pre: Surface, rs: ReplaceSettings) -> impl FnMut
         ReplaceMode::Luminosity => BlendMode::Luminosity,
     };
     let fg = [rs.color[0], rs.color[1], rs.color[2]];
+    // The CMYK profile of the document being recoloured, in scope where this effect is built (the
+    // engine enters it for the command, as it does for a Brush stroke). Every conversion to and
+    // from the RGB blend space goes through it, so the inks mean the document's device colour and
+    // not the built-in coated CMYK (#11918). Captured here and re-entered for each dab: a live
+    // preview runs this closure after the command that built it has returned.
+    let cmyk = photosplice_color::convert::active_cmyk_space();
+    // In a CMYK/8 document the Color mode works on the document's own ink channels, the rule
+    // ISO 32000-1 11.3.5.3 gives for a non-separable blend in a CMYK space (#11918): C, M and Y
+    // complemented, blended like RGB (Color is SetLum(source, L(backdrop)) with ClipColor pulling
+    // the result back into gamut towards grey), complemented back, K from the backdrop. No RGB
+    // round trip goes through the pixel. CMYK/16 and the other three modes were not measured and
+    // keep the RGB blend.
+    let cmyk_color = fmt.mode == photosplice_color::ColorMode::Cmyk && fmt.sample == photosplice_color::SampleType::U8 && rs.mode == ReplaceMode::Color;
     let tol = rs.tolerance.clamp(0.0, 1.0);
     let soft = rs.anti_alias && rs.limits != Limits::FindEdges;
     let mut once: Option<[f32; 3]> = None;
@@ -109,7 +134,11 @@ pub fn color_replacement_effect(pre: Surface, rs: ReplaceSettings) -> impl FnMut
             1.0
         }
     };
-    move |work: &mut Region, fp: &Footprint| {
+    let mut dab = move |work: &mut Region, fp: &Footprint| {
+        // The foreground's inks for this dab, only where the blend runs on the ink channels: the
+        // values it was picked as when it was picked as CMYK, else its RGB through the CMYK profile
+        // of the document (the scope this runs in).
+        let fg_inks = if cmyk_color { rs.color_inks.unwrap_or_else(|| photosplice_color::convert::rgb_to_cmyk(fg)) } else { [0.0; 4] };
         let (cx, cy) = (fp.dab.center.x.floor() as i32, fp.dab.center.y.floor() as i32);
         let sampled = match rs.sampling {
             Sampling::Continuous => {
@@ -187,6 +216,19 @@ pub fn color_replacement_effect(pre: Surface, rs: ReplaceSettings) -> impl FnMut
                     continue;
                 }
                 let px = work.px_mut(x, y);
+                if cmyk_color && px.len() >= 3 {
+                    // The ink channels themselves, per the comment on `cmyk_color`: complement C,
+                    // M, Y, blend like RGB, complement back. K and the alpha keep the backdrop's
+                    // values, which is what the standard has Color take from it.
+                    let cb = [1.0 - px[0], 1.0 - px[1], 1.0 - px[2]];
+                    let cs = [1.0 - fg_inks[0], 1.0 - fg_inks[1], 1.0 - fg_inks[2]];
+                    let b = blend_rgb(BlendMode::Color, cb, cs);
+                    for (v, bv) in px.iter_mut().zip(b) {
+                        let ink = (1.0 - bv).clamp(0.0, 1.0);
+                        *v += (ink - *v) * k;
+                    }
+                    continue;
+                }
                 let c = to_rgba(&fmt, px);
                 let b = blend_rgb(mode, [c[0], c[1], c[2]], fg);
                 let o = [c[0] + (b[0] - c[0]) * k, c[1] + (b[1] - c[1]) * k, c[2] + (b[2] - c[2]) * k, c[3]];
@@ -194,7 +236,8 @@ pub fn color_replacement_effect(pre: Surface, rs: ReplaceSettings) -> impl FnMut
                 px.copy_from_slice(&enc[..n]);
             }
         }
-    }
+    };
+    move |work: &mut Region, fp: &Footprint| photosplice_color::convert::with_cmyk_space(cmyk.as_ref(), || dab(work, fp))
 }
 
 #[cfg(test)]
@@ -225,7 +268,7 @@ mod tests {
         for mode in [ReplaceMode::Hue, ReplaceMode::Saturation, ReplaceMode::Color, ReplaceMode::Luminosity] {
             let mut s = setup(PixelFormat::RGBA32F);
             let rs = ReplaceSettings { mode, sampling: Sampling::Once, limits: Limits::Discontiguous, tolerance: 0.1, color: fg, ..Default::default() };
-            apply_color_replacement(&mut s, &stroke(), &rs, None, false);
+            apply_color_replacement(&mut s, &stroke(), &rs, None, false).unwrap();
             let c = s.rgba(20, 20);
             let green = [0.2, 0.6, 0.2];
             match mode {
@@ -254,12 +297,12 @@ mod tests {
             color: [1.0, 0.0, 0.0, 1.0],
             ..Default::default()
         };
-        apply_color_replacement(&mut s, &stroke(), &rs, None, false);
+        apply_color_replacement(&mut s, &stroke(), &rs, None, false).unwrap();
         assert!(s.rgba(20, 20)[0] > 0.3 && s.rgba(70, 20)[0] > s.rgba(70, 20)[1], "both halves recoloured {:?} {:?}", s.rgba(20, 20), s.rgba(70, 20));
         // Background swatch = white: nothing matches.
         let mut s2 = setup(PixelFormat::RGBA8);
         let rs2 = ReplaceSettings { sampling: Sampling::BackgroundSwatch, background: [1.0; 4], ..rs };
-        apply_color_replacement(&mut s2, &stroke(), &rs2, None, false);
+        apply_color_replacement(&mut s2, &stroke(), &rs2, None, false).unwrap();
         assert_eq!(s2.rgba(20, 20), setup(PixelFormat::RGBA8).rgba(20, 20));
     }
 
@@ -281,7 +324,7 @@ mod tests {
                 color: [1.0, 0.0, 0.0, 1.0],
                 ..Default::default()
             };
-            apply_color_replacement(&mut t, &st, &rs, None, false);
+            apply_color_replacement(&mut t, &st, &rs, None, false).unwrap();
             let changed = (t.rgba(34, 20)[0] - 0.2).abs() > 0.05;
             assert_eq!(changed, island_changed, "{limits:?}");
             assert!(t.rgba(20, 20)[0] > 0.3);

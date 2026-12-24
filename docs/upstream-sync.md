@@ -21,6 +21,17 @@ batches rather than commit by commit, and only where it improves PSD fidelity or
   two disagree). Not taken: the fixed import memory cap (it refuses the large PSBs PhotoSplice
   opens), the lazy PSD reader rewrite, and shape pattern paints (removed upstream at the
   contributor's request; to be written here independently).
+- `ca3d094e` (2026-11-24): crash, robustness and Reference-fidelity fixes from upstream commits
+  up to `f078999f`, ported by hand. Not taken: the special-case structure patch for
+  Content-Aware Fill (worse on photos here; kept as a documented known gap) and upstream's
+  effect noise law (worse on a Reference file).
+- December 2026: the fix commits in `f078999f..27daf5bb` outside upstream's interface, triaged
+  one by one against PhotoSplice and Reference and ported by hand: crash and memory bounds
+  (dab strokes, readers, Save for Web, Image Assets), security gates on linked-file reads, and
+  the fixes that match measured Reference behaviour. Where Reference agreed with neither side
+  (Blend If crossing pairs, HDR Toning defaults, Load Selection with no selection) PhotoSplice
+  follows Reference. Not taken: interface and dialog changes, upstream-only features, Quick
+  Export resolution and Load Selection's new-selection rule (unmeasured or contradicted).
 
 "Synced through" above still marks the last commit-by-commit decision.
 

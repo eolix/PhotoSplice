@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Mutex, OnceLock};
 
-use photosplice_color::{PixelFormat, SampleType};
+use photosplice_color::{ColorMode, PixelFormat, SampleType};
 use photosplice_doc::vector::ShapeLayer;
 use photosplice_doc::{Layer, LayerContent};
 use photosplice_geom::Rect;
@@ -51,10 +51,23 @@ pub fn purge_cache() -> usize {
 /// (Photoshop's rendering, `sh.cache`) reach past our fill, the part the fill doesn't explain is
 /// stroke: the stroke follows Photoshop's coverage (psd-tools double-stroke-effects).
 pub fn split(sh: &ShapeLayer, canvas: Rect, depth: SampleType, patterns: ShapePatterns<'_>) -> Option<(Surface, Surface)> {
+    split_in_format(sh, canvas, PixelFormat::RGBA8.with_sample(depth), patterns)
+}
+
+/// [`split`] in a CMYK document's own inks (CMYK paint stays exact; other paint is separated
+/// through the active profile). The stroke is not fitted to the shape's pixels.
+pub(crate) fn split_cmyk(sh: &ShapeLayer, canvas: Rect, depth: SampleType, patterns: ShapePatterns<'_>) -> Option<(Surface, Surface)> {
+    split_in_format(sh, canvas, PixelFormat::CMYKA8.with_sample(depth), patterns)
+}
+
+fn split_in_format(sh: &ShapeLayer, canvas: Rect, fmt: PixelFormat, patterns: ShapePatterns<'_>) -> Option<(Surface, Surface)> {
     sh.stroke.as_ref()?;
     let mut h = std::collections::hash_map::DefaultHasher::new();
     (canvas.x0, canvas.y0, canvas.x1, canvas.y1).hash(&mut h);
-    depth.hash(&mut h);
+    fmt.hash(&mut h);
+    if fmt.mode == ColorMode::Cmyk {
+        photosplice_color::convert::active_cmyk_space().map(|space| space.id).hash(&mut h);
+    }
     format!("{:?}{:?}{:?}{:?}", sh.path, sh.fill, sh.stroke, sh.live).hash(&mut h);
     (sh.align_edges, sh.density.to_bits(), sh.feather.to_bits()).hash(&mut h);
     let surface_id = |c: &Surface, h: &mut std::collections::hash_map::DefaultHasher| {
@@ -84,12 +97,16 @@ pub fn split(sh: &ShapeLayer, canvas: Rect, depth: SampleType, patterns: ShapePa
             return Some(e.0.clone());
         }
     }
-    let fmt = PixelFormat::RGBA8.with_sample(depth);
-    let fill_only = ShapeLayer { stroke: None, cache: None, ..sh.clone() };
-    let stroke_only = ShapeLayer { fill: None, cache: None, ..sh.clone() };
+    // Align Edges fits the whole shape (the stroke's outer edge) to pixels once: each part
+    // snapping to its own bounds would move the fill against the stroke.
+    let base = ShapeLayer { path: photosplice_vector::fill_path(sh), align_edges: false, cache: None, ..sh.clone() };
+    let fill_only = ShapeLayer { stroke: None, ..base.clone() };
+    let stroke_only = ShapeLayer { fill: None, ..base };
     let render = |s: &ShapeLayer| crate::shape_paint::render_shape(s, fmt, canvas, patterns);
     let mut parts = (render(&fill_only), render(&stroke_only));
-    if let Some(cache) = &sh.cache {
+    if let Some(cache) = &sh.cache
+        && fmt.mode != ColorMode::Cmyk
+    {
         fit_stroke(&parts.0, &mut parts.1, cache, canvas);
     }
     let mut c = cache().lock().unwrap_or_else(|e| e.into_inner());
@@ -218,5 +235,25 @@ mod tests {
         }
         // Other tests share the cache, so only what this test can rely on: a purge frees bytes.
         assert!(purge_cache() > 0, "something to purge");
+    }
+
+    /// Align Edges fits the whole shape once: a 1 px centre stroke around 10.3..30.7 reaches
+    /// 9.8..31.2, which snaps to 10..31 and puts the path's left edge at 10.49. The fill part keeps
+    /// that edge (column 10 about half covered); snapped to its own bounds it would cover 10..30.
+    #[test]
+    fn split_parts_take_align_edges_from_the_whole_shape() {
+        let canvas = Rect::new(0, 0, 48, 48);
+        let sh = ShapeLayer {
+            path: Path::new(vec![Subpath::polygon(&[(10.3, 10.6), (30.7, 10.6), (30.7, 30.6), (10.3, 30.6)])]),
+            stroke: Some(ShapeStroke { width: 1.0, ..ShapeStroke::default() }),
+            align_edges: true,
+            ..shape(0.0)
+        };
+        let (fill, stroke) = split(&sh, canvas, SampleType::F32, ShapePatterns::NONE).expect("stroked");
+        let alpha = |s: &Surface, x: i32| photosplice_raster::to_rgba(&s.format(), &s.pixel(x, 20))[3];
+        assert!((alpha(&fill, 10) - 0.509).abs() < 0.02, "fill edge column: {}", alpha(&fill, 10));
+        assert!(alpha(&fill, 11) > 0.99 && alpha(&fill, 9) < 0.01);
+        // The stroke part's outer edge lands on the grid, as the whole shape's does.
+        assert!(alpha(&stroke, 10) > 0.98 && alpha(&stroke, 9) < 0.02, "{} {}", alpha(&stroke, 10), alpha(&stroke, 9));
     }
 }

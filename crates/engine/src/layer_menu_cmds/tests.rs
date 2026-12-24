@@ -207,9 +207,9 @@ fn blend_if_rejects_bad_params() {
     for bad in [
         json!({"channel": "cyan", "thisLayer": [10, 255]}),
         json!({"channel": 4, "thisLayer": [10, 255]}),
-        json!({"channel": "gray", "thisLayer": [200, 100]}),
         json!({"channel": "gray", "thisLayer": [0, 300]}),
-        json!({"channel": "gray", "thisLayer": [0, 10, 5, 255]}),
+        json!({"channel": "gray", "thisLayer": [0, 10, 20, 15]}),
+        json!({"channel": "gray", "thisLayer": [10, 0, 20, 255]}),
         json!({"channel": "gray", "underlying": [1, 2, 3]}),
         json!({"channel": "gray", "underlying": "dark"}),
         json!("gray"),
@@ -315,6 +315,18 @@ fn copy_paste_layer_style_carries_advanced_blending() {
     assert_eq!(active(&s).advanced(), a);
 }
 
+/// Upstream #23998: the black pair may run past the white pair (each pair ordered on its own), as
+/// in Reference, where both Blend If sliders move freely over 0..255.
+#[test]
+fn blend_if_pairs_may_cross() {
+    let mut s = session(8, "rgb");
+    paint(&mut s, disc);
+    s.execute("layer.layerStyle.blendingOptions", json!({"blendIf": {"channel": "gray", "thisLayer": [100, 200, 50, 150]}})).unwrap();
+    assert_eq!(active(&s).blend_if.get(0)[0], BlendRange { black: [100, 200], white: [50, 150] });
+    s.execute("layer.layerStyle.blendingOptions", json!({"blendIf": {"channel": "gray", "underlying": [200, 100]}})).unwrap();
+    assert_eq!(active(&s).blend_if.get(0)[1], BlendRange { black: [200, 200], white: [100, 100] });
+}
+
 #[test]
 fn blend_if_channel_names_follow_the_mode() {
     let mut s = session(8, "cmyk");
@@ -362,6 +374,34 @@ fn content_options_reports_the_editor() {
     assert_eq!(s.execute("layer.layerContentOptions", json!({})).unwrap()["editor"], json!("adjustment:levels"));
     s.execute("layer.newFillLayer.solidColor", json!({})).unwrap();
     assert_eq!(s.execute("layer.layerContentOptions", json!({})).unwrap()["editor"], json!("fill"));
+}
+
+#[test]
+fn quick_export_layer_writes_no_resolution_as_reference_does() {
+    // Measured on Reference: Layers › Quick Export as PNG of a 300 ppi document has no pHYs; with
+    // Metadata None it has no XMP either.
+    let mut s = session(8, "rgb");
+    paint(&mut s, |x, y| if (5..15).contains(&x) && (4..10).contains(&y) { [1.0, 0.0, 0.0, 1.0] } else { [0.0; 4] });
+    s.edit("ppi", |doc, _| {
+        doc.resolution_dpi = 300.0;
+        doc.metadata.xmp = Some("<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"/>".into());
+        Ok(())
+    })
+    .unwrap();
+    let dir = std::env::temp_dir().join(format!("pc-layer-quick-phys-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("layer.png");
+    s.execute("file.export.exportPreferences", json!({"metadata": "none"})).unwrap();
+    s.execute("layer.quickExportAsPng", json!({"path": path.to_string_lossy()})).unwrap();
+    let bytes = std::fs::read(&path).unwrap();
+    assert!(!bytes.windows(4).any(|w| w == b"pHYs"), "no resolution");
+    assert!(!bytes.windows(4).any(|w| w == b"iTXt" || w == b"tEXt"), "no XMP with Metadata None");
+    // Layer › Export As keeps its resolution.
+    let path = dir.join("layer-as.png");
+    s.execute("layer.exportAs", json!({"path": path.to_string_lossy()})).unwrap();
+    assert!(std::fs::read(&path).unwrap().windows(4).any(|w| w == b"pHYs"));
+    s.execute("prefs.reset", json!({"path": "export"})).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]
@@ -717,4 +757,46 @@ fn applying_a_feathered_mask_keeps_off_canvas_pixels_it_reveals() {
     .unwrap();
     s.execute("layer.layerMask.apply", json!({})).unwrap();
     assert_eq!(active(&s).surface().unwrap().rgba(52, 15)[3], 1.0, "off-canvas pixel stays visible");
+}
+
+/// #14816: a layer PNG keeps its alpha channel even when the layer is opaque, unlike a whole-
+/// document export of an opaque composite.
+#[test]
+fn a_layer_png_keeps_its_alpha_channel() {
+    let mut s = session(8, "rgb");
+    paint(&mut s, |x, y| if (5..15).contains(&x) && (4..10).contains(&y) { [0.1, 0.6, 0.9, 1.0] } else { [0.0; 4] });
+    let dir = std::env::temp_dir().join(format!("ps-layer-alpha-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("opaque.png");
+    s.execute("layer.quickExportAsPng", json!({"path": path.to_string_lossy()})).unwrap();
+    let img = photosplice_codecs::decode(&std::fs::read(&path).unwrap()).unwrap();
+    assert_eq!(img.layout(), photosplice_codecs::ChannelLayout::Rgba);
+    let flat = photosplice_io::export(&layer_document(doc(&s), active(&s).id).unwrap(), "x.png", &Default::default()).unwrap();
+    assert_eq!(photosplice_codecs::decode(&flat.bytes).unwrap().layout(), photosplice_codecs::ChannelLayout::Rgb, "a whole-document export drops it");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// #14990: the area of a group's bounds its children never painted is stored 255,255,255,0; a
+/// child's own pixels, and the clear pixels its effects reach, keep their colour.
+#[test]
+fn a_group_layer_export_clears_only_what_its_children_never_painted() {
+    let mut s = session(8, "rgb");
+    s.edit("group", |doc, active| {
+        let fmt = doc.pixel_format();
+        let mut a = Layer::raster("a", fmt);
+        a.surface_mut().unwrap().write_region(Rect::new(0, 0, 4, 4), &photosplice_raster::from_rgba(&fmt, [1.0, 1.0, 0.0, 1.0]).repeat(16));
+        let mut b = Layer::raster("b", fmt);
+        b.surface_mut().unwrap().write_region(Rect::new(10, 10, 14, 14), &photosplice_raster::from_rgba(&fmt, [0.0, 0.0, 1.0, 1.0]).repeat(16));
+        let g = Layer::group("g", vec![a, b]);
+        *active = Some(g.id);
+        doc.layers.push(g);
+        Ok(())
+    })
+    .unwrap();
+    let d = layer_document(doc(&s), active(&s).id).unwrap();
+    assert_eq!((d.size.width, d.size.height), (14, 14));
+    let surf = d.layers[0].surface().unwrap();
+    assert_eq!(surf.rgba(7, 2), [1.0, 1.0, 1.0, 0.0], "never painted");
+    assert_eq!(surf.rgba(1, 1), [1.0, 1.0, 0.0, 1.0], "a child's own pixel");
+    assert_eq!(surf.rgba(12, 12), [0.0, 0.0, 1.0, 1.0]);
 }

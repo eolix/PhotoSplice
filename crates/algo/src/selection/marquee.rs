@@ -125,11 +125,14 @@ fn row_span(e: &Ellipse, y: i32, cut: Rect, aa: bool) -> RowSpan {
 
 /// The Elliptical Marquee's shape: the ellipse inscribed in `r`, cut to `clip`, as a GRAY8
 /// selection. Anti-aliased edge pixels hold the fraction of their 4×4 sub-samples inside;
-/// without anti-aliasing a pixel is selected when its centre is inside.
+/// without anti-aliasing a pixel is selected when its centre is inside. An original width or height
+/// of one pixel produces no selection in either mode, as measured in Reference (#18105).
 pub fn ellipse_surface(r: Rect, clip: Rect, anti_alias: bool) -> Surface {
     let mut s = Surface::new(PixelFormat::GRAY8);
     let cut = r.intersect(&clip);
-    if cut.is_empty() {
+    // The measured one-pixel ellipse is empty, even with a hard edge. Test the original shape, not
+    // `cut`: clipping a wider ellipse to one visible column must keep its coverage.
+    if cut.is_empty() || r.width() <= 1 || r.height() <= 1 {
         return s;
     }
     let e = Ellipse::new(r);
@@ -237,11 +240,15 @@ pub fn combine_surfaces(a: &Surface, b: &Surface, area: Rect, f: impl Fn(f32, f3
 }
 
 #[cfg(test)]
+#[path = "ellipse_tiny_mask_tests.rs"]
+mod ellipse_tiny_mask_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
     /// The Elliptical Marquee as it was: every pixel tested and written one at a time.
-    fn old_ellipse(r: Rect, area: Rect, aa: bool) -> Surface {
+    pub(super) fn old_ellipse(r: Rect, area: Rect, aa: bool) -> Surface {
         let cut = r.intersect(&area);
         let mut shape = Surface::new(PixelFormat::GRAY8);
         let (cx, cy) = ((r.x0 + r.x1) as f32 / 2.0, (r.y0 + r.y1) as f32 / 2.0);
@@ -297,7 +304,12 @@ mod tests {
         for r in shapes {
             for aa in [true, false] {
                 let new = ellipse_surface(r, area, aa);
-                assert!(new == old_ellipse(r, area, aa), "ellipse {r:?} aa={aa}");
+                if r.width() == 1 || r.height() == 1 {
+                    // #18105 changes the one-pixel ellipse to empty.
+                    assert!(new == Surface::new(PixelFormat::GRAY8), "one-pixel ellipse {r:?} aa={aa}");
+                } else {
+                    assert!(new == old_ellipse(r, area, aa), "ellipse {r:?} aa={aa}");
+                }
             }
         }
         // The other modes, against a rectangle and an anti-aliased ellipse with a partial edge.

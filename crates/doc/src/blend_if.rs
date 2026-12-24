@@ -55,17 +55,24 @@ impl BlendRange {
     /// at 160/224 over 160..225 (measured on 256-level grids; the ends of the scale clamp, so 0/255
     /// fades over 0..255). The two ramps meet by their minimum: black and white both split across
     /// the whole scale show half of level 128, not a quarter.
+    ///
+    /// Each pair is read in order whatever order it is stored in (Reference keeps a stored 200/100
+    /// and draws it as 100/200). A black point wholly above the white point (its low half past the
+    /// white's high half) shows wherever either ramp passes, their maximum: 150/200 with 50/100
+    /// shows 0..50 and 200..255 and fades across 51..100 and 150..199; overlapping pairs keep the
+    /// minimum (Reference 2022, 8-bit grey ramps).
     pub fn weight_at(&self, v: f32, step: f32) -> f32 {
         let ramp = |lo: f32, hi: f32, x: f32| -> f32 {
             // 0 at or below `lo`, 1 at or above `hi`.
             if hi <= lo { if x >= lo { 1.0 } else { 0.0 } } else { ((x - lo) / (hi - lo)).clamp(0.0, 1.0) }
         };
-        let [b0, b1] = self.black.map(f32::from);
-        let [w0, w1] = self.white.map(f32::from);
+        let ordered = |[a, b]: [u8; 2]| [f32::from(a.min(b)), f32::from(a.max(b))];
+        let [b0, b1] = ordered(self.black);
+        let [w0, w1] = ordered(self.white);
         let lo = ramp((b0 - step).max(0.0).min(b0), b1, v);
         // Mirror for the white point: 1 at or below its low half, 0 above its high half.
         let hi = ramp(255.0 - (w1 + step).min(255.0).max(w1), 255.0 - w0, 255.0 - v);
-        lo.min(hi)
+        if b0 > w1 { lo.max(hi) } else { lo.min(hi) }
     }
 }
 
@@ -123,6 +130,32 @@ mod tests {
         assert_eq!(r.weight(200.0), 1.0);
         assert_eq!(r.weight(200.1), 0.0);
         assert!(!r.is_full());
+    }
+
+    /// Reference 2022, 8-bit: a grey ramp over a (200, 30, 30) backdrop with This Layer Gray set
+    /// as named, the shown share read from the green channel, `(g − 30) / (v − 30)`.
+    #[test]
+    fn crossed_and_unordered_pairs_follow_reference() {
+        type Case = ([u8; 4], &'static [(f32, f32)]);
+        let cases: [Case; 5] = [
+            // Black 150/200 wholly above white 50/100: either ramp shows.
+            ([150, 200, 50, 100], &[(40.0, 1.0), (50.0, 1.0), (60.0, 0.8), (90.0, 0.217), (101.0, 0.0), (149.0, 0.0), (160.0, 0.215), (199.0, 0.977), (230.0, 1.0)]),
+            // Hard points crossed, 180 over 60: 0..60 and 180..255 show.
+            ([180, 180, 60, 60], &[(60.0, 1.0), (75.0, 0.0), (175.0, 0.0), (190.0, 1.0)]),
+            // 120/120 over 100/100: only 101..119 hide.
+            ([120, 120, 100, 100], &[(100.0, 1.0), (110.0, 0.0), (120.0, 1.0)]),
+            // Overlapping pairs keep the minimum: 100/200 with 150/220.
+            ([100, 200, 150, 220], &[(150.0, 0.5), (175.0, 0.648), (200.0, 0.294), (230.0, 0.0)]),
+            // A pair stored out of order reads in order: 200/100 is 100/200.
+            ([200, 100, 255, 255], &[(90.0, 0.0), (120.0, 0.211), (175.0, 0.752), (200.0, 1.0)]),
+        ];
+        for (bytes, samples) in cases {
+            let r = BlendRange::from_bytes(bytes);
+            for &(v, want) in samples {
+                let got = r.weight_at(v, 1.0);
+                assert!((got - want).abs() < 0.012, "{bytes:?} at {v}: {got}, Reference {want}");
+            }
+        }
     }
 
     #[test]

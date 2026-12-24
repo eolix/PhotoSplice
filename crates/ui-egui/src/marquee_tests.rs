@@ -321,8 +321,8 @@ fn drag_to(h: &mut Harness<'static, PhotospliceApp>, from: [f32; 2], to: [f32; 2
 }
 
 /// #2391: a one-pixel column or row shown while dragging (ants and readout) is the selection the
-/// release keeps, also when the drag starts outside a selection it replaces (Photoshop). A click
-/// without a drag still deselects.
+/// release keeps, also when the drag starts outside a selection it replaces (Reference); an
+/// elliptical one selects nothing. A click without a drag still deselects.
 #[test]
 fn a_one_pixel_column_or_row_is_kept_on_release() {
     for tool in [Tool::RectMarquee, Tool::EllipseMarquee] {
@@ -341,7 +341,9 @@ fn a_one_pixel_column_or_row_is_kept_on_release() {
                 let p = screen(&h, end[0], end[1]);
                 button(&mut h, p, false, Modifiers::NONE);
                 h.run_steps(2);
-                assert_eq!(selection(&h), want, "{tool:?} {name} (existing {existing}): the release keeps what was shown");
+                // Reference's Elliptical Marquee selects nothing one pixel wide or tall (#18105).
+                let kept = if tool == Tool::EllipseMarquee { Rect::EMPTY } else { want };
+                assert_eq!(selection(&h), kept, "{tool:?} {name} (existing {existing}): the release keeps what was shown");
                 assert!(h.query_by_label("W:").is_none(), "the readout goes away with the drag");
             }
         }
@@ -854,4 +856,22 @@ fn size_readout_follows_the_ruler_unit() {
     assert_eq!(crate::canvas::readout_in(&ur, 72.0, [1644.0, 2659.0], r), ["58 cm".to_string(), "93.8 cm".to_string()]);
     ur.rulers = Unit::Millimeters;
     assert_eq!(crate::canvas::readout_in(&ur, 150.0, [1644.0, 2659.0], [0.0, 0.0, 3425.0, 100.0])[0], "579.97 mm");
+}
+
+/// Reference's "Could not use the magic wand because the target is a group." when a Magic Wand
+/// click lands with a group targeted and Sample All Layers off: an error dialog, nothing selected.
+#[test]
+fn magic_wand_on_a_group_shows_references_error() {
+    let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+    app.run("file.new", json!({"width": 80, "height": 60})).unwrap();
+    app.run("layer.new.layer", json!({})).unwrap();
+    app.run("layer.groupLayers", json!({})).unwrap();
+    app.sync_views();
+    app.ui.tool = Tool::MagicWand;
+    app.ui.tool_options.sample_all_layers = false;
+    use crate::canvas::{ToolEvent, tool_event};
+    tool_event(&mut app, ToolEvent::Down { x: 20.0, y: 20.0, pressure: 1.0 }, Modifiers::NONE);
+    tool_event(&mut app, ToolEvent::Up { x: 20.0, y: 20.0 }, Modifiers::NONE);
+    assert_eq!(error_dialogs(&app), ["Could not use the magic wand because the target is a group."]);
+    assert!(app.session.active().unwrap().doc.selection.is_none());
 }

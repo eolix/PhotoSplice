@@ -119,14 +119,121 @@ pub(crate) fn sample_rgba8(s: &Session, all_layers: bool) -> Result<(Rect, Vec<[
     }
 }
 
+/// Reference's refusal of a Magic Wand click whose target is a layer group with Sample All
+/// Layers off (#11784).
+pub const WAND_GROUP_TARGET_ERROR: &str = "Could not use the magic wand because the target is a group.";
+
+/// Is the targeted layer the group the Reference case measured: a group with layers in it, not
+/// inside another group and with no group inside it? An empty group and nested groups were not
+/// measured and keep reading the composite, as before (#11784).
+fn group_target(s: &Session) -> bool {
+    s.active().is_some_and(|d| {
+        let top = d.active_layer.and_then(|id| d.doc.layers.iter().find(|l| l.id == id));
+        top.and_then(|l| l.children()).is_some_and(|c| !c.is_empty() && !c.iter().any(|l| l.is_group()))
+    })
+}
+
+/// The one RGB colour channel the Channels panel targets, which the Magic Wand compares alone.
+fn selected_wand_rgb_channel(s: &Session) -> Option<usize> {
+    let st = s.active()?;
+    if st.doc.mode != photosplice_doc::ColorMode::Rgb {
+        return None;
+    }
+    match st.channel_view.target {
+        crate::channel_cmds::ChannelTarget::Color(k) if k < 3 => Some(k),
+        _ => None,
+    }
+}
+
+/// The Magic Wand's picture in a document's own colour channels (#11785): the stored levels of
+/// the active layer, `channels` of them per pixel with the alpha last.
+struct DocumentChannels {
+    area: Rect,
+    levels: Vec<u8>,
+    channels: usize,
+    alpha: Option<usize>,
+}
+
+impl DocumentChannels {
+    fn pixels(&self) -> sel::WandPixels<'_> {
+        sel::WandPixels { area: self.area, data: &self.levels, channels: self.channels, alpha: self.alpha }
+    }
+}
+
+/// What the wand measures its Tolerance on: the picture as 8-bit RGBA, or a document's own
+/// stored colour channels with the bound that goes with them.
+enum WandPicture {
+    Rgba(Rect, Vec<[u8; 4]>),
+    Channels(DocumentChannels),
+}
+
+/// The Magic Wand's sampling in an 8-bit Lab or CMYK document's own colour channels (#11785);
+/// `None` when the wand samples the picture as 8-bit RGBA, as before.
+///
+/// Reference measures the wand's Tolerance on the channels a document is in, on a grey ramp of
+/// ten 40 px blocks (100, 105, … 145) clicked on the 100 block, with Anti-alias off:
+///
+/// - Lab 8-bit: Tolerance 5 reaches only the 100 block and Tolerance 32 up to the 130 block,
+///   while the RGB picture (steps of 5) reaches x 100-180 and x 100-380.
+/// - CMYK 8-bit: Tolerance 5 reaches x 100-140 and Tolerance 32 x 100-340; the largest of the
+///   four ink differences is what counts.
+///
+/// RGB and Grayscale documents, Lab and CMYK documents at 16 and 32 bits and Sample All Layers
+/// were not measured and keep the RGB picture.
+fn wand_document_channels(s: &Session, all_layers: bool) -> Option<DocumentChannels> {
+    let d = s.active()?;
+    if all_layers || d.doc.depth != photosplice_doc::SampleType::U8 || !matches!(d.doc.mode, photosplice_doc::ColorMode::Lab | photosplice_doc::ColorMode::Cmyk) {
+        return None;
+    }
+    let surf = d.active_layer.and_then(|id| d.doc.layer(id)).and_then(|l| l.surface())?;
+    let fmt = surf.format();
+    // The layer has to hold the document's model at 8 bits, and the wand compares at most four
+    // colour channels and an alpha; anything else samples as the RGB picture.
+    if fmt.mode != d.doc.mode || fmt.sample != photosplice_doc::SampleType::U8 || fmt.channels() > sel::MAX_WAND_CHANNELS {
+        return None;
+    }
+    let area = d.doc.bounds();
+    Some(DocumentChannels { area, levels: sel::stored_levels_planes(surf, area), channels: fmt.channels(), alpha: fmt.alpha.then_some(fmt.channels() - 1) })
+}
+
 fn magic_wand(s: &mut Session, p: &Value) -> Result<Value> {
     let (x, y) = (f(p, "x", 0.0).floor() as i32, f(p, "y", 0.0).floor() as i32);
-    let (area, img) = match shown_gray(s) {
-        Some(plane) => plane,
-        None => sample_rgba8(s, b(p, "sampleAllLayers", false))?,
+    let picture = match shown_gray(s) {
+        // A gray plane on show (a shown alpha, the Quick Mask or a layer mask) is the picture the
+        // canvas is showing and the picture the wand reads, a group target included.
+        Some((area, img)) => WandPicture::Rgba(area, img),
+        None => {
+            let all_layers = b(p, "sampleAllLayers", false);
+            // Checked before anything is sampled: a refused click changes neither the selection
+            // nor the history. `sample_rgba8`'s composite fallback stays as it is for the Paint
+            // Bucket and the Background Eraser, which share it.
+            if !all_layers && group_target(s) {
+                return Err(EngineError::Other(WAND_GROUP_TARGET_ERROR.into()));
+            }
+            // An 8-bit Lab or CMYK document is measured on its own channels (#11785).
+            match wand_document_channels(s, all_layers) {
+                Some(d) => WandPicture::Channels(d),
+                None => {
+                    let (area, mut img) = sample_rgba8(s, all_layers)?;
+                    if let Some(channel) = selected_wand_rgb_channel(s) {
+                        for pixel in &mut img {
+                            // The wand compares the chosen component while keeping the sample's alpha.
+                            if let Some(value) = pixel.get(channel).copied() {
+                                pixel[..3].fill(value);
+                            }
+                        }
+                    }
+                    WandPicture::Rgba(area, img)
+                }
+            }
+        }
     };
-    let region = sel::wand_region(&img, area, (x, y), f(p, "tolerance", 32.0), b(p, "contiguous", true), b(p, "antiAlias", true));
-    drop(img);
+    let (pixels, bound) = match &picture {
+        WandPicture::Rgba(area, img) => (sel::WandPixels::rgba(*area, img.as_flattened()), sel::WandBound::AtMost),
+        WandPicture::Channels(d) => (d.pixels(), sel::WandBound::Below),
+    };
+    let region = sel::wand_region_on(&pixels, (x, y), f(p, "tolerance", 32.0), b(p, "contiguous", true), b(p, "antiAlias", true), bound);
+    drop(picture);
     let m = mode(p);
     let selected = s.edit("Magic Wand", |doc, _| {
         doc.selection = sel::combine_region(doc.selection.as_ref(), region.as_ref(), m);
@@ -608,8 +715,10 @@ pub(crate) fn polygon_selection(s: &mut Session, cmd: &str, label: &str, pts: &[
     // Only the rows the polygon spans (#4532): rows outside it are empty, and full-width rows
     // keep `polygon`'s coverage bit-identical (its x arithmetic is relative to the area's left
     // edge; its y samples are whole rows plus the same sub-row fractions).
-    let band = polygon_rows(pts, area);
-    let mask = sel::polygon(pts, band, b(p, "antiAlias", true));
+    // And only the columns it spans: a narrow outline on a wide canvas must not allocate every
+    // row at the canvas's width. `polygon_window` keeps the whole-canvas arithmetic.
+    let band = polygon_window_rect(pts, area);
+    let mask = sel::polygon_window(pts, area, band, b(p, "antiAlias", true));
     let m = mode(p);
     let selected = s.edit(label, |doc, _| {
         doc.selection = combine_band(doc.selection.as_ref(), &mask, band, m);
@@ -628,6 +737,18 @@ fn polygon_rows(pts: &[(f32, f32)], area: Rect) -> Rect {
     let clamp = |v: f32| v.clamp(area.y0 as f32, area.y1 as f32) as i32;
     let (y0, y1) = (clamp(lo.floor()), clamp(hi.ceil() + 1.0));
     if y0 >= y1 { Rect::EMPTY } else { Rect::new(area.x0, y0, area.x1, y1) }
+}
+
+/// [`polygon_rows`] cut to the columns the polygon spans (a pixel either side for coverage).
+fn polygon_window_rect(pts: &[(f32, f32)], area: Rect) -> Rect {
+    let rows = polygon_rows(pts, area);
+    let xs = pts.iter().map(|p| p.0).filter(|x| x.is_finite());
+    let (lo, hi) = xs.fold((f32::INFINITY, f32::NEG_INFINITY), |(lo, hi), x| (lo.min(x), hi.max(x)));
+    if lo > hi {
+        return Rect::EMPTY;
+    }
+    let clamp = |v: f32| v.clamp(area.x0 as f32, area.x1 as f32) as i32;
+    rows.intersect(&Rect::new(clamp(lo.floor() - 1.0), rows.y0, clamp(hi.ceil() + 1.0), rows.y1))
 }
 
 /// [`sel::combine`] of a mask covering only `band` (zero elsewhere), giving exactly what the
@@ -659,7 +780,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "select.magicWand",
             "Magic Wand",
             [],
-            r##"{"x":px,"y":px,"tolerance":0..255=32,"contiguous":bool=true,"antiAlias":bool=true,"sampleAllLayers":bool=false,"mode":"replace|add|subtract|intersect"="replace"} (samples the visible alpha, Quick Mask, or layer mask when that is the picture)"##,
+            r##"{"x":px,"y":px,"tolerance":0..255=32,"contiguous":bool=true,"antiAlias":bool=true,"sampleAllLayers":bool=false,"mode":"replace|add|subtract|intersect"="replace"} (samples the visible alpha, Quick Mask, or layer mask when that is the picture; an 8-bit Lab or CMYK document measures it on its own stored channels: Lightness/a/b, or the four inks with the largest difference counting)"##,
             has_doc,
             magic_wand
         ),
@@ -708,6 +829,10 @@ pub fn specs() -> Vec<CommandSpec> {
         ),
     ]
 }
+
+#[cfg(test)]
+#[path = "wand_color_mode_tests.rs"]
+mod wand_color_mode_tests;
 
 #[cfg(test)]
 mod tests {
@@ -1436,6 +1561,52 @@ mod tests {
             let got = s.active().unwrap().doc.selection.clone();
             let read = |x: &Option<Surface>| x.as_ref().map(|s| s.read_region(area));
             assert_eq!(read(&got), read(&want), "case {case}: {m}, anti-alias {aa}, {pts:?}");
+        }
+    }
+
+    /// #11784: a layer group targeted with Sample All Layers off is refused with Reference's
+    /// words before the selection or the history changes; Sample All Layers reads the composite.
+    #[test]
+    fn magic_wand_refuses_a_group_target() {
+        let mut s = session();
+        s.execute("layer.new.layer", json!({})).unwrap();
+        s.execute("layer.groupLayers", json!({})).unwrap();
+        let group = s.active().unwrap().active_layer.unwrap();
+        assert!(s.active().unwrap().doc.layer(group).unwrap().is_group());
+        let steps = s.active().unwrap().history.entries().len();
+        let err = s.execute("select.magicWand", json!({"x": 7, "y": 7})).unwrap_err();
+        assert!(err.to_string().contains(WAND_GROUP_TARGET_ERROR), "{err}");
+        assert!(s.active().unwrap().doc.selection.is_none());
+        assert_eq!(s.active().unwrap().history.entries().len(), steps, "no History state");
+        s.execute("select.magicWand", json!({"x": 7, "y": 7, "sampleAllLayers": true, "tolerance": 0, "antiAlias": false})).unwrap();
+        assert_eq!(coverage(&s, 7, 7), 1.0);
+        assert_eq!(coverage(&s, 2, 2), 0.0);
+    }
+
+    /// A single targeted RGB channel is the component the Magic Wand compares (alpha kept).
+    #[test]
+    fn magic_wand_matches_the_targeted_rgb_component_at_every_depth() {
+        use photosplice_doc::{ColorMode, Document, Layer, SampleType, Size};
+        for depth in [SampleType::U8, SampleType::U16, SampleType::F32] {
+            let mut doc = Document::new("swatches", Size::new(4, 1), ColorMode::Rgb, depth);
+            let mut layer = Layer::raster("Swatches", doc.pixel_format());
+            let surface = layer.surface_mut().unwrap();
+            for (x, px) in [[0.25, 0.75, 0.5, 1.0], [0.75, 0.25, 0.5, 1.0], [0.25, 0.75, 0.75, 1.0], [0.25, 0.75, 0.5, 0.0]].iter().enumerate() {
+                surface.write_pixel(x as i32, 0, px);
+            }
+            doc.layers.push(layer);
+            let mut s = Session::new();
+            s.add_document(doc, None);
+            let wand = |s: &mut Session| {
+                s.execute("select.magicWand", json!({"x": 0, "y": 0, "tolerance": 0, "antiAlias": false})).unwrap();
+            };
+            wand(&mut s);
+            assert_eq!(coverage(&s, 1, 0), 0.0, "{depth:?}: the composite compares all three components");
+            s.execute("channel.target", json!({"channel": "blue"})).unwrap();
+            wand(&mut s);
+            assert_eq!(coverage(&s, 1, 0), 1.0, "{depth:?}: blue matches despite unequal red and green");
+            assert_eq!(coverage(&s, 2, 0), 0.0, "{depth:?}: unequal blue breaks the region");
+            assert_eq!(coverage(&s, 3, 0), 0.0, "{depth:?}: the same blue with another alpha stays out");
         }
     }
 }

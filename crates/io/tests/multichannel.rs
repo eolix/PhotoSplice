@@ -204,6 +204,26 @@ fn resources_and_global_blocks_survive_a_save() {
 
 /// A Photoshop Multichannel file: its alpha-type channel stays an alpha channel and a save keeps
 /// every resource except the thumbnail (regenerated) and every document-level block.
+/// Image-resource names are MacRoman bytes: a name with high bytes is kept exactly across an
+/// import and a save, in Multichannel and in the other modes.
+#[test]
+fn resource_names_round_trip_as_mac_roman() {
+    let name: &[u8] = b"Caf\x8e \xc3\xa9";
+    let mut multi = file(8);
+    let mut rgb = testgen::merged_only(Version::Psd, ColorMode::Rgb, 8, Compression::Rle, 9, 5);
+    for f in [&mut multi, &mut rgb] {
+        let mut resource = ImageResource::new(4001, vec![1, 2, 3]);
+        resource.name = name.to_vec();
+        f.resources.push(resource);
+        let (doc, _) = psd_to_document(&PsdFile::from_bytes(&f.to_bytes().unwrap()).unwrap());
+        let kept = doc.metadata.psd_resources.iter().find(|(id, _, _)| *id == 4001).unwrap();
+        assert_eq!(kept.1, photosplice_psd::resources::decode_resource_name(name));
+        let (back, _) = roundtrip(&doc);
+        let resource = back.resource(4001).unwrap();
+        assert_eq!((resource.name.as_slice(), resource.data.as_slice()), (name, &[1, 2, 3][..]));
+    }
+}
+
 #[cfg(feature = "corpus")]
 #[test]
 fn corpus_multichannel_round_trip_keeps_channels_and_resources() {

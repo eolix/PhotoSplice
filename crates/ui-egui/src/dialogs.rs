@@ -662,7 +662,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 }
                 DialogKind::Command if crate::fill_ui::owns(&fields) => crate::fill_ui::body(app, ui, &mut fields),
                 DialogKind::Command if crate::pattern_fill_ui::owns(&fields) => crate::pattern_fill_ui::body(app, ui, &mut fields),
-                DialogKind::Command if crate::stroke_ui::owns(&fields) => crate::stroke_ui::body(ui, &mut fields),
+                DialogKind::Command if crate::stroke_ui::owns(&fields) => crate::stroke_ui::body(app, ui, &mut fields),
                 DialogKind::Command if crate::channel_options_ui::owns(&fields) => crate::channel_options_ui::body(ui, &mut fields),
                 DialogKind::Command if crate::channel_options_ui::owns_new_spot(&fields) => crate::channel_options_ui::new_spot_body(ui, &mut fields),
                 DialogKind::Command if crate::shape_dialog::owns(&fields) => crate::shape_dialog::body(app, ui, &mut fields),
@@ -719,6 +719,7 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                     let styles = crate::layer_style::style_choices(app, ui.ctx());
                     crate::layer_style::body(ui, &mut fields, &app.session.patterns, &styles)
                 }
+                DialogKind::Error if crate::warning_alert::is_warning(&fields) => crate::warning_alert::body(ui, &mut fields),
                 DialogKind::Error => {
                     ui.label(fields.get("message").and_then(Value::as_str).unwrap_or("Error"));
                 }
@@ -894,6 +895,8 @@ pub fn title(d: &Dialog) -> String {
         DialogKind::About => "About PhotoSplice".into(),
         DialogKind::LayerStyle => "Layer Style".into(),
         DialogKind::Command => d.fields.get("__label").and_then(Value::as_str).unwrap_or("Command").trim_end_matches('…').to_string(),
+        // A warning carries the app's name, as Reference's caution alerts do; an error says so.
+        DialogKind::Error if crate::warning_alert::is_warning(&d.fields) => "PhotoSplice".into(),
         DialogKind::Error => "Error".into(),
     }
 }
@@ -977,7 +980,11 @@ pub fn confirm(app: &mut PhotospliceApp, id: u64) -> Result<Value, String> {
             result
         }
         DialogKind::LayerStyle => crate::layer_style::confirm(app, &d.fields),
-        DialogKind::About | DialogKind::Error => Ok(Value::Null),
+        DialogKind::About => Ok(Value::Null),
+        DialogKind::Error => {
+            crate::warning_alert::closed(app, &d.fields);
+            Ok(Value::Null)
+        }
     }
 }
 
@@ -985,6 +992,10 @@ pub fn confirm(app: &mut PhotospliceApp, id: u64) -> Result<Value, String> {
 pub fn cancel(app: &mut PhotospliceApp, id: u64) -> Result<Value, String> {
     let closed = app.ui.close_dialog(id).ok_or_else(|| format!("no dialog {id}"))?;
     crate::actions::stopped(app, &closed.fields);
+    // An alert has only OK: closing it any way keeps its "Don't show again" box.
+    if closed.kind == DialogKind::Error {
+        crate::warning_alert::closed(app, &closed.fields);
+    }
     if crate::guide_layout_ui::owns(&closed.fields) {
         app.ui.dialogs.retain(|child| child.fields.get("__dialog").and_then(Value::as_u64) != Some(id));
     }

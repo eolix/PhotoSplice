@@ -86,6 +86,25 @@ impl Before {
         Self { moving: moving.to_vec(), clipped, groups, left }
     }
 
+    /// Map clip groups whose base travels with the copies to their new ids. The originals
+    /// stay at the source, so there are no layers left behind to release.
+    pub(crate) fn for_copies(doc: &Document, sources: &[LayerId], copies: &[Layer]) -> Self {
+        if copies.len() < 2 || !copies.iter().any(|layer| layer.clipped) {
+            return Self::default();
+        }
+        let ids: std::collections::HashMap<_, _> = sources.iter().copied().zip(copies.iter().map(|layer| layer.id)).collect();
+        let mut before = Self { moving: copies.iter().map(|layer| layer.id).collect(), ..Self::default() };
+        for (&source, copy) in sources.iter().zip(copies) {
+            let group = group_of(doc, source);
+            let Some(&base) = group.first().and_then(|id| ids.get(id)) else { continue };
+            if copy.id != base {
+                before.clipped.push(copy.id);
+            }
+            before.groups.push((copy.id, group.into_iter().filter_map(|id| ids.get(&id).copied()).collect()));
+        }
+        before
+    }
+
     fn group(&self, id: LayerId) -> &[LayerId] {
         self.groups.iter().find(|(m, _)| *m == id).map_or(&[], |(_, g)| g)
     }

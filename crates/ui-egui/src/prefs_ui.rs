@@ -1018,6 +1018,9 @@ pub fn body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String, Val
             f.insert("__gpuInfo".into(), json!(info));
             let system = system_theme(app, ui.ctx());
             prefs_body(ui, f, system);
+            if f.remove(RESET_WARNINGS).is_some() {
+                crate::warning_alert::reset_all(app);
+            }
         }
         "shortcuts" => shortcuts_body(app, ui, f),
         "presets" => presets_body(app, ui, f),
@@ -1164,6 +1167,9 @@ fn preference_sections(values: &Value, search: &str) -> Vec<(&'static str, &'sta
         .collect()
 }
 
+/// Set for one frame by General's Reset All Warning Dialogs button.
+const RESET_WARNINGS: &str = "__resetWarnings";
+
 /// Preferences: section list on the left, the section's settings on the right.
 fn prefs_body(ui: &mut egui::Ui, f: &mut Map<String, Value>, system: Option<egui::Theme>) {
     let t = Tokens::get(ui.ctx());
@@ -1241,6 +1247,13 @@ fn prefs_body(ui: &mut egui::Ui, f: &mut Map<String, Value>, system: Option<egui
                     }
                     if section == "performance" {
                         gpu_status_rows(ui, f.get("__gpuInfo"), obj);
+                    }
+                    ui.add_space(8.0);
+                }
+                // General's Reset All Warning Dialogs acts at once (`warning_alert::reset_all`).
+                if section == "general" && search.trim().is_empty() {
+                    if crate::widgets::secondary_button(ui, tl!("Reset All Warning Dialogs"), 180.0).clicked() {
+                        f.insert(RESET_WARNINGS.into(), json!(true));
                     }
                     ui.add_space(8.0);
                 }

@@ -16,7 +16,7 @@ use std::sync::Arc;
 use egui::{Color32, TextureOptions, pos2};
 use photosplice_algo::selection::Region;
 use photosplice_doc::{DocId, Document, LayerId};
-use photosplice_engine::smartselect_cmds::{find_object, sampled_target};
+use photosplice_engine::smartselect_cmds::{find_object, plain_group_active, sampled_target};
 
 use crate::PhotospliceApp;
 use crate::canvas::ViewXform;
@@ -87,6 +87,15 @@ pub(crate) fn update(app: &mut PhotospliceApp, at: Option<[f64; 2]>, pressed: bo
         app.object_finder = Some(Finder { doc, revision, target, all_layers, at: px, since: now, job: None, misses: Vec::new(), shown: None, texture: None });
     }
     let doc_arc = Arc::clone(&st.doc);
+    // A plain group's click commits the whole canvas (#12863): a highlight on a composite object
+    // there would name an object the click doesn't select, so the hover shows nothing.
+    if plain_group_active(&doc_arc, layer, all_layers) {
+        if let Some(f) = app.object_finder.as_mut() {
+            f.shown = None;
+            f.job = None;
+        }
+        return Update::default();
+    }
     let Some(f) = app.object_finder.as_mut() else { return Update::default() };
     if f.at != px {
         f.at = px;
@@ -269,6 +278,54 @@ mod tests {
         assert_eq!(app.session.object_finder.len(), 1);
         // The background highlights nothing.
         assert!(hover(&mut app, [4.0, 4.0]).shown.is_none());
+    }
+
+    /// A disc painted on a new transparent layer of [`disc_app`]'s document.
+    fn disc_layer(app: &mut PhotospliceApp) {
+        app.session.execute("layer.new.layer", json!({})).unwrap();
+        app.session
+            .edit("paint", |doc, a| {
+                let s = doc.layer_mut(a.unwrap()).unwrap().surface_mut().unwrap();
+                for y in 0..160 {
+                    for x in 0..200 {
+                        let (dx, dy) = (x as f32 + 0.5 - 100.0, y as f32 + 0.5 - 80.0);
+                        if dx * dx + dy * dy <= 45.0 * 45.0 {
+                            s.fill_rect(photosplice_geom::Rect::new(x, y, x + 1, y + 1), &[0.9, 0.2, 0.1, 1.0]);
+                        }
+                    }
+                }
+                Ok(())
+            })
+            .unwrap();
+    }
+
+    /// With a plain group active and Sample All Layers off, the click commits the whole canvas
+    /// (#12863), so hovering the composite's object inside the group highlights nothing.
+    #[test]
+    fn hovering_a_plain_group_highlights_nothing_the_click_would_not_select() {
+        let mut app = disc_app();
+        disc_layer(&mut app);
+        let card = app.session.active().unwrap().active_layer.unwrap();
+        let group = app.session.execute("layer.groupLayers", json!({"layer": card.0})).unwrap()["layer"].as_u64().unwrap();
+        app.session.execute("layer.select", json!({"layer": group})).unwrap();
+        assert!(hover(&mut app, [100.0, 80.0]).shown.is_none(), "the group's click commits the whole canvas");
+        assert_eq!(app.session.object_finder.len(), 0, "the composite fallback never enters the cache");
+        let r = app.run("select.object", json!({"point": [100, 80]})).unwrap();
+        assert_eq!(r["bounds"], json!([0, 0, 200, 160]), "the click's answer: the whole canvas");
+    }
+
+    /// Over the transparent part of a layer holding one object the hover highlights nothing, and
+    /// the click answers the canvas with the object cut out (#12863), not an object.
+    #[test]
+    fn hovering_transparency_on_a_one_object_layer_highlights_nothing() {
+        let mut app = disc_app();
+        disc_layer(&mut app);
+        assert!(hover(&mut app, [100.0, 80.0]).shown.is_some(), "the disc itself is found");
+        assert!(hover(&mut app, [4.0, 4.0]).shown.is_none(), "nothing over its transparency");
+        let r = app.run("select.object", json!({"point": [4, 4]})).unwrap();
+        assert_eq!(r["changed"], true);
+        let sel = |x: i32, y: i32| app.session.active().unwrap().doc.selection.as_ref().map_or(0.0, |s| s.sample_channel(x, y, 0));
+        assert!(sel(4, 4) > 0.99 && sel(4, 4) < 1.0 && sel(100, 80) == 0.0, "the canvas at 254 without the disc");
     }
 
     #[test]

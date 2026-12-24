@@ -306,6 +306,46 @@ pub fn pascal_names(data: &[u8]) -> Vec<String> {
     out
 }
 
+/// The characters MacRoman bytes 0x80..=0xFF stand for (Apple's mapping, as the WHATWG
+/// `macintosh` encoding has it: 0xDB is the euro sign, 0xF0 the private-use Apple logo).
+const MAC_ROMAN_HIGH: [char; 128] = [
+    '\u{00C4}', '\u{00C5}', '\u{00C7}', '\u{00C9}', '\u{00D1}', '\u{00D6}', '\u{00DC}', '\u{00E1}',
+    '\u{00E0}', '\u{00E2}', '\u{00E4}', '\u{00E3}', '\u{00E5}', '\u{00E7}', '\u{00E9}', '\u{00E8}',
+    '\u{00EA}', '\u{00EB}', '\u{00ED}', '\u{00EC}', '\u{00EE}', '\u{00EF}', '\u{00F1}', '\u{00F3}',
+    '\u{00F2}', '\u{00F4}', '\u{00F6}', '\u{00F5}', '\u{00FA}', '\u{00F9}', '\u{00FB}', '\u{00FC}',
+    '\u{2020}', '\u{00B0}', '\u{00A2}', '\u{00A3}', '\u{00A7}', '\u{2022}', '\u{00B6}', '\u{00DF}',
+    '\u{00AE}', '\u{00A9}', '\u{2122}', '\u{00B4}', '\u{00A8}', '\u{2260}', '\u{00C6}', '\u{00D8}',
+    '\u{221E}', '\u{00B1}', '\u{2264}', '\u{2265}', '\u{00A5}', '\u{00B5}', '\u{2202}', '\u{2211}',
+    '\u{220F}', '\u{03C0}', '\u{222B}', '\u{00AA}', '\u{00BA}', '\u{03A9}', '\u{00E6}', '\u{00F8}',
+    '\u{00BF}', '\u{00A1}', '\u{00AC}', '\u{221A}', '\u{0192}', '\u{2248}', '\u{2206}', '\u{00AB}',
+    '\u{00BB}', '\u{2026}', '\u{00A0}', '\u{00C0}', '\u{00C3}', '\u{00D5}', '\u{0152}', '\u{0153}',
+    '\u{2013}', '\u{2014}', '\u{201C}', '\u{201D}', '\u{2018}', '\u{2019}', '\u{00F7}', '\u{25CA}',
+    '\u{00FF}', '\u{0178}', '\u{2044}', '\u{20AC}', '\u{2039}', '\u{203A}', '\u{FB01}', '\u{FB02}',
+    '\u{2021}', '\u{00B7}', '\u{201A}', '\u{201E}', '\u{2030}', '\u{00C2}', '\u{00CA}', '\u{00C1}',
+    '\u{00CB}', '\u{00C8}', '\u{00CD}', '\u{00CE}', '\u{00CF}', '\u{00CC}', '\u{00D3}', '\u{00D4}',
+    '\u{F8FF}', '\u{00D2}', '\u{00DA}', '\u{00DB}', '\u{00D9}', '\u{0131}', '\u{02C6}', '\u{02DC}',
+    '\u{00AF}', '\u{02D8}', '\u{02D9}', '\u{02DA}', '\u{00B8}', '\u{02DD}', '\u{02DB}', '\u{02C7}',
+];
+
+/// An image resource's Pascal name (its legacy bytes) decoded as MacRoman, the encoding
+/// Reference writes them in. Every byte maps to one character, so [`encode_resource_name`] gives
+/// the same bytes back.
+pub fn decode_resource_name(name: &[u8]) -> String {
+    name.iter().map(|&b| if b < 0x80 { char::from(b) } else { MAC_ROMAN_HIGH.get(usize::from(b - 0x80)).copied().unwrap_or('?') }).collect()
+}
+
+/// `name` as the MacRoman bytes of an image resource's Pascal name, at most 255 of them. A
+/// character MacRoman can't hold is written as `?`.
+pub fn encode_resource_name(name: &str) -> Vec<u8> {
+    name.chars()
+        .map(|c| match c {
+            _ if c.is_ascii() => c as u8,
+            _ => MAC_ROMAN_HIGH.iter().position(|&m| m == c).and_then(|i| u8::try_from(i + 0x80).ok()).unwrap_or(b'?'),
+        })
+        .take(255)
+        .collect()
+}
+
 /// Builds the data for a 1057 version info resource, with the writer and reader names a current
 /// Photoshop writes (no NUL terminator). The reader names the oldest version the file is meant
 /// for: Photoshop asks to "update" the type layers of a file whose reader is older than its own
@@ -328,6 +368,18 @@ pub fn version_info_resource(has_real_merged_data: bool) -> ImageResource {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn resource_names_round_trip_as_mac_roman() {
+        let every: Vec<u8> = (1..=0xFF).collect();
+        let name = decode_resource_name(&every);
+        assert_eq!(encode_resource_name(&name), every);
+        assert_eq!(decode_resource_name(b"Caf\x8e \xdb"), "Café €");
+        assert_eq!(encode_resource_name("Café €"), b"Caf\x8e \xdb");
+        // Outside MacRoman: `?`; at most 255 bytes.
+        assert_eq!(encode_resource_name("a\u{4E00}b"), b"a?b");
+        assert_eq!(encode_resource_name(&"é".repeat(300)).len(), 255);
+    }
 
     fn roundtrip(res: &[ImageResource]) -> Vec<u8> {
         let mut out = Vec::new();

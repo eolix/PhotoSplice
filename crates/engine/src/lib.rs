@@ -236,6 +236,10 @@ pub struct DocState {
     pub isolated_layers: Vec<LayerId>,
     /// Painting symmetry preset or sampled path (tool state, not document pixels).
     pub symmetry: Option<symmetry_cmds::PaintingSymmetry>,
+    /// The painting symmetry undo brings back, by the step it belongs to: the states Delete Path
+    /// started from and made, when the path deleted was its source. Weak, so it never keeps a
+    /// state's pixels alive. Tool state, not history.
+    pub(crate) undo_symmetry: Vec<(std::sync::Weak<Document>, std::sync::Weak<Document>, symmetry_cmds::PaintingSymmetry)>,
     /// Layers panel: layers whose effects list is collapsed under their row (the fx triangle;
     /// view state, not history). Effects lists start open.
     pub fx_collapsed: Vec<LayerId>,
@@ -254,20 +258,27 @@ pub struct DocState {
     pub snapshots: Vec<history_cmds::Snapshot>,
     /// The id the next snapshot gets; ids are never reused, so deleting one keeps the others.
     next_snapshot: u64,
+    /// The document as opened (or created): the History Brush's and Fill › History's default
+    /// source, as Reference's first snapshot is. It outlives the history states, so once the
+    /// history is full a click still restores the opened image, not a recent step. Shares its
+    /// tiles with the history (copy-on-write).
+    pub(crate) opened: Arc<Document>,
 }
 
 impl DocState {
     /// Trim the history to its budget, counting the tiles only History panel snapshots hold
     /// against it too (#4530). Returns how many states were dropped.
     pub fn trim_history(&mut self) -> usize {
+        // (Not the document as opened: trimming states would make more of its tiles its own and
+        // trim on, emptying the history under a tight budget.)
         let snaps: Vec<&Document> = self.snapshots.iter().map(|s| &*s.doc).collect();
         self.history.trim_with(&self.doc, &snaps)
     }
 
     /// Pixel bytes of the document, the tiles only its history holds and the tiles only its
-    /// History panel snapshots hold.
+    /// History panel snapshots and the document as opened hold.
     pub fn memory_bytes(&self) -> usize {
-        let snaps: Vec<&Document> = self.snapshots.iter().map(|s| &*s.doc).collect();
+        let snaps: Vec<&Document> = self.snapshots.iter().map(|s| &*s.doc).chain(std::iter::once(&*self.opened)).collect();
         self.history.pixel_bytes(&self.doc).saturating_add(self.history.extra_bytes(&self.doc, &snaps))
     }
 
@@ -275,8 +286,10 @@ impl DocState {
         let active_layer = doc.top_layer();
         let mut history = History::default();
         history.set_current_layers(LayerTarget { active: active_layer, selected: active_layer.into_iter().collect() });
+        let doc = Arc::new(doc);
         Self {
-            doc: Arc::new(doc),
+            opened: doc.clone(),
+            doc,
             history,
             active_layer,
             selected_layers: active_layer.into_iter().collect(),
@@ -292,6 +305,7 @@ impl DocState {
             channel_view: Default::default(),
             isolated_layers: Vec::new(),
             symmetry: None,
+            undo_symmetry: Vec::new(),
             fx_collapsed: Vec::new(),
             show_only: None,
             floating: None,
@@ -376,7 +390,16 @@ pub struct ToolState {
     /// the inks the person picked (#4196). Matched by colour, so it follows a swap, a reset or a
     /// mask pair without bookkeeping.
     pub cmyk_picks: Vec<([f32; 3], [f32; 4])>,
+    /// The inks typed or picked for the current foreground (`[0][0]`) and background (`[0][1]`),
+    /// and for the pair put aside while the other edit target is current (`[1]`), each with the
+    /// sRGB stand-in it was set with. Reference keeps a colour in the model it was chosen in, so
+    /// a CMYK document is painted with exactly those inks, also when the foreground and
+    /// background share a stand-in; a colour set without inks clears its role.
+    pub cmyk_roles: CmykRoles,
 }
+
+/// The inks of each colour role (see [`ToolState::cmyk_roles`]).
+pub type CmykRoles = [[Option<([f32; 3], [f32; 4])>; 2]; 2];
 
 impl ToolState {
     /// How many CMYK picks are remembered.
@@ -393,6 +416,48 @@ impl ToolState {
     /// The inks `rgb` was picked as, if it was picked as CMYK.
     pub fn picked_cmyk(&self, rgb: [f32; 3]) -> Option<[f32; 4]> {
         self.cmyk_picks.iter().rev().find(|(c, _)| *c == rgb).map(|(_, k)| *k)
+    }
+
+    fn role_rgb(&self, role: usize) -> [f32; 3] {
+        let c = if role == 0 { self.foreground } else { self.background };
+        [c[0], c[1], c[2]]
+    }
+
+    /// Remember `inks` for the current foreground (`role` 0) or background (1).
+    pub fn remember_role_cmyk(&mut self, role: usize, inks: [f32; 4]) {
+        let rgb = self.role_rgb(role);
+        if let Some(slot) = self.cmyk_roles[0].get_mut(role) {
+            *slot = Some((rgb, inks));
+        }
+    }
+
+    /// The inks the foreground (`role` 0) or background (1) was typed or picked as, while it is
+    /// still the colour they were set with.
+    pub fn picked_role_cmyk(&self, role: usize) -> Option<[f32; 4]> {
+        let rgb = self.role_rgb(role);
+        self.cmyk_roles[0].get(role).copied().flatten().filter(|(c, _)| *c == rgb).map(|(_, k)| k)
+    }
+
+    /// Forget the inks of a role whose colour was replaced.
+    pub fn clear_role_cmyk(&mut self, role: usize) {
+        if let Some(slot) = self.cmyk_roles[0].get_mut(role) {
+            *slot = None;
+        }
+    }
+
+    /// The inks of an explicitly given colour: the foreground's or background's when it is that
+    /// colour (never a guess between the two when both are, with different inks), else an
+    /// earlier pick of it.
+    pub fn matching_cmyk(&self, rgb: [f32; 3]) -> Option<[f32; 4]> {
+        match (self.role_rgb(0) == rgb, self.role_rgb(1) == rgb) {
+            (true, true) => {
+                let (a, b) = (self.picked_role_cmyk(0), self.picked_role_cmyk(1));
+                if a == b { a } else { None }
+            }
+            (true, false) => self.picked_role_cmyk(0),
+            (false, true) => self.picked_role_cmyk(1),
+            (false, false) => self.picked_cmyk(rgb),
+        }
     }
 
     /// Photoshop's colour pair for a layer mask that has none yet: white foreground, black
@@ -416,6 +481,7 @@ impl ToolState {
             return false;
         }
         self.mask_targeted = mask;
+        self.cmyk_roles.swap(0, 1);
         let [fg, bg] = std::mem::replace(&mut self.other_colors, [self.foreground, self.background]);
         self.foreground = fg;
         self.background = bg;
@@ -443,6 +509,7 @@ impl Default for ToolState {
             mask_targeted: false,
             other_colors: Self::MASK_COLORS,
             cmyk_picks: Vec::new(),
+            cmyk_roles: [[None; 2]; 2],
         }
     }
 }
@@ -787,6 +854,10 @@ impl Session {
         if spec.id == "layer.new.layerFromBackground" && params.get("ifPresent").and_then(Value::as_bool) == Some(true) {
             return self.active().map(|_| ()).ok_or_else(|| "no document open".into());
         }
+        // An explicit `rect` defines a pattern without reading the active selection.
+        if spec.id == "edit.definePattern" && params.get("rect").and_then(Value::as_array).is_some_and(|a| a.len() == 4) {
+            return self.active().map(|_| ()).ok_or_else(|| "no document open".into());
+        }
         channel_cmds::mask_target_enabled(self, spec.id, params).unwrap_or_else(|| (spec.enabled)(self))
     }
 
@@ -870,7 +941,9 @@ impl Session {
         let key = self.coalesce_request.clone();
         let st = self.active_mut().ok_or(EngineError::NoDocument)?;
         let layers = st.layer_target();
-        if key.is_none() || st.coalesce != key || !st.history.can_undo() {
+        // At History States 1 nothing can be undone, yet the current state is still a recorded
+        // step that a coalescing edit folds into (#25967).
+        if key.is_none() || st.coalesce != key || !st.history.has_recorded_step() {
             st.history.set_current_layers(prior);
             st.history.record(label, before, layers);
             st.trim_history();
@@ -952,13 +1025,24 @@ impl Session {
     }
 
     pub fn undo(&mut self) -> bool {
+        self.step_back(false)
+    }
+
+    /// Edit › Toggle Last State: redo when there is something to redo, else undo, else (History
+    /// States 1) step back once to the state held outside the list.
+    pub fn toggle_last_state(&mut self) -> bool {
+        if self.active().is_some_and(|st| st.history.can_redo()) { self.redo() } else { self.step_back(true) }
+    }
+
+    fn step_back(&mut self, toggle: bool) -> bool {
         // A background job is computing from the current state: it must not move under it.
         if self.active_job().is_some() {
             return false;
         }
         let Some(st) = self.active_mut() else { return false };
         st.coalesce = None;
-        match st.history.undo(st.doc.clone()) {
+        let back = if toggle { st.history.toggle_last(st.doc.clone()) } else { st.history.undo(st.doc.clone()) };
+        match back {
             Some((mut d, layers)) => {
                 // Save As changes file identity outside history, just like the saved path.
                 if d.name != st.doc.name {
@@ -967,7 +1051,8 @@ impl Session {
                 // Pixels this step can have touched, so the canvas recomposites only that
                 // (it recomposited everything before).
                 let damage = layer_multi_cmds::step_damage(&d, &st.doc);
-                st.doc = d;
+                let left = std::mem::replace(&mut st.doc, d);
+                symmetry_cmds::restore_symmetry_after_undo(st, &left);
                 restore_target(st, layers);
                 st.revision += 1;
                 st.last_damage = damage;
@@ -990,6 +1075,7 @@ impl Session {
                 }
                 let damage = layer_multi_cmds::step_damage(&st.doc, &d);
                 st.doc = d;
+                symmetry_cmds::clear_symmetry_after_redo(st);
                 restore_target(st, layers);
                 st.revision += 1;
                 st.last_damage = damage;
@@ -1048,6 +1134,8 @@ pub(crate) fn fix_selection(st: &mut DocState) {
 
 #[cfg(test)]
 mod fill_layer_mode_tests;
+#[cfg(test)]
+mod new_layer_name_counter_tests;
 #[cfg(test)]
 mod pattern_mode_tests;
 #[cfg(test)]

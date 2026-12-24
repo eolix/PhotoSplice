@@ -264,7 +264,9 @@ impl ColorState {
                 p.color_space == space
                     && (space != ColorSpace::Rgb || (p.pcs_to_device(self.settings.intent()).is_ok() && p.device_to_pcs(self.settings.intent()).is_ok()))
             })
-            .unwrap_or_else(|| working_profile(mode))
+            // RGB falls back to the built-in sRGB, not the process-wide working RGB this setting
+            // itself feeds (`Session::apply_working_rgb`).
+            .unwrap_or_else(|| if mode == ColorMode::Rgb { Arc::new(Builtin::Srgb.profile().clone()) } else { working_profile(mode) })
     }
 
     /// Resolve a profile spec, reading "working…" specs from Color Settings.
@@ -337,8 +339,9 @@ impl ColorState {
             }
             None => {
                 // Untagged files are assumed to be in the working space; tag them when it is not
-                // the built-in default so they display (and save) as intended.
-                let default = working_profile(doc.mode);
+                // the built-in default so they display (and save) as intended. (RGB's built-in
+                // default is sRGB: the process-wide working RGB follows this very setting.)
+                let default = if doc.mode == ColorMode::Rgb { Arc::new(Builtin::Srgb.profile().clone()) } else { working_profile(doc.mode) };
                 let assign = policy != Policy::Off && working.content_hash() != default.content_hash();
                 if assign {
                     doc.icc_profile = Some(working.to_bytes());
@@ -548,6 +551,11 @@ fn space_mode(cs: ColorSpace) -> Option<ColorMode> {
 /// working gray (`photosplice_color::convert::working_cmyk_profile` and `working_gray_profile`,
 /// set from Color Settings).
 pub fn working_profile(mode: ColorMode) -> Arc<Profile> {
+    // Untagged RGB documents are in the working RGB, as in Reference; Indexed and Multichannel
+    // keep sRGB.
+    if mode == ColorMode::Rgb {
+        return photosplice_color::convert::working_rgb_profile();
+    }
     match mode_space(mode) {
         ColorSpace::Cmyk => return photosplice_color::convert::working_cmyk_profile(),
         ColorSpace::Gray => return photosplice_color::convert::working_gray_profile(),
@@ -916,8 +924,80 @@ pub fn convert_mode(s: &mut Session, mode: ColorMode, p: &Value) -> Result<Value
     }
     let intent = intent_or(p, s.color.settings.intent())?;
     let bpc = bool_param(p, "bpc", s.color.settings.bpc);
-    s.edit("Mode Change", |doc, _| convert_document(doc, &dst, intent, bpc))?;
+    let flatten = match p.get("flatten") {
+        None | Some(Value::Null) => false,
+        Some(v) => v.as_bool().ok_or_else(|| EngineError::BadParams { cmd: format!("image.mode.{}", mode_id(mode)), msg: "`flatten` must be true or false".into() })?,
+    };
+    s.edit("Mode Change", |doc, active| {
+        // Vibrance works on RGB only: converting an 8-bit RGB document with Vibrance layers to
+        // Grayscale, CMYK or Lab discards them, as Reference does, or (Grayscale, when asked)
+        // flattens first so the image keeps its look.
+        if matches!(mode, ColorMode::Grayscale | ColorMode::Cmyk | ColorMode::Lab) && has_rgb8_vibrance(doc) {
+            if mode == ColorMode::Grayscale && flatten {
+                flatten_for_mode_change(doc, active)?;
+            } else {
+                discard_vibrance(doc, active);
+            }
+        }
+        convert_document(doc, &dst, intent, bpc)
+    })?;
     Ok(json!({ "profile": dst.description, "intent": intent.id(), "bpc": bpc }))
+}
+
+fn mode_id(mode: ColorMode) -> &'static str {
+    match mode {
+        ColorMode::Grayscale => "grayscale",
+        ColorMode::Cmyk => "cmyk",
+        ColorMode::Lab => "lab",
+        _ => "rgb",
+    }
+}
+
+fn is_vibrance(layer: &Layer) -> bool {
+    matches!(layer.content, LayerContent::Adjustment(photosplice_doc::Adjustment::Vibrance { .. }))
+}
+
+/// Whether the layers hold a Vibrance layer (bounded by the document's group depth limit).
+fn has_vibrance(layers: &[Layer], depth: usize) -> bool {
+    depth < 256 && layers.iter().any(|l| is_vibrance(l) || l.children().is_some_and(|c| has_vibrance(c, depth + 1)))
+}
+
+/// An 8-bit RGB document with a Vibrance layer: the case Image › Mode handles specially.
+pub(crate) fn has_rgb8_vibrance(doc: &Document) -> bool {
+    doc.mode == ColorMode::Rgb && doc.depth == SampleType::U8 && has_vibrance(&doc.layers, 0)
+}
+
+/// Removes every Vibrance layer; an active one passes the target to its group, else the top layer.
+fn discard_vibrance(doc: &mut Document, active: &mut Option<photosplice_doc::LayerId>) {
+    fn discard(layers: &mut Vec<Layer>, depth: usize) {
+        if depth >= 256 {
+            return;
+        }
+        layers.retain_mut(|layer| {
+            if let Some(children) = layer.children_mut() {
+                discard(children, depth + 1);
+            }
+            !is_vibrance(layer)
+        });
+    }
+    let parent = active.and_then(|id| doc.path_of(id)).and_then(|path| doc.layer_at(path.split_last()?.1)).map(|l| l.id);
+    discard(&mut doc.layers, 0);
+    if active.is_some_and(|id| doc.layer(id).is_none()) {
+        *active = parent.or_else(|| doc.layers.last().map(|l| l.id));
+    }
+}
+
+/// Flattens onto white in the source space, as Layer › Flatten Image does, so the conversion keeps
+/// the composited look.
+fn flatten_for_mode_change(doc: &mut Document, active: &mut Option<photosplice_doc::LayerId>) -> Result<()> {
+    let fmt = doc.pixel_format();
+    let mut bg = Layer::raster("Background", fmt);
+    bg.locks.transparency = true;
+    bg.locks.position = true;
+    *crate::pixels_mut(&mut bg)? = photosplice_compose::flatten_to_surface(doc, fmt, Some([1.0, 1.0, 1.0]));
+    *active = Some(bg.id);
+    doc.layers = vec![bg];
+    Ok(())
 }
 
 // ------------------------------------------------------------------ gamut
@@ -1111,6 +1191,7 @@ fn color_settings(s: &mut Session, p: &Value) -> Result<Value> {
         photosplice_compose::psblend::set_text_gamma(next.blend_text_gamma);
         let cmyk_changed = next.working_cmyk != s.color.settings.working_cmyk;
         let gray_changed = next.working_gray != s.color.settings.working_gray;
+        let rgb_changed = next.working_rgb != s.color.settings.working_rgb || next.intent != s.color.settings.intent;
         s.color.settings = next;
         // Persisted with the preferences.
         s.prefs.edit(|_| ());
@@ -1119,6 +1200,9 @@ fn color_settings(s: &mut Session, p: &Value) -> Result<Value> {
         }
         if gray_changed {
             s.apply_working_gray();
+        }
+        if rgb_changed {
+            s.apply_working_rgb();
         }
     }
     let c = &s.color.settings;
@@ -1189,6 +1273,25 @@ impl Session {
             .filter(|p| p.color_space == ColorSpace::Gray);
         if photosplice_color::convert::set_working_gray(profile) {
             for st in self.docs.iter_mut().filter(|st| mode_space(st.doc.mode) == ColorSpace::Gray) {
+                // Not an edit: a clean document stays clean.
+                let clean = st.saved_revision == st.revision;
+                st.revision += 1;
+                if clean {
+                    st.saved_revision = st.revision;
+                }
+                st.last_damage = None;
+            }
+        }
+    }
+
+    /// Makes Color Settings › Working RGB the process-wide working RGB (the profile untagged RGB
+    /// documents display and convert in, as in Reference) and redraws those documents when it
+    /// changed. A working RGB that can't be both a source and a destination for the intent
+    /// falls back to sRGB, as [`ColorState::working`] does.
+    pub fn apply_working_rgb(&mut self) {
+        let profile = Some(self.color.working(ColorMode::Rgb)).filter(|p| p.color_space == ColorSpace::Rgb);
+        if photosplice_color::convert::set_working_rgb(profile) {
+            for st in self.docs.iter_mut().filter(|st| st.doc.mode == ColorMode::Rgb && st.doc.icc_profile.is_none()) {
                 // Not an edit: a clean document stays clean.
                 let clean = st.saved_revision == st.revision;
                 st.revision += 1;
@@ -1519,8 +1622,10 @@ mod settings_tests {
         assert!(s.execute("edit.colorSettings", json!({"workingRgb": "coated-cmyk"})).is_err());
         assert!(s.execute("edit.colorSettings", json!({"policyRgb": "sometimes"})).is_err());
         assert!(s.execute("edit.colorSettings", json!({"intent": "vivid"})).is_err());
-        let r = s.execute("edit.colorSettings", json!({"workingRgb": "adobe-rgb-compat", "intent": "perceptual", "bpc": false})).unwrap();
-        assert!(r["working"]["rgb"].as_str().unwrap().starts_with("Adobe RGB"));
+        // A working RGB other than sRGB moves the process-wide working RGB: `tests/working_rgb.rs`
+        // checks its report.
+        let r = s.execute("edit.colorSettings", json!({"intent": "perceptual", "bpc": false})).unwrap();
+        assert!(r["working"]["rgb"].as_str().unwrap().starts_with("sRGB"));
         assert_eq!(s.color.settings.intent(), Intent::Perceptual);
         // Settings travel with the preferences file.
         let mut t = Session::new();
@@ -1613,7 +1718,10 @@ mod settings_tests {
         assert_eq!(r["action"], "discarded");
         assert!(s.active().unwrap().doc.icc_profile.is_none());
         // Untagged files are assumed to be in a non-default working space and tagged with it.
-        s.execute("edit.colorSettings", json!({"policyRgb": "preserve", "workingRgb": "display-p3"})).unwrap();
+        s.execute("edit.colorSettings", json!({"policyRgb": "preserve"})).unwrap();
+        // Set on this session only: `edit.colorSettings` would move the process-wide working RGB
+        // (`tests/working_rgb.rs` covers the command).
+        s.color.settings.working_rgb = "display-p3".into();
         let mut d = tagged("srgb");
         d.icc_profile = None;
         let (_, r) = s.open_document(d, None);
@@ -1697,7 +1805,9 @@ mod settings_tests {
     #[test]
     fn exif_srgb_jpeg_round_trip() {
         let mut s = Session::new();
-        s.execute("edit.colorSettings", json!({"workingRgb": "display-p3"})).unwrap();
+        // Set on this session only: `edit.colorSettings` would move the process-wide working RGB
+        // (`tests/working_rgb.rs` covers the command).
+        s.color.settings.working_rgb = "display-p3".into();
         let r = photosplice_io::export(&untagged_camera_file(Some(1)), "x.jpg", &photosplice_io::ExportOptions::default()).unwrap();
         let back = photosplice_io::import("x.jpg", &r.bytes).unwrap().document;
         assert!(back.icc_profile.is_none(), "no ICC profile in the file");
@@ -1716,7 +1826,10 @@ mod settings_tests {
         assert_eq!((r["action"].as_str(), r["exif"].as_bool(), r.get("ask")), (Some("kept"), Some(true), None));
         assert!(desc(&s.active().unwrap().doc).unwrap().starts_with("sRGB"));
         // Working Display P3, Preserve: it stays sRGB instead of being read as P3.
-        s.execute("edit.colorSettings", json!({"policyRgb": "preserve", "workingRgb": "display-p3"})).unwrap();
+        s.execute("edit.colorSettings", json!({"policyRgb": "preserve"})).unwrap();
+        // Set on this session only: `edit.colorSettings` would move the process-wide working RGB
+        // (`tests/working_rgb.rs` covers the command).
+        s.color.settings.working_rgb = "display-p3".into();
         let (_, r) = s.open_document(untagged_camera_file(Some(1)), None);
         assert_eq!((r["action"].as_str(), r["mismatch"].as_bool(), r["exif"].as_bool()), (Some("kept"), Some(true), Some(true)));
         assert!(desc(&s.active().unwrap().doc).unwrap().starts_with("sRGB"));
@@ -1747,7 +1860,9 @@ mod settings_tests {
     #[test]
     fn mode_conversion_uses_working_spaces() {
         let mut s = Session::new();
-        s.execute("edit.colorSettings", json!({"workingRgb": "rec2020"})).unwrap();
+        // Set on this session only: `edit.colorSettings` would move the process-wide working RGB
+        // (`tests/working_rgb.rs` covers the command).
+        s.color.settings.working_rgb = "rec2020".into();
         for depth in [8, 16, 32] {
             s.execute("file.new", json!({"width": 8, "height": 8, "mode": "gray", "depth": depth})).unwrap();
             s.execute("image.mode.rgb", json!({})).unwrap();

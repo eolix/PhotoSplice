@@ -153,6 +153,7 @@ pub mod object_finder;
 mod opacity_keys;
 pub mod open_prompt;
 pub mod outline;
+pub mod paint_modes;
 pub mod paint_mouse;
 pub mod palette;
 mod panel_docking;
@@ -231,6 +232,7 @@ mod variables_ui;
 pub mod vector_ui;
 pub mod view_cmds;
 pub mod vp_ui;
+mod warning_alert;
 pub mod warp_preview;
 pub mod wheel_nav;
 pub mod wide_angle_ui;
@@ -288,6 +290,9 @@ pub struct ExportSettings {
     pub embed_icc: bool,
     /// Embed EXIF, resolution and other non-XMP metadata when the format supports it.
     pub embed_metadata: bool,
+    /// A single layer's export (Layer › Export As, Quick Export as PNG) with Transparency on:
+    /// keep the alpha channel however opaque the layer is ([`photosplice_io::ExportOptions::layer_alpha`]).
+    pub layer_alpha: bool,
 }
 
 impl Default for ExportSettings {
@@ -306,6 +311,7 @@ impl Default for ExportSettings {
             psd_maximize_compatibility: true,
             embed_icc: true,
             embed_metadata: true,
+            layer_alpha: false,
         }
     }
 }
@@ -333,6 +339,7 @@ impl ExportSettings {
         opts.pdf = self.pdf;
         opts.pdf_security = self.pdf_security.clone();
         opts.selected_layers = self.selected_layers.clone();
+        opts.layer_alpha = self.layer_alpha;
         opts
     }
 }
@@ -550,6 +557,8 @@ pub(crate) type HistJob = (DocId, u64, std::sync::mpsc::Receiver<(DocId, f64, st
 
 /// The Info panel's cached sample: pixel x, y, document revision and Eyedropper Sample Size.
 type InfoSampleKey = (i32, i32, u64, u32);
+/// The Info panel's pointer readout: composite RGBA and the CMYK percentages shown.
+type InfoSample = ([f32; 4], [i32; 4]);
 
 pub struct PhotospliceApp {
     pub session: Session,
@@ -772,8 +781,8 @@ pub struct PhotospliceApp {
     /// Layer hovered on the canvas, highlighted in the Layers panel.
     pub(crate) canvas_hover_layer: Option<photosplice_doc::LayerId>,
     pub(crate) clone_preview: Option<crate::canvas::ClonePreviewCache>,
-    /// Info panel sample cache: ((x, y, revision, Sample Size), composite RGBA).
-    info_sample: Option<(InfoSampleKey, [f32; 4])>,
+    /// Info panel sample cache: ((x, y, revision, Sample Size), (composite RGBA, CMYK %)).
+    info_sample: Option<(InfoSampleKey, InfoSample)>,
     /// Guide being dragged (from a ruler or with the Move tool).
     pub(crate) guide_drag: Option<rulers::GuideDrag>,
     /// Move tool marquee selecting layers (`move_box`).

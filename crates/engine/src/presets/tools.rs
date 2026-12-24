@@ -123,6 +123,7 @@ fn new_preset(s: &mut Session, p: &Value) -> Result<Value> {
         "sponge",
         "mixerbrush",
         "colorreplacement",
+        "backgrounderaser",
     ];
     if options.get("brush").is_none() && brushy.contains(&norm(&tool).as_str()) {
         options["brush"] = serde_json::to_value(&s.tools.brush).unwrap_or(Value::Null);

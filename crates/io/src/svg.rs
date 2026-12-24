@@ -69,13 +69,32 @@ fn fonts() -> Arc<usvg::fontdb::Database> {
 /// Parse options for an untrusted drawing. `<image href>` resolves only `data:` URLs: a file path
 /// or relative href is never read, so opening an SVG cannot pull local files (`/etc/...`,
 /// `~/.ssh/...`) into the document. Embedded SVG images get no `<image>` resolution at all
-/// (`usvg` already blanks it for sub-SVGs).
+/// (`usvg` already blanks it for sub-SVGs). An embedded SVG image goes through the same checks
+/// as the drawing ([`embedded_svg_refused`]); one that fails them is left out.
 fn options(fontdb: Arc<usvg::fontdb::Database>) -> usvg::Options<'static> {
+    let resolve = usvg::ImageHrefResolver::default_data_resolver();
     usvg::Options {
         resources_dir: None,
-        image_href_resolver: usvg::ImageHrefResolver { resolve_data: usvg::ImageHrefResolver::default_data_resolver(), resolve_string: Box::new(|_, _| None) },
+        image_href_resolver: usvg::ImageHrefResolver {
+            resolve_data: Box::new(move |mime, data, opts| if embedded_svg_refused(mime, &data) { None } else { resolve(mime, data, opts) }),
+            resolve_string: Box::new(|_, _| None),
+        },
         fontdb,
         ..usvg::Options::default()
+    }
+}
+
+/// Whether an embedded `data:` image that `usvg` would parse as SVG fails the checks the drawing
+/// itself passes: an unreadable or oversized `.svgz`, an internal DTD subset whose entities could
+/// expand into markup, or nesting deeper than [`MAX_XML_DEPTH`]. Raster images aren't SVG.
+fn embedded_svg_refused(mime: &str, data: &[u8]) -> bool {
+    const RASTER: [&[u8]; 5] = [b"\x89PNG", b"\xFF\xD8\xFF", b"GIF8", b"RIFF", b"\x00\x00\x00"];
+    if matches!(mime, "image/jpg" | "image/jpeg" | "image/png" | "image/gif" | "image/webp") || RASTER.iter().any(|m| data.starts_with(m)) {
+        return false;
+    }
+    match inflate(data) {
+        Ok(xml) => crate::xml::internal_subset(&xml) || nesting_depth(&xml, MAX_XML_DEPTH) > MAX_XML_DEPTH,
+        Err(_) => true,
     }
 }
 
@@ -99,6 +118,12 @@ fn parse(bytes: &[u8]) -> Result<Parsed, IoError> {
 /// [`parse`] with the font database `fonts` supplies (the tests hand in an empty one).
 fn parse_with(bytes: &[u8], fonts: fn() -> Arc<usvg::fontdb::Database>) -> Result<Parsed, IoError> {
     let xml = inflate(bytes)?;
+    // usvg parses with DTDs on, and an internal subset's entities can expand into markup the
+    // depth check below never sees (it skips quoted declarations). A subset of plain-text
+    // entities (an SVG 1.1 export's namespaces) is fine.
+    if crate::xml::internal_subset(&xml) {
+        return Err(IoError::Svg("internal DTD subsets aren't supported".into()));
+    }
     if nesting_depth(&xml, MAX_XML_DEPTH) > MAX_XML_DEPTH {
         return Err(IoError::Svg(format!("elements are nested more than {MAX_XML_DEPTH} levels deep")));
     }
@@ -667,6 +692,26 @@ fn knots(path: &tiny_skia::Path) -> Vec<Subpath> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// usvg parses with DTDs on: an internal subset's entities would expand into markup the depth
+    /// check never counted, at the top level and inside an embedded SVG image alike. A subset of
+    /// plain-text entities (an SVG 1.1 export's namespaces) still opens.
+    #[test]
+    fn internal_dtd_subsets_are_refused_unless_they_only_name_text() {
+        let deep = format!("<!DOCTYPE svg [<!ENTITY g \"{}{}\">]>", "<g>".repeat(8), "</g>".repeat(8));
+        let svg = format!("{deep}<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\">&g;</svg>");
+        let error = import_svg("dtd", svg.as_bytes()).err().map(|e| e.to_string()).unwrap_or_default();
+        assert!(error.contains("internal DTD"), "{error}");
+        assert!(embedded_svg_refused("image/svg+xml", svg.as_bytes()));
+        assert!(embedded_svg_refused("text/plain", svg.as_bytes()));
+        let export = "<?xml version=\"1.0\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\" [\n\
+            <!ENTITY ns_extend \"http://ns.example.com/Extensibility/1.0/\">\n]>\n\
+            <svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:x=\"&ns_extend;\" width=\"10\" height=\"10\"><rect width=\"4\" height=\"4\" fill=\"red\"/></svg>";
+        assert!(import_svg("export", export.as_bytes()).is_ok());
+        assert!(!embedded_svg_refused("image/svg+xml", export.as_bytes()));
+        assert!(!embedded_svg_refused("image/png", deep.as_bytes()), "raster data isn't parsed as SVG");
+        assert!(embedded_svg_refused("image/svg+xml", &[0x1f, 0x8b, 0, 1, 2]), "a corrupt .svgz");
+    }
 
     #[test]
     fn sniffing_accepts_svg_and_rejects_other_xml() {

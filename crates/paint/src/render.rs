@@ -16,7 +16,7 @@ use photosplice_raster::{Surface, from_rgba_into, to_rgba};
 
 use crate::brush::{BrushSettings, MaskMode, Pattern, TipShape};
 use crate::dynamics::DabGenerator;
-use crate::retouch::{Footprint, alpha_index, over_native};
+use crate::retouch::{Footprint, alpha_index, behind_native, over_native};
 use crate::rng::hash2;
 use crate::tile::{Mips, PatternImage};
 use crate::{Dab, StrokePoint, dab_coverage, tip_falloff, tip_reach};
@@ -27,11 +27,13 @@ const DITHER_SALT: u64 = 0x0000_6469_7468_6572;
 /// Before a stroke's result is quantised to 8 bits, offset every channel of the pixel by the same
 /// deterministic noise of under half a level, so fractional values round up or down in proportion
 /// (a soft, low-flow stroke's fine gradient survives as grain instead of bands). A value already on
-/// an 8-bit level still rounds back to itself, and because the noise depends only on the pixel's
-/// position, the live preview, the commit and a replay all agree.
+/// an 8-bit level still rounds back to itself. The noise depends on the pixel's position and the
+/// stroke's `seed`, so the live preview, the commit and a replay all agree, while each stroke
+/// rounds differently: with one pattern for every stroke, overlapping soft strokes rounded the
+/// same pixels up every time and built up a fixed grain (#9156).
 #[inline]
-fn dither8(px: &mut [f32], x: i32, y: i32) {
-    let d = (hash2(x, y, DITHER_SALT) - 0.5) / 255.0;
+fn dither8(px: &mut [f32], x: i32, y: i32, seed: u64) {
+    let d = (hash2(x, y, DITHER_SALT ^ seed) - 0.5) / 255.0;
     for v in px.iter_mut() {
         *v += d;
     }
@@ -258,8 +260,7 @@ impl BrushContext {
             (pc, ps, 1.0 / d.proj_scale.max(0.05) - 1.0)
         });
         let r = d.radius;
-        let ro = d.roundness.max(0.5 / r).min(1.0);
-        let rm = (r * ro).max(0.5);
+        let (ro, rm) = dab_axes(d, aliased, mips.is_some());
         let reach = if aliased || mips.is_some() { rm } else { crate::tip_reach(rm, hardness).max(rm) };
         let reach2 = (reach + 0.5) * (reach + 0.5);
         // Sampled-tip mapping.
@@ -1025,7 +1026,7 @@ impl StrokeRenderer {
                             px[a] *= 1.0 - k;
                         }
                         if dither {
-                            dither8(px, x, y);
+                            dither8(px, x, y, b.seed);
                         }
                         continue;
                     }
@@ -1038,7 +1039,12 @@ impl StrokeRenderer {
                             src[ch] = p[ch] / c;
                         }
                     }
-                    if matches!(b.mode, BlendMode::Normal | BlendMode::Dissolve) {
+                    if b.behind {
+                        // Beneath what is there: locked transparency takes nothing.
+                        if !lock_transparency {
+                            behind_native(&fmt, px, &src[..n], k);
+                        }
+                    } else if matches!(b.mode, BlendMode::Normal | BlendMode::Dissolve) {
                         over_native(&fmt, px, &src[..n], k, lock_transparency);
                     } else {
                         let d = to_rgba(&fmt, px);
@@ -1052,7 +1058,7 @@ impl StrokeRenderer {
                         px.copy_from_slice(&enc[..n]);
                     }
                     if dither {
-                        dither8(px, x, y);
+                        dither8(px, x, y, b.seed);
                     }
                 }
             }
@@ -1082,12 +1088,20 @@ pub fn render_stroke(
     r.composite(&pre, target, selection, lock_transparency, true)
 }
 
+/// Effective roundness and minor semi-axis of `d`. A 2 or 3 px computed Pencil tip is always the
+/// full square, whatever its angle and roundness, as in Reference (#17758); sampled tips keep theirs.
+fn dab_axes(d: &Dab, aliased: bool, sampled: bool) -> (f32, f32) {
+    let small_pencil = aliased && !sampled && (2.0..=3.0).contains(&(2.0 * d.radius).round());
+    let ro = if small_pencil { 1.0 } else { d.roundness.max(0.5 / d.radius).min(1.0) };
+    let rm = if small_pencil { d.radius.max(0.5) } else { (d.radius * ro).max(0.5) };
+    (ro, rm)
+}
+
 // The zero-angle transform only changes signs; squaring gives the same radial distance.
 #[inline(never)]
 fn rasterize_round(d: &Dab, rect: Rect, out: &mut [f32], hardness: f32, aliased: bool) {
     let (cx, cy) = if aliased { grid_center(d.center.x, d.center.y, 2.0 * d.radius) } else { (d.center.x as f32, d.center.y as f32) };
-    let ro = d.roundness.max(0.5 / d.radius).min(1.0);
-    let rm = (d.radius * ro).max(0.5);
+    let (ro, rm) = dab_axes(d, aliased, false);
     let w = rect.width() as usize;
     let reach = if aliased { rm } else { tip_reach(rm, hardness).max(rm) };
     let reach2 = (reach + 0.5) * (reach + 0.5);

@@ -387,6 +387,90 @@ fn square_path(x: f64, y: f64, w: f64) -> Path {
     Path::new(vec![Subpath::polygon(&[(x, y), (x + w, y), (x + w, y + w), (x, y + w)])])
 }
 
+/// Find What and Change To refuse values longer than 255 characters, Reference's field limit.
+#[test]
+fn find_and_replace_refuses_fields_over_255_characters() {
+    let mut s = session(8);
+    s.execute("type.create", json!({"text": "Hello world", "x": 4, "y": 20, "size": 12})).unwrap();
+    for (p, key) in [(json!({"find": "a".repeat(256), "replace": "x"}), "find"), (json!({"find": "hello", "replace": "b".repeat(256)}), "replace")] {
+        let err = s.execute("edit.findAndReplaceText", p).unwrap_err().to_string();
+        assert!(err.contains(key) && err.contains("255"), "{err}");
+    }
+    // 255 characters are accepted (nothing matches here, which is not a length refusal).
+    let r = s.execute("edit.findAndReplaceText", json!({"find": "é".repeat(255), "replace": "b".repeat(255)}));
+    assert!(r.as_ref().map_or_else(|e| !e.to_string().contains("255"), |_| true), "{r:?}");
+}
+
+fn define_with_work_path(path: Path) -> (Session, Result<Value>) {
+    let mut s = session(8);
+    s.edit("path", |doc, _| {
+        doc.work_path = Some(path);
+        Ok(())
+    })
+    .unwrap();
+    let r = s.execute("edit.defineCustomShape", json!({"name": "Shape"}));
+    (s, r)
+}
+
+fn refused_as_empty(path: Path) {
+    let (s, r) = define_with_work_path(path);
+    let err = r.unwrap_err();
+    assert!(err.to_string().contains(EMPTY_PATH), "{err}");
+    assert!(s.edit_state.custom_shapes.is_empty());
+}
+
+/// Two separate straight segments enclose nothing each, though their pooled points are not
+/// collinear: refused.
+#[test]
+fn define_custom_shape_refuses_two_parallel_lines() {
+    refused_as_empty(Path::new(vec![Subpath::polyline(&[(10.0, 20.0), (100.0, 20.0)]), Subpath::polyline(&[(10.0, 60.0), (100.0, 60.0)])]));
+}
+
+/// An X of two open two-point subpaths encloses nothing.
+#[test]
+fn define_custom_shape_refuses_an_x_of_two_lines() {
+    refused_as_empty(Path::new(vec![Subpath::polyline(&[(10.0, 10.0), (100.0, 100.0)]), Subpath::polyline(&[(10.0, 100.0), (100.0, 10.0)])]));
+}
+
+/// A single anchor and a straight line have no area.
+#[test]
+fn define_custom_shape_refuses_a_point_and_a_line() {
+    refused_as_empty(Path::new(vec![Subpath::polyline(&[(10.0, 10.0)])]));
+    refused_as_empty(Path::new(vec![Subpath::polyline(&[(10.0, 10.0), (50.0, 50.0), (90.0, 90.0)])]));
+}
+
+/// A straight line beside a triangle stores for the triangle's area.
+#[test]
+fn define_custom_shape_stores_a_line_beside_a_triangle() {
+    let (s, r) =
+        define_with_work_path(Path::new(vec![Subpath::polyline(&[(10.0, 100.0), (100.0, 100.0)]), Subpath::polygon(&[(10.0, 10.0), (90.0, 10.0), (50.0, 80.0)])]));
+    r.unwrap();
+    assert_eq!(s.edit_state.custom_shapes.len(), 1);
+}
+
+/// A non-finite coordinate in any subpath is refused, even when another subpath encloses area,
+/// in either order.
+#[test]
+fn define_custom_shape_refuses_a_non_finite_subpath_in_either_order() {
+    let nan = Subpath::polygon(&[(f64::NAN, 5.0), (40.0, 5.0), (40.0, 40.0)]);
+    let rect = Subpath::polygon(&[(5.0, 5.0), (50.0, 5.0), (50.0, 50.0), (5.0, 50.0)]);
+    for subpaths in [vec![rect.clone(), nan.clone()], vec![nan, rect]] {
+        refused_as_empty(Path::new(subpaths));
+    }
+    let inf = Subpath::polygon(&[(5.0, 5.0), (f64::INFINITY, 5.0), (50.0, 50.0)]);
+    refused_as_empty(Path::new(vec![inf]));
+}
+
+/// A path whose every subpath subtracts stores nothing.
+#[test]
+fn define_custom_shape_refuses_a_subtract_only_path() {
+    let mut sp = Subpath::polygon(&[(5.0, 5.0), (50.0, 5.0), (50.0, 50.0), (5.0, 50.0)]);
+    sp.op = photosplice_doc::vector::PathOp::Subtract;
+    let (s, r) = define_with_work_path(Path::new(vec![sp]));
+    assert!(r.unwrap_err().to_string().contains("only subtracts"));
+    assert!(s.edit_state.custom_shapes.is_empty());
+}
+
 #[test]
 fn define_custom_shape_and_preset_manager() {
     let mut s = session(8);

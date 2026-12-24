@@ -75,7 +75,8 @@ fn set_preset(s: &mut Session, p: &Value) -> Result<Value> {
         None => 0.0,
         Some(v) => v.as_f64().ok_or_else(fail)?,
     };
-    let preset = PresetSymmetry::new(mode, center, rotation).ok_or_else(fail)?;
+    // Diagonal starts on the canvas' own diagonal (45° only on a square canvas).
+    let preset = PresetSymmetry::for_canvas(mode, center, rotation, [st.doc.size.width, st.doc.size.height]).ok_or_else(fail)?;
     let symmetry = PaintingSymmetry::Preset(preset);
     let result = symmetry.inspect();
     s.active_mut().ok_or(EngineError::NoDocument)?.symmetry = Some(symmetry);
@@ -176,6 +177,41 @@ fn enable(s: &mut Session, p: &Value) -> Result<Value> {
     let st = s.active_mut().ok_or(EngineError::NoDocument)?;
     st.symmetry = Some(PaintingSymmetry::Path(axis));
     Ok(json!({"enabled": true, "source": name, "segments": count}))
+}
+
+/// Before Delete Path: the state it starts from and the symmetry in force, when the path being
+/// deleted (`"work"` for the work path) is the one path symmetry mirrors across.
+pub(crate) fn symmetry_before_path_delete(s: &Session, path: &str) -> Option<(std::sync::Weak<photosplice_doc::Document>, PaintingSymmetry)> {
+    let st = s.active()?;
+    let symmetry = st.symmetry.clone()?;
+    (symmetry.path_source() == Some(path)).then(|| (std::sync::Arc::downgrade(&st.doc), symmetry))
+}
+
+/// After Delete Path removed the path `before` was taken from: symmetry is off, as Reference
+/// leaves it, and undoing that step puts it back. Entries for states no longer alive are dropped.
+pub(crate) fn path_deleted(s: &mut Session, before: Option<(std::sync::Weak<photosplice_doc::Document>, PaintingSymmetry)>) {
+    let Some(st) = s.active_mut() else { return };
+    let Some((from, symmetry)) = before else { return };
+    st.symmetry = None;
+    st.undo_symmetry.retain(|(f, t, _)| f.strong_count() > 0 && t.strong_count() > 0);
+    st.undo_symmetry.push((from, std::sync::Arc::downgrade(&st.doc), symmetry));
+}
+
+/// Undo just left the state `left` for the current one: when that undid Delete Path, bring the
+/// symmetry it turned off back.
+pub(crate) fn restore_symmetry_after_undo(st: &mut crate::DocState, left: &std::sync::Arc<photosplice_doc::Document>) {
+    let (cur, left) = (std::sync::Arc::as_ptr(&st.doc), std::sync::Arc::as_ptr(left));
+    if let Some((_, _, symmetry)) = st.undo_symmetry.iter().find(|(f, t, _)| std::ptr::eq(f.as_ptr(), cur) && std::ptr::eq(t.as_ptr(), left)) {
+        st.symmetry = Some(symmetry.clone());
+    }
+}
+
+/// Redo of Delete Path deletes the path again, so the symmetry it turned off goes off again too.
+pub(crate) fn clear_symmetry_after_redo(st: &mut crate::DocState) {
+    let cur = std::sync::Arc::as_ptr(&st.doc);
+    if st.undo_symmetry.iter().any(|(_, t, _)| std::ptr::eq(t.as_ptr(), cur)) {
+        st.symmetry = None;
+    }
 }
 
 fn disable(s: &mut Session) -> Result<Value> {
@@ -335,6 +371,34 @@ mod tests {
             let actual = preview_surface.rgba(x, y);
             assert!((0..4).all(|i| (expected[i] - actual[i]).abs() < 0.02), "preview/commit at ({x},{y}): {actual:?} vs {expected:?}");
         }
+    }
+
+    /// Deleting the path symmetry mirrors across turns symmetry off, by any alias of the work
+    /// path; undo brings both back, redo turns it off again. Another path changes nothing.
+    #[test]
+    fn deleting_the_symmetry_path_turns_symmetry_off_until_undone() {
+        let line = serde_json::json!({"subpaths": [{"closed": false, "knots": [[20, 0], [20, 40]]}]});
+        for alias in [serde_json::json!({}), serde_json::json!({"name": "Work Path"}), serde_json::json!({"name": ""})] {
+            let mut s = Session::new();
+            s.execute("file.new", serde_json::json!({"width": 40, "height": 40})).unwrap();
+            s.execute("path.set", serde_json::json!({"path": line})).unwrap();
+            s.execute("paint.symmetryFromPath", serde_json::json!({})).unwrap();
+            let on = |s: &Session| s.active().unwrap().symmetry.is_some();
+            assert!(on(&s));
+            s.execute("path.delete", alias.clone()).unwrap();
+            assert!(!on(&s), "{alias}: off with its path");
+            assert!(s.undo());
+            assert!(on(&s) && s.active().unwrap().doc.work_path.is_some(), "{alias}: undo brings both back");
+            assert!(s.redo());
+            assert!(!on(&s), "{alias}: redo turns it off again");
+        }
+        let mut s = Session::new();
+        s.execute("file.new", serde_json::json!({"width": 40, "height": 40})).unwrap();
+        s.execute("path.set", serde_json::json!({"path": line})).unwrap();
+        s.execute("path.set", serde_json::json!({"name": "Other", "path": line})).unwrap();
+        s.execute("paint.symmetryFromPath", serde_json::json!({})).unwrap();
+        s.execute("path.delete", serde_json::json!({"name": "Other"})).unwrap();
+        assert!(s.active().unwrap().symmetry.is_some(), "another path leaves symmetry on");
     }
 }
 

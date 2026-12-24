@@ -1442,19 +1442,19 @@ pub fn dropdown<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, op
 /// [`dropdown`] whose option labels are shown exactly as given: names the user typed (a channel
 /// or layer name) must not be translated, unlike the built-in labels [`dropdown`] translates (#5335).
 pub fn dropdown_literal<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], width: f32) -> bool {
-    let (chosen, _) = dropdown_with(ui, id, current, options, width, false, false, false);
+    let (chosen, _) = dropdown_with(ui, id, current, options, &[], width, false, false, false);
     !chosen.is_empty()
 }
 
 /// [`dropdown`] exactly `width` wide: a longer choice is cut with '…' (in full on hover) instead
 /// of widening the button, so picking a long profile name doesn't resize the dialog around it.
 pub fn dropdown_fixed<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], width: f32) -> bool {
-    !dropdown_with(ui, id, current, options, width, false, true, true).0.is_empty()
+    !dropdown_with(ui, id, current, options, &[], width, false, true, true).0.is_empty()
 }
 
 /// [`dropdown`], also returning the option under the pointer in its open list (live previews).
 pub fn dropdown_hovered<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], width: f32) -> (bool, Option<T>) {
-    let (chosen, hovered) = dropdown_with(ui, id, current, options, width, false, true, false);
+    let (chosen, hovered) = dropdown_with(ui, id, current, options, &[], width, false, true, false);
     (!chosen.is_empty(), hovered)
 }
 
@@ -1465,7 +1465,19 @@ pub fn dropdown_hovered<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &m
 /// in order (one per notch; the last is `current`) and the option under the pointer in the open
 /// list, none while the pointer rests where the wheel last stepped.
 pub fn dropdown_wheel_hovered<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], width: f32) -> (Vec<T>, Option<T>) {
-    dropdown_with(ui, id, current, options, width, true, true, false)
+    dropdown_with(ui, id, current, options, &[], width, true, true, false)
+}
+
+/// [`dropdown_wheel_hovered`] whose `disabled` options are listed greyed, as Reference greys a Mode
+/// row the target can't take: a click on one picks nothing, and the wheel, the arrow keys and a
+/// typed letter pass over it.
+pub fn dropdown_wheel_greyed<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], disabled: &[T], width: f32) -> Vec<T> {
+    dropdown_with(ui, id, current, options, disabled, width, true, true, false).0
+}
+
+/// [`dropdown`] with greyed `disabled` options (see [`dropdown_wheel_greyed`]), without the wheel.
+pub fn dropdown_greyed<T: PartialEq + Clone>(ui: &mut Ui, id: &str, current: &mut T, options: &[(T, &str)], disabled: &[T], width: f32) -> bool {
+    !dropdown_with(ui, id, current, options, disabled, width, false, true, false).0.is_empty()
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1474,6 +1486,7 @@ fn dropdown_with<T: PartialEq + Clone>(
     id: &str,
     current: &mut T,
     options: &[(T, &str)],
+    disabled: &[T],
     width: f32,
     wheel: bool,
     translate: bool,
@@ -1500,8 +1513,9 @@ fn dropdown_with<T: PartialEq + Clone>(
     }
     let response = combo.show_ui(ui, |ui| {
         fit_widest_option(ui, texts.iter().map(|l| l.as_str()));
-        // A typed letter jumps to the next option starting with it, ↩ closes the list (#1481).
-        let labels: Vec<&str> = texts.iter().map(|l| l.as_str()).collect();
+        // A typed letter jumps to the next option starting with it, ↩ closes the list (#1481). A
+        // greyed option has no label to match.
+        let labels: Vec<&str> = options.iter().zip(texts.iter()).map(|((v, _), l)| if disabled.contains(v) { "" } else { l.as_str() }).collect();
         let shown = options.iter().position(|(v, _)| v == current);
         if let Some((v, _)) = type_ahead::keys(ui, ui.make_persistent_id(id), shown, &labels).and_then(|i| options.get(i)) {
             *current = v.clone();
@@ -1512,7 +1526,7 @@ fn dropdown_with<T: PartialEq + Clone>(
         // Over the open list the wheel steps the value too, instead of scrolling the list.
         over_list = wheel && ui.rect_contains_pointer(ui.clip_rect());
         if over_list {
-            let stepped = wheel_steps(ui, wheel_id, true, current, options);
+            let stepped = wheel_steps(ui, wheel_id, true, current, options, disabled);
             wheeled = !stepped.is_empty();
             reveal |= wheeled;
             chosen.extend(stepped);
@@ -1521,7 +1535,8 @@ fn dropdown_with<T: PartialEq + Clone>(
         let pointer = ui.ctx().pointer_hover_pos().filter(|_| ui.rect_contains_pointer(ui.clip_rect()));
         let mut nearest: Option<(f32, &T)> = None;
         for ((v, _), text) in options.iter().zip(texts.iter()) {
-            let item = ui.selectable_label(v == current, text.as_str());
+            let greyed = disabled.contains(v);
+            let item = if greyed { ui.add_enabled(false, egui::Button::selectable(v == current, text.as_str())) } else { ui.selectable_label(v == current, text.as_str()) };
             if reveal && v == current {
                 item.scroll_to_me(None);
             }
@@ -1534,7 +1549,7 @@ fn dropdown_with<T: PartialEq + Clone>(
                     nearest = Some((d, v));
                 }
             }
-            if press.chosen(ui, &item) {
+            if !greyed && press.chosen(ui, &item) {
                 *current = v.clone();
                 chosen.push(v.clone());
             }
@@ -1551,11 +1566,11 @@ fn dropdown_with<T: PartialEq + Clone>(
     {
         response.response.clone().on_hover_text(tip);
     }
-    if combo_box_arrow_keys(ui, &response.response, current, options) {
+    if combo_box_arrow_keys(ui, &response.response, current, options, disabled) {
         chosen.push(current.clone());
     }
     if wheel && !over_list {
-        let stepped = wheel_steps(ui, wheel_id, response.response.hovered(), current, options);
+        let stepped = wheel_steps(ui, wheel_id, response.response.hovered(), current, options, disabled);
         wheeled = !stepped.is_empty();
         if wheeled && egui::ComboBox::is_open(ui.ctx(), response.response.id) {
             ui.data_mut(|d| d.insert_temp(reveal_id, true));
@@ -1595,9 +1610,9 @@ fn wheel_rests(ui: &Ui, id: egui::Id, wheeled: bool) -> bool {
 }
 
 /// The options the wheel over dropdown `id` (while `hovered`) steps `current` through this frame,
-/// one per notch, in order; the last is the new `current`. While the pointer is over it the wheel
-/// scrolls nothing else.
-fn wheel_steps<T: PartialEq + Clone>(ui: &mut Ui, id: egui::Id, hovered: bool, current: &mut T, options: &[(T, &str)]) -> Vec<T> {
+/// one per notch, in order, passing over `disabled` ones; the last is the new `current`. While the
+/// pointer is over it the wheel scrolls nothing else.
+fn wheel_steps<T: PartialEq + Clone>(ui: &mut Ui, id: egui::Id, hovered: bool, current: &mut T, options: &[(T, &str)], disabled: &[T]) -> Vec<T> {
     if hovered {
         ui.input_mut(|i| i.smooth_scroll_delta = Vec2::ZERO);
     }
@@ -1606,8 +1621,7 @@ fn wheel_steps<T: PartialEq + Clone>(ui: &mut Ui, id: egui::Id, hovered: bool, c
     let mut chosen = Vec::new();
     // Down (negative) is the next option. No more steps than there are options.
     for _ in 0..(notches.abs().min(options.len() as f32) as usize) {
-        let next = if notches < 0.0 { index.checked_add(1) } else { index.checked_sub(1) };
-        let Some((next, (v, _))) = next.and_then(|i| options.get(i).map(|o| (i, o))) else { break };
+        let Some((next, v)) = enabled_neighbour(options, disabled, index, notches < 0.0) else { break };
         index = next;
         chosen.push(v.clone());
     }
@@ -1620,7 +1634,7 @@ fn wheel_steps<T: PartialEq + Clone>(ui: &mut Ui, id: egui::Id, hovered: bool, c
 /// Give a dropdown keyboard focus when it opens, then use the arrow keys to move through its
 /// choices. `egui::ComboBox` opens a popup but leaves focus on the canvas by default, which makes
 /// controls such as the Layers panel's Blend Mode dropdown unreachable from the keyboard.
-fn combo_box_arrow_keys<T: PartialEq + Clone>(ui: &mut Ui, response: &Response, current: &mut T, options: &[(T, &str)]) -> bool {
+fn combo_box_arrow_keys<T: PartialEq + Clone>(ui: &mut Ui, response: &Response, current: &mut T, options: &[(T, &str)], disabled: &[T]) -> bool {
     if response.clicked() {
         response.request_focus();
     }
@@ -1637,13 +1651,24 @@ fn combo_box_arrow_keys<T: PartialEq + Clone>(ui: &mut Ui, response: &Response, 
         return false;
     };
     let index = options.iter().position(|(value, _)| value == current).unwrap_or(0);
-    let next = if step > 0 { (index + 1).min(options.len() - 1) } else { index.saturating_sub(1) };
-    match options.get(next) {
-        Some((value, _)) if next != index => {
+    match enabled_neighbour(options, disabled, index, step > 0) {
+        Some((_, value)) => {
             *current = value.clone();
             true
         }
-        _ => false,
+        None => false,
+    }
+}
+
+/// The nearest option after (`forward`) or before `index` that isn't `disabled`, with its index.
+fn enabled_neighbour<'a, T: PartialEq>(options: &'a [(T, &str)], disabled: &[T], index: usize, forward: bool) -> Option<(usize, &'a T)> {
+    let mut i = index;
+    loop {
+        i = if forward { i.checked_add(1)? } else { i.checked_sub(1)? };
+        let (v, _) = options.get(i)?;
+        if !disabled.contains(v) {
+            return Some((i, v));
+        }
     }
 }
 
@@ -2421,7 +2446,7 @@ mod tests {
         use egui_kittest::{Harness, kittest::Queryable};
         let mut h = Harness::builder().with_size(egui::vec2(300.0, 100.0)).build_ui_state(
             |ui, (v, changes): &mut (f32, u32)| {
-                if super::value_field(ui, v, 0.1..=1296.0, "pt", 90.0).changed() {
+                if super::value_field(ui, v, 0.01..=1296.0, "pt", 90.0).changed() {
                     *changes += 1;
                 }
             },

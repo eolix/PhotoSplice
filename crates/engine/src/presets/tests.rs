@@ -547,6 +547,18 @@ fn custom_shapes_join_the_shapes_panel() {
 
 // ------------------------------------------------------------------ tool presets
 
+/// A tool preset saved with the Background Eraser keeps its brush tip, as Reference's do.
+#[test]
+fn background_eraser_tool_preset_keeps_the_brush_tip() {
+    let mut s = Session::new();
+    s.execute("tools.setBrush", json!({"size": 42.0})).unwrap();
+    s.execute("tool.presets.new", json!({"name": "BG 42", "tool": "backgroundEraser"})).unwrap();
+    s.execute("tools.setBrush", json!({"size": 5.0})).unwrap();
+    let r = s.execute("tool.presets.select", json!({"preset": "BG 42"})).unwrap();
+    assert_eq!(r["options"]["brush"]["size"], json!(42.0));
+    assert_eq!(s.tools.brush.size, 42.0);
+}
+
 #[test]
 fn tool_presets_save_filter_select() {
     let mut s = Session::new();

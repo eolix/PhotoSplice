@@ -110,7 +110,13 @@ pub(crate) fn play(app: &mut PhotospliceApp, params: &Value) -> Result<Value, St
                 if let Some(o) = p.as_object() {
                     d.fields.extend(o.iter().map(|(k, v)| (k.clone(), v.clone())));
                 }
-                d.fields.insert(RESUME.into(), json!({"action": action.name, "from": i + 1}));
+                // The set comes along, so resuming continues this action and not a same-named
+                // action of another set (#11523).
+                let mut resume = json!({"action": action.name, "from": i + 1});
+                if let Some(set) = action.set.as_deref().filter(|set| !set.is_empty()) {
+                    resume["set"] = json!(set);
+                }
+                d.fields.insert(RESUME.into(), resume);
             }
             paused = Some(json!({"step": i, "id": id, "dialog": dialog}));
             break;
@@ -431,7 +437,7 @@ pub fn insert_stop_confirm(app: &mut PhotospliceApp, fields: &serde_json::Map<St
     Ok(r)
 }
 
-/// The key a paused playback leaves in its dialog's fields: `{action, from}`.
+/// The key a paused playback leaves in its dialog's fields: `{action, from, set?}`.
 pub const RESUME: &str = "__resumeAction";
 
 /// A step dialog confirmed: continue the action after it (`dialogs::confirm` calls this).
@@ -443,7 +449,10 @@ pub fn resume(app: &mut PhotospliceApp, fields: &serde_json::Map<String, Value>)
     {
         let _ = app.session.wait_job(job.id);
     }
-    let params = json!({"action": r.get("action").cloned().unwrap_or(Value::Null), "from": r.get("from").cloned().unwrap_or(Value::Null)});
+    let mut params = json!({"action": r.get("action").cloned().unwrap_or(Value::Null), "from": r.get("from").cloned().unwrap_or(Value::Null)});
+    if let Some(set) = r.get("set").filter(|set| !set.is_null()) {
+        params["set"] = set.clone();
+    }
     match play(app, &params) {
         Ok(v) => report_play(app, &v),
         Err(e) => {
@@ -1541,6 +1550,34 @@ mod tests {
         assert_eq!(app.ui.dialog_mut(id).unwrap().fields["at"], 3);
         crate::dialogs::cancel(&mut app, id).unwrap();
         assert_eq!(app.session.actions.list[0].steps.len(), 3);
+    }
+
+    /// A paused action of a set resumes in that set, and a recorded call to a name two sets share
+    /// keeps its set (#11523).
+    #[test]
+    fn a_paused_set_action_resumes_in_its_own_set() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        app.run("file.new", json!({"width": 16, "height": 16})).unwrap();
+        let blur = |set: &str, layer: &str| {
+            let mut a = Action::new(
+                "Blur",
+                vec![("filter.blur.gaussianBlur".into(), json!({"radius": 1})), ("layer.new.layer".into(), json!({"name": layer}))],
+            );
+            a.set = Some(set.into());
+            a.dialogs.insert(0);
+            a
+        };
+        app.session.actions.list.push(blur("Red", "red"));
+        app.session.actions.list.push(blur("Blue", "blue"));
+        app.run("actions.record", json!({"name": "Parent"})).unwrap();
+        let v = play(&mut app, &json!({"action": "Blur", "set": "Blue"})).unwrap();
+        let id = v["paused"]["dialog"].as_u64().unwrap();
+        assert_eq!(app.ui.dialog_mut(id).unwrap().fields[RESUME], json!({"action": "Blur", "from": 1, "set": "Blue"}));
+        crate::dialogs::confirm(&mut app, id).unwrap();
+        assert_eq!(app.session.active().unwrap().doc.layers.last().unwrap().name, "blue", "resumed in Blue, not Red");
+        app.run("actions.stop", json!({})).unwrap();
+        let recorded = &app.session.actions.list[2].steps;
+        assert!(recorded.iter().any(|(id, p)| id == "actions.play" && p["set"] == "Blue"), "{recorded:?}");
     }
 
     #[test]

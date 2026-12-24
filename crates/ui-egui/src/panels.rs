@@ -709,12 +709,21 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                     crate::brush_picker::settings_toggle(app, ui);
                     widgets::vline(ui, 22.0);
                 }
-                if tool == Tool::CloneStamp {
+                // The stamps' and the History Brush's Mode: the blend modes with Behind after
+                // Dissolve (no Clear), kept in the tool's own brush (`paint_modes`).
+                if matches!(tool, Tool::CloneStamp | Tool::PatternStamp | Tool::HistoryBrush) {
+                    let modes = crate::paint_modes::Modes::of(app, tool);
                     let before = app.session.tools.brush.clone();
                     let mut brush = before.clone();
-                    let width = if t.pro { 62.0 } else { 66.0 };
-                    percent_field(ui, tl!("Opacity"), &mut brush.opacity, 1.0..=100.0, width);
-                    percent_field(ui, tl!("Flow"), &mut brush.flow, 1.0..=100.0, width);
+                    opt_label(ui, tl!("Mode"));
+                    if let Some(mode) = modes.dropdown(ui, "stamp-mode", None) {
+                        crate::paint_modes::store_in_brush(&mut brush, None, mode);
+                    }
+                    if tool == Tool::CloneStamp {
+                        let width = if t.pro { 62.0 } else { 66.0 };
+                        percent_field(ui, tl!("Opacity"), &mut brush.opacity, 1.0..=100.0, width);
+                        percent_field(ui, tl!("Flow"), &mut brush.flow, 1.0..=100.0, width);
+                    }
                     crate::brush_panel::commit_gesture(app, ui.ctx(), &before, &brush);
                     widgets::vline(ui, 22.0);
                 }
@@ -731,6 +740,7 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                 let brush_before = app.session.tools.brush.clone();
                 let mut brush = brush_before.clone();
                 let b = &mut brush;
+                let modes = crate::paint_modes::Modes::of(app, app.ui.tool);
                 match app.ui.tool {
                     Tool::Brush | Tool::Eraser if t.pro => {
                         // A Block-mode Eraser has a fixed size, opacity and flow (Photoshop, #2770).
@@ -746,7 +756,7 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                         } else {
                             opt_label(ui, tl!("Mode"));
                             let held = app.held_erase;
-                            paint_mode_dropdown(ui, "brush-mode", b, &mut app.ui.tool_options.brush_clear, held);
+                            paint_mode_dropdown(ui, "brush-mode", &modes, b, &mut app.ui.tool_options.brush_clear, held);
                         }
                         ui.add_enabled_ui(!block, |ui| {
                             percent_field(ui, tl!("Opacity"), &mut b.opacity, 0.0..=100.0, 62.0);
@@ -782,7 +792,7 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                         }
                         opt_label(ui, tl!("Mode"));
                         let held = app.held_erase;
-                        paint_mode_dropdown(ui, "pencil-mode", b, &mut app.ui.tool_options.pencil_clear, held);
+                        paint_mode_dropdown(ui, "pencil-mode", &modes, b, &mut app.ui.tool_options.pencil_clear, held);
                         percent_field(ui, tl!("Opacity"), &mut b.opacity, 0.0..=100.0, if t.pro { 62.0 } else { 66.0 });
                         opt_label(ui, tl!("Smoothing"));
                         smoothing_field(ui, b, if t.pro { 58.0 } else { 66.0 });
@@ -805,7 +815,7 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                         } else {
                             opt_label(ui, tl!("Mode"));
                             let held = app.held_erase;
-                            paint_mode_dropdown(ui, "brush-mode", b, &mut app.ui.tool_options.brush_clear, held);
+                            paint_mode_dropdown(ui, "brush-mode", &modes, b, &mut app.ui.tool_options.brush_clear, held);
                         }
                         // A Pencil-mode Eraser is always hard and at full flow (Photoshop).
                         let fixed = block || crate::eraser_ui::pencil_mode(app, app.ui.tool);
@@ -941,6 +951,11 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                         if widgets::dropdown(ui, "bucket-src", &mut src, &[(0u8, tl!("Foreground")), (1, tl!("Pattern"))], 100.0) {
                             app.ui.tool_options.bucket_fill_pattern = src == 1;
                         }
+                        // Mode: the blend modes with Behind and Clear after Dissolve (`paint_modes`).
+                        opt_label(ui, tl!("Mode"));
+                        if let Some(mode) = modes.dropdown(ui, "bucket-mode", None) {
+                            app.ui.tool_options.bucket_mode = mode.word();
+                        }
                         opt_label(ui, tl!("Opacity"));
                         widgets::value_field(ui, &mut app.ui.tool_options.fill_opacity, 1.0..=100.0, "%", 62.0);
                         opt_label(ui, tl!("Tolerance"));
@@ -974,9 +989,17 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
                         ui.spacing_mut().item_spacing.x = 8.0;
                         widgets::vline(ui, 22.0);
                         opt_label(ui, tl!("Mode"));
-                        let opts: Vec<(BlendMode, &str)> = BlendMode::LAYER_MODES.iter().map(|m| (*m, m.label())).collect();
-                        // The wheel over it steps the mode, as over the Layers panel's (#2061).
-                        widgets::dropdown_wheel_hovered(ui, "gradient-blend-mode", &mut app.ui.tool_options.gradient_blend_mode, &opts, 96.0);
+                        // The Classic gradient's list has Behind after Dissolve (`paint_modes`). The
+                        // wheel over it steps the mode, as over the Layers panel's (#2061).
+                        if let Some(mode) = modes.dropdown(ui, "gradient-blend-mode", None) {
+                            match mode {
+                                crate::paint_modes::PaintMode::Blend(m) => {
+                                    app.ui.tool_options.gradient_blend_mode = m;
+                                    app.ui.tool_options.gradient_behind = false;
+                                }
+                                _ => app.ui.tool_options.gradient_behind = true,
+                            }
+                        }
                         opt_label(ui, tl!("Opacity"));
                         let r = widgets::value_field(ui, &mut app.ui.tool_options.fill_opacity, 1.0..=100.0, "%", 62.0);
                         // Live while scrubbed, one undo step per scrub (#5012).
@@ -1529,18 +1552,23 @@ fn info_panel(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
     };
     // The readout averages the Eyedropper's Sample Size, as in Photoshop (#1649).
     let sample_size = app.ui.tool_options.eyedropper_size;
-    let rgba = pos.and_then(|(x, y)| {
+    let sample = pos.and_then(|(x, y)| {
         if let Some(((cx, cy, cr, cs), v)) = app.info_sample
             && (cx, cy, cr, cs) == (x, y, rev, sample_size)
         {
             return Some(v);
         }
-        let params = json!({"x": f64::from(x) + 0.5, "y": f64::from(y) + 0.5, "size": sample_size});
+        let at = [f64::from(x) + 0.5, f64::from(y) + 0.5];
+        let params = json!({"x": at[0], "y": at[1], "size": sample_size});
         let v: Vec<f32> = serde_json::from_value(app.session.execute("document.sampleColor", params).ok()?).ok()?;
         let v = [*v.first()?, *v.get(1)?, *v.get(2)?, *v.get(3)?];
-        app.info_sample = Some(((x, y, rev, sample_size), v));
-        Some(v)
+        // A CMYK document reads its own inks, as Color Samplers and Reference's readout do; an
+        // RGB composite its device CMYK.
+        let cmyk = photosplice_engine::sampler_cmds::cmyk_readout(&app.session.active()?.doc, at, sample_size, v);
+        app.info_sample = Some(((x, y, rev, sample_size), (v, cmyk)));
+        Some((v, cmyk))
     });
+    let rgba = sample.map(|s| s.0);
     let mono = theme::mono(11.5);
     let row = |ui: &mut egui::Ui, k: &str, v: String| {
         ui.horizontal(|ui| {
@@ -1554,9 +1582,9 @@ fn info_panel(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
         row(&mut cols[0], "R:", rgba.map_or_else(dash, |c| q(c[0]).to_string()));
         row(&mut cols[0], "G:", rgba.map_or_else(dash, |c| q(c[1]).to_string()));
         row(&mut cols[0], "B:", rgba.map_or_else(dash, |c| q(c[2]).to_string()));
-        // Naive device CMYK (no ICC profile yet), in percent like Photoshop's readout. The Color
-        // Sampler readout uses the same conversion (`sampler_cmds::device_cmyk`).
-        let cmyk = rgba.map(|c| photosplice_engine::sampler_cmds::device_cmyk(c[0], c[1], c[2]));
+        // In percent like Reference's readout, the same conversion as the Color Sampler readout
+        // (`sampler_cmds::cmyk_readout`).
+        let cmyk = sample.map(|s| s.1);
         for (i, k) in ["C:", "M:", "Y:", "K:"].iter().enumerate() {
             row(&mut cols[1], k, cmyk.map_or_else(dash, |c| format!("{}%", c[i])));
         }
@@ -3571,19 +3599,14 @@ fn brush_tip(p: &egui::Painter, c: egui::Pos2, rad: f32, hardness: f32, color: C
     }
 }
 
-/// The Brush's or Pencil's Mode dropdown: the blend modes, with Photoshop's painting-only Clear
-/// after Dissolve (#3439). Clear erases with the brush (`clear`); it shows while chosen, or while
+/// The Brush's or Pencil's Mode dropdown: the blend modes, with Reference's painting-only Behind
+/// and Clear after Dissolve (#3439), greyed where the target has no transparency
+/// ([`crate::paint_modes`]). Clear erases with the brush (`clear`); it shows while chosen, or while
 /// `~` is held (`held`). The wheel over it steps the mode, as over the Layers panel's (#2061).
-fn paint_mode_dropdown(ui: &mut egui::Ui, id: &str, b: &mut photosplice_engine::BrushSettings, clear: &mut bool, held: bool) {
-    let mut opts: Vec<(Option<BlendMode>, &str)> = BlendMode::LAYER_MODES.iter().map(|m| (Some(*m), m.label())).collect();
-    let at = opts.iter().position(|o| o.0 == Some(BlendMode::Dissolve)).map_or(opts.len(), |i| i + 1);
-    opts.insert(at, (None, "Clear"));
-    let mut mode = if *clear || held { None } else { Some(b.mode) };
-    if !widgets::dropdown_wheel_hovered(ui, id, &mut mode, &opts, 96.0).0.is_empty() {
-        *clear = mode.is_none();
-        if let Some(m) = mode {
-            b.mode = m;
-        }
+fn paint_mode_dropdown(ui: &mut egui::Ui, id: &str, modes: &crate::paint_modes::Modes, b: &mut photosplice_engine::BrushSettings, clear: &mut bool, held: bool) {
+    let held = held.then_some(crate::paint_modes::PaintMode::Clear);
+    if let Some(mode) = modes.dropdown(ui, id, held) {
+        crate::paint_modes::store_in_brush(b, Some(clear), mode);
     }
 }
 
@@ -4389,6 +4412,29 @@ mod info_panel_sampler_tests {
         h.state_mut().run("view.colorSamplers.clear", json!({})).unwrap();
         h.run_steps(2);
         assert!(h.query_by_label("#1").is_none(), "no points listed once cleared");
+    }
+
+    /// The pointer readout of a CMYK document shows its own inks, as Color Samplers do: pure cyan
+    /// reads C 100 %, not the 73 % its RGB composite re-separates to.
+    #[test]
+    fn info_panel_reads_a_cmyk_documents_inks() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        app.run("file.new", json!({"width": 20, "height": 20, "mode": "cmyk", "background": "white"})).unwrap();
+        app.session
+            .edit("paint", |doc, _| {
+                let surf = doc.layers[0].surface_mut().unwrap();
+                let mut px = vec![1.0; surf.format().channels()];
+                px[..4].copy_from_slice(&[1.0, 0.0, 0.0, 0.0]);
+                surf.fill_rect(photosplice_geom::Rect::new(0, 0, 20, 20), &px);
+                Ok(())
+            })
+            .unwrap();
+        app.hover_doc = Some([10.5, 10.5]);
+        let mut h = Harness::builder().with_size(vec2(340.0, 400.0)).build_ui_state(|ui, app: &mut PhotospliceApp| info_panel(app, ui), app);
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::Midnight);
+        h.run_steps(3);
+        assert_eq!(h.query_all_by_label("100%").count(), 1, "C reads 100%");
+        assert_eq!(h.query_all_by_label("0%").count(), 3, "M, Y and K read 0%");
     }
 }
 

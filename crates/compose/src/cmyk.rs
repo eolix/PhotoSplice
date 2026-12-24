@@ -611,8 +611,9 @@ fn plain(l: &Layer, clipped: &[Layer], backdrop: &mut CBuf, cx: &Ctx) {
                 layer(c, &[], &mut p, cx);
                 // The child alone: its content with its masks, at its opacity × fill.
                 let Some(mut alone) = content(c, rect, cx) else { continue };
+                let strength = if split_fill(c) { c.opacity } else { c.opacity * c.fill_opacity };
                 for s in &mut alone.px {
-                    s[4] *= c.opacity * c.fill_opacity;
+                    s[4] *= strength;
                 }
                 let shares = !crate::passthrough_fill_plain(c.blend);
                 for (((mp, pp), sp), ia) in m.px.iter_mut().zip(&p.px).zip(&alone.px).zip(iso_a.iter_mut()) {
@@ -776,6 +777,10 @@ fn plain(l: &Layer, clipped: &[Layer], backdrop: &mut CBuf, cx: &Ctx) {
                 }
                 return;
             }
+            if split_fill(l) {
+                // Fill has faded the interior alone; the stroke keeps the layer's full strength.
+                return blend_into(backdrop, &src, l.blend, l.opacity);
+            }
             blend_layer_into(backdrop, &src, l, cx);
         }
     }
@@ -793,17 +798,47 @@ fn clip_into(clipped: &[&Layer], buf: &mut CBuf, shape: &[f32], k: f32, cx: &Ctx
     }
 }
 
+/// Whether `l` is a stroked shape whose Fill fades its interior alone
+/// (`crate::split_layer_fill`); its [`content`] has then taken Fill, and it blends at Opacity.
+/// A knockout keeps its own path (the stroke fades with Fill there, unmeasured).
+fn split_fill(l: &Layer) -> bool {
+    crate::split_layer_fill(l) && l.knockout == photosplice_doc::Knockout::None
+}
+
+/// A [`split_fill`] shape's interior faded by Fill with its vector stroke over it, in the
+/// document's inks (Reference 2022, CMYK Inside and Outside strokes at Fill 0 and 50 %: the
+/// stroke stays 100 % K).
+fn split_shape_content(l: &Layer, rect: Rect, cx: &Ctx) -> Option<CBuf> {
+    let LayerContent::Shape(sh) = &l.content else { return None };
+    let (fill, stroke) = crate::shape_split::split_cmyk(sh, cx.canvas, cx.depth, crate::shape_patterns(cx, l))?;
+    let (fill, stroke) = (from_surface(&fill, rect), from_surface(&stroke, rect));
+    let k = l.fill_opacity.clamp(0.0, 1.0);
+    let px = fill
+        .px
+        .iter()
+        .zip(&stroke.px)
+        .map(|(f, s)| {
+            let mut f = *f;
+            f[4] *= k;
+            composite_px(BlendMode::Normal, f, *s, 1.0)
+        })
+        .collect();
+    Some(CBuf { rect, px })
+}
+
 /// A layer's own content (masks applied, not yet blended) in CMYK; `None` for adjustments.
 fn content(l: &Layer, rect: Rect, cx: &Ctx) -> Option<CBuf> {
-    let mut buf = match &l.content {
-        LayerContent::Group(g) => composite(&g.children, rect, cx),
-        LayerContent::Fill(f) => match &l.fill_cache {
+    let split = split_fill(l).then(|| split_shape_content(l, rect, cx)).flatten();
+    let mut buf = match (&l.content, split) {
+        (_, Some(split)) => split,
+        (LayerContent::Group(g), None) => composite(&g.children, rect, cx),
+        (LayerContent::Fill(f), None) => match &l.fill_cache {
             // Photoshop's own rendering, valid while the fill is unchanged.
             Some(c) if c.fill == *f => from_surface(&c.surface, rect),
             _ => fill(l, f, rect, cx),
         },
-        LayerContent::Adjustment(_) => return None,
-        _ => match l.surface() {
+        (LayerContent::Adjustment(_), None) => return None,
+        (_, None) => match l.surface() {
             Some(s) => from_surface(s, rect),
             None => CBuf::transparent(rect),
         },
@@ -903,11 +938,29 @@ fn atop_plain(l: &Layer, base: &mut CBuf, cx: &Ctx) {
     }
     let Some(src) = content(l, rect, cx) else { return };
     let w = (rect.width() as usize).max(1);
+    // With Transparency Shapes Layer off the special eight take the layer's own alpha as Fill too,
+    // as unclipped ([`blend_layer_into`]) and as clipped RGB (`crate::composite_atop_any`).
+    // A split shape has taken Fill already and blends its stroke in full, as unclipped.
+    let split = split_fill(l);
+    let opacity = if split { l.opacity } else { opacity };
+    let alpha_as_fill = !split && !l.transparency_shapes && crate::psblend::fill_is_special(l.blend);
+    let mv = alpha_as_fill.then(|| crate::mask_vals(l, rect, cx)).flatten();
+    let layer_fill = l.fill_opacity.clamp(0.0, 1.0);
     for (i, (p, s)) in base.px.iter_mut().zip(&src.px).enumerate() {
         let alpha = p[4];
         if alpha <= 0.0 {
             continue;
         }
+        let (s, f) = if alpha_as_fill {
+            // `src` carries alpha × masks; split them again.
+            let m = mv.as_ref().map_or(1.0, |v| v.get(i).copied().unwrap_or(1.0));
+            if m <= 0.0 || s[4] <= 0.0 {
+                continue;
+            }
+            ([s[0], s[1], s[2], s[3], m], layer_fill * (s[4] / m).clamp(0.0, 1.0))
+        } else {
+            (*s, if split { 1.0 } else { l.fill_opacity })
+        };
         if l.blend == BlendMode::Dissolve {
             // As on the RGB compositor: the base keeps its alpha and each pixel takes the clipped
             // layer fully or not at all, by the same noise.
@@ -919,7 +972,7 @@ fn atop_plain(l: &Layer, base: &mut CBuf, cx: &Ctx) {
         let mut opaque = *p;
         opaque[4] = 1.0;
         // The special eight take Fill inside the blend here too (Reference, clipped at Fill 40%).
-        let mut r = composite_px_fill(l.blend, opaque, *s, l.opacity, l.fill_opacity);
+        let mut r = composite_px_fill(l.blend, opaque, s, l.opacity, f);
         r[4] = alpha;
         *p = r;
     }
@@ -1381,6 +1434,84 @@ mod tests {
                 let want: [f32; 4] = std::array::from_fn(|c| 1.0 - (b[c] + ([cmy[0], cmy[1], cmy[2], k][c] - b[c]) * 0.7));
                 let got = inks_at(&d, 0);
                 assert!(close(got, want), "{mode:?} clipped {clipped}: {got:?} vs {want:?}");
+            }
+        }
+    }
+
+    /// Transparency Shapes Layer off: a clipped layer in one of the special eight takes its own
+    /// alpha as Fill as it does unclipped, so over an opaque base the two give the same inks,
+    /// masked pixels included.
+    #[test]
+    fn transparency_shapes_off_moves_clipped_ink_alpha_into_fill() {
+        let base = [0.7, 0.2, 0.5, 0.8];
+        for mode in BlendMode::LAYER_MODES.into_iter().filter(|m| crate::psblend::fill_is_special(*m)) {
+            for fill in [1.0, 0.6] {
+                let render = |clipped: bool| {
+                    let mut d = doc(base);
+                    if clipped {
+                        // An opaque clip base over the whole row.
+                        let mut t = top(&d, base, BlendMode::Normal);
+                        if let Some(s) = t.surface_mut() {
+                            s.fill_rect(Rect::new(0, 0, 4, 1), &[base[0], base[1], base[2], base[3], 1.0]);
+                        }
+                        d.layers.push(t);
+                    }
+                    let mut l = Layer::raster("top", d.pixel_format());
+                    if let Some(s) = l.surface_mut() {
+                        s.fill_rect(Rect::new(0, 0, 3, 1), &[0.1, 0.4, 0.7, 0.2, 0.5]);
+                    }
+                    let mut mask = photosplice_doc::LayerMask::reveal_all();
+                    mask.surface.fill_rect(Rect::new(1, 0, 2, 1), &[0.4]);
+                    l.mask = Some(mask);
+                    l.blend = mode;
+                    l.clipped = clipped;
+                    l.transparency_shapes = false;
+                    l.opacity = 0.8;
+                    l.fill_opacity = fill;
+                    d.layers.push(l);
+                    (0..4).map(|x| inks_at(&d, x)).collect::<Vec<_>>()
+                };
+                let (free, clipped) = (render(false), render(true));
+                for (x, (a, b)) in free.iter().zip(&clipped).enumerate() {
+                    assert!(close(*a, *b), "{mode:?} fill {fill} pixel {x}: unclipped {a:?}, clipped {b:?}");
+                }
+            }
+        }
+    }
+
+    /// A shape's vector stroke keeps full strength, in its own inks, at a reduced layer Fill
+    /// (Reference 2022, 8-bit CMYK: a C 60 M 10 backdrop, a M 90 Y 85 rectangle 10..30 with a
+    /// 4 px 100 % K stroke; the stroke stays pure K, the interior fades by Fill).
+    #[test]
+    fn shape_stroke_keeps_full_strength_at_reduced_fill() {
+        use photosplice_doc::vector::{Path, ShapeLayer, ShapeStroke, StrokeAlign, Subpath};
+        for (align, stroke_x) in [(StrokeAlign::Inside, 11), (StrokeAlign::Outside, 8)] {
+            for (fill, centre) in [(0.0, [0.6, 0.098, 0.0, 0.0]), (0.5, [0.298, 0.498, 0.427, 0.0])] {
+                let mut d = Document::new("c", Size::new(40, 40), ColorMode::Cmyk, SampleType::U8);
+                let mut bg = Layer::raster("bg", d.pixel_format());
+                if let Some(s) = bg.surface_mut() {
+                    s.fill_rect(Rect::new(0, 0, 40, 40), &[0.6, 0.1, 0.0, 0.0, 1.0]);
+                }
+                d.layers.push(bg);
+                let path = Path::new(vec![Subpath::polygon(&[(10.0, 10.0), (30.0, 10.0), (30.0, 30.0), (10.0, 30.0)])]);
+                let ink = |c: [f32; 4]| Color { mode: ColorMode::Cmyk, c, alpha: 1.0 };
+                let mut sh = ShapeLayer {
+                    path,
+                    fill: Some(Fill::Solid(ink([0.0, 0.9, 0.85, 0.0]))),
+                    stroke: Some(ShapeStroke { width: 4.0, align, paint: Fill::Solid(ink([0.0, 0.0, 0.0, 1.0])), ..ShapeStroke::default() }),
+                    ..ShapeLayer::default()
+                };
+                sh.cache = Some(photosplice_vector::render_shape(&sh, d.pixel_format(), d.bounds()));
+                let mut l = Layer::new("shape", LayerContent::Shape(sh));
+                l.fill_opacity = fill;
+                d.layers.push(l);
+                let patterns = crate::pattern::PreparedPatterns::new(&d.patterns, crate::pattern::PREPARED_PATTERN_BYTES);
+                let cx = Ctx::for_doc(&d, &patterns);
+                let out = composite(&d.layers, d.bounds(), &cx);
+                let at = |x: usize, y: usize| inks(&out.px[y * 40 + x]);
+                let near = |a: [f32; 4], b: [f32; 4]| a.iter().zip(b).all(|(x, y)| (x - y).abs() <= 1.5 / 255.0);
+                assert!(near(at(stroke_x, 20), [0.0, 0.0, 0.0, 1.0]), "{align:?} Fill {fill}: stroke {:?}", at(stroke_x, 20));
+                assert!(near(at(20, 20), centre), "{align:?} Fill {fill}: centre {:?}, Reference {centre:?}", at(20, 20));
             }
         }
     }

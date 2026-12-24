@@ -258,6 +258,10 @@ fn every_mapped_command_exports_and_imports_back() {
         ("edit.fill", json!({"contents": "color", "color": "#ff0080", "opacity": 50, "mode": "Multiply", "preserveTransparency": true})),
         ("edit.fill", json!({"contents": "foreground", "opacity": 100, "mode": "Normal"})),
         ("edit.stroke", json!({"width": 3, "location": "outside", "opacity": 100, "mode": "Normal", "color": "#000000", "preserveTransparency": false})),
+        // Reference's painting-only modes (`Bhnd`, `Clar`).
+        ("edit.fill", json!({"contents": "foreground", "opacity": 100, "mode": "behind"})),
+        ("edit.fill", json!({"contents": "foreground", "opacity": 40, "mode": "clear"})),
+        ("edit.stroke", json!({"width": 2, "location": "center", "opacity": 100, "mode": "behind", "color": "#000000"})),
         ("edit.copyMerged", json!({})),
         ("edit.pasteSpecial.pasteInPlace", json!({})),
         ("edit.paste", json!({})),
@@ -293,6 +297,9 @@ fn every_mapped_command_exports_and_imports_back() {
         ("layer.smartObjects.editContents", json!({})),
         ("layer.smartObjects.updateModifiedContent", json!({})),
         ("paint.bucket", json!({"x": 10, "y": 20, "tolerance": 32, "antiAlias": true, "contiguous": false, "opacity": 100})),
+        ("paint.bucket", json!({"x": 10, "y": 20, "tolerance": 32, "antiAlias": true, "contiguous": true, "opacity": 100, "mode": "clear"})),
+        ("paint.bucket", json!({"x": 10, "y": 20, "tolerance": 32, "antiAlias": true, "contiguous": true, "opacity": 100, "mode": "behind"})),
+        ("paint.bucket", json!({"x": 10, "y": 20, "tolerance": 32, "antiAlias": true, "contiguous": true, "opacity": 100, "mode": "Multiply"})),
         ("image.imageSize", json!({"percent": 200, "resample": "bicubicAutomatic"})),
         ("file.placeEmbedded", json!({"path": "/tmp/logo.png", "scale": 50})),
         ("file.placeLinked", json!({"path": "/tmp/logo.png"})),
@@ -958,4 +965,126 @@ fn remove_white_clears_the_targeted_layer_not_the_converted_background() {
     let bottom = st.doc.layers.first().unwrap();
     assert!(!st.doc.is_background(bottom.id), "the Background became a normal layer");
     assert!(bottom.surface().unwrap().sample_channel(2, 2, 1) > 0.99, "and kept its pixels");
+}
+
+/// #11515: a 32×24 72 ppi document taken to 144 ppi with keep-print-size resamples to 64×48 when
+/// the step runs directly; through Save Actions, Load Actions and Play it kept its 32×24 pixels,
+/// because the export wrote `Rslt` alone, which imports back as Resample off. It now exports the
+/// bicubic default it runs with.
+#[test]
+fn keep_print_size_image_size_survives_a_strict_atn_round_trip() {
+    let fresh = |s: &mut Session| s.execute("file.new", json!({"width": 32, "height": 24, "resolution": 72})).unwrap();
+    let size = |s: &Session| {
+        let d = s.active().unwrap();
+        (d.doc.size.width, d.doc.size.height, d.doc.resolution_dpi)
+    };
+    let mut s = Session::new();
+    fresh(&mut s);
+    s.execute("image.imageSize", json!({"resolution": 144, "keepPrintSize": true})).unwrap();
+    let direct = size(&s);
+    assert_eq!(direct, (64, 48, 144.0), "the command resamples to keep the print size");
+    s.actions.list.push(Action::new("Size", vec![("image.imageSize".into(), json!({"resolution": 144, "keepPrintSize": true}))]));
+    let saved = s.execute("actions.save", json!({"action": "Size", "skipUnsupported": false})).unwrap();
+    assert_eq!(saved["skipped"], json!([]), "{saved}");
+    let mut t = Session::new();
+    let loaded = t.execute("actions.load", json!({"data": saved["data"].as_str().unwrap()})).unwrap();
+    assert_eq!(loaded["unsupported"], json!([]), "{loaded}");
+    fresh(&mut t);
+    let played = t.execute("actions.play", json!({"action": "Size"})).unwrap();
+    assert!(played.get("failed").is_none(), "{played}");
+    assert_eq!(size(&t), direct, "the .atn round trip must not lose the resizing");
+    assert_eq!(t.actions.list[0].steps[0].1["resample"], "bicubic", "the step says which resampler ran");
+}
+
+/// #11575: a `percent` the command itself would refuse is not dropped on export (beside a
+/// resolution with keep-print-size it would even gain the default resampler); Save Actions reports
+/// the step instead. A null percent is "left out".
+#[test]
+fn image_size_refuses_to_export_a_step_with_an_unusable_percent() {
+    for percent in [json!("50"), json!(0), json!(-50), json!(true)] {
+        let mut s = Session::new();
+        s.actions.list.push(Action::new("Size", vec![("image.imageSize".into(), json!({"resolution": 144, "keepPrintSize": true, "percent": percent}))]));
+        let error = s.execute("actions.save", json!({"action": "Size", "skipUnsupported": false})).unwrap_err().to_string();
+        assert!(error.contains("image.imageSize"), "{percent}: {error}");
+        let r = s.execute("actions.save", json!({"action": "Size", "skipUnsupported": true})).unwrap();
+        assert_eq!(r["skipped"], json!([{"action": "Size", "step": 0, "id": "image.imageSize"}]), "{r}");
+    }
+    let mut s = Session::new();
+    s.actions.list.push(Action::new("Size", vec![("image.imageSize".into(), json!({"resolution": 144, "keepPrintSize": true, "percent": null}))]));
+    let r = s.execute("actions.save", json!({"action": "Size", "skipUnsupported": false})).unwrap();
+    assert_eq!(r["skipped"], json!([]), "a null percent is left out: {r}");
+    // And the command reads a null percent as omitted too.
+    let mut s = Session::new();
+    s.execute("file.new", json!({"width": 32, "height": 24, "resolution": 72})).unwrap();
+    s.execute("image.imageSize", json!({"resolution": 144, "keepPrintSize": true, "percent": null})).unwrap();
+    assert_eq!(s.active().unwrap().doc.size.width, 64);
+    assert!(s.execute("image.imageSize", json!({"resolution": 144, "percent": "50"})).is_err());
+}
+
+/// #11523: a Play step qualified with another action set plays that set's child, even when an
+/// earlier action of the same name sits in another set and the load renamed the child; a call
+/// whose set lacks the child is reported at load and refused at playback.
+#[test]
+fn a_play_step_qualified_with_another_set_targets_that_sets_child() {
+    let saved = |actions: Vec<Action>, set: &str| {
+        let mut s = Session::new();
+        s.actions.list = actions;
+        let r = s.execute("actions.save", json!({"set": set})).unwrap();
+        r["data"].as_str().unwrap().to_string()
+    };
+    let in_set = |mut a: Action, set: &str| {
+        a.set = Some(set.into());
+        a
+    };
+    let red = saved(vec![in_set(Action::new("Child", vec![("edit.fill".into(), json!({"color": "#ff0000"}))]), "Red")], "Red");
+    let blue = saved(vec![in_set(Action::new("Child", vec![("edit.fill".into(), json!({"color": "#0000ff"}))]), "Blue")], "Blue");
+    let caller = saved(vec![in_set(Action::new("Go", vec![("actions.play".into(), json!({"action": "Child", "set": "Blue"}))]), "Caller")], "Caller");
+    let mut t = Session::new();
+    for data in [&red, &blue] {
+        t.execute("actions.load", json!({"data": data})).unwrap();
+    }
+    let loaded = t.execute("actions.load", json!({"data": caller})).unwrap();
+    assert_eq!(loaded["warnings"], json!([]), "{loaded}");
+    let go = t.actions.list.iter().find(|a| a.name == "Go").unwrap();
+    assert_eq!(go.steps[0].1, json!({"action": "Child 2", "set": "Blue"}), "bound to the name Blue's child carries");
+    t.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+    let played = t.execute("actions.play", json!({"action": "Go"})).unwrap();
+    assert!(played.get("failed").is_none(), "{played}");
+    let d = t.active().unwrap();
+    let px = d.doc.layer(d.active_layer.unwrap()).unwrap().surface().unwrap().rgba(1, 1);
+    assert!(px[2] > 0.9 && px[0] < 0.1, "Blue's child played, not Red's: {px:?}");
+
+    // A set that holds no such child: reported at load, refused at playback.
+    let lost = saved(vec![in_set(Action::new("Lost", vec![("actions.play".into(), json!({"action": "Nope", "set": "Blue"}))]), "Lost")], "Lost");
+    let loaded = t.execute("actions.load", json!({"data": lost})).unwrap();
+    assert!(loaded["warnings"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("Nope")), "{loaded}");
+    assert!(t.execute("actions.play", json!({"action": "Nope", "set": "Blue"})).is_err());
+    assert!(t.execute("actions.play", json!({"action": "Child", "set": 3})).is_err(), "a malformed set is refused");
+    assert!(t.execute("actions.play", json!({"action": "Child", "set": ""})).is_err());
+}
+
+/// A recorded HDR Toning (Convert Mode with Local Adaptation `hdrOptions`) imports as the depth
+/// change and the toning, its threshold (decades) as Strength = threshold × ln 10, as measured
+/// on Reference; another method stays a plain depth change.
+#[test]
+fn hdr_toning_options_import_with_the_measured_strength() {
+    let options = desc("hdrOptions")
+        .with("version", long(6.0))
+        .with("Mthd", enm("hdrToningMethodType", "hdrtype4"))
+        .with("radius", D::Double(16.0))
+        .with("threshold", D::Double(0.23))
+        .with("center", D::Double(1.2))
+        .with("highlights", D::Double(-20.0))
+        .with("saturation", D::Double(20.0));
+    let d = desc("null").with("Dpth", long(16.0)).with("With", D::Descriptor(options));
+    let Mapped::Steps(steps) = convert_mode_from(&d) else { panic!("not mapped") };
+    assert_eq!(steps[0].0, "image.mode.bits16");
+    assert_eq!(steps[1].0, "image.adjustments.hdrToning");
+    let p = &steps[1].1;
+    assert!((p["strength"].as_f64().unwrap() - 0.5296).abs() < 1e-4, "{p}");
+    assert_eq!((p["radius"].clone(), p["gamma"].clone(), p["highlight"].clone()), (json!(16.0), json!(1.2), json!(-20.0)));
+    let exposure_gamma = desc("hdrOptions").with("Mthd", enm("hdrToningMethodType", "hdrtype2"));
+    let d = desc("null").with("Dpth", long(16.0)).with("With", D::Descriptor(exposure_gamma));
+    let Mapped::Steps(steps) = convert_mode_from(&d) else { panic!("not mapped") };
+    assert_eq!(steps.iter().map(|s| s.0.as_str()).collect::<Vec<_>>(), ["image.mode.bits16"]);
 }

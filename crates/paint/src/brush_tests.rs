@@ -1466,6 +1466,63 @@ fn an_8bit_soft_stroke_is_dithered_instead_of_banded() {
     assert!(err < 0.15, "row averages are {err} levels off the float render");
 }
 
+/// `strokes` soft, low-opacity strokes along the same line on a white `fmt` surface, each with its
+/// own seed (as the commands derive one per stroke).
+fn overlapping_soft_strokes(fmt: PixelFormat, strokes: u64) -> Surface {
+    let mut s = Surface::with_default(fmt, &[1.0, 1.0, 1.0, 1.0]);
+    for seed in 1..=strokes {
+        let b = BrushSettings { size: 120.0, hardness: 0.0, opacity: 0.1, color: [0.0, 0.0, 0.0, 1.0], pressure_size: false, seed, ..Default::default() };
+        render_stroke(&mut s, &b, &line(0.0, 300.0, 100.0), None, false, 1.0);
+    }
+    s
+}
+
+/// Largest root-mean-square difference, in 8-bit levels, of one of `got`'s rows from `want`'s
+/// (channel `ch`): the grain a row shows on top of the true value.
+fn worst_row_grain(got: &Surface, want: &Surface, ch: usize) -> f32 {
+    let mut worst = 0.0f32;
+    for y in 30..170 {
+        let mut sq = 0.0;
+        for x in 100..200 {
+            let d = (got.rgba(x, y)[ch] - want.rgba(x, y)[ch]) * 255.0;
+            sq += d * d;
+        }
+        worst = worst.max((sq / 100.0).sqrt());
+    }
+    worst
+}
+
+#[test]
+fn overlapping_8bit_soft_strokes_do_not_build_up_grain() {
+    // #9156: the dither's noise was the same for every stroke, so each overlapping stroke rounded
+    // the same pixels up and the same pixels down, and the strokes built up a fixed grain.
+    let reference = overlapping_soft_strokes(PixelFormat::new(ColorMode::Rgb, SampleType::F32, true), 40);
+    let eight = overlapping_soft_strokes(PixelFormat::RGBA8, 40);
+    // Rounding each stroke independently leaves noise that levels off near 2 levels (RMS) and keeps
+    // every row's average true; one pattern for all strokes grew past 8 levels and drifted by 1.5.
+    let grain = worst_row_grain(&eight, &reference, 0);
+    assert!(grain < 3.0, "rows are {grain} levels (RMS) off the float render");
+    let err = worst_row_error(&eight, &reference);
+    assert!(err < 0.6, "row averages are {err} levels off the float render");
+}
+
+#[test]
+fn overlapping_8bit_soft_erases_do_not_build_up_grain() {
+    // The Eraser's soft strokes are dithered too (#9156), in the alpha they leave.
+    let erase = |fmt: PixelFormat| {
+        let mut s = Surface::with_default(fmt, &[0.0, 0.0, 0.0, 1.0]);
+        for seed in 1..=40 {
+            let b = BrushSettings { size: 120.0, hardness: 0.0, opacity: 0.1, erase: true, pressure_size: false, seed, ..Default::default() };
+            render_stroke(&mut s, &b, &line(0.0, 300.0, 100.0), None, false, 1.0);
+        }
+        s
+    };
+    let reference = erase(PixelFormat::new(ColorMode::Rgb, SampleType::F32, true));
+    let eight = erase(PixelFormat::RGBA8);
+    let grain = worst_row_grain(&eight, &reference, 3);
+    assert!(grain < 3.0, "alpha rows are {grain} levels (RMS) off the float render");
+}
+
 #[test]
 fn dithering_never_moves_an_exact_colour_or_an_untouched_pixel() {
     let mut s = Surface::with_default(PixelFormat::RGBA8, &[1.0, 1.0, 1.0, 1.0]);
@@ -1492,4 +1549,59 @@ fn an_aliased_stroke_at_partial_opacity_is_one_flat_colour() {
     for x in 3..60 {
         assert_eq!(s.rgba(x, 5), first, "pixel {x} of the Pencil line");
     }
+}
+
+/// Reference's Behind at every depth and colour model: the paint goes beneath what is there
+/// (`share = src α × k × (1 − dst α)`), the selection scales it, locked transparency and opaque
+/// pixels take nothing.
+#[test]
+fn behind_preserves_native_channels_and_respects_alpha_selection_and_locks() {
+    for mode in [ColorMode::Rgb, ColorMode::Grayscale, ColorMode::Cmyk, ColorMode::Lab] {
+        for sample in [SampleType::U8, SampleType::U16, SampleType::F32] {
+            let fmt = PixelFormat::new(mode, sample, true);
+            let b = BrushSettings { size: 12.0, behind: true, opacity: 0.5, color: [0.1, 0.3, 0.8, 1.0], ..brush() };
+            let mut s = Surface::new(fmt);
+            let native = photosplice_raster::from_rgba(&fmt, [0.8, 0.2, 0.1, 0.5]);
+            s.fill_rect(Rect::new(0, 0, 12, 12), &native);
+            let before = s.pixel(6, 6);
+            let mut selection = Surface::new(PixelFormat::new(ColorMode::Grayscale, SampleType::F32, false));
+            selection.fill_rect(Rect::new(0, 0, 8, 12), &[0.5]);
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], Some(&selection), false, 1.0);
+            let source = photosplice_raster::from_rgba(&fmt, b.color);
+            let a = fmt.channels() - 1;
+            let under = 0.25 * (1.0 - before[a]);
+            let alpha = before[a] + under;
+            let got = s.pixel(6, 6);
+            assert!((got[a] - alpha).abs() < 0.005, "{fmt:?}: {got:?}");
+            for c in 0..a {
+                let expected = (before[c] * before[a] + source[c] * under) / alpha;
+                assert!((got[c] - expected).abs() < 0.005, "{fmt:?} channel {c}: {got:?}, expected {expected}");
+            }
+            assert_eq!(s.pixel(9, 6), before, "outside selection");
+            let locked = s.clone();
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], None, true, 1.0);
+            assert_eq!(s.read_region(Rect::new(0, 0, 12, 12)), locked.read_region(Rect::new(0, 0, 12, 12)), "locked transparency");
+            s.fill_rect(Rect::new(0, 0, 12, 12), &photosplice_raster::from_rgba(&fmt, [0.8, 0.2, 0.1, 1.0]));
+            let opaque = s.pixel(6, 6);
+            render_stroke(&mut s, &b, &[StrokePoint::new(6.0, 6.0, 1.0)], None, false, 1.0);
+            assert_eq!(s.pixel(6, 6), opaque, "opaque pixels");
+        }
+    }
+}
+
+/// Behind over transparency paints as Normal does, and Dissolve with Behind keeps the Dissolve
+/// pattern: every touched pixel is either untouched or fully painted beneath.
+#[test]
+fn behind_on_empty_pixels_matches_normal_and_keeps_dissolve() {
+    let b = BrushSettings { size: 10.0, opacity: 0.6, ..brush() };
+    let mut normal = Surface::new(PixelFormat::RGBA8);
+    let mut behind = Surface::new(PixelFormat::RGBA8);
+    render_stroke(&mut normal, &b, &line(10.0, 40.0, 10.0), None, false, 1.0);
+    render_stroke(&mut behind, &BrushSettings { behind: true, ..b.clone() }, &line(10.0, 40.0, 10.0), None, false, 1.0);
+    let r = Rect::new(0, 0, 60, 24);
+    assert_eq!(normal.read_region(r), behind.read_region(r));
+    let mut s = Surface::new(PixelFormat::RGBA32F);
+    render_stroke(&mut s, &BrushSettings { mode: BlendMode::Dissolve, behind: true, size: 30.0, opacity: 0.5, ..brush() }, &line(20.0, 80.0, 20.0), None, false, 1.0);
+    let vals: Vec<f32> = (30..70).map(|x| s.rgba(x, 20)[3]).collect();
+    assert!(vals.iter().all(|&v| v == 0.0 || v == 1.0) && vals.contains(&0.0) && vals.contains(&1.0), "{vals:?}");
 }

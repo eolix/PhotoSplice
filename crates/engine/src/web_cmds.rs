@@ -414,9 +414,10 @@ pub fn web_xmp(doc: &Document, m: WebMetadata) -> Option<String> {
 }
 
 /// Optimises `rect` of `px` (straight RGBA, `bw` wide) with `st`. `preview` also returns what
-/// the file looks like (the dialog's panes); exports skip it.
+/// the file looks like (the dialog's panes); exports skip it. `dpi` is the resolution written
+/// into PNG and JPEG files; `None` writes none (Quick Export).
 #[allow(clippy::too_many_arguments)]
-pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: Option<&[u8]>, xmp: Option<&str>, dpi: f32, preview: bool) -> Result<Optimized> {
+pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: Option<&[u8]>, xmp: Option<&str>, dpi: Option<f32>, preview: bool) -> Result<Optimized> {
     if bw == 0 || rect.x0 < 0 || rect.y0 < 0 || rect.is_empty() || rect.x1 as usize > bw || (rect.y1 as usize).checked_mul(bw).is_none_or(|end| end > px.len())
     {
         return Err(other("slice is outside the pixel buffer"));
@@ -450,7 +451,7 @@ pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: O
                 look = if alpha { data.clone() } else { data.as_chunks::<3>().0.iter().flat_map(|c| [c[0], c[1], c[2], 255]).collect() };
             }
             let layout = if alpha { photosplice_codecs::ChannelLayout::Rgba } else { photosplice_codecs::ChannelLayout::Rgb };
-            let meta = photosplice_codecs::Metadata { dpi: Some((dpi, dpi)), xmp: xmp.map(str::to_string), ..Default::default() };
+            let meta = photosplice_codecs::Metadata { dpi: dpi.map(|d| (d, d)), xmp: xmp.map(str::to_string), ..Default::default() };
             let img = photosplice_codecs::Image::from_u8(ww, hh, layout, data).map_err(e)?.with_icc(icc.map(<[u8]>::to_vec)).with_meta(meta);
             let opts = photosplice_codecs::EncodeOptions {
                 png_interlaced: st.interlaced,
@@ -495,7 +496,7 @@ pub fn optimize(px: &[[f32; 4]], bw: usize, rect: Rect, st: &WebSettings, icc: O
             }
             // Save for Web's 0–100 quality → encoder 1–100.
             let q = st.quality.max(1);
-            let bytes = photosplice_codecs::web::encode_jpeg_rgb8(ww, hh, &rgb, q, st.progressive, st.optimized, icc.filter(|_| st.embed_icc), Some(dpi), xmp)
+            let bytes = photosplice_codecs::web::encode_jpeg_rgb8(ww, hh, &rgb, q, st.progressive, st.optimized, icc.filter(|_| st.embed_icc), dpi, xmp)
                 .map_err(e)?;
             if preview {
                 // The preview shows the compression artefacts.
@@ -801,17 +802,33 @@ fn scale_rect(r: Rect, sx: f64, sy: f64) -> Rect {
     )
 }
 
-/// The HTML table for `cells` (rect, td body) over a `w`×`h` image: one column per distinct x
-/// edge, one row per y edge, colspan/rowspan per slice, and a spacer row fixing column widths.
-fn html_table(title: &str, w: u32, h: u32, cells: &[(Rect, String, String)], spacer: Option<&str>) -> String {
-    let mut xs: Vec<i32> = cells.iter().flat_map(|(r, _, _)| [r.x0, r.x1]).collect();
-    let mut ys: Vec<i32> = cells.iter().flat_map(|(r, _, _)| [r.y0, r.y1]).collect();
+/// Most grid cells (`columns × rows`) one HTML table may lay out (about 4M booleans in `taken`).
+const MAX_HTML_TABLE_CELLS: usize = 4_000_000;
+
+/// Sorted, deduplicated x and y edges of `rects`.
+fn html_table_edges(rects: impl Iterator<Item = Rect>) -> (Vec<i32>, Vec<i32>) {
+    let mut xs = Vec::new();
+    let mut ys = Vec::new();
+    for r in rects {
+        xs.push(r.x0);
+        xs.push(r.x1);
+        ys.push(r.y0);
+        ys.push(r.y1);
+    }
     xs.sort_unstable();
     xs.dedup();
     ys.sort_unstable();
     ys.dedup();
-    let col = |x: i32| xs.iter().position(|v| *v == x).unwrap_or(0);
-    let row = |y: i32| ys.iter().position(|v| *v == y).unwrap_or(0);
+    (xs, ys)
+}
+
+/// The HTML table for `cells` (rect, td body) over a `w`×`h` image: one column per distinct x
+/// edge, one row per y edge, colspan/rowspan per slice, and a spacer row fixing column widths.
+fn html_table(title: &str, w: u32, h: u32, cells: &[(Rect, String, String)], spacer: Option<&str>) -> String {
+    let (xs, ys) = html_table_edges(cells.iter().map(|(r, _, _)| *r));
+    // Sorted and deduplicated: bisect, so a document of many slices is laid out in n log n.
+    let col = |x: i32| xs.binary_search(&x).unwrap_or(0);
+    let row = |y: i32| ys.binary_search(&y).unwrap_or(0);
     let (nc, nr) = (xs.len().saturating_sub(1), ys.len().saturating_sub(1));
     let mut taken = vec![false; nc * nr];
     let mut by_row: Vec<Vec<(usize, String)>> = vec![Vec::new(); nr];
@@ -897,6 +914,22 @@ fn save_for_web_impl(s: &mut Session, p: &Value, write: &mut dyn FnMut(&str, &[u
     if let Some(authorize) = s.authorize {
         authorize(cmd, p)?;
     }
+    // The writer API runs outside `Session::execute`: carry the session's gate into the temporary
+    // sessions `web_document` resizes in, so a re-rendered linked file is read under it.
+    let _authorization = crate::jobs::render_authorization_scope(s.authorize);
+    // The HTML table's size depends on the slices alone: an oversized one is refused before
+    // anything is committed or written, so the refusal changes nothing (its `taken` grid would
+    // otherwise be sized columns × rows).
+    let given = |k: &str| p.get(k).and_then(Value::as_str).is_some_and(|v| !v.is_empty());
+    // (Only the exports that lay out the slices: `dir`, or `path` with `slices`.)
+    if p.get("html").and_then(Value::as_bool).unwrap_or(false) && (given("dir") || (given("path") && p.get("slices").is_some())) {
+        let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+        let (xs, ys) = html_table_edges(slices::resolve(doc).into_iter().map(|r| r.rect));
+        let cells = xs.len().saturating_sub(1).saturating_mul(ys.len().saturating_sub(1));
+        if cells > MAX_HTML_TABLE_CELLS {
+            return Err(bad(cmd, format!("HTML table of {cells} cells exceeds the {MAX_HTML_TABLE_CELLS}-cell limit")));
+        }
+    }
     // Direct platform calls must export the moved selection as it appears on the canvas,
     // just as Session::execute does before dispatching the native command.
     crate::float_cmds::before_command(s, cmd)?;
@@ -908,7 +941,7 @@ fn save_for_web_impl(s: &mut Session, p: &Value, write: &mut dyn FnMut(&str, &[u
     let bw = wdoc.size.width as usize;
     let icc = wdoc.icc_profile.as_deref().map(|v| v.as_slice());
     let xmp = web_xmp(&doc, st.metadata);
-    let dpi = wdoc.resolution_dpi;
+    let dpi = Some(wdoc.resolution_dpi);
     let all = slices::resolve(&doc);
     let pick = p.get("slices").and_then(Value::as_str).unwrap_or("all");
     let numbers: Option<Vec<u64>> = p.get("numbers").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).collect());
@@ -1122,16 +1155,10 @@ fn quick_export(s: &mut Session, p: &Value) -> Result<Value> {
     let (wdoc, _, _) = web_document(&doc, &json!({}), &st)?;
     let buf = photosplice_compose::flatten(&wdoc);
     let xmp = web_xmp(&doc, st.metadata);
-    let opt = optimize(
-        &buf.px,
-        wdoc.size.width as usize,
-        wdoc.bounds(),
-        &st,
-        wdoc.icc_profile.as_deref().map(|v| v.as_slice()),
-        xmp.as_deref(),
-        wdoc.resolution_dpi,
-        false,
-    )?;
+    // Reference's Quick Export writes no resolution (no PNG pHYs, no JPEG JFIF density) whatever
+    // the metadata choice, and no colour profile when it converts to sRGB.
+    let icc = if prefs.convert_to_srgb { None } else { wdoc.icc_profile.as_deref().map(|v| v.as_slice()) };
+    let opt = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, icc, xmp.as_deref(), None, false)?;
     write_file(&path, &opt.bytes)?;
     crate::automate_cmds::fire_event(s, "export");
     Ok(json!({"path": path, "format": fmt, "bytes": opt.bytes.len()}))
@@ -1371,6 +1398,12 @@ fn asset_output_path(dir: &str, relative: &str) -> Result<(String, String)> {
     Ok((output.to_string_lossy().into_owned(), reported.to_string_lossy().into_owned()))
 }
 
+/// Most distinct asset files (names × default variants) one Image Assets run may produce.
+const MAX_ASSET_FILES: usize = 4096;
+/// Most names × default variants one run looks at: a repeated file name is reported without being
+/// rendered, so it doesn't count towards [`MAX_ASSET_FILES`].
+const MAX_ASSET_REQUESTS: usize = 16 * MAX_ASSET_FILES;
+
 /// Exports every asset named by `doc`'s layers into `dir`. Returns (files, errors).
 pub fn generate_assets(doc: &Document, dir: &str) -> (Vec<String>, Vec<Value>) {
     let dpi = f64::from(doc.resolution_dpi.max(1.0));
@@ -1392,14 +1425,41 @@ pub fn generate_assets(doc: &Document, dir: &str) -> (Vec<String>, Vec<Value>) {
         Some(d) if !d.is_empty() => d,
         _ => vec![AssetDefault::default()],
     };
+    let relative = |spec: &AssetSpec, v: &AssetDefault| {
+        let (name_stem, ext) = spec.file.rsplit_once('.').unwrap_or((spec.file.as_str(), "png"));
+        format!("{}{}{}.{ext}", v.folder, name_stem, v.suffix)
+    };
+    let file_key = |rel: &str| Ok::<_, EngineError>(asset_path_components(rel)?.join("/").to_lowercase());
+    // Layer names multiply by the default variants into renders, encodes and writes.
+    let too_many = |max: usize, what: &str| (Vec::new(), vec![json!({"error": format!("the layer names ask for more than {max} {what} in one run")})]);
+    if jobs.len().saturating_mul(variants.len()) > MAX_ASSET_REQUESTS {
+        return too_many(MAX_ASSET_REQUESTS, "asset names");
+    }
+    let mut named = std::collections::HashSet::new();
+    for (_, spec) in &jobs {
+        named.extend(variants.iter().filter_map(|v| file_key(&relative(spec, v)).ok()));
+        if named.len() > MAX_ASSET_FILES {
+            return too_many(MAX_ASSET_FILES, "asset files");
+        }
+    }
     let mut files = Vec::new();
     let mut errors = Vec::new();
+    // Each file is written once per run: a repeated name is reported, not rendered again. A file
+    // whose render failed is tried again for the next layer that asks for it.
+    let mut written = std::collections::HashSet::new();
+    let mut renders = 0usize;
     for (id, spec) in &jobs {
         for v in &variants {
-            let r = (|| -> Result<String> {
-                let (name_stem, ext) = spec.file.rsplit_once('.').unwrap_or((spec.file.as_str(), "png"));
-                let rel = format!("{}{}{}.{ext}", v.folder, name_stem, v.suffix);
-                asset_path_components(&rel)?;
+            let r = (|| -> Result<(String, String)> {
+                let rel = relative(spec, v);
+                let key = file_key(&rel)?;
+                if written.contains(&key) {
+                    return Err(other(format!("{rel}: another layer already writes this file; rename one of the layers")));
+                }
+                renders += 1;
+                if renders > MAX_ASSET_FILES {
+                    return Err(other(format!("{rel}: not tried, as this run already tried {MAX_ASSET_FILES} asset files")));
+                }
                 let mut one = crate::layer_menu_cmds::layer_document(doc, *id)?;
                 one.metadata = Default::default();
                 let (w0, h0) = (f64::from(one.size.width), f64::from(one.size.height));
@@ -1427,16 +1487,19 @@ pub fn generate_assets(doc: &Document, dir: &str) -> (Vec<String>, Vec<Value>) {
                 if spec.format == "webp" {
                     let (out, reported) = asset_output_path(dir, &rel)?;
                     crate::file_cmds::save_doc(&wdoc, &out, None)?;
-                    return Ok(reported);
+                    return Ok((reported, key));
                 }
                 let buf = photosplice_compose::flatten(&wdoc);
-                let o = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, None, None, wdoc.resolution_dpi, false)?;
+                let o = optimize(&buf.px, wdoc.size.width as usize, wdoc.bounds(), &st, None, None, Some(wdoc.resolution_dpi), false)?;
                 let (out, reported) = asset_output_path(dir, &rel)?;
                 write_file(&out, &o.bytes)?;
-                Ok(reported)
+                Ok((reported, key))
             })();
             match r {
-                Ok(f) => files.push(f),
+                Ok((f, key)) => {
+                    written.insert(key);
+                    files.push(f);
+                }
                 Err(e) => errors.push(json!({"asset": spec.file, "error": e.to_string()})),
             }
         }

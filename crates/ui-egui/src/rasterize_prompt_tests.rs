@@ -412,3 +412,67 @@ fn vanishing_point_offers_only_rasterize() {
     assert_eq!(active_content(h.state()), "Pixel");
     assert!(h.state().distort.vanishing.is_some(), "Vanishing Point opens");
 }
+
+/// A Remove stroke across the canvas at height `y`.
+fn remove_drag(app: &mut PhotospliceApp, y: f64) {
+    tool_event(app, ToolEvent::Down { x: 30.0, y, pressure: 1.0 }, Modifiers::NONE);
+    for i in 1..=12 {
+        tool_event(app, ToolEvent::Move { x: 30.0 + f64::from(i) * 5.0, y, pressure: 1.0 }, Modifiers::NONE);
+    }
+    tool_event(app, ToolEvent::Up { x: 90.0, y }, Modifiers::NONE);
+}
+
+fn edits_notices(app: &PhotospliceApp) -> usize {
+    app.ui.notices.iter().filter(|n| n.dismiss_pref.as_deref() == Some(crate::retouch_ui::EDITS_NOTICE_PREF)).count()
+}
+
+/// #12555: the Remove tool on a Smart Object asks nothing; as in Reference the fill goes to a new
+/// layer directly above it, the smart object keeps its content, and a notice says so, one card at
+/// a time and never again once closed.
+#[test]
+fn remove_on_a_smart_object_fills_a_new_layer_without_the_prompt() {
+    for after_each in [true, false] {
+        let mut app = app_with(Kind::SmartObject);
+        app.ui.tool = Tool::Remove;
+        app.ui.tool_options.remove_after_each_stroke = after_each;
+        let smart = app.session.active().unwrap().active_layer.unwrap();
+        let before = app.session.active().unwrap().doc.layers.len();
+        remove_drag(&mut app, 40.0);
+        assert!(prompt(&app).is_none(), "{after_each}: no rasterize prompt");
+        if !after_each {
+            assert!(crate::retouch_ui::remove_pending_commit(&mut app), "the waiting strokes apply");
+        }
+        let st = app.session.active().unwrap();
+        assert_eq!(st.doc.layers.len(), before + 1, "{after_each}: one new layer: {}", app.ui.status);
+        assert_eq!(st.doc.layers.iter().position(|l| l.id == smart).map(|i| i + 1), Some(before), "{after_each}: directly above the smart object");
+        assert_eq!(st.doc.layer(smart).unwrap().content.kind_name(), "Smart Object", "{after_each}");
+        assert_eq!(st.doc.layers.last().map(|l| l.name.as_str()), Some("Remove tool edits"), "{after_each}: Reference's name");
+        assert_eq!(edits_notices(&app), 1, "{after_each}: the notice explains the new layer");
+        // Another removal on the smart object adds no second card.
+        app.run("layer.select", json!({"layer": smart.0, "mode": "replace"})).unwrap();
+        remove_drag(&mut app, 50.0);
+        if !after_each {
+            crate::retouch_ui::remove_pending_commit(&mut app);
+        }
+        assert_eq!(edits_notices(&app), 1, "{after_each}: one card at a time");
+    }
+    // Closed with its dismiss key stored, it stays away.
+    let mut app = app_with(Kind::SmartObject);
+    app.session.prefs.edit(|prefs| {
+        prefs.dialogs.insert(crate::retouch_ui::EDITS_NOTICE_PREF.into(), serde_json::Value::Bool(true));
+    });
+    app.ui.tool = Tool::Remove;
+    app.ui.tool_options.remove_after_each_stroke = true;
+    remove_drag(&mut app, 40.0);
+    assert_eq!(app.session.active().unwrap().doc.layers.len(), 3);
+    assert_eq!(edits_notices(&app), 0);
+}
+
+/// The other pixel tools still ask before painting a Smart Object.
+#[test]
+fn the_brush_still_asks_on_a_smart_object() {
+    let mut app = app_with(Kind::SmartObject);
+    app.ui.tool = Tool::Brush;
+    click(&mut app, 30.0, 20.0);
+    assert!(prompt(&app).is_some());
+}

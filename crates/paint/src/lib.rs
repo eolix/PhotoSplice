@@ -357,3 +357,9 @@ mod tests {
 
 #[cfg(test)]
 mod brush_tests;
+
+#[cfg(test)]
+mod pencil_small_tip_square_tests;
+
+#[cfg(test)]
+mod symmetry_diagonal_angle_tests;

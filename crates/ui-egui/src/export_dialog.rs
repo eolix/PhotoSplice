@@ -389,6 +389,9 @@ fn settings(f: &Map<String, Value>) -> ExportSettings {
         webp_quality: (fmt == "webp").then_some(quality),
         tga_bits: if fmt == "tga" { tga_bits(f) } else { None },
         embed_icc: f.get("embedProfile").and_then(Value::as_bool).unwrap_or(true),
+        // A layer export with Transparency on keeps its alpha channel, as Reference's Export As
+        // and the engine's `layer.exportAs` do; with it off the layer is flattened over white.
+        layer_alpha: (f.contains_key("__layer") || f.contains_key("__layers")) && f.get("transparency").and_then(Value::as_bool).unwrap_or(true),
         ..Default::default()
     }
 }
@@ -1169,6 +1172,33 @@ mod tests {
         }
         f.insert("format".into(), json!("png"));
         assert_eq!(settings(&f).tga_bits, None, "only TGA has bits per pixel");
+    }
+
+    /// A layer's PNG keeps its alpha channel with Transparency on, opaque layer or not, as
+    /// Reference's Export As and `layer.exportAs` do; a whole-document export, or Transparency
+    /// off, drops an opaque image's alpha.
+    #[test]
+    fn layer_png_keeps_transparency_when_asked() {
+        let mut s = photosplice_engine::Session::new();
+        s.execute("file.new", json!({"width": 8, "height": 8, "background": "white"})).unwrap();
+        let doc = s.active().unwrap().doc.clone();
+        let layer = doc.layers[0].id;
+        // PNG colour type: 6 is RGBA, 2 is RGB.
+        let color_type = |f: &Map<String, Value>| {
+            let src = source_document_from(doc.clone(), f).unwrap();
+            let out = export_document(&src, f, None).unwrap();
+            photosplice_io::export(&out, "x.png", &settings(f).io_options()).unwrap().bytes[25]
+        };
+        let mut f = Map::new();
+        f.insert("format".into(), json!("png"));
+        f.insert("transparency".into(), json!(true));
+        assert_eq!(color_type(&f), 2, "an opaque document drops its alpha");
+        f.insert("__layer".into(), json!(layer.0));
+        assert!(settings(&f).layer_alpha);
+        assert_eq!(color_type(&f), 6, "a layer keeps its alpha");
+        f.insert("transparency".into(), json!(false));
+        assert!(!settings(&f).layer_alpha);
+        assert_eq!(color_type(&f), 2, "Transparency off: flattened, no alpha");
     }
 
     #[test]

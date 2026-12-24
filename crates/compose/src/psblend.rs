@@ -141,14 +141,14 @@ pub fn blend_rgb(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> [f32; 3] {
         BlendMode::ColorDodge => std::array::from_fn(|i| color_dodge(cb[i], cs[i])),
         m if HDR.with(|h| h.get()) => generic::blend_rgb_hdr(m, cb, cs),
         BlendMode::DarkerColor => {
-            if pick_lum(cs) < pick_lum(cb) {
+            if pick_lum(pick_source(cs)) < pick_lum(cb) {
                 cs
             } else {
                 cb
             }
         }
         BlendMode::LighterColor => {
-            if pick_lum(cs) > pick_lum(cb) {
+            if pick_lum(pick_source(cs)) > pick_lum(cb) {
                 cs
             } else {
                 cb
@@ -156,6 +156,19 @@ pub fn blend_rgb(mode: BlendMode, cb: [f32; 3], cs: [f32; 3]) -> [f32; 3] {
         }
         m => generic::blend_rgb(m, cb, cs),
     }
+}
+
+/// The source colour Darker Color and Lighter Color compare: in 8-bit documents the byte pixel
+/// nearest it, for the compare only (the source paints its own colour); the backdrop keeps its
+/// fractions ([`pick_lum`]). Reference 2022, an undithered 8-bit Gradient Fill in Darker and
+/// Lighter Color over a flat colour within a level of its luminance: every switch column falls on
+/// a byte change of the stored gradient, ties keeping the backdrop. 16-bit sources already round
+/// to their levels in [`pick_lum`].
+fn pick_source(c: [f32; 3]) -> [f32; 3] {
+    if PICK_LEVELS.with(|l| l.get()) > 255.0 {
+        return c;
+    }
+    c.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() / 255.0)
 }
 
 /// The luminance Darker Color and Lighter Color compare: 0.3 R + 0.59 G + 0.11 B in the

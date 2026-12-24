@@ -500,6 +500,10 @@ pub struct BrushSettings {
     pub background: [f32; 4],
     /// Erase instead of paint.
     pub erase: bool,
+    /// Reference's painting-only Behind mode: paint beneath the pixels already there, so only the
+    /// layer's transparency takes paint; opaque pixels and locked transparency are left as they are.
+    /// It is not a layer blend mode, so it sits beside `mode` (which reads Normal while it is on).
+    pub behind: bool,
     /// Brush blend mode (Normal, Multiply, Dissolve…).
     pub mode: BlendMode,
     // --- Brush Tip Shape ---
@@ -558,6 +562,7 @@ impl Default for BrushSettings {
             color_cmyk: None,
             background: [1.0, 1.0, 1.0, 1.0],
             erase: false,
+            behind: false,
             mode: BlendMode::Normal,
             tip: TipShape::Round,
             angle: 0.0,

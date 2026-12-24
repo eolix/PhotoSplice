@@ -83,8 +83,11 @@ pub fn web_palette() -> Vec<Rgb8> {
 }
 
 /// Classic Mac OS system palette: the web cube plus 10-step red, green, blue and gray ramps.
+///
+/// The table runs from white down through the cube (FFFFFF, FFFFCC, FFFF99, …), then the four
+/// ramps, and ends with black, as Reference's does (#14344).
 pub fn mac_palette() -> Vec<Rgb8> {
-    let mut v = web_palette();
+    let mut v: Vec<Rgb8> = web_palette().into_iter().skip(1).rev().collect();
     // Ramps use the values between cube steps (17-unit spacing, skipping multiples of 51).
     let steps: Vec<u8> = (1..=15u8).map(|k| k * 17).filter(|x| x % 51 != 0).collect();
     for &s in steps.iter().rev() {
@@ -99,6 +102,7 @@ pub fn mac_palette() -> Vec<Rgb8> {
     for &s in steps.iter().rev() {
         v.push([s, s, s]);
     }
+    v.push([0, 0, 0]);
     v.truncate(256);
     v
 }
@@ -125,20 +129,22 @@ pub fn windows_palette() -> Vec<Rgb8> {
         [0, 0, 255],
         [255, 0, 255],
         [0, 255, 255],
-        [255, 255, 255],
     ];
+    // Black and the static colours first, white last, as Reference's table runs (#14344).
+    const WHITE: Rgb8 = [255, 255, 255];
     for c in web_palette() {
-        if !v.contains(&c) {
+        if c != WHITE && !v.contains(&c) {
             v.push(c);
         }
     }
     let mut g = 8u8;
-    while v.len() < 256 {
+    while v.len() < 255 {
         if !v.contains(&[g, g, g]) {
             v.push([g, g, g]);
         }
         g = g.wrapping_add(12);
     }
+    v.push(WHITE);
     v
 }
 
@@ -555,8 +561,9 @@ pub fn to_bitmap(gray: &mut [f32], w: usize, method: BitmapMethod) {
                 let (rx, ry) = (x * c + y * s, -x * s + y * c);
                 let u = (rx / cell).rem_euclid(1.0) * 2.0 - 1.0;
                 let vv = (ry / cell).rem_euclid(1.0) * 2.0 - 1.0;
-                // Ink (black) covers where the spot function exceeds the gray level.
-                *v = if cdf(spot(shape, u, vv)) >= *v { 0.0 } else { 1.0 };
+                // Ink (black) covers where the spot function exceeds the gray level. The sampled CDF
+                // can reach 1 at the centre of a spot: pure white takes no ink.
+                *v = if *v < 1.0 && cdf(spot(shape, u, vv)) >= *v { 0.0 } else { 1.0 };
             }
         }
     }
@@ -720,6 +727,39 @@ mod tests {
             } else {
                 assert_eq!(mean, 0.0);
             }
+        }
+    }
+
+    #[test]
+    fn halftone_preserves_solid_white_and_black() {
+        // Image > Mode > Bitmap on a 72 ppi document, with the default Halftone Screen settings.
+        let method = BitmapMethod::Halftone { cell: (72.0_f32 / 53.0).max(2.0), angle: 45.0, shape: HalftoneShape::Round };
+        let width = 256;
+        for level in [0.0, 1.0] {
+            let mut gray = vec![level; width * width];
+            to_bitmap(&mut gray, width, method);
+            let changed = gray.iter().filter(|&&pixel| pixel != level).count();
+            assert_eq!(changed, 0, "a solid {level} image must stay unchanged");
+        }
+        let mut gray = vec![254.0 / 255.0; width * width];
+        to_bitmap(&mut gray, width, method);
+        assert!(gray.contains(&0.0) && gray.contains(&1.0), "near-white still carries a halftone pattern");
+    }
+
+    /// #14344: the system tables run in Reference's order and keep their colours.
+    #[test]
+    fn system_palettes_run_in_reference_order() {
+        let mac = mac_palette();
+        assert_eq!(mac.len(), 256);
+        assert_eq!(&mac[..3], &[[255, 255, 255], [255, 255, 204], [255, 255, 153]], "white down through the cube");
+        assert_eq!(mac[255], [0, 0, 0], "black last");
+        let win = windows_palette();
+        assert_eq!(win.len(), 256);
+        assert_eq!(win[0], [0, 0, 0], "black first");
+        assert_eq!(win[255], [255, 255, 255], "white last");
+        assert_eq!(win.iter().filter(|c| **c == [255, 255, 255]).count(), 1, "white once");
+        for c in web_palette() {
+            assert!(mac.contains(&c) && win.contains(&c), "{c:?} stays in both tables");
         }
     }
 }

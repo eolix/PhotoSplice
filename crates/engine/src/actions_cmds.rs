@@ -92,9 +92,16 @@ pub struct ActionState {
     /// Nesting depth of `actions.play`, bounded by the playback stack limit.
     #[serde(skip)]
     pub playing: u8,
-    /// Active action names, for cycle detection in engine and desktop playback.
+    /// The calls in flight, each its target's `(name, set)`, for cycle detection in engine and
+    /// desktop playback: one set's action calling another set's action of the same name is not a
+    /// cycle, so the set the call resolved in belongs in the key (#11523).
     #[serde(skip)]
-    pub playback_stack: Vec<String>,
+    pub playback_stack: Vec<(String, Option<String>)>,
+    /// What Load Actions renamed to keep names unique, as `(set, name in the file)` to the loaded
+    /// name. A later load binds a call qualified with a set and a child of that set to the loaded
+    /// name through it (#11523); session state, so only a recorded rename is ever followed.
+    #[serde(skip)]
+    pub load_renames: std::collections::HashMap<(String, String), String>,
     /// Bumped whenever `list` changes, so the preset store can skip unchanged writes.
     #[serde(skip)]
     pub rev: u64,
@@ -139,9 +146,11 @@ pub fn playback_plan(s: &Session, p: &Value) -> Result<(Action, usize)> {
     if s.actions.playing > 0 && s.actions.playback_stack.is_empty() {
         return Err(bad("actions.play", "an action is already playing"));
     }
-    let idx = resolve(&s.actions.list, p, "actions.play")?;
+    let idx = resolve_call(&s.actions.list, p, "actions.play")?;
     let action = s.actions.list.get(idx).cloned().ok_or_else(|| bad("actions.play", "no such action"))?;
-    if s.actions.playback_stack.iter().any(|name| name == &action.name) || s.actions.recording.is_some_and(|(_, i)| i == idx) {
+    if s.actions.playback_stack.iter().any(|(name, set)| name == &action.name && set.as_deref() == action.set.as_deref())
+        || s.actions.recording.is_some_and(|(_, i)| i == idx)
+    {
         return Err(bad("actions.play", format!("recursive action call to `{}`", action.name)));
     }
     if s.actions.playback_stack.len() >= 16 {
@@ -158,9 +167,11 @@ pub fn playback_plan(s: &Session, p: &Value) -> Result<(Action, usize)> {
 pub fn called_actions(list: &[Action], steps: &mut [(String, Value)]) -> Vec<Action> {
     fn targets(list: &[Action], steps: &mut [(String, Value)], depth: usize, queue: &mut Vec<(usize, usize)>) {
         for (_, params) in steps.iter_mut().filter(|(id, _)| id == "actions.play") {
-            let Ok(i) = resolve(list, params, "actions.play") else { continue };
+            let Ok(i) = resolve_call(list, params, "actions.play") else { continue };
             if let (Some(action), Some(obj)) = (list.get(i), params.as_object_mut()) {
                 obj.insert("action".into(), json!(action.name));
+                // The copies form their own list: the call names its target outright.
+                obj.remove("set");
             }
             queue.push((i, depth));
         }
@@ -209,6 +220,39 @@ pub(crate) fn resolve(list: &[Action], p: &Value, cmd: &str) -> Result<usize> {
         Some(_) => Err(bad(cmd, "action name is empty")),
         None => Err(bad(cmd, "\"action\" must be a name or an index")),
     }
+}
+
+/// Resolve the target of a recorded call (`actions.play`, a droplet's captured Play step).
+///
+/// A call qualified with an action set resolves inside that set and nowhere else: a same-named
+/// action of another set (or the name another set's action took) would silently play the wrong
+/// steps (#11523). The name is matched exactly inside that set; a set holding no such action is
+/// an error, as Reference reports it. A malformed qualifier is refused the same way. Only an absent
+/// (or null) `set` keeps the unqualified lookup the Actions panel and a recorded call use, and a
+/// call by list index resolves as before.
+pub(crate) fn resolve_call(list: &[Action], p: &Value, cmd: &str) -> Result<usize> {
+    let set = match p.get("set") {
+        None | Some(Value::Null) => return resolve(list, p, cmd),
+        Some(Value::String(set)) if !set.is_empty() => set.clone(),
+        Some(Value::String(_)) => return Err(bad(cmd, "\"set\" is empty; leave it out to call the action by name alone")),
+        Some(_) => return Err(bad(cmd, "\"set\" must be an action set name or null")),
+    };
+    // An index names one row of the list outright: no set can move it.
+    if p.get("action").is_some_and(|v| num(v).is_some()) {
+        return resolve(list, p, cmd);
+    }
+    let Some(name) = p.get("action").and_then(Value::as_str) else {
+        return Err(bad(cmd, format!("\"set\" `{set}` needs a named \"action\"")));
+    };
+    if name.is_empty() {
+        return Err(bad(cmd, "action name is empty"));
+    }
+    qualified_target(list, name, &set).ok_or_else(|| bad(cmd, format!("no action named `{name}` in set `{set}`")))
+}
+
+/// The action of exactly `name` in action set `set` (#11523).
+pub(crate) fn qualified_target(list: &[Action], name: &str, set: &str) -> Option<usize> {
+    list.iter().position(|a| a.set.as_deref() == Some(set) && a.name == name)
 }
 
 fn from_step(p: &Value, len: usize) -> Result<usize> {
@@ -340,7 +384,7 @@ pub fn begin_playback(s: &mut Session, action: &Action) -> Result<Option<(usize,
     flush_recording(s)?;
     let recording = s.actions.recording.take();
     s.actions.playing = s.actions.playing.saturating_add(1);
-    s.actions.playback_stack.push(action.name.clone());
+    s.actions.playback_stack.push((action.name.clone(), action.set.clone()));
     Ok(recording)
 }
 
@@ -348,13 +392,25 @@ pub fn finish_playback(s: &mut Session, recording: Option<(usize, usize)>, actio
     s.actions.playback_stack.pop();
     s.actions.playing = s.actions.playing.saturating_sub(1);
     if let Some((_, idx)) = recording {
-        s.actions.recording = Some((s.journal.len(), idx));
-        let mut params = json!({"action": action.name});
-        if from > 0 {
-            params["from"] = json!(from);
-        }
-        s.journal.push(("actions.play".into(), params));
+        restore_recording(s, idx, action, from);
     }
+}
+
+/// Resume recording into action `idx` and journal the Play call that suspended it.
+///
+/// The call names the action set of the action it played whenever that action is in one, as
+/// Reference's recorded Play step always does (action and set), so it replays that set's action
+/// and never a same-named action of another set (#11523). An action in no set is called by name.
+pub fn restore_recording(s: &mut Session, idx: usize, action: &Action, from: usize) {
+    s.actions.recording = Some((s.journal.len(), idx));
+    let mut params = json!({"action": action.name});
+    if from > 0 {
+        params["from"] = json!(from);
+    }
+    if let Some(set) = action.set.as_deref().filter(|set| !set.is_empty()) {
+        params["set"] = json!(set);
+    }
+    s.journal.push(("actions.play".into(), params));
 }
 
 /// Nested playback returns a structured failure even though the command itself succeeded.
@@ -538,9 +594,20 @@ fn rename(s: &mut Session, p: &Value) -> Result<Value> {
         return Err(bad("actions.rename", "an action with this name already exists"));
     }
     let pending = s.actions.recording.map_or(s.journal.len(), |(start, _)| start);
+    let before = s.actions.list.clone();
     let calls = s.actions.list.iter_mut().flat_map(|a| a.steps.iter_mut()).chain(s.journal.iter_mut().skip(pending));
     for (id, params) in calls {
-        if id == "actions.play" && params.get("action").and_then(Value::as_str) == Some(old.as_str()) {
+        if id != "actions.play" {
+            continue;
+        }
+        // A Play call follows the rename when it reached this action: one qualified with an action
+        // set by that set's child, an unqualified one by the name (#11523).
+        let reached = if params.get("set").is_some_and(|v| !v.is_null()) {
+            resolve_call(&before, params, "actions.rename").ok() == Some(idx) && params.get("action").is_some_and(Value::is_string)
+        } else {
+            params.get("action").and_then(Value::as_str) == Some(old.as_str())
+        };
+        if reached {
             params["action"] = json!(name);
         }
     }
@@ -635,7 +702,7 @@ pub fn specs() -> Vec<CommandSpec> {
             label: "Play Action",
             menu: &[],
             shortcut: None,
-            params: r##"{"action":name|index, "from":step?} → {action, ran, failed?:{step, id, error}}. step and from are 0-based; steps switched off with actions.toggle are skipped. Stops at the first error (the command still returns ok, with failed set) and leaves one history step per step that ran. Nested calls are supported up to 16 levels; cycles are rejected. Recording stores a named call rather than its expanded commands. Each step is checked with Session::authorize when one is installed."##,
+            params: r##"{"action":name|index, "set":name? (plays that action set's action of this name, else fails), "from":step?} → {action, ran, failed?:{step, id, error}}. step and from are 0-based; steps switched off with actions.toggle are skipped. Stops at the first error (the command still returns ok, with failed set) and leaves one history step per step that ran. Nested calls are supported up to 16 levels; a cycle (the same name and set already playing) is rejected. Recording stores a named call rather than its expanded commands, with the set of the action it played (as Reference records it). Each step is checked with Session::authorize when one is installed."##,
             enabled: always,
             run: play,
             journal: false,
@@ -1241,6 +1308,63 @@ mod tests {
             ["Before", "Child layer", "Added later", "After"]
         );
         assert!(s.actions.playback_stack.is_empty());
+    }
+
+    /// A recorded Play step always names the set of the action it played, as Reference records it
+    /// (#11523), and replays that set's action; an action in no set is called by name.
+    #[test]
+    fn a_recorded_play_step_names_its_set() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        let child = |set: &str, layer: &str| Action {
+            name: "Child".into(),
+            steps: vec![("layer.new.layer".into(), json!({"name": layer}))],
+            set: Some(set.into()),
+            ..Default::default()
+        };
+        s.actions.list.push(child("Red", "red"));
+        s.actions.list.push(child("Blue", "blue"));
+        s.actions.list.push(Action { name: "Solo".into(), set: Some("Blue".into()), ..Default::default() });
+        s.actions.list.push(Action { name: "Loose".into(), ..Default::default() });
+        s.execute("actions.record", json!({"name": "Parent"})).unwrap();
+        s.execute("actions.play", json!({"action": "Child", "set": "Blue"})).unwrap();
+        s.execute("actions.play", json!({"action": "Solo"})).unwrap();
+        s.execute("actions.play", json!({"action": "Loose"})).unwrap();
+        s.execute("actions.stop", json!({})).unwrap();
+        assert_eq!(
+            s.actions.list[4].steps,
+            [
+                ("actions.play".into(), json!({"action": "Child", "set": "Blue"})),
+                ("actions.play".into(), json!({"action": "Solo", "set": "Blue"})),
+                ("actions.play".into(), json!({"action": "Loose"}))
+            ]
+        );
+        s.execute("file.new", json!({"width": 4, "height": 4})).unwrap();
+        let r = s.execute("actions.play", json!({"action": "Parent"})).unwrap();
+        assert!(r.get("failed").is_none(), "{r}");
+        assert_eq!(s.active().unwrap().doc.layers.last().unwrap().name, "blue", "the recorded set's action replays");
+    }
+
+    /// Cycle detection keys on the action a call reached, name and set: one set's action calling a
+    /// same-named action of another set is a call, not a recursion (#11523).
+    #[test]
+    fn a_same_named_action_of_another_set_is_not_a_cycle() {
+        let mut s = Session::new();
+        s.actions.list.push(Action {
+            name: "Go".into(),
+            steps: vec![("actions.play".into(), json!({"action": "Go", "set": "Inner"}))],
+            set: Some("Outer".into()),
+            ..Default::default()
+        });
+        s.actions.list.push(Action { name: "Go".into(), steps: vec![("file.new".into(), json!({"width": 2, "height": 2}))], set: Some("Inner".into()), ..Default::default() });
+        let r = s.execute("actions.play", json!({"action": "Go", "set": "Outer"})).unwrap();
+        assert!(r.get("failed").is_none(), "{r}");
+        assert_eq!(s.documents().len(), 1);
+        assert!(s.actions.playback_stack.is_empty());
+        // Calling itself, by its own set, still is one.
+        s.actions.list[1].steps = vec![("actions.play".into(), json!({"action": "Go", "set": "Inner"}))];
+        let r = s.execute("actions.play", json!({"action": "Go", "set": "Outer"})).unwrap();
+        assert!(r["failed"]["error"].as_str().unwrap().contains("recursive"), "{r}");
     }
 
     #[test]

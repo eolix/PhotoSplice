@@ -134,6 +134,16 @@ pub fn object_select(sampler: &dyn Sampler, canvas: Rect, rect: Rect, work_px: u
 /// hovers.
 pub const OBJECT_AT_WORK_PX: usize = 60_000;
 
+/// Alpha at or above which a pixel can seed the Object Finder.
+const OBJECT_ALPHA_THRESHOLD: f32 = 0.5;
+
+/// Whether the pixel at `(x, y)` in `sampler` can seed the Object Finder: on the canvas and at
+/// least half opaque. Read at full resolution, so a working-resolution cell can't hide a small
+/// transparent gap; a transparent spot takes Object Selection's flat-target answer instead.
+pub fn can_seed_object(sampler: &dyn Sampler, canvas: Rect, x: i32, y: i32) -> bool {
+    canvas.contains(x, y) && sampler.rgba(Rect::from_xywh(x, y, 1, 1)).first().is_some_and(|pixel| pixel[3] >= OBJECT_ALPHA_THRESHOLD)
+}
+
 /// Object Selection's Object Finder (hover / click): the object under document point `(x, y)`.
 ///
 /// A heuristic, not a semantic segmenter (that is #2788): on a working-resolution copy of the
@@ -149,7 +159,7 @@ pub fn object_at(sampler: &dyn Sampler, canvas: Rect, x: f32, y: f32, work_px: u
         return None;
     }
     let (px, py) = (x.floor() as i32, y.floor() as i32);
-    if !canvas.contains(px, py) {
+    if !can_seed_object(sampler, canvas, px, py) {
         return None;
     }
     let step = super::scale_for(canvas, work_px.max(1024));
