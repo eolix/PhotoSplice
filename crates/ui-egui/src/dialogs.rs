@@ -139,6 +139,21 @@ struct FloatingPlace {
     size: egui::Vec2,
     measured: Option<egui::Vec2>,
     pass: u64,
+    /// Frames left to bring the window to the front once it is shown ([`focus_shown`]).
+    focus_tries: u8,
+}
+
+/// How many frames a floating dialog keeps asking for the focus after it is first shown.
+const FOCUS_TRIES: u8 = 10;
+
+/// Whether a floating dialog asks the system for the focus this frame. A content-sized window
+/// opens hidden until it is measured, and Windows shows a window that was created hidden without
+/// activating it: the Color Picker opened from Layer Style stayed behind the larger Layer Style
+/// window, so its swatches seemed to do nothing (#33). So the live dialog asks once it is
+/// `visible`, frame after frame while the system says it is not `focused` (`None`: not known
+/// yet), for at most [`FOCUS_TRIES`] frames (`tries` left) so it never fights the user.
+fn focus_shown(tries: u8, visible: bool, inactive: bool, focused: Option<bool>) -> bool {
+    tries > 0 && visible && !inactive && focused != Some(true)
 }
 
 /// How a floating dialog's window is sized.
@@ -243,7 +258,7 @@ fn floating_window<R>(
                 .data_mut(|m| m.get_persisted::<egui::Vec2>(opts.place))
                 .filter(|o| o.is_finite() && o.x.abs() <= main_outer.width() && o.y.abs() <= main_outer.height())
                 .map_or(centred, |o| main_outer.min + o);
-            FloatingPlace { pos, size, measured: None, pass }
+            FloatingPlace { pos, size, measured: None, pass, focus_tries: FOCUS_TRIES }
         }
     };
     place.pass = pass;
@@ -261,15 +276,26 @@ fn floating_window<R>(
     if own_strip {
         builder = builder.with_fullsize_content_view(true).with_titlebar_shown(false).with_title_shown(false);
     }
+    let visible = match sizing {
+        FloatSize::Fixed(_) => true,
+        FloatSize::Content(..) => place.measured.is_some(),
+    };
     let mut body = Some(body);
     let (mut close_box, mut escape, mut any_popup_open) = (false, false, false);
     let mut moved_to = None;
     let mut measured = None;
     let inner = ctx.show_viewport_immediate(vid, builder, |ui, _class| {
         let vctx = ui.ctx().clone();
-        let (close_requested, outer_rect, pressed_here) =
-            vctx.input(|i| (i.viewport().close_requested(), i.viewport().outer_rect, i.pointer.any_pressed()));
+        let (close_requested, outer_rect, pressed_here, focused) =
+            vctx.input(|i| (i.viewport().close_requested(), i.viewport().outer_rect, i.pointer.any_pressed(), i.viewport().focused));
         close_box |= close_requested;
+        if focus_shown(place.focus_tries, visible, opts.inactive, focused) {
+            vctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            vctx.request_repaint();
+        }
+        if visible && (focused == Some(true) || place.focus_tries > 0) {
+            place.focus_tries = if focused == Some(true) { 0 } else { place.focus_tries.saturating_sub(1) };
+        }
         moved_to = outer_rect.map(|r| r.min);
         if opts.inactive && pressed_here {
             vctx.send_viewport_cmd_to(opts.front, egui::ViewportCommand::Focus);
@@ -1062,6 +1088,18 @@ mod tests {
 
     /// Layer Style, New Document and Preferences open as windows of their own, as in Reference;
     /// the small dialogs (Image Size here) stay in the main window.
+    /// #33: Windows shows a window created hidden without activating it, so the Color Picker
+    /// opened from Layer Style stayed behind it. A floating dialog asks for the focus once shown.
+    #[test]
+    fn a_shown_floating_dialog_asks_for_the_focus_until_it_has_it() {
+        assert!(!focus_shown(FOCUS_TRIES, false, false, None), "not while hidden (not measured yet)");
+        assert!(focus_shown(FOCUS_TRIES, true, false, None), "once shown");
+        assert!(focus_shown(FOCUS_TRIES, true, false, Some(false)), "while the system says it isn't focused");
+        assert!(!focus_shown(FOCUS_TRIES, true, false, Some(true)), "not once it is");
+        assert!(!focus_shown(FOCUS_TRIES, true, true, Some(false)), "never for a dialog under another (inactive)");
+        assert!(!focus_shown(0, true, false, Some(false)), "and only for a few frames: it never fights the user");
+    }
+
     #[test]
     fn the_large_dialogs_float() {
         let dialog = |kind, fields: serde_json::Value| Dialog { id: 1, kind, fields: fields.as_object().cloned().unwrap_or_default() };
