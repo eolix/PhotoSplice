@@ -1504,7 +1504,7 @@ pub(crate) fn dock_body(app: &mut PhotospliceApp, ui: &mut egui::Ui, group: crat
     match (group, tab) {
         (Group::Color, 2) => crate::preset_panels::gradients_panel(app, ui),
         (Group::Color, 3) => crate::preset_panels::patterns_panel(app, ui),
-        (Group::Color, 0) if pro => color_field(app, ui),
+        (Group::Color, 0) if pro => color_panel_body(app, ui),
         (Group::Color, _) if pro => crate::swatches_ui::panel(app, ui),
         (Group::Color, 0) => crate::swatches_ui::panel(app, ui),
         (Group::Color, _) => color_picker(app, ui),
@@ -1868,9 +1868,261 @@ fn empty(ui: &mut egui::Ui, s: &str) {
 /// The Color tab of the themes other than Photoshop's: the same spectrum field (chips, saturation
 /// and brightness field, hue strip and readout) with HSB sliders under it (#4367).
 fn color_picker(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
+    match app.ui.color_panel.view {
+        crate::state::ColorPanelView::HueCube => {}
+        crate::state::ColorPanelView::Wheel => {
+            color_wheel(app, ui);
+            return;
+        }
+        view => {
+            color_sliders(app, ui, view);
+            return;
+        }
+    }
     color_field(app, ui);
     ui.add_space(8.0);
     hsb_sliders(app, ui);
+}
+
+/// The Color panel as its panel menu chose it: the hue cube field, or sliders in a colour model.
+fn color_panel_body(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
+    match app.ui.color_panel.view {
+        crate::state::ColorPanelView::HueCube => color_field(app, ui),
+        crate::state::ColorPanelView::Wheel => color_wheel(app, ui),
+        view => color_sliders(app, ui, view),
+    }
+}
+
+/// The Color panel's panel menu: its views, as Reference lists them.
+pub(crate) fn color_panel_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
+    use crate::state::ColorPanelView as V;
+    let views = [
+        (V::HueCube, tl!("Hue Cube")),
+        (V::Wheel, tl!("Color Wheel")),
+        (V::Grayscale, tl!("Grayscale Slider")),
+        (V::Rgb, tl!("RGB Sliders")),
+        (V::Hsb, tl!("HSB Sliders")),
+        (V::Cmyk, tl!("CMYK Sliders")),
+        (V::Lab, tl!("Lab Sliders")),
+        (V::Web, tl!("Web Color Sliders")),
+    ];
+    for (i, (view, label)) in views.into_iter().enumerate() {
+        if i == 2 {
+            ui.separator();
+        }
+        if ui.selectable_label(app.ui.color_panel.view == view, label).clicked() {
+            app.ui.color_panel.view = view;
+            ui.close();
+        }
+    }
+}
+
+/// Where a point `p` falls on a colour wheel of `centre` and `radius`: (hue 0..1 from the right,
+/// counter-clockwise, as Reference's wheel puts red at 0°; saturation 0..1 out from the centre).
+fn wheel_hue_sat(p: egui::Pos2, centre: egui::Pos2, radius: f32) -> (f32, f32) {
+    let d = p - centre;
+    let hue = ((-d.y).atan2(d.x) / std::f32::consts::TAU).rem_euclid(1.0);
+    let sat = if radius > 0.0 { (d.length() / radius).clamp(0.0, 1.0) } else { 0.0 };
+    (hue, sat)
+}
+
+/// The Color panel's Color Wheel: hue around a disc and saturation out from its centre, drawn
+/// at the colour's brightness, beside a brightness strip; the chips and hex readout as in the
+/// other views. A grey keeps the hue it was dragged to, black its hue and saturation (#3228).
+fn color_wheel(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
+    let t = Tokens::get(ui.ctx());
+    let bg_active = app.ui.color_panel.background;
+    let key = egui::Id::new(("color-wheel-hs", bg_active));
+    let mut hsva = srgb_hsva(panel_color(app));
+    let remembered: (f32, f32) = ui.data(|d| d.get_temp(key)).unwrap_or((hsva.h, hsva.s));
+    hsva = field_hsva(hsva, remembered);
+    let w = ui.available_width();
+    let strip_w = 14.0;
+    let side = (w - 38.0 - strip_w - 16.0).clamp(60.0, 240.0);
+    let mut changed = false;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 8.0;
+        let (chips, _) = ui.allocate_exact_size(vec2(38.0, side), Sense::hover());
+        field_chips(app, ui, chips);
+        let (area, resp) = ui.allocate_exact_size(vec2(side, side), Sense::click_and_drag());
+        let (centre, radius) = (area.center(), side / 2.0 - 1.0);
+        let (rings, segs) = (12usize, 72usize);
+        let mut mesh = egui::Mesh::default();
+        for r in 0..=rings {
+            for k in 0..=segs {
+                let (sat, hue) = (r as f32 / rings as f32, k as f32 / segs as f32);
+                let a = hue * std::f32::consts::TAU;
+                let p = centre + vec2(a.cos(), -a.sin()) * (radius * sat);
+                mesh.colored_vertex(p, hsva_color32(egui::ecolor::Hsva::new(hue, sat, hsva.v.max(0.05), 1.0)));
+            }
+        }
+        for r in 0..rings {
+            for k in 0..segs {
+                let a = (r * (segs + 1) + k) as u32;
+                let (b, c) = (a + 1, a + (segs + 1) as u32);
+                mesh.add_triangle(a, b, c + 1);
+                mesh.add_triangle(a, c + 1, c);
+            }
+        }
+        ui.painter().add(mesh);
+        ui.painter().circle_stroke(centre, radius, Stroke::new(1.0, t.separator));
+        if (resp.dragged() || resp.clicked())
+            && let Some(p) = resp.interact_pointer_pos()
+        {
+            (hsva.h, hsva.s) = wheel_hue_sat(p, centre, radius);
+            changed = true;
+        }
+        let a = hsva.h * std::f32::consts::TAU;
+        let knob = centre + vec2(a.cos(), -a.sin()) * (radius * hsva.s);
+        ui.painter().circle_stroke(knob, 5.0, Stroke::new(1.5, Color32::WHITE));
+        ui.painter().circle_stroke(knob, 6.5, Stroke::new(1.0, Color32::from_black_alpha(160)));
+        // Brightness strip: full at the top.
+        let (strip, sresp) = ui.allocate_exact_size(vec2(strip_w, side), Sense::click_and_drag());
+        let mut m2 = egui::Mesh::default();
+        let top = hsva_color32(egui::ecolor::Hsva::new(hsva.h, hsva.s, 1.0, 1.0));
+        for (y, c) in [(strip.top(), top), (strip.bottom(), Color32::BLACK)] {
+            m2.colored_vertex(pos2(strip.left(), y), c);
+            m2.colored_vertex(pos2(strip.right(), y), c);
+        }
+        m2.add_triangle(0, 1, 3);
+        m2.add_triangle(0, 3, 2);
+        ui.painter().add(m2);
+        if (sresp.dragged() || sresp.clicked())
+            && let Some(p) = sresp.interact_pointer_pos()
+        {
+            hsva.v = 1.0 - ((p.y - strip.top()) / strip.height()).clamp(0.0, 1.0);
+            changed = true;
+        }
+        let y = strip.top() + (1.0 - hsva.v) * strip.height();
+        let tri = vec![pos2(strip.right() + 1.0, y), pos2(strip.right() + 6.0, y - 4.0), pos2(strip.right() + 6.0, y + 4.0)];
+        ui.painter().add(egui::Shape::convex_polygon(tri, t.text, Stroke::NONE));
+    });
+    if changed {
+        set_panel_color(app, hsva_srgb(hsva));
+        ui.data_mut(|d| d.insert_temp(key, (hsva.h, hsva.s)));
+    }
+    ui.add_space(6.0);
+    ui.horizontal(|ui| {
+        let mut c = panel_color(app);
+        if color_readout(ui, ui.id().with(("color-wheel", bg_active)), &mut c) {
+            set_panel_color(app, c);
+        }
+    });
+}
+
+/// The colour the Color panel edits (the background when its chip was picked).
+fn panel_color(app: &PhotospliceApp) -> [f32; 4] {
+    if app.ui.color_panel.background { app.session.tools.background } else { app.session.tools.foreground }
+}
+
+fn set_panel_color(app: &mut PhotospliceApp, c: [f32; 4]) {
+    let c = [c[0].clamp(0.0, 1.0), c[1].clamp(0.0, 1.0), c[2].clamp(0.0, 1.0), 1.0];
+    if app.ui.color_panel.background {
+        app.session.tools.background = c;
+    } else {
+        app.session.tools.foreground = c;
+        crate::type_tool::foreground_changed(app);
+    }
+}
+
+/// A colour model's channels for the Color panel's sliders: label, range, unit suffix.
+fn slider_channels(view: crate::state::ColorPanelView) -> &'static [(&'static str, f32, f32, &'static str)] {
+    use crate::state::ColorPanelView as V;
+    match view {
+        V::Grayscale => &[("K", 0.0, 100.0, "%")],
+        V::Rgb | V::Web | V::HueCube | V::Wheel => &[("R", 0.0, 255.0, ""), ("G", 0.0, 255.0, ""), ("B", 0.0, 255.0, "")],
+        V::Hsb => &[("H", 0.0, 360.0, "°"), ("S", 0.0, 100.0, "%"), ("B", 0.0, 100.0, "%")],
+        V::Cmyk => &[("C", 0.0, 100.0, "%"), ("M", 0.0, 100.0, "%"), ("Y", 0.0, 100.0, "%"), ("K", 0.0, 100.0, "%")],
+        V::Lab => &[("L", 0.0, 100.0, ""), ("a", -128.0, 127.0, ""), ("b", -128.0, 127.0, "")],
+    }
+}
+
+/// An sRGB colour in a slider view's channel values (see [`slider_channels`]).
+pub(crate) fn to_slider_values(view: crate::state::ColorPanelView, c: [f32; 4]) -> Vec<f32> {
+    use crate::state::ColorPanelView as V;
+    use photosplice_color::convert::{rgb_to_cmyk, rgb_to_gray, srgb_to_lab};
+    let rgb = [c[0], c[1], c[2]].map(|v| v.clamp(0.0, 1.0));
+    match view {
+        V::Grayscale => vec![((1.0 - rgb_to_gray(rgb)) * 100.0).clamp(0.0, 100.0)],
+        V::Rgb | V::HueCube | V::Wheel => rgb.iter().map(|v| v * 255.0).collect(),
+        V::Web => rgb.iter().map(|v| (v * 5.0).round() * 51.0).collect(),
+        V::Hsb => {
+            let [h, s, b] = crate::color_picker_ui::rgb_to_hsv(rgb);
+            vec![h, s * 100.0, b * 100.0]
+        }
+        V::Cmyk => rgb_to_cmyk(rgb).iter().map(|v| v * 100.0).collect(),
+        V::Lab => srgb_to_lab(rgb).to_vec(),
+    }
+}
+
+/// [`to_slider_values`]' inverse: the sRGB colour of a slider view's channel values.
+pub(crate) fn from_slider_values(view: crate::state::ColorPanelView, v: &[f32]) -> [f32; 4] {
+    use crate::state::ColorPanelView as V;
+    use photosplice_color::convert::{cmyk_to_rgb, lab_to_srgb};
+    let at = |i: usize| v.get(i).copied().unwrap_or(0.0);
+    let rgb = match view {
+        V::Grayscale => [1.0 - at(0) / 100.0; 3],
+        V::Rgb | V::HueCube | V::Wheel => [at(0) / 255.0, at(1) / 255.0, at(2) / 255.0],
+        V::Web => [at(0), at(1), at(2)].map(|x| ((x / 51.0).round() * 51.0 / 255.0).clamp(0.0, 1.0)),
+        V::Hsb => crate::color_picker_ui::hsv_to_rgb(at(0).rem_euclid(360.0), at(1) / 100.0, at(2) / 100.0),
+        V::Cmyk => cmyk_to_rgb([at(0) / 100.0, at(1) / 100.0, at(2) / 100.0, at(3) / 100.0]),
+        V::Lab => lab_to_srgb([at(0), at(1), at(2)]),
+    };
+    [rgb[0], rgb[1], rgb[2], 1.0]
+}
+
+/// The Color panel's slider views: the colour chips beside one slider per channel of the chosen
+/// model, each track showing the colours it reaches (Preferences › Interface › Dynamic Color
+/// Sliders), and the hex readout. Values typed in a model are kept while they still give the
+/// colour, so a grey keeps its hue in HSB and a typed CMYK keeps its black.
+fn color_sliders(app: &mut PhotospliceApp, ui: &mut egui::Ui, view: crate::state::ColorPanelView) {
+    let c = panel_color(app);
+    let key = egui::Id::new(("color-panel-sliders", view, app.ui.color_panel.background));
+    let stored: Option<Vec<f32>> = ui.data(|d| d.get_temp(key));
+    let mut vals = stored.filter(|v| srgb_bytes(from_slider_values(view, v)) == srgb_bytes(c)).unwrap_or_else(|| to_slider_values(view, c));
+    let channels = slider_channels(view);
+    let dynamic = app.session.prefs().interface.dynamic_color_sliders;
+    let mut changed = false;
+    ui.horizontal(|ui| {
+        let (chips, _) = ui.allocate_exact_size(vec2(38.0, 38.0), Sense::hover());
+        field_chips(app, ui, chips);
+        ui.vertical(|ui| {
+            for (i, &(label, lo, hi, suffix)) in channels.iter().enumerate() {
+                let Some(v) = vals.get(i).copied() else { continue };
+                let stops: Vec<Color32> = (0..=8)
+                    .map(|k| {
+                        let mut t = vals.clone();
+                        if let Some(x) = t.get_mut(i) {
+                            *x = lo + (hi - lo) * k as f32 / 8.0;
+                        }
+                        let [r, g, b] = srgb_bytes(from_slider_values(view, &t));
+                        Color32::from_rgb(r, g, b)
+                    })
+                    .collect();
+                let mut x = v;
+                if widgets::slider_row(ui, label, &mut x, lo..=hi, suffix, dynamic.then_some(stops.as_slice())).changed() {
+                    if view == crate::state::ColorPanelView::Web {
+                        x = (x / 51.0).round() * 51.0;
+                    }
+                    if let Some(slot) = vals.get_mut(i) {
+                        *slot = x;
+                    }
+                    changed = true;
+                }
+            }
+        });
+    });
+    if changed {
+        set_panel_color(app, from_slider_values(view, &vals));
+        ui.data_mut(|d| d.insert_temp(key, vals));
+    }
+    ui.add_space(6.0);
+    ui.horizontal(|ui| {
+        let mut c = panel_color(app);
+        if color_readout(ui, ui.id().with(("color-sliders", app.ui.color_panel.background)), &mut c) {
+            set_panel_color(app, c);
+        }
+    });
 }
 
 /// Hue, Saturation and Brightness sliders for the foreground colour.
@@ -4209,6 +4461,78 @@ mod color_tests {
         let mut h = field_harness(app);
         type_hex(&mut h, "003300");
         assert_eq!(srgb_bytes(h.state().session.tools.foreground), [0x00, 0x33, 0x00]);
+    }
+
+    /// Each Color panel slider view converts the colour to its channels and back: RGB, HSB and
+    /// Lab within a level, Web snapped to the web-safe levels, CMYK through the profile (its round
+    /// trip is not exact, as in the Color Picker), Grayscale as the colour's grey.
+    #[test]
+    fn color_panel_slider_views_round_trip() {
+        use crate::state::ColorPanelView as V;
+        for c in [[0.8, 0.3, 0.1, 1.0], [0.2, 0.6, 0.9, 1.0], [0.5, 0.5, 0.5, 1.0], [0.0, 0.0, 0.0, 1.0], [1.0; 4]] {
+            for (view, tol) in [(V::Rgb, 1.5), (V::Hsb, 1.5), (V::Lab, 1.5), (V::Cmyk, 12.0)] {
+                // Out of the CMYK gamut a colour comes back as its nearest printable one.
+                if view == V::Cmyk && crate::color_picker_ui::out_of_gamut([c[0], c[1], c[2]]).is_some() {
+                    continue;
+                }
+                let back = from_slider_values(view, &to_slider_values(view, c));
+                let d = (0..3).map(|i| (back[i] - c[i]).abs()).fold(0.0f32, f32::max);
+                assert!(d <= tol / 255.0, "{view:?} {c:?} → {back:?}");
+            }
+            let web = from_slider_values(V::Web, &to_slider_values(V::Web, c));
+            assert!(srgb_bytes(web).iter().all(|b| b % 51 == 0), "{web:?}");
+        }
+        assert_eq!(to_slider_values(V::Grayscale, [0.0, 0.0, 0.0, 1.0]), vec![100.0]);
+        assert_eq!(srgb_bytes(from_slider_values(V::Grayscale, &[25.0])), [191, 191, 191]);
+        // Short or hostile input reads as zeros, never a panic.
+        let _ = from_slider_values(V::Cmyk, &[]);
+        let _ = from_slider_values(V::Hsb, &[f32::NAN, 1e30, -5.0]);
+    }
+
+    /// The Color Wheel puts red to the right, green up-left and blue down-left (hue counter-clockwise),
+    /// saturation out from the centre; a click on it sets the colour, keeping the brightness.
+    #[test]
+    fn color_wheel_maps_angle_to_hue_and_radius_to_saturation() {
+        let c = pos2(100.0, 100.0);
+        let (h, s) = wheel_hue_sat(pos2(150.0, 100.0), c, 50.0);
+        assert!(h.abs() < 1e-4 && (s - 1.0).abs() < 1e-4);
+        let (h, s) = wheel_hue_sat(pos2(100.0, 75.0), c, 50.0);
+        assert!((h - 0.25).abs() < 1e-4 && (s - 0.5).abs() < 1e-4);
+        assert_eq!(wheel_hue_sat(c, c, 50.0).1, 0.0);
+        assert_eq!(wheel_hue_sat(pos2(400.0, 100.0), c, 50.0).1, 1.0);
+        assert_eq!(wheel_hue_sat(pos2(1.0, 1.0), c, 0.0).1, 0.0);
+    }
+
+    /// The panel menu's CMYK Sliders: typing C, M, Y, K sets the foreground through the profile
+    /// (0 / 100 / 100 / 0 is a red).
+    #[test]
+    fn cmyk_sliders_set_the_foreground() {
+        use egui_kittest::kittest::Queryable;
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
+        app.session.tools.foreground = [1.0, 1.0, 1.0, 1.0];
+        app.ui.color_panel.view = crate::state::ColorPanelView::Cmyk;
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(320.0, 300.0)).build_ui_state(
+            |ui, app: &mut PhotospliceApp| {
+                if ui.ctx().fonts(|f| f.families().contains(&egui::FontFamily::Name("medium".into()))) {
+                    color_panel_body(app, ui);
+                }
+            },
+            app,
+        );
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::Anthracite);
+        h.run_steps(2);
+        for (field, typed) in [(1, "100"), (2, "100")] {
+            h.query_all_by_role(egui::accesskit::Role::SpinButton).nth(field).unwrap().click();
+            h.run_steps(1);
+            for ch in typed.chars() {
+                h.event(egui::Event::Text(ch.to_string()));
+                h.run_steps(1);
+            }
+            h.key_press(egui::Key::Tab);
+            h.run_steps(2);
+        }
+        let [r, g, b] = srgb_bytes(h.state().session.tools.foreground);
+        assert!(r > 200 && g < 80 && b < 80, "{r} {g} {b}");
     }
 
     #[test]

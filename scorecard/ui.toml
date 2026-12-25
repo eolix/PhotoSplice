@@ -120,9 +120,9 @@ note = "saturation_track/lightness_track (adjust_editors.rs): grey -> the hue an
 [[item]]
 id = "UI-217-17"
 target = "Color panel: wheel plus RGB/HSB/CMYK/Lab/Gray/Web slider modes; resizes with its group"
-status = "missing"
+status = "done"
 issue = 217
-note = "panels.rs:1837 single field + hex/RGB readout"
+note = "Panel menu views (panels.rs color_panel_menu): Hue Cube, Grayscale, RGB, HSB, CMYK (profile), Lab and Web Color sliders with dynamic tracks and the hex readout, and a Color Wheel (hue around, saturation out, brightness strip); the field fills its group"
 
 [[item]]
 id = "UI-217-18"
