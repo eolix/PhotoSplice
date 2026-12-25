@@ -20,11 +20,24 @@ mod recovery_tests;
 /// On Linux and the BSDs rfd turns each extension into a case-sensitive `*.ext` glob for the XDG
 /// portal or zenity, so every letter becomes a character class, as the portal spec suggests
 /// (`*.[iI][cC][oO]`). Windows and macOS take literal extensions and ignore case already.
+///
+/// On macOS a filter with `psd` also names the system's Photoshop file type: the panel matches
+/// what it's given against each file's type, and a PSD saved without an extension (the classic
+/// Mac `8BPS` type code, which Reference still writes) has that type but no `.psd`, so it was
+/// greyed out. Opening reads the signature, not the name, so such a file then opens.
 fn open_filter_extensions(extensions: &[&str]) -> Vec<String> {
     let case_sensitive_globs = cfg!(all(unix, not(target_os = "macos")));
     let class = |c: char| if c.is_ascii_alphabetic() { format!("[{}{}]", c.to_ascii_lowercase(), c.to_ascii_uppercase()) } else { c.to_string() };
-    extensions.iter().map(|ext| if case_sensitive_globs { ext.chars().map(class).collect() } else { ext.to_string() }).collect()
+    let mut out: Vec<String> =
+        extensions.iter().map(|ext| if case_sensitive_globs { ext.chars().map(class).collect() } else { ext.to_string() }).collect();
+    if cfg!(target_os = "macos") && extensions.contains(&"psd") {
+        out.push(PSD_TYPE_IDENTIFIER.to_string());
+    }
+    out
 }
+
+/// The macOS type identifier of Photoshop documents, extension or not.
+const PSD_TYPE_IDENTIFIER: &str = "com.adobe.photoshop-image";
 
 fn open_filters() -> Vec<(&'static str, Vec<String>)> {
     vec![("All Formats", open_filter_extensions(&photosplice_ui_egui::file_open::open_extensions())), ("PhotoSplice", open_filter_extensions(&["pcraft"]))]
@@ -784,8 +797,20 @@ mod tests {
     #[test]
     fn open_filters_keep_literal_extensions_on_windows_and_macos() {
         let exts = photosplice_ui_egui::file_open::open_extensions();
-        assert_eq!(open_filter_extensions(&exts), exts);
+        let mut expected: Vec<String> = exts.iter().map(|e| e.to_string()).collect();
+        if cfg!(target_os = "macos") {
+            expected.push(PSD_TYPE_IDENTIFIER.to_string());
+        }
+        assert_eq!(open_filter_extensions(&exts), expected);
         assert_eq!(open_filter_extensions(&["pcraft"]), ["pcraft"]);
+    }
+
+    #[test]
+    fn a_psd_without_an_extension_opens() {
+        // A PSD saved with only the classic Mac type code: no `.psd` in its name.
+        let doc = Document::new("logo", Size::new(4, 3), ColorMode::Rgb, SampleType::U8);
+        let psd = photosplice_io::export(&doc, "psd", &Default::default()).expect("psd");
+        assert!(photosplice_io::import("_logo02_ps", &psd.bytes).is_ok());
     }
 
     #[test]
