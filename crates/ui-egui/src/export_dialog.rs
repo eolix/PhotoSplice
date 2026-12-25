@@ -54,6 +54,9 @@ fn seed_remembered(app: &PhotospliceApp, f: &mut Map<String, Value>) {
     if let Some(v) = saved.get("lockAspect").and_then(Value::as_bool) {
         f.insert("lockAspect".into(), json!(v));
     }
+    if let Some(v) = saved.get("resample").and_then(Value::as_str).filter(|v| RESAMPLE.iter().any(|(k, _)| k == v)) {
+        f.insert("resample".into(), json!(v));
+    }
     if let Some(v) = saved.get("embedProfile").and_then(Value::as_bool) {
         f.insert("embedProfile".into(), json!(v));
     }
@@ -69,7 +72,8 @@ fn seed_remembered(app: &PhotospliceApp, f: &mut Map<String, Value>) {
 
 /// Record the settings for the next Export As (see [`seed_remembered`]).
 fn remember(app: &mut PhotospliceApp, f: &Map<String, Value>) {
-    const KEYS: [&str; 12] = ["format", "quality", "transparency", "scale", "metadata", "tgaBits", "sizing", "width", "height", "lockAspect", "profile", "embedProfile"];
+    const KEYS: [&str; 13] =
+        ["format", "quality", "transparency", "scale", "metadata", "tgaBits", "sizing", "width", "height", "lockAspect", "profile", "embedProfile", "resample"];
     let saved: Map<String, Value> = KEYS.iter().filter_map(|k| f.get(*k).map(|v| ((*k).to_string(), v.clone()))).collect();
     app.session.prefs.edit(|p| {
         p.dialogs.insert(COMMAND.into(), Value::Object(saved));
@@ -255,7 +259,7 @@ fn export_document(doc: &Document, f: &Map<String, Value>, max_side: Option<u32>
     }
     if (w - doc.size.width as f64).abs() >= 1.0 || (h - doc.size.height as f64).abs() >= 1.0 {
         session
-            .execute("image.imageSize", json!({"width": w, "height": h, "resample": if max_side.is_some() { "bilinear" } else { "bicubic" }}))
+            .execute("image.imageSize", json!({"width": w, "height": h, "resample": if max_side.is_some() { "bilinear".to_string() } else { resample_of(f) }}))
             .map_err(|e| e.to_string())?;
     }
     let fmt = s_fmt(f);
@@ -532,6 +536,23 @@ fn write_size(f: &mut Map<String, Value>, size: ExportSize, sizing: &str) {
     f.insert("sizing".into(), json!(sizing));
 }
 
+/// Export As › Image Size › Resample, as Reference lists it (`image.imageSize` methods).
+const RESAMPLE: [(&str, &str); 7] = [
+    ("bicubicAutomatic", "Bicubic Automatic"),
+    ("preserveDetails", "Preserve Details"),
+    ("bicubicSmoother", "Bicubic Smoother"),
+    ("bicubicSharper", "Bicubic Sharper"),
+    ("bicubic", "Bicubic"),
+    ("nearest", "Nearest Neighbor"),
+    ("bilinear", "Bilinear"),
+];
+
+/// The Resample method chosen (Bicubic until one is picked, as Export As always used).
+fn resample_of(f: &Map<String, Value>) -> String {
+    let v = s(f, "resample");
+    if RESAMPLE.iter().any(|(k, _)| *k == v) { v } else { "bicubic".into() }
+}
+
 /// Scale, width and height. A scale edit sets both sides; a side edit sets exact pixels and, when
 /// the link is on, the other side. The widget is compared with the value it was given so a field
 /// that only clamps an out-of-range scale does not overwrite an exact pixel size.
@@ -582,6 +603,14 @@ fn size_fields(ui: &mut egui::Ui, f: &mut Map<String, Value>, src_w: f64, src_h:
             write_size(f, size, "pixels");
         }
     }
+    ui.horizontal(|ui| {
+        ui.label(egui::RichText::new(tl!("Resample")).color(t.text_dim));
+        let mut cur = resample_of(f);
+        let opts: Vec<(String, &str)> = RESAMPLE.iter().map(|(k, l)| ((*k).to_string(), *l)).collect();
+        if crate::widgets::dropdown(ui, "export-resample", &mut cur, &opts, 150.0) {
+            f.insert("resample".into(), json!(cur));
+        }
+    });
 }
 
 fn apply_preset(f: &mut Map<String, Value>, settings: &photosplice_engine::export_preset_cmds::ExportPresetSettings, src_w: f64, src_h: f64) {
@@ -922,6 +951,32 @@ fn quick_export(app: &mut PhotospliceApp, p: Value) -> Result<Value, String> {
 
 #[cfg(test)]
 mod tests {
+    /// Export As › Resample: Nearest Neighbor scales a 2 × 2 checker to crisp 2 × 2 blocks, where
+    /// the default Bicubic blends them; an unknown method reads as Bicubic.
+    #[test]
+    fn export_resample_nearest_keeps_hard_edges() {
+        use photosplice_doc::{Layer, LayerContent, Size};
+        let mut doc = Document::new("c", Size::new(2, 2), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
+        let mut sf = photosplice_raster::Surface::new(doc.pixel_format());
+        for (x, y, c) in [(0, 0, 1.0), (1, 0, 0.0), (0, 1, 0.0), (1, 1, 1.0)] {
+            sf.fill_rect(photosplice_geom::Rect::new(x, y, x + 1, y + 1), &[c, c, c, 1.0]);
+        }
+        doc.layers.push(Layer::new("checker", LayerContent::Raster(sf)));
+        let mut f = Map::new();
+        f.insert("format".into(), json!("png"));
+        f.insert("scale".into(), json!(200));
+        let px = |d: &Document, x: i32, y: i32| photosplice_compose::flatten(d).px[(y * d.size.width as i32 + x) as usize][0];
+        f.insert("resample".into(), json!("nearest"));
+        let near = export_document(&doc, &f, None).unwrap();
+        assert_eq!((near.size.width, near.size.height), (4, 4));
+        assert_eq!([px(&near, 0, 0), px(&near, 1, 1), px(&near, 2, 0), px(&near, 3, 1)], [1.0, 1.0, 0.0, 0.0]);
+        f.insert("resample".into(), json!("bicubic"));
+        let soft = export_document(&doc, &f, None).unwrap();
+        assert!(px(&soft, 1, 1) < 0.99, "bicubic blends the blocks: {}", px(&soft, 1, 1));
+        f.insert("resample".into(), json!("wobbly"));
+        assert_eq!(resample_of(&f), "bicubic");
+    }
+
     #[test]
     fn ico_export_is_available_and_rejects_oversize_output() {
         let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), crate::Services::default());
