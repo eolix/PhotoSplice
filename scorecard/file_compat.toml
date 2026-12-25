@@ -80,7 +80,7 @@ id = "FILE-215-11"
 target = "RAW: lossy DNG, highlight modes, .xmp sidecars, RAW prefs wired, per-camera corpus"
 status = "partial"
 issue = 215
-note = "Lossy DNG decodes (raw sensor.rs, compression 34892, tests/dng.rs). Workflow Options applied on open (engine raw_workflow.rs: colour space, bit depth, resolution; in the background open job and the UI open paths). Camera Raw settings .xmp load/save in the dialog (io camera_raw_xmp.rs). Missing: .xmp sidecars read on open, highlight modes, Open as Smart Object / Sharpen For / Apply Auto Tone, per-camera corpus"
+note = "Lossy DNG decodes (raw sensor.rs, compression 34892, tests/dng.rs). Workflow Options applied on open (engine raw_workflow.rs: colour space, bit depth, resolution; in the background open job and the UI open paths). Camera Raw settings .xmp: Load Settings… / Save Settings… in the dialog, and a raw file's .xmp sidecar starts the dialog when it opens (camera_raw_ui.rs, io camera_raw_xmp.rs; absolute Temperature/Tint ignored). Missing: highlight modes, Open as Smart Object / Sharpen For / Apply Auto Tone, per-camera corpus"
 
 [[item]]
 id = "FILE-215-12"

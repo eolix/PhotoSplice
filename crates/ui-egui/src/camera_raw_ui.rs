@@ -683,8 +683,61 @@ fn finish(app: &mut PhotospliceApp, ctx: &egui::Context, action: Option<&str>) {
             }
         }
         Some("cancel") => cancel(app, ctx),
+        Some("load") => {
+            let r = load_settings(app);
+            report(app, r);
+        }
+        Some("save") => {
+            let r = save_settings(app);
+            report(app, r);
+        }
         _ => {}
     }
+}
+
+fn report(app: &mut PhotospliceApp, r: Result<(), String>) {
+    if let Err(e) = r {
+        app.ui.status = e;
+        app.ui.status_error = true;
+    }
+}
+
+/// `bytes`, a Camera Raw settings file, over the dialog's settings as one undoable edit; the
+/// settings PhotoSplice has no control for are named in the status line.
+pub(crate) fn apply_settings_file(app: &mut PhotospliceApp, name: &str, bytes: &[u8]) -> Result<(), String> {
+    let d = app.camera_raw.as_mut().ok_or("Camera Raw closed")?;
+    let mut p = d.params.clone();
+    let report = photosplice_io::camera_raw_xmp::load(&mut p, bytes).map_err(|e| format!("{name}: {e}"))?;
+    let before = std::mem::replace(&mut d.params, p);
+    d.remember(before);
+    d.dirty = true;
+    app.ui.status = if report.ignored.is_empty() {
+        crate::i18n::fmt(tl!("Loaded settings from {name}"), &[("name", name)])
+    } else {
+        crate::i18n::fmt(tl!("Loaded settings from {name}; not applied: {ignored}"), &[("name", name), ("ignored", &report.ignored.join(", "))])
+    };
+    app.ui.status_error = false;
+    Ok(())
+}
+
+/// Load Settings…: a settings `.xmp` over the dialog's settings.
+fn load_settings(app: &mut PhotospliceApp) -> Result<(), String> {
+    app.pick_file_bytes_filtered(&["xmp"], |app, name, bytes| apply_settings_file(app, &name, &bytes).map(|()| serde_json::Value::Null)).map(|_| ())
+}
+
+/// Save Settings…: the dialog's settings as a settings `.xmp` (Reference's Camera Raw reads it).
+fn save_settings(app: &mut PhotospliceApp) -> Result<(), String> {
+    let d = app.camera_raw.as_ref().ok_or("Camera Raw closed")?;
+    let text = photosplice_io::camera_raw_xmp::save(&d.params).into_bytes();
+    let name = app.session.active().map(|st| st.doc.name.clone()).unwrap_or_default();
+    let stem = name.rsplit_once('.').map_or(name.as_str(), |(a, _)| a).trim().to_string();
+    let stem = if stem.is_empty() { "Camera Raw Settings".to_string() } else { stem };
+    app.pick_save(&format!("{stem}.xmp"), move |app, path| {
+        let write = app.services.write.as_mut().ok_or("no writer configured")?;
+        write(&path, &text)?;
+        Ok(serde_json::json!({"path": path}))
+    })
+    .map(|_| ())
 }
 
 /// The dialog's contents in `size` points of `ui`: the preview, the panels and the footer.
@@ -911,6 +964,13 @@ fn body(app: &mut PhotospliceApp, ui: &mut egui::Ui, size: egui::Vec2) -> Option
     vu.spacing_mut().item_spacing.x = 14.0;
     widgets::checkbox(&mut vu, &mut d.show_before, tl!("Before (Y)"));
     vu.label(egui::RichText::new(format!("{:.0} ms", d.render_ms)).color(t.text_faint));
+    // Camera Raw's Load Settings… / Save Settings… (settings `.xmp` files, `camera_raw_xmp`).
+    if widgets::secondary_button(&mut vu, tl!("Load Settings…"), 0.0).clicked() {
+        return_action = Some("load");
+    }
+    if widgets::secondary_button(&mut vu, tl!("Save Settings…"), 0.0).clicked() {
+        return_action = Some("save");
+    }
 
     if !pointer
         && let Some(origin) = d.edit_origin.take()
@@ -1036,9 +1096,37 @@ fn open_pending(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 d.opened_file = Some(id);
                 d.layer_name = app.session.active().map(|s| s.doc.name.clone()).unwrap_or_default();
             }
+            // Settings saved beside the raw (Camera Raw's `.xmp` sidecar) start the dialog.
+            #[cfg(not(target_arch = "wasm32"))]
+            if let Some(sidecar) = app.session.active().and_then(|st| st.path.clone()).and_then(|p| sidecar_of(&p))
+                && let Ok(bytes) = std::fs::read(&sidecar)
+            {
+                let name = sidecar.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                if let Err(e) = apply_settings_file(app, &name, &bytes) {
+                    app.ui.status = e;
+                    app.ui.status_error = true;
+                }
+            }
         }
         Err(e) => app.ui.status = e,
     }
+}
+
+/// The settings sidecar Camera Raw keeps beside a raw file: its name with `.xmp` for the
+/// extension (`IMG_0001.CR2` → `IMG_0001.xmp`), when that file exists. DNG keeps its settings
+/// inside and has none.
+#[cfg(not(target_arch = "wasm32"))]
+fn sidecar_of(raw: &str) -> Option<std::path::PathBuf> {
+    let p = std::path::Path::new(raw);
+    if p.extension().is_some_and(|e| e.eq_ignore_ascii_case("dng") || e.eq_ignore_ascii_case("xmp")) {
+        return None;
+    }
+    let side = p.with_extension("xmp");
+    if side.is_file() {
+        return Some(side);
+    }
+    let upper = p.with_extension("XMP");
+    upper.is_file().then_some(upper)
 }
 
 /// Cancel: close the dialog; on a camera file being opened, close the file too (as Photoshop).
@@ -1069,6 +1157,41 @@ fn hue_color(h: f32) -> Color32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Load Settings… applies a Camera Raw settings file over the dialog's settings as one edit
+    /// Ctrl+Z takes back, and Save Settings…' text reads back as the same settings.
+    #[test]
+    fn settings_files_load_over_the_dialog_and_undo() {
+        let mut app = PhotospliceApp::new(photosplice_engine::Session::new(), Default::default());
+        let ctx = egui::Context::default();
+        app.run("file.new", json!({"width": 32, "height": 24})).unwrap();
+        app.run("layer.new.layer", json!({})).unwrap();
+        app.run("edit.fill", json!({"color": "#808080"})).unwrap();
+        menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"exposure": 0.7, "contrast": 25}}})).unwrap().unwrap();
+        let saved = photosplice_io::camera_raw_xmp::save(&app.camera_raw.as_ref().unwrap().params);
+        menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"set": {"exposure": -1.0, "contrast": 0}}})).unwrap().unwrap();
+        apply_settings_file(&mut app, "look.xmp", saved.as_bytes()).unwrap();
+        let d = app.camera_raw.as_mut().unwrap();
+        assert_eq!((d.params.exposure, d.params.contrast), (0.7, 25.0));
+        assert!(d.undo_edit());
+        assert_eq!(d.params.exposure, -1.0);
+        assert!(apply_settings_file(&mut app, "junk.xmp", b"not xmp").is_err());
+    }
+
+    /// A raw's sidecar is its name with `.xmp`; DNG has none, and a missing file is none.
+    #[test]
+    fn the_sidecar_is_the_raws_name_with_xmp() {
+        let dir = std::env::temp_dir().join(format!("photosplice-sidecar-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let raw = dir.join("IMG_0001.CR2");
+        let side = dir.join("IMG_0001.xmp");
+        std::fs::write(&side, b"x").unwrap();
+        assert_eq!(sidecar_of(&raw.to_string_lossy()), Some(side.clone()));
+        assert_eq!(sidecar_of(&dir.join("IMG_0001.dng").to_string_lossy()), None);
+        assert_eq!(sidecar_of(&dir.join("IMG_0002.NEF").to_string_lossy()), None);
+        let _ = std::fs::remove_file(&side);
+        let _ = std::fs::remove_dir(&dir);
+    }
 
     #[test]
     fn dialog_drives_the_engine() {
