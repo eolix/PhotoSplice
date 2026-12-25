@@ -139,6 +139,69 @@ fn owns(tool: Tool) -> bool {
     matches!(tool, Tool::DirectSelection | Tool::ConvertPoint)
 }
 
+/// `path` without the anchors at `gone` (`[subpath, knot]`), as Reference's Delete with Direct
+/// Selection removes them: each anchor goes with the segments that touch it, so the path opens
+/// there rather than joining the neighbours (the Delete Anchor Point tool's edit). What's left of
+/// a subpath is its runs of consecutive kept anchors, each an open subpath; a closed subpath's
+/// run wraps around its start. A subpath with nothing deleted is unchanged.
+pub(crate) fn without_anchors(path: &Path, gone: &[[usize; 2]]) -> Path {
+    let mut subpaths = Vec::new();
+    for (s, sp) in path.subpaths.iter().enumerate() {
+        let n = sp.knots.len();
+        let keep: Vec<bool> = (0..n).map(|k| !gone.contains(&[s, k])).collect();
+        if keep.iter().all(|&k| k) {
+            subpaths.push(sp.clone());
+            continue;
+        }
+        // Walk from just after a deleted anchor, so a closed subpath's wrapping run stays whole.
+        let start = if sp.closed { keep.iter().position(|&k| !k).map_or(0, |d| d + 1) } else { 0 };
+        let mut run = Vec::new();
+        for i in 0..n {
+            let k = if sp.closed { (start + i) % n } else { i };
+            match (keep.get(k), sp.knots.get(k)) {
+                (Some(true), Some(knot)) => run.push(*knot),
+                _ if !run.is_empty() => subpaths.push(photosplice_doc::vector::Subpath { closed: false, knots: std::mem::take(&mut run), op: sp.op }),
+                _ => {}
+            }
+        }
+        if !run.is_empty() {
+            subpaths.push(photosplice_doc::vector::Subpath { closed: false, knots: run, op: sp.op });
+        }
+    }
+    Path { subpaths, ..path.clone() }
+}
+
+/// What ⌫ / Delete would leave with Direct Selection: the selected anchors' path and what's left
+/// of it; `None` when no anchor of a shown path is selected.
+pub(crate) fn anchor_deletion(app: &PhotospliceApp) -> Option<(PathRef, Path)> {
+    let ds = &app.ui.direct_selection;
+    if app.ui.tool != Tool::DirectSelection || ds.anchors.is_empty() {
+        return None;
+    }
+    let (target, path) = candidates(app).into_iter().find(|(r, _)| Some(*r) == ds.target)?;
+    let left = without_anchors(&path, &ds.anchors);
+    (left != path).then_some((target, left))
+}
+
+/// ⌫ / Delete with Direct Selection and anchors selected: they go ([`without_anchors`]) in one
+/// step, and the work path goes when none are left. `None` when there's nothing to delete, so
+/// the key does what it otherwise does. It used to reach Edit › Clear, which with no pixel
+/// selection deletes the layer: deleting one anchor of a shape deleted the whole shape layer.
+pub(crate) fn delete_selected_anchors(app: &mut PhotospliceApp) -> Option<Result<(), String>> {
+    let (target, left) = anchor_deletion(app)?;
+    let r = if left.is_empty() && target == PathRef::Work {
+        app.run("path.delete", json!({"name": "work"}))
+    } else {
+        let mut p = target.params();
+        p["path"] = photosplice_engine::vector_cmds::path_json(&left);
+        p["action"] = json!("delete");
+        app.run("path.pen", p)
+    };
+    app.ui.direct_selection.anchors.clear();
+    app.ui.direct_selection.segment = None;
+    Some(r.map(|_| ()))
+}
+
 /// Does the canvas draw Direct Selection's overlay instead of the plain path outlines? The Add /
 /// Delete Anchor Point tools show it too: they edit the same paths. So does the Pen with ⌥ held
 /// (Convert Point), so the anchors it converts can be seen.
@@ -148,10 +211,10 @@ pub fn shows(app: &PhotospliceApp, mods: Modifiers) -> bool {
 }
 
 /// The paths Direct Selection edits, front first: the targeted vector mask or the active shape
-/// layer's path, then the work path.
+/// layer's path, then the work path while it's shown (selected in the Paths panel).
 pub(crate) fn candidates(app: &PhotospliceApp) -> Vec<(PathRef, Path)> {
     let layer = crate::vector_ui::targeted_vector_mask(app).or_else(|| crate::vector_ui::active_shape_path(app));
-    let work = app.session.active().and_then(|st| st.doc.work_path.clone());
+    let work = crate::vector_ui::shown_work_path(app);
     layer.map(|(id, p)| (PathRef::Layer(id), p)).into_iter().chain(work.map(|p| (PathRef::Work, p))).collect()
 }
 

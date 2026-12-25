@@ -453,6 +453,19 @@ pub fn handle(app: &mut PhotospliceApp, ctx: &egui::Context) {
         crate::pen_tool::end(app);
         return;
     }
+    // Direct Selection's selected anchors: ⌫/Delete deletes them, as in the reference, never
+    // Edit › Clear (which deletes the layer when there's no pixel selection).
+    if focus != Focus::DeletingWidget && crate::direct_select::anchor_deletion(app).is_some() {
+        let mods = ctx.input(|i| i.modifiers);
+        if !mods.command && !mods.ctrl && !mods.shift && !mods.alt && ctx.input_mut(|i| i.consume_key(mods, Key::Backspace) || i.consume_key(mods, Key::Delete))
+        {
+            if let Some(Err(e)) = crate::direct_select::delete_selected_anchors(app) {
+                app.ui.status = e;
+                app.ui.status_error = true;
+            }
+            return;
+        }
+    }
     // A finished work path shown by the Pen or Path Selection: ⌫/Delete deletes it, as in
     // the reference (#5702), never Edit › Clear on the pixels under it.
     if focus != Focus::DeletingWidget && crate::vector_ui::delete_key_deletes_work_path(app) {

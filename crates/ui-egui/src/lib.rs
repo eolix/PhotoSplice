@@ -774,6 +774,9 @@ pub struct PhotospliceApp {
     /// The OS clipboard was already read for the paste in flight (Edit › Paste positions it first),
     /// so `run` doesn't read it a second time.
     pub(crate) clip_read_for_paste: bool,
+    /// The active document as of the last frame (index, document count): when it changes, the
+    /// Paths panel's selection, which belongs to a document in Reference, is cleared.
+    paths_doc: (Option<usize>, usize),
     /// Pointer position over the canvas (document px), for the Info panel and status bar.
     pub(crate) hover_doc: Option<[f64; 2]>,
     /// Layer hovered in the Layers panel, outlined on the canvas.
@@ -858,6 +861,7 @@ pub struct PhotospliceApp {
 
 impl PhotospliceApp {
     pub fn new(session: Session, services: Services) -> Self {
+        let (session_active, session_docs) = (session.active_index(), session.documents().len());
         let mut app = Self {
             session,
             ui: UiState::default(),
@@ -952,6 +956,7 @@ impl PhotospliceApp {
             os_clip_sig: None,
             clip_external: false,
             clip_read_for_paste: false,
+            paths_doc: (session_active, session_docs),
             transform_preview: None,
             move_mods: Default::default(),
             nudge_bundle: Default::default(),
@@ -1091,6 +1096,29 @@ impl PhotospliceApp {
         result
     }
 
+    /// Did the command that ran since `before` (the active document's index and document) make or
+    /// change the active document's work path? A different document now active isn't a change.
+    fn work_path_changed(&self, before: Option<(Option<usize>, std::sync::Arc<photosplice_doc::Document>)>) -> bool {
+        let Some(st) = self.session.active() else { return false };
+        match before {
+            Some((index, doc)) => {
+                index == self.session.active_index() && !std::sync::Arc::ptr_eq(&doc, &st.doc) && doc.work_path != st.doc.work_path && st.doc.work_path.is_some()
+            }
+            None => false,
+        }
+    }
+
+    /// Clears the Paths panel's selection when another document becomes active (a tab click, a
+    /// file opened or closed): in Reference each document has its own, and a newly opened one
+    /// has none, so a work path saved in it stays hidden ([`vector_ui::work_path_shown`]).
+    pub(crate) fn track_paths_document(&mut self) {
+        let now = (self.session.active_index(), self.session.documents().len());
+        if now != self.paths_doc {
+            self.paths_doc = now;
+            self.ui.selected_path = None;
+        }
+    }
+
     fn run_command(&mut self, id: &str, params: Value) -> Result<Value, String> {
         if matches!(id, "paint.setSymmetry" | "paint.symmetryFromPath" | "paint.symmetryDisable") {
             self.ui.symmetry_transform = None;
@@ -1162,6 +1190,7 @@ impl PhotospliceApp {
         if id == "file.new" && self.ui.pen.drawing() {
             pen_tool::end(self);
         }
+        let doc_before = self.session.active().map(|st| (self.session.active_index(), st.doc.clone()));
         let r = if id == "actions.play" {
             actions::play(self, &params)
         } else if photosplice_engine::actions_cmds::shell_view_command(id) {
@@ -1169,6 +1198,11 @@ impl PhotospliceApp {
         } else {
             jobs_ui::run(self, id, params)
         };
+        if r.is_ok() && self.work_path_changed(doc_before) {
+            // A work path a command makes or changes (the Pen, Make Work Path, Create Work Path…)
+            // is the selected, shown one, as in Reference.
+            self.ui.selected_path = Some("work".into());
+        }
         let creates_adjustment_or_fill = id.starts_with("layer.newAdjustmentLayer.") || id.starts_with("layer.newFillLayer.");
         if r.is_ok() && (ADDS_LAYER_MASK.contains(&id) || creates_adjustment_or_fill) {
             // Adding a layer mask targets it, as in Photoshop (#2166).
@@ -2021,6 +2055,7 @@ impl eframe::App for PhotospliceApp {
             self.automation_input = false;
             return;
         }
+        self.track_paths_document();
         let t0 = gpu_canvas::now_ms();
         self.perf.frame_refresh_ms = 0.0;
         self.stroke_trace.cpu_prev(frame.info().cpu_usage);

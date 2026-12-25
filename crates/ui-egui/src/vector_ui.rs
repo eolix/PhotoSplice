@@ -285,7 +285,7 @@ pub(crate) fn delete_key_deletes_work_path(app: &PhotospliceApp) -> bool {
 }
 
 /// The path Path Selection edits: the targeted vector mask, the active shape layer's path, else
-/// the work path.
+/// the work path while it's shown ([`work_path_shown`]).
 fn target_path(app: &PhotospliceApp) -> Option<(PathTarget, Path)> {
     if let Some((id, p)) = targeted_vector_mask(app) {
         return Some((PathTarget::VectorMask(id), p));
@@ -293,7 +293,22 @@ fn target_path(app: &PhotospliceApp) -> Option<(PathTarget, Path)> {
     if let Some((id, p)) = active_shape_path(app) {
         return Some((PathTarget::Shape(id), p));
     }
-    app.session.active()?.doc.work_path.clone().map(|p| (PathTarget::Work, p))
+    shown_work_path(app).map(|p| (PathTarget::Work, p))
+}
+
+/// Is the work path on the canvas, for the path tools to show and edit? Only while it's selected
+/// in the Paths panel or the Pen is drawing on it, as in Reference: a work path saved in a file
+/// stays hidden until its row is clicked, and one a command makes or changes is selected
+/// ([`PhotospliceApp::run`]). It used to be drawn whenever there was one, so a file's leftover
+/// work path showed as a ghost outline no panel row seemed to own, and Delete on its anchors hit
+/// the selected shape layer, the path the tools edit first.
+pub(crate) fn work_path_shown(app: &PhotospliceApp) -> bool {
+    app.ui.selected_path.as_deref() == Some("work") || app.ui.pen.active.is_some_and(|a| a.target == crate::direct_select::PathRef::Work)
+}
+
+/// The work path, while [`work_path_shown`].
+pub(crate) fn shown_work_path(app: &PhotospliceApp) -> Option<Path> {
+    work_path_shown(app).then(|| app.session.active().and_then(|st| st.doc.work_path.clone())).flatten()
 }
 
 /// Edit › Free Transform Path (⌘T with Path Selection or Direct Selection): the path the
@@ -533,7 +548,7 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, xf: &ViewXfor
     } else if paths {
         // Paths remain visible as outlines with any tool. Path Selection adds anchor squares; Direct
         // Selection has its own overlay above.
-        if let Some(wp) = &doc.work_path {
+        if let Some(wp) = doc.work_path.as_ref().filter(|_| work_path_shown(app)) {
             draw_path(wp, tool == Tool::PathSelection);
         }
         let st = app.session.active();
@@ -1478,6 +1493,44 @@ mod tests {
         });
         out.textures_delta.clear();
         out.shapes.len()
+    }
+
+    #[test]
+    fn a_work_path_shows_only_while_selected_in_the_paths_panel() {
+        // A file saved with a work path (an earlier outline of a shape) showed it as a ghost on
+        // every tool, and Delete on its anchors deleted the selected shape layer's path instead.
+        let ctx = egui::Context::default();
+        let mut app = app();
+        let path = json!({"subpaths": [{"closed": true, "knots": [
+            {"anchor": [10, 10], "in": [10, 10], "out": [10, 10]},
+            {"anchor": [80, 10], "in": [80, 10], "out": [80, 10]},
+            {"anchor": [80, 80], "in": [80, 80], "out": [80, 80]}
+        ]}]});
+        app.ui.tool = Tool::PathSelection;
+        app.run("path.set", json!({"name": "work", "path": path})).unwrap();
+        assert_eq!(app.ui.selected_path.as_deref(), Some("work"), "a work path a command makes is selected");
+        assert!(work_path_shown(&app) && overlay_shapes(&app, &ctx) > 0);
+        assert!(delete_key_deletes_work_path(&app));
+
+        // Another document and back: the Paths panel selection is the document's, so it's gone.
+        app.run("file.new", json!({"width": 32, "height": 32})).unwrap();
+        app.track_paths_document();
+        assert!(app.session.set_active(0));
+        app.track_paths_document();
+        assert_eq!(app.ui.selected_path, None);
+        assert!(app.session.active().unwrap().doc.work_path.is_some(), "the work path is kept");
+        for tool in [Tool::Pen, Tool::PathSelection, Tool::DirectSelection, Tool::Rectangle] {
+            app.ui.tool = tool;
+            assert_eq!(overlay_shapes(&app, &ctx), 0, "{tool:?}: an unselected work path isn't drawn");
+        }
+        app.ui.tool = Tool::PathSelection;
+        assert!(!delete_key_deletes_work_path(&app));
+        assert!(!crate::direct_select::candidates(&app).iter().any(|(r, _)| *r == crate::direct_select::PathRef::Work));
+
+        // Clicking its row shows it again, for the tools to edit.
+        app.ui.selected_path = Some("work".into());
+        assert!(overlay_shapes(&app, &ctx) > 0);
+        assert!(crate::direct_select::candidates(&app).iter().any(|(r, _)| *r == crate::direct_select::PathRef::Work));
     }
 
     #[test]

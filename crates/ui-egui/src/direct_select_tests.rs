@@ -337,3 +337,52 @@ fn shift_locks_an_anchor_drag_to_45_degrees() {
     drag(&mut app, [130.0, 70.0], [140.0, 73.0], Modifiers::NONE);
     assert_eq!(anchor(&app, 0), Point::new(140.0, 73.0));
 }
+
+/// Delete with Direct Selection removes the selected anchors and the segments touching them, as
+/// in Reference: the path opens there. It used to reach Edit › Clear, which deleted the layer.
+#[test]
+fn delete_removes_the_selected_anchors_not_the_shape_layer() {
+    let mut app = app(Tool::DirectSelection);
+    let id = app.run("shape.create", json!({"kind": "rect", "rect": [20, 20, 60, 60], "fill": "#3070c0"})).unwrap()["layer"].as_u64().unwrap();
+    let layers = app.session.active().unwrap().doc.layers.len();
+    click(&mut app, [80.0, 80.0], Modifiers::NONE);
+    assert_eq!(app.ui.direct_selection.target, Some(PathRef::Layer(id)));
+    assert_eq!(app.ui.direct_selection.anchors, vec![[0, 2]]);
+    let n = steps(&app);
+    assert_eq!(super::delete_selected_anchors(&mut app), Some(Ok(())));
+    assert_eq!(app.session.active().unwrap().doc.layers.len(), layers, "the shape layer stays");
+    let info = app.run("shape.info", json!({"layer": id})).unwrap();
+    let sub = &info["path"]["subpaths"];
+    assert_eq!(sub.as_array().map(Vec::len), Some(1));
+    assert_eq!(sub[0]["closed"], json!(false), "the path opens where the anchor was");
+    let anchors: Vec<_> = sub[0]["knots"].as_array().unwrap().iter().map(|k| k["anchor"].clone()).collect();
+    assert_eq!(anchors, vec![json!([20.0, 80.0]), json!([20.0, 20.0]), json!([80.0, 20.0])], "from the anchor after the gap around");
+    assert_eq!(steps(&app), n + 1, "one history step");
+    assert!(app.ui.direct_selection.anchors.is_empty());
+    assert_eq!(super::delete_selected_anchors(&mut app), None, "nothing selected: the key does what it otherwise does");
+}
+
+#[test]
+fn deleting_anchors_splits_and_drops_what_they_held() {
+    let mut app = app(Tool::DirectSelection);
+    with_path(&mut app);
+    let square = work(&app);
+    let pts = |p: &Path| -> Vec<(bool, Vec<[f64; 2]>)> {
+        p.subpaths.iter().map(|s| (s.closed, s.knots.iter().map(|k| [k.anchor.x, k.anchor.y]).collect())).collect()
+    };
+    // Two opposite corners of the closed square: two open runs of one anchor each.
+    assert_eq!(pts(&super::without_anchors(&square, &[[0, 0], [0, 2]])), vec![(false, vec![[120.0, 40.0]]), (false, vec![[40.0, 120.0]])]);
+    // Nothing of this subpath selected: unchanged, still closed.
+    assert_eq!(super::without_anchors(&square, &[[1, 0], [0, 9]]), square);
+    // An open path loses its middle: the two ends stay as separate runs.
+    let open = Path::new(vec![photosplice_doc::vector::Subpath::polyline(&[(0.0, 0.0), (10.0, 0.0), (20.0, 0.0), (30.0, 0.0)])]);
+    assert_eq!(pts(&super::without_anchors(&open, &[[0, 1]])), vec![(false, vec![[0.0, 0.0]]), (false, vec![[20.0, 0.0], [30.0, 0.0]])]);
+    // Every anchor of the work path: it goes.
+    click(&mut app, [40.0, 40.0], Modifiers::NONE);
+    for at in [[120.0, 40.0], [120.0, 120.0], [40.0, 120.0]] {
+        click(&mut app, at, Modifiers::SHIFT);
+    }
+    assert_eq!(app.ui.direct_selection.anchors.len(), 4);
+    assert_eq!(super::delete_selected_anchors(&mut app), Some(Ok(())));
+    assert!(app.session.active().unwrap().doc.work_path.is_none());
+}
