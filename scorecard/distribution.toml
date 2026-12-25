@@ -64,9 +64,9 @@ note = "No bug report dialog in crates"
 [[item]]
 id = "DIST-220-4"
 target = "Translation coverage per language reported by xtask; RTL layout for Arabic and Hebrew"
-status = "missing"
+status = "partial"
 issue = 220
-note = "No per-language coverage report in xtask (i18n-coverage was not taken); RTL languages mirror the shell (`direction.rs`), not yet panel interiors or dialogs"
+note = "`cargo xtask i18n` reports each catalogue's share of the tl! strings (`--missing <code>` lists the gaps); RTL languages mirror the shell (`direction.rs`), not yet panel interiors or dialogs"
 
 [[item]]
 id = "DIST-220-5"
