@@ -65,7 +65,8 @@ pub(crate) fn has_paintable(s: &Session) -> std::result::Result<(), String> {
     }
 }
 
-/// Surface a paint command writes to: the layer's pixels, or its mask with `"target":"mask"`.
+/// Surface a paint command writes to: the layer's pixels, or its mask with `"target":"mask"`
+/// (the smart filter mask with `"target":"filterMask"`).
 pub(crate) fn paint_surface<'a>(doc: &'a mut Document, id: LayerId, p: &Value) -> Result<&'a mut photosplice_raster::Surface> {
     if is_mask_target(p) {
         check_all_unlocked(doc, id)?;
@@ -74,10 +75,46 @@ pub(crate) fn paint_surface<'a>(doc: &'a mut Document, id: LayerId, p: &Value) -
     }
     let l = doc.layer_mut(id).ok_or(EngineError::NoLayer(id))?;
     if is_mask_target(p) {
-        l.mask.as_mut().map(|m| &mut m.surface).ok_or_else(|| EngineError::Other("layer has no mask".into()))
+        target_mask_mut(l, p).map(|m| &mut m.surface)
     } else {
         l.surface_mut().ok_or_else(|| EngineError::Other("not a pixel layer".into()))
     }
+}
+
+/// The mask a mask-targeted command (`"target":"mask"` or `"filterMask"`) edits on `l`: its layer
+/// mask, or its smart filter mask. A smart object with smart filters always has a filter mask in
+/// Reference (white, every filter showing); ours is made that way the first time it is edited.
+pub(crate) fn target_mask_mut<'a>(l: &'a mut Layer, p: &Value) -> Result<&'a mut LayerMask> {
+    if !is_filter_mask_target(p) {
+        return l.mask.as_mut().ok_or_else(|| EngineError::Other("layer has no mask".into()));
+    }
+    let LayerContent::Smart(sm) = &mut l.content else {
+        return Err(EngineError::Other("the layer is not a smart object, so it has no filter mask".into()));
+    };
+    if sm.smart_filters.is_empty() {
+        return Err(EngineError::Other("the smart object has no smart filters, so it has no filter mask".into()));
+    }
+    Ok(sm.filter_mask.get_or_insert_with(LayerMask::reveal_all))
+}
+
+/// [`target_mask_mut`] without making a filter mask: `None` while the smart object has none yet
+/// (it reveals everything).
+pub(crate) fn target_mask<'a>(l: &'a Layer, p: &Value) -> Option<&'a LayerMask> {
+    if !is_filter_mask_target(p) {
+        return l.mask.as_ref();
+    }
+    match &l.content {
+        LayerContent::Smart(sm) => sm.filter_mask.as_ref(),
+        _ => None,
+    }
+}
+
+/// Whether `l` has the mask `p` targets, or can make it (a smart filter mask).
+pub(crate) fn has_target_mask(l: &Layer, p: &Value) -> bool {
+    if !is_filter_mask_target(p) {
+        return l.mask.is_some();
+    }
+    matches!(&l.content, LayerContent::Smart(sm) if !sm.smart_filters.is_empty())
 }
 
 fn check_all_unlocked(doc: &Document, id: LayerId) -> Result<()> {
@@ -100,7 +137,13 @@ pub(crate) fn check_pixels_unlocked(doc: &Document, id: LayerId) -> Result<()> {
 }
 
 pub(crate) fn is_mask_target(p: &Value) -> bool {
-    p.get("target").and_then(Value::as_str) == Some("mask")
+    matches!(p.get("target").and_then(Value::as_str), Some("mask" | "filterMask"))
+}
+
+/// The params target the active smart object's filter mask (`"target":"filterMask"`), which mask
+/// targets otherwise treat like a layer mask.
+pub(crate) fn is_filter_mask_target(p: &Value) -> bool {
+    p.get("target").and_then(Value::as_str) == Some("filterMask")
 }
 
 fn can_undo(s: &Session) -> std::result::Result<(), String> {
@@ -392,7 +435,7 @@ fn destructive_adjust(s: &mut Session, label: &str, adj: Adjustment, p: &Value) 
         return s.edit(label, |doc, _| {
             let sel = doc.selection.clone();
             let l = doc.layer_mut(id).ok_or(EngineError::NoLayer(id))?;
-            let mask = l.mask.as_mut().ok_or_else(|| EngineError::Other("layer has no mask".into()))?;
+            let mask = target_mask_mut(l, p)?;
             pixels::adjust_mask(&mut mask.surface, &adj, sel.as_ref());
             Ok(Value::Null)
         });

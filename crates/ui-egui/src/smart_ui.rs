@@ -81,6 +81,7 @@ pub fn filter_rows(app: &mut PhotospliceApp, ui: &mut egui::Ui, l: &Layer, depth
     let indent = 30.0 + depth as f32 * 14.0 + 34.0;
     let Some(st) = app.session.active() else { return };
     let (active, doc) = (st.active_layer == Some(l.id), st.doc.id);
+    let filter_mask_targeted = st.channel_view.target == photosplice_engine::channel_cmds::ChannelTarget::FilterMask;
     let picked = ui.ctx().data(|d| d.get_temp::<FilterDrag>(selected_key(doc)));
     let rows = std::iter::once(None).chain((0..sm.smart_filters.len()).rev().map(Some));
     for index in rows {
@@ -130,6 +131,23 @@ pub fn filter_rows(app: &mut PhotospliceApp, ui: &mut egui::Ui, l: &Layer, depth
             let sw = Rect::from_center_size(pos2(x - 12.0, rect.center().y), vec2(14.0, 10.0));
             ui.painter().rect_filled(sw, 1.0, if sm.filter_mask.as_ref().is_some_and(|m| m.enabled) { Color32::from_gray(200) } else { Color32::WHITE });
             ui.painter().rect_stroke(sw, 1.0, Stroke::new(1.0, t.field_border), egui::StrokeKind::Inside);
+            // The filter mask thumbnail: a click targets the mask (brushes, fills, filters and
+            // adjustments edit it, framed like a targeted layer mask), ⌘-click loads it as a
+            // selection, as in Reference.
+            if active && filter_mask_targeted {
+                crate::mask_thumbs_ui::paint_brackets(ui.painter(), sw, t.text);
+            }
+            let sw_resp = ui.interact(sw.expand(3.0), ui.id().with(("sf-mask", l.id.0)), Sense::click()).on_hover_text(tl!("Filter mask"));
+            if sw_resp.clicked() {
+                if !active {
+                    actions.push(("layer.select".into(), json!({"layer": l.id.0})));
+                }
+                if ui.input(|i| i.modifiers.command) {
+                    actions.push(("select.loadSelection".into(), json!({"channel": "filterMask"})));
+                } else {
+                    actions.push(("channel.target".into(), json!({"channel": "filterMask"})));
+                }
+            }
         }
         ui.painter().text(pos2(x, rect.center().y), Align2::LEFT_CENTER, &name, egui::FontId::proportional(11.5), if on { t.text_dim } else { t.text_faint });
         resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, selected, &name));
@@ -328,9 +346,39 @@ pub fn confirm_command(fields: &serde_json::Map<String, Value>, command: String,
     }
 }
 
+/// Clicking the layer or a layer mask thumbnail takes the target off the smart filter mask.
+pub(crate) fn leave_filter_mask(app: &mut PhotospliceApp) {
+    let Some(st) = app.session.active_mut() else { return };
+    if st.channel_view.target == photosplice_engine::channel_cmds::ChannelTarget::FilterMask {
+        st.channel_view.target = photosplice_engine::channel_cmds::ChannelTarget::Composite;
+        app.session.sync_tools_mask_target();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The Smart Filters row's mask thumbnail targets the filter mask: canvas brushes paint it,
+    /// and clicking the layer thumbnail goes back to the pixels with the pixel colours.
+    #[test]
+    fn the_filter_mask_target_paints_the_mask_and_hands_back_to_the_pixels() {
+        use photosplice_engine::channel_cmds::ChannelTarget;
+        let mut s = photosplice_engine::Session::new();
+        s.execute("file.new", json!({"width": 32, "height": 24})).unwrap();
+        s.execute("layer.new.layer", json!({})).unwrap();
+        s.execute("edit.fill", json!({"contents": "color", "color": "#336699"})).unwrap();
+        s.execute("layer.smartObjects.convertToSmartObject", json!({})).unwrap();
+        s.execute("filter.blur.gaussianBlur", json!({"radius": 2})).unwrap();
+        let mut app = PhotospliceApp::new(s, crate::Services::default());
+        app.run("channel.target", json!({"channel": "filterMask"})).unwrap();
+        assert_eq!(crate::canvas::paint_target(&app), json!("filterMask"));
+        assert!(app.session.tools.mask_targeted);
+        leave_filter_mask(&mut app);
+        assert_eq!(app.session.active().unwrap().channel_view.target, ChannelTarget::Composite);
+        assert_eq!(crate::canvas::paint_target(&app), json!("pixels"));
+        assert!(!app.session.tools.mask_targeted);
+    }
 
     /// A pixel layer, a shape layer and a smart object, in that order.
     fn layers() -> [Layer; 3] {

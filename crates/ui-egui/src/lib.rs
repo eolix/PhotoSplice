@@ -2303,7 +2303,9 @@ impl PhotospliceApp {
                 self.ui.properties_layer = None;
             }
         }
-        let mask = self.layer_mask_targeted();
+        // A targeted smart filter mask takes the mask colours too.
+        let filter_mask = self.session.active().is_some_and(|st| st.channel_view.target == photosplice_engine::channel_cmds::ChannelTarget::FilterMask);
+        let mask = self.layer_mask_targeted() || filter_mask;
         self.session.tools.target_mask(mask);
     }
 

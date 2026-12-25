@@ -183,6 +183,10 @@ pub fn lone_target<'a>(doc: &'a Document, layer: Option<LayerId>, p: &Value) -> 
     match crate::channel_cmds::target_of(p) {
         Target::Pixels => Ok(None),
         Target::Mask => {
+            if crate::commands::is_filter_mask_target(p) {
+                // It follows the smart object it masks.
+                return Err(EngineError::Other("a filter mask is transformed with its smart object, not by itself".into()));
+            }
             let id = layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
             let l = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
             let m = l.mask.as_ref().ok_or_else(|| EngineError::Other("layer has no mask".into()))?;

@@ -1,6 +1,7 @@
 use super::*;
 
 mod edge_coverage;
+mod filter_mask_paint;
 mod replace_fit;
 mod selection;
 mod stack_cache;

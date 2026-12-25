@@ -22,9 +22,9 @@ note = "smart_map.rs: 43 filters (blurs incl. Surface/Smart/Radial, Distort incl
 [[item]]
 id = "FILE-215-3"
 target = "Filter mask can be painted directly, with undo"
-status = "missing"
+status = "done"
 issue = 215
-note = "smart_cmds.rs:382 mask only from the selection"
+note = "`\"target\":\"filterMask\"` (or the Smart Filters row's mask thumbnail) routes brushes, fills, gradients, filters and adjustments to the filter mask; `Session::edit` re-renders in the same step (`smart_cmds::rerender_edited_filter_masks`)"
 
 [[item]]
 id = "FILE-215-4"

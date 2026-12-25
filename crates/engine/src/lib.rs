@@ -670,7 +670,7 @@ impl Session {
     }
 
     pub fn sync_tools_mask_target(&mut self) {
-        let mask = self.active().is_some_and(|st| st.channel_view.target == crate::channel_cmds::ChannelTarget::LayerMask);
+        let mask = self.active().is_some_and(|st| matches!(st.channel_view.target, crate::channel_cmds::ChannelTarget::LayerMask | crate::channel_cmds::ChannelTarget::FilterMask));
         self.tools.target_mask(mask);
     }
 
@@ -907,6 +907,8 @@ impl Session {
         let mut doc = (*before).clone();
         let mut active = st.active_layer;
         let r = f(&mut doc, &mut active)?;
+        // A painted, filled or filtered smart filter mask shows in the same step.
+        smart_cmds::rerender_edited_filter_masks(&before, &mut doc)?;
         if let (Some(k), Some(id)) = (restrict, active) {
             channel_cmds::restrict_to_color(&before, &mut doc, id, k);
         }

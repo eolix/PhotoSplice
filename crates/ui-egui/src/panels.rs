@@ -2588,12 +2588,14 @@ fn layers(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
             crate::type_tool::commit(app);
         }
         if id == "ui.maskTarget" {
+            crate::smart_ui::leave_filter_mask(app);
             app.ui.mask_target = p.as_bool().unwrap_or(false);
             app.ui.vector_mask_target = false;
             app.sync_mask_targets();
             continue;
         }
         if id == "ui.vectorMaskTarget" {
+            crate::smart_ui::leave_filter_mask(app);
             app.ui.vector_mask_target = p.as_bool().unwrap_or(false);
             app.ui.mask_target = false;
             app.sync_mask_targets();
@@ -2864,7 +2866,9 @@ fn layer_row(
     let vector_rect = masks.thumb(crate::mask_thumbs_ui::MaskKind::Vector);
     // Photoshop frames the targeted thumbnail (pixels, mask or vector mask) of the active layer
     // with corner brackets.
-    if row.primary {
+    // A targeted smart filter mask is framed on its Smart Filters row instead (`smart_ui`).
+    let filter_mask = app.session.active().is_some_and(|st| st.channel_view.target == photosplice_engine::channel_cmds::ChannelTarget::FilterMask);
+    if row.primary && !filter_mask {
         let target = if app.ui.vector_mask_target && vector_rect.is_some() {
             vector_rect
         } else if app.ui.mask_target {
