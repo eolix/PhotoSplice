@@ -4514,3 +4514,25 @@ shape	Appearance	தோற்றம்
 	The preference could not be saved: {error}	முன்னுரிமையைச் சேமிக்க முடியவில்லை: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	எச்சரிக்கை: எந்தப் பிக்சலும் 50%க்கு மேல் தேர்ந்தெடுக்கப்படவில்லை. தேர்வின் விளிம்புகள் தெரியாது.
 	We created a new layer with your edits to help you make changes without affecting the original content.	அசல் உள்ளடக்கத்தைப் பாதிக்காமல் மாற்றங்களைச் செய்ய உதவ, உங்கள் திருத்தங்களுடன் ஒரு புதிய அடுக்கை உருவாக்கினோம்.
+	Hue Cube	ஹியூ கனசதுரம்
+	Color Wheel	வண்ணச் சக்கரம்
+	RGB Sliders	RGB நழுவிகள்
+	HSB Sliders	HSB நழுவிகள்
+	CMYK Sliders	CMYK நழுவிகள்
+	Lab Sliders	Lab நழுவிகள்
+	Web Color Sliders	இணைய வண்ண நழுவிகள்
+	Contour library	வளைகோட்டு நூலகம்
+	Delete Contour	வளைகோட்டை நீக்கு
+	Load Contours…	வளைகோடுகளை ஏற்று…
+	Save Contours…	வளைகோடுகளைச் சேமி…
+	Replace Contours…	வளைகோடுகளை மாற்று…
+	Reset Contours	வளைகோடுகளை மீட்டமை
+	Contour "{name}" added to the contours	வளைகோடு \"{name}\" வளைகோடுகளுடன் சேர்க்கப்பட்டது
+	Baseline ("Standard")	அடிப்படை (\"தரநிலை\")
+	Baseline Optimized	அடிப்படை உகந்ததாக்கப்பட்டது
+	Format Options	வடிவமைப்பு விருப்பங்கள்
+	Image Options	பட விருப்பங்கள்
+	JPEG Options	JPEG விருப்பங்கள்
+	Scans	ஸ்கேன்கள்
+	Loaded settings from {name}	{name} இலிருந்து அமைப்புகள் ஏற்றப்பட்டன
+	Loaded settings from {name}; not applied: {ignored}	{name} இலிருந்து அமைப்புகள் ஏற்றப்பட்டன; பயன்படுத்தப்படவில்லை: {ignored}

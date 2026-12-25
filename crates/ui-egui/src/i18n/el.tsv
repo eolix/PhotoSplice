@@ -4516,3 +4516,25 @@ shape	Appearance	Εμφάνιση
 	The preference could not be saved: {error}	Δεν ήταν δυνατή η αποθήκευση της προτίμησης: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Προειδοποίηση: Κανένα pixel δεν είναι επιλεγμένο πάνω από 50%. Τα άκρα της επιλογής δεν θα είναι ορατά.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Δημιουργήσαμε ένα νέο επίπεδο με τις επεξεργασίες σας, ώστε να μπορείτε να κάνετε αλλαγές χωρίς να επηρεάσετε το αρχικό περιεχόμενο.
+	Hue Cube	Κύβος απόχρωσης
+	Color Wheel	Χρωματικός τροχός
+	RGB Sliders	Ρυθμιστικά RGB
+	HSB Sliders	Ρυθμιστικά HSB
+	CMYK Sliders	Ρυθμιστικά CMYK
+	Lab Sliders	Ρυθμιστικά Lab
+	Web Color Sliders	Ρυθμιστικά χρωμάτων Web
+	Contour library	Βιβλιοθήκη περιγραμμάτων
+	Delete Contour	Διαγραφή περιγράμματος
+	Load Contours…	Φόρτωση περιγραμμάτων…
+	Save Contours…	Αποθήκευση περιγραμμάτων…
+	Replace Contours…	Αντικατάσταση περιγραμμάτων…
+	Reset Contours	Επαναφορά περιγραμμάτων
+	Contour "{name}" added to the contours	Το περιγράμμα \"{name}\" προστέθηκε στα περιγράμματα
+	Baseline ("Standard")	Βασική γραμμή (\"Τυπική\")
+	Baseline Optimized	Βελτιστοποιημένη βασική γραμμή
+	Format Options	Επιλογές μορφής
+	Image Options	Επιλογές εικόνας
+	JPEG Options	Επιλογές JPEG
+	Scans	Σαρώσεις
+	Loaded settings from {name}	Φορτώθηκαν ρυθμίσεις από το {name}
+	Loaded settings from {name}; not applied: {ignored}	Φορτώθηκαν ρυθμίσεις από το {name}· δεν εφαρμόστηκαν: {ignored}

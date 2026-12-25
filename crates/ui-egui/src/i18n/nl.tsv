@@ -4521,3 +4521,25 @@ shape	Appearance	Uiterlijk
 	The preference could not be saved: {error}	De voorkeur kan niet worden opgeslagen: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Waarschuwing: Er zijn geen pixels voor meer dan 50% geselecteerd. De selectieranden zijn niet zichtbaar.
 	We created a new layer with your edits to help you make changes without affecting the original content.	We hebben een nieuwe laag met uw bewerkingen gemaakt, zodat u wijzigingen kunt aanbrengen zonder de oorspronkelijke inhoud te beïnvloeden.
+	Hue Cube	Tintkubus
+	Color Wheel	Kleurenwiel
+	RGB Sliders	RGB-schuifregelaars
+	HSB Sliders	HSB-schuifregelaars
+	CMYK Sliders	CMYK-schuifregelaars
+	Lab Sliders	Lab-schuifregelaars
+	Web Color Sliders	Webkleurenschuifregelaars
+	Contour library	Contourbibliotheek
+	Delete Contour	Contour verwijderen
+	Load Contours…	Contouren laden…
+	Save Contours…	Contouren opslaan…
+	Replace Contours…	Contouren vervangen…
+	Reset Contours	Contouren herstellen
+	Contour "{name}" added to the contours	Contour \"{name}\" toegevoegd aan de contouren
+	Baseline ("Standard")	Basislijn (\"Standaard\")
+	Baseline Optimized	Geoptimaliseerde basislijn
+	Format Options	Indelingsopties
+	Image Options	Afbeeldingsopties
+	JPEG Options	JPEG-opties
+	Scans	Doorgangen
+	Loaded settings from {name}	Instellingen geladen uit {name}
+	Loaded settings from {name}; not applied: {ignored}	Instellingen geladen uit {name}; niet toegepast: {ignored}

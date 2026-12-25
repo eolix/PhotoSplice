@@ -4521,3 +4521,25 @@ shape	Appearance	Vzhled
 	The preference could not be saved: {error}	Předvolbu se nepodařilo uložit: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozornění: Žádné pixely nejsou vybrány z více než 50 %. Okraje výběru nebudou viditelné.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Vytvořili jsme novou vrstvu s vašimi úpravami, abyste mohli provádět změny bez ovlivnění původního obsahu.
+	Hue Cube	Krychle odstínů
+	Color Wheel	Kruh barev
+	RGB Sliders	Posuvníky RGB
+	HSB Sliders	Posuvníky HSB
+	CMYK Sliders	Posuvníky CMYK
+	Lab Sliders	Posuvníky Lab
+	Web Color Sliders	Posuvníky webových barev
+	Contour library	Knihovna křivek kontur
+	Delete Contour	Odstranit konturu
+	Load Contours…	Načíst kontury…
+	Save Contours…	Uložit kontury…
+	Replace Contours…	Nahradit kontury…
+	Reset Contours	Obnovit kontury
+	Contour "{name}" added to the contours	Kontura „{name}“ byla přidána do kontur
+	Baseline ("Standard")	Základní („Standardní“)
+	Baseline Optimized	Optimalizovaný základní
+	Format Options	Možnosti formátu
+	Image Options	Možnosti obrázku
+	JPEG Options	Možnosti JPEG
+	Scans	Průchody
+	Loaded settings from {name}	Načteno nastavení z {name}
+	Loaded settings from {name}; not applied: {ignored}	Načteno nastavení z {name}; neaplikováno: {ignored}

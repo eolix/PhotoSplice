@@ -4521,3 +4521,25 @@ shape	Appearance	Wygląd
 	The preference could not be saved: {error}	Nie udało się zapisać preferencji: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Ostrzeżenie: żaden piksel nie jest zaznaczony w więcej niż 50%. Krawędzie zaznaczenia nie będą widoczne.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Utworzyliśmy nową warstwę z Twoimi zmianami, aby ułatwić wprowadzanie poprawek bez wpływu na oryginalną zawartość.
+	Hue Cube	Kostka odcieni
+	Color Wheel	Koło kolorów
+	RGB Sliders	Suwaki RGB
+	HSB Sliders	Suwaki HSB
+	CMYK Sliders	Suwaki CMYK
+	Lab Sliders	Suwaki Lab
+	Web Color Sliders	Suwaki kolorów internetowych
+	Contour library	Biblioteka konturów
+	Delete Contour	Usuń kontur
+	Load Contours…	Wczytaj kontury…
+	Save Contours…	Zapisz kontury…
+	Replace Contours…	Zamień kontury…
+	Reset Contours	Resetuj kontury
+	Contour "{name}" added to the contours	Kontur „{name}” został dodany do konturów
+	Baseline ("Standard")	Bazowy („Standardowy”)
+	Baseline Optimized	Bazowy zoptymalizowany
+	Format Options	Opcje formatu
+	Image Options	Opcje obrazu
+	JPEG Options	Opcje JPEG
+	Scans	Skany
+	Loaded settings from {name}	Wczytano ustawienia z {name}
+	Loaded settings from {name}; not applied: {ignored}	Wczytano ustawienia z {name}; nie zastosowano: {ignored}

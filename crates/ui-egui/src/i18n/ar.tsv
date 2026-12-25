@@ -4514,3 +4514,25 @@ shape	Appearance	المظهر
 	The preference could not be saved: {error}	تعذر حفظ التفضيل: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	تحذير: لا توجد وحدات بكسل محددة بنسبة تزيد عن 50%. لن تكون حواف التحديد مرئية.
 	We created a new layer with your edits to help you make changes without affecting the original content.	أنشأنا طبقة جديدة تتضمن تعديلاتك لمساعدتك على إجراء التغييرات دون التأثير على المحتوى الأصلي.
+	Hue Cube	مكعب درجة اللون
+	Color Wheel	عجلة الألوان
+	RGB Sliders	منزلقات RGB
+	HSB Sliders	منزلقات HSB
+	CMYK Sliders	منزلقات CMYK
+	Lab Sliders	منزلقات Lab
+	Web Color Sliders	منزلقات ألوان الويب
+	Contour library	مكتبة الكونتور
+	Delete Contour	حذف الكونتور
+	Load Contours…	تحميل الكونتور…
+	Save Contours…	حفظ الكونتور…
+	Replace Contours…	استبدال الكونتور…
+	Reset Contours	إعادة تعيين الكونتور
+	Contour "{name}" added to the contours	تمت إضافة الكونتور "{name}" إلى الكونتورات
+	Baseline ("Standard")	الأساسي ("قياسي")
+	Baseline Optimized	الأساسي المحسّن
+	Format Options	خيارات التنسيق
+	Image Options	خيارات الصورة
+	JPEG Options	خيارات JPEG
+	Scans	المسحات
+	Loaded settings from {name}	تم تحميل الإعدادات من {name}
+	Loaded settings from {name}; not applied: {ignored}	تم تحميل الإعدادات من {name}؛ لم يتم تطبيقها: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	Välimus
 	The preference could not be saved: {error}	Eelistust ei saanud salvestada: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Hoiatus: ühtegi pikslit pole märgistatud üle 50%. Märgistuse servad ei ole nähtavad.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Lõime teie muudatustega uue kihi, et saaksite teha muudatusi algset sisu mõjutamata.
+	Hue Cube	Tooniku kuubik
+	Color Wheel	Värviratas
+	RGB Sliders	RGB-liugurid
+	HSB Sliders	HSB-liugurid
+	CMYK Sliders	CMYK-liugurid
+	Lab Sliders	Lab-liugurid
+	Web Color Sliders	Veebivärvi liugurid
+	Contour library	Kontuuride teek
+	Delete Contour	Kustuta kontuur
+	Load Contours…	Laadi kontuurid…
+	Save Contours…	Salvesta kontuurid…
+	Replace Contours…	Asenda kontuurid…
+	Reset Contours	Lähtesta kontuurid
+	Contour "{name}" added to the contours	Kontuur „{name}“ lisatud kontuuridesse
+	Baseline ("Standard")	Baasjoon („Standardne“)
+	Baseline Optimized	Optimeeritud baasjoon
+	Format Options	Vormingu valikud
+	Image Options	Pildi valikud
+	JPEG Options	JPEG-valikud
+	Scans	Skaneeringud
+	Loaded settings from {name}	Seaded laaditud failist {name}
+	Loaded settings from {name}; not applied: {ignored}	Seaded laaditud failist {name}; pole rakendatud: {ignored}

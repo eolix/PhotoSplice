@@ -4514,3 +4514,25 @@ shape	Appearance	Izgled
 	The preference could not be saved: {error}	Postavku nije moguće spremiti: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozorenje: nijedan piksel nije odabran više od 50 %. Rubovi odabira neće biti vidljivi.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Stvorili smo novi sloj s vašim izmjenama kako biste mogli unositi promjene bez utjecaja na izvorni sadržaj.
+	Hue Cube	Kocka nijansi
+	Color Wheel	Kotač boja
+	RGB Sliders	RGB klizači
+	HSB Sliders	HSB klizači
+	CMYK Sliders	CMYK klizači
+	Lab Sliders	Lab klizači
+	Web Color Sliders	Klizači web boja
+	Contour library	Biblioteka kontura
+	Delete Contour	Izbriši konturu
+	Load Contours…	Učitaj konture…
+	Save Contours…	Spremi konture…
+	Replace Contours…	Zamijeni konture…
+	Reset Contours	Resetiraj konture
+	Contour "{name}" added to the contours	Kontura „{name}” dodana je u konture
+	Baseline ("Standard")	Osnovna („standardna”)
+	Baseline Optimized	Optimizirana osnovna
+	Format Options	Mogućnosti formata
+	Image Options	Mogućnosti slike
+	JPEG Options	Mogućnosti za JPEG
+	Scans	Skeniranja
+	Loaded settings from {name}	Učitane postavke iz {name}
+	Loaded settings from {name}; not applied: {ignored}	Učitane postavke iz {name}; nisu primijenjene: {ignored}

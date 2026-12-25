@@ -4514,3 +4514,25 @@ shape	Appearance	Pamja
 	The preference could not be saved: {error}	Preferenca nuk mund të ruhej: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Paralajmërim: Asnjë piksel nuk është i përzgjedhur më shumë se 50%. Skajet e përzgjedhjes nuk do të jenë të dukshme.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Krijuam një shtresë të re me ndryshimet tuaja për t'ju ndihmuar të bëni ndryshime pa prekur përmbajtjen origjinale.
+	Hue Cube	Kubi i nuancave
+	Color Wheel	Rrota e ngjyrave
+	RGB Sliders	Rrëshqitësit RGB
+	HSB Sliders	Rrëshqitësit HSB
+	CMYK Sliders	Rrëshqitësit CMYK
+	Lab Sliders	Rrëshqitësit Lab
+	Web Color Sliders	Rrëshqitësit e ngjyrave Web
+	Contour library	Biblioteka e kontureve
+	Delete Contour	Fshi konturin
+	Load Contours…	Ngarko konturet…
+	Save Contours…	Ruaj konturet…
+	Replace Contours…	Zëvendëso konturet…
+	Reset Contours	Rivendos konturet
+	Contour "{name}" added to the contours	Konturi \"{name}\" u shtua te konturet
+	Baseline ("Standard")	Bazë (\"Standard\")
+	Baseline Optimized	Bazë e optimizuar
+	Format Options	Opsionet e formatit
+	Image Options	Opsionet e imazhit
+	JPEG Options	Opsionet JPEG
+	Scans	Skanimet
+	Loaded settings from {name}	Cilësimet u ngarkuan nga {name}
+	Loaded settings from {name}; not applied: {ignored}	Cilësimet u ngarkuan nga {name}; nuk u aplikuan: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	Външен вид
 	The preference could not be saved: {error}	Предпочитанието не можа да бъде запазено: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Предупреждение: Няма пиксели, избрани с повече от 50%. Краищата на избора няма да се виждат.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Създадохме нов слой с вашите редакции, за да можете да правите промени, без да засягате оригиналното съдържание.
+	Hue Cube	Цветови куб
+	Color Wheel	Цветово колело
+	RGB Sliders	RGB плъзгачи
+	HSB Sliders	HSB плъзгачи
+	CMYK Sliders	CMYK плъзгачи
+	Lab Sliders	Lab плъзгачи
+	Web Color Sliders	Плъзгачи за уеб цветове
+	Contour library	Библиотека с контури
+	Delete Contour	Изтриване на контур
+	Load Contours…	Зареждане на контури…
+	Save Contours…	Запазване на контури…
+	Replace Contours…	Замяна на контури…
+	Reset Contours	Нулиране на контурите
+	Contour "{name}" added to the contours	Контурът „{name}“ е добавен към контурите
+	Baseline ("Standard")	Базова линия („Стандартна“)
+	Baseline Optimized	Оптимизирана базова линия
+	Format Options	Опции за формат
+	Image Options	Опции за изображение
+	JPEG Options	Опции за JPEG
+	Scans	Сканирания
+	Loaded settings from {name}	Настройките са заредени от {name}
+	Loaded settings from {name}; not applied: {ignored}	Настройките са заредени от {name}; не са приложени: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	Utseende
 	The preference could not be saved: {error}	Preferensen kunde inte sparas: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Varning: Inga pixlar är markerade till mer än 50 %. Markeringskanterna kommer inte att synas.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Vi skapade ett nytt lager med dina redigeringar så att du kan göra ändringar utan att påverka originalinnehållet.
+	Hue Cube	Nyanskub
+	Color Wheel	Färghjul
+	RGB Sliders	RGB-reglage
+	HSB Sliders	HSB-reglage
+	CMYK Sliders	CMYK-reglage
+	Lab Sliders	Lab-reglage
+	Web Color Sliders	Webbfärgsreglage
+	Contour library	Konturbibliotek
+	Delete Contour	Ta bort kontur
+	Load Contours…	Arkivera konturer…
+	Save Contours…	Spara konturer…
+	Replace Contours…	Ersätt konturer…
+	Reset Contours	Återställ konturer
+	Contour "{name}" added to the contours	Konturen \"{name}\" lades till bland konturerna
+	Baseline ("Standard")	Baslinje (\"Standard\")
+	Baseline Optimized	Optimerad baslinje
+	Format Options	Formatalternativ
+	Image Options	Bildalternativ
+	JPEG Options	JPEG-alternativ
+	Scans	Genomsökningar
+	Loaded settings from {name}	Laddade inställningar från {name}
+	Loaded settings from {name}; not applied: {ignored}	Laddade inställningar från {name}; ej tillämpade: {ignored}

@@ -4518,3 +4518,25 @@ shape	Appearance	모양
 	The preference could not be saved: {error}	설정을 저장할 수 없습니다: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	경고: 50% 이상 선택된 픽셀이 없습니다. 선택 영역 가장자리가 표시되지 않습니다.
 	We created a new layer with your edits to help you make changes without affecting the original content.	원본 콘텐츠에 영향을 주지 않고 변경할 수 있도록 편집 내용으로 새 레이어를 만들었습니다.
+	Hue Cube	색조 큐브
+	Color Wheel	색상 휠
+	RGB Sliders	RGB 슬라이더
+	HSB Sliders	HSB 슬라이더
+	CMYK Sliders	CMYK 슬라이더
+	Lab Sliders	Lab 슬라이더
+	Web Color Sliders	웹 색상 슬라이더
+	Contour library	윤곽선 라이브러리
+	Delete Contour	윤곽선 삭제
+	Load Contours…	윤곽선 불러오기…
+	Save Contours…	윤곽선 저장…
+	Replace Contours…	윤곽선 교체…
+	Reset Contours	윤곽선 초기화
+	Contour "{name}" added to the contours	윤곽선 \"{name}\"(이)가 윤곽선에 추가되었습니다
+	Baseline ("Standard")	표준("표준")
+	Baseline Optimized	최적화된 표준
+	Format Options	형식 옵션
+	Image Options	이미지 옵션
+	JPEG Options	JPEG 옵션
+	Scans	스캔
+	Loaded settings from {name}	{name}에서 설정을 불러왔습니다
+	Loaded settings from {name}; not applied: {ignored}	{name}에서 설정을 불러왔으나 적용되지 않음: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	སྣང་ཚུལ།
 	The preference could not be saved: {error}	དགའ་མོས་ཉར་ཚགས་བྱེད་མ་ཐུབ: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	དྲན་སྐུལ། པིག་སེལ་གང་ཡང་བརྒྱ་ཆ་ 50 ལས་བརྒལ་ནས་འདེམས་མེད། འདེམས་བྱའི་མཐའ་མཚམས་མཐོང་མི་ཐུབ།
 	We created a new layer with your edits to help you make changes without affecting the original content.	ཁྱེད་ཀྱི་བཟོ་བཅོས་ཚུད་པའི་བང་རིམ་གསར་པ་ཞིག་བཟོས་ཡོད། འདིས་ཐོག་མའི་ནང་དོན་ལ་ཤུགས་རྐྱེན་མི་ཐེབས་པར་བཟོ་བཅོས་བྱེད་པར་རོགས་རམ་བྱེད།
+	Hue Cube	ཚོས་གཞིའི་སྟོང་ཟླུམ།
+	Color Wheel	ཚོས་གཞིའི་འཁོར་ལོ།
+	RGB Sliders	RGB གླེན་ཚད།
+	HSB Sliders	HSB གླེན་ཚད།
+	CMYK Sliders	CMYK གླེན་ཚད།
+	Lab Sliders	Lab གླེན་ཚད།
+	Web Color Sliders	དྲ་རྒྱའི་ཚོས་གཞིའི་གླེན་ཚད།
+	Contour library	བཟོ་དབྱིབས་མཛོད་ཁང་།
+	Delete Contour	བཟོ་དབྱིབས་སུབ་པ།
+	Load Contours…	བཟོ་དབྱིབས་ནང་འཇུག་བྱེད་པ…
+	Save Contours…	བཟོ་དབྱིབས་ཉར་ཚགས་བྱེད་པ…
+	Replace Contours…	བཟོ་དབྱིབས་བརྗེ་སྤོར་བྱེད་པ…
+	Reset Contours	བཟོ་དབྱིབས་བསྐྱར་སྒྲིག་བྱེད་པ།
+	Contour "{name}" added to the contours	བཟོ་དབྱིབས་ "{name}" ནང་བཟོ་དབྱིབས་ཁྲོད་ཁ་སྣོན་བྱས་ཡོད།
+	Baseline ("Standard")	གཞི་རྟེན་ཆ་རྐྱེན། ("ཚད་ལྡན།")
+	Baseline Optimized	གཞི་རྟེན་ཆ་རྐྱེན་ལེགས་སྒྲིག་བྱས་པ།
+	Format Options	རྩོམ་སྒྲིག་གདམ་ཁ།
+	Image Options	པར་རིས་གདམ་ཁ།
+	JPEG Options	JPEG གདམ་ཁ།
+	Scans	ཞིབ་བཤེར།
+	Loaded settings from {name}	{name} ནས་སྒྲིག་བཀོད་ནང་འཇུག་བྱས་ཡོད།
+	Loaded settings from {name}; not applied: {ignored}	{name} ནས་སྒྲིག་བཀོད་ནང་འཇུག་བྱས་ཡོད། བེད་སྤྱོད་མ་བྱས་པ།: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	Aparença
 	The preference could not be saved: {error}	No s'ha pogut desar la preferència: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avís: cap píxel no està seleccionat més del 50%. Les vores de la selecció no seran visibles.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Hem creat una capa nova amb les vostres edicions perquè pugueu fer canvis sense afectar el contingut original.
+	Hue Cube	Cub de tonalitat
+	Color Wheel	Roda de color
+	RGB Sliders	Llissadors RGB
+	HSB Sliders	Llissadors HSB
+	CMYK Sliders	Llissadors CMYK
+	Lab Sliders	Llissadors Lab
+	Web Color Sliders	Llissadors de color web
+	Contour library	Biblioteca de contorns
+	Delete Contour	Elimina el contorn
+	Load Contours…	Carrega contorns…
+	Save Contours…	Desa els contorns…
+	Replace Contours…	Substitueix els contorns…
+	Reset Contours	Restableix els contorns
+	Contour "{name}" added to the contours	Contorn \"{name}\" afegit als contorns
+	Baseline ("Standard")	Línia de base (\"Estàndard\")
+	Baseline Optimized	Línia de base optimitzada
+	Format Options	Opcions de format
+	Image Options	Opcions d'imatge
+	JPEG Options	Opcions JPEG
+	Scans	Escans
+	Loaded settings from {name}	Configuració carregada de {name}
+	Loaded settings from {name}; not applied: {ignored}	Configuració carregada de {name}; no aplicada: {ignored}

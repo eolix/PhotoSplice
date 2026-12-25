@@ -4533,3 +4533,25 @@ shape	Appearance	アピアランス
 	The preference could not be saved: {error}	設定を保存できませんでした: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告: 50% 以上選択されているピクセルがありません。選択範囲の境界線は表示されません。
 	We created a new layer with your edits to help you make changes without affecting the original content.	元のコンテンツに影響を与えずに変更できるように、編集内容を含む新しいレイヤーを作成しました。
+	Hue Cube	色相キューブ
+	Color Wheel	カラーホイール
+	RGB Sliders	RGB スライダー
+	HSB Sliders	HSB スライダー
+	CMYK Sliders	CMYK スライダー
+	Lab Sliders	Lab スライダー
+	Web Color Sliders	Web カラー スライダー
+	Contour library	輪郭ライブラリ
+	Delete Contour	輪郭を削除
+	Load Contours…	輪郭を読み込み…
+	Save Contours…	輪郭を保存…
+	Replace Contours…	輪郭を置換…
+	Reset Contours	輪郭をリセット
+	Contour "{name}" added to the contours	輪郭 "{name}" を輪郭に追加しました
+	Baseline ("Standard")	基準 ("標準")
+	Baseline Optimized	基準 (最適化)
+	Format Options	形式オプション
+	Image Options	画像オプション
+	JPEG Options	JPEG オプション
+	Scans	スキャン
+	Loaded settings from {name}	{name} から設定を読み込みました
+	Loaded settings from {name}; not applied: {ignored}	{name} から設定を読み込みました; 適用されませんでした: {ignored}

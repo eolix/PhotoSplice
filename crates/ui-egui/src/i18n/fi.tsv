@@ -4514,3 +4514,25 @@ shape	Appearance	Ulkonäkö
 	The preference could not be saved: {error}	Asetusta ei voitu tallentaa: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Varoitus: Yhtään pikseliä ei ole valittu yli 50-prosenttisesti. Valinnan reunat eivät näy.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Loimme muokkauksistasi uuden tason, jotta voit tehdä muutoksia vaikuttamatta alkuperäiseen sisältöön.
+	Hue Cube	Sävukuutio
+	Color Wheel	Väriympyrä
+	RGB Sliders	RGB-liu’ut
+	HSB Sliders	HSB-liu’ut
+	CMYK Sliders	CMYK-liu’ut
+	Lab Sliders	Lab-liu’ut
+	Web Color Sliders	Verkkoväriliu’ut
+	Contour library	Ääriviivakirjasto
+	Delete Contour	Poista ääriviiva
+	Load Contours…	Lataa ääriviivat…
+	Save Contours…	Tallenna ääriviivat…
+	Replace Contours…	Korvaa ääriviivat…
+	Reset Contours	Palauta ääriviivat
+	Contour "{name}" added to the contours	Ääriviiva ”{name}” lisätty ääriviivoihin
+	Baseline ("Standard")	Perustaso (”Standardi”)
+	Baseline Optimized	Optimoitu perustaso
+	Format Options	Muotoasetukset
+	Image Options	Kuva-asetukset
+	JPEG Options	JPEG-asetukset
+	Scans	Skannaukset
+	Loaded settings from {name}	Ladattu asetukset kohteesta {name}
+	Loaded settings from {name}; not applied: {ignored}	Ladattu asetukset kohteesta {name}; ei sovellettu: {ignored}

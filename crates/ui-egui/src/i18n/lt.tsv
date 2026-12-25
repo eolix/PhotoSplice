@@ -4505,3 +4505,25 @@ shape	Appearance	Išvaizda
 	The preference could not be saved: {error}	Nepavyko išsaugoti nuostatos: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Įspėjimas: nė vienas pikselis nepažymėtas daugiau nei 50 %. Žymėjimo kraštai nebus matomi.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Sukūrėme naują sluoksnį su jūsų pakeitimais, kad galėtumėte keisti nepaveikdami pradinio turinio.
+	Hue Cube	Atspalvio kubas
+	Color Wheel	Spalvų ratas
+	RGB Sliders	RGB slankikliai
+	HSB Sliders	HSB slankikliai
+	CMYK Sliders	CMYK slankikliai
+	Lab Sliders	Lab slankikliai
+	Web Color Sliders	Žiniatinklio spalvų slankikliai
+	Contour library	Kontūrų biblioteka
+	Delete Contour	Ištrinti kontūrą
+	Load Contours…	Įkelti kontūrus…
+	Save Contours…	Išsaugoti kontūrus…
+	Replace Contours…	Pakeisti kontūrus…
+	Reset Contours	Atstatyti kontūrus
+	Contour "{name}" added to the contours	Kontūras „{name}“ įtrauktas į kontūrus
+	Baseline ("Standard")	Bazinė („Standartinė“)
+	Baseline Optimized	Optimizuota bazinė
+	Format Options	Formato parinktys
+	Image Options	Vaizdo parinktys
+	JPEG Options	JPEG parinktys
+	Scans	Skenavimai
+	Loaded settings from {name}	Nustatymai įkelti iš „{name}“
+	Loaded settings from {name}; not applied: {ignored}	Nustatymai įkelti iš „{name}“; nepritaikyti: {ignored}

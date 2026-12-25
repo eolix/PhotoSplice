@@ -4524,3 +4524,25 @@ shape	Appearance	Aspetto
 	The preference could not be saved: {error}	Impossibile salvare la preferenza: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avviso: nessun pixel è selezionato per più del 50%. I bordi della selezione non saranno visibili.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Abbiamo creato un nuovo livello con le tue modifiche per aiutarti ad apportare cambiamenti senza alterare il contenuto originale.
+	Hue Cube	Cubo tonalità
+	Color Wheel	Ruota dei colori
+	RGB Sliders	Cursori RGB
+	HSB Sliders	Cursori HSB
+	CMYK Sliders	Cursori CMYK
+	Lab Sliders	Cursori Lab
+	Web Color Sliders	Cursori colori web
+	Contour library	Libreria contorni
+	Delete Contour	Elimina contorno
+	Load Contours…	Carica contorni…
+	Save Contours…	Salva contorni…
+	Replace Contours…	Sostituisci contorni…
+	Reset Contours	Ripristina contorni
+	Contour "{name}" added to the contours	Contorno "{name}" aggiunto ai contorni
+	Baseline ("Standard")	Standard ("Baseline")
+	Baseline Optimized	Standard ottimizzato
+	Format Options	Opzioni formato
+	Image Options	Opzioni immagine
+	JPEG Options	Opzioni JPEG
+	Scans	Scansioni
+	Loaded settings from {name}	Impostazioni caricate da {name}
+	Loaded settings from {name}; not applied: {ignored}	Impostazioni caricate da {name}; non applicate: {ignored}

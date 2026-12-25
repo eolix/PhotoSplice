@@ -4521,3 +4521,25 @@ shape	Appearance	Зовнішній вигляд
 	The preference could not be saved: {error}	Не вдалося зберегти налаштування: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Попередження: жоден піксель не виділено більш ніж на 50%. Краї виділення не буде видно.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Ми створили новий шар із вашими змінами, щоб ви могли вносити правки, не зачіпаючи оригінальний вміст.
+	Hue Cube	Куб відтінків
+	Color Wheel	Колірне колесо
+	RGB Sliders	Повзунки RGB
+	HSB Sliders	Повзунки HSB
+	CMYK Sliders	Повзунки CMYK
+	Lab Sliders	Повзунки Lab
+	Web Color Sliders	Повзунки вебкольорів
+	Contour library	Бібліотека контурів
+	Delete Contour	Видалити контур
+	Load Contours…	Завантажити контури…
+	Save Contours…	Зберегти контури…
+	Replace Contours…	Замінити контури…
+	Reset Contours	Скинути контури
+	Contour "{name}" added to the contours	Контур «{name}» додано до контурів
+	Baseline ("Standard")	Базовий («Стандартний»)
+	Baseline Optimized	Базовий оптимізований
+	Format Options	Параметри формату
+	Image Options	Параметри зображення
+	JPEG Options	Параметри JPEG
+	Scans	Скани
+	Loaded settings from {name}	Налаштування завантажено з {name}
+	Loaded settings from {name}; not applied: {ignored}	Налаштування завантажено з {name}; не застосовано: {ignored}

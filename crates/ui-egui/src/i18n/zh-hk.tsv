@@ -4516,3 +4516,25 @@ shape	Appearance	外觀
 	The preference could not be saved: {error}	無法儲存設定：{error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告：沒有任何像素的選取程度超過 50%。選取範圍邊緣將不會顯示。
 	We created a new layer with your edits to help you make changes without affecting the original content.	我們已將你的編輯內容建立為新圖層，讓你可在不影響原始內容的情況下進行修改。
+	Hue Cube	色相立方體
+	Color Wheel	色彩輪
+	RGB Sliders	RGB 滑桿
+	HSB Sliders	HSB 滑桿
+	CMYK Sliders	CMYK 滑桿
+	Lab Sliders	Lab 滑桿
+	Web Color Sliders	網頁色彩滑桿
+	Contour library	輪廓庫
+	Delete Contour	刪除輪廓
+	Load Contours…	載入輪廓…
+	Save Contours…	儲存輪廓…
+	Replace Contours…	取代輪廓…
+	Reset Contours	重設輪廓
+	Contour "{name}" added to the contours	輪廓「{name}」已新增至輪廓中
+	Baseline ("Standard")	基準（「標準」）
+	Baseline Optimized	基準最佳化
+	Format Options	格式選項
+	Image Options	影像選項
+	JPEG Options	JPEG 選項
+	Scans	掃描次數
+	Loaded settings from {name}	已從 {name} 載入設定
+	Loaded settings from {name}; not applied: {ignored}	已從 {name} 載入設定；未套用：{ignored}

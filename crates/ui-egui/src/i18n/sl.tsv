@@ -4514,3 +4514,25 @@ shape	Appearance	Videz
 	The preference could not be saved: {error}	Preference ni bilo mogoče shraniti: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Opozorilo: nobena slikovna pika ni izbrana več kot 50 %. Robovi izbire ne bodo vidni.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Ustvarili smo novo plast z vašimi urejanji, da lahko spreminjate brez vpliva na izvirno vsebino.
+	Hue Cube	Kocka odtenkov
+	Color Wheel	Barvno kolo
+	RGB Sliders	Drsniki RGB
+	HSB Sliders	Drsniki HSB
+	CMYK Sliders	Drsniki CMYK
+	Lab Sliders	Drsniki Lab
+	Web Color Sliders	Drsniki za spletne barve
+	Contour library	Knjižnica obrisov
+	Delete Contour	Izbriši obris
+	Load Contours…	Naloži obrise…
+	Save Contours…	Shrani obrise…
+	Replace Contours…	Zamenjaj obrise…
+	Reset Contours	Ponastavi obrise
+	Contour "{name}" added to the contours	Obris „{name}“ je dodan med obrise
+	Baseline ("Standard")	Osnovna („Standardna“)
+	Baseline Optimized	Optimizirana osnovna
+	Format Options	Možnosti oblike zapisa
+	Image Options	Možnosti slike
+	JPEG Options	Možnosti JPEG
+	Scans	Skeniranja
+	Loaded settings from {name}	Naložene nastavitve iz {name}
+	Loaded settings from {name}; not applied: {ignored}	Naložene nastavitve iz {name}; niso uporabljene: {ignored}

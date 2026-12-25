@@ -4514,3 +4514,25 @@ shape	Appearance	Aspect
 	The preference could not be saved: {error}	Preferința nu a putut fi salvată: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Avertisment: niciun pixel nu este selectat în proporție mai mare de 50%. Marginile selecției nu vor fi vizibile.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Am creat un strat nou cu editările dvs. pentru a vă ajuta să faceți modificări fără a afecta conținutul original.
+	Hue Cube	Cub de nuanțe
+	Color Wheel	Cerc cromatic
+	RGB Sliders	Glisoare RGB
+	HSB Sliders	Glisoare HSB
+	CMYK Sliders	Glisoare CMYK
+	Lab Sliders	Glisoare Lab
+	Web Color Sliders	Glisoare culori web
+	Contour library	Bibliotecă de contururi
+	Delete Contour	Șterge conturul
+	Load Contours…	Încarcă contururi…
+	Save Contours…	Salvează contururi…
+	Replace Contours…	Înlocuiește contururile…
+	Reset Contours	Resetează contururile
+	Contour "{name}" added to the contours	Conturul „{name}” a fost adăugat la contururi
+	Baseline ("Standard")	Linie de bază („Standard”)
+	Baseline Optimized	Linie de bază optimizată
+	Format Options	Opțiuni de format
+	Image Options	Opțiuni de imagine
+	JPEG Options	Opțiuni JPEG
+	Scans	Scanări
+	Loaded settings from {name}	Setări încărcate din {name}
+	Loaded settings from {name}; not applied: {ignored}	Setări încărcate din {name}; neaplicate: {ignored}

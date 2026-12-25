@@ -4521,3 +4521,25 @@ shape	Appearance	Görünüm
 	The preference could not be saved: {error}	Tercih kaydedilemedi: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Uyarı: Hiçbir piksel %50'den fazla seçili değil. Seçim kenarları görünmeyecek.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Orijinal içeriği etkilemeden değişiklik yapabilmeniz için düzenlemelerinizle yeni bir katman oluşturduk.
+	Hue Cube	Ton Küpü
+	Color Wheel	Renk Çarkı
+	RGB Sliders	RGB Kaydırıcıları
+	HSB Sliders	HSB Kaydırıcıları
+	CMYK Sliders	CMYK Kaydırıcıları
+	Lab Sliders	Lab Kaydırıcıları
+	Web Color Sliders	Web Rengi Kaydırıcıları
+	Contour library	Kontür Kitaplığı
+	Delete Contour	Kontürü Sil
+	Load Contours…	Kontürleri Yükle…
+	Save Contours…	Kontürleri Kaydet…
+	Replace Contours…	Kontürleri Değiştir…
+	Reset Contours	Kontürleri Sıfırla
+	Contour "{name}" added to the contours	\"{name}\" kontürü kontürlere eklendi
+	Baseline ("Standard")	Temel (\"Standart\")
+	Baseline Optimized	Temel Optimize Edilmiş
+	Format Options	Biçim Seçenekleri
+	Image Options	Görüntü Seçenekleri
+	JPEG Options	JPEG Seçenekleri
+	Scans	Taramalar
+	Loaded settings from {name}	Ayarlar {name} konumundan yüklendi
+	Loaded settings from {name}; not applied: {ignored}	Ayarlar {name} konumundan yüklendi; uygulanmadı: {ignored}

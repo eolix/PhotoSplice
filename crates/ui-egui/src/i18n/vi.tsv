@@ -4517,3 +4517,25 @@ layerLabel	Red	Đỏ
 	The preference could not be saved: {error}	Không lưu được tùy chọn: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Cảnh báo: Không có pixel nào được chọn quá 50%. Đường viền vùng chọn sẽ không hiển thị.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Chúng tôi đã tạo một lớp mới chứa các chỉnh sửa của bạn để giúp bạn thay đổi mà không ảnh hưởng đến nội dung gốc.
+	Hue Cube	Khối màu Sắc độ
+	Color Wheel	Bánh xe màu
+	RGB Sliders	Thanh trượt RGB
+	HSB Sliders	Thanh trượt HSB
+	CMYK Sliders	Thanh trượt CMYK
+	Lab Sliders	Thanh trượt Lab
+	Web Color Sliders	Thanh trượt Màu Web
+	Contour library	Thư viện đường viền
+	Delete Contour	Xóa Đường viền
+	Load Contours…	Tải Đường viền…
+	Save Contours…	Lưu Đường viền…
+	Replace Contours…	Thay thế Đường viền…
+	Reset Contours	Đặt lại Đường viền
+	Contour "{name}" added to the contours	Đường viền \"{name}\" đã được thêm vào các đường viền
+	Baseline ("Standard")	Cơ sở (\"Tiêu chuẩn\")
+	Baseline Optimized	Tối ưu hóa Cơ sở
+	Format Options	Tùy chọn Định dạng
+	Image Options	Tùy chọn Hình ảnh
+	JPEG Options	Tùy chọn JPEG
+	Scans	Lần quét
+	Loaded settings from {name}	Đã tải cài đặt từ {name}
+	Loaded settings from {name}; not applied: {ignored}	Đã tải cài đặt từ {name}; chưa áp dụng: {ignored}

@@ -4514,3 +4514,25 @@ shape	Appearance	Utseende
 	The preference could not be saved: {error}	Innstillingen kunne ikke lagres: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Advarsel: Ingen piksler er mer enn 50 % markert. Markeringskantene vil ikke være synlige.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Vi opprettet et nytt lag med redigeringene dine, slik at du kan gjøre endringer uten å påvirke det opprinnelige innholdet.
+	Hue Cube	Fargeterning
+	Color Wheel	Fargehjul
+	RGB Sliders	RGB-skyveknapper
+	HSB Sliders	HSB-skyveknapper
+	CMYK Sliders	CMYK-skyveknapper
+	Lab Sliders	Lab-skyveknapper
+	Web Color Sliders	Nettfargeskjemaer
+	Contour library	Konturbibliotek
+	Delete Contour	Slett kontur
+	Load Contours…	Last inn konturer…
+	Save Contours…	Lagre konturer…
+	Replace Contours…	Erstatt konturer…
+	Reset Contours	Nullstill konturer
+	Contour "{name}" added to the contours	Konturen «{name}» ble lagt til i konturene
+	Baseline ("Standard")	Grunnlinje («Standard»)
+	Baseline Optimized	Optimalisert grunnlinje
+	Format Options	Formatalternativer
+	Image Options	Bildealternativer
+	JPEG Options	JPEG-alternativer
+	Scans	Skanninger
+	Loaded settings from {name}	Lastet inn innstillinger fra {name}
+	Loaded settings from {name}; not applied: {ignored}	Lastet inn innstillinger fra {name}; ikke brukt: {ignored}

@@ -4517,3 +4517,25 @@ shape	Appearance	Aussehen
 	The preference could not be saved: {error}	Die Einstellung konnte nicht gespeichert werden: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Warnung: Es sind keine Pixel zu mehr als 50 % ausgewählt. Die Auswahlkanten werden nicht sichtbar sein.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Wir haben eine neue Ebene mit Ihren Bearbeitungen erstellt, damit Sie Änderungen vornehmen können, ohne den ursprünglichen Inhalt zu verändern.
+	Hue Cube	Farbwürfel
+	Color Wheel	Farbkreis
+	RGB Sliders	RGB-Regler
+	HSB Sliders	HSB-Regler
+	CMYK Sliders	CMYK-Regler
+	Lab Sliders	Lab-Regler
+	Web Color Sliders	Webfarben-Regler
+	Contour library	Konturenbibliothek
+	Delete Contour	Kontur löschen
+	Load Contours…	Konturen laden…
+	Save Contours…	Konturen speichern…
+	Replace Contours…	Konturen ersetzen…
+	Reset Contours	Konturen zurücksetzen
+	Contour "{name}" added to the contours	Kontur "{name}" zu den Konturen hinzugefügt
+	Baseline ("Standard")	Basislinie ("Standard")
+	Baseline Optimized	Optimierte Basislinie
+	Format Options	Formatoptionen
+	Image Options	Bildoptionen
+	JPEG Options	JPEG-Optionen
+	Scans	Durchgänge
+	Loaded settings from {name}	Einstellungen geladen aus {name}
+	Loaded settings from {name}; not applied: {ignored}	Einstellungen geladen aus {name}; nicht angewendet: {ignored}

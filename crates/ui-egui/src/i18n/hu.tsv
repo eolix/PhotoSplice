@@ -4524,3 +4524,25 @@ shape	Appearance	Megjelenés
 	The preference could not be saved: {error}	A beállítás nem menthető: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Figyelmeztetés: Egyetlen pixel sincs 50%-nál nagyobb mértékben kijelölve. A kijelölés szélei nem lesznek láthatók.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Létrehoztunk egy új réteget a módosításaival, hogy az eredeti tartalom befolyásolása nélkül végezhessen változtatásokat.
+	Hue Cube	Színárnyalat-kocka
+	Color Wheel	Színkerék
+	RGB Sliders	RGB csúszkák
+	HSB Sliders	HSB csúszkák
+	CMYK Sliders	CMYK csúszkák
+	Lab Sliders	Lab csúszkák
+	Web Color Sliders	Webszín csúszkák
+	Contour library	Görbekönyvtár
+	Delete Contour	Görbe törlése
+	Load Contours…	Görbék betöltése…
+	Save Contours…	Görbék mentése…
+	Replace Contours…	Görbék cseréje…
+	Reset Contours	Görbék alaphelyzetbe állítása
+	Contour "{name}" added to the contours	A(z) „{name}” görbe hozzáadva a görbékhez
+	Baseline ("Standard")	Alapvonal („Szabványos”)
+	Baseline Optimized	Optimalizált alapvonal
+	Format Options	Formátumbeállítások
+	Image Options	Képbeállítások
+	JPEG Options	JPEG-beállítások
+	Scans	Pásztázások
+	Loaded settings from {name}	Beállítások betöltve innen: {name}
+	Loaded settings from {name}; not applied: {ignored}	Beállítások betöltve innen: {name}; nem alkalmazva: {ignored}

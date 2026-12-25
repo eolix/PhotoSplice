@@ -4521,3 +4521,25 @@ shape	Appearance	Aparência
 	The preference could not be saved: {error}	Não foi possível salvar a preferência: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Aviso: Nenhum pixel está mais de 50% selecionado. As bordas da seleção não ficarão visíveis.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Criamos uma nova camada com suas edições para ajudar você a fazer alterações sem afetar o conteúdo original.
+	Hue Cube	Cubo de Matiz
+	Color Wheel	Roda de Cores
+	RGB Sliders	Controles deslizantes RGB
+	HSB Sliders	Controles deslizantes HSB
+	CMYK Sliders	Controles deslizantes CMYK
+	Lab Sliders	Controles deslizantes Lab
+	Web Color Sliders	Controles deslizantes de cores para Web
+	Contour library	Biblioteca de contornos
+	Delete Contour	Excluir contorno
+	Load Contours…	Carregar contornos…
+	Save Contours…	Salvar contornos…
+	Replace Contours…	Substituir contornos…
+	Reset Contours	Redefinir contornos
+	Contour "{name}" added to the contours	Contorno "{name}" adicionado aos contornos
+	Baseline ("Standard")	Linha de base ("Padrão")
+	Baseline Optimized	Linha de base otimizada
+	Format Options	Opções de formato
+	Image Options	Opções de imagem
+	JPEG Options	Opções de JPEG
+	Scans	Varreduras
+	Loaded settings from {name}	Configurações carregadas de {name}
+	Loaded settings from {name}; not applied: {ignored}	Configurações carregadas de {name}; não aplicadas: {ignored}
