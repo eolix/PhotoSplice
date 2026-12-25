@@ -208,6 +208,7 @@ pub mod swatches_ui;
 pub mod symmetry_ui;
 mod tab_strip;
 pub mod targa_options_ui;
+pub mod jpeg_options_ui;
 pub mod text_field_menu;
 pub mod theme;
 pub mod tiff_options_ui;
@@ -260,6 +261,12 @@ pub type ImportFn = Box<dyn Fn(&str, &[u8], usize) -> Result<(Document, Vec<Stri
 pub struct ExportSettings {
     /// JPEG quality 1–100 (None = codec default).
     pub jpeg_quality: Option<u8>,
+    /// JPEG chroma subsampling, 4:2:0 (`None` = the codec's default).
+    pub jpeg_subsampling: Option<bool>,
+    /// Progressive JPEG in this many scans (JPEG Options); `None` = baseline.
+    pub jpeg_progressive_scans: Option<u8>,
+    /// Baseline Optimized JPEG (JPEG Options).
+    pub jpeg_optimized: bool,
     /// WebP: Some(quality 0–100) = lossy; None = lossless.
     pub webp_quality: Option<u8>,
     /// TIFF: keep the layers (Photoshop layer data); `false` is "Discard Layers and Save a Copy".
@@ -299,6 +306,9 @@ impl Default for ExportSettings {
     fn default() -> Self {
         ExportSettings {
             jpeg_quality: None,
+            jpeg_subsampling: None,
+            jpeg_progressive_scans: None,
+            jpeg_optimized: false,
             webp_quality: None,
             tiff_layers: true,
             webp_lossless: true,
@@ -324,6 +334,11 @@ impl ExportSettings {
         if let Some(q) = self.jpeg_quality {
             opts.encode.jpeg_quality = q;
         }
+        if let Some(sub) = self.jpeg_subsampling {
+            opts.encode.jpeg_chroma_subsampling = sub;
+        }
+        opts.encode.jpeg_progressive_scans = self.jpeg_progressive_scans;
+        opts.encode.jpeg_optimized = self.jpeg_optimized;
         // A WebP quality means lossy; without one, lossless unless the file was lossy.
         opts.encode.webp_lossless = self.webp_lossless && self.webp_quality.is_none();
         if let Some(q) = self.webp_quality {
@@ -836,6 +851,8 @@ pub struct PhotospliceApp {
     pub(crate) save_dirs: HashMap<photosplice_doc::DocId, std::path::PathBuf>,
     /// A save to an RGB Targa parked behind the Targa Options prompt (see `targa_options_ui`).
     pub(crate) targa_options: Option<targa_options_ui::Prompt>,
+    /// A save to a JPEG parked behind the JPEG Options prompt (see `jpeg_options_ui`).
+    pub(crate) jpeg_options: Option<jpeg_options_ui::Prompt>,
     /// Files read but not opened yet: the first waits on its profile prompt, the rest behind it
     /// (see `open_prompt`).
     pub(crate) held_opens: std::collections::VecDeque<open_prompt::Held>,
@@ -993,6 +1010,7 @@ impl PhotospliceApp {
             import_pdf: None,
             save_dirs: HashMap::new(),
             targa_options: None,
+            jpeg_options: None,
             held_opens: Default::default(),
             allow_close: false,
             stylus: Default::default(),
@@ -1550,6 +1568,12 @@ impl PhotospliceApp {
         let doc = st.doc.id;
         self.pick_save(&suggested, move |app, path| {
             app.with_document(doc, |app| {
+                // A JPEG picked here asks for its quality and format first (JPEG Options).
+                if jpeg_options_ui::is_jpeg_path(&path) {
+                    let copy = app.saves_copy(&path, None)?;
+                    jpeg_options_ui::park(app, path.clone(), copy, "file.saveAs")?;
+                    return Ok(serde_json::json!({"path": path, "warnings": []}));
+                }
                 let own = app.session.active().and_then(|st| st.path.clone());
                 let r = app.save_to(path.clone(), tga_bits)?;
                 if plain_save && own.as_deref() == Some(path.as_str()) {
@@ -1638,6 +1662,13 @@ impl PhotospliceApp {
         }
         let path = params.get("path").and_then(Value::as_str).filter(|p| !p.is_empty()).ok_or("Save As needs a `path`")?;
         let tga_bits = targa_options_ui::bits_param(params, id)?;
+        if let Some(o) = jpeg_options_ui::options_param(params, id)? {
+            let doc = self.active_doc_id()?;
+            let copy = id == "file.saveACopy" || self.saves_copy(path, None)?;
+            let record = if id == "file.saveACopy" { "file.saveACopy" } else { "file.saveAs" };
+            jpeg_options_ui::write(self, doc, path.to_string(), o, copy, record)?;
+            return Ok(serde_json::json!({"path": path, "warnings": []}));
+        }
         if id == "file.saveACopy" {
             // A copy: the document keeps its own file and unsaved state, as when recorded (#4373).
             let doc = self.session.active().ok_or("no document")?.doc.clone();
@@ -1790,9 +1821,9 @@ impl PhotospliceApp {
         self.sync_views();
     }
 
-    /// TIFF Options or Targa Options is waiting on an answer before a save is written.
+    /// TIFF, Targa or JPEG Options is waiting on an answer before a save is written.
     pub(crate) fn save_options_open(&self) -> bool {
-        self.tiff_options.is_some() || self.targa_options.is_some()
+        self.tiff_options.is_some() || self.targa_options.is_some() || self.jpeg_options.is_some()
     }
 
     /// A print worker may still be handing a job to the system queue.
@@ -2131,6 +2162,7 @@ impl eframe::App for PhotospliceApp {
         tiff_options_ui::show(self, &ctx);
         pdf_import_ui::show(self, &ctx);
         targa_options_ui::show(self, &ctx);
+        jpeg_options_ui::show(self, &ctx);
         distort_ui::show(self, &ctx);
         camera_raw_ui::show(self, &ctx);
         lens_ui::show(self, &ctx);

@@ -108,7 +108,7 @@ id = "FILE-215-15"
 target = "Layer Style contour picker, curve editor, presets, .shc import/export"
 status = "partial"
 issue = 2912
-note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Missing: a user contour library (New…, picker Load/Save/Replace Contours), Anti-aliased doesn't change the render yet, .shc not yet checked against a Photoshop-written file"
+note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Anti-aliased renders (shadows, glows and satins on the GPU too, bevels on the CPU). Missing: a user contour library (New…, picker Load/Save/Replace Contours); .shc not yet checked against a Photoshop-written file"
 
 [[item]]
 id = "FILE-215-16"
@@ -127,16 +127,16 @@ note = "compose multichannel.rs:1 spot preview for Multichannel only"
 [[item]]
 id = "FILE-215-18"
 target = "Save for Web per-slice settings remembered; Export As remembers and offers nearest scaling"
-status = "partial"
+status = "done"
 issue = 215
-note = "Save for Web settings survive a restart through the remembered dialog settings in prefs.dialogs (web_cmds::remember_web_settings stores them on a complete export, never the destination; file_ui.rs open_web seeds from the session's last export, else the preferences). export_dialog seeds Export As the same way (seed_remembered: format, quality, transparency, scale, metadata, TGA bits) and confirm remembers them as used. Missing: Export As nearest-neighbour scaling"
+note = "Save for Web settings survive a restart through the remembered dialog settings in prefs.dialogs (web_cmds::remember_web_settings stores them on a complete export, never the destination; file_ui.rs open_web seeds from the session's last export, else the preferences). export_dialog seeds Export As the same way (seed_remembered: format, quality, transparency, scale, metadata, TGA bits) and confirm remembers them as used. Export As Resample (Bicubic Automatic … Nearest Neighbor, Bilinear), remembered with the rest"
 
 [[item]]
 id = "FILE-215-19"
 target = "Save As JPEG opens a JPEG Options dialog (quality 0-12, format options)"
-status = "missing"
+status = "done"
 issue = 215
-note = "ExportSettings has jpeg_quality 1-100 only (lib.rs:118)"
+note = "JPEG Options on Save As / Save a Copy of a JPEG picked in the dialog (jpeg_options_ui.rs): Quality 0-12 (Low/Medium/High/Maximum) mapped to the encoder quality and chroma subsampling measured on Reference 2027 (temp kit 91), Baseline, Baseline Optimized, Progressive 3/4/5 scans (codecs jpeg_progressive_scans / jpeg_optimized); scripts pass jpegOptions; the answer is remembered"
 
 [[item]]
 id = "FILE-215-20"

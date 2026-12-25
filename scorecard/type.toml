@@ -14,9 +14,9 @@ note = "TextShape::Path (doc text.rs) with glyphs placed rigidly along the curve
 [[item]]
 id = "TYPE-218-2"
 target = "Paragraph direction (Auto/LTR/RTL) in the panel and options bar; visual RTL caret"
-status = "missing"
+status = "partial"
 issue = 218
-note = "Engine has TextDirection (text.rs:155); no UI"
+note = "Paragraph panel Direction dropdown (type_tool.rs, Auto / Left to Right / Right to Left → type.setStyle direction; test paragraph_direction_applies_from_the_panel). Missing: the options bar control and a visual RTL caret"
 
 [[item]]
 id = "TYPE-218-3"
@@ -49,9 +49,9 @@ note = "Alt+Left/Right at a collapsed caret kerns the pair (type_tool.rs kern_pa
 [[item]]
 id = "TYPE-218-7"
 target = "Warp Text dialog previews live and opens with the layer's current warp"
-status = "missing"
+status = "done"
 issue = 218
-note = "view_cmds.rs:834 always seeds arc, bend 50"
+note = "Warp Text dialog opens with the layer warp and previews live (warp_text_dialog_tests.rs, #218); the menu item is hidden by default (prefs_hidden.rs)"
 
 [[item]]
 id = "TYPE-218-8"

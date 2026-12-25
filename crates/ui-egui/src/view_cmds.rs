@@ -1455,6 +1455,11 @@ fn save_a_copy(app: &mut PhotospliceApp) -> Result<Value, String> {
     app.pick_save(&suggested, move |app, path| {
         // An RGB Targa asks for its bits per pixel first; the copy is written from the prompt.
         let parked = app.with_document(doc.id, |app| {
+            // A JPEG asks for its quality and format (JPEG Options), an RGB Targa for its bits.
+            if crate::jpeg_options_ui::is_jpeg_path(&path) {
+                crate::jpeg_options_ui::park(app, path.clone(), true, "file.saveACopy")?;
+                return Ok(true);
+            }
             let ask = crate::targa_options_ui::wants_prompt(app, &path);
             if ask {
                 crate::targa_options_ui::park(app, path.clone(), true, "file.saveACopy")?;

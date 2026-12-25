@@ -318,6 +318,10 @@ pub(crate) fn encode(src: &Image, plan: Plan, opts: &EncodeOptions) -> Result<Ve
         jpeg_encoder::SamplingFactor::R_4_4_4
     };
     enc.set_sampling_factor(sampling);
+    if let Some(scans) = opts.jpeg_progressive_scans {
+        enc.set_progressive_scans(scans.clamp(2, 64));
+    }
+    enc.set_optimized_huffman_tables(opts.jpeg_optimized || opts.jpeg_progressive_scans.is_some());
     let e = |e: jpeg_encoder::EncodingError| CodecError::encode(F, e);
     if opts.embed_metadata {
         if let Some((x, y)) = img.meta.dpi
@@ -438,6 +442,23 @@ mod tests {
     fn too_short(b: &[u8]) {
         let e = crate::decode_as(Format::Jpeg, b).unwrap_err();
         assert!(e.to_string().contains("too short"), "{e}");
+    }
+
+    /// Reference's JPEG Options formats: Progressive writes a progressive frame (SOF2) in the
+    /// scans asked for, Baseline Optimized a baseline one; both decode. Scan counts outside
+    /// 2..=64 are held to it instead of panicking in the encoder.
+    #[test]
+    fn progressive_and_optimized_jpegs_encode_and_decode() {
+        let img = Image::from_raw(16, 16, ChannelLayout::Rgb, SampleType::U8, (0..16 * 16 * 3).map(|i| (i * 7 % 251) as u8).collect()).unwrap();
+        let has = |b: &[u8], m: u8| b.windows(2).any(|w| w == [0xFF, m]);
+        for scans in [0u8, 1, 3, 5, 200] {
+            let b = crate::encode(&img, Format::Jpeg, &EncodeOptions { jpeg_progressive_scans: Some(scans), ..EncodeOptions::default() }).unwrap();
+            assert!(has(&b, 0xC2) && !has(&b, 0xC0), "scans {scans}: progressive frame");
+            assert!(crate::decode_as(Format::Jpeg, &b).is_ok(), "scans {scans}");
+        }
+        let b = crate::encode(&img, Format::Jpeg, &EncodeOptions { jpeg_optimized: true, ..EncodeOptions::default() }).unwrap();
+        assert!(has(&b, 0xC0) && !has(&b, 0xC2));
+        assert!(crate::decode_as(Format::Jpeg, &b).is_ok());
     }
 
     /// A tiny truncated scan under a frame patched to 20000×20000 is refused before the backend

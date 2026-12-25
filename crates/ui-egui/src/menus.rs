@@ -300,6 +300,10 @@ pub(crate) fn invoke_unguarded(app: &mut PhotospliceApp, ctx: &egui::Context, id
         "file.import.videoFramesToLayers" if params.get("path").and_then(Value::as_str).is_none() => {
             app.ask_folder(|app, path| app.run("file.import.videoFramesToLayers", json!({"path": path})).map_err(|e| e.to_string()))
         }
+        "file.save" | "file.saveAs" if params.get("path").and_then(Value::as_str).is_some() && params.get("jpegOptions").is_some_and(|v| !v.is_null()) => {
+            // A script's JPEG Options answer: written as asked, no prompt.
+            app.replay_save("file.saveAs", &params)
+        }
         "file.save" => {
             let tga_bits = crate::targa_options_ui::bits_param(&params, id)?;
             match params.get("path").and_then(Value::as_str) {
