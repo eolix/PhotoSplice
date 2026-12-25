@@ -17,7 +17,7 @@ fn circle_area_matches_analytic() {
     for r in [3.3, 10.0, 47.5, 200.25] {
         let c = 256.0 + 0.37;
         let p = shapes::ellipse(c - r, c - r, 2.0 * r, 2.0 * r);
-        let got = area(&cov(&p, Rect::new(0, 0, 512, 512)));
+        let got = area(&fill_rasterizer(&p, DEFAULT_TOLERANCE).render(Rect::new(0, 0, 512, 512)));
         let want = std::f64::consts::PI * r * r;
         // The 4-arc Bézier circle overshoots the true circle by up to 0.027% of r.
         assert!((got - want).abs() / want < 0.005, "r={r}: {got} vs {want}");
@@ -25,6 +25,47 @@ fn circle_area_matches_analytic() {
             assert!((got - want).abs() / want < 0.0015, "r={r}: {got} vs {want}");
         }
     }
+}
+
+/// Reference draws a vector mask's or a shape's curves as chords, each piece of a curve halved
+/// until it is flat to 1/16 px: a circle's quarter takes 8 chords up to a radius of about 8.6 px,
+/// 16 up to about 35 px and 32 beyond (near those radii a quarter mixes the two), so its area
+/// falls short of the curve's by the chords'.
+#[test]
+fn areas_take_reference_chords() {
+    for (r, per_quarter) in [(2.0, 4), (6.0, 8), (20.0, 16), (60.0, 32), (90.0, 32)] {
+        let p = shapes::ellipse(100.3 - r, 100.6 - r, 2.0 * r, 2.0 * r);
+        let lines = flatten_path_reference(&p);
+        assert_eq!(lines.len(), 1);
+        assert_eq!(lines[0].pts.len(), 4 * per_quarter, "r = {r}");
+        assert_eq!(lines[0].knot.iter().filter(|k| **k).count(), 4, "r = {r}: the anchors stay knots");
+        let n = (4 * per_quarter) as f64;
+        // The inscribed polygon's area, give or take the Bézier circle's 0.03 % overshoot.
+        let want = 0.5 * n * r * r * (std::f64::consts::TAU / n).sin();
+        let got = area(&cov(&p, Rect::new(0, 0, 200, 200)));
+        assert!((got - want).abs() / want < 0.002, "r = {r}: {got} vs {want}");
+    }
+    // Straight edges stay single segments.
+    assert_eq!(flatten_path_reference(&shapes::rect(1.5, 2.5, 30.0, 20.0))[0].pts.len(), 4);
+}
+
+/// Hostile curves (non-finite or vast coordinates) flatten within the point budget, no panic.
+#[test]
+fn reference_flattening_is_bounded() {
+    let wild = |v: f64| {
+        let mut p = shapes::ellipse(0.0, 0.0, v, v);
+        if let Some(k) = p.subpaths[0].knots.first_mut() {
+            k.out_ctrl.x = v * 3.0;
+        }
+        p
+    };
+    for v in [f64::NAN, f64::INFINITY, 1.0e12, -1.0e300] {
+        let lines = flatten_path_reference(&wild(v));
+        assert!(lines.iter().map(|l| l.pts.len()).sum::<usize>() <= 1 << 20);
+        let _ = cov(&wild(v), Rect::new(0, 0, 8, 8));
+    }
+    let many = Path::new((0..5000).map(|i| shapes::ellipse(f64::from(i), 0.0, 1.0e7, 1.0e7).subpaths.remove(0)).collect());
+    assert!(flatten_path_reference(&many).iter().map(|l| l.pts.len()).sum::<usize>() <= 1 << 21);
 }
 
 #[test]

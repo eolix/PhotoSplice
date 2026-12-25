@@ -38,7 +38,7 @@ use photosplice_raster::Surface;
 
 pub mod gradient;
 
-pub use flatten::{Polyline, flatten_path, flatten_subpath};
+pub use flatten::{Polyline, REFERENCE_FLATNESS, flatten_path, flatten_path_reference, flatten_subpath};
 pub use raster::Rasterizer;
 pub use stroke::{StrokeStyle, stroke_polygons};
 
@@ -51,6 +51,18 @@ pub fn fill_rasterizer(path: &Path, tol: f64) -> Rasterizer {
     let mut r = Rasterizer::new(path.inverted);
     // One point budget for the whole path, then one edge sort for all components.
     let polys: Vec<Vec<(f64, f64)>> = flatten_path(path, tol).into_iter().map(|l| l.pts).collect();
+    for c in path.components() {
+        r.push_component(polys.get(c.clone()).unwrap_or_default(), path.effective_op(c.start), path.fill_rule);
+    }
+    r.sort_edges();
+    r
+}
+
+/// Compiles the area of `path` as Reference rasterizes a vector mask or a shape's fill: as
+/// [`fill_rasterizer`], its curves flattened by [`flatten_path_reference`].
+pub fn area_rasterizer(path: &Path) -> Rasterizer {
+    let mut r = Rasterizer::new(path.inverted);
+    let polys: Vec<Vec<(f64, f64)>> = flatten_path_reference(path).into_iter().map(|l| l.pts).collect();
     for c in path.components() {
         r.push_component(polys.get(c.clone()).unwrap_or_default(), path.effective_op(c.start), path.fill_rule);
     }
@@ -81,9 +93,10 @@ pub fn stroke_style(s: &ShapeStroke) -> StrokeStyle {
     }
 }
 
-/// Fill coverage of `path` over `rect` (row-major, `0..=1`).
+/// Fill coverage of `path` over `rect` (row-major, `0..=1`), as Reference rasterizes it
+/// ([`area_rasterizer`]).
 pub fn path_coverage(path: &Path, rect: Rect) -> Vec<f32> {
-    fill_rasterizer(path, DEFAULT_TOLERANCE).render(rect)
+    area_rasterizer(path).render(rect)
 }
 
 enum MaskGeometry {
@@ -103,10 +116,10 @@ impl CompiledVectorMask {
         let geometry = if !m.enabled {
             MaskGeometry::Constant(1.0)
         } else if m.path.is_empty() {
-            // An empty Photoshop vector mask reveals all, unlike an empty fill path.
+            // An empty Reference vector mask reveals all, unlike an empty fill path.
             MaskGeometry::Constant(if m.path.inverted { 0.0 } else { 1.0 })
         } else {
-            MaskGeometry::Path(fill_rasterizer(&m.path, DEFAULT_TOLERANCE))
+            MaskGeometry::Path(area_rasterizer(&m.path))
         };
         Self { geometry, density: (m.enabled && m.density < 1.0).then(|| m.density.clamp(0.0, 1.0)) }
     }
@@ -538,7 +551,7 @@ impl CompiledShape {
             Some(b) if !path.inverted => b,
             _ => cb,
         };
-        let area = fill_rasterizer(path, tol);
+        let area = area_rasterizer(path);
         let mut bounds = None;
         let fill = shape.fill.as_ref().map(|f| {
             // Density and Feather soften the fill only (the path is its vector mask); the stroke

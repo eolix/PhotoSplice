@@ -174,6 +174,113 @@ pub fn flatten_path(p: &Path, tol: f64) -> Vec<Polyline> {
     p.subpaths.iter().map(|s| flatten_scaled(s, tol, scale)).collect()
 }
 
+/// How flat a piece of a curve must be before Reference draws it as a chord: the larger of the
+/// control polygon's second differences, `|p0 − 2c1 + c2|` and `|c1 − 2c2 + p1|`, in pixels.
+pub const REFERENCE_FLATNESS: f64 = 1.0 / 16.0;
+
+/// Deepest halving of one curve in [`flatten_path_reference`] (65536 pieces).
+const REFERENCE_MAX_DEPTH: u32 = 16;
+
+/// The larger second difference of a cubic's control polygon (see [`REFERENCE_FLATNESS`]).
+fn second_difference(seg: &[Point; 4]) -> f64 {
+    let [p0, c1, c2, p1] = seg;
+    let d1 = (p0.x - 2.0 * c1.x + c2.x).hypot(p0.y - 2.0 * c1.y + c2.y);
+    let d2 = (c1.x - 2.0 * c2.x + p1.x).hypot(c1.y - 2.0 * c2.y + p1.y);
+    d1.max(d2)
+}
+
+/// The two halves of a cubic (de Casteljau at t = ½).
+fn halves(seg: &[Point; 4]) -> ([Point; 4], [Point; 4]) {
+    let m = |a: Point, b: Point| Point::new((a.x + b.x) / 2.0, (a.y + b.y) / 2.0);
+    let [p0, c1, c2, p1] = *seg;
+    let (a, b, c) = (m(p0, c1), m(c1, c2), m(c2, p1));
+    let (d, e) = (m(a, b), m(b, c));
+    let mid = m(d, e);
+    ([p0, a, d, mid], [mid, e, c, p1])
+}
+
+/// Halves `seg` until each piece is flat ([`REFERENCE_FLATNESS`]) or `depth` runs out, calling
+/// `emit` with each piece's end point in order (the last one is the curve's end). A curve that
+/// can't be measured (non-finite coordinates) is one chord.
+fn subdivide(seg: &[Point; 4], depth: u32, emit: &mut impl FnMut(Point)) {
+    let flat = second_difference(seg);
+    if depth == 0 || !flat.is_finite() || flat <= REFERENCE_FLATNESS {
+        emit(seg[3]);
+        return;
+    }
+    let (a, b) = halves(seg);
+    subdivide(&a, depth - 1, emit);
+    subdivide(&b, depth - 1, emit);
+}
+
+/// How many points [`subdivide`] makes for `seg` at `depth`, stopping once past `cap`.
+fn subdivided_points(seg: &[Point; 4], depth: u32, cap: usize) -> usize {
+    let flat = second_difference(seg);
+    if depth == 0 || !flat.is_finite() || flat <= REFERENCE_FLATNESS {
+        return 1;
+    }
+    let (a, b) = halves(seg);
+    let n = subdivided_points(&a, depth - 1, cap);
+    if n > cap {
+        return n;
+    }
+    n.saturating_add(subdivided_points(&b, depth - 1, cap.saturating_sub(n)))
+}
+
+/// Flattens a path's area as Reference rasterizes a vector mask or a shape's fill: each curve
+/// halved until every piece's control polygon is within [`REFERENCE_FLATNESS`] of straight, so
+/// a circle of radius r takes 8 chords per quarter up to r ≈ 8.6 px, 16 up to ≈ 35 px, 32 beyond
+/// (Reference 2022, a black layer through a vector-mask circle on white, 51 radii from 2 to 94
+/// px: every step between chord counts falls where this measure crosses 1/16; the exact curve was
+/// 3915 pixels off over those and 11 more masks, this 1490, the rest anti-aliasing noise within
+/// a few levels that a straight edge shows too). Lines stay single segments. A path whose curves
+/// would need more than [`MAX_PATH_POINTS`] points is flattened as [`flatten_path`] does.
+pub fn flatten_path_reference(p: &Path) -> Vec<Polyline> {
+    let mut total = 0usize;
+    for s in &p.subpaths {
+        total = total.saturating_add(1);
+        for seg in s.segments() {
+            let n = if is_line(&seg) { 1 } else { subdivided_points(&seg, REFERENCE_MAX_DEPTH, MAX_PATH_POINTS) };
+            total = total.saturating_add(n);
+            if total > MAX_PATH_POINTS {
+                return flatten_path(p, crate::DEFAULT_TOLERANCE);
+            }
+        }
+    }
+    p.subpaths
+        .iter()
+        .map(|s| {
+            let mut out = Polyline { closed: s.closed, ..Default::default() };
+            if let Some(k) = s.knots.first() {
+                out.push((k.anchor.x, k.anchor.y), true);
+            }
+            for seg in &s.segments() {
+                if is_line(seg) {
+                    out.push((seg[3].x, seg[3].y), true);
+                    continue;
+                }
+                let mut pts = Vec::new();
+                subdivide(seg, REFERENCE_MAX_DEPTH, &mut |q| pts.push(q));
+                let n = pts.len();
+                for (j, q) in pts.into_iter().enumerate() {
+                    out.push((q.x, q.y), j + 1 == n);
+                }
+            }
+            if s.closed && out.pts.len() > 1 {
+                let (a, b) = (out.pts[0], out.pts[out.pts.len() - 1]);
+                if (a.0 - b.0).abs() < 1e-12 && (a.1 - b.1).abs() < 1e-12 {
+                    out.pts.pop();
+                    out.knot.pop();
+                    if let Some(k) = out.knot.first_mut() {
+                        *k = true;
+                    }
+                }
+            }
+            out
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
