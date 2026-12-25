@@ -790,6 +790,23 @@ fn hdr_hue_saturation_bright_colours() {
     check(&mut g, &d, "colorize saturation 150");
 }
 
+/// 32-bit Selective Color on colours at and above 1 and with a negative channel: encoded with
+/// headroom and unclipped on the GPU as on the CPU (compose::adjust::selective_color_hdr).
+#[test]
+fn hdr_selective_color_bright_colours() {
+    let Some(mut g) = gpu() else { return };
+    let mut d = Document::new("t", Size::new(5, 1), ColorMode::Rgb, SampleType::F32);
+    let mut bg = Layer::raster("bg", d.pixel_format());
+    let px = [1.0, 0.0, 0.0, 1.0, 3.0, 0.5, 0.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.25, -0.25, 0.6, 1.0, 0.4, 0.45, 0.5, 1.0];
+    bg.surface_mut().unwrap().write_region(Rect::from_xywh(0, 0, 5, 1), &px);
+    d.layers.push(bg);
+    for relative in [true, false] {
+        d.layers.push(Layer::new("sc", LayerContent::Adjustment(Adjustment::SelectiveColor { relative, adjustments: selective() })));
+        check(&mut g, &d, &format!("32-bit selective color, relative {relative}"));
+        d.layers.pop();
+    }
+}
+
 /// The adjustment kit's rules on the GPU as on the CPU, on near-greys and saturated colours:
 /// 8-bit Hue/Saturation taking its Lightness first in whole levels, the saturation held at
 /// black and white and capped at 128 (compose::adjust::hue_saturation_scale), absolute Selective
