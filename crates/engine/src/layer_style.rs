@@ -448,8 +448,13 @@ pub fn contours_from_shc(bytes: &[u8]) -> Result<Vec<Value>> {
     Ok(file
         .into_iter()
         .filter_map(|c| {
+            // Reference's own contours carry a localisation key, `$$$/…=Display Name`.
+            let name = match c.name.strip_prefix("$$$/").and_then(|k| k.rsplit_once('=')) {
+                Some((_, shown)) if !shown.is_empty() => shown.to_string(),
+                _ => c.name.clone(),
+            };
             let v = json!({
-                "name": c.name,
+                "name": name,
                 "points": c.points.iter().map(|p| json!([p.input / 255.0, p.output / 255.0])).collect::<Vec<_>>(),
                 "corners": c.points.iter().map(|p| !p.continuous).collect::<Vec<_>>(),
             });

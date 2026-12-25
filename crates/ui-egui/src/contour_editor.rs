@@ -139,6 +139,56 @@ pub(crate) fn take_request(app: &mut PhotospliceApp, parent: u64) -> Result<(), 
     open(app, parent, &effect, &field).map(|_| ())
 }
 
+/// A Layer Style contour row's library menu asking for something (`{"action", "name"?}`): Load,
+/// Replace, Save or Reset Contours, or Delete Contour.
+pub(crate) const LIBRARY: &str = "__contourLibrary";
+
+/// Carries out the library request a contour row of dialog `parent` made, if any.
+pub(crate) fn take_library_request(app: &mut PhotospliceApp, parent: u64) -> Result<(), String> {
+    let Some(d) = app.ui.dialogs.iter_mut().find(|d| d.id == parent && d.kind == DialogKind::LayerStyle) else { return Ok(()) };
+    let Some(request) = d.fields.remove(LIBRARY) else { return Ok(()) };
+    let action = request.get("action").and_then(Value::as_str).unwrap_or_default().to_string();
+    let data = |bytes: &[u8]| photosplice_engine::paint::tile::b64_encode(bytes);
+    match action.as_str() {
+        "load" | "replace" => {
+            let mode = if action == "replace" { "replace" } else { "append" };
+            app.pick_file_bytes_filtered(&["shc"], move |app, name, bytes| {
+                app.run("contour.presets.load", json!({"data": data(&bytes), "mode": mode})).map_err(|e| format!("{name}: {e}"))
+            })
+            .map(|_| ())
+        }
+        "save" => {
+            let r = app.run("contour.presets.save", json!({})).map_err(|e| e.to_string())?;
+            let bytes = r.get("data").and_then(Value::as_str).and_then(photosplice_engine::paint::tile::b64_decode).ok_or("the contours came back empty")?;
+            app.pick_save("Contours.shc", move |app, path| {
+                let write = app.services.write.as_mut().ok_or("no writer configured")?;
+                write(&path, &bytes)?;
+                Ok(json!({"path": path}))
+            })
+            .map(|_| ())
+        }
+        "reset" => app.run("contour.presets.reset", json!({})).map(|_| ()).map_err(|e| e.to_string()),
+        "delete" => {
+            let name = request.get("name").and_then(Value::as_str).ok_or("which contour to delete?")?;
+            app.run("contour.presets.delete", json!({"name": name})).map(|_| ()).map_err(|e| e.to_string())
+        }
+        other => Err(format!("unknown contour library request `{other}`")),
+    }
+}
+
+/// New…: the editor's curve joins the user's contours (the picker lists it after the built-in
+/// ones), named as the editor names it ("Contour N" for a plain Custom curve).
+fn add_to_library(app: &mut PhotospliceApp, f: &mut Map<String, Value>) -> Result<Value, String> {
+    let v = chosen(f).ok_or("invalid contour")?;
+    let r = app.run("contour.presets.add", json!({"contour": v})).map_err(|e| e.to_string())?;
+    if let Some(name) = r.get("name").and_then(Value::as_str) {
+        f.insert("name".into(), json!(name));
+        app.ui.status = crate::i18n::fmt(tl!("Contour \"{name}\" added to the contours"), &[("name", name)]);
+        app.ui.status_error = false;
+    }
+    Ok(r)
+}
+
 /// The param the editor's curve makes.
 fn chosen(fields: &Map<String, Value>) -> Option<Value> {
     let name = fields.get("name").and_then(Value::as_str).unwrap_or("Custom");
@@ -287,12 +337,7 @@ pub(crate) fn body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<Stri
     let result = match action {
         Some("load") => Some(load(app, id)),
         Some("save") => Some(save(app, f)),
-        Some("new") => {
-            Curve::linear().store(f);
-            f.insert("name".into(), json!("Custom"));
-            f.insert("selected".into(), json!(0));
-            None
-        }
+        Some("new") => Some(add_to_library(app, f)),
         _ => None,
     };
     if let Some(Err(e)) = result {
@@ -446,5 +491,31 @@ mod tests {
         open(&mut app, parent, "bevelEmboss", "glossContour").unwrap();
         crate::dialogs::cancel(&mut app, parent).unwrap();
         assert!(app.ui.dialogs.is_empty());
+    }
+
+    /// New… adds the edited curve to the user's contours; the Layer Style rows' library menu then
+    /// deletes one or resets them through the engine.
+    #[test]
+    fn new_adds_to_the_contour_library_and_the_menu_manages_it() {
+        let (mut app, parent) = app_with_styled_layer("bevelEmboss");
+        let editor = open(&mut app, parent, "bevelEmboss", "glossContour").unwrap();
+        let mut f = app.ui.dialogs.iter().find(|d| d.id == editor).unwrap().fields.clone();
+        Curve { points: vec![[0.0, 0.0], [0.4, 0.9], [1.0, 0.3]], corners: vec![false, true, false] }.store(&mut f);
+        f.insert("name".into(), json!("Custom"));
+        assert_eq!(add_to_library(&mut app, &mut f).unwrap()["name"], "Contour 1");
+        assert_eq!(f["name"], "Contour 1");
+        f.insert("name".into(), json!("Ridge"));
+        add_to_library(&mut app, &mut f).unwrap();
+        assert_eq!(app.session.presets.contours.len(), 2);
+        let ask = |app: &mut PhotospliceApp, req: Value| {
+            app.ui.dialogs.iter_mut().find(|d| d.id == parent).unwrap().fields.insert(LIBRARY.into(), req);
+            crate::layer_style::color_picker::take_request(app, parent)
+        };
+        ask(&mut app, json!({"action": "delete", "name": "Ridge"})).unwrap();
+        assert_eq!(app.session.presets.contours.len(), 1);
+        assert!(ask(&mut app, json!({"action": "delete", "name": "Nope"})).is_err());
+        assert!(ask(&mut app, json!({"action": "sideways"})).is_err());
+        ask(&mut app, json!({"action": "reset"})).unwrap();
+        assert!(app.session.presets.contours.is_empty());
     }
 }

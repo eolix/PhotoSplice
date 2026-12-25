@@ -744,6 +744,8 @@ pub fn show(app: &mut PhotospliceApp, ctx: &egui::Context) {
                 DialogKind::Command => {}
                 DialogKind::LayerStyle => {
                     let styles = crate::layer_style::style_choices(app, ui.ctx());
+                    let contours = app.session.presets.contours.iter().map(photosplice_engine::layer_style::contour_param).collect();
+                    fields.insert(crate::layer_style::CONTOUR_LIST.into(), Value::Array(contours));
                     crate::layer_style::body(ui, &mut fields, &app.session.patterns, &styles)
                 }
                 DialogKind::Error if crate::warning_alert::is_warning(&fields) => crate::warning_alert::body(ui, &mut fields),

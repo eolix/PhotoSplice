@@ -106,9 +106,9 @@ note = "engine presets/swatches.rs (RGB/HSB/CMYK/Lab/Gray + verbatim colour book
 [[item]]
 id = "FILE-215-15"
 target = "Layer Style contour picker, curve editor, presets, .shc import/export"
-status = "partial"
+status = "done"
 issue = 2912
-note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Anti-aliased renders (shadows, glows and satins on the GPU too, bevels on the CPU). Missing: a user contour library (New…, picker Load/Save/Replace Contours); .shc not yet checked against a Photoshop-written file"
+note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Anti-aliased renders (shadows, glows and satins on the GPU too, bevels on the CPU). A user contour library (engine contour_cmds.rs, persisted with the presets): the picker lists it after the built-in contours, Contour Editor › New… adds the curve, the row menu loads, saves, replaces, resets and deletes (.shc). .shc read and written as the contour files Reference 2027 ships (Contours.shc, Default Contours.shc: parsed to the end and rewritten byte for byte; the spec omits a u16 before the point count)"
 
 [[item]]
 id = "FILE-215-16"
