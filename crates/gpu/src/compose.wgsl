@@ -1632,14 +1632,25 @@ fn ra(p: vec2<i32>) -> f32 {
 }
 fn mout(v: f32) -> vec4<f32> { return vec4(v, 0.0, 0.0, 1.0); }
 
-// Map::shifted by whole pixels: p0 = (dx, dy, outside, invert (1 - a before shifting)).
+// One tap of fs_mshift's source: `outside` past the region, else A (1 - A when inverted).
+fn mshift_tap(s: vec2<i32>) -> f32 {
+    if (!inside(s, chunk.size)) { return op.p0.z; }
+    let v = textureLoad(tex_a, s, 0).r;
+    return select(v, 1.0 - v, op.p0.w > 0.5);
+}
+
+// Map::shifted: p0 = (dx, dy, outside, invert (1 - a before shifting)). A fractional shift (an
+// anti-aliased contour's ⅓ px, effects::CONTOUR_AA_SHIFT) blends the four taps as the CPU does.
 @fragment
 fn fs_mshift(in: VOut) -> @location(0) vec4<f32> {
-    let s = local(in.pos) - vec2<i32>(i32(op.p0.x), i32(op.p0.y));
-    if (!inside(s, chunk.size)) { return mout(op.p0.z); }
-    var v = textureLoad(tex_a, s, 0).r;
-    if (op.p0.w > 0.5) { v = 1.0 - v; }
-    return mout(v);
+    let f = floor(op.p0.xy);
+    let w = op.p0.xy - f;
+    let s = local(in.pos) - vec2<i32>(f);
+    let v00 = mshift_tap(s);
+    if (w.x == 0.0 && w.y == 0.0) { return mout(v00); }
+    let top = v00 * (1.0 - w.x) + mshift_tap(s - vec2(1, 0)) * w.x;
+    let bot = mshift_tap(s - vec2(0, 1)) * (1.0 - w.x) + mshift_tap(s - vec2(1, 1)) * w.x;
+    return mout(top * (1.0 - w.y) + bot * w.y);
 }
 
 // effects::dilate: inside (distance < 0) min(A + r, 1), else max(A, clamp(r + 0.5 - dist_outside));

@@ -416,7 +416,9 @@ fn cpu_clipping(layers: &[Layer], depth: u32) -> Option<String> {
         if !l.clipped && clipped && (l.fill_opacity < 1.0 || !l.blend_clipped) {
             return Some(format!("layers clipped to `{}` (faded or ungrouped base, composited on the CPU)", l.name));
         }
-        if l.effects.items.iter().any(|e| e.enabled() && photosplice_compose::effects::has_anti_aliased_contour(e)) {
+        // A bevel's anti-aliased contours sample a 3 × 3 grid (`effects::BEVEL_AA_SUBSAMPLES`);
+        // the other effects' ⅓ px shift is a map stage (`fx`).
+        if l.effects.items.iter().any(|e| e.enabled() && matches!(e, Effect::BevelEmboss(_)) && photosplice_compose::effects::has_anti_aliased_contour(e)) {
             return Some(format!("anti-aliased contour on `{}` (composited on the CPU)", l.name));
         }
         if photosplice_compose::effects_unmasked(l).is_some() {

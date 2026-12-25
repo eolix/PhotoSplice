@@ -208,6 +208,15 @@ impl B {
         let r = dx.abs().max(dy.abs()) as i32;
         self.push(stage(Kernel::MShift, Some(src), None, [dx, dy, outside, f32::from(u8::from(invert))], r))
     }
+    /// Where an anti-aliased contour reads its input (`effects::CONTOUR_AA_SHIFT`): `src` a third
+    /// of a pixel up and left, when `on` and there is a contour lookup to read it.
+    fn aa_shift(&mut self, src: In, on: bool, lut: Option<&Vec<f32>>) -> In {
+        if !on || lut.is_none() {
+            return src;
+        }
+        let k = -photosplice_compose::effects::CONTOUR_AA_SHIFT;
+        self.push(stage(Kernel::MShift, Some(src), None, [k, k, 0.0, 0.0], 1))
+    }
     /// `dilate(src, r)` given `dist_outside(src)`.
     fn dilate(&mut self, src: In, dist: In, r: f32) -> In {
         self.push(stage(Kernel::MDilate, Some(src), Some(dist), [r, 0.0, 0.0, 0.0], 0))
@@ -325,7 +334,9 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
             }
             // `¼ ½ ¼` at Size 1, as the CPU's `shadow_map`.
             let m = b.blur(m, photosplice_compose::effects::shadow_blur_width(s));
-            b.finish(m, None, false, &s.contour, inner, 0);
+            let lut = contour_lut(&s.contour);
+            let m = b.aa_shift(m, s.anti_alias, lut.as_ref());
+            b.finish_lut(m, None, false, lut, inner, 0);
             1
         }
         Effect::OuterGlow(g) | Effect::InnerGlow(g) => {
@@ -339,7 +350,9 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
                     let solid = (g.size * g.spread).floor();
                     let soft = (g.size + 1.0 - solid).max(1e-3);
                     let m = b.push(stage(Kernel::MGlow, Some(d), None, [solid, soft, 0.0, 0.5], 0));
-                    b.finish_glow(m, photosplice_compose::effects::glow_paint_lut(g, inner), inner, center);
+                    let lut = photosplice_compose::effects::glow_paint_lut(g, inner);
+                    let m = b.aa_shift(m, g.anti_alias, lut.as_ref());
+                    b.finish_glow(m, lut, inner, center);
                 }
                 GlowTechnique::Softer => {
                     // Inner glows (edge, and centre as 1 - the edge result) spread 1 - alpha.
@@ -351,7 +364,9 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
                         m = b.dilate(src, d, r);
                     }
                     let m = b.blur(m, photosplice_compose::effects::glow_blur_width(g, inner));
-                    b.finish_glow(m, photosplice_compose::effects::glow_paint_lut(g, inner), inner, center);
+                    let lut = photosplice_compose::effects::glow_paint_lut(g, inner);
+                    let m = b.aa_shift(m, g.anti_alias, lut.as_ref());
+                    b.finish_glow(m, lut, inner, center);
                 }
             }
             1
@@ -365,8 +380,11 @@ pub(crate) fn program_with(e: &Effect, light: &GlobalLight, vector_shape: bool, 
             let c = b.shift(In::Shape, -dx, -dy, 0.0, false);
             let c = b.conv(c, k);
             // The contour shapes each copy before the difference (compose::effects::satin_map).
-            let a = b.lut_map(a, contour_lut(&s.contour));
-            let c = b.lut_map(c, contour_lut(&s.contour));
+            let lut = contour_lut(&s.contour);
+            let a = b.aa_shift(a, s.anti_alias, lut.as_ref());
+            let c = b.aa_shift(c, s.anti_alias, lut.as_ref());
+            let a = b.lut_map(a, lut.clone());
+            let c = b.lut_map(c, lut);
             b.finish(a, Some(c), s.invert, &Contour::Linear, true, 0);
             1
         }

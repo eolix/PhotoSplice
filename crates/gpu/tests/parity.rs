@@ -1666,6 +1666,32 @@ fn effect_cases() -> Vec<(&'static str, Vec<Effect>)> {
         ("inner shadow size 1", vec![Effect::InnerShadow(shadow(BlendMode::Normal, 1.0, 120.0, 0.0, 1.0, 0.0))]),
         ("outer glow softer", vec![Effect::OuterGlow(glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.2)), GlowTechnique::Softer, 10.0, 0.3, GlowSource::Edge))]),
         ("outer glow contour", vec![Effect::OuterGlow(og_contour)]),
+        // Anti-aliased contours read their input ⅓ px down and right (`effects::CONTOUR_AA_SHIFT`).
+        (
+            "drop shadow anti-aliased contour",
+            vec![Effect::DropShadow(Shadow { contour: contour(), anti_alias: true, ..shadow(BlendMode::Normal, 0.9, 120.0, 4.0, 6.0, 0.2) })],
+        ),
+        (
+            "inner shadow anti-aliased contour",
+            vec![Effect::InnerShadow(Shadow { contour: contour(), anti_alias: true, ..shadow(BlendMode::Multiply, 0.8, 30.0, 3.0, 5.0, 0.0) })],
+        ),
+        (
+            "outer glow precise anti-aliased contour",
+            vec![Effect::OuterGlow(Glow {
+                contour: contour(),
+                anti_alias: true,
+                ..glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.2)), GlowTechnique::Precise, 7.0, 0.1, GlowSource::Edge)
+            })],
+        ),
+        (
+            "inner glow center anti-aliased contour",
+            vec![Effect::InnerGlow(Glow {
+                contour: contour(),
+                anti_alias: true,
+                ..glow(FxPaint::Color(Color::rgb(0.9, 1.0, 0.8)), GlowTechnique::Softer, 6.0, 0.0, GlowSource::Center)
+            })],
+        ),
+        ("satin anti-aliased contour", vec![Effect::Satin(Satin { anti_alias: true, ..satin_inv.clone() })]),
         // A contour above 0 at its start stays within the glow's reach (`effects::glow_paint_lut`).
         (
             "outer glow flat contour precise",
@@ -1912,6 +1938,20 @@ fn layer_effects_every_kind() {
         }
     }
     assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
+}
+
+/// Anti-aliased contours of shadows, glows and satins are map stages, not a CPU fallback.
+#[test]
+fn anti_aliased_contours_run_on_the_gpu() {
+    let Some(mut g) = gpu() else { return };
+    for (name, fx) in effect_cases().into_iter().filter(|(n, _)| n.contains("anti-aliased")) {
+        let mut d = fx_doc(96, 80, SampleType::U8);
+        let mut l = blob("fx", d.pixel_format(), 46.0, 40.0, 22.0, [0.9, 0.4, 0.2]);
+        l.effects.items = fx;
+        d.layers.push(l);
+        let stats = fx_check(&mut g, &d, name);
+        assert!(stats.fx_programs > 0, "{name}: composited on the CPU");
+    }
 }
 
 #[test]

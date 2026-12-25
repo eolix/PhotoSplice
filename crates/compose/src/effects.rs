@@ -812,8 +812,8 @@ fn lut_at(l: &[f32], v: f32) -> f32 {
 }
 
 /// Whether `e` reads a contour with the Anti-aliased option on, which takes its input a third of a
-/// pixel away ([`CONTOUR_AA_SHIFT`]; a bevel samples a grid, [`BEVEL_AA_SUBSAMPLES`]): the GPU
-/// leaves such layers to the CPU.
+/// pixel away ([`CONTOUR_AA_SHIFT`]; a bevel samples a grid, [`BEVEL_AA_SUBSAMPLES`], which the
+/// GPU leaves to the CPU).
 pub fn has_anti_aliased_contour(e: &Effect) -> bool {
     match e {
         Effect::OuterGlow(g) | Effect::InnerGlow(g) => g.anti_alias && glow_lut(g).is_some(),
@@ -1005,7 +1005,7 @@ pub fn ranged_lut(contour: &Contour, range: f32) -> Option<Vec<f32>> {
 /// 16-bit glows and satins, linear, ramp, double-ring and Gaussian contours: a linear anti-aliased
 /// glow 12.8 % of pixels off → 0, a Gaussian satin 5 % → 0.02 %). Without a contour lookup there is
 /// no shift (a linear satin matches unshifted).
-const CONTOUR_AA_SHIFT: f32 = 1.0 / 3.0;
+pub const CONTOUR_AA_SHIFT: f32 = 1.0 / 3.0;
 
 /// [`apply_lut`] with the contour's Anti-aliased option ([`CONTOUR_AA_SHIFT`]).
 fn apply_lut_aa(m: Map, l: Option<Vec<f32>>, anti_alias: bool) -> Map {
