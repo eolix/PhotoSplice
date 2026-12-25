@@ -111,6 +111,7 @@ pub mod smart_cmds;
 pub mod smartselect_cmds;
 pub mod snap;
 pub mod solid_fill_cmds;
+pub mod spot_ink;
 pub mod stamp_cmds;
 pub mod swatch_cmds;
 pub mod contour_cmds;
@@ -288,6 +289,7 @@ impl DocState {
         let active_layer = doc.top_layer();
         let mut history = History::default();
         history.set_current_layers(LayerTarget { active: active_layer, selected: active_layer.into_iter().collect() });
+        let channel_view = channel_cmds::ChannelView::opened(&doc);
         let doc = Arc::new(doc);
         Self {
             opened: doc.clone(),
@@ -304,7 +306,7 @@ impl DocState {
             view_revision: 0,
             last_damage: None,
             coalesce: None,
-            channel_view: Default::default(),
+            channel_view,
             isolated_layers: Vec::new(),
             symmetry: None,
             undo_symmetry: Vec::new(),

@@ -87,12 +87,23 @@ fn composite(doc: &Document, r: Rect, factor: u32) -> Vec<[f32; 4]> {
 
 /// The channel view of `r` (document pixels, sampled every `factor` px) as premultiplied pixels,
 /// or `None` when the plain composite is all there is to show. `in_color` shows single colour
-/// channels tinted instead of grayscale (Photoshop's "Show Channels in Color").
-pub fn render(doc: &Document, v: &ChannelView, r: Rect, factor: u32, in_color: bool, active: Option<photosplice_doc::LayerId>) -> Option<Vec<Color32>> {
+/// channels tinted instead of grayscale (Reference's "Show Channels in Color"). `spot_gamma` is
+/// the Spot dot gain the shown spot inks print through (`spot_ink::dot_gain_gamma`).
+pub fn render(
+    doc: &Document,
+    v: &ChannelView,
+    r: Rect,
+    factor: u32,
+    in_color: bool,
+    active: Option<photosplice_doc::LayerId>,
+    spot_gamma: f32,
+) -> Option<Vec<Color32>> {
     let mut unused = None;
-    render_with_source(doc, v, r, factor, in_color, active, CompositeSource { cached: None, fresh: &mut unused })
+    render_with_source(doc, v, r, factor, in_color, active, spot_gamma, CompositeSource { cached: None, fresh: &mut unused })
 }
 
+// The view's inputs, one by one, as `render` takes them; plus where the composite comes from.
+#[allow(clippy::too_many_arguments)]
 fn render_with_source(
     doc: &Document,
     v: &ChannelView,
@@ -100,6 +111,7 @@ fn render_with_source(
     factor: u32,
     in_color: bool,
     active: Option<photosplice_doc::LayerId>,
+    spot_gamma: f32,
     source: CompositeSource<'_>,
 ) -> Option<Vec<Color32>> {
     if v.is_plain(doc) || r.is_empty() {
@@ -189,6 +201,26 @@ fn render_with_source(
             *source.fresh = computed;
         }
         converted
+    } else if doc.mode == ColorMode::Rgb && overlays.iter().any(|ch| ch.spot.is_some()) {
+        // Spot inks print over the composite as Reference shows them (and Merge Spot Channel
+        // keeps them): dot gain, then each ink in linear light (`spot_ink`). Alpha channels
+        // still lay their rubylith over the result.
+        let computed = if source.cached.is_some_and(|px| px.len() == n) { None } else { Some(composite(doc, r, factor)) };
+        let mut pixels: Vec<[f32; 4]> = source.cached.filter(|px| px.len() == n).or(computed.as_deref())?.iter().map(|p| [p[0], p[1], p[2], 1.0]).collect();
+        let (spots, rest): (Vec<&AlphaChannel>, Vec<&AlphaChannel>) = overlays.into_iter().partition(|ch| ch.spot.is_some());
+        overlays = rest;
+        let values: Vec<Vec<f32>> = spots.iter().map(|ch| sample(&ch.surface, r, factor)).collect();
+        let inks: Vec<photosplice_engine::spot_ink::Ink<'_>> = spots
+            .iter()
+            .zip(&values)
+            .filter_map(|(ch, values)| ch.spot.map(|(color, solidity)| photosplice_engine::spot_ink::Ink { color, solidity, values }))
+            .collect();
+        // Should the profiles fail, the composite shows without its inks rather than not at all.
+        let _ = photosplice_engine::spot_ink::print(doc, spot_gamma, &mut pixels, &inks);
+        if n <= MAX_COMPOSITE_CACHE_PIXELS {
+            *source.fresh = computed;
+        }
+        pixels
     } else {
         vec![[0.0; 4]; n]
     };
@@ -252,9 +284,10 @@ fn q(x: f32) -> u8 {
     (x.clamp(0.0, 1.0) * 255.0 + 0.5) as u8
 }
 
-fn view_key(v: &ChannelView, in_color: bool) -> u64 {
+fn view_key(v: &ChannelView, in_color: bool, spot_gamma: f32) -> u64 {
     let s = serde_json::to_string(v).unwrap_or_default();
-    s.bytes().fold(in_color as u64 + 1, |h, b| h.wrapping_mul(1_099_511_628_211).wrapping_add(b as u64))
+    let seed = (in_color as u64 + 1) ^ (u64::from(spot_gamma.to_bits()) << 1);
+    s.bytes().fold(seed, |h, b| h.wrapping_mul(1_099_511_628_211).wrapping_add(b as u64))
 }
 
 /// Make the channel-view texture of document `idx` current; `None` = nothing to draw.
@@ -279,7 +312,8 @@ pub fn ensure(app: &mut PhotospliceApp, ctx: &egui::Context, idx: usize) -> Opti
     // not just the panel thumbnails (#2385). The view key carries the flag, so toggling it
     // rebuilds the texture.
     let in_color = app.session.prefs().interface.show_channels_in_color;
-    let key = view_key(&view, in_color);
+    let spot_gamma = photosplice_engine::spot_ink::dot_gain_gamma(&app.session.color.settings);
+    let key = view_key(&view, in_color, spot_gamma);
     // Never exceed what the GPU accepts (egui panics on oversized textures).
     let max_side = (ctx.input(|i| i.max_texture_side) as u32).clamp(256, MAX_SIDE);
     let factor = doc.size.width.max(doc.size.height).div_ceil(max_side).max(1);
@@ -315,7 +349,7 @@ pub fn ensure(app: &mut PhotospliceApp, ctx: &egui::Context, idx: usize) -> Opti
         let d = d.intersect(&doc.bounds());
         let r = Rect::new(d.x0.div_euclid(f) * f, d.y0.div_euclid(f) * f, d.x1, d.y1).intersect(&doc.bounds());
         if !r.is_empty()
-            && let Some(px) = render(&doc, &view, r, factor, in_color, active)
+            && let Some(px) = render(&doc, &view, r, factor, in_color, active, spot_gamma)
         {
             let img = egui::ColorImage::new([r.width().div_ceil(factor) as usize, r.height().div_ceil(factor) as usize], px);
             c.tex.set_partial([(r.x0 / f) as usize, (r.y0 / f) as usize], img, TextureOptions::LINEAR);
@@ -327,7 +361,7 @@ pub fn ensure(app: &mut PhotospliceApp, ctx: &egui::Context, idx: usize) -> Opti
     let b = doc.bounds();
     let cached = app.channel_views.get(&id).and_then(|c| c.source.as_ref()).map(|s| s.pixels.as_slice());
     let mut fresh = None;
-    let px = render_with_source(&doc, &view, b, factor, in_color, active, CompositeSource { cached, fresh: &mut fresh })?;
+    let px = render_with_source(&doc, &view, b, factor, in_color, active, spot_gamma, CompositeSource { cached, fresh: &mut fresh })?;
     let new_source = fresh.is_some();
     let size = [b.width().div_ceil(factor) as usize, b.height().div_ceil(factor) as usize];
     let img = egui::ColorImage::new(size, px);
@@ -370,6 +404,23 @@ mod tests {
         let mut s = Session::new();
         s.execute("file.new", json!({"width": 8, "height": 4})).unwrap();
         s
+    }
+
+    /// A shown spot channel of an RGB document prints as ink (`spot_ink`): solid ink where the
+    /// channel is full, the composite where it is empty, under any rubylith.
+    #[test]
+    fn rgb_spot_channels_print_as_ink() {
+        let mut s = session();
+        s.execute("edit.fill", json!({"contents": "color", "color": "#808080"})).unwrap();
+        s.execute("select.rect", json!({"x": 0, "y": 0, "width": 4, "height": 4})).unwrap();
+        s.execute("channel.newSpot", json!({"color": "#00a0dc", "solidity": 100})).unwrap();
+        let st = s.active().unwrap();
+        assert!(st.channel_view.alpha_shown(0), "a new spot channel shows");
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
+        let near = |c: Color32, r: [u8; 3]| (0..3).all(|j| (c[j] as i32 - r[j] as i32).abs() <= 1);
+        assert!(near(px[0], [0, 160, 220]), "solid ink: {:?}", px[0]);
+        assert!(near(px[7], [128, 128, 128]), "no ink: {:?}", px[7]);
+        assert_eq!(px[0].a(), 255);
     }
 
     #[test]
@@ -429,7 +480,7 @@ mod tests {
         let st = app.session.active().unwrap();
         assert_eq!(refreshed.revision, st.revision);
         assert_ne!(refreshed.pixels[0], original_sample, "new pixels must be recomposited");
-        let expected = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let expected = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         let mut unused = None;
         let actual = render_with_source(
             &st.doc,
@@ -438,6 +489,7 @@ mod tests {
             1,
             false,
             st.active_layer,
+            photosplice_compose::spot::DOT_GAIN_20_GAMMA,
             CompositeSource { cached: Some(&refreshed.pixels), fresh: &mut unused },
         )
         .unwrap();
@@ -449,7 +501,7 @@ mod tests {
     fn plain_composite_draws_nothing() {
         let s = session();
         let st = s.active().unwrap();
-        assert!(render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).is_none());
+        assert!(render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).is_none());
     }
 
     #[test]
@@ -458,7 +510,7 @@ mod tests {
         s.execute("select.rect", json!({"x": 0, "y": 0, "width": 4, "height": 4})).unwrap();
         s.execute("select.editInQuickMaskMode", json!({})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px[0], Color32::TRANSPARENT, "selected: no overlay");
         assert_eq!(px[6], Color32::from_rgba_premultiplied(128, 0, 0, 128), "masked: 50% red");
     }
@@ -473,12 +525,12 @@ mod tests {
             }
             s.execute("select.editInQuickMaskMode", json!({})).unwrap();
             let st = s.active().unwrap();
-            let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+            let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
             assert!(px.iter().all(|p| *p == Color32::TRANSPARENT), "{before:?}");
             if let Some(i) = after {
                 s.execute("channel.options", json!({"channel": "quickMask", "indicates": i})).unwrap();
                 let st = s.active().unwrap();
-                let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+                let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
                 assert!(px.iter().all(|p| *p == Color32::TRANSPARENT), "{before:?} → {i}");
             }
         }
@@ -488,7 +540,7 @@ mod tests {
         s.execute("select.all", json!({})).unwrap();
         s.execute("select.editInQuickMaskMode", json!({})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert!(px.iter().all(|p| *p == Color32::from_rgba_premultiplied(128, 0, 0, 128)));
     }
 
@@ -503,14 +555,14 @@ mod tests {
         s.execute("view.layerMask", json!({"mode": "gray"})).unwrap();
         let st = s.active().unwrap();
         let b = st.doc.bounds();
-        let full = render(&st.doc, &st.channel_view, b, 1, false, st.active_layer).unwrap();
+        let full = render(&st.doc, &st.channel_view, b, 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert!(full[0].r() < 10 && full[36].r() > 245 && full[0].a() == 255, "opaque grayscale ramp");
         // A sub-rect starting on the factor grid matches the same pixels of the full render.
         for f in [1u32, 2, 3] {
-            let all = render(&st.doc, &st.channel_view, b, f, false, st.active_layer).unwrap();
+            let all = render(&st.doc, &st.channel_view, b, f, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
             let w = b.width().div_ceil(f) as usize;
             let r = Rect::new(3 * f as i32, 2 * f as i32, 30, 19);
-            let part = render(&st.doc, &st.channel_view, r, f, false, st.active_layer).unwrap();
+            let part = render(&st.doc, &st.channel_view, r, f, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
             let pw = r.width().div_ceil(f) as usize;
             for (i, p) in part.iter().enumerate() {
                 assert_eq!(*p, all[(i / pw + 2) * w + i % pw + 3], "factor {f}, pixel {i}");
@@ -518,7 +570,7 @@ mod tests {
         }
         s.execute("view.layerMask", json!({"mode": "overlay"})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, b, 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, b, 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert!(px[0].r() >= 124 && px[0].g() == 0 && px[0].a() >= 124, "about 50% red over the hidden end: {:?}", px[0]);
         assert!(px[36].a() <= 4, "next to nothing over the revealed end: {:?}", px[36]);
     }
@@ -541,12 +593,12 @@ mod tests {
         let softened = effective.sample_channel(0, 0, 0);
         assert!((softened - raw).abs() > 0.01, "the fixture has a visible feather at its edge");
 
-        let gray = render(&st.doc, &st.channel_view, bounds, 1, false, st.active_layer).unwrap();
+        let gray = render(&st.doc, &st.channel_view, bounds, 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(gray[0], Color32::from_gray(q(softened)), "gray view uses the compositor's feathered mask");
 
         s.execute("view.layerMask", json!({"mode": "overlay"})).unwrap();
         let st = s.active().unwrap();
-        let overlay = render(&st.doc, &st.channel_view, bounds, 1, false, st.active_layer).unwrap();
+        let overlay = render(&st.doc, &st.channel_view, bounds, 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         let alpha = 0.5 * (1.0 - softened);
         let red = AlphaChannel::DEFAULT_COLOR.to_rgb();
         assert_eq!(overlay[0], Color32::from_rgba_premultiplied(q(red[0] * alpha), q(red[1] * alpha), q(red[2] * alpha), q(alpha)));
@@ -569,7 +621,8 @@ mod tests {
             let mut best = f64::MAX;
             for _ in 0..8 {
                 let t = std::time::Instant::now();
-                let px = render(&st.doc, &st.channel_view, st.doc.bounds(), factor, false, st.active_layer).unwrap();
+                let px =
+                    render(&st.doc, &st.channel_view, st.doc.bounds(), factor, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
                 let img = egui::ColorImage::new([3000, 2000], px);
                 std::hint::black_box(img);
                 best = best.min(t.elapsed().as_secs_f64() * 1000.0);
@@ -588,17 +641,23 @@ mod tests {
         s.execute("channel.target", json!({"channel": "green"})).unwrap();
         let st = s.active().unwrap();
         let b = st.doc.bounds();
-        assert_eq!(render(&st.doc, &st.channel_view, b, 1, false, st.active_layer).unwrap()[0], Color32::from_gray(128));
-        assert_eq!(render(&st.doc, &st.channel_view, b, 1, true, st.active_layer).unwrap()[0], Color32::from_rgb(0, 128, 0));
+        assert_eq!(
+            render(&st.doc, &st.channel_view, b, 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0],
+            Color32::from_gray(128)
+        );
+        assert_eq!(
+            render(&st.doc, &st.channel_view, b, 1, true, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0],
+            Color32::from_rgb(0, 128, 0)
+        );
 
         let mut s = Session::new();
         s.execute("file.new", json!({"width": 4, "height": 4, "mode": "cmyk"})).unwrap();
         s.execute("edit.fill", json!({"color": "#4080c0"})).unwrap();
         s.execute("channel.target", json!({"channel": "cyan"})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, true, st.active_layer).unwrap()[0];
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, true, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0];
         assert!(px.r() < 100 && px.g() > 150 && px.b() > 150, "cyan ink, not gray: {px:?}");
-        let gray = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap()[0];
+        let gray = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0];
         assert_eq!(gray.r(), gray.g(), "off stays grayscale");
     }
 
@@ -611,12 +670,12 @@ mod tests {
         let b = s.active().unwrap().doc.bounds();
         s.execute("channel.target", json!({"channel": {"color": 0}})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, b, 1, true, st.active_layer).unwrap()[0];
+        let px = render(&st.doc, &st.channel_view, b, 1, true, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0];
         let spread = px.r().max(px.g().max(px.b())) as i32 - px.r().min(px.g().min(px.b())) as i32;
         assert!(spread <= 3, "Lightness stays gray: {px:?}");
         s.execute("channel.target", json!({"channel": {"color": 1}})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, b, 1, true, st.active_layer).unwrap()[0];
+        let px = render(&st.doc, &st.channel_view, b, 1, true, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap()[0];
         assert!(px.r() != px.g() || px.g() != px.b(), "a channel is tinted, not gray: {px:?}");
     }
 
@@ -644,17 +703,17 @@ mod tests {
         s.execute("channel.new", json!({"fill": "selection"})).unwrap();
         let st = s.active().unwrap();
         assert_eq!(st.channel_view.target, ChannelTarget::Alpha(0));
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!((px[0], px[5]), (Color32::WHITE, Color32::BLACK));
         // Green alone: grayscale of the green channel; with blue hidden only.
         s.execute("channel.target", json!({"channel": "green"})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px[0], Color32::from_gray(128));
         s.execute("channel.target", json!({"channel": "composite"})).unwrap();
         s.execute("channel.setVisible", json!({"channel": "red", "visible": false})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 2, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 2, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px.len(), 4 * 2);
         assert_eq!(px[0], Color32::from_rgb(0, 128, 0));
     }
@@ -667,7 +726,7 @@ mod tests {
         s.execute("channel.setVisible", json!({"channel": "composite", "visible": true})).unwrap();
         s.execute("channel.setVisible", json!({"channel": "composite", "visible": false})).unwrap();
         let st = s.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px[0], Color32::WHITE, "Alpha alone is the channel, not the red image");
 
         let mut q = session();
@@ -675,7 +734,7 @@ mod tests {
         q.execute("select.editInQuickMaskMode", json!({})).unwrap();
         q.execute("channel.setVisible", json!({"channel": "composite", "visible": false})).unwrap();
         let st = q.active().unwrap();
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px[0], Color32::WHITE, "Quick Mask alone is grayscale, not the red composite");
 
         let mut m = session();
@@ -685,7 +744,7 @@ mod tests {
         m.execute("channel.setVisible", json!({"channel": "composite", "visible": false})).unwrap();
         let st = m.active().unwrap();
         assert_eq!(st.channel_view.visible_colors(3), 0);
-        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer).unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
         assert_eq!(px[0], Color32::BLACK, "the hidden mask reads black, not the red layer");
     }
 }

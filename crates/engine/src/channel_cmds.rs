@@ -66,6 +66,17 @@ pub struct ChannelView {
 }
 
 impl ChannelView {
+    /// The view a document opens in: every colour channel, and its spot channels printed over
+    /// them, as Reference opens them (alpha channels stay hidden). A Multichannel document's
+    /// channels are its inks already (`compose::multichannel`).
+    pub fn opened(doc: &Document) -> Self {
+        if doc.mode == ColorMode::Multichannel {
+            return Self::default();
+        }
+        let spots: Vec<bool> = doc.channels.iter().map(|c| c.spot.is_some()).collect();
+        if spots.iter().any(|&s| s) { Self { alpha_visible: spots, ..Self::default() } } else { Self::default() }
+    }
+
     pub fn color_visible(&self, k: usize) -> bool {
         !self.color_hidden.get(k).copied().unwrap_or(false)
     }
@@ -1394,10 +1405,11 @@ fn target(s: &mut Session, t: ChannelTarget) {
         let v = &mut st.channel_view;
         v.target = t;
         match t {
-            // Like clicking RGB in Photoshop: the alpha overlays go away with their eyes.
+            // Like clicking RGB in Reference: the alpha overlays go away with their eyes, and the
+            // spot inks print over the colour channels again.
             ChannelTarget::Composite => {
                 v.color_hidden.clear();
-                v.alpha_visible.clear();
+                v.alpha_visible = ChannelView::opened(&st.doc).alpha_visible;
             }
             ChannelTarget::LayerMask | ChannelTarget::VectorMask | ChannelTarget::FilterMask => v.color_hidden.clear(),
             ChannelTarget::Color(k) => {
@@ -1592,26 +1604,32 @@ fn merge_spot(s: &mut Session, p: &Value) -> Result<Value> {
             _ => doc.channels.iter().position(|c| c.spot.is_some()).ok_or_else(|| bad(cmd, "no spot channel"))?,
         },
     };
-    let (ink, solidity) = doc.channels[i].spot.ok_or_else(|| bad(cmd, "not a spot channel"))?;
+    let (ink_color, solidity) = doc.channels[i].spot.ok_or_else(|| bad(cmd, "not a spot channel"))?;
+    let gamma = crate::spot_ink::dot_gain_gamma(&s.color.settings);
     s.edit("Merge Spot Channel", |doc, active| {
         let area = doc.bounds();
         let fmt = doc.pixel_format();
-        let comp = photosplice_compose::render(doc, area);
+        let mut comp = photosplice_compose::render(doc, area);
         let k = read_plane(&doc.channels[i].surface, area);
-        let ink = ink.to_rgb();
-        // Ink over the image: opaque at 100% solidity, multiplied (transparent ink) at 0%.
-        let data: Vec<f32> = comp
-            .px
-            .iter()
-            .zip(&k)
-            .flat_map(|(c, &v)| {
+        if doc.mode == ColorMode::Rgb {
+            // As Reference previews it (measured, `spot_ink`): dot gain, then linear light.
+            for p in &mut comp.px {
+                p[3] = 1.0;
+            }
+            crate::spot_ink::print(doc, gamma, &mut comp.px, &[crate::spot_ink::Ink { color: ink_color, solidity, values: &k }])?;
+        } else {
+            // Other modes, unmeasured: ink over the image's own values, opaque at 100 % solidity
+            // and multiplied (transparent ink) at 0 %.
+            let ink = ink_color.to_rgb();
+            for (c, &v) in comp.px.iter_mut().zip(&k) {
                 let rgb: [f32; 3] = std::array::from_fn(|j| {
                     let over = solidity * ink[j] + (1.0 - solidity) * c[j] * ink[j];
                     c[j] + (over - c[j]) * v.clamp(0.0, 1.0)
                 });
-                from_rgba(&fmt, [rgb[0], rgb[1], rgb[2], 1.0])
-            })
-            .collect();
+                *c = [rgb[0], rgb[1], rgb[2], 1.0];
+            }
+        }
+        let data: Vec<f32> = comp.px.iter().flat_map(|&c| from_rgba(&fmt, [c[0], c[1], c[2], 1.0])).collect();
         let mut bg = Layer::raster("Background", fmt);
         bg.locks.transparency = true;
         bg.locks.position = true;

@@ -529,6 +529,45 @@ fn channel_options_and_spot_channels() {
     assert_eq!(px(&s, 20, 15)[..3], [1.0, 1.0, 1.0]);
 }
 
+/// Kit 92: Reference's Merge Spot Channel on RGB (North America presets: Spot Dot Gain 20 %),
+/// cyan ink #00a0dc at 50 % solidity over mid gray, at ink densities 0, 1/2 and 1.
+#[test]
+fn merge_spot_matches_reference_through_dot_gain_and_linear_light() {
+    let mut s = session();
+    s.color.settings.working_gray = photosplice_cms::Builtin::DotGain20Compat.id().into();
+    s.execute("edit.fill", json!({"color": "#808080"})).unwrap();
+    s.execute("channel.newSpot", json!({"color": "#00a0dc", "solidity": 50, "fromSelection": false})).unwrap();
+    s.edit("ramp", |doc, _| {
+        doc.channels[0].surface.write_region(photosplice_geom::Rect::new(0, 0, 3, 1), &[0.0, 128.0 / 255.0, 1.0]);
+        Ok(())
+    })
+    .unwrap();
+    assert!(s.active().unwrap().channel_view.alpha_shown(0));
+    s.execute("channel.mergeSpot", json!({"channel": 0})).unwrap();
+    for (x, reference) in [(0, [128.0, 128.0, 128.0]), (1, [72.0, 128.0, 164.0]), (2, [0.0, 128.0, 176.0])] {
+        let p = px(&s, x, 0);
+        assert!((0..3).all(|j| (p[j] * 255.0 - reference[j]).abs() <= 2.0), "{x}: {p:?} vs {reference:?}");
+    }
+}
+
+/// Spot channels show when a document opens and when the composite is clicked again, as in
+/// Reference; alpha channels don't.
+#[test]
+fn spot_channels_open_shown_and_return_with_the_composite() {
+    let mut doc = Document::new("s", photosplice_doc::Size::new(4, 4), ColorMode::Rgb, SampleType::U8);
+    let fmt = channel_format(&doc);
+    doc.channels.push(AlphaChannel::new("Alpha 1", Surface::new(fmt)));
+    doc.channels.push(AlphaChannel { spot: Some((Color::rgb(0.0, 0.6, 0.9), 0.0)), ..AlphaChannel::new("Spot", Surface::new(fmt)) });
+    let mut s = Session::new();
+    s.add_document(doc, None);
+    let shown = |s: &Session| (0..2).map(|i| s.active().unwrap().channel_view.alpha_shown(i)).collect::<Vec<_>>();
+    assert_eq!(shown(&s), [false, true]);
+    s.execute("channel.target", json!({"channel": 0})).unwrap();
+    assert_eq!(shown(&s), [true, false]);
+    s.execute("channel.target", json!({"channel": "composite"})).unwrap();
+    assert_eq!(shown(&s), [false, true]);
+}
+
 #[test]
 fn apply_image_hand_computed() {
     let mut s = session();

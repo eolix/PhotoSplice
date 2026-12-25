@@ -34,6 +34,7 @@ pub mod proxy;
 pub mod psblend;
 pub mod shape_paint;
 pub mod shape_split;
+pub mod spot;
 
 use photosplice_color::blend::BlendMode;
 use photosplice_doc::{Document, Fill, Layer, LayerContent, Pattern};

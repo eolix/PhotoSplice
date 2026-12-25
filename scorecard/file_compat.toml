@@ -120,9 +120,9 @@ note = "doc advanced.rs + .pcraft + PSD/layered TIFF (knko infx clbl tsly lmgm v
 [[item]]
 id = "FILE-215-17"
 target = "CMYK/RGB documents preview spot inks; spot plates export (TIFF extra samples, PDF)"
-status = "missing"
+status = "partial"
 issue = 215
-note = "compose multichannel.rs:1 spot preview for Multichannel only"
+note = "RGB documents open with their spot channels shown and print them as Reference does (`spot_ink`: Spot dot gain, then each ink in linear light, measured on Merge Spot Channel); CMYK and Grayscale still show a tint, and spot plates don't export to TIFF or PDF yet"
 
 [[item]]
 id = "FILE-215-18"
