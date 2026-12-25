@@ -93,6 +93,17 @@ pub fn wants_open_dialog(app: &PhotospliceApp, warnings: &[String]) -> bool {
     app.session.prefs().raw_defaults.open_in_camera_raw && warnings.iter().any(|w| w.contains(photosplice_io::raw::DEVELOPED_NOTE))
 }
 
+/// A raw file just developed (`warnings` say so) in Camera Raw's Workflow Options (Preferences ›
+/// Camera Raw: colour space, bit depth, resolution); a failure is reported with the warnings and
+/// the document opens as developed.
+pub fn apply_workflow(app: &PhotospliceApp, doc: &mut photosplice_doc::Document, warnings: &mut Vec<String>) {
+    if warnings.iter().any(|w| w.contains(photosplice_io::raw::DEVELOPED_NOTE))
+        && let Err(e) = app.session.apply_raw_workflow(doc)
+    {
+        warnings.push(format!("Camera Raw workflow options not applied: {e}"));
+    }
+}
+
 /// `warnings` without the "developed with default settings" note: Camera Raw shows how the raw
 /// is developed.
 pub fn without_develop_note(warnings: &[String]) -> Vec<String> {

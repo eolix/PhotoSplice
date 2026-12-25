@@ -78,9 +78,9 @@ note = "io pdf/: Import PDF (pages, Crop To, resolution) as editable type/shape/
 [[item]]
 id = "FILE-215-11"
 target = "RAW: lossy DNG, highlight modes, .xmp sidecars, RAW prefs wired, per-camera corpus"
-status = "missing"
+status = "partial"
 issue = 215
-note = "raw sensor.rs:210 lossy DNG unsupported; raw_defaults unread; no xmp"
+note = "Lossy DNG decodes (raw sensor.rs, compression 34892, tests/dng.rs). Workflow Options applied on open (engine raw_workflow.rs: colour space, bit depth, resolution; in the background open job and the UI open paths). Camera Raw settings .xmp load/save in the dialog (io camera_raw_xmp.rs). Missing: .xmp sidecars read on open, highlight modes, Open as Smart Object / Sharpen For / Apply Auto Tone, per-camera corpus"
 
 [[item]]
 id = "FILE-215-12"

@@ -509,10 +509,14 @@ impl Session {
                 warm_layer_bounds(&imported.document, || ctx.check())?;
                 Ok(imported)
             },
-            move |s, r: photosplice_io::ImportResult| {
+            move |s, mut r: photosplice_io::ImportResult| {
                 // Ask When Opening: held back until the prompt is answered (`take_held_open`). A
-                // developed raw has no embedded profile to ask about.
+                // developed raw has no embedded profile to ask about; it opens in Camera Raw's
+                // Workflow Options (`raw_workflow`).
                 let raw = r.warnings.iter().any(|w| w.contains(photosplice_io::raw::DEVELOPED_NOTE));
+                if raw && let Err(e) = s.apply_raw_workflow(&mut r.document) {
+                    r.warnings.push(format!("Camera Raw workflow options not applied: {e}"));
+                }
                 if let Some(question) = s.color.open_question(&r.document).filter(|_| !raw) {
                     let held = s.hold_open(r.document, r.source_read_only);
                     return Ok(json!({"held": held, "name": name_a, "warnings": r.warnings, "color": question}));

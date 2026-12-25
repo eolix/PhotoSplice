@@ -114,6 +114,7 @@ pub mod solid_fill_cmds;
 pub mod stamp_cmds;
 pub mod swatch_cmds;
 pub mod contour_cmds;
+pub mod raw_workflow;
 pub mod symmetry_cmds;
 mod timeline_cmds;
 pub mod transform_cmds;
