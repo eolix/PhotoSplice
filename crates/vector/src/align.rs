@@ -169,11 +169,12 @@ mod tests {
         use photosplice_doc::vector::StrokeAlign;
         let inside = shape(shapes::rect(90.25, 10.75, 29.9, 20.35), 3.0, StrokeAlign::Inside, false);
         let p = px(&inside, 90, 20);
-        assert!((p[3] - 0.75).abs() < 0.01 && (p[0] - 1.0).abs() < 1e-3 && p[1] < 1e-3, "{p:?}");
+        assert!((p[3] - 195.0 / 255.0).abs() < 1e-3 && (p[0] - 1.0).abs() < 1e-3 && p[1] < 1e-3, "{p:?}");
         // An outside stroke fills the rest of a half-covered edge pixel: fully opaque, half each.
         let outside = shape(shapes::rect(10.5, 10.0, 40.0, 30.0), 1.5, StrokeAlign::Outside, false);
         let p = px(&outside, 10, 20);
-        assert!((p[3] - 1.0).abs() < 0.01 && (p[0] - 0.5).abs() < 0.02, "{p:?}");
+        // Half each, give or take the sample column on the edge (it goes to the span ending there).
+        assert!((p[3] - 1.0).abs() < 0.01 && (p[0] - 0.5).abs() <= 1.0 / 17.0, "{p:?}");
     }
 
     /// Align kit: a centre or outside stroke lands its outer edge on the grid, the path moving

@@ -68,8 +68,28 @@ fn reference_flattening_is_bounded() {
     assert!(flatten_path_reference(&many).iter().map(|l| l.pts.len()).sum::<usize>() <= 1 << 21);
 }
 
+/// Shapes and vector masks anti-alias as Reference does, on a 17 × 15 sample grid: an
+/// axis-aligned edge at a fraction of a pixel covers whole sample columns or rows (Reference
+/// 2027, temp kit 86: a fill from (20 + f, 30 + f) with f = 0.25, 0.6, 0.75; a 1 px stroke on a
+/// path at whole pixels, its edges at the half).
+#[test]
+fn shapes_anti_alias_on_reference_samples() {
+    for (f, left, top) in [(0.25, 13.0 / 17.0, 11.0 / 15.0), (0.6, 7.0 / 17.0, 6.0 / 15.0), (0.75, 4.0 / 17.0, 4.0 / 15.0)] {
+        let c = cov(&shapes::rect(20.0 + f, 30.0 + f, 160.0, 140.0), Rect::new(0, 0, 200, 200));
+        assert!((c[100 * 200 + 20] - left).abs() < 1e-6, "f {f}: left {}", c[100 * 200 + 20]);
+        assert!((c[30 * 200 + 100] - top).abs() < 1e-6, "f {f}: top {}", c[30 * 200 + 100]);
+    }
+    let st = StrokeStyle { width: 1.0, ..Default::default() };
+    let r = stroke_rasterizer(&shapes::rect(20.0, 30.0, 160.0, 140.0), &st, DEFAULT_TOLERANCE).render(Rect::new(0, 0, 200, 200));
+    // The sample on an edge counts on its right and lower side.
+    assert!((r[100 * 200 + 19] - 8.0 / 17.0).abs() < 1e-6 && (r[100 * 200 + 20] - 9.0 / 17.0).abs() < 1e-6, "{} {}", r[100 * 200 + 19], r[100 * 200 + 20]);
+    assert!((r[29 * 200 + 100] - 7.0 / 15.0).abs() < 1e-6 && (r[30 * 200 + 100] - 8.0 / 15.0).abs() < 1e-6, "{} {}", r[29 * 200 + 100], r[30 * 200 + 100]);
+}
+
+/// The exact rasterizer (selections made from paths): areas to round-off.
 #[test]
 fn rect_area_exact_and_rotated() {
+    let cov = |p: &Path, r: Rect| fill_rasterizer(p, DEFAULT_TOLERANCE).render(r);
     let p = shapes::rect(10.3, 20.7, 100.45, 50.2);
     let got = area(&cov(&p, Rect::new(0, 0, 200, 100)));
     assert!((got - 100.45 * 50.2).abs() < 1e-2, "{got}");
@@ -154,8 +174,11 @@ fn boolean_ops_areas() {
     assert!((area(&cov(&d, r)) - want).abs() / want < 0.002);
 }
 
+/// The stroke outline's exact area (its geometry, without the anti-aliasing samples).
 fn stroke_area(path: &Path, st: &StrokeStyle) -> f64 {
-    let r = stroke_rasterizer(path, st, DEFAULT_TOLERANCE);
+    let polys = stroke_polygons(&flatten_path_reference(path), st, DEFAULT_TOLERANCE);
+    let mut r = Rasterizer::new(false);
+    r.add_component(&polys, PathOp::Combine, FillRule::NonZero);
     area(&r.render(Rect::new(-50, -50, 250, 250)))
 }
 
@@ -659,7 +682,17 @@ fn thin_antialiased_edges_still_count_toward_bounds() {
     // A quarter-pixel overhang and a 1-px bar straddling two columns are real coverage.
     assert_rendered_bounds(&shapes::rect(0.0, 0.0, 100.25, 100.0), Rect::new(0, 0, 101, 100), "quarter overhang");
     assert_rendered_bounds(&shapes::rect(10.5, 0.0, 1.0, 50.0), Rect::new(10, 0, 12, 50), "1-px bar");
-    assert_rendered_bounds(&shapes::rect(0.0, 0.0, 100.01, 10.0), Rect::new(0, 0, 101, 10), "1% sliver");
+    // A 1 % sliver holds no anti-aliasing sample: a shape doesn't draw it, as Reference doesn't;
+    // a selection made from the path keeps it.
+    let sliver = shapes::rect(0.0, 0.0, 100.01, 10.0);
+    let sh = ShapeLayer { path: sliver.clone(), fill: Some(Fill::Solid(Color::rgb(0.0, 0.0, 1.0))), ..Default::default() };
+    assert_eq!(render_shape(&sh, PixelFormat::RGBA8, Rect::new(0, 0, 1920, 1080)).content_bounds(), Rect::new(0, 0, 100, 10));
+    let sel = coverage_surface(
+        &fill_rasterizer(&sliver, DEFAULT_TOLERANCE),
+        PixelFormat::new(photosplice_color::ColorMode::Grayscale, SampleType::U8, false),
+        Rect::new(0, 0, 1920, 1080),
+    );
+    assert_eq!(sel.content_bounds(), Rect::new(0, 0, 101, 10));
     // At 32-bit even a 1e-4 sliver is kept: only round-off is dropped.
     let r = fill_rasterizer(&shapes::rect(0.0, 0.0, 100.0001, 10.0), DEFAULT_TOLERANCE);
     let c = r.render(Rect::new(0, 0, 102, 10));

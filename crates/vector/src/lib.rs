@@ -59,7 +59,8 @@ pub fn fill_rasterizer(path: &Path, tol: f64) -> Rasterizer {
 }
 
 /// Compiles the area of `path` as Reference rasterizes a vector mask or a shape's fill: as
-/// [`fill_rasterizer`], its curves flattened by [`flatten_path_reference`].
+/// [`fill_rasterizer`], its curves flattened by [`flatten_path_reference`] and its coverage point
+/// sampled ([`raster::SAMPLES_X`]).
 pub fn area_rasterizer(path: &Path) -> Rasterizer {
     let mut r = Rasterizer::new(path.inverted);
     let polys: Vec<Vec<(f64, f64)>> = flatten_path_reference(path).into_iter().map(|l| l.pts).collect();
@@ -67,17 +68,17 @@ pub fn area_rasterizer(path: &Path) -> Rasterizer {
         r.push_component(polys.get(c.clone()).unwrap_or_default(), path.effective_op(c.start), path.fill_rule);
     }
     r.sort_edges();
-    r
+    r.sampled()
 }
 
 /// Compiles the stroke outline of `path` (all subpaths, one non-zero component).
 pub fn stroke_rasterizer(path: &Path, style: &StrokeStyle, tol: f64) -> Rasterizer {
     // Stroke outlines tolerate a coarser flattening than fills (the offset hides chord error).
-    let lines = flatten_path(path, (tol * 4.0).min(style.width.max(0.01) * 0.1).max(1e-3));
+    let lines = flatten_path_reference(path);
     let polys = stroke_polygons(&lines, style, tol);
     let mut r = Rasterizer::new(false);
     r.add_component(&polys, PathOp::Combine, FillRule::NonZero);
-    r
+    r.sampled()
 }
 
 /// Stroke geometry for a shape stroke (dash lengths are multiples of the width in the model).

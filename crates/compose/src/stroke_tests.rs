@@ -137,7 +137,8 @@ fn outside_stroke_fills_the_rest_of_a_shapes_edge_pixel() {
     d.layers.push(l);
     let p = px(&d, 30, 20);
     assert!((p[3] - 1.0).abs() <= E, "{p:?}");
-    assert!((p[0] - 0.5).abs() <= 0.02 && (p[2] - 0.5).abs() <= 0.02, "{p:?}");
+    // Half each, give or take the sample column on the edge (Reference's 17 × 15 grid).
+    assert!((p[0] - 0.5).abs() <= 1.0 / 17.0 && (p[2] - 0.5).abs() <= 1.0 / 17.0, "{p:?}");
 }
 
 #[test]
@@ -435,7 +436,8 @@ fn effect_shape_follows_the_path_and_an_opaque_fills_own_pixels() {
         let LayerContent::Shape(mut sh) = l.content.clone() else { panic!("a shape") };
         sh.cache = Some(raster_of(&sh, 30.3));
         let l = Layer::new("shape", LayerContent::Shape(sh));
-        assert!((at(&l, 30) - want).abs() < 0.01, "{}: {}", want, at(&l, 30));
+        // Give or take the sample column on the path's edge at 30.5 (Reference's 17 × 15 grid).
+        assert!((at(&l, 30) - want).abs() <= 1.0 / 17.0, "{}: {}", want, at(&l, 30));
         assert!((at(&l, 20) - 1.0).abs() < 1e-6);
     }
     // Align Edges: the drawn path's coverage, not the stored one's.
