@@ -550,6 +550,39 @@ fn merge_spot_matches_reference_through_dot_gain_and_linear_light() {
     }
 }
 
+/// Kit 93: Reference's Merge Spot Channel on CMYK, an ink defined as 0/80/20/10 at 100 %
+/// solidity over 100 % magenta, at densities 0, 1/2 and 1 (in the document's inks, K kept).
+/// Grayscale has no Merge Spot Channel in Reference.
+#[test]
+fn merge_spot_on_cmyk_matches_reference_and_grayscale_refuses_it() {
+    let mut s = Session::new();
+    s.execute("file.new", json!({"width": 3, "height": 1, "mode": "cmyk"})).unwrap();
+    s.color.settings.working_gray = photosplice_cms::Builtin::DotGain20Compat.id().into();
+    let spot = Color { mode: ColorMode::Cmyk, c: [0.0, 0.8, 0.2, 0.1], alpha: 1.0 };
+    s.edit("set up", |doc, active| {
+        let fmt = channel_format(doc);
+        let id = active.ok_or(EngineError::NoDocument)?;
+        let sf = doc.layer_mut(id).and_then(|l| l.surface_mut()).ok_or(EngineError::NoDocument)?;
+        sf.fill_rect(photosplice_geom::Rect::new(0, 0, 3, 1), &[0.0, 1.0, 0.0, 0.0, 1.0]);
+        let mut plane = Surface::new(fmt);
+        plane.write_region(photosplice_geom::Rect::new(0, 0, 3, 1), &[0.0, 128.0 / 255.0, 1.0]);
+        doc.channels.push(AlphaChannel { spot: Some((spot, 1.0)), ..AlphaChannel::new("Spot", plane) });
+        Ok(())
+    })
+    .unwrap();
+    s.execute("channel.mergeSpot", json!({"channel": 0})).unwrap();
+    for (x, reference) in [(0, [0.0, 255.0, 0.0, 0.0]), (1, [0.0, 213.0, 35.0, 18.0]), (2, [0.0, 204.0, 51.0, 26.0])] {
+        let p = px(&s, x, 0);
+        assert!((0..4).all(|j| (p[j] * 255.0 - reference[j]).abs() <= 1.5), "{x}: {p:?} vs {reference:?}");
+    }
+
+    let mut g = Session::new();
+    g.execute("file.new", json!({"width": 2, "height": 2, "mode": "grayscale"})).unwrap();
+    g.execute("channel.newSpot", json!({"color": "#ff8000", "solidity": 50, "fromSelection": false})).unwrap();
+    assert!(g.execute("channel.mergeSpot", json!({"channel": 0})).is_err());
+    assert_eq!(doc(&g).channels.len(), 1, "the spot channel stays");
+}
+
 /// Spot channels show when a document opens and when the composite is clicked again, as in
 /// Reference; alpha channels don't.
 #[test]

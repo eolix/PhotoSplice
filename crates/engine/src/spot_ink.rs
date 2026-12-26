@@ -1,6 +1,7 @@
-//! Spot inks over an RGB document as Reference shows them on the canvas and Merge Spot Channel
-//! bakes them in ([`photosplice_compose::spot`]): coverage through the Spot dot gain, then each
-//! ink in linear light, in channel order.
+//! Spot inks over an RGB or CMYK document as Reference shows them on the canvas and Merge Spot
+//! Channel bakes them in ([`photosplice_compose::spot`]): coverage through the Spot dot gain,
+//! then each ink in linear light (RGB) or in each ink channel's dot-gained reflectance (CMYK),
+//! in channel order.
 
 use photosplice_cms::{Builtin, TransformOptions};
 use photosplice_color::{Color, ColorMode};
@@ -69,6 +70,33 @@ pub fn print(doc: &Document, gamma: f32, px: &mut [[f32; 4]], inks: &[Ink<'_>]) 
     Ok(())
 }
 
+/// Prints `inks` on `px`, the CMYK document `doc`'s own inks (`[C, M, Y, K, alpha]`, 1 = full
+/// ink), in order: each ink separated into the document's CMYK, then laid over every ink
+/// channel's dot-gained reflectance. Errors for other modes.
+pub fn print_cmyk(doc: &Document, gamma: f32, px: &mut [[f32; 5]], inks: &[Ink<'_>]) -> Result<()> {
+    use photosplice_compose::spot::{ink_coverage, ink_over, ink_reflectance, reflectance_ink};
+    if doc.mode != ColorMode::Cmyk {
+        return Err(EngineError::Other("CMYK spot inks are printed over CMYK documents".into()));
+    }
+    let space = photosplice_compose::cmyk_space(doc);
+    let n = px.len();
+    for ink in inks.iter().filter(|ink| ink.values.len() >= n) {
+        let c = photosplice_color::convert::with_cmyk_space(space.as_ref(), || ink.color.in_mode(ColorMode::Cmyk)).c;
+        let c: [f32; 4] = std::array::from_fn(|j| ink_reflectance(c[j], gamma));
+        for (p, &v) in px.iter_mut().zip(ink.values) {
+            let k = ink_coverage(v, gamma);
+            if k <= 0.0 {
+                continue;
+            }
+            for j in 0..4 {
+                let o = ink_over([ink_reflectance(p[j], gamma); 3], [c[j]; 3], ink.solidity, k);
+                p[j] = reflectance_ink(o[0], gamma);
+            }
+        }
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -102,5 +130,28 @@ mod tests {
         let mut px = [[1.0; 4]; 2];
         print(&rgb, 1.732, &mut px, &[Ink { color: Color::BLACK, solidity: 0.0, values: &[1.0] }]).unwrap();
         assert_eq!(px, [[1.0; 4]; 2], "a plane shorter than the pixels is skipped");
+    }
+
+    /// Kit 93, an ink defined in CMYK (0/80/20/10) at half density: solid over 100 % magenta,
+    /// transparent over the mixed band (30/60/20/20): Reference's merged ink amounts.
+    #[test]
+    fn cmyk_inks_match_reference() {
+        let doc = Document::new("c", Size::new(1, 1), ColorMode::Cmyk, SampleType::U8);
+        let color = Color { mode: ColorMode::Cmyk, c: [0.0, 0.8, 0.2, 0.1], alpha: 1.0 };
+        let v = [128.0 / 255.0];
+        let at = |p: [f32; 4], solidity: f32| {
+            let mut px = [[p[0] / 255.0, p[1] / 255.0, p[2] / 255.0, p[3] / 255.0, 1.0]];
+            print_cmyk(&doc, photosplice_compose::spot::DOT_GAIN_20_GAMMA, &mut px, &[Ink { color, solidity, values: &v }]).unwrap();
+            px[0]
+        };
+        for (p, s, reference) in [([0.0, 255.0, 0.0, 0.0], 1.0, [0.0, 213.0, 35.0, 18.0]), ([77.0, 153.0, 51.0, 51.0], 0.0, [77.0, 200.0, 79.0, 65.0])] {
+            let o = at(p, s);
+            for j in 0..4 {
+                assert!((o[j] * 255.0 - reference[j]).abs() <= 1.5, "{o:?} vs {reference:?}");
+            }
+            assert_eq!(o[4], 1.0, "alpha is left alone");
+        }
+        let rgb = Document::new("r", Size::new(1, 1), ColorMode::Rgb, SampleType::U8);
+        assert!(print_cmyk(&rgb, 1.732, &mut [[0.0; 5]], &[Ink { color, solidity: 0.0, values: &v }]).is_err());
     }
 }

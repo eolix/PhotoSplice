@@ -85,6 +85,28 @@ fn composite(doc: &Document, r: Rect, factor: u32) -> Vec<[f32; 4]> {
     out
 }
 
+/// [`composite`] of a CMYK document in its own inks (`[C, M, Y, K, 1]`, 1 = full ink;
+/// transparency shows paper), for printing spot inks over without regenerating K.
+fn ink_composite(doc: &Document, r: Rect, factor: u32) -> Vec<[f32; 5]> {
+    let (w, h) = (r.width().div_ceil(factor), r.height().div_ceil(factor));
+    let mut out = Vec::with_capacity((w * h) as usize);
+    let f = factor as i32;
+    let _ = photosplice_compose::render_ink_bands(doc, r, 0, |band| -> Result<(), ()> {
+        let bw = band.rect.width() as usize;
+        let first = band.rect.y0 + (r.y0 - band.rect.y0).rem_euclid(f);
+        for y in (first..band.rect.y1).step_by(factor as usize) {
+            for x in (r.x0..r.x1).step_by(factor as usize) {
+                let i = (y - band.rect.y0) as usize * bw + (x - band.rect.x0) as usize;
+                let p = band.px.get(i).copied().unwrap_or([0.0; 5]);
+                let a = p[4].clamp(0.0, 1.0);
+                out.push([p[0] * a, p[1] * a, p[2] * a, p[3] * a, 1.0]);
+            }
+        }
+        Ok(())
+    });
+    out
+}
+
 /// The channel view of `r` (document pixels, sampled every `factor` px) as premultiplied pixels,
 /// or `None` when the plain composite is all there is to show. `in_color` shows single colour
 /// channels tinted instead of grayscale (Reference's "Show Channels in Color"). `spot_gamma` is
@@ -221,6 +243,32 @@ fn render_with_source(
             *source.fresh = computed;
         }
         pixels
+    } else if doc.mode == ColorMode::Cmyk && overlays.iter().any(|ch| ch.spot.is_some()) {
+        // The same over CMYK, in the document's own inks: each ink channel's dot-gained
+        // reflectance (`spot_ink::print_cmyk`), then to the screen through its CMYK profile.
+        let mut inks = ink_composite(doc, r, factor);
+        if inks.len() != n {
+            return None;
+        }
+        let (spots, rest): (Vec<&AlphaChannel>, Vec<&AlphaChannel>) = overlays.into_iter().partition(|ch| ch.spot.is_some());
+        overlays = rest;
+        let values: Vec<Vec<f32>> = spots.iter().map(|ch| sample(&ch.surface, r, factor)).collect();
+        let spot_inks: Vec<photosplice_engine::spot_ink::Ink<'_>> = spots
+            .iter()
+            .zip(&values)
+            .filter_map(|(ch, values)| ch.spot.map(|(color, solidity)| photosplice_engine::spot_ink::Ink { color, solidity, values }))
+            .collect();
+        let _ = photosplice_engine::spot_ink::print_cmyk(doc, spot_gamma, &mut inks, &spot_inks);
+        let fmt = doc.pixel_format();
+        let space = photosplice_compose::cmyk_space(doc);
+        photosplice_color::convert::with_cmyk_space(space.as_ref(), || {
+            inks.iter()
+                .map(|p| {
+                    let c = to_rgba(&fmt, &[p[0], p[1], p[2], p[3], 1.0]);
+                    [c[0], c[1], c[2], 1.0]
+                })
+                .collect()
+        })
     } else {
         vec![[0.0; 4]; n]
     };
@@ -421,6 +469,31 @@ mod tests {
         assert!(near(px[0], [0, 160, 220]), "solid ink: {:?}", px[0]);
         assert!(near(px[7], [128, 128, 128]), "no ink: {:?}", px[7]);
         assert_eq!(px[0].a(), 255);
+    }
+
+    /// Over CMYK the shown spot ink prints in the document's inks (`spot_ink::print_cmyk`): the
+    /// canvas shows what Merge Spot Channel then bakes in.
+    #[test]
+    fn cmyk_spot_channels_print_as_ink() {
+        let mut s = Session::new();
+        s.execute("file.new", json!({"width": 8, "height": 8, "mode": "cmyk"})).unwrap();
+        s.execute("edit.fill", json!({"contents": "color", "color": "#808080"})).unwrap();
+        s.execute("select.rect", json!({"x": 0, "y": 0, "width": 4, "height": 4})).unwrap();
+        s.execute("channel.newSpot", json!({"color": "#00a0dc", "solidity": 50})).unwrap();
+        s.execute("select.deselect", json!({})).unwrap();
+        let st = s.active().unwrap();
+        let px = render(&st.doc, &st.channel_view, st.doc.bounds(), 1, false, st.active_layer, photosplice_compose::spot::DOT_GAIN_20_GAMMA).unwrap();
+        let before = photosplice_compose::render(&st.doc, st.doc.bounds());
+        s.execute("channel.mergeSpot", json!({"channel": 0})).unwrap();
+        let after = photosplice_compose::render(&s.active().unwrap().doc, s.active().unwrap().doc.bounds());
+        let q8 = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as i32;
+        for i in [0, 7, 63] {
+            let (x, y) = ((i % 8) as i32, (i / 8) as i32);
+            let merged = after.get(x, y);
+            assert!((0..3).all(|j| (px[i][j] as i32 - q8(merged[j])).abs() <= 1), "{i}: {:?} vs {merged:?}", px[i]);
+        }
+        let plain = before.get(0, 0);
+        assert!((px[0][2] as i32) > q8(plain[2]) + 10 || (px[0][0] as i32) < q8(plain[0]) - 10, "the ink shows: {:?} vs {plain:?}", px[0]);
     }
 
     #[test]

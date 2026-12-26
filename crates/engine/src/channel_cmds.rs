@@ -971,6 +971,11 @@ fn has_spot(s: &Session) -> std::result::Result<(), String> {
     has_doc(s)?;
     if s.active().is_some_and(|d| d.doc.channels.iter().any(|c| c.spot.is_some())) { Ok(()) } else { Err("the document has no spot channels".into()) }
 }
+/// Merge Spot Channel: as in Reference, not in Grayscale.
+fn can_merge_spot(s: &Session) -> std::result::Result<(), String> {
+    has_spot(s)?;
+    if s.active().is_some_and(|d| d.doc.mode == ColorMode::Grayscale) { Err("Merge Spot Channel isn't available in Grayscale".into()) } else { Ok(()) }
+}
 fn can_split(s: &Session) -> std::result::Result<(), String> {
     let d = s.active().ok_or("no document open")?;
     if color_count(&d.doc) + d.doc.channels.len() < 2 { Err("only one channel to split".into()) } else { Ok(()) }
@@ -1605,31 +1610,51 @@ fn merge_spot(s: &mut Session, p: &Value) -> Result<Value> {
         },
     };
     let (ink_color, solidity) = doc.channels[i].spot.ok_or_else(|| bad(cmd, "not a spot channel"))?;
+    if doc.mode == ColorMode::Grayscale {
+        return Err(bad(cmd, "Merge Spot Channel isn't available in Grayscale"));
+    }
     let gamma = crate::spot_ink::dot_gain_gamma(&s.color.settings);
     s.edit("Merge Spot Channel", |doc, active| {
         let area = doc.bounds();
         let fmt = doc.pixel_format();
-        let mut comp = photosplice_compose::render(doc, area);
         let k = read_plane(&doc.channels[i].surface, area);
-        if doc.mode == ColorMode::Rgb {
-            // As Reference previews it (measured, `spot_ink`): dot gain, then linear light.
-            for p in &mut comp.px {
-                p[3] = 1.0;
+        let ink = [crate::spot_ink::Ink { color: ink_color, solidity, values: &k }];
+        let data: Vec<f32> = if doc.mode == ColorMode::Cmyk {
+            // In the document's own inks (measured, `spot_ink`): each ink channel's dot-gained
+            // reflectance, without a trip through screen RGB that would regenerate K.
+            let mut inks: Vec<[f32; 5]> = Vec::new();
+            photosplice_compose::render_ink_bands(doc, area, 0, |b| {
+                inks.extend(b.px);
+                Ok::<(), EngineError>(())
+            })?;
+            for p in &mut inks {
+                p[4] = 1.0;
             }
-            crate::spot_ink::print(doc, gamma, &mut comp.px, &[crate::spot_ink::Ink { color: ink_color, solidity, values: &k }])?;
+            crate::spot_ink::print_cmyk(doc, gamma, &mut inks, &ink)?;
+            let n = fmt.channels().min(5);
+            inks.iter().flat_map(|p| p[..n].to_vec()).collect()
         } else {
-            // Other modes, unmeasured: ink over the image's own values, opaque at 100 % solidity
-            // and multiplied (transparent ink) at 0 %.
-            let ink = ink_color.to_rgb();
-            for (c, &v) in comp.px.iter_mut().zip(&k) {
-                let rgb: [f32; 3] = std::array::from_fn(|j| {
-                    let over = solidity * ink[j] + (1.0 - solidity) * c[j] * ink[j];
-                    c[j] + (over - c[j]) * v.clamp(0.0, 1.0)
-                });
-                *c = [rgb[0], rgb[1], rgb[2], 1.0];
+            let mut comp = photosplice_compose::render(doc, area);
+            if doc.mode == ColorMode::Rgb {
+                // As Reference previews it (measured, `spot_ink`): dot gain, then linear light.
+                for p in &mut comp.px {
+                    p[3] = 1.0;
+                }
+                crate::spot_ink::print(doc, gamma, &mut comp.px, &ink)?;
+            } else {
+                // Other modes, unmeasured: ink over the image's own values, opaque at 100 %
+                // solidity and multiplied (transparent ink) at 0 %.
+                let ink = ink_color.to_rgb();
+                for (c, &v) in comp.px.iter_mut().zip(&k) {
+                    let rgb: [f32; 3] = std::array::from_fn(|j| {
+                        let over = solidity * ink[j] + (1.0 - solidity) * c[j] * ink[j];
+                        c[j] + (over - c[j]) * v.clamp(0.0, 1.0)
+                    });
+                    *c = [rgb[0], rgb[1], rgb[2], 1.0];
+                }
             }
-        }
-        let data: Vec<f32> = comp.px.iter().flat_map(|&c| from_rgba(&fmt, [c[0], c[1], c[2], 1.0])).collect();
+            comp.px.iter().flat_map(|&c| from_rgba(&fmt, [c[0], c[1], c[2], 1.0])).collect()
+        };
         let mut bg = Layer::raster("Background", fmt);
         bg.locks.transparency = true;
         bg.locks.position = true;
@@ -2020,7 +2045,7 @@ pub fn specs() -> Vec<CommandSpec> {
             has_doc,
             options
         ),
-        spec!("channel.mergeSpot", "Merge Spot Channel", [], None, r##"{"channel":index|name?=targeted or first spot}"##, has_spot, merge_spot),
+        spec!("channel.mergeSpot", "Merge Spot Channel", [], None, r##"{"channel":index|name?=targeted or first spot}"##, can_merge_spot, merge_spot),
         spec!("channel.split", "Split Channels", [], None, r##"{"closeOriginal":bool=true}"##, can_split, split),
         spec!(
             "channel.merge",

@@ -122,7 +122,7 @@ id = "FILE-215-17"
 target = "CMYK/RGB documents preview spot inks; spot plates export (TIFF extra samples, PDF)"
 status = "partial"
 issue = 215
-note = "RGB documents open with their spot channels shown and print them as Reference does (`spot_ink`: Spot dot gain, then each ink in linear light, measured on Merge Spot Channel); CMYK and Grayscale still show a tint, and spot plates don't export to TIFF or PDF yet"
+note = "RGB and CMYK documents open with their spot channels shown and print them as Reference does (`spot_ink`: Spot dot gain, then each ink in linear light over RGB or in each ink channel's dot-gained reflectance over CMYK, measured on Merge Spot Channel: within 2 levels); Merge Spot Channel refused in Grayscale as in Reference. Grayscale spot preview is still a tint (unmeasured), and spot plates don't export to TIFF or PDF yet"
 
 [[item]]
 id = "FILE-215-18"
