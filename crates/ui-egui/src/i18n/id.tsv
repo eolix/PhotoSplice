@@ -276,6 +276,16 @@
 	Delete Filter Mask	Hapus Filter Mask
 	Disable Filter Mask	Matikan Filter Mask
 	Filter mask	Masker filter
+	Blending Options ({name})	Pilihan Campuran ({name})
+	Delete Smart Filter	Hapus Filter Pintar
+	Disable Smart Filter	Matikan Filter Pintar
+	Double-click to edit the smart filter's blending options	Klik dua kali untuk mengedit pilihan campuran filter pintar
+	Edit Smart Filter Blending Options…	Edit Pilihan Campuran Filter Pintar…
+	Edit Smart Filter…	Edit Filter Pintar…
+	Enable Filter Mask	Aktifkan Masker Filter
+	Enable Smart Filter	Aktifkan Filter Pintar
+	Hide the Smart Filters  ({key}-click: all layers)	Sembunyikan Filter Pintar ({key}-klik: semua lapisan)
+	Show the Smart Filters  ({key}-click: all layers)	Tampilkan Filter Pintar ({key}-klik: semua lapisan)
 	Solid Color…	Warna Padat…
 	Gradient…	Gradasi…
 	Pattern…	Corak…

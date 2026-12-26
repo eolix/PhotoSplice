@@ -276,6 +276,16 @@
 	Delete Filter Mask	Poista suodinmaski
 	Disable Filter Mask	Poista suodinmaski käytöstä
 	Filter mask	Suodinmaski
+	Blending Options ({name})	Sekoitusvaihtoehdot ({name})
+	Delete Smart Filter	Poista älykäs suodin
+	Disable Smart Filter	Poista älykäs suodin käytöstä
+	Double-click to edit the smart filter's blending options	Kaksoisnapsauta muokataksesi älykkään suotimen sekoitusvaihtoehtoja
+	Edit Smart Filter Blending Options…	Muokkaa älykkään suotimen sekoitusvaihtoehtoja…
+	Edit Smart Filter…	Muokkaa älykästä suodinta…
+	Enable Filter Mask	Ota suodinmaski käyttöön
+	Enable Smart Filter	Ota älykäs suodin käyttöön
+	Hide the Smart Filters  ({key}-click: all layers)	Piilota älykkäät suotimet ({key}-click: kaikki tasot)
+	Show the Smart Filters  ({key}-click: all layers)	Näytä älykkäät suotimet ({key}-click: kaikki tasot)
 	Solid Color…	Yksivärinen…
 	Gradient…	Liukuväri…
 	Pattern…	Kuvio…

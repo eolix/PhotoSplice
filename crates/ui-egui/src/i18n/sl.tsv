@@ -276,6 +276,16 @@
 	Delete Filter Mask	Zbriši Masko Filtra
 	Disable Filter Mask	Onemogoči Masko Filtra
 	Filter mask	Maska filtra
+	Blending Options ({name})	Možnosti mešanja ({name})
+	Delete Smart Filter	Zbriši pametni filter
+	Disable Smart Filter	Onemogoči pametni filter
+	Double-click to edit the smart filter's blending options	Dvokliknite za urejanje možnosti mešanja pametnega filtra
+	Edit Smart Filter Blending Options…	Uredi možnosti mešanja pametnega filtra…
+	Edit Smart Filter…	Uredi pametni filter…
+	Enable Filter Mask	Omogoči masko filtra
+	Enable Smart Filter	Omogoči pametni filter
+	Hide the Smart Filters  ({key}-click: all layers)	Skrij pametne filtre ({key}-klik: vse plasti)
+	Show the Smart Filters  ({key}-click: all layers)	Prikaži pametne filtre ({key}-klik: vse plasti)
 	Solid Color…	Enobarvna…
 	Gradient…	Preliv…
 	Pattern…	Vzorec…

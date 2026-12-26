@@ -276,6 +276,16 @@
 	Delete Filter Mask	删除滤镜遮罩
 	Disable Filter Mask	禁用滤镜遮罩
 	Filter mask	滤镜遮罩
+	Blending Options ({name})	混合选项 ({name})
+	Delete Smart Filter	删除智能滤镜
+	Disable Smart Filter	禁用智能滤镜
+	Double-click to edit the smart filter's blending options	双击以编辑智能滤镜的混合选项
+	Edit Smart Filter Blending Options…	编辑智能滤镜混合选项…
+	Edit Smart Filter…	编辑智能滤镜…
+	Enable Filter Mask	启用滤镜遮罩
+	Enable Smart Filter	启用智能滤镜
+	Hide the Smart Filters  ({key}-click: all layers)	隐藏智能滤镜（{key}-单击：所有图层）
+	Show the Smart Filters  ({key}-click: all layers)	显示智能滤镜（{key}-单击：所有图层）
 	Solid Color…	纯色…
 	Gradient…	渐变…
 	Pattern…	样式…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	Видалити маску фільтра
 	Disable Filter Mask	Вимкнути маску фільтра
 	Filter mask	Маска фільтра
+	Blending Options ({name})	Параметри накладання ({name})
+	Delete Smart Filter	Видалити розумний фільтр
+	Disable Smart Filter	Вимкнути розумний фільтр
+	Double-click to edit the smart filter's blending options	Двічі клацніть, щоб змінити параметри накладання розумного фільтра
+	Edit Smart Filter Blending Options…	Змінити параметри накладання розумного фільтра…
+	Edit Smart Filter…	Змінити розумний фільтр…
+	Enable Filter Mask	Увімкнути маску фільтра
+	Enable Smart Filter	Увімкнути розумний фільтр
+	Hide the Smart Filters  ({key}-click: all layers)	Приховати розумні фільтри ({key}-клік: усі шари)
+	Show the Smart Filters  ({key}-click: all layers)	Показати розумні фільтри ({key}-клік: усі шари)
 	Solid Color…	Суцільний колір…
 	Gradient…	Градієнт…
 	Pattern…	Візерунок…

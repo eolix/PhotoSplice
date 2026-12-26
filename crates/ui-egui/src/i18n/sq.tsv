@@ -276,6 +276,16 @@
 	Delete Filter Mask	Grise Maskën Filtruese
 	Disable Filter Mask	Pamundëso Maskë Filtrimi
 	Filter mask	Maska e filtrit
+	Blending Options ({name})	Mundësitë e Përzierjes ({name})
+	Delete Smart Filter	Fshi Filtruesin e Mençur
+	Disable Smart Filter	Pamundëso Filtruesin e Mençur
+	Double-click to edit the smart filter's blending options	Kliko dy herë për të ndryshuar mundësitë e përzierjes së filtruesit të mençur
+	Edit Smart Filter Blending Options…	Ndrysho Mundësitë e Përzierjes së Filtruesit të Mençur…
+	Edit Smart Filter…	Ndrysho Filtruesin e Mençur…
+	Enable Filter Mask	Aktivizo Maskën e Filtrimit
+	Enable Smart Filter	Aktivizo Filtruesin e Mençur
+	Hide the Smart Filters  ({key}-click: all layers)	Fshih filtruesit e mençur ({key}-kliko: të gjitha shtresat)
+	Show the Smart Filters  ({key}-click: all layers)	Shfaq filtruesit e mençur ({key}-kliko: të gjitha shtresat)
 	Solid Color…	Ngjyra të forta…
 	Gradient…	Rrjedha Ngjyrës…
 	Pattern…	Mostra…

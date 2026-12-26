@@ -276,6 +276,16 @@
 	Delete Filter Mask	מחק מסיכת פילטר
 	Disable Filter Mask	בטל מסיכת פילטר
 	Filter mask	מסיכת פילטר
+	Blending Options ({name})	אפשרויות מיזוג ({name})
+	Delete Smart Filter	מחק מסנן חכם
+	Disable Smart Filter	השבת מסנן חכם
+	Double-click to edit the smart filter's blending options	לחץ פעמיים כדי לערוך את אפשרויות המיזוג של המסנן החכם
+	Edit Smart Filter Blending Options…	ערוך אפשרויות מיזוג של מסנן חכם…
+	Edit Smart Filter…	ערוך מסנן חכם…
+	Enable Filter Mask	הפעל מסיכת פילטר
+	Enable Smart Filter	הפעל מסנן חכם
+	Hide the Smart Filters  ({key}-click: all layers)	הסתר את המסננים החכמים ({key}-לחץ: כל השכבות)
+	Show the Smart Filters  ({key}-click: all layers)	הצג את המסננים החכמים ({key}-לחץ: כל השכבות)
 	Solid Color…	צבע אחיד…
 	Gradient…	גרדיאנט…
 	Pattern…	דוגמה…

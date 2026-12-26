@@ -276,6 +276,16 @@
 	Delete Filter Mask	ลบหน้ากากกรอง
 	Disable Filter Mask	ปิดใช้งานหน้ากากกรอง
 	Filter mask	หน้ากากกรอง
+	Blending Options ({name})	ตัวเลือกการผสม ({name})
+	Delete Smart Filter	ลบตัวกรองอัจฉริยะ
+	Disable Smart Filter	ปิดใช้งานตัวกรองอัจฉริยะ
+	Double-click to edit the smart filter's blending options	ดับเบิลคลิกเพื่อแก้ไขตัวเลือกการผสมของตัวกรองอัจฉริยะ
+	Edit Smart Filter Blending Options…	แก้ไขตัวเลือกการผสมของตัวกรองอัจฉริยะ…
+	Edit Smart Filter…	แก้ไขตัวกรองอัจฉริยะ…
+	Enable Filter Mask	เปิดใช้งานหน้ากากกรอง
+	Enable Smart Filter	เปิดใช้งานตัวกรองอัจฉริยะ
+	Hide the Smart Filters  ({key}-click: all layers)	ซ่อนตัวกรองอัจฉริยะ ({key}-click: ทุกเลเยอร์)
+	Show the Smart Filters  ({key}-click: all layers)	แสดงตัวกรองอัจฉริยะ ({key}-click: ทุกเลเยอร์)
 	Solid Color…	สีทึบ…
 	Gradient…	ไล่ระดับ…
 	Pattern…	ลวดลาย…

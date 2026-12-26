@@ -276,6 +276,16 @@
 	Delete Filter Mask	Изтрий Филтър Маска
 	Disable Filter Mask	Деактивиране Филтърна Маска
 	Filter mask	Филтърна маска
+	Blending Options ({name})	Опции за смесване ({name})
+	Delete Smart Filter	Изтрий смарт филтъра
+	Disable Smart Filter	Деактивиране на смарт филтъра
+	Double-click to edit the smart filter's blending options	Щракнете двукратно, за да редактирате опциите за смесване на смарт филтъра
+	Edit Smart Filter Blending Options…	Редактиране на опциите за смесване на смарт филтъра…
+	Edit Smart Filter…	Редактиране на смарт филтъра…
+	Enable Filter Mask	Активиране на филтърната маска
+	Enable Smart Filter	Активиране на смарт филтъра
+	Hide the Smart Filters  ({key}-click: all layers)	Скриване на смарт филтрите ({key}-щракване: всички слоеве)
+	Show the Smart Filters  ({key}-click: all layers)	Показване на смарт филтрите ({key}-щракване: всички слоеве)
 	Solid Color…	Плътен цвят…
 	Gradient…	Градиент…
 	Pattern…	Шарка…

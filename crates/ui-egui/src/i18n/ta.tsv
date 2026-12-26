@@ -276,6 +276,16 @@
 	Delete Filter Mask	வடிகட்டல் ஒளிமறையை நீக்கு
 	Disable Filter Mask	வடிகட்டு ஒளிமறையை முடக்கு
 	Filter mask	வடிகட்டு ஒளிமறை
+	Blending Options ({name})	ஒருக்கலப்பு விருப்பங்கள் ({name})
+	Delete Smart Filter	சூட்டிகை வடிகட்டலை நீக்கு
+	Disable Smart Filter	சூட்டிகை வடிகட்டலை முடக்கு
+	Double-click to edit the smart filter's blending options	சூட்டிகை வடிகட்டலின் ஒருக்கலப்பு விருப்பங்களைத் திருத்த இருமுறை கிளிக் செய்யவும்
+	Edit Smart Filter Blending Options…	சூட்டிகை வடிகட்டல் ஒருக்கலப்பு விருப்பங்களைத் திருத்து…
+	Edit Smart Filter…	சூட்டிகை வடிகட்டலைத் திருத்து…
+	Enable Filter Mask	வடிகட்டு ஒளிமறையை இயக்கு
+	Enable Smart Filter	சூட்டிகை வடிகட்டலை இயக்கு
+	Hide the Smart Filters  ({key}-click: all layers)	சூட்டிகை வடிகட்டல்களை மறை ({key}-கிளிக்: அனைத்து அடுக்குகளும்)
+	Show the Smart Filters  ({key}-click: all layers)	சூட்டிகை வடிகட்டல்களைக் காட்டு ({key}-கிளிக்: அனைத்து அடுக்குகளும்)
 	Solid Color…	திட நிறம்…
 	Gradient…	நிற சாய்வு…
 	Pattern…	கோலம்…

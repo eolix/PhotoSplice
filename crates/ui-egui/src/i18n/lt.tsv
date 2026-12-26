@@ -267,6 +267,16 @@
 	Delete Filter Mask	Pašalinti filtro kaukę
 	Disable Filter Mask	Išjungti filtro kaukę
 	Filter mask	Filtro kaukė
+	Blending Options ({name})	Užklojimo parinktys ({name})
+	Delete Smart Filter	Pašalinti išmanųjį filtrą
+	Disable Smart Filter	Išjungti išmanųjį filtrą
+	Double-click to edit the smart filter's blending options	Dukart spustelėkite, kad redaguotumėte išmaniojo filtro užklojimo parinktis
+	Edit Smart Filter Blending Options…	Redaguoti išmaniojo filtro užklojimo parinktis…
+	Edit Smart Filter…	Redaguoti išmanųjį filtrą…
+	Enable Filter Mask	Įjungti filtro kaukę
+	Enable Smart Filter	Įjungti išmanųjį filtrą
+	Hide the Smart Filters  ({key}-click: all layers)	Slėpti išmaniuosius filtrus ({key}-spustelėkite: visi sluoksniai)
+	Show the Smart Filters  ({key}-click: all layers)	Rodyti išmaniuosius filtrus ({key}-spustelėkite: visi sluoksniai)
 	Solid Color…	Vienspalvė…
 	Gradient…	Gradientas…
 	Pattern…	Raštas…

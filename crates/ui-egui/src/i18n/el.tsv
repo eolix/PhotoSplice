@@ -276,6 +276,16 @@
 	Delete Filter Mask	Διαγραφή μάσκας φίλτρου
 	Disable Filter Mask	Απενεργοποίηση μάσκας φίλτρου
 	Filter mask	Μάσκα φίλτρου
+	Blending Options ({name})	Επιλογές ανάμειξης ({name})
+	Delete Smart Filter	Διαγραφή έξυπνου φίλτρου
+	Disable Smart Filter	Απενεργοποίηση έξυπνου φίλτρου
+	Double-click to edit the smart filter's blending options	Διπλό κλικ για επεξεργασία των επιλογών ανάμειξης του έξυπνου φίλτρου
+	Edit Smart Filter Blending Options…	Επεξεργασία επιλογών ανάμειξης έξυπνου φίλτρου…
+	Edit Smart Filter…	Επεξεργασία έξυπνου φίλτρου…
+	Enable Filter Mask	Ενεργοποίηση μάσκας φίλτρου
+	Enable Smart Filter	Ενεργοποίηση έξυπνου φίλτρου
+	Hide the Smart Filters  ({key}-click: all layers)	Απόκρυψη των έξυπνων φίλτρων ({key}-κλικ: όλα τα επίπεδα)
+	Show the Smart Filters  ({key}-click: all layers)	Εμφάνιση των έξυπνων φίλτρων ({key}-κλικ: όλα τα επίπεδα)
 	Solid Color…	Μονόχρωμο…
 	Gradient…	Ντεγκραντέ…
 	Pattern…	Μοτίβου…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	Radera Filtermask
 	Disable Filter Mask	Inaktivera Filtermask
 	Filter mask	Filtermask
+	Blending Options ({name})	Blandningsval ({name})
+	Delete Smart Filter	Radera Smart filter
+	Disable Smart Filter	Inaktivera Smart filter
+	Double-click to edit the smart filter's blending options	Dubbelklicka för att redigera det smarta filtrets blandningsval
+	Edit Smart Filter Blending Options…	Redigera blandningsval för Smart filter…
+	Edit Smart Filter…	Redigera Smart filter…
+	Enable Filter Mask	Aktivera Filtermask
+	Enable Smart Filter	Aktivera Smart filter
+	Hide the Smart Filters  ({key}-click: all layers)	Dölj Smarta filter ({key}-klicka: alla lager)
+	Show the Smart Filters  ({key}-click: all layers)	Visa Smarta filter ({key}-klicka: alla lager)
 	Solid Color…	Enfärgad…
 	Gradient…	Övertoning…
 	Pattern…	Mönster…

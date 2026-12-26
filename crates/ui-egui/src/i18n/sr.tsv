@@ -276,6 +276,16 @@
 	Delete Filter Mask	Избриши Маску Филтера
 	Disable Filter Mask	Онемогући Маску филтра
 	Filter mask	Маска филтера
+	Blending Options ({name})	Опције мешања ({name})
+	Delete Smart Filter	Избриши паметни филтер
+	Disable Smart Filter	Онемогући паметни филтер
+	Double-click to edit the smart filter's blending options	Двапут кликните да бисте уредили опције мешања паметног филтера
+	Edit Smart Filter Blending Options…	Уреди опције мешања паметног филтера…
+	Edit Smart Filter…	Уреди паметни филтер…
+	Enable Filter Mask	Омогући маску филтра
+	Enable Smart Filter	Омогући паметни филтер
+	Hide the Smart Filters  ({key}-click: all layers)	Сакриј паметне филтере ({key}-клик: сви слојеви)
+	Show the Smart Filters  ({key}-click: all layers)	Прикажи паметне филтере ({key}-клик: сви слојеви)
 	Solid Color…	Чврста боја…
 	Gradient…	Градијент…
 	Pattern…	Узорак…

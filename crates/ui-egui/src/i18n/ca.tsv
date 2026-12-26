@@ -276,6 +276,16 @@
 	Delete Filter Mask	Eliminar màscara de filtre
 	Disable Filter Mask	Inhabilita màscara de filtre
 	Filter mask	Màscara de filtre
+	Blending Options ({name})	Opcions de fusió ({name})
+	Delete Smart Filter	Elimina el filtre intel·ligent
+	Disable Smart Filter	Inhabilita el filtre intel·ligent
+	Double-click to edit the smart filter's blending options	Feu doble clic per editar les opcions de fusió del filtre intel·ligent
+	Edit Smart Filter Blending Options…	Edita les opcions de fusió del filtre intel·ligent…
+	Edit Smart Filter…	Edita el filtre intel·ligent…
+	Enable Filter Mask	Habilita la màscara de filtre
+	Enable Smart Filter	Habilita el filtre intel·ligent
+	Hide the Smart Filters  ({key}-click: all layers)	Amaga els filtres intel·ligents ({key}-clic: totes les capes)
+	Show the Smart Filters  ({key}-click: all layers)	Mostra els filtres intel·ligents ({key}-clic: totes les capes)
 	Solid Color…	Color sòlid…
 	Gradient…	Degradat…
 	Pattern…	Patró…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	Filtermaske entfernen
 	Disable Filter Mask	Filtermaske deaktivieren
 	Filter mask	Filtermaske
+	Blending Options ({name})	Mischoptionen ({name})
+	Delete Smart Filter	Smartfilter löschen
+	Disable Smart Filter	Smartfilter deaktivieren
+	Double-click to edit the smart filter's blending options	Doppelklicken, um die Mischoptionen des Smartfilters zu bearbeiten
+	Edit Smart Filter Blending Options…	Smartfilter-Mischoptionen bearbeiten…
+	Edit Smart Filter…	Smartfilter bearbeiten…
+	Enable Filter Mask	Filtermaske aktivieren
+	Enable Smart Filter	Smartfilter aktivieren
+	Hide the Smart Filters  ({key}-click: all layers)	Smartfilter ausblenden ({key}-Klick: alle Ebenen)
+	Show the Smart Filters  ({key}-click: all layers)	Smartfilter einblenden ({key}-Klick: alle Ebenen)
 	Solid Color…	Einfarbig…
 	Gradient…	Farbverlauf…
 	Pattern…	Muster…

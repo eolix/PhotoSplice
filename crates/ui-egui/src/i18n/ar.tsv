@@ -276,6 +276,16 @@
 	Delete Filter Mask	مسح فلتر القناع
 	Disable Filter Mask	الغاء قناع الفلتر
 	Filter mask	قناع الفلتر
+	Blending Options ({name})	خيارات المزج ({name})
+	Delete Smart Filter	حذف الفلتر الذكي
+	Disable Smart Filter	الغاء تفعيل الفلتر الذكي
+	Double-click to edit the smart filter's blending options	انقر نقرًا مزدوجًا لتحرير خيارات مزج الفلتر الذكي
+	Edit Smart Filter Blending Options…	تحرير خيارات مزج الفلتر الذكي…
+	Edit Smart Filter…	تحرير الفلتر الذكي…
+	Enable Filter Mask	تفعيل قناع الفلتر
+	Enable Smart Filter	تفعيل الفلتر الذكي
+	Hide the Smart Filters  ({key}-click: all layers)	إخفاء الفلاتر الذكية ({key}-انقر فوق: جميع الطبقات)
+	Show the Smart Filters  ({key}-click: all layers)	إظهار الفلاتر الذكية ({key}-انقر فوق: جميع الطبقات)
 	Solid Color…	لون خالص…
 	Gradient…	ميل…
 	Pattern…	نمط…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	필터 마스크 제거
 	Disable Filter Mask	필터 마스크 비활성화
 	Filter mask	필터 마스크
+	Blending Options ({name})	혼합 옵션 ({name})
+	Delete Smart Filter	스마트 필터 삭제
+	Disable Smart Filter	스마트 필터 비활성화
+	Double-click to edit the smart filter's blending options	더블 클릭하여 스마트 필터의 혼합 옵션 편집
+	Edit Smart Filter Blending Options…	스마트 필터 혼합 옵션 편집…
+	Edit Smart Filter…	스마트 필터 편집…
+	Enable Filter Mask	필터 마스크 활성화
+	Enable Smart Filter	스마트 필터 활성화
+	Hide the Smart Filters  ({key}-click: all layers)	스마트 필터 숨기기({key}-클릭: 모든 레이어)
+	Show the Smart Filters  ({key}-click: all layers)	스마트 필터 표시({key}-클릭: 모든 레이어)
 	Solid Color…	단색…
 	Gradient…	그라디언트…
 	Pattern…	패턴…

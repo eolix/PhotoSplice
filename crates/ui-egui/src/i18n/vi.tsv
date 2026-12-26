@@ -276,6 +276,16 @@
 	Delete Filter Mask	Xóa mặt lạ lọc
 	Disable Filter Mask	Tắt mặt lạ lọc
 	Filter mask	Mặt nạ lọc
+	Blending Options ({name})	Tùy chọn hòa trộn ({name})
+	Delete Smart Filter	Xóa bộ lọc thông minh
+	Disable Smart Filter	Tắt bộ lọc thông minh
+	Double-click to edit the smart filter's blending options	Nhấp đúp để sửa tùy chọn hòa trộn của bộ lọc thông minh
+	Edit Smart Filter Blending Options…	Sửa tùy chọn hòa trộn của bộ lọc thông minh…
+	Edit Smart Filter…	Sửa bộ lọc thông minh…
+	Enable Filter Mask	Bật mặt nạ lọc
+	Enable Smart Filter	Bật bộ lọc thông minh
+	Hide the Smart Filters  ({key}-click: all layers)	Ẩn các bộ lọc thông minh ({key}-click: tất cả các lớp)
+	Show the Smart Filters  ({key}-click: all layers)	Hiện các bộ lọc thông minh ({key}-click: tất cả các lớp)
 	Solid Color…	Màu đặc…
 	Gradient…	Màu chuyển sắc…
 	Pattern…	Họa tiết…

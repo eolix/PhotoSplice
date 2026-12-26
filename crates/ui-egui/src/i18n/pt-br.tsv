@@ -276,6 +276,16 @@
 	Delete Filter Mask	Apagar Máscara de Filtro
 	Disable Filter Mask	Desativar Máscara de Filtro
 	Filter mask	Máscara de filtro
+	Blending Options ({name})	Opções de Mistura ({name})
+	Delete Smart Filter	Excluir Filtro Inteligente
+	Disable Smart Filter	Desativar Filtro Inteligente
+	Double-click to edit the smart filter's blending options	Clique duas vezes para editar as opções de mistura do filtro inteligente
+	Edit Smart Filter Blending Options…	Editar Opções de Mistura do Filtro Inteligente…
+	Edit Smart Filter…	Editar Filtro Inteligente…
+	Enable Filter Mask	Ativar Máscara de Filtro
+	Enable Smart Filter	Ativar Filtro Inteligente
+	Hide the Smart Filters  ({key}-click: all layers)	Oculte os filtros inteligentes ({key}-clique: todas as camadas)
+	Show the Smart Filters  ({key}-click: all layers)	Mostre os filtros inteligentes ({key}-clique: todas as camadas)
 	Solid Color…	Cor sólida…
 	Gradient…	Gradiente…
 	Pattern…	Padrão…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	Verwijder filtermasker
 	Disable Filter Mask	Filtermasker uitschakelen
 	Filter mask	Filtermasker
+	Blending Options ({name})	Opties voor overvloeien ({name})
+	Delete Smart Filter	Slim filter verwijderen
+	Disable Smart Filter	Slim filter uitschakelen
+	Double-click to edit the smart filter's blending options	Dubbelklik om de opties voor overvloeien van het slimme filter te bewerken
+	Edit Smart Filter Blending Options…	Opties voor overvloeien van slim filter bewerken…
+	Edit Smart Filter…	Slim filter bewerken…
+	Enable Filter Mask	Filtermasker inschakelen
+	Enable Smart Filter	Slim filter inschakelen
+	Hide the Smart Filters  ({key}-click: all layers)	Verberg de slimme filters ({key}-klik: alle lagen)
+	Show the Smart Filters  ({key}-click: all layers)	Toon de slimme filters ({key}-klik: alle lagen)
 	Solid Color…	Effen kleur…
 	Gradient…	Verloop…
 	Pattern…	Patroon…

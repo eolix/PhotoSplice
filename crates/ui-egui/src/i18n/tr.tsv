@@ -276,6 +276,16 @@
 	Delete Filter Mask	Filtre Maskesini Sil
 	Disable Filter Mask	Filtre Maskesini Devre Dışı Bırak
 	Filter mask	Filtre maskesi
+	Blending Options ({name})	Karıştırma seçenekleri ({name})
+	Delete Smart Filter	Akıllı Filtreyi Sil
+	Disable Smart Filter	Akıllı Filtreyi Devre Dışı Bırak
+	Double-click to edit the smart filter's blending options	Akıllı filtrenin karıştırma seçeneklerini düzenlemek için çift tıklayın
+	Edit Smart Filter Blending Options…	Akıllı Filtre Karıştırma Seçeneklerini Düzenle…
+	Edit Smart Filter…	Akıllı Filtreyi Düzenle…
+	Enable Filter Mask	Filtre Maskesini Etkinleştir
+	Enable Smart Filter	Akıllı Filtreyi Etkinleştir
+	Hide the Smart Filters  ({key}-click: all layers)	Akıllı filtreleri gizle ({key}-tıklama: tüm katmanlar)
+	Show the Smart Filters  ({key}-click: all layers)	Akıllı filtreleri göster ({key}-tıklama: tüm katmanlar)
 	Solid Color…	Düz Renk…
 	Gradient…	Degrade…
 	Pattern…	Desen…

@@ -276,6 +276,16 @@
 	Delete Filter Mask	Kustuta Filtri Mask
 	Disable Filter Mask	Keela Filtrite Mask
 	Filter mask	Filtri mask
+	Blending Options ({name})	Segamise seaded ({name})
+	Delete Smart Filter	Kustuta tark filter
+	Disable Smart Filter	Keela tark filter
+	Double-click to edit the smart filter's blending options	Topeltklõpsa targa filtri segamise seadete muutmiseks
+	Edit Smart Filter Blending Options…	Muuda targa filtri segamise seadeid…
+	Edit Smart Filter…	Muuda tarka filtrit…
+	Enable Filter Mask	Luba filtrite mask
+	Enable Smart Filter	Luba tark filter
+	Hide the Smart Filters  ({key}-click: all layers)	Peida targad filtrid ({key}-klõps: kõik kihid)
+	Show the Smart Filters  ({key}-click: all layers)	Näita tarku filtreid ({key}-klõps: kõik kihid)
 	Solid Color…	Ühevärviline…
 	Gradient…	Gradient…
 	Pattern…	Muster…

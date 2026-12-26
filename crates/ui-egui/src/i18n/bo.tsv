@@ -276,6 +276,16 @@
 	Delete Filter Mask	འབག་ཚགས་དོར།
 	Disable Filter Mask	འབག་ཚགས་ནུས་མེད་བཟོ།
 	Filter mask	འབག་ཚགས།
+	Blending Options ({name})	སྡེབ་སྦྱོར་བཀོད་སྒྲིག ({name})
+	Delete Smart Filter	བསྡུ་ཚགས་སུབ།
+	Disable Smart Filter	བསྡུ་ཚགས་ནུས་མེད་བཟོ།
+	Double-click to edit the smart filter's blending options	བསྡུ་ཚགས་ཀྱི་སྡེབ་སྦྱོར་བཀོད་སྒྲིག་རྩོམ་སྒྲིག་བྱེད་པར་ཐེངས་གཉིས་སྣུན།
+	Edit Smart Filter Blending Options…	བསྡུ་ཚགས་ཀྱི་སྡེབ་སྦྱོར་བཀོད་སྒྲིག་རྩོམ་སྒྲིག…
+	Edit Smart Filter…	བསྡུ་ཚགས་རྩོམ་སྒྲིག…
+	Enable Filter Mask	འབག་ཚགས་ནུས་ཅན་བཟོ།
+	Enable Smart Filter	བསྡུ་ཚགས་ནུས་ཅན་བཟོ།
+	Hide the Smart Filters  ({key}-click: all layers)	བསྡུ་ཚགས་སྦས་ ({key}-སྣུན་:བང་རིམ་ཚང་མ)
+	Show the Smart Filters  ({key}-click: all layers)	བསྡུ་ཚགས་སྟོན་ ({key}-སྣུན་:བང་རིམ་ཚང་མ)
 	Solid Color…	ཚོན་མདོག་གཅིག་པོ།…
 	Gradient…	སྟེགས་ཚོན།…
 	Pattern…	བཀོད་རིས།…

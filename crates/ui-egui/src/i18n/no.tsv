@@ -276,6 +276,16 @@
 	Delete Filter Mask	Slett filtermaskering
 	Disable Filter Mask	Deaktiver filtermaskering
 	Filter mask	Filtermaske
+	Blending Options ({name})	Blandingsvalg ({name})
+	Delete Smart Filter	Slett Smart-filter
+	Disable Smart Filter	Deaktiver Smart-filter
+	Double-click to edit the smart filter's blending options	Dobbeltklikk for å redigere Smart-filterets blandingsvalg
+	Edit Smart Filter Blending Options…	Rediger blandingsvalg for Smart-filter…
+	Edit Smart Filter…	Rediger Smart-filter…
+	Enable Filter Mask	Aktiver filtermaskering
+	Enable Smart Filter	Aktiver Smart-filter
+	Hide the Smart Filters  ({key}-click: all layers)	Skjul Smart-filtrene ({key}-klikk: alle lag)
+	Show the Smart Filters  ({key}-click: all layers)	Vis Smart-filtrene ({key}-klikk: alle lag)
 	Solid Color…	Ensfarget…
 	Gradient…	Gradering…
 	Pattern…	Mønster…

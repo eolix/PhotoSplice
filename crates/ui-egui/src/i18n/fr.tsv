@@ -276,6 +276,16 @@
 	Delete Filter Mask	Supprimer le masque filtrant
 	Disable Filter Mask	Désactiver le masque filtrant
 	Filter mask	Masque filtrant
+	Blending Options ({name})	Options de fusion ({name})
+	Delete Smart Filter	Supprimer le filtre dynamique
+	Disable Smart Filter	Désactiver le filtre dynamique
+	Double-click to edit the smart filter's blending options	Double-cliquez pour modifier les options de fusion du filtre dynamique
+	Edit Smart Filter Blending Options…	Modifier les options de fusion du filtre dynamique…
+	Edit Smart Filter…	Modifier le filtre dynamique…
+	Enable Filter Mask	Activer le masque filtrant
+	Enable Smart Filter	Activer le filtre dynamique
+	Hide the Smart Filters  ({key}-click: all layers)	Masquer les filtres dynamiques ({key}-clic : tous les calques)
+	Show the Smart Filters  ({key}-click: all layers)	Afficher les filtres dynamiques ({key}-clic : tous les calques)
 	Solid Color…	Couleur unie…
 	Gradient…	Dégradé…
 	Pattern…	Motif…

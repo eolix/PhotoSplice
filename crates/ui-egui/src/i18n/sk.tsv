@@ -276,6 +276,16 @@
 	Delete Filter Mask	Zmazať masku filtrov
 	Disable Filter Mask	Vypnúť masku filtrov
 	Filter mask	Maska filtrov
+	Blending Options ({name})	Možnosti prelínania ({name})
+	Delete Smart Filter	Zmazať chytrý filter
+	Disable Smart Filter	Vypnúť chytrý filter
+	Double-click to edit the smart filter's blending options	Dvojitým kliknutím upravíte možnosti prelínania chytrého filtra
+	Edit Smart Filter Blending Options…	Upraviť možnosti prelínania chytrého filtra…
+	Edit Smart Filter…	Upraviť chytrý filter…
+	Enable Filter Mask	Zapnúť masku filtrov
+	Enable Smart Filter	Zapnúť chytrý filter
+	Hide the Smart Filters  ({key}-click: all layers)	Skryť chytré filtre ({key}-kliknutie: všetky vrstvy)
+	Show the Smart Filters  ({key}-click: all layers)	Zobraziť chytré filtre ({key}-kliknutie: všetky vrstvy)
 	Solid Color…	Jednofarebná…
 	Gradient…	Prechod…
 	Pattern…	Vzorka…

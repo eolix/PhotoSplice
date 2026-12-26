@@ -280,6 +280,16 @@
 	Delete Filter Mask	フィルターマスクを削除
 	Disable Filter Mask	フィルターマスクを無効にする
 	Filter mask	フィルターマスク
+	Blending Options ({name})	描画オプション ({name})
+	Delete Smart Filter	スマートフィルターを削除
+	Disable Smart Filter	スマートフィルターを無効にする
+	Double-click to edit the smart filter's blending options	ダブルクリックしてスマートフィルターの描画オプションを編集
+	Edit Smart Filter Blending Options…	スマートフィルターの描画オプションを編集…
+	Edit Smart Filter…	スマートフィルターを編集…
+	Enable Filter Mask	フィルターマスクを有効にする
+	Enable Smart Filter	スマートフィルターを有効にする
+	Hide the Smart Filters  ({key}-click: all layers)	スマートフィルターを隠す({key}+クリック: すべてのレイヤー)
+	Show the Smart Filters  ({key}-click: all layers)	スマートフィルターを表示({key}+クリック: すべてのレイヤー)
 	Solid Color…	べた塗り…
 	Gradient…	グラデーション…
 	Pattern…	パターン…

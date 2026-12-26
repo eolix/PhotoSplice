@@ -276,6 +276,16 @@
 	Delete Filter Mask	Șterge masca de filtre
 	Disable Filter Mask	Dezactivează masca de filtre
 	Filter mask	Mască de filtre
+	Blending Options ({name})	Opțiuni de amestecare ({name})
+	Delete Smart Filter	Șterge filtrul Smart
+	Disable Smart Filter	Dezactivează filtrul Smart
+	Double-click to edit the smart filter's blending options	Faceți dublu clic pentru a edita opțiunile de amestecare ale filtrului Smart
+	Edit Smart Filter Blending Options…	Editează opțiunile de amestecare ale filtrului Smart…
+	Edit Smart Filter…	Editează filtrul Smart…
+	Enable Filter Mask	Activează masca de filtre
+	Enable Smart Filter	Activează filtrul Smart
+	Hide the Smart Filters  ({key}-click: all layers)	Ascundeți filtrele Smart ({key}-clic: toate straturile)
+	Show the Smart Filters  ({key}-click: all layers)	Afișați filtrele Smart ({key}-clic: toate straturile)
 	Solid Color…	Culoare uni…
 	Gradient…	Gradient…
 	Pattern…	Model…

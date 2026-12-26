@@ -276,6 +276,16 @@
 	Delete Filter Mask	Szűrőmaszk törlése
 	Disable Filter Mask	Szűrőmaszk letiltása
 	Filter mask	Szűrőmaszk
+	Blending Options ({name})	Összhatás beállítások ({name})
+	Delete Smart Filter	Okos szűrő törlése
+	Disable Smart Filter	Okos szűrő letiltása
+	Double-click to edit the smart filter's blending options	Kattintson duplán az okos szűrő összhatás beállításainak szerkesztéséhez
+	Edit Smart Filter Blending Options…	Okos szűrő összhatás beállításainak szerkesztése…
+	Edit Smart Filter…	Okos szűrő szerkesztése…
+	Enable Filter Mask	Szűrőmaszk engedélyezése
+	Enable Smart Filter	Okos szűrő engedélyezése
+	Hide the Smart Filters  ({key}-click: all layers)	Az okos szűrők elrejtése ({key}-kattintás: minden réteg)
+	Show the Smart Filters  ({key}-click: all layers)	Az okos szűrők megjelenítése ({key}-kattintás: minden réteg)
 	Solid Color…	Egyszínű…
 	Gradient…	Színátmenet…
 	Pattern…	Minta…

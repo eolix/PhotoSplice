@@ -276,6 +276,16 @@
 	Delete Filter Mask	刪除過濾遮罩
 	Disable Filter Mask	關閉過濾遮罩
 	Filter mask	過濾遮罩
+	Blending Options ({name})	混合選項 ({name})
+	Delete Smart Filter	刪除智慧過濾
+	Disable Smart Filter	關閉智慧過濾
+	Double-click to edit the smart filter's blending options	按兩下以編輯智慧過濾的混合選項
+	Edit Smart Filter Blending Options…	編輯智慧過濾混合選項…
+	Edit Smart Filter…	編輯智慧過濾…
+	Enable Filter Mask	啟用過濾遮罩
+	Enable Smart Filter	啟用智慧過濾
+	Hide the Smart Filters  ({key}-click: all layers)	隱藏智慧過濾（{key}-單擊：所有圖層）
+	Show the Smart Filters  ({key}-click: all layers)	顯示智慧過濾（{key}-單擊：所有圖層）
 	Solid Color…	純色…
 	Gradient…	漸層…
 	Pattern…	圖樣…
