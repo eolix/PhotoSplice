@@ -153,8 +153,11 @@ pub fn indicators(
     if locked {
         items.push((Indicator::Lock, ICON_W));
     }
-    if let Some(g) = &fx_galley {
+    // One triangle folds the effects and a smart object's Smart Filters, as in Reference.
+    if photosplice_engine::fx_view_cmds::has_sub_rows(l) {
         items.push((Indicator::FxTriangle, TRIANGLE_W));
+    }
+    if let Some(g) = &fx_galley {
         items.push((Indicator::Fx, g.size().x));
     }
     if l.link_group.is_some() {
@@ -189,10 +192,11 @@ pub fn indicators(
                     actions.push(("layer.setEffectsExpanded".into(), json!({"layer": l.id.0, "expanded": !fx_open, "all": all})));
                 }
                 let (verb, name) = (if fx_open { tl!("Collapse") } else { tl!("Expand") }, l.name.clone());
-                let tip = if fx_open {
-                    tl!("Hide the layer's effects  ({key}-click: all layers)")
-                } else {
-                    tl!("Show the layer's effects  ({key}-click: all layers)")
+                let tip = match (fx_open, has_fx) {
+                    (true, true) => tl!("Hide the layer's effects  ({key}-click: all layers)"),
+                    (false, true) => tl!("Show the layer's effects  ({key}-click: all layers)"),
+                    (true, false) => tl!("Hide the Smart Filters  ({key}-click: all layers)"),
+                    (false, false) => tl!("Show the Smart Filters  ({key}-click: all layers)"),
                 };
                 let resp = resp.on_hover_text(crate::i18n::fmt(tip, &[("key", &crate::shortcuts::pretty("Alt"))]));
                 resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, format!("{verb} effects {name}")));

@@ -192,6 +192,7 @@ pub mod shortcuts;
 mod single_line_drag;
 mod sizing;
 pub mod slice_ui;
+pub mod smart_filter_blend_ui;
 pub mod smart_ui;
 pub mod snap_ui;
 pub(crate) mod solid_fill_ui;

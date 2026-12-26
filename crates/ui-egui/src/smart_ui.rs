@@ -1,7 +1,8 @@
 //! Layers-panel pieces for smart objects: the thumbnail badge and the Smart Filters sub-rows
-//! (eye toggles; double-click a filter to re-open its dialog with the recorded parameters; click
-//! to select one; drag onto another smart object to move it there, ⌥-drag to copy it, #4271;
-//! drag it up or down its own stack to reorder it).
+//! (eye toggles; double-click a filter to re-open its dialog with the recorded parameters, or its
+//! blending icon for its Blending Options; click to select one; drag onto another smart object to
+//! move it there, ⌥-drag to copy it, #4271; drag it up or down its own stack to reorder it;
+//! right-click for the row's menu).
 
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
 use photosplice_doc::{Document, Layer, LayerContent, LayerId, SmartObject};
@@ -60,7 +61,7 @@ pub fn thumb_badge(ui: &egui::Ui, l: &Layer, thumb: Rect) {
 
 /// The display name of a smart filter (its command's label without the ellipsis). A Photoshop
 /// filter PhotoSplice doesn't implement shows its own name and is marked as kept as is.
-fn filter_label(f: &photosplice_doc::SmartFilter) -> String {
+pub(crate) fn filter_label(f: &photosplice_doc::SmartFilter) -> String {
     let command = f.command.as_str();
     if command == photosplice_engine::smart_cmds::UNSUPPORTED_FILTER {
         let name = f.params.get("name").and_then(Value::as_str).unwrap_or("Smart filter");
@@ -149,18 +150,86 @@ pub fn filter_rows(app: &mut PhotospliceApp, ui: &mut egui::Ui, l: &Layer, depth
                 }
             }
         }
+        // A filter's blending icon, right of its row: a double-click opens its Blending Options,
+        // as in Reference.
+        let blend_resp = index.map(|i| {
+            let r = Rect::from_center_size(pos2(rect.right() - 14.0, rect.center().y), vec2(16.0, 14.0));
+            let resp = ui.interact(r, ui.id().with(("sf-blend", l.id.0, i)), Sense::click());
+            paint_blend_icon(ui.painter(), r.center(), if resp.hovered() { t.text } else { t.icon });
+            resp.on_hover_text(tl!("Double-click to edit the smart filter's blending options"))
+        });
         ui.painter().text(pos2(x, rect.center().y), Align2::LEFT_CENTER, &name, egui::FontId::proportional(11.5), if on { t.text_dim } else { t.text_faint });
         resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, selected, &name));
-        if resp.clicked() {
+        if resp.clicked() || blend_resp.as_ref().is_some_and(|r| r.clicked()) {
             ui.ctx().data_mut(|d| d.insert_temp::<FilterDrag>(selected_key(doc), (l.id.0, index)));
             if !active {
                 actions.push(("layer.select".into(), json!({"layer": l.id.0})));
             }
         }
-        if let Some(i) = index
-            && resp.double_clicked()
-        {
-            open_editor(app, ui.ctx(), l.id.0, sm, i);
+        if let Some(i) = index {
+            if blend_resp.as_ref().is_some_and(|r| r.double_clicked()) {
+                open_blending_options(app, l.id.0, i);
+            } else if resp.double_clicked() {
+                open_editor(app, ui.ctx(), l.id.0, sm, i);
+            }
+        }
+        resp.context_menu(|ui| row_menu(app, ui, l, sm, index, actions));
+    }
+}
+
+/// Reference's blending-options mark on a smart filter row: three slider rails with their knobs.
+fn paint_blend_icon(painter: &egui::Painter, c: egui::Pos2, color: Color32) {
+    for (dy, knob) in [(-4.0, -2.5), (0.0, 2.5), (4.0, -0.5)] {
+        let y = c.y + dy;
+        painter.line_segment([pos2(c.x - 6.0, y), pos2(c.x + 6.0, y)], Stroke::new(1.0, color));
+        painter.circle_filled(pos2(c.x + knob, y), 1.8, color);
+    }
+}
+
+fn open_blending_options(app: &mut PhotospliceApp, layer: u64, index: usize) {
+    if let Err(e) = crate::smart_filter_blend_ui::open(app, layer, index) {
+        app.ui.status = e;
+        app.ui.status_error = true;
+    }
+}
+
+/// The right-click menu of the Smart Filters row (`index` None: the filter mask and the whole
+/// stack) or of one filter, as in Reference.
+fn row_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, l: &Layer, sm: &SmartObject, index: Option<usize>, actions: &mut Vec<(String, Value)>) {
+    let layer = l.id.0;
+    let mut item = |ui: &mut egui::Ui, label: &str, cmd: &str, params: Value| {
+        if ui.button(label).clicked() {
+            actions.push((cmd.into(), params));
+            ui.close();
+        }
+    };
+    match index {
+        None => {
+            if let Some(mask) = &sm.filter_mask {
+                let label = if mask.enabled { tl!("Disable Filter Mask") } else { tl!("Enable Filter Mask") };
+                item(ui, label, "layer.smartFilter.disableFilterMask", json!({"layer": layer, "enabled": !mask.enabled}));
+                item(ui, tl!("Delete Filter Mask"), "layer.smartFilter.deleteFilterMask", json!({"layer": layer}));
+                ui.separator();
+            }
+            let label = if sm.filters_enabled { tl!("Disable Smart Filters") } else { tl!("Enable Smart Filters") };
+            item(ui, label, "layer.smartFilter.disableSmartFilters", json!({"layer": layer}));
+            item(ui, tl!("Clear Smart Filters"), "layer.smartFilter.clearSmartFilters", json!({"layer": layer}));
+        }
+        Some(i) => {
+            let Some(f) = sm.smart_filters.get(i) else { return };
+            let editable = f.command != photosplice_engine::smart_cmds::UNSUPPORTED_FILTER;
+            if ui.add_enabled(editable, egui::Button::new(tl!("Edit Smart Filter…"))).clicked() {
+                let ctx = ui.ctx().clone();
+                open_editor(app, &ctx, layer, sm, i);
+                ui.close();
+            }
+            if ui.button(tl!("Edit Smart Filter Blending Options…")).clicked() {
+                open_blending_options(app, layer, i);
+                ui.close();
+            }
+            let label = if f.visible { tl!("Disable Smart Filter") } else { tl!("Enable Smart Filter") };
+            item(ui, label, "layer.smartFilter.setVisible", json!({"layer": layer, "index": i, "visible": !f.visible}));
+            item(ui, tl!("Delete Smart Filter"), "layer.smartFilter.delete", json!({"layer": layer, "index": i}));
         }
     }
 }

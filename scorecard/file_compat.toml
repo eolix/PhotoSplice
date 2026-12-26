@@ -38,7 +38,7 @@ id = "FILE-215-5"
 target = "Smart Filter rows: collapse, mask thumb, blend icon, drag reorder, context menu, live preview"
 status = "partial"
 issue = 215
-note = "smart_ui.rs:31 rows + visibility + editor; no collapse, drag or context menu"
+note = "smart_ui.rs: rows with eyes, the filter mask thumbnail (click targets it, ⌘-click loads it), drag to reorder or onto another smart object, double-click re-opens the filter, its blending icon opens Blending Options (smart_filter_blend_ui.rs), right-click menus on the Smart Filters row and each filter, and the layer row's triangle folds them with the effects (fx_view_cmds). Missing: live preview while re-editing a filter (smart_filter_rows_tests.rs)"
 
 [[item]]
 id = "FILE-215-6"

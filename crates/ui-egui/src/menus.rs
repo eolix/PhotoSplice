@@ -285,6 +285,7 @@ pub(crate) fn invoke_unguarded(app: &mut PhotospliceApp, ctx: &egui::Context, id
             Ok(Value::Null)
         }
         "layer.duplicate" if params.as_object().is_none_or(|o| o.is_empty()) => crate::duplicate_layer_ui::open(app),
+        crate::smart_filter_blend_ui::COMMAND if params.as_object().is_none_or(|o| o.is_empty()) => crate::smart_filter_blend_ui::open_from_menu(app, ctx),
         "file.new" if params.as_object().is_none_or(|o| o.is_empty()) => {
             let fields = app.new_document_fields();
             let d = app.ui.open_dialog(DialogKind::NewDocument, fields);
