@@ -508,8 +508,18 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
     let (first, last) = (segments.first()?[0], segments.last()?[3]);
     let closed = (first[0] - last[0]).abs() < 1e-3 && (first[1] - last[1]).abs() < 1e-3;
     let mut path = TextPath { segments, closed, start: 0.0 };
-    // The first glyph's position, projected onto the path. Positions are offset by the line's
-    // ascent on both axes in the files seen (path-circle.psd); the nearer reading wins.
+    // The frame's range (`/0 /2 /6`, `[from, to]` in Bézier parameter: segment index plus the
+    // parameter within it) starts the text; `-1` when unset (Reference 28, kit 94).
+    let range = reals(frame.path(&["0", "2", "6"]));
+    if let (Some(sampler), Some(&from)) = (crate::path::PathSampler::new(&path), range.first())
+        && from >= 0.0
+        && let Some(s) = sampler.param_length(from as f32)
+    {
+        path.start = s / sampler.length();
+        return Some(path);
+    }
+    // Otherwise the first glyph's position, projected onto the path. Positions are offset by the
+    // line's ascent on both axes in the files seen (path-circle.psd); the nearer reading wins.
     if let (Some(sampler), Some(glyphs)) = (crate::path::PathSampler::new(&path), view.and_then(|v| find_with(v, "21", 0)).and_then(|g| g.get("21"))) {
         let (xs, ys) = (reals(glyphs.get("1")), reals(glyphs.get("2")));
         let ascent = view.and_then(|v| find_with(v, "14", 0)).and_then(|l| l.get("14")).and_then(E::as_f64).unwrap_or(0.0);

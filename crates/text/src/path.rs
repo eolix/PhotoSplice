@@ -70,6 +70,20 @@ impl PathSampler {
         Some(([a[0] + dx * t, a[1] + dy * t], tan))
     }
 
+    /// The arc length at Bézier parameter `t` (segment index plus the parameter within it, as
+    /// Reference's path frames give a range); a closed path wraps. `None` outside the path.
+    pub fn param_length(&self, t: f32) -> Option<f32> {
+        let n = (self.pts.len().checked_sub(1)? / STEPS) as f32;
+        let t = if self.closed && n > 0.0 { t.rem_euclid(n) } else { t };
+        if !t.is_finite() || !(0.0..=n).contains(&t) {
+            return None;
+        }
+        let k = t * STEPS as f32;
+        let i = (k.floor() as usize).min(self.cum.len().saturating_sub(2));
+        let (a, b) = (*self.cum.get(i)?, *self.cum.get(i + 1).or(self.cum.get(i))?);
+        Some(a + (b - a) * (k - i as f32).clamp(0.0, 1.0))
+    }
+
     /// The arc length of the path point nearest to `(x, y)`, and its distance.
     pub fn project(&self, x: f32, y: f32) -> Option<(f32, f32)> {
         let mut best: Option<(f32, f32)> = None;
@@ -125,6 +139,29 @@ mod tests {
 
     fn line(x0: f32, x1: f32) -> TextPath {
         TextPath { segments: vec![[[x0, 0.0], [x0 + (x1 - x0) / 3.0, 0.0], [x0 + 2.0 * (x1 - x0) / 3.0, 0.0], [x1, 0.0]]], closed: false, start: 0.0 }
+    }
+
+    /// A Bézier parameter maps to arc length segment by segment; a closed path wraps, an open
+    /// one has nothing past its ends.
+    #[test]
+    fn bezier_parameters_map_to_arc_length() {
+        let mut p = line(0.0, 90.0);
+        p.segments.push([[90.0, 0.0], [90.0, 10.0], [90.0, 20.0], [90.0, 30.0]]);
+        let s = PathSampler::new(&p).unwrap();
+        let near = |a: Option<f32>, b: f32| a.is_some_and(|a| (a - b).abs() < 1e-3);
+        assert!(near(s.param_length(0.0), 0.0));
+        assert!(near(s.param_length(0.5), 45.0));
+        assert!(near(s.param_length(1.0), 90.0));
+        assert!(near(s.param_length(1.5), 105.0));
+        assert!(near(s.param_length(2.0), 120.0));
+        for bad in [-0.1, 2.1, f32::NAN, f32::INFINITY] {
+            assert_eq!(s.param_length(bad), None, "{bad}");
+        }
+        p.closed = true;
+        let s = PathSampler::new(&p).unwrap();
+        assert!(near(s.param_length(2.5), 45.0));
+        assert!(near(s.param_length(-0.5), 105.0));
+        assert_eq!(s.param_length(f32::NAN), None);
     }
 
     #[test]
