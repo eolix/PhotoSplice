@@ -190,7 +190,7 @@ const fn code(c: &[u8; 4]) -> i32 {
     i32::from_be_bytes(*c)
 }
 
-const KNOWN: [Known; 50] = [
+const KNOWN: [Known; 55] = [
     Known { class: "GsnB", filter_id: code(b"GsnB"), name: "Gaussian Blur...", command: "filter.blur.gaussianBlur" },
     Known { class: "boxblur", filter_id: 840, name: "Box Blur...", command: "filter.blur.boxBlur" },
     Known { class: "MtnB", filter_id: code(b"MtnB"), name: "Motion Blur...", command: "filter.blur.motionBlur" },
@@ -253,6 +253,12 @@ const KNOWN: [Known; 50] = [
     Known { class: "surfaceBlur", filter_id: 1135, name: "Surface Blur...", command: "filter.blur.surfaceBlur" },
     Known { class: "SmrB", filter_id: code(b"SmrB"), name: "Smart Blur...", command: "filter.blur.smartBlur" },
     Known { class: "RdlB", filter_id: code(b"RdlB"), name: "Radial Blur...", command: "filter.blur.radialBlur" },
+    // Measured in Reference 28 (kit 95).
+    Known { class: "Dntr", filter_id: code(b"Dntr"), name: "De-Interlace...", command: "filter.video.deInterlace" },
+    Known { class: "NTSC", filter_id: code(b"NTSC"), name: "NTSC Colors", command: "filter.video.ntscColors" },
+    Known { class: "LnsF", filter_id: code(b"LnsF"), name: "Lens Flare...", command: "filter.render.lensFlare" },
+    Known { class: "denoise", filter_id: 784, name: "Reduce Noise...", command: "filter.noise.reduceNoise" },
+    Known { class: "shapeBlur", filter_id: 880, name: "Shape Blur...", command: "filter.blur.shapeBlur" },
 ];
 
 // ---------- settings tables and readers of the mapped filters ----------
@@ -288,6 +294,13 @@ const SMART_BLUR_QUALITY: [(&str, &str); 3] = [("SBQL", "low"), ("SBQM", "medium
 const SMART_BLUR_MODE: [(&str, &str); 3] = [("SBMN", "normal"), ("SBME", "edgeOnly"), ("SBMO", "overlayEdge")];
 const RADIAL_METHOD: [(&str, &str); 2] = [("Spn ", "spin"), ("Zm  ", "zoom")];
 const RADIAL_QUALITY: [(&str, &str); 3] = [("Drft", "draft"), ("Gd  ", "good"), ("Bst ", "best")];
+/// De-Interlace's `IntE` (fields eliminated) and `IntC` (how they are filled again).
+const DEINTERLACE_FIELDS: [(&str, &str); 2] = [("ElmO", "oddFields"), ("ElmE", "evenFields")];
+const DEINTERLACE_FILL: [(&str, &str); 2] = [("CrtI", "interpolation"), ("CrtD", "duplication")];
+/// Lens Flare's `Lns ` enum: 50-300mm Zoom, 35mm Prime, 105mm Prime, Movie Prime.
+const LENS_TYPES: [(&str, &str); 4] = [("Zm  ", "zoom"), ("Nkn ", "prime35"), ("Nkn1", "prime105"), ("PnVs", "moviePrime")];
+/// Lens Flare's centre, a fraction of the image (the engine's range).
+const FLARE_CENTRE: (f64, f64) = (-0.5, 1.5);
 
 /// Mezzotint's `MztT` enum codes and our `type` values (measured in Reference by rendering each).
 const MEZZOTINT_TYPES: [(&str, &str); 10] = [
@@ -403,6 +416,43 @@ fn colour_rgbc(v: Option<&J>, default: f64) -> Result<Value, String> {
     Ok(Value::Descriptor(Descriptor::new("RGBC").with("Rd  ", c(rgb[0])).with("Grn ", c(rgb[1])).with("Bl  ", c(rgb[2]))))
 }
 
+/// `filter.noise.reduceNoise` params: `ClNs` and `Shrp` (#Prc), `removeJPEGArtifact` and a
+/// `channelDenoise` list whose composite entry holds `Amnt` (strength) and `EdgF` (preserve
+/// details). Advanced mode's per-channel entries are not modelled: such a filter stays verbatim.
+fn reduce_noise_params(f: &Descriptor) -> Option<J> {
+    if !only_keys(f, &["ClNs", "Shrp", "removeJPEGArtifact", "channelDenoise"]) {
+        return None;
+    }
+    let Some(Value::List(list)) = f.get("channelDenoise") else { return None };
+    let [Value::Descriptor(c)] = list.as_slice() else { return None };
+    if !only_keys(c, &["Chnl", "Amnt", "EdgF"]) || channel_key(c) != Some("") {
+        return None;
+    }
+    Some(json!({
+        "strength": int_in(c, "Amnt", 0, 10)?,
+        "preserveDetails": int_in(c, "EdgF", 0, 100)?,
+        "reduceColorNoise": unit_in(f, "ClNs", b"#Prc", 0.0, 100.0)?,
+        "sharpenDetails": unit_in(f, "Shrp", b"#Prc", 0.0, 100.0)?,
+        "removeJpegArtifact": bool_at(f, "removeJPEGArtifact")?,
+    }))
+}
+
+/// `filter.render.lensFlare` params: `Brgh` (%), the `FlrC` point as fractions of the image and
+/// the `Lns ` type.
+fn lens_flare_params(f: &Descriptor) -> Option<J> {
+    if !only_keys(f, &["Brgh", "FlrC", "Lns "]) {
+        return None;
+    }
+    let c = get_desc(f, "FlrC")?;
+    let at = |k: &str| px(c, k).and_then(|v| in_range(v, FLARE_CENTRE.0, FLARE_CENTRE.1));
+    Some(json!({
+        "brightness": int_in(f, "Brgh", 10, 300)?,
+        "centerX": at("Hrzn")?,
+        "centerY": at("Vrtc")?,
+        "lens": enum_in(f, "Lns ", Some("Lns "), &LENS_TYPES)?,
+    }))
+}
+
 /// `filter.sharpen.smartSharpen` params. Our Smart Sharpen removes a Gaussian blur, non-legacy:
 /// Lens Blur (Reference's default), Motion Blur, legacy mode or any other key keep the entry
 /// verbatim. `presetKind` only names the dialog's preset: accepted on open, not kept or written
@@ -479,7 +529,7 @@ fn whole(v: f64, (lo, hi): (i32, i32), what: &str) -> Result<Value, String> {
 }
 
 /// [`KNOWN`] filters that have no settings.
-const PLAIN: [&str; 11] = ["Invr", "Shrp", "ShrM", "ShrE", "Blr ", "BlrM", "Dspc", "FndE", "Fct ", "Frgm", "Slrz"];
+const PLAIN: [&str; 12] = ["Invr", "Shrp", "ShrM", "ShrE", "Blr ", "BlrM", "Dspc", "FndE", "Fct ", "Frgm", "Slrz", "NTSC"];
 
 /// Hue/Saturation's colour ranges in `LclR` order (1 = reds … 6 = magentas), as the
 /// `image.adjustments.hueSaturation` parameters name them.
@@ -721,6 +771,14 @@ fn known_params(class: &str, f: Option<&Descriptor>, item: &Descriptor) -> Optio
             "method": enum_in(f, "BlrM", None, &RADIAL_METHOD)?,
             "quality": enum_in(f, "BlrQ", None, &RADIAL_QUALITY)?,
         }),
+        ("Dntr", Some(f)) if only_keys(f, &["IntE", "IntC"]) => json!({
+            "eliminate": enum_in(f, "IntE", Some("IntE"), &DEINTERLACE_FIELDS)?,
+            "createBy": enum_in(f, "IntC", Some("IntC"), &DEINTERLACE_FILL)?,
+        }),
+        ("LnsF", Some(f)) => lens_flare_params(f)?,
+        ("denoise", Some(f)) => reduce_noise_params(f)?,
+        // Reference stores no shape: the filter opens with the engine's default (circle) shape.
+        ("shapeBlur", Some(f)) if only_keys(f, &["Rds "]) => json!({"radius": unit_in(f, "Rds ", b"#Pxl", 5.0, 1000.0)?}),
         ("Lvls", Some(f)) => levels_params(f)?,
         ("Crvs", Some(f)) => curves_params(f)?,
         ("HStr", Some(f)) => hue_saturation_params(f)?,
@@ -1076,6 +1134,33 @@ fn fltr_for(k: &Known, p: &J) -> Result<Option<Descriptor>, String> {
             d.with("Amnt", pi(p, "amount", 10.0))
                 .with("BlrM", enum_out(p, "method", "spin", "BlrM", &RADIAL_METHOD)?)
                 .with("BlrQ", enum_out(p, "quality", "good", "BlrQ", &RADIAL_QUALITY)?)
+        }
+        "Dntr" => d
+            .with("IntE", enum_out(p, "eliminate", "oddFields", "IntE", &DEINTERLACE_FIELDS)?)
+            .with("IntC", enum_out(p, "createBy", "interpolation", "IntC", &DEINTERLACE_FILL)?),
+        "LnsF" => {
+            let at = |k: &str| Value::Double(pf(p, k, 0.5).clamp(FLARE_CENTRE.0, FLARE_CENTRE.1));
+            d.with("Brgh", long_in(p, "brightness", 100.0, 10, 300))
+                .with("FlrC", Value::Descriptor(Descriptor::new("Pnt ").with("Hrzn", at("centerX")).with("Vrtc", at("centerY"))))
+                .with("Lns ", enum_out(p, "lens", "zoom", "Lns ", &LENS_TYPES)?)
+        }
+        // Reference keeps whole strength and detail levels.
+        "denoise" => {
+            let composite = Descriptor::new("channelDenoiseParams")
+                .with("Chnl", channel_ref(b"Cmps"))
+                .with("Amnt", long_in(p, "strength", 6.0, 0, 10))
+                .with("EdgF", long_in(p, "preserveDetails", 60.0, 0, 100));
+            d.with("ClNs", unit(b"#Prc", pf(p, "reduceColorNoise", 45.0).clamp(0.0, 100.0)))
+                .with("Shrp", unit(b"#Prc", pf(p, "sharpenDetails", 25.0).clamp(0.0, 100.0)))
+                .with("removeJPEGArtifact", Value::Boolean(p.get("removeJpegArtifact").and_then(J::as_bool).unwrap_or(false)))
+                .with("channelDenoise", Value::List(vec![Value::Descriptor(composite)]))
+        }
+        "shapeBlur" => {
+            // The shape isn't stored: only the default one survives a save.
+            if p.get("shape").and_then(J::as_str).is_some_and(|s| s != "circle") {
+                return Err("a Shape Blur shape other than the circle has no PSD equivalent".into());
+            }
+            d.with("Rds ", unit(b"#Pxl", pf(p, "radius", 10.0).clamp(5.0, 1000.0)))
         }
         "Lvls" => d.with("Adjs", adjustments(p, false)?),
         "Crvs" => d.with("Adjs", adjustments(p, true)?),
@@ -2617,6 +2702,139 @@ mod tests {
         assert_eq!(fltr("filter.blur.surfaceBlur", json!({})), Some(Value::Descriptor(surface_blur(5.0, 15))));
         assert_eq!(fltr("filter.blur.smartBlur", json!({})), Some(Value::Descriptor(smart_blur(3.0, 25.0, "SBQH", "SBMN"))));
         assert_eq!(fltr("filter.blur.radialBlur", json!({"centerX": 0.5, "centerY": 0.5})), Some(Value::Descriptor(radial_blur(10, "Spn ", "Gd  "))));
+    }
+
+    fn deinterlace(e: &str, c: &str) -> Descriptor {
+        Descriptor::new("Dntr").with("IntE", enumv("IntE", e)).with("IntC", enumv("IntC", c))
+    }
+
+    fn lens_flare(brightness: i32, x: f64, y: f64, lens: &str) -> Descriptor {
+        let centre = Descriptor::new("Pnt ").with("Hrzn", Value::Double(x)).with("Vrtc", Value::Double(y));
+        Descriptor::new("LnsF").with("Brgh", Value::Integer(brightness)).with("FlrC", Value::Descriptor(centre)).with("Lns ", enumv("Lns ", lens))
+    }
+
+    fn reduce_noise(colour: f64, sharpen: f64, jpeg: bool, channels: &[(&[u8; 4], i32, i32)]) -> Descriptor {
+        let list = channels
+            .iter()
+            .map(|(c, a, e)| {
+                Value::Descriptor(
+                    Descriptor::new("channelDenoiseParams").with("Chnl", channel_ref(c)).with("Amnt", Value::Integer(*a)).with("EdgF", Value::Integer(*e)),
+                )
+            })
+            .collect();
+        Descriptor::new("denoise")
+            .with("ClNs", unit(b"#Prc", colour))
+            .with("Shrp", unit(b"#Prc", sharpen))
+            .with("removeJPEGArtifact", Value::Boolean(jpeg))
+            .with("channelDenoise", Value::List(list))
+    }
+
+    fn shape_blur(radius: f64) -> Descriptor {
+        Descriptor::new("shapeBlur").with("Rds ", unit(b"#Pxl", radius))
+    }
+
+    /// De-Interlace, Lens Flare, Reduce Noise, Shape Blur and NTSC Colors in the shapes Reference
+    /// 28 saved (kit 95) open as our filters and are written back byte for byte.
+    #[test]
+    fn video_render_noise_filters_match_reference_shapes() {
+        let (dntr, lnsf) = (code(b"Dntr"), code(b"LnsF"));
+        assert_eq!((dntr, lnsf, code(b"NTSC")), (1_148_089_458, 1_282_306_886, 1_314_149_187));
+        let cases = [
+            (deinterlace("ElmO", "CrtI"), dntr, "filter.video.deInterlace", json!({"eliminate": "oddFields", "createBy": "interpolation"})),
+            (deinterlace("ElmE", "CrtD"), dntr, "filter.video.deInterlace", json!({"eliminate": "evenFields", "createBy": "duplication"})),
+            (
+                lens_flare(120, 0.25, 0.625, "Zm  "),
+                lnsf,
+                "filter.render.lensFlare",
+                json!({"brightness": 120, "centerX": 0.25, "centerY": 0.625, "lens": "zoom"}),
+            ),
+            (lens_flare(150, 0.5, 0.5, "Nkn "), lnsf, "filter.render.lensFlare", json!({"brightness": 150, "centerX": 0.5, "centerY": 0.5, "lens": "prime35"})),
+            (
+                lens_flare(90, 0.15625, 0.15625, "Nkn1"),
+                lnsf,
+                "filter.render.lensFlare",
+                json!({"brightness": 90, "centerX": 0.15625, "centerY": 0.15625, "lens": "prime105"}),
+            ),
+            (
+                lens_flare(100, 0.78125, 0.3125, "PnVs"),
+                lnsf,
+                "filter.render.lensFlare",
+                json!({"brightness": 100, "centerX": 0.78125, "centerY": 0.3125, "lens": "moviePrime"}),
+            ),
+            (
+                reduce_noise(45.0, 25.0, false, &[(b"Cmps", 6, 60)]),
+                784,
+                "filter.noise.reduceNoise",
+                json!({"strength": 6, "preserveDetails": 60, "reduceColorNoise": 45.0, "sharpenDetails": 25.0, "removeJpegArtifact": false}),
+            ),
+            (
+                reduce_noise(30.0, 40.0, true, &[(b"Cmps", 8, 30)]),
+                784,
+                "filter.noise.reduceNoise",
+                json!({"strength": 8, "preserveDetails": 30, "reduceColorNoise": 30.0, "sharpenDetails": 40.0, "removeJpegArtifact": true}),
+            ),
+            (shape_blur(10.0), 880, "filter.blur.shapeBlur", json!({"radius": 10.0})),
+            (shape_blur(25.0), 880, "filter.blur.shapeBlur", json!({"radius": 25.0})),
+        ];
+        for (fltr, id, command, params) in cases {
+            let item = ps_item("x", fltr.clone(), id);
+            let f = filter_from_item(&Descriptor::from_bytes(&item.to_bytes()).unwrap());
+            assert_eq!((f.command.as_str(), &f.params), (command, &params), "{fltr:?}");
+            let out = item_for_filter(&f).unwrap();
+            assert_eq!(out.get("filterID"), Some(&Value::Integer(id)));
+            assert_eq!(out.get("hasoptions"), Some(&Value::Boolean(true)));
+            let Some(Value::Descriptor(w)) = out.get("Fltr") else { panic!("no Fltr for {command}") };
+            assert_eq!(w.to_bytes(), fltr.to_bytes(), "{command}");
+        }
+        // NTSC Colors has no settings: no `Fltr`, found by its filter id.
+        let ntsc = Descriptor::new("filterFX").with("Nm  ", Value::Text(UnicodeString::new_nul("NTSC Colors"))).with("filterID", Value::Integer(code(b"NTSC")));
+        let f = filter_from_item(&ntsc);
+        assert_eq!((f.command.as_str(), &f.params), ("filter.video.ntscColors", &json!({})));
+        let out = item_for_filter(&f).unwrap();
+        assert_eq!((out.get("hasoptions"), out.get("Fltr")), (Some(&Value::Boolean(false)), None));
+        // Unset options are written with the dialog defaults.
+        let fltr = |c: &str, p: J| item_for_filter(&sf(c, p)).unwrap().get("Fltr").cloned();
+        assert_eq!(fltr("filter.video.deInterlace", json!({})), Some(Value::Descriptor(deinterlace("ElmO", "CrtI"))));
+        assert_eq!(fltr("filter.render.lensFlare", json!({})), Some(Value::Descriptor(lens_flare(100, 0.5, 0.5, "Zm  "))));
+        assert_eq!(fltr("filter.noise.reduceNoise", json!({})), Some(Value::Descriptor(reduce_noise(45.0, 25.0, false, &[(b"Cmps", 6, 60)]))));
+        assert_eq!(fltr("filter.blur.shapeBlur", json!({"shape": "circle"})), Some(Value::Descriptor(shape_blur(10.0))));
+    }
+
+    /// Entries saved without options (Reference re-runs them with its last settings), advanced
+    /// per-channel Reduce Noise and malformed settings stay verbatim; a Shape Blur shape PSD can't
+    /// hold is reported, never a panic.
+    #[test]
+    fn video_render_noise_filters_malformed_are_kept_verbatim() {
+        let text = |s: &str| Value::Text(UnicodeString::new_nul(s));
+        let bad = [
+            (Descriptor::new("Dntr").with("IntE", enumv("IntE", "ElmO")), code(b"Dntr")),
+            (deinterlace("ElmX", "CrtI"), code(b"Dntr")),
+            (lens_flare(5, 0.5, 0.5, "Zm  "), code(b"LnsF")),
+            (lens_flare(100, 2.0, 0.5, "Zm  "), code(b"LnsF")),
+            (lens_flare(100, 0.5, 0.5, "Fish"), code(b"LnsF")),
+            (Descriptor::new("LnsF").with("Brgh", Value::Integer(100)).with("FlrC", text("centre")).with("Lns ", enumv("Lns ", "Zm  ")), code(b"LnsF")),
+            (reduce_noise(45.0, 25.0, false, &[(b"Cmps", 6, 60), (b"Rd  ", 2, 10)]), 784),
+            (reduce_noise(45.0, 25.0, false, &[(b"Rd  ", 6, 60)]), 784),
+            (reduce_noise(45.0, 25.0, false, &[(b"Cmps", 11, 60)]), 784),
+            (reduce_noise(45.0, 25.0, false, &[]), 784),
+            (reduce_noise(145.0, 25.0, false, &[(b"Cmps", 6, 60)]), 784),
+            (shape_blur(2.0), 880),
+            (shape_blur(10.0).with("Shp ", text("star")), 880),
+        ];
+        for (fltr, id) in bad {
+            let item = ps_item("x", fltr.clone(), id);
+            let f = filter_from_item(&item);
+            assert_eq!(f.command, UNSUPPORTED_FILTER, "{fltr:?}");
+            assert_eq!(item_for_filter(&f).unwrap().to_bytes(), item.to_bytes(), "{fltr:?}");
+        }
+        for id in [code(b"Dntr"), code(b"LnsF")] {
+            let item = Descriptor::new("filterFX").with("hasoptions", Value::Boolean(false)).with("filterID", Value::Integer(id));
+            assert_eq!(filter_from_item(&item).command, UNSUPPORTED_FILTER);
+        }
+        let err = item_for_filter(&sf("filter.blur.shapeBlur", json!({"shape": "star"}))).unwrap_err();
+        assert!(err.contains("Shape Blur"), "{err}");
+        assert!(item_for_filter(&sf("filter.render.lensFlare", json!({"lens": "fisheye"}))).is_err());
+        assert!(item_for_filter(&sf("filter.video.ntscColors", json!({"amount": 1}))).is_err());
     }
 
     /// Malformed or unmodelled blur descriptors stay verbatim (and are written back unchanged);
