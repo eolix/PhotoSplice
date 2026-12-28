@@ -729,7 +729,8 @@ pub fn fill_path(shape: &ShapeLayer) -> Path {
 /// A shape's path under Align Edges: what it draws (the path, or the outline of a centre or
 /// outside stroke, which reaches past it) snapped to the pixel grid, the path moved with it.
 fn aligned_path(shape: &ShapeLayer, tol: f64) -> Path {
-    let mut extent = align::tight_bounds(&shape.path);
+    let curve = align::tight_bounds(&shape.path);
+    let mut extent = curve;
     let all_closed = shape.path.subpaths.iter().all(|s| s.closed);
     if let Some(s) = shape.stroke.as_ref().filter(|s| s.width > 0.0 && s.opacity > 0.0 && !(all_closed && s.align == StrokeAlign::Inside)) {
         let mut st = stroke_style(s);
@@ -737,14 +738,29 @@ fn aligned_path(shape: &ShapeLayer, tol: f64) -> Path {
             st.width *= 2.0;
         }
         let lines = flatten_path(&shape.path, tol);
+        let mut outline: Option<(f64, f64, f64, f64)> = None;
         for p in stroke_polygons(&lines, &st, tol).iter().flatten() {
             if p.0.is_finite() && p.1.is_finite() {
-                extent = Some(match extent {
+                outline = Some(match outline {
                     Some((x0, y0, x1, y1)) => (x0.min(p.0), y0.min(p.1), x1.max(p.0), y1.max(p.1)),
                     None => (p.0, p.1, p.0, p.1),
                 });
             }
         }
+        // Where the flattened outline only grazes the curve's own extent pushed out by the
+        // stroke's reach, that exact value is the edge: the joins between flattening chords
+        // overshoot it by a hair, which rounded a 1 px centre stroke on an ellipse at x = 40
+        // onto column 39 where Reference draws it on 40 (kit 94 closed path text). Miter tips
+        // and caps stand further off and keep their own extent.
+        let reach = st.width / 2.0;
+        let exact = |o: f64, c: f64| if (o - c).abs() < 1e-2 { c } else { o };
+        if let Some((o, c)) = outline.zip(curve) {
+            outline = Some((exact(o.0, c.0 - reach), exact(o.1, c.1 - reach), exact(o.2, c.2 + reach), exact(o.3, c.3 + reach)));
+        }
+        extent = match (extent, outline) {
+            (Some(a), Some(b)) => Some((a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))),
+            (a, b) => a.or(b),
+        };
     }
     match extent.and_then(align::align_transform) {
         Some(a) => shape.path.transform(&a),

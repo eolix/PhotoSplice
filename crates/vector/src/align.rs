@@ -191,4 +191,17 @@ mod tests {
         let free = photosplice_doc::ShapeLayer { align_edges: false, ..sh };
         assert!(px(&free, 139, 60)[3] < 0.99);
     }
+
+    /// Reference 28, kit 94 (an ellipse at (40, 51)–(372, 160) with a 1 px centre stroke): the
+    /// stroke's extent 39.5..372.5 rounds to 40..373, so it fills columns 40 and 372. The joins
+    /// of the flattened curve reach a hair past 39.5, which rounded to 39 and drew it a column
+    /// left.
+    #[test]
+    fn a_curve_stroke_snaps_its_exact_extent() {
+        use photosplice_doc::vector::StrokeAlign;
+        let sh = photosplice_doc::ShapeLayer { fill: None, ..shape(shapes::ellipse(40.000_009_5, 51.0, 332.0, 109.0), 1.0, StrokeAlign::Center, true) };
+        assert!(px(&sh, 40, 105)[3] > 0.95 && px(&sh, 372, 105)[3] > 0.95, "{:?} {:?}", px(&sh, 40, 105), px(&sh, 372, 105));
+        assert!(px(&sh, 39, 105)[3] < 0.05 && px(&sh, 41, 105)[3] < 0.05 && px(&sh, 373, 105)[3] < 0.05);
+        assert!(px(&sh, 206, 51)[3] > 0.95 && px(&sh, 206, 160)[3] > 0.95);
+    }
 }
