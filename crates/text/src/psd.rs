@@ -312,7 +312,7 @@ fn refresh_box_frame(txt2: &mut E, index: usize, original: &[u8], written: &[u8]
 /// template fits.
 pub fn append_txt2(txt2: &mut E, pristine: &E, layer: &TextLayer, templates: &[&[u8]], written: &[u8], dpi: f32) -> Option<usize> {
     let index = txt2.path(&["1", "1"]).and_then(E::as_array)?.len();
-    if text_index(written) != Some(i64::try_from(index).ok()?) {
+    if text_index(written) != Some(i64::try_from(index).ok()?) || matches!(layer.shape, TextShape::Path { .. }) {
         return None;
     }
     let boxed = matches!(layer.shape, TextShape::Box { .. });
@@ -536,6 +536,83 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
     Some(path)
 }
 
+/// Type on a path as a PSD path frame holds it: the layer's path (its own `TextShape::Path`, or
+/// one read from a file) as cubic segments in text space, and the frame's range (`/0 /2 /6`):
+/// where the text starts and ends, in Bézier parameter (segment index plus the parameter within
+/// it). Reference 28 ends an open path's text at the path's end and a closed path's one turn
+/// after its start (kit 94). An open path's start before its beginning is clamped there. `None`
+/// for other type, vertical or flipped path type (their PSD form is unmeasured) and paths
+/// without length.
+pub(crate) fn psd_text_path(layer: &TextLayer) -> Option<(TextPath, [f64; 2])> {
+    if layer.orientation == Orientation::Vertical {
+        return None;
+    }
+    let (mut path, start_px) = match &layer.shape {
+        TextShape::Path { path, start, flip: false } => {
+            let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
+            (TextPath { segments, closed: path.closed, start: 0.0 }, Some(*start))
+        }
+        TextShape::Path { .. } => return None,
+        _ => (layer.path.clone()?, None),
+    };
+    let sampler = crate::path::PathSampler::new(&path)?;
+    let n = sampler.segment_count();
+    if n != path.segments.len() {
+        return None;
+    }
+    let len = sampler.length();
+    let s = start_px.unwrap_or(path.start * len);
+    let s = if path.closed { s.rem_euclid(len) } else { s.clamp(0.0, len) };
+    let from = f64::from(sampler.length_param(s)?);
+    path.start = s / len;
+    let to = if path.closed { from + n as f64 } else { n as f64 };
+    Some((path, [from, to]))
+}
+
+/// The path frame (a `Txt2 /0 /8 /0` entry of kind 2) of path type, as Reference 28 writes it
+/// (kit 94): the segments in document space through the layer's `transform` (four points each),
+/// the document → text matrix and the range ([`psd_text_path`]).
+fn path_frame(layer: &TextLayer, transform: Affine) -> Option<E> {
+    let (path, [from, to]) = psd_text_path(layer)?;
+    let to_text = transform.inverse()?;
+    let points: Vec<E> = path
+        .segments
+        .iter()
+        .flatten()
+        .flat_map(|p| {
+            let q = transform.apply(Point::new(f64::from(p[0]), f64::from(p[1])));
+            [E::Real(q.x), E::Real(q.y)]
+        })
+        .collect();
+    if !points.iter().all(|v| v.as_f64().is_some_and(f64::is_finite)) || !to_text.m.iter().all(|v| v.is_finite()) {
+        return None;
+    }
+    let settings = E::Dict(vec![
+        ("0".into(), E::Int(2)),
+        ("2".into(), E::Array(to_text.m.iter().map(|v| E::Real(*v)).collect())),
+        ("6".into(), E::Array(vec![E::Real(from), E::Real(to)])),
+    ]);
+    let frame = E::Dict(vec![("1".into(), E::Dict(vec![("0".into(), E::Array(points))])), ("2".into(), settings)]);
+    Some(E::Dict(vec![("0".into(), frame)]))
+}
+
+/// The bounds `[l, t, r, b]` of a `TextShape::Path`'s curve in document space, which Reference
+/// writes as the type's `BoxBounds` (kit 94: the frame's space).
+fn path_box_bounds(layer: &TextLayer) -> Option<[f32; 4]> {
+    if !matches!(layer.shape, TextShape::Path { .. }) {
+        return None;
+    }
+    let (path, _) = psd_text_path(layer)?;
+    let sampler = crate::path::PathSampler::new(&path)?;
+    let mut b = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
+    for p in sampler.points() {
+        let q = layer.transform.apply(Point::new(f64::from(p[0]), f64::from(p[1])));
+        let (x, y) = (q.x as f32, q.y as f32);
+        b = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)];
+    }
+    b.iter().all(|v| v.is_finite()).then_some(b)
+}
+
 /// Updates the document's `Txt2` (parsed) for a type layer edited since it was read as
 /// `original` (its `TySh` then) and now `written`, so Reference keeps what only `Txt2` holds
 /// (text on a path, optical kerning…) instead of rebuilding the layer from `TySh`: the object's
@@ -547,6 +624,10 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
 /// matched: not the layer's text as read, a changed attribute `Txt2` keys aren't known for, a
 /// font not in its font list, a paragraph style its runs don't have, several views.
 pub fn patch_txt2(txt2: &mut E, layer: &TextLayer, original: &[u8], written: &[u8], dpi: f32) -> bool {
+    // Path type set here needs a path frame: the block is made again ([`fresh::new_txt2`]).
+    if matches!(layer.shape, TextShape::Path { .. }) {
+        return false;
+    }
     let mut next = txt2.clone();
     // Older Reference's objects (`/DocumentObjects /TextObjects`), which it re-renders from when
     // the block has them: a stale copy there brings the old text or style back on reopen.
@@ -2241,8 +2322,10 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
         dict.set("UseFractionalGlyphWidths", E::Bool(true));
     }
     let (shape_type, box_bounds) = match layer.shape {
-        // PSD path type is not written yet: the layer saves as point text.
-        TextShape::Point | TextShape::Path { .. } => (0, None),
+        // Path type is a box around its curve, in document space, as Reference writes it (kit
+        // 94); the path itself is only in `Txt2`. Path type PSD can't hold saves as point text.
+        TextShape::Path { .. } => path_box_bounds(layer).map_or((0, None), |b| (1, Some(b))),
+        TextShape::Point => (0, None),
         TextShape::Box { x, y, width, height } => (1, Some([x, y, x + width, y + height])),
     };
     let mut photoshop = E::Dict(vec![("ShapeType".into(), E::Int(shape_type))]);
@@ -2371,6 +2454,14 @@ pub fn build_tysh(layer: &TextLayer, dpi: f32, ink: Option<[f32; 4]>) -> Vec<u8>
             },
         ),
     );
+    // Path type says so (`TxPT` type on, `TxPR` its direction; Reference 28 writes them before
+    // `TxMP`, on path type only); other type has neither.
+    text.items.retain(|(k, _)| !k.is("TxPT") && !k.is("TxPR"));
+    if psd_text_path(layer).is_some() {
+        let at = text.items.iter().position(|(k, _)| k.is("TxMP") || k.is("bounds")).unwrap_or(text.items.len());
+        text.items.insert(at, (Id::new("TxPR"), enumv("TxPR", "TxCW")));
+        text.items.insert(at, (Id::new("TxPT"), enumv("TxPT", "TxTo")));
+    }
     // Point text without a layout to measure (a move with a missing font) keeps the bounds it
     // had: they are in text space, and Photoshop lays warped type out against them.
     let old_rect = |key: &str| -> Option<[f32; 4]> {

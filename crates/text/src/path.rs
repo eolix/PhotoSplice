@@ -84,6 +84,30 @@ impl PathSampler {
         Some(a + (b - a) * (k - i as f32).clamp(0.0, 1.0))
     }
 
+    /// The Bézier parameter at arc length `s` (the inverse of [`Self::param_length`]); `None`
+    /// off an open path's ends.
+    pub fn length_param(&self, s: f32) -> Option<f32> {
+        let len = self.length();
+        let s = if self.closed { s.rem_euclid(len) } else { s };
+        if !s.is_finite() || !(0.0..=len).contains(&s) {
+            return None;
+        }
+        let i = self.cum.partition_point(|&c| c < s).clamp(1, self.cum.len().saturating_sub(1));
+        let (a, b) = (*self.cum.get(i - 1)?, *self.cum.get(i)?);
+        let f = if b > a { ((s - a) / (b - a)).clamp(0.0, 1.0) } else { 0.0 };
+        Some(((i - 1) as f32 + f) / STEPS as f32)
+    }
+
+    /// How many cubic segments were sampled.
+    pub fn segment_count(&self) -> usize {
+        self.pts.len().saturating_sub(1) / STEPS
+    }
+
+    /// The flattened path's points.
+    pub fn points(&self) -> &[[f32; 2]] {
+        &self.pts
+    }
+
     /// The arc length of the path point nearest to `(x, y)`, and its distance.
     pub fn project(&self, x: f32, y: f32) -> Option<(f32, f32)> {
         let mut best: Option<(f32, f32)> = None;
@@ -157,11 +181,20 @@ mod tests {
         for bad in [-0.1, 2.1, f32::NAN, f32::INFINITY] {
             assert_eq!(s.param_length(bad), None, "{bad}");
         }
+        // And back: arc length to parameter.
+        assert_eq!(s.segment_count(), 2);
+        for (len, t) in [(0.0, 0.0), (45.0, 0.5), (105.0, 1.5), (120.0, 2.0)] {
+            assert!(s.length_param(len).is_some_and(|v| (v - t).abs() < 1e-3), "{len}");
+        }
+        for bad in [-1.0, 121.0, f32::NAN] {
+            assert_eq!(s.length_param(bad), None, "{bad}");
+        }
         p.closed = true;
         let s = PathSampler::new(&p).unwrap();
         assert!(near(s.param_length(2.5), 45.0));
         assert!(near(s.param_length(-0.5), 105.0));
         assert_eq!(s.param_length(f32::NAN), None);
+        assert!(s.length_param(165.0).is_some_and(|v| (v - 0.5).abs() < 1e-3), "a closed path wraps");
     }
 
     #[test]

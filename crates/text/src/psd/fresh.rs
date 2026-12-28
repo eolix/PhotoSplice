@@ -19,7 +19,7 @@
 //! /DocumentSettings /TextObjects /OriginalNormalStyleFeatures /OriginalNormalParagraphFeatures`).
 
 use super::{
-    E, RunKind, TXT2_FEATURES, TXT2_STYLISTIC_SETS, box_bounds, box_frame_points, ed, ed_runs, engine_data, new_frame, parse_tysh, postscript_for,
+    E, RunKind, TXT2_FEATURES, TXT2_STYLISTIC_SETS, box_bounds, box_frame_points, ed, ed_runs, engine_data, new_frame, parse_tysh, path_frame, postscript_for,
     set_txt2_attr, text_index, txt2_mode_runs,
 };
 use crate::fonts::FontDetails;
@@ -390,9 +390,13 @@ fn paragraph_runs(txt2: &E, written: &[u8], lens: &[usize]) -> Option<Vec<E>> {
     Some(out)
 }
 
-/// The frame (`/0 /8 /0` entry) of a layer: Reference's point stub, or a box outlining the
-/// layer's box (in text space, as the `TySh` holds it); vertical type's frames say so (`/2 /1`).
+/// The frame (`/0 /8 /0` entry) of a layer: Reference's point stub, a box outlining the layer's
+/// box (in text space, as the `TySh` holds it) or path type's path ([`path_frame`], in document
+/// space through the written transform); vertical type's frames say so (`/2 /1`).
 fn frame_for(layer: &TextLayer, written: &[u8]) -> Option<E> {
+    if let Some(frame) = path_frame(layer, parse_tysh(written)?.transform) {
+        return Some(frame);
+    }
     let boxed = matches!(layer.shape, TextShape::Box { .. }) && layer.path.is_none();
     let mut frame = new_frame(boxed);
     if let TextShape::Box { x, y, width, height } = layer.shape
