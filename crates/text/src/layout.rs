@@ -1298,7 +1298,9 @@ impl Layouter {
             }
             pending_space += ps.space_after_pt * k;
         }
-        if let Some(path) = t.path.as_ref().filter(|_| !vertical) {
+        // Type on a path: one set here (`TextShape::Path`) or a file's (`path`), placed alike.
+        let path = crate::path::shape_path(&t.shape).or_else(|| t.path.clone());
+        if let Some(path) = path.as_ref().filter(|_| !vertical) {
             crate::path::place_on_path(&mut out, &advances, path, first_top.unwrap_or(0.0));
         }
         out

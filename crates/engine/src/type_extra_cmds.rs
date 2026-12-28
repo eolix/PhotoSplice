@@ -442,6 +442,8 @@ fn attach_to_path(s: &mut Session, p: &Value) -> Result<Value> {
             return Err(EngineError::Other("the path cannot be mapped into the type layer".into()));
         }
         t.shape = TextShape::Path { path, start, flip };
+        // A path a file set the type on gives way to this one.
+        t.path = None;
         Ok(())
     })?;
     Ok(json!({"layer": id.0, "start": start, "flip": flip}))
@@ -461,7 +463,12 @@ fn detach_from_path(s: &mut Session, p: &Value) -> Result<Value> {
             return Err(EngineError::Other("the type layer is not on a path".into()));
         }
         // Point text starts where the type started on the path.
-        let origin = photosplice_text::warp::Warp::on_path(&t.shape).map_or((0.0, 0.0), |w| w.apply(0.0, 0.0));
+        let origin = photosplice_text::path::shape_path(&t.shape)
+            .and_then(|p| {
+                let sampler = photosplice_text::path::PathSampler::new(&p)?;
+                sampler.at(p.start * sampler.length()).map(|(q, _)| (f64::from(q[0]), f64::from(q[1])))
+            })
+            .unwrap_or((0.0, 0.0));
         t.shape = TextShape::Point;
         t.transform = then_translate(&t.transform, origin.0, origin.1);
         Ok(())
@@ -761,7 +768,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "type.attachToPath",
             "Type on a Path",
             &[],
-            r##"{"layer":id? (default active Type layer),"shape":layerId? (a shape layer; default the work path),"subpath":index=0,"start":px=0 (offset along the path),"flip":bool=false (run along the path the other way, on its other side)}"##,
+            r##"{"layer":id? (default active Type layer),"shape":layerId? (a shape layer; default the work path),"subpath":index=0,"start":px=0 (offset along the path),"flip":bool=false (hang below the path, reading the same way, as Reference flips type)}"##,
             has_text,
             attach_to_path
         ),

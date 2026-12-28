@@ -388,7 +388,7 @@ fn type_below_its_path_saves_flipped() {
 }
 
 /// A file's point type set on a path makes the file's `Txt2` again with a path frame; flipped
-/// path type (unmeasured in PSD) still saves as point type, with no path type keys.
+/// path type saves as Reference's flipped type and opens below its path.
 #[test]
 fn edited_and_flipped_path_type() {
     let mut doc = imported_with_real_txt2();
@@ -407,8 +407,10 @@ fn edited_and_flipped_path_type() {
     let bytes = export(&doc);
     let txt2 = txt2_of(&bytes).expect("Txt2 made");
     let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
-    assert_ne!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
-    assert!(tysh_of(&bytes, 0).text.get("TxPT").is_none());
+    assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
+    assert_eq!(frame.path(&["0", "2", "11", "2"]).and_then(|v| v.as_i64()), Some(4), "flipped");
+    let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
+    assert!(matches!(&back.layers[0].content, LayerContent::Text(t) if t.path.as_ref().is_some_and(|p| p.below)));
 }
 
 #[cfg(feature = "corpus")]

@@ -1,6 +1,6 @@
 //! Type on a path: arc-length sampling of a [`TextPath`] and glyph placement along it.
 
-use photosplice_doc::text::TextPath;
+use photosplice_doc::text::{TextPath, TextShape};
 
 use crate::layout::{GlyphOrient, TextLayout};
 
@@ -123,6 +123,19 @@ impl PathSampler {
         }
         best
     }
+}
+
+/// A `TextShape::Path` as the [`TextPath`] type is laid out along: its segments, its start (px
+/// along the path) as a fraction of the path's length, and Flip as Reference flips type: hanging
+/// below the path, reading the same way ([`TextPath::below`]). `None` for other shapes and paths
+/// without length.
+pub fn shape_path(shape: &TextShape) -> Option<TextPath> {
+    let TextShape::Path { path, start, flip } = shape else { return None };
+    let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
+    let mut out = TextPath { segments, closed: path.closed, start: 0.0, below: *flip };
+    let len = PathSampler::new(&out)?.length();
+    out.start = if start.is_finite() { start / len } else { 0.0 };
+    Some(out)
 }
 
 /// Bends a laid-out single-direction layout onto `path`: each glyph's advance centre goes to arc

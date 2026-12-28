@@ -288,7 +288,7 @@ pub enum TextShape {
     /// Type on a path: one line laid out like point text, then each glyph is placed on `path`
     /// (text-space pixels, before the layer transform) by arc length and turned to follow the
     /// curve. `start` is the arc-length offset (px) of the text origin along the path; `flip`
-    /// puts the text on the other side of the path.
+    /// hangs the text below the path, reading the same way, as Reference flips type.
     Path { path: super::vector::Subpath, start: f32, flip: bool },
 }
 

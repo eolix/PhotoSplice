@@ -540,28 +540,21 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
 /// one read from a file) as cubic segments in text space, and the frame's range (`/0 /2 /6`):
 /// where the text starts and ends, in Bézier parameter (segment index plus the parameter within
 /// it). Reference 28 ends an open path's text at the path's end and a closed path's one turn
-/// after its start (kit 94). An open path's start before its beginning is clamped there. `None`
-/// for other type, vertical or flipped path type (their PSD form is unmeasured) and paths
-/// without length.
+/// after its start (kit 94). An open path's start before its beginning is clamped there. Flipped
+/// type hangs below the path ([`TextPath::below`]). `None` for other type, vertical path type
+/// (its PSD form is unmeasured) and paths without length.
 pub(crate) fn psd_text_path(layer: &TextLayer) -> Option<(TextPath, [f64; 2])> {
     if layer.orientation == Orientation::Vertical {
         return None;
     }
-    let (mut path, start_px) = match &layer.shape {
-        TextShape::Path { path, start, flip: false } => {
-            let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
-            (TextPath { segments, closed: path.closed, ..Default::default() }, Some(*start))
-        }
-        TextShape::Path { .. } => return None,
-        _ => (layer.path.clone()?, None),
-    };
+    let mut path = crate::path::shape_path(&layer.shape).or_else(|| layer.path.clone())?;
     let sampler = crate::path::PathSampler::new(&path)?;
     let n = sampler.segment_count();
     if n != path.segments.len() {
         return None;
     }
     let len = sampler.length();
-    let s = start_px.unwrap_or(path.start * len);
+    let s = if path.start.is_finite() { path.start * len } else { 0.0 };
     let s = if path.closed { s.rem_euclid(len) } else { s.clamp(0.0, len) };
     let from = f64::from(sampler.length_param(s)?);
     path.start = s / len;

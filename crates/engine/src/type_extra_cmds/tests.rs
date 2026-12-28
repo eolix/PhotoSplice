@@ -321,6 +321,13 @@ fn type_attaches_to_a_path_and_releases_it() {
     let on_path = ink(&s, id);
     assert!(on_path.height() > on_path.width(), "the type runs down the vertical path: {on_path:?}");
     assert!(on_path.height() > flat.height());
+    // The glyph tops point right of the downward path; flipped, as Reference flips type, the
+    // type hangs on its other side reading the same way, the tops on the path.
+    assert!(on_path.x0 >= 145, "{on_path:?}");
+    s.execute("type.attachToPath", json!({"start": 4, "flip": true})).unwrap();
+    let flipped = ink(&s, id);
+    assert!(flipped.x1 <= 152 && flipped.x1 > 140, "{flipped:?}");
+    assert!(flipped.height().abs_diff(on_path.height()) <= 2, "{flipped:?} vs {on_path:?}");
     assert!(!s.is_enabled("type.convertToPointText"));
     s.execute("type.detachFromPath", json!({})).unwrap();
     assert_eq!(text(&s, id).shape, TextShape::Point);
