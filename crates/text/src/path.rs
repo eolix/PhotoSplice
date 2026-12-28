@@ -128,16 +128,19 @@ impl PathSampler {
 /// Bends a laid-out single-direction layout onto `path`: each glyph's advance centre goes to arc
 /// length `start + x` on the path, the glyph turned to the path's direction with its baseline on
 /// the path (lines below the first stand off it by their baseline). Glyphs past the ends of an
-/// open path are dropped; underline and strikethrough are not drawn.
-pub(crate) fn place_on_path(out: &mut TextLayout, advances: &[f32], path: &TextPath) {
+/// open path are dropped; underline and strikethrough are not drawn. Type hanging below its path
+/// ([`TextPath::below`]) stands off it by `top`, the first line's ascender height: the glyph tops
+/// touch the path (Reference 28 kit 94, flipped Arial).
+pub(crate) fn place_on_path(out: &mut TextLayout, advances: &[f32], path: &TextPath, top: f32) {
     let Some(sampler) = PathSampler::new(path) else { return };
     let start = if path.start.is_finite() { path.start * sampler.length() } else { 0.0 };
     let base = out.lines.first().map_or(0.0, |l| l.baseline);
+    let hang = if path.below && top.is_finite() { top } else { 0.0 };
     let mut kept = Vec::with_capacity(out.glyphs.len());
     for (g, &adv) in out.glyphs.iter().zip(advances) {
         let half = adv * 0.5;
         let Some((p, [c, s])) = sampler.at(start + g.x + half) else { continue };
-        let dy = g.y - base;
+        let dy = g.y - base + hang;
         let mut g = *g;
         // Rotation [c −s; s c] applied to the glyph-local offset (−half, dy).
         g.x = p[0] - c * half - s * dy;
@@ -162,7 +165,21 @@ mod tests {
     }
 
     fn line(x0: f32, x1: f32) -> TextPath {
-        TextPath { segments: vec![[[x0, 0.0], [x0 + (x1 - x0) / 3.0, 0.0], [x0 + 2.0 * (x1 - x0) / 3.0, 0.0], [x1, 0.0]]], closed: false, start: 0.0 }
+        TextPath { segments: vec![[[x0, 0.0], [x0 + (x1 - x0) / 3.0, 0.0], [x0 + 2.0 * (x1 - x0) / 3.0, 0.0], [x1, 0.0]]], ..Default::default() }
+    }
+
+    /// Type below its path keeps its reading direction and stands off the path by the first
+    /// line's ascender height: the glyph tops touch it.
+    #[test]
+    fn type_below_its_path_hangs_from_it() {
+        let mut e = TextEngine::new();
+        let on = e.layout(&layer("H", Some(line(0.0, 200.0))), 72.0);
+        let below = e.layout(&layer("H", Some(TextPath { below: true, ..line(0.0, 200.0) })), 72.0);
+        let (a, b) = (on.glyphs.first().unwrap(), below.glyphs.first().unwrap());
+        assert!((a.x - b.x).abs() < 1e-3, "same place along the path");
+        // 20 pt type: an ascender about 0.7 em high.
+        assert!((12.0..17.0).contains(&(b.y - a.y)), "baseline {} → {}", a.y, b.y);
+        assert!(matches!(b.orient, GlyphOrient::Path { cos, .. } if cos > 0.99), "reads the same way");
     }
 
     /// A Bézier parameter maps to arc length segment by segment; a closed path wraps, an open
@@ -232,7 +249,7 @@ mod tests {
             assert!(matches!(b.orient, GlyphOrient::Path { cos, sin } if (cos - 1.0).abs() < 1e-4 && sin.abs() < 1e-4));
         }
         // Running down the canvas, glyphs turn 90° clockwise; from the middle of the path on.
-        let down = TextPath { segments: vec![[[0.0, 0.0], [0.0, 100.0], [0.0, 200.0], [0.0, 300.0]]], closed: false, start: 0.5 };
+        let down = TextPath { segments: vec![[[0.0, 0.0], [0.0, 100.0], [0.0, 200.0], [0.0, 300.0]]], start: 0.5, ..Default::default() };
         let l = e.layout(&layer("H", Some(down)), 72.0);
         let g = l.glyphs.first().unwrap();
         assert!(matches!(g.orient, GlyphOrient::Path { cos, sin } if cos.abs() < 1e-4 && (sin - 1.0).abs() < 1e-4));
@@ -250,7 +267,7 @@ mod tests {
     fn degenerate_paths_leave_the_point_layout() {
         let mut e = TextEngine::new();
         let flat = e.layout(&layer("Hi", None), 72.0);
-        for p in [TextPath::default(), TextPath { segments: vec![[[1.0, 1.0]; 4]], closed: true, start: f32::NAN }] {
+        for p in [TextPath::default(), TextPath { segments: vec![[[1.0, 1.0]; 4]], closed: true, start: f32::NAN, below: false }] {
             let l = e.layout(&layer("Hi", Some(p)), 72.0);
             assert_eq!(l.glyphs, flat.glyphs);
         }

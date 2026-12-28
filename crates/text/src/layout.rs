@@ -491,6 +491,8 @@ impl Layouter {
         let mut out = TextLayout { px_per_pt: k, vertical, ..Default::default() };
         // Each glyph's advance (type on a path centres glyphs on their advance).
         let mut advances: Vec<f32> = Vec::new();
+        // The first line's ascender height, which type hanging below its path stands off it by.
+        let mut first_top: Option<f32> = None;
         // Resolve families (PostScript names from PSDs, unknown families).
         for r in &runs {
             let mut s = r.style.clone();
@@ -930,6 +932,9 @@ impl Layouter {
                     }
                     continue;
                 }
+                if prev_baseline.is_none() && first_top.is_none() {
+                    first_top = Some(first_ascent(&line).unwrap_or(ascent));
+                }
                 let baseline = match prev_baseline {
                     // The first column's right edge touches the box's right edge.
                     None if is_box && vertical => -(box_rect.0 + box_rect.2) + col_half,
@@ -1294,7 +1299,7 @@ impl Layouter {
             pending_space += ps.space_after_pt * k;
         }
         if let Some(path) = t.path.as_ref().filter(|_| !vertical) {
-            crate::path::place_on_path(&mut out, &advances, path);
+            crate::path::place_on_path(&mut out, &advances, path, first_top.unwrap_or(0.0));
         }
         out
     }

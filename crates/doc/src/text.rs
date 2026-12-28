@@ -42,6 +42,10 @@ pub struct TextPath {
     pub closed: bool,
     /// Where the text starts, as a fraction of the path length.
     pub start: f32,
+    /// The type hangs below the path (Reference's flipped type, `TxPT` `TxBo`): the glyphs read
+    /// the same way, their tops on the path.
+    #[serde(default)]
+    pub below: bool,
 }
 
 /// Superscript / subscript (Photoshop's `FontBaseline`).

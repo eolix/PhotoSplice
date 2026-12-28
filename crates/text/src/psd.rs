@@ -507,7 +507,7 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
         .collect();
     let (first, last) = (segments.first()?[0], segments.last()?[3]);
     let closed = (first[0] - last[0]).abs() < 1e-3 && (first[1] - last[1]).abs() < 1e-3;
-    let mut path = TextPath { segments, closed, start: 0.0 };
+    let mut path = TextPath { segments, closed, ..Default::default() };
     // The frame's range (`/0 /2 /6`, `[from, to]` in Bézier parameter: segment index plus the
     // parameter within it) starts the text; `-1` when unset (Reference 28, kit 94).
     let range = reals(frame.path(&["0", "2", "6"]));
@@ -550,7 +550,7 @@ pub(crate) fn psd_text_path(layer: &TextLayer) -> Option<(TextPath, [f64; 2])> {
     let (mut path, start_px) = match &layer.shape {
         TextShape::Path { path, start, flip: false } => {
             let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
-            (TextPath { segments, closed: path.closed, start: 0.0 }, Some(*start))
+            (TextPath { segments, closed: path.closed, ..Default::default() }, Some(*start))
         }
         TextShape::Path { .. } => return None,
         _ => (layer.path.clone()?, None),
@@ -587,11 +587,17 @@ fn path_frame(layer: &TextLayer, transform: Affine) -> Option<E> {
     if !points.iter().all(|v| v.as_f64().is_some_and(f64::is_finite)) || !to_text.m.iter().all(|v| v.is_finite()) {
         return None;
     }
-    let settings = E::Dict(vec![
+    let mut settings = E::Dict(vec![
         ("0".into(), E::Int(2)),
         ("2".into(), E::Array(to_text.m.iter().map(|v| E::Real(*v)).collect())),
         ("6".into(), E::Array(vec![E::Real(from), E::Real(to)])),
     ]);
+    // Flipped type's frame, as Reference 28 wrote it (kit 94). Reference reads the side from
+    // here, not from `TySh`'s `TxPT` (kit 97: with `/11` the type hangs below whichever `TxPT`
+    // says; without it, `TxBo` alone doesn't).
+    if path.below {
+        settings.set("11", E::Dict(vec![("2".into(), E::Int(4)), ("22".into(), E::Real(0.025))]));
+    }
     let frame = E::Dict(vec![("1".into(), E::Dict(vec![("0".into(), E::Array(points))])), ("2".into(), settings)]);
     Some(E::Dict(vec![("0".into(), frame)]))
 }
@@ -1182,6 +1188,10 @@ pub fn apply_txt2(layer: &mut TextLayer, tysh: &[u8], txt2: &E) {
     }
     if let Some(object) = txt2.path(&["1", "1"]).and_then(E::as_array).and_then(|a| a.get(index)) {
         layer.path = txt2_text_path(txt2, object);
+        // Flipped type hangs below its path (`TxPT` `TxBo`, Reference 28 kit 94).
+        if let (Some(p), Some(t)) = (layer.path.as_mut(), parse_tysh(tysh)) {
+            p.below = enum_value(&t.text, "TxPT").as_deref() == Some("TxBo");
+        }
     }
     let Some(style_runs) = model.path(&["6", "0"]).and_then(E::as_array) else {
         return;
@@ -2457,10 +2467,11 @@ pub fn build_tysh(layer: &TextLayer, dpi: f32, ink: Option<[f32; 4]>) -> Vec<u8>
     // Path type says so (`TxPT` type on, `TxPR` its direction; Reference 28 writes them before
     // `TxMP`, on path type only); other type has neither.
     text.items.retain(|(k, _)| !k.is("TxPT") && !k.is("TxPR"));
-    if psd_text_path(layer).is_some() {
+    if let Some((path, _)) = psd_text_path(layer) {
         let at = text.items.iter().position(|(k, _)| k.is("TxMP") || k.is("bounds")).unwrap_or(text.items.len());
         text.items.insert(at, (Id::new("TxPR"), enumv("TxPR", "TxCW")));
-        text.items.insert(at, (Id::new("TxPT"), enumv("TxPT", "TxTo")));
+        let side = if path.below { "TxBo" } else { "TxTo" };
+        text.items.insert(at, (Id::new("TxPT"), enumv("TxPT", side)));
     }
     // Point text without a layout to measure (a move with a missing font) keeps the bounds it
     // had: they are in text space, and Photoshop lays warped type out against them.

@@ -9,7 +9,7 @@ id = "TYPE-218-1"
 target = "Type on a path: path shape, glyphs along the curve, caret follows, PSD round trip"
 status = "partial"
 issue = 218
-note = "TextShape::Path (doc text.rs) with glyphs placed rigidly along the curve by arc length (text warp.rs PathFrame), type.attachToPath and type.detachFromPath (#4365), .pcraft round trip. PSD path text opens from the Txt2 path frame (its points, and its parameter range for the start: Reference 28 kit 94 within edge anti-aliasing) and saves as one (fresh Txt2 path frame, TySh TxPT/TxPR and BoxBounds; Reference 28 kit 96 opens open, closed and turned layers as path type, glyphs where ours are). Missing: clicking a path with the Type tool, the caret and selection following the curve, flipped path type in PSD (saves as point text) and editing a file's path type as TextShape::Path"
+note = "TextShape::Path (doc text.rs) with glyphs placed rigidly along the curve by arc length (text warp.rs PathFrame), type.attachToPath and type.detachFromPath (#4365), .pcraft round trip. PSD path text opens from the Txt2 path frame (its points, and its parameter range for the start: Reference 28 kit 94 within edge anti-aliasing) and saves as one (fresh Txt2 path frame, TySh TxPT/TxPR and BoxBounds; Reference 28 kit 96, re-laid out: open, closed and turned layers as path type within a pixel of ours). Reference's flipped type (hanging below the path by the ascender height; frame /11 /2 4 and TxPT TxBo) opens and saves (kits 94, 97). Missing: clicking a path with the Type tool, the caret and selection following the curve, our own Flip (reversed, unlike Reference's) in PSD (saves as point text) and editing a file's path type as TextShape::Path"
 
 [[item]]
 id = "TYPE-218-2"
