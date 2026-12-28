@@ -104,24 +104,31 @@ pub fn paint(ui: &egui::Ui, rect: Rect, name: &str, size: f32, tint: Color32) {
 /// icon box) on `p`, white with a dark outline so it reads on any image. The caller hides the OS
 /// cursor (`CursorIcon::None`).
 pub fn cursor(ctx: &egui::Context, name: &str, p: egui::Pos2, hot: Vec2, size: f32) {
-    cursor_with(ctx, name, p, hot, size, false);
+    cursor_with(ctx, name, p, hot, size, false, false);
+}
+
+/// [`cursor`] drawn black with a white outline, as Reference's own black cursors (the path
+/// selection arrow, the type-on-a-path cursor).
+pub fn cursor_dark(ctx: &egui::Context, name: &str, p: egui::Pos2, hot: Vec2, size: f32) {
+    cursor_with(ctx, name, p, hot, size, false, true);
 }
 
 /// [`cursor`] with the icon mirrored left to right; `hot` is a fraction of the mirrored box.
 pub fn cursor_mirrored(ctx: &egui::Context, name: &str, p: egui::Pos2, hot: Vec2, size: f32) {
-    cursor_with(ctx, name, p, hot, size, true);
+    cursor_with(ctx, name, p, hot, size, true, false);
 }
 
-fn cursor_with(ctx: &egui::Context, name: &str, p: egui::Pos2, hot: Vec2, size: f32, mirrored: bool) {
+fn cursor_with(ctx: &egui::Context, name: &str, p: egui::Pos2, hot: Vec2, size: f32, mirrored: bool, dark: bool) {
     let rect = Rect::from_min_size(p - hot * size, Vec2::splat(size));
     let uv = if mirrored { Rect::from_min_max(egui::pos2(1.0, 0.0), egui::pos2(0.0, 1.0)) } else { Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)) };
     let area = egui::Area::new(egui::Id::new("pc-icon-cursor")).order(egui::Order::Tooltip).fixed_pos(rect.min).constrain(false).interactable(false);
     area.show(ctx, |ui| {
-        let outline = image(name, size, Color32::from_black_alpha(200)).uv(uv);
+        let (edge, fill) = if dark { (Color32::WHITE, Color32::BLACK) } else { (Color32::from_black_alpha(200), Color32::WHITE) };
+        let outline = image(name, size, edge).uv(uv);
         for (dx, dy) in [(-1.0, 0.0), (1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (-1.0, -1.0), (1.0, 1.0), (-1.0, 1.0), (1.0, -1.0)] {
             outline.paint_at(ui, rect.translate(egui::vec2(dx, dy)));
         }
-        image(name, size, Color32::WHITE).uv(uv).paint_at(ui, rect);
+        image(name, size, fill).uv(uv).paint_at(ui, rect);
     });
 }
 
