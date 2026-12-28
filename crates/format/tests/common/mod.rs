@@ -139,6 +139,7 @@ pub fn rich_doc(mode: ColorMode, depth: SampleType) -> Document {
                 closed: false,
                 start: 0.25,
                 below: true,
+                end: Some(0.8),
             }),
         }),
     );

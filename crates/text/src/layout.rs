@@ -536,11 +536,16 @@ impl Layouter {
         let para_style_at = |off: usize| &paras[para_starts.iter().rposition(|&s| s <= off).unwrap_or(0)].style;
 
         let text = &t.text;
-        // Type on a path runs along the path as one line (Photoshop still records a frame box).
+        // Type on a path: one set here (`TextShape::Path`) or a file's (`path`).
+        let on_path = if vertical { None } else { crate::path::shape_path(&t.shape).or_else(|| t.path.clone()) };
+        // Path text is set as one line of a box as wide as its room along the path, which it is
+        // then bent onto: words that don't fit are not drawn, and the alignment places the line
+        // between its start and end (Reference 28 kit 94: "Hello path text" ending inside
+        // "path" shows "Hello").
+        let path_room = on_path.as_ref().and_then(crate::path::room);
         let (box_rect, is_box) = match t.shape {
+            _ if path_room.is_some() => ((0.0, 0.0, path_room.unwrap_or(0.0), f32::MAX), true),
             TextShape::Box { x, y, width, height } if t.path.is_none() || vertical => ((x, y, width, height), true),
-            // Point text, and path text (`TextShape::Path`, or a Txt2 path frame) laid out as one
-            // point-text line, then bent onto the path.
             _ => ((0.0, 0.0, 0.0, 0.0), false),
         };
         let mut prev_baseline: Option<f32> = None;
@@ -748,7 +753,8 @@ impl Layouter {
                 }
                 match avail.map(|a| a / break_scale) {
                     // Box text: Photoshop's Every-line Composer (see `compose_lines`).
-                    Some(w) if !vertical && ps.every_line_composer => compose_lines(layout, &ptext, w, first_indent / break_scale),
+                    // One line shows on a path: it takes what fits.
+                    Some(w) if !vertical && ps.every_line_composer && path_room.is_none() => compose_lines(layout, &ptext, w, first_indent / break_scale),
                     unscaled => layout.break_all_lines(unscaled),
                 }
             };
@@ -950,6 +956,8 @@ impl Layouter {
                 // last baseline at 88; storytold/photocraft@73ed08dd): requiring the descent to
                 // fit dropped that line.
                 let overflow = if vertical { baseline + descent > -box_rect.0 + 0.5 } else { baseline > box_rect.1 + box_rect.3 + 0.5 };
+                // Path text has one line.
+                let overflow = overflow || (path_room.is_some() && prev_baseline.is_some());
                 if is_box && overflow {
                     stop = true;
                     break;
@@ -1298,9 +1306,7 @@ impl Layouter {
             }
             pending_space += ps.space_after_pt * k;
         }
-        // Type on a path: one set here (`TextShape::Path`) or a file's (`path`), placed alike.
-        let path = crate::path::shape_path(&t.shape).or_else(|| t.path.clone());
-        if let Some(path) = path.as_ref().filter(|_| !vertical) {
+        if let Some(path) = on_path.as_ref() {
             crate::path::place_on_path(&mut out, &advances, path, first_top.unwrap_or(0.0));
         }
         out

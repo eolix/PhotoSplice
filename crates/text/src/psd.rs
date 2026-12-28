@@ -516,6 +516,7 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
         && let Some(s) = sampler.param_length(from as f32)
     {
         path.start = s / sampler.length();
+        path.end = range.get(1).and_then(|&to| range_end(&sampler, from as f32, to as f32));
         return Some(path);
     }
     // Otherwise the first glyph's position, projected onto the path. Positions are offset by the
@@ -558,7 +559,21 @@ pub(crate) fn psd_text_path(layer: &TextLayer) -> Option<(TextPath, [f64; 2])> {
     let s = if path.closed { s.rem_euclid(len) } else { s.clamp(0.0, len) };
     let from = f64::from(sampler.length_param(s)?);
     path.start = s / len;
-    let to = if path.closed { from + n as f64 } else { n as f64 };
+    // The end (Reference's O) in parameter: past the start, a turn at most on a closed path.
+    let default_to = if path.closed { from + n as f64 } else { n as f64 };
+    let to = match path.end.filter(|e| e.is_finite()) {
+        Some(e) if path.closed => {
+            let span = (e - path.start) * len;
+            if span >= len || span <= 0.0 {
+                default_to
+            } else {
+                let t = f64::from(sampler.length_param(s + span)?);
+                if t <= from { t + n as f64 } else { t }
+            }
+        }
+        Some(e) => f64::from(sampler.length_param((e * len).clamp(s, len))?),
+        None => default_to,
+    };
     Some((path, [from, to]))
 }
 
@@ -610,6 +625,20 @@ fn path_box_bounds(layer: &TextLayer) -> Option<[f32; 4]> {
         b = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)];
     }
     b.iter().all(|v| v.is_finite()).then_some(b)
+}
+
+/// Where a path frame's range ending at Bézier parameter `to` (starting at `from`) ends the text,
+/// as a fraction of the path's length ([`TextPath::end`]); `None` at the path's end (an open
+/// path's last parameter, or one turn of a closed path past `from`, as Reference writes them) or
+/// for a range that doesn't run forward.
+fn range_end(sampler: &crate::path::PathSampler, from: f32, to: f32) -> Option<f32> {
+    let n = sampler.segment_count() as f32;
+    let len = sampler.length();
+    if !to.is_finite() || to <= from || to - from >= n - 1e-4 || (!sampler.is_closed() && to >= n - 1e-4) {
+        return None;
+    }
+    let (a, b) = (sampler.param_length(from)?, sampler.param_length(to)?);
+    Some((a + (b - a).rem_euclid(len)) / len)
 }
 
 /// Updates the document's `Txt2` (parsed) for a type layer edited since it was read as

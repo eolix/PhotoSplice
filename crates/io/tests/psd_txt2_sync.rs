@@ -364,14 +364,14 @@ fn path_type_saves_as_a_path_frame() {
 
 /// Type hanging below its path (Reference's flipped type) saves as Reference 28 writes it: `TxPT`
 /// `TxBo` and the frame's `/11 << /2 4 /22 .025 >>`, which Reference reads the side from (kit
-/// 97); it opens again below its path.
+/// 97), with its end as the range's; it opens again below its path, ending where it did.
 #[test]
 fn type_below_its_path_saves_flipped() {
     let mut doc = Document::new("t", photosplice_geom::Size::new(400, 200), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
     let mut l = text_layer("Below");
     if let LayerContent::Text(t) = &mut l.content {
         let segments = vec![[[0.0, 100.0], [100.0, 100.0], [200.0, 100.0], [300.0, 100.0]]];
-        t.path = Some(photosplice_doc::text::TextPath { segments, start: 0.1, below: true, ..Default::default() });
+        t.path = Some(photosplice_doc::text::TextPath { segments, start: 0.1, below: true, end: Some(0.6), ..Default::default() });
     }
     doc.layers.push(l);
     let bytes = export(&doc);
@@ -379,12 +379,14 @@ fn type_below_its_path_saves_flipped() {
     let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
     assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
     assert_eq!(frame.path(&["0", "2", "11", "2"]).and_then(|v| v.as_i64()), Some(4));
+    let range: Vec<f64> = frame.path(&["0", "2", "6"]).and_then(|v| v.as_array()).unwrap().iter().filter_map(|v| v.as_f64()).collect();
+    assert!((range[0] - 0.1).abs() < 1e-3 && (range[1] - 0.6).abs() < 1e-3, "the end (Reference's O): {range:?}");
     let t = tysh_of(&bytes, 0);
     assert!(matches!(t.text.get("TxPT"), Some(photosplice_psd::descriptor::Value::Enumerated { value, .. }) if value.as_bytes() == b"TxBo"));
     let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
     let LayerContent::Text(b) = &back.layers[0].content else { panic!("text layer") };
     let p = b.path.as_ref().expect("on its path");
-    assert!(p.below && (p.start - 0.1).abs() < 1e-3, "{p:?}");
+    assert!(p.below && (p.start - 0.1).abs() < 1e-3 && p.end.is_some_and(|e| (e - 0.6).abs() < 1e-3), "{p:?}");
 }
 
 /// A file's point type set on a path makes the file's `Txt2` again with a path frame; flipped

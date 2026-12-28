@@ -46,6 +46,11 @@ pub struct TextPath {
     /// the same way, their tops on the path.
     #[serde(default)]
     pub below: bool,
+    /// Where the text ends (Reference's O), as a fraction of the path length (past 1 on a closed
+    /// path, which the text may run round); `None`: the path's end, or one turn on a closed path.
+    /// The text is set as one line that wide: words past it are not drawn.
+    #[serde(default)]
+    pub end: Option<f32>,
 }
 
 /// Superscript / subscript (Photoshop's `FontBaseline`).

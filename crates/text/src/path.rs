@@ -98,6 +98,11 @@ impl PathSampler {
         Some(((i - 1) as f32 + f) / STEPS as f32)
     }
 
+    /// Whether the path closes on itself.
+    pub fn is_closed(&self) -> bool {
+        self.closed
+    }
+
     /// How many cubic segments were sampled.
     pub fn segment_count(&self) -> usize {
         self.pts.len().saturating_sub(1) / STEPS
@@ -132,10 +137,19 @@ impl PathSampler {
 pub fn shape_path(shape: &TextShape) -> Option<TextPath> {
     let TextShape::Path { path, start, flip } = shape else { return None };
     let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
-    let mut out = TextPath { segments, closed: path.closed, start: 0.0, below: *flip };
+    let mut out = TextPath { segments, closed: path.closed, start: 0.0, below: *flip, end: None };
     let len = PathSampler::new(&out)?.length();
     out.start = if start.is_finite() { start / len } else { 0.0 };
     Some(out)
+}
+
+/// The room (px) the text has along `path`, from its start to its end ([`TextPath::end`]: the
+/// path's end, or one turn of a closed path, by default). `None` for a path without length.
+pub fn room(path: &TextPath) -> Option<f32> {
+    let len = PathSampler::new(path)?.length();
+    let start = if path.start.is_finite() { path.start } else { 0.0 };
+    let end = path.end.filter(|e| e.is_finite()).unwrap_or(if path.closed { start + 1.0 } else { 1.0 });
+    Some(((end - start) * len).max(0.0))
 }
 
 /// Bends a laid-out single-direction layout onto `path`: each glyph's advance centre goes to arc
@@ -179,6 +193,33 @@ mod tests {
 
     fn line(x0: f32, x1: f32) -> TextPath {
         TextPath { segments: vec![[[x0, 0.0], [x0 + (x1 - x0) / 3.0, 0.0], [x0 + 2.0 * (x1 - x0) / 3.0, 0.0], [x1, 0.0]]], ..Default::default() }
+    }
+
+    /// Path text is one line as wide as its room between start and end: a word past the end is
+    /// not drawn (Reference shows "Hello" of "Hello path text" ending inside "path"), and centred
+    /// text sits midway between start and end.
+    #[test]
+    fn path_text_wraps_at_its_end_and_aligns_between_start_and_end() {
+        let mut e = TextEngine::new();
+        let full = e.layout(&layer("Hello path text", Some(line(0.0, 400.0))), 72.0);
+        assert_eq!(full.glyphs.len(), 15);
+        let hello = full.glyphs.get(4).map(|g| g.x).unwrap();
+        // Ending a little past "Hello": the rest wraps out of sight.
+        let cut = TextPath { end: Some((hello + 20.0) / 400.0), ..line(0.0, 400.0) };
+        assert_eq!(room(&cut).map(|r| r.round()), Some((hello + 20.0).round()));
+        let l = e.layout(&layer("Hello path text", Some(cut)), 72.0);
+        assert!((5..=6).contains(&l.glyphs.len()), "only Hello (and its space): {}", l.glyphs.len());
+        // Centred between start (100 px) and end (300 px).
+        let mut t = layer("Hi", Some(TextPath { start: 0.25, end: Some(0.75), ..line(0.0, 400.0) }));
+        t.paragraphs = vec![photosplice_doc::text::ParagraphRun {
+            len: 2,
+            style: photosplice_doc::text::ParagraphStyle { align: photosplice_doc::text::TextAlign::Center, ..Default::default() },
+        }];
+        let l = e.layout(&t, 72.0);
+        let (x0, x1) = (l.glyphs.first().unwrap().x, l.glyphs.last().unwrap().x);
+        assert!(((x0 + x1) / 2.0 - 200.0).abs() < 15.0, "{x0}..{x1}");
+        // No room: nothing past the start shows, no panic.
+        assert!(room(&TextPath { start: 0.5, end: Some(0.25), ..line(0.0, 400.0) }) == Some(0.0));
     }
 
     /// Type below its path keeps its reading direction and stands off the path by the first
@@ -280,7 +321,7 @@ mod tests {
     fn degenerate_paths_leave_the_point_layout() {
         let mut e = TextEngine::new();
         let flat = e.layout(&layer("Hi", None), 72.0);
-        for p in [TextPath::default(), TextPath { segments: vec![[[1.0, 1.0]; 4]], closed: true, start: f32::NAN, below: false }] {
+        for p in [TextPath::default(), TextPath { segments: vec![[[1.0, 1.0]; 4]], closed: true, start: f32::NAN, ..Default::default() }] {
             let l = e.layout(&layer("Hi", Some(p)), 72.0);
             assert_eq!(l.glyphs, flat.glyphs);
         }

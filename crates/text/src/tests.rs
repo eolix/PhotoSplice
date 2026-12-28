@@ -1648,6 +1648,11 @@ fn txt2_carries_type_on_a_path() {
     // The frame's range starts the text (Reference 28 writes it; the glyph position disagrees
     // here on purpose), at its arc length: a quarter of the way along this evenly spaced line.
     assert!((read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 1.0])).unwrap().start - 0.25).abs() < 1e-3);
+    // The range's end (Reference's O) ends the text; at the path's end it is the default.
+    let p = read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 0.75])).unwrap();
+    assert!(p.end.is_some_and(|e| (e - 0.75).abs() < 1e-3), "{p:?}");
+    assert_eq!(read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 1.0])).unwrap().end, None);
+    assert_eq!(read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.5, 0.25])).unwrap().end, None, "backwards");
     // Out of range or unset: the glyph position again.
     for range in [[1.5, 2.0], [-1.0, -1.0], [1e9, 1.0]] {
         assert!((read(&txt2_with_path_range("Path", 2, (150.0, 100.0), range)).unwrap().start - 0.5).abs() < 1e-3, "{range:?}");
