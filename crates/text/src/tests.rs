@@ -2087,7 +2087,7 @@ fn type_on_a_path_follows_the_curve() {
     assert!(flat.width() > flat.height() * 3, "{flat:?}");
 
     let mut down = straight.clone();
-    down.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (0.0, 400.0)]), start: 0.0, flip: false };
+    down.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (0.0, 400.0)]), start: 0.0, flip: false, end: None };
     let r = ink(&mut eng, &down);
     assert!(r.height() > r.width() * 3, "vertical path gives tall ink: {r:?}");
     assert!(r.height() >= flat.width() - 8, "arc length is preserved: {r:?} vs {flat:?}");
@@ -2119,17 +2119,17 @@ fn type_on_a_path_follows_the_curve() {
         ..Default::default()
     };
     let mut curved = straight.clone();
-    curved.shape = TextShape::Path { path: arc.clone(), start: 0.0, flip: false };
+    curved.shape = TextShape::Path { path: arc.clone(), start: 0.0, flip: false, end: None };
     let c = ink(&mut eng, &curved);
     assert!(c.height() > flat.height() * 2, "curved ink is taller: {c:?} vs {flat:?}");
 
     // A path too short for the text hides the glyphs past its end.
     let mut short = straight.clone();
-    short.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (30.0, 0.0)]), start: 0.0, flip: false };
+    short.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (30.0, 0.0)]), start: 0.0, flip: false, end: None };
     assert!(ink(&mut eng, &short).width() < flat.width() / 2);
     // A degenerate path falls back to straight point text instead of failing.
     let mut dot = straight.clone();
-    dot.shape = TextShape::Path { path: Subpath::polyline(&[(5.0, 5.0), (5.0, 5.0)]), start: 0.0, flip: false };
+    dot.shape = TextShape::Path { path: Subpath::polyline(&[(5.0, 5.0), (5.0, 5.0)]), start: 0.0, flip: false, end: None };
     assert_eq!(ink(&mut eng, &dot), flat);
 }
 

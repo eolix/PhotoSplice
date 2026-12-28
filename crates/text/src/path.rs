@@ -135,12 +135,22 @@ impl PathSampler {
 /// below the path, reading the same way ([`TextPath::below`]). `None` for other shapes and paths
 /// without length.
 pub fn shape_path(shape: &TextShape) -> Option<TextPath> {
-    let TextShape::Path { path, start, flip } = shape else { return None };
+    let TextShape::Path { path, start, flip, end } = shape else { return None };
     let segments = path.segments().iter().map(|s| s.map(|p| [p.x as f32, p.y as f32])).collect();
     let mut out = TextPath { segments, closed: path.closed, start: 0.0, below: *flip, end: None };
     let len = PathSampler::new(&out)?.length();
     out.start = if start.is_finite() { start / len } else { 0.0 };
+    out.end = end.filter(|e| e.is_finite()).map(|e| e / len);
     Some(out)
+}
+
+/// The path a type layer is laid out along, in text space: its own `TextShape::Path`, or the one
+/// a file set it on. `None` for other type and vertical type.
+pub fn layer_path(t: &photosplice_doc::TextLayer) -> Option<TextPath> {
+    if t.orientation == photosplice_doc::text::Orientation::Vertical {
+        return None;
+    }
+    shape_path(&t.shape).or_else(|| t.path.clone())
 }
 
 /// The room (px) the text has along `path`, from its start to its end ([`TextPath::end`]: the

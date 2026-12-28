@@ -1148,6 +1148,9 @@ pub struct UiState {
     /// A live rectangle's corner radius widget being dragged (TOOL-214-12).
     #[serde(skip)]
     pub corner_radius: Option<crate::corner_radius::Drag>,
+    /// Path type's start, end or side being dragged with a path selection tool.
+    #[serde(skip)]
+    pub type_path: Option<crate::type_path_ui::Drag>,
     /// Selected row in the Paths panel ("work" or a saved path name).
     #[serde(default)]
     pub selected_path: Option<String>,
@@ -1332,6 +1335,7 @@ impl Default for UiState {
             stroke_editor: None,
             direct_selection: Default::default(),
             corner_radius: None,
+            type_path: None,
             selected_path: None,
             panels: Panels::default(),
             views: Vec::new(),

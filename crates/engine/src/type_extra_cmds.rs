@@ -441,7 +441,7 @@ fn attach_to_path(s: &mut Session, p: &Value) -> Result<Value> {
         if !path.knots.iter().all(|k| [k.anchor, k.in_ctrl, k.out_ctrl].iter().all(|q| q.x.is_finite() && q.y.is_finite())) {
             return Err(EngineError::Other("the path cannot be mapped into the type layer".into()));
         }
-        t.shape = TextShape::Path { path, start, flip };
+        t.shape = TextShape::Path { path, start, flip, end: None };
         // A path a file set the type on gives way to this one.
         t.path = None;
         Ok(())
@@ -474,6 +474,82 @@ fn detach_from_path(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(())
     })?;
     Ok(json!({"layer": id.0}))
+}
+
+/// Is the active type layer set on a path, its own or a file's?
+fn on_a_path(s: &Session) -> std::result::Result<(), String> {
+    match photosplice_text::path::layer_path(active_text(s)?) {
+        Some(_) => Ok(()),
+        None => Err("the type layer is not on a path".into()),
+    }
+}
+
+/// What `type.setPathRange` does with the end (Reference's O).
+enum EndParam {
+    Keep,
+    PathEnd,
+    At(f32),
+}
+
+/// Moves path type's start (Reference's X) and end (its O) along the path and sets its side, as
+/// the path selection tools drag them in Reference: on the layer's own path or one a file set
+/// it on. Positions are px along the path from its first point; an open path keeps them on the
+/// path, the start before the end; a closed path wraps them, the end at most a turn past the
+/// start.
+fn set_path_range(s: &mut Session, p: &Value) -> Result<Value> {
+    let cmd = "type.setPathRange";
+    let bad = |m: &str| EngineError::BadParams { cmd: cmd.into(), msg: m.into() };
+    let px = |v: &Value| v.as_f64().filter(|n| n.is_finite() && n.abs() < 1e9).map(|n| n as f32);
+    let start = match p.get("start") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(px(v).ok_or_else(|| bad("\"start\" must be a finite number of pixels"))?),
+    };
+    let end = match p.get("end") {
+        None => EndParam::Keep,
+        Some(Value::Null) => EndParam::PathEnd,
+        Some(v) => EndParam::At(px(v).ok_or_else(|| bad("\"end\" must be a finite number of pixels or null"))?),
+    };
+    let flip = match p.get("flip") {
+        None | Some(Value::Null) => None,
+        Some(v) => Some(v.as_bool().ok_or_else(|| bad("\"flip\" must be true or false"))?),
+    };
+    let id = layer_param(s, p)?;
+    let (start, end, below, len) = with_text(s, p, "Move Type on Path", |t, _| {
+        let path = photosplice_text::path::layer_path(t).ok_or_else(|| EngineError::Other("the type layer is not on a path".into()))?;
+        let len = photosplice_text::path::PathSampler::new(&path).map(|s| s.length()).filter(|l| *l > 0.0 && l.is_finite());
+        let len = len.ok_or_else(|| EngineError::Other("the type layer's path has no length".into()))?;
+        let at = |f: f32| if f.is_finite() { f * len } else { 0.0 };
+        let mut s0 = start.unwrap_or(at(path.start));
+        let mut e = match end {
+            EndParam::Keep => path.end.map(at),
+            EndParam::PathEnd => None,
+            EndParam::At(e) => Some(e),
+        };
+        if path.closed {
+            // The end keeps its place on the path; at the start it is a whole turn.
+            s0 = s0.rem_euclid(len);
+            e = e.map(|e| s0 + (e - s0).rem_euclid(len)).filter(|e| *e - s0 > 1e-3);
+        } else {
+            s0 = s0.clamp(0.0, len);
+            e = e.map(|e| e.clamp(s0, len)).filter(|e| *e < len - 1e-3);
+        }
+        let below = flip.unwrap_or(path.below);
+        match &mut t.shape {
+            TextShape::Path { start, end, flip, .. } => {
+                *start = s0;
+                *end = e;
+                *flip = below;
+            }
+            _ => {
+                let tp = t.path.as_mut().ok_or_else(|| EngineError::Other("the type layer is not on a path".into()))?;
+                tp.start = s0 / len;
+                tp.end = e.map(|e| e / len);
+                tp.below = below;
+            }
+        }
+        Ok((s0, e, below, len))
+    })?;
+    Ok(json!({"layer": id.0, "start": start, "end": end, "flip": below, "length": len}))
 }
 
 // ---------- warp ----------
@@ -773,6 +849,14 @@ pub fn specs() -> Vec<CommandSpec> {
             attach_to_path
         ),
         spec!("type.detachFromPath", "Release Type from Path", &[], LP, is_path_text, detach_from_path),
+        spec!(
+            "type.setPathRange",
+            "Move Type on Path",
+            &[],
+            r##"{"layer":id? (default active Type layer),"start":px? (where the text starts, Reference's X: px along the path from its first point),"end":px|null? (where it ends, Reference's O; null: the path's end; absent: kept),"flip":bool? (hang below the path, reading the same way)}"##,
+            on_a_path,
+            set_path_range
+        ),
         spec!("type.updateAllTextLayers", "Update All Text Layers", &["Type"], "{}", any_text, |s, _| update_all(s)),
         spec!("type.replaceAllMissingFonts", "Replace All Missing Fonts", &["Type"], "{} (with the default family)", any_text, |s, _| replace_fonts(
             s,

@@ -62,6 +62,7 @@ pub mod color_settings_ui;
 pub mod comps_ui;
 pub mod control;
 pub mod corner_radius;
+pub mod type_path_ui;
 pub mod crop_mode;
 pub mod crop_overlay;
 pub mod crop_presets;

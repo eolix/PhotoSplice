@@ -273,6 +273,35 @@ fn move_path_frame(frame: &mut E, delta: Affine) -> Option<()> {
     Some(())
 }
 
+/// Sets a path frame's range and side to `layer`'s when they differ from what the frame read as
+/// (`was`): its start (Reference's X), end (its O) or side moved here. A frame read the same way
+/// is left as it is, an unset range included.
+fn set_path_range(frame: &mut E, layer: &TextLayer, was: Option<&TextPath>) -> Option<()> {
+    let Some(now) = layer.path.as_ref().filter(|_| frame.path(&["0", "2", "0"]).and_then(E::as_i64) == Some(2)) else { return Some(()) };
+    let near = |a: f32, b: f32| (a - b).abs() < 1e-4;
+    let same = was.is_some_and(|w| {
+        near(w.start, now.start)
+            && w.below == now.below
+            && match (w.end, now.end) {
+                (None, None) => true,
+                (Some(a), Some(b)) => near(a, b),
+                _ => false,
+            }
+    });
+    if same {
+        return Some(());
+    }
+    let (_, [from, to]) = psd_text_path(layer)?;
+    let settings = frame.get_mut("0")?.get_mut("2")?;
+    settings.set("6", E::Array(vec![E::Real(from), E::Real(to)]));
+    if now.below {
+        settings.set("11", E::Dict(vec![("2".into(), E::Int(4)), ("22".into(), E::Real(0.025))]));
+    } else if let E::Dict(items) = settings {
+        items.retain(|(k, _)| k != "11");
+    }
+    Some(())
+}
+
 /// The transform change between two `TySh`s: `written`'s transform after `original`'s inverse.
 fn tysh_delta(original: &[u8], written: &[u8]) -> Option<Affine> {
     let (a, b) = (parse_tysh(original)?.transform, parse_tysh(written)?.transform);
@@ -679,11 +708,16 @@ pub fn patch_txt2(txt2: &mut E, layer: &TextLayer, original: &[u8], written: &[u
     if refresh_box_frame(&mut next, index, original, written).is_none() {
         return false;
     }
-    // A moved path-text layer takes its path with it.
-    let frame = next.path(&["1", "1"]).and_then(E::as_array).and_then(|o| o.get(index)).and_then(object_frame);
+    // A moved path-text layer takes its path with it, and its start, end and side as now set.
+    let read_object = next.path(&["1", "1"]).and_then(E::as_array).and_then(|o| o.get(index));
+    let frame = read_object.and_then(object_frame);
+    let was = read_object.and_then(|o| txt2_text_path(&next, o));
     let moved = match (frame, tysh_delta(original, written)) {
         (Some(f), Some(delta)) => match next.get_mut("0").and_then(|v| v.get_mut("8")).and_then(|v| v.get_mut("0")) {
-            Some(E::Array(frames)) => frames.get_mut(f).and_then(|fr| move_path_frame(fr, delta)),
+            Some(E::Array(frames)) => frames.get_mut(f).and_then(|fr| {
+                move_path_frame(fr, delta)?;
+                set_path_range(fr, layer, was.as_ref())
+            }),
             _ => None,
         },
         (None, _) => Some(()),

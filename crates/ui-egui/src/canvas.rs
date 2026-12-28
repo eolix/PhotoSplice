@@ -3900,6 +3900,10 @@ pub fn canvas_view(app: &mut PhotospliceApp, ui: &mut egui::Ui, idx: usize, rect
             ui.ctx().set_cursor_icon(c);
         } else if let Some(c) = response.hover_pos().and_then(|p| crate::cam_transform::cursor(app, &ctx, &xf, p)) {
             ui.ctx().set_cursor_icon(c);
+        } else if response.hover_pos().is_some_and(|p| crate::type_path_ui::hovers(app, xf.to_doc(p))) {
+            // Over path type, its X or its O (or dragging one): the type cursor, as Reference's
+            // path selection tools show over type on a path.
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Text);
         } else if let Some(p) = response.hover_pos().filter(|p| crate::corner_radius::hovers(app, xf.to_doc(*p))) {
             // Over a live rectangle's corner widget (or dragging one): the arrow with a rounded
             // corner badge, as Photoshop's corner radius cursor.
@@ -5390,6 +5394,10 @@ pub fn tool_event(app: &mut PhotospliceApp, ev: ToolEvent, mods: egui::Modifiers
     let ev = crate::move_mods::filter_event(app, ev, mods);
     // A live rectangle's corner radius widgets (Path Selection, Rectangle tool).
     if crate::corner_radius::pointer(app, ev, mods) {
+        return;
+    }
+    // Path type's X, O and the type itself (Path Selection, Direct Selection).
+    if crate::type_path_ui::pointer(app, ev, mods) {
         return;
     }
     // Direct Selection, and the Pen's ⌘ (Direct Selection) and ⌥ (Convert Point) modes (#790).
