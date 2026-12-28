@@ -280,6 +280,9 @@ pub fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, 
             let t = color_balance_luts(shadows, midtones, highlights, *preserve_luminosity);
             map_rgb(buf, |c| std::array::from_fn(|i| t.get(i).map_or(c[i], |row| lut(row, c[i]))))
         }
+        Adjustment::SelectiveColor { relative, adjustments } if depth == Some(SampleType::F32) => {
+            map_rgb(buf, |c| selective_color_hdr(c, *relative, adjustments))
+        }
         Adjustment::SelectiveColor { relative, adjustments } => map_rgb(buf, |c| selective_color(c, *relative, adjustments)),
         Adjustment::ColorLookup { lut: Some(table), size, tetrahedral, dither, .. } if lut3d_len(*size).is_some_and(|len| table.len() >= len) => {
             let (n, w, x0, y0) = (*size as usize, buf.rect.width().max(1) as usize, buf.rect.x0, buf.rect.y0);
@@ -1594,6 +1597,52 @@ pub fn selective_color_weights(c: [f32; 3]) -> [f32; 9] {
 /// every range: all within 0.94 levels; adding the two and scaling by the ink's room was up to 27
 /// levels off).
 pub fn selective_color(c: [f32; 3], relative: bool, adj: &[[f32; 4]; 9]) -> [f32; 3] {
+    selective_color_unclamped(c, relative, adj).map(|v| v.clamp(0.0, 1.0))
+}
+
+/// Where 32-bit Selective Color works: sRGB-encoded values with headroom, the encoded white at
+/// [`SC_HDR_WHITE`]. Up to 1 the sRGB curve; above it `v = 1 + 15 (bˣ − 1) / (b − 1)`, `x = e − 1`,
+/// which reaches 16 at the encoded white and leaves 1 with the sRGB curve's slope
+/// ([`SC_HDR_BASE`]).
+const SC_HDR_WHITE: f32 = 2.0;
+/// `b` of [`SC_HDR_WHITE`]'s curve above 1: `15 ln b / (b − 1) = 2.4 / 1.055`, the sRGB curve's
+/// slope at 1.
+const SC_HDR_BASE: f32 = 21.108_936;
+
+/// Linear (32-bit) value → Selective Color's encoded value (see [`SC_HDR_WHITE`]). Negative values
+/// read as 0 (Reference 2027: a channel below 0 comes out at 0 under a range that leaves it be).
+fn sc_hdr_encode(v: f32) -> f32 {
+    let v = v.max(0.0);
+    if v <= 1.0 {
+        return photosplice_color::convert::linear_to_srgb(v);
+    }
+    1.0 + (1.0 + (v - 1.0) * (SC_HDR_BASE - 1.0) / 15.0).ln() / SC_HDR_BASE.ln()
+}
+
+/// [`sc_hdr_encode`]'s inverse (an encoded value below 0 decodes along the sRGB curve's line).
+fn sc_hdr_decode(e: f32) -> f32 {
+    if e <= 1.0 {
+        return photosplice_color::convert::srgb_to_linear(e);
+    }
+    1.0 + 15.0 * (SC_HDR_BASE.powf(e - 1.0) - 1.0) / (SC_HDR_BASE - 1.0)
+}
+
+/// Selective Color in a 32-bit document: the 8-bit rule ([`selective_color`]) on values encoded
+/// with headroom ([`SC_HDR_WHITE`]), nothing clipped. A colour at 1.0 still has ink, so a red's
+/// −30 % cyan lifts it past 1. Reference 2027, which renders the 2026 corpus oracle
+/// rgb32/selective-color.psd as 2026 did, on 1024 colours with levels 0 to 3: under one range
+/// and ink at a time (20 settings, relative and absolute) 50 of 19440 colours more than 2.5/255
+/// off (relative to values above 1), the corpus file and six mixed-range kits none (the linear
+/// 8-bit rule was 45 % off), ±100 % in every range 69 of 1944, up to 1.5 %. Not matched: what
+/// Reference makes of negative channels beyond reading them as 0 (it can darken them under
+/// Neutrals and blow them up under extreme settings).
+pub fn selective_color_hdr(c: [f32; 3], relative: bool, adj: &[[f32; 4]; 9]) -> [f32; 3] {
+    let e = c.map(|v| sc_hdr_encode(v) / SC_HDR_WHITE);
+    selective_color_unclamped(e, relative, adj).map(|v| sc_hdr_decode(v * SC_HDR_WHITE))
+}
+
+/// [`selective_color`] before its result is clipped to 0..1.
+fn selective_color_unclamped(c: [f32; 3], relative: bool, adj: &[[f32; 4]; 9]) -> [f32; 3] {
     let w = selective_color_weights(c);
     let mut delta = [0.0f32; 3];
     for (r, wr) in w.iter().enumerate() {
@@ -1613,7 +1662,7 @@ pub fn selective_color(c: [f32; 3], relative: bool, adj: &[[f32; 4]; 9]) -> [f32
             }
         }
     }
-    std::array::from_fn(|i| (c[i] - delta[i]).clamp(0.0, 1.0))
+    std::array::from_fn(|i| c[i] - delta[i])
 }
 
 pub(crate) const LUT_SIZE: usize = 4096;
@@ -2165,6 +2214,43 @@ mod lookup_tests {
             let got = selective_color([g; 3], false, &adj)[0] * 255.0;
             assert!((got - want as f32).abs() <= 1.5, "range {range} cyan {cyan} grey {grey}: {got} vs {want}");
         }
+    }
+
+    /// 32-bit Selective Color against Reference 2027 (temp kits 81, 82): values encoded with
+    /// headroom, so a channel at 1.0 still has ink, and nothing clips.
+    #[test]
+    fn selective_color_32_bit_matches_reference() {
+        let one = |range: usize, ink: usize, v: f32| {
+            let mut a = [[0.0f32; 4]; 9];
+            a[range][ink] = v;
+            a
+        };
+        // (input, relative, settings, Reference's output)
+        type Case = ([f32; 3], bool, [[f32; 4]; 9], [f32; 3]);
+        let cases: [Case; 9] = [
+            ([1.0, 0.0, 0.0], true, one(0, 0, -30.0), [1.42916, 0.0, 0.0]),
+            ([0.5, 0.0, 0.0], true, one(0, 0, -30.0), [0.73683, 0.0, 0.0]),
+            ([3.0, 0.0, 0.0], true, one(0, 0, -30.0), [4.23531, 0.0, 0.0]),
+            ([3.0, 0.0, 0.0], false, one(0, 0, -30.0), [9.80377, 0.0, 0.0]),
+            ([1.0, 0.0, 0.0], true, one(0, 0, 30.0), [0.69114, 0.0, 0.0]),
+            ([1.0, 0.0, 0.0], true, one(0, 3, -30.0), [1.42916, 0.07227, 0.07227]),
+            ([1.0, 1.0, 1.0], true, one(7, 3, -30.0), [2.1052, 2.1052, 2.1052]),
+            ([0.5, 0.5, 0.5], true, one(7, 3, -30.0), [1.0290, 1.0290, 1.0290]),
+            // A negative channel reads as 0.
+            ([1.0, -0.2, 0.0], true, one(0, 0, -30.0), [1.4292, 0.0, 0.0]),
+        ];
+        for (c, relative, a, want) in cases {
+            let got = selective_color_hdr(c, relative, &a);
+            for i in 0..3 {
+                assert!((got[i] - want[i]).abs() <= 2.5 / 255.0 * want[i].abs().max(1.0), "{c:?} {relative}: {got:?} vs {want:?}");
+            }
+        }
+        // The 8-bit rule is untouched, and hostile values stay finite where they can.
+        assert_eq!(selective_color([1.0, 0.0, 0.0], true, &one(0, 0, -30.0)), [1.0, 0.0, 0.0]);
+        for v in [f32::NAN, f32::INFINITY, -1.0e30, 1.0e30] {
+            let _ = selective_color_hdr([v, 0.5, 2.0], false, &one(0, 0, 100.0));
+        }
+        assert!(selective_color_hdr([1.0e6, 0.5, 0.0], true, &one(0, 0, -30.0)).iter().all(|v| !v.is_nan()));
     }
 
     #[test]

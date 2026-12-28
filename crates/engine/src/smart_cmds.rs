@@ -542,6 +542,35 @@ fn refresh_layer_in(doc: &Document, l: &mut Layer, ctx: &JobCtx) -> Result<bool>
 }
 
 /// Re-renders the smart object `id` of `doc`.
+/// Smart objects whose filter mask the edit from `before` to `doc` changed while their rendering
+/// stayed put (a stroke, fill, gradient or filter on the targeted filter mask) are rendered again,
+/// so the edit and what it shows are one history step. The filter stages are cached, so this is
+/// only the mix through the new mask. Commands that render for themselves (a transform, Delete
+/// Filter Mask) changed the rendering too and are left alone.
+pub(crate) fn rerender_edited_filter_masks(before: &Document, doc: &mut Document) -> Result<()> {
+    use crate::layer_multi_cmds::{masks_equal, surfaces_equal};
+    let edited: Vec<LayerId> = doc
+        .walk()
+        .into_iter()
+        .filter_map(|(_, _, l)| {
+            let LayerContent::Smart(now) = &l.content else { return None };
+            let Some(LayerContent::Smart(was)) = before.layer(l.id).map(|b| &b.content) else { return None };
+            let same_rendering = match (&now.cache, &was.cache) {
+                (Some(a), Some(b)) => surfaces_equal(a, b),
+                (None, None) => true,
+                _ => false,
+            };
+            (same_rendering && !masks_equal(&now.filter_mask, &was.filter_mask)).then_some(l.id)
+        })
+        .collect();
+    // Contents that can't be read (a missing linked file) keep their last rendering; the mask
+    // edit is kept and shows once they can.
+    for id in edited {
+        refresh(doc, id)?;
+    }
+    Ok(())
+}
+
 pub fn refresh(doc: &mut Document, id: LayerId) -> Result<bool> {
     refresh_in(doc, id, &JobCtx::new())
 }

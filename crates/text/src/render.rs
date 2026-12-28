@@ -10,7 +10,7 @@ use skrifa::{GlyphId, MetadataProvider};
 
 use crate::layout::{GlyphOrient, PlacedGlyph, TextLayout};
 use crate::raster::{Bounds, Coverage, LineSink, Pen, Xform, rect_to};
-use crate::warp::{Placement, Warp};
+use crate::warp::Warp;
 
 /// Faux-italic slant in degrees (Photoshop-like).
 pub const FAUX_ITALIC_DEG: f32 = 12.0;
@@ -216,19 +216,7 @@ fn draw(layout: &TextLayout, transform: &Xform, sink: &mut impl LineSink, only_c
         };
         let coords: Vec<NormalizedCoord> = face.coords.iter().map(|&c| NormalizedCoord::from_bits(c)).collect();
         let mut glyph = glyph_xform(layout, g, face.skew_deg);
-        // Type on a path (`TextShape::Path`) moves each glyph rigidly: turned to the curve at its
-        // centre.
-        let mut bend = warp;
-        if let Some(w) = warp {
-            match w.place_glyph(glyph_center(layout, g, &font, face.size_px, &coords)) {
-                Placement::Bend => {}
-                Placement::Hidden => continue,
-                Placement::Frame(m) => {
-                    glyph = Xform(m).mul(&glyph);
-                    bend = None;
-                }
-            }
-        }
+        let bend = warp;
         let segs = if fit != GridFit::Unhinted && g.orient == GlyphOrient::Horizontal {
             // The baseline on a whole pixel (and, for large Sharp type, the glyph origin).
             let (dx, dy) = transform.apply(glyph.0[4], glyph.0[5]);
@@ -333,20 +321,14 @@ pub fn layout_warp(layout: &TextLayout, layer: &photosplice_doc::TextLayer) -> O
     Warp::new(warp, stored.or_else(|| layout.bounds())?)
 }
 
-/// The horizontal centre (text space) of a placed glyph: the pen position plus half its advance.
-fn glyph_center(layout: &TextLayout, g: &PlacedGlyph, font: &skrifa::FontRef, size_px: f32, coords: &[NormalizedCoord]) -> f64 {
-    let hs = layout.styles.get(g.style as usize).map_or(1.0, |st| if st.horizontal_scale > 0.0 { st.horizontal_scale } else { 1.0 });
-    let advance = match g.orient {
-        GlyphOrient::Horizontal => font.glyph_metrics(Size::new(size_px), LocationRef::new(coords)).advance_width(GlyphId::new(g.id)).unwrap_or(0.0),
-        _ => 0.0,
-    };
-    f64::from(g.x) + f64::from(advance * hs) / 2.0
-}
-
-/// The deformation of a type layer: the path it runs along (`TextShape::Path`), or its Warp
-/// Text settings ([`layout_warp`]; None when neither applies).
+/// The deformation of a type layer: its Warp Text settings ([`layout_warp`]; None without).
+/// Type on a path isn't one: its glyphs are placed along the path by the layout, rigidly, as
+/// Reference draws them.
 pub fn layout_deform(layout: &TextLayout, layer: &photosplice_doc::TextLayer) -> Option<Warp> {
-    Warp::on_path(&layer.shape).or_else(|| layout_warp(layout, layer))
+    if matches!(layer.shape, photosplice_doc::text::TextShape::Path { .. }) {
+        return None;
+    }
+    layout_warp(layout, layer)
 }
 
 /// Colour components in `format`'s model (without alpha).
@@ -538,18 +520,8 @@ pub fn outlines(layout: &TextLayout, transform: &Affine, warp: Option<&Warp>) ->
             continue;
         };
         let coords: Vec<NormalizedCoord> = face.coords.iter().map(|&c| NormalizedCoord::from_bits(c)).collect();
-        let mut glyph = glyph_xform(layout, g, face.skew_deg);
-        let mut bend = warp;
-        if let Some(w) = warp {
-            match w.place_glyph(glyph_center(layout, g, &font, face.size_px, &coords)) {
-                Placement::Bend => {}
-                Placement::Hidden => continue,
-                Placement::Frame(m) => {
-                    glyph = Xform(m).mul(&glyph);
-                    bend = None;
-                }
-            }
-        }
+        let glyph = glyph_xform(layout, g, face.skew_deg);
+        let bend = warp;
         let mut rec = Recorder { glyph, post: Xform(transform.m), warp: bend, out: Vec::new() };
         let settings = DrawSettings::unhinted(Size::new(face.size_px), LocationRef::new(&coords));
         if outline.draw(settings, &mut rec).is_ok() && !rec.out.is_empty() {

@@ -42,6 +42,15 @@ pub struct TextPath {
     pub closed: bool,
     /// Where the text starts, as a fraction of the path length.
     pub start: f32,
+    /// The type hangs below the path (Reference's flipped type, `TxPT` `TxBo`): the glyphs read
+    /// the same way, their tops on the path.
+    #[serde(default)]
+    pub below: bool,
+    /// Where the text ends (Reference's O), as a fraction of the path length (past 1 on a closed
+    /// path, which the text may run round); `None`: the path's end, or one turn on a closed path.
+    /// The text is set as one line that wide: words past it are not drawn.
+    #[serde(default)]
+    pub end: Option<f32>,
 }
 
 /// Superscript / subscript (Photoshop's `FontBaseline`).
@@ -284,8 +293,16 @@ pub enum TextShape {
     /// Type on a path: one line laid out like point text, then each glyph is placed on `path`
     /// (text-space pixels, before the layer transform) by arc length and turned to follow the
     /// curve. `start` is the arc-length offset (px) of the text origin along the path; `flip`
-    /// puts the text on the other side of the path.
-    Path { path: super::vector::Subpath, start: f32, flip: bool },
+    /// hangs the text below the path, reading the same way, as Reference flips type. `end` is
+    /// where the text ends (Reference's O), in px along the path like `start`; `None`: the path's
+    /// end, or one turn of a closed path.
+    Path {
+        path: super::vector::Subpath,
+        start: f32,
+        flip: bool,
+        #[serde(default)]
+        end: Option<f32>,
+    },
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

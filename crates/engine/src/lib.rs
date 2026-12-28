@@ -111,8 +111,11 @@ pub mod smart_cmds;
 pub mod smartselect_cmds;
 pub mod snap;
 pub mod solid_fill_cmds;
+pub mod spot_ink;
 pub mod stamp_cmds;
 pub mod swatch_cmds;
+pub mod contour_cmds;
+pub mod raw_workflow;
 pub mod symmetry_cmds;
 mod timeline_cmds;
 pub mod transform_cmds;
@@ -286,6 +289,7 @@ impl DocState {
         let active_layer = doc.top_layer();
         let mut history = History::default();
         history.set_current_layers(LayerTarget { active: active_layer, selected: active_layer.into_iter().collect() });
+        let channel_view = channel_cmds::ChannelView::opened(&doc);
         let doc = Arc::new(doc);
         Self {
             opened: doc.clone(),
@@ -302,7 +306,7 @@ impl DocState {
             view_revision: 0,
             last_damage: None,
             coalesce: None,
-            channel_view: Default::default(),
+            channel_view,
             isolated_layers: Vec::new(),
             symmetry: None,
             undo_symmetry: Vec::new(),
@@ -668,7 +672,7 @@ impl Session {
     }
 
     pub fn sync_tools_mask_target(&mut self) {
-        let mask = self.active().is_some_and(|st| st.channel_view.target == crate::channel_cmds::ChannelTarget::LayerMask);
+        let mask = self.active().is_some_and(|st| matches!(st.channel_view.target, crate::channel_cmds::ChannelTarget::LayerMask | crate::channel_cmds::ChannelTarget::FilterMask));
         self.tools.target_mask(mask);
     }
 
@@ -905,6 +909,8 @@ impl Session {
         let mut doc = (*before).clone();
         let mut active = st.active_layer;
         let r = f(&mut doc, &mut active)?;
+        // A painted, filled or filtered smart filter mask shows in the same step.
+        smart_cmds::rerender_edited_filter_masks(&before, &mut doc)?;
         if let (Some(k), Some(id)) = (restrict, active) {
             channel_cmds::restrict_to_color(&before, &mut doc, id, k);
         }

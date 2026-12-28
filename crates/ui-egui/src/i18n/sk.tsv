@@ -275,6 +275,17 @@
 	Disable Smart Filters	Vypnúť chytré filtre
 	Delete Filter Mask	Zmazať masku filtrov
 	Disable Filter Mask	Vypnúť masku filtrov
+	Filter mask	Maska filtrov
+	Blending Options ({name})	Možnosti prelínania ({name})
+	Delete Smart Filter	Zmazať chytrý filter
+	Disable Smart Filter	Vypnúť chytrý filter
+	Double-click to edit the smart filter's blending options	Dvojitým kliknutím upravíte možnosti prelínania chytrého filtra
+	Edit Smart Filter Blending Options…	Upraviť možnosti prelínania chytrého filtra…
+	Edit Smart Filter…	Upraviť chytrý filter…
+	Enable Filter Mask	Zapnúť masku filtrov
+	Enable Smart Filter	Zapnúť chytrý filter
+	Hide the Smart Filters  ({key}-click: all layers)	Skryť chytré filtre ({key}-kliknutie: všetky vrstvy)
+	Show the Smart Filters  ({key}-click: all layers)	Zobraziť chytré filtre ({key}-kliknutie: všetky vrstvy)
 	Solid Color…	Jednofarebná…
 	Gradient…	Prechod…
 	Pattern…	Vzorka…
@@ -4514,3 +4525,26 @@ shape	Appearance	Vzhľad
 	The preference could not be saved: {error}	Predvoľbu sa nepodarilo uložiť: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Upozornenie: Žiadne pixely nie sú vybraté na viac ako 50 %. Okraje výberu nebudú viditeľné.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Vytvorili sme novú vrstvu s vašimi úpravami, aby ste mohli robiť zmeny bez ovplyvnenia pôvodného obsahu.
+
+	Hue Cube	Kocka odtieňov
+	Color Wheel	Koleso farieb
+	RGB Sliders	Posuvníky RGB
+	HSB Sliders	Posuvníky HSB
+	CMYK Sliders	Posuvníky CMYK
+	Lab Sliders	Posuvníky Lab
+	Web Color Sliders	Posuvníky webových farieb
+	Contour library	Knižnica kontúr
+	Delete Contour	Odstrániť kontúru
+	Load Contours…	Načítať kontúry…
+	Save Contours…	Uložiť kontúry…
+	Replace Contours…	Nahradiť kontúry…
+	Reset Contours	Obnoviť kontúry
+	Contour "{name}" added to the contours	Kontúra „{name}“ bola pridaná do kontúr
+	Baseline ("Standard")	Základný ("Štandardný")
+	Baseline Optimized	Optimalizovaný základný
+	Format Options	Možnosti formátu
+	Image Options	Možnosti obrázka
+	JPEG Options	Možnosti JPEG
+	Scans	Skeny
+	Loaded settings from {name}	Načítané nastavenia z {name}
+	Loaded settings from {name}; not applied: {ignored}	Načítané nastavenia z {name}; neaplikované: {ignored}

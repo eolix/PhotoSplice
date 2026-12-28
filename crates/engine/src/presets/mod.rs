@@ -91,6 +91,8 @@ pub struct PresetState {
     pub layer_defaults: BTreeMap<String, Value>,
     /// Swatches panel library.
     pub swatches: Vec<Group<swatches::Swatch>>,
+    /// The user's contours (the contour picker after the built-in ones; `crate::contour_cmds`).
+    pub contours: Vec<photosplice_doc::Contour>,
     /// Bumped on every preset change (UIs key thumbnail caches on it).
     pub rev: u64,
 }
@@ -111,6 +113,7 @@ impl Default for PresetState {
             clone: Default::default(),
             layer_defaults: BTreeMap::new(),
             swatches: swatches::builtin(),
+            contours: Vec::new(),
             rev: 0,
         }
     }
@@ -144,6 +147,9 @@ struct Persisted {
     #[serde(default)]
     layer_defaults: Option<BTreeMap<String, Value>>,
     swatches: Option<Vec<Group<swatches::Swatch>>>,
+    // Read entry by entry (`contour_cmds::load`): a bad curve must not discard the rest.
+    #[serde(default)]
+    contours: Option<Value>,
 }
 
 impl PresetState {
@@ -162,6 +168,7 @@ impl PresetState {
             custom_shapes: Some(s.edit_state.custom_shapes.clone()),
             layer_defaults: Some(self.layer_defaults.clone()),
             swatches: Some(self.swatches.clone()),
+            contours: Some(Value::Array(self.contours.iter().map(crate::layer_style::contour_param).collect())),
         };
         serde_json::to_value(p).unwrap_or(Value::Null)
     }
@@ -210,6 +217,9 @@ impl Session {
             // A hand-edited preferences file can't make the library unbounded.
             crate::swatch_cmds::cap_library(&mut g);
             self.presets.swatches = g;
+        }
+        if let Some(c) = p.contours {
+            self.presets.contours = crate::contour_cmds::load(&c);
         }
         self.presets.rev += 1;
     }

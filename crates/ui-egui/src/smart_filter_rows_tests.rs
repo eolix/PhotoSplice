@@ -214,3 +214,79 @@ fn clicking_the_smart_object_row_deselects_its_filter() {
     click_at(&mut h, trash);
     assert_eq!(filters(&h, a).len(), 2, "the filters stay");
 }
+
+fn right_click_at(h: &mut egui_kittest::Harness<'static, PhotospliceApp>, p: Pos2) {
+    h.hover_at(p);
+    h.run_steps(1);
+    h.event(egui::Event::PointerButton { pos: p, button: egui::PointerButton::Secondary, pressed: true, modifiers: Modifiers::NONE });
+    h.run_steps(1);
+    h.event(egui::Event::PointerButton { pos: p, button: egui::PointerButton::Secondary, pressed: false, modifiers: Modifiers::NONE });
+    h.run_steps(4);
+}
+
+/// Right-clicking a filter row offers Reference's filter menu: Disable, then Delete, act on
+/// that filter only; the Smart Filters row's menu disables or clears the whole stack.
+#[test]
+fn the_row_menus_disable_and_delete_filters() {
+    let (mut h, a, _, _) = panel();
+    let blur = at(&h, "Gaussian Blur");
+    right_click_at(&mut h, blur);
+    h.get_by_label("Disable Smart Filter").click();
+    h.run_steps(4);
+    let visible = |h: &egui_kittest::Harness<'static, PhotospliceApp>| match &h.state().session.active().unwrap().doc.layer(LayerId(a)).unwrap().content {
+        LayerContent::Smart(sm) => (sm.smart_filters.iter().map(|f| f.visible).collect::<Vec<_>>(), sm.filters_enabled),
+        _ => (Vec::new(), false),
+    };
+    assert_eq!(visible(&h), (vec![false, true], true));
+    let blur = at(&h, "Gaussian Blur");
+    right_click_at(&mut h, blur);
+    h.get_by_label("Delete Smart Filter").click();
+    h.run_steps(4);
+    assert_eq!(filters(&h, a), ["filter.other.offset"]);
+    let header = at(&h, "Smart Filters");
+    right_click_at(&mut h, header);
+    h.get_by_label("Disable Smart Filters").click();
+    h.run_steps(4);
+    assert_eq!(visible(&h), (vec![true], false));
+    let header = at(&h, "Smart Filters");
+    right_click_at(&mut h, header);
+    h.get_by_label("Clear Smart Filters").click();
+    h.run_steps(4);
+    assert!(filters(&h, a).is_empty());
+}
+
+/// A double-click on a filter's blending icon (right of its row) opens that filter's Blending
+/// Options, not its own dialog.
+#[test]
+fn double_clicking_the_blending_icon_opens_blending_options() {
+    let (mut h, _, _, _) = panel();
+    let row = h.query_all_by_label("Gaussian Blur").find(|n| n.accesskit_node().role() == Role::Button).unwrap().rect();
+    let icon = Pos2::new(row.right() - 14.0, row.center().y);
+    h.hover_at(icon);
+    h.run_steps(1);
+    for _ in 0..2 {
+        h.event(egui::Event::PointerButton { pos: icon, button: egui::PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE });
+        h.run_steps(1);
+        h.event(egui::Event::PointerButton { pos: icon, button: egui::PointerButton::Primary, pressed: false, modifiers: Modifiers::NONE });
+        h.run_steps(1);
+    }
+    h.run_steps(2);
+    let dialogs = &h.state().ui.dialogs;
+    assert_eq!(dialogs.len(), 1, "one dialog");
+    assert_eq!(dialogs[0].fields["__label"], "Blending Options (Gaussian Blur)");
+    assert_eq!(dialogs[0].fields["index"], 0);
+}
+
+/// The layer row's triangle folds the Smart Filters away and brings them back.
+#[test]
+fn the_triangle_collapses_the_smart_filters() {
+    let (mut h, a, _, _) = panel();
+    assert!(h.query_by_label("Gaussian Blur").is_some());
+    h.get_by_label("Collapse effects Smart A").click();
+    h.run_steps(4);
+    assert!(h.state().session.active().unwrap().fx_collapsed.contains(&LayerId(a)));
+    assert!(h.query_all_by_label("Gaussian Blur").all(|n| n.accesskit_node().role() != Role::Button), "the rows are gone");
+    h.get_by_label("Expand effects Smart A").click();
+    h.run_steps(4);
+    assert!(h.query_all_by_label("Gaussian Blur").any(|n| n.accesskit_node().role() == Role::Button));
+}

@@ -275,6 +275,17 @@
 	Disable Smart Filters	Matikan Filter Pintar
 	Delete Filter Mask	Hapus Filter Mask
 	Disable Filter Mask	Matikan Filter Mask
+	Filter mask	Masker filter
+	Blending Options ({name})	Pilihan Campuran ({name})
+	Delete Smart Filter	Hapus Filter Pintar
+	Disable Smart Filter	Matikan Filter Pintar
+	Double-click to edit the smart filter's blending options	Klik dua kali untuk mengedit pilihan campuran filter pintar
+	Edit Smart Filter Blending Options…	Edit Pilihan Campuran Filter Pintar…
+	Edit Smart Filter…	Edit Filter Pintar…
+	Enable Filter Mask	Aktifkan Masker Filter
+	Enable Smart Filter	Aktifkan Filter Pintar
+	Hide the Smart Filters  ({key}-click: all layers)	Sembunyikan Filter Pintar ({key}-klik: semua lapisan)
+	Show the Smart Filters  ({key}-click: all layers)	Tampilkan Filter Pintar ({key}-klik: semua lapisan)
 	Solid Color…	Warna Padat…
 	Gradient…	Gradasi…
 	Pattern…	Corak…
@@ -4516,3 +4527,25 @@ shape	Appearance	Tampilan
 	The preference could not be saved: {error}	Preferensi tidak dapat disimpan: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Peringatan: Tidak ada piksel yang terpilih lebih dari 50%. Tepi pilihan tidak akan terlihat.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Kami membuat layer baru berisi suntingan Anda agar Anda dapat membuat perubahan tanpa memengaruhi konten asli.
+	Hue Cube	Kubus Rona
+	Color Wheel	Roda Warna
+	RGB Sliders	Penggeser RGB
+	HSB Sliders	Penggeser HSB
+	CMYK Sliders	Penggeser CMYK
+	Lab Sliders	Penggeser Lab
+	Web Color Sliders	Penggeser Warna Web
+	Contour library	Pustaka kontur
+	Delete Contour	Hapus Kontur
+	Load Contours…	Muat Kontur…
+	Save Contours…	Simpan Kontur…
+	Replace Contours…	Ganti Kontur…
+	Reset Contours	Setel Ulang Kontur
+	Contour "{name}" added to the contours	Kontur \"{name}\" ditambahkan ke kontur
+	Baseline ("Standard")	Dasar (\"Standar\")
+	Baseline Optimized	Dasar Dioptimalkan
+	Format Options	Opsi Format
+	Image Options	Opsi Gambar
+	JPEG Options	Opsi JPEG
+	Scans	Pemindaian
+	Loaded settings from {name}	Pengaturan dimuat dari {name}
+	Loaded settings from {name}; not applied: {ignored}	Pengaturan dimuat dari {name}; tidak diterapkan: {ignored}

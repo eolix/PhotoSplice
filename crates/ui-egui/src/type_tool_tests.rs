@@ -2095,3 +2095,18 @@ fn type_mask_shift_adds_and_alt_subtracts_without_a_layer_row() {
     assert!(at(&app, stem.0, stem.1) < 0.01, "⌥ subtracts the glyphs");
     assert!(at(&app, 1050, 150) > 0.99, "and keeps the rest");
 }
+
+/// The Paragraph section's Direction sets the paragraphs' direction (Auto, left to right or
+/// right to left), as Reference's Paragraph panel does.
+#[test]
+fn paragraph_direction_applies_from_the_panel() {
+    let mut app = new_app();
+    let id = LayerId(app.run("type.create", json!({"text": "Sample", "size": 24})).unwrap()["layer"].as_u64().unwrap());
+    let ctx = egui::Context::default();
+    let dir = |app: &PhotospliceApp| text(app, id).paragraphs.first().map(|p| p.style.direction);
+    use photosplice_doc::text::TextDirection as D;
+    for (key, want) in [("rtl", D::Rtl), ("ltr", D::Ltr), ("auto", D::Auto)] {
+        super::apply(&mut app, &ctx, json!({"direction": key}));
+        assert_eq!(dir(&app), Some(want), "{key}");
+    }
+}

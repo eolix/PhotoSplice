@@ -1270,6 +1270,11 @@ fn dispatch(app: &mut PhotospliceApp, ctx: &egui::Context, req: &ControlRequest)
             }
             None => err("missing `path`"),
         },
+        // A JPEG with its JPEG Options answer (`jpegOptions`, see `jpeg_options_ui::options_param`).
+        "app.save" if s("path").is_some() && p.get("jpegOptions").is_some_and(|v| !v.is_null()) => {
+            let params = p.clone();
+            run_waiting(app, p.get("wait").and_then(Value::as_bool).unwrap_or(true), move |app| app.replay_save("file.saveAs", &params))
+        }
         "app.save" => match crate::targa_options_ui::bits_param(p, "app.save") {
             Ok(tga_bits) => {
                 let path = s("path").map(str::to_string);

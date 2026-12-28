@@ -287,6 +287,7 @@ pub static ICONS: &[(&str, &[u8])] = &[
     ("ui-plus", include_bytes!("../../../assets/ico/ui/plus.svg")),
     ("ui-reorder", include_bytes!("../../../assets/ico/ui/reorder.svg")),
     ("ui-submenu", include_bytes!("../../../assets/ico/ui/submenu.svg")),
+    ("ui-type-path-cursor", include_bytes!("../../../assets/ico/ui/type-path-cursor.svg")),
     ("undo-2", include_bytes!("../../../assets/icons/undo-2.svg")),
     ("unlink", include_bytes!("../../../assets/icons/unlink.svg")),
     ("wand", include_bytes!("../../../assets/icons/wand.svg")),

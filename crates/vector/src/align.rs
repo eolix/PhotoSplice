@@ -169,11 +169,12 @@ mod tests {
         use photosplice_doc::vector::StrokeAlign;
         let inside = shape(shapes::rect(90.25, 10.75, 29.9, 20.35), 3.0, StrokeAlign::Inside, false);
         let p = px(&inside, 90, 20);
-        assert!((p[3] - 0.75).abs() < 0.01 && (p[0] - 1.0).abs() < 1e-3 && p[1] < 1e-3, "{p:?}");
+        assert!((p[3] - 195.0 / 255.0).abs() < 1e-3 && (p[0] - 1.0).abs() < 1e-3 && p[1] < 1e-3, "{p:?}");
         // An outside stroke fills the rest of a half-covered edge pixel: fully opaque, half each.
         let outside = shape(shapes::rect(10.5, 10.0, 40.0, 30.0), 1.5, StrokeAlign::Outside, false);
         let p = px(&outside, 10, 20);
-        assert!((p[3] - 1.0).abs() < 0.01 && (p[0] - 0.5).abs() < 0.02, "{p:?}");
+        // Half each, give or take the sample column on the edge (it goes to the span ending there).
+        assert!((p[3] - 1.0).abs() < 0.01 && (p[0] - 0.5).abs() <= 1.0 / 17.0, "{p:?}");
     }
 
     /// Align kit: a centre or outside stroke lands its outer edge on the grid, the path moving
@@ -189,5 +190,18 @@ mod tests {
         // Off, the same shape's outer edge pixel is partly covered.
         let free = photosplice_doc::ShapeLayer { align_edges: false, ..sh };
         assert!(px(&free, 139, 60)[3] < 0.99);
+    }
+
+    /// Reference 28, kit 94 (an ellipse at (40, 51)–(372, 160) with a 1 px centre stroke): the
+    /// stroke's extent 39.5..372.5 rounds to 40..373, so it fills columns 40 and 372. The joins
+    /// of the flattened curve reach a hair past 39.5, which rounded to 39 and drew it a column
+    /// left.
+    #[test]
+    fn a_curve_stroke_snaps_its_exact_extent() {
+        use photosplice_doc::vector::StrokeAlign;
+        let sh = photosplice_doc::ShapeLayer { fill: None, ..shape(shapes::ellipse(40.000_009_5, 51.0, 332.0, 109.0), 1.0, StrokeAlign::Center, true) };
+        assert!(px(&sh, 40, 105)[3] > 0.95 && px(&sh, 372, 105)[3] > 0.95, "{:?} {:?}", px(&sh, 40, 105), px(&sh, 372, 105));
+        assert!(px(&sh, 39, 105)[3] < 0.05 && px(&sh, 41, 105)[3] < 0.05 && px(&sh, 373, 105)[3] < 0.05);
+        assert!(px(&sh, 206, 51)[3] > 0.95 && px(&sh, 206, 160)[3] > 0.95);
     }
 }

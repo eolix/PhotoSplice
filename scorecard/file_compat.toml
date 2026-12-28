@@ -17,14 +17,14 @@ id = "FILE-215-2"
 target = "Smart Filters survive PSD save and re-open (filterFX descriptor read and written)"
 status = "partial"
 issue = 215
-note = "smart_map.rs: 43 filters (blurs incl. Surface/Smart/Radial, Distort incl. Wave/ZigZag, Smart Sharpen, Dust & Scratches, Stylize/Pixelate, adjustments), Displace with its embedded map, Perspective Warp, Filter Gallery and a verified Camera Raw subset mapped both ways, others kept verbatim, mask in FEid; io tests/smart_corpus.rs. PhotoSplice-only filters (Liquify, Shear…) and unmapped Camera Raw settings are left out of filterFX with a warning"
+note = "smart_map.rs: 55 filters (blurs incl. Surface/Smart/Radial/Shape, Distort incl. Wave/ZigZag, Smart Sharpen, Dust & Scratches, Reduce Noise, Lens Flare, De-Interlace, NTSC Colors, Stylize/Pixelate, adjustments), Displace with its embedded map, Perspective Warp, Filter Gallery and a verified Camera Raw subset mapped both ways, others kept verbatim, mask in FEid; io tests/smart_corpus.rs. PhotoSplice-only filters (Liquify, Shear…) and unmapped Camera Raw settings are left out of filterFX with a warning"
 
 [[item]]
 id = "FILE-215-3"
 target = "Filter mask can be painted directly, with undo"
-status = "missing"
+status = "done"
 issue = 215
-note = "smart_cmds.rs:382 mask only from the selection"
+note = "`\"target\":\"filterMask\"` (or the Smart Filters row's mask thumbnail) routes brushes, fills, gradients, filters and adjustments to the filter mask; `Session::edit` re-renders in the same step (`smart_cmds::rerender_edited_filter_masks`)"
 
 [[item]]
 id = "FILE-215-4"
@@ -38,7 +38,7 @@ id = "FILE-215-5"
 target = "Smart Filter rows: collapse, mask thumb, blend icon, drag reorder, context menu, live preview"
 status = "partial"
 issue = 215
-note = "smart_ui.rs:31 rows + visibility + editor; no collapse, drag or context menu"
+note = "smart_ui.rs: rows with eyes, the filter mask thumbnail (click targets it, ⌘-click loads it), drag to reorder or onto another smart object, double-click re-opens the filter, its blending icon opens Blending Options (smart_filter_blend_ui.rs), right-click menus on the Smart Filters row and each filter, and the layer row's triangle folds them with the effects (fx_view_cmds). Missing: live preview while re-editing a filter (smart_filter_rows_tests.rs)"
 
 [[item]]
 id = "FILE-215-6"
@@ -78,9 +78,9 @@ note = "io pdf/: Import PDF (pages, Crop To, resolution) as editable type/shape/
 [[item]]
 id = "FILE-215-11"
 target = "RAW: lossy DNG, highlight modes, .xmp sidecars, RAW prefs wired, per-camera corpus"
-status = "missing"
+status = "partial"
 issue = 215
-note = "raw sensor.rs:210 lossy DNG unsupported; raw_defaults unread; no xmp"
+note = "Lossy DNG decodes (raw sensor.rs, compression 34892, tests/dng.rs). Workflow Options applied on open (engine raw_workflow.rs: colour space, bit depth, resolution; in the background open job and the UI open paths). Camera Raw settings .xmp: Load Settings… / Save Settings… in the dialog, and a raw file's .xmp sidecar starts the dialog when it opens (camera_raw_ui.rs, io camera_raw_xmp.rs; absolute Temperature/Tint ignored). Missing: highlight modes, Open as Smart Object / Sharpen For / Apply Auto Tone, per-camera corpus"
 
 [[item]]
 id = "FILE-215-12"
@@ -106,9 +106,9 @@ note = "engine presets/swatches.rs (RGB/HSB/CMYK/Lab/Gray + verbatim colour book
 [[item]]
 id = "FILE-215-15"
 target = "Layer Style contour picker, curve editor, presets, .shc import/export"
-status = "partial"
+status = "done"
 issue = 2912
-note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Missing: a user contour library (New…, picker Load/Save/Replace Contours), Anti-aliased doesn't change the render yet, .shc not yet checked against a Photoshop-written file"
+note = "Layer Style dialog: contour thumbnail + preset picker (12 standard shapes, own control points) and Anti-aliased on Drop/Inner Shadow, Outer/Inner Glow, Satin, Bevel Gloss Contour and Contour element; Contour Editor (add/drag/delete, Corner, Input/Output, Preset, Load…/Save… .shc per Adobe's public spec, psd shc.rs); corner points render (compose contour_curve_lut) and map to PSD Cnty. Anti-aliased renders (shadows, glows and satins on the GPU too, bevels on the CPU). A user contour library (engine contour_cmds.rs, persisted with the presets): the picker lists it after the built-in contours, Contour Editor › New… adds the curve, the row menu loads, saves, replaces, resets and deletes (.shc). .shc read and written as the contour files Reference 2027 ships (Contours.shc, Default Contours.shc: parsed to the end and rewritten byte for byte; the spec omits a u16 before the point count)"
 
 [[item]]
 id = "FILE-215-16"
@@ -120,23 +120,23 @@ note = "doc advanced.rs + .pcraft + PSD/layered TIFF (knko infx clbl tsly lmgm v
 [[item]]
 id = "FILE-215-17"
 target = "CMYK/RGB documents preview spot inks; spot plates export (TIFF extra samples, PDF)"
-status = "missing"
+status = "partial"
 issue = 215
-note = "compose multichannel.rs:1 spot preview for Multichannel only"
+note = "RGB and CMYK documents open with their spot channels shown and print them as Reference does (`spot_ink`: Spot dot gain, then each ink in linear light over RGB or in each ink channel's dot-gained reflectance over CMYK, measured on Merge Spot Channel: within 2 levels); Merge Spot Channel refused in Grayscale as in Reference. Grayscale spot preview is still a tint (unmeasured), and spot plates don't export to TIFF or PDF yet"
 
 [[item]]
 id = "FILE-215-18"
 target = "Save for Web per-slice settings remembered; Export As remembers and offers nearest scaling"
-status = "partial"
+status = "done"
 issue = 215
-note = "Save for Web settings survive a restart through the remembered dialog settings in prefs.dialogs (web_cmds::remember_web_settings stores them on a complete export, never the destination; file_ui.rs open_web seeds from the session's last export, else the preferences). export_dialog seeds Export As the same way (seed_remembered: format, quality, transparency, scale, metadata, TGA bits) and confirm remembers them as used. Missing: Export As nearest-neighbour scaling"
+note = "Save for Web settings survive a restart through the remembered dialog settings in prefs.dialogs (web_cmds::remember_web_settings stores them on a complete export, never the destination; file_ui.rs open_web seeds from the session's last export, else the preferences). export_dialog seeds Export As the same way (seed_remembered: format, quality, transparency, scale, metadata, TGA bits) and confirm remembers them as used. Export As Resample (Bicubic Automatic … Nearest Neighbor, Bilinear), remembered with the rest"
 
 [[item]]
 id = "FILE-215-19"
 target = "Save As JPEG opens a JPEG Options dialog (quality 0-12, format options)"
-status = "missing"
+status = "done"
 issue = 215
-note = "ExportSettings has jpeg_quality 1-100 only (lib.rs:118)"
+note = "JPEG Options on Save As / Save a Copy of a JPEG picked in the dialog (jpeg_options_ui.rs): Quality 0-12 (Low/Medium/High/Maximum) mapped to the encoder quality and chroma subsampling measured on Reference 2027 (temp kit 91), Baseline, Baseline Optimized, Progressive 3/4/5 scans (codecs jpeg_progressive_scans / jpeg_optimized); scripts pass jpegOptions; the answer is remembered"
 
 [[item]]
 id = "FILE-215-20"

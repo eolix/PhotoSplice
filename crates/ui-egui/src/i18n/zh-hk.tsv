@@ -275,6 +275,17 @@
 	Disable Smart Filters	關閉智慧過濾
 	Delete Filter Mask	刪除過濾遮罩
 	Disable Filter Mask	關閉過濾遮罩
+	Filter mask	過濾遮罩
+	Blending Options ({name})	混合選項 ({name})
+	Delete Smart Filter	刪除智慧過濾
+	Disable Smart Filter	關閉智慧過濾
+	Double-click to edit the smart filter's blending options	按兩下以編輯智慧過濾的混合選項
+	Edit Smart Filter Blending Options…	編輯智慧過濾混合選項…
+	Edit Smart Filter…	編輯智慧過濾…
+	Enable Filter Mask	啟用過濾遮罩
+	Enable Smart Filter	啟用智慧過濾
+	Hide the Smart Filters  ({key}-click: all layers)	隱藏智慧過濾（{key}-單擊：所有圖層）
+	Show the Smart Filters  ({key}-click: all layers)	顯示智慧過濾（{key}-單擊：所有圖層）
 	Solid Color…	純色…
 	Gradient…	漸層…
 	Pattern…	圖樣…
@@ -4516,3 +4527,25 @@ shape	Appearance	外觀
 	The preference could not be saved: {error}	無法儲存設定：{error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	警告：沒有任何像素的選取程度超過 50%。選取範圍邊緣將不會顯示。
 	We created a new layer with your edits to help you make changes without affecting the original content.	我們已將你的編輯內容建立為新圖層，讓你可在不影響原始內容的情況下進行修改。
+	Hue Cube	色相立方體
+	Color Wheel	色彩輪
+	RGB Sliders	RGB 滑桿
+	HSB Sliders	HSB 滑桿
+	CMYK Sliders	CMYK 滑桿
+	Lab Sliders	Lab 滑桿
+	Web Color Sliders	網頁色彩滑桿
+	Contour library	輪廓庫
+	Delete Contour	刪除輪廓
+	Load Contours…	載入輪廓…
+	Save Contours…	儲存輪廓…
+	Replace Contours…	取代輪廓…
+	Reset Contours	重設輪廓
+	Contour "{name}" added to the contours	輪廓「{name}」已新增至輪廓中
+	Baseline ("Standard")	基準（「標準」）
+	Baseline Optimized	基準最佳化
+	Format Options	格式選項
+	Image Options	影像選項
+	JPEG Options	JPEG 選項
+	Scans	掃描次數
+	Loaded settings from {name}	已從 {name} 載入設定
+	Loaded settings from {name}; not applied: {ignored}	已從 {name} 載入設定；未套用：{ignored}

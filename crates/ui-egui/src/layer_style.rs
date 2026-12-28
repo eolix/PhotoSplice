@@ -82,6 +82,7 @@ pub(crate) mod color_picker {
     /// preview did, if any.
     pub(crate) fn take_request(app: &mut PhotospliceApp, parent: u64) -> Result<(), String> {
         crate::contour_editor::take_request(app, parent)?;
+        crate::contour_editor::take_library_request(app, parent)?;
         let Some(d) = app.ui.dialogs.iter_mut().find(|d| d.id == parent && d.kind == DialogKind::LayerStyle) else { return Ok(()) };
         let Some(request) = d.fields.remove(REQUEST) else { return Ok(()) };
         let (Some(effect), Some(field)) = (request.get("effect").and_then(Value::as_str), request.get("field").and_then(Value::as_str)) else {
@@ -999,7 +1000,8 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>, patterns: &photosplic
                         spec(kind).iter().copied().filter(|&(key, _, _)| kind != "bevelEmboss" || on_bevel_page(key, sub)).collect();
                     // One label column per page, right-aligned, the controls lined up after it.
                     let label_w = widgets::form_label_width(ui, items.iter().filter(|it| !matches!(it.2, P::Check)).map(|it| it.1), 60.0, 120.0);
-                    let form = Form { selected: &selected, patterns: pattern_choices(f) };
+                    let contours = f.get(CONTOUR_LIST).and_then(Value::as_array).cloned().unwrap_or_default();
+                    let form = Form { selected: &selected, patterns: pattern_choices(f), contours };
                     let mut i = 0;
                     while let Some(&(key, label, pk)) = items.get(i) {
                         match (selected.as_str(), key) {
@@ -1055,6 +1057,9 @@ pub fn body(ui: &mut egui::Ui, f: &mut Map<String, Value>, patterns: &photosplic
                     }
                     if let Some(field) = p.as_object_mut().and_then(|o| o.remove(crate::contour_editor::REQUEST)) {
                         f.insert(crate::contour_editor::REQUEST.into(), json!({"effect": sel_row, "field": field}));
+                    }
+                    if let Some(request) = p.as_object_mut().and_then(|o| o.remove(crate::contour_editor::LIBRARY)) {
+                        f.insert(crate::contour_editor::LIBRARY.into(), request);
                     }
                     f.insert(pkey, p);
                     if let Some(key) = shared {
@@ -1221,7 +1226,12 @@ fn pattern_choices(f: &Map<String, Value>) -> Vec<(String, String)> {
 struct Form<'a> {
     selected: &'a str,
     patterns: Vec<(String, String)>,
+    /// The user's contours, as `contour` params (the dialog's `__contourList` field).
+    contours: Vec<Value>,
 }
+
+/// The user's contours the dialog offers (its `__contourList` field, refreshed every frame).
+pub(crate) const CONTOUR_LIST: &str = "__contourList";
 
 impl Form<'_> {
     /// The control for `key` (its label is the row's, in the label column), editing `p`.
@@ -1295,14 +1305,24 @@ impl Form<'_> {
                 }
             }
             P::Contour => {
-                // A curve that isn't a preset (imported or edited) shows under its own name and
-                // stays as it is until a preset is picked.
-                let custom = p.get(key).and_then(Value::as_object).map(|o| o.get("name").and_then(Value::as_str).unwrap_or("Custom").to_string());
-                let mut cur = match &custom {
-                    Some(_) => "\u{0}custom".to_string(),
-                    None => p.get(key).and_then(Value::as_str).unwrap_or("Linear").to_string(),
+                // The user's contours follow the built-in ones; a curve that is neither (imported
+                // or edited) shows under its own name and stays as it is until one is picked.
+                let user = |i: usize| format!("\u{1}{i}");
+                let mine = p.get(key).filter(|v| v.is_object()).and_then(|v| self.contours.iter().position(|c| c == v));
+                let custom = p
+                    .get(key)
+                    .and_then(Value::as_object)
+                    .filter(|_| mine.is_none())
+                    .map(|o| o.get("name").and_then(Value::as_str).unwrap_or("Custom").to_string());
+                let mut cur = match (&custom, mine) {
+                    (_, Some(i)) => user(i),
+                    (Some(_), None) => "\u{0}custom".to_string(),
+                    (None, None) => p.get(key).and_then(Value::as_str).unwrap_or("Linear").to_string(),
                 };
+                let user_names: Vec<(String, String)> =
+                    self.contours.iter().enumerate().map(|(i, c)| (user(i), c.get("name").and_then(Value::as_str).unwrap_or("Custom").to_string())).collect();
                 let mut opts: Vec<(String, &str)> = photosplice_engine::layer_style::CONTOURS.iter().map(|(n, _)| (n.to_string(), *n)).collect();
+                opts.extend(user_names.iter().map(|(id, n)| (id.clone(), n.as_str())));
                 if let Some(name) = &custom {
                     opts.push(("\u{0}custom".to_string(), name.as_str()));
                 }
@@ -1314,8 +1334,37 @@ impl Form<'_> {
                 }
                 // Room for Anti-aliased beside it.
                 if widgets::dropdown(ui, &format!("fx-{selected}-{key}"), &mut cur, &opts, 108.0) && custom.as_ref().is_none_or(|_| cur != "\u{0}custom") {
-                    p[key] = json!(cur);
+                    p[key] = match cur.strip_prefix('\u{1}').and_then(|i| i.parse::<usize>().ok()).and_then(|i| self.contours.get(i)) {
+                        Some(c) => c.clone(),
+                        None => json!(cur),
+                    };
                 }
+                // The contour picker's menu: the user's contour library.
+                let menu = ui.add(egui::Button::new("⋯").frame(false)).on_hover_text(tl!("Contour library"));
+                egui::Popup::menu(&menu).show(|ui| {
+                    crate::widgets::style_spectrum_popup_menu(ui);
+                    let mut ask = |action: &str, name: Option<&str>| {
+                        p[crate::contour_editor::LIBRARY] = json!({"action": action, "name": name});
+                    };
+                    if let Some(name) = mine.and_then(|i| user_names.get(i)).map(|(_, n)| n.clone())
+                        && ui.button(tl!("Delete Contour")).clicked()
+                    {
+                        ask("delete", Some(&name));
+                        ui.close();
+                    }
+                    for (action, label) in [
+                        ("load", tl!("Load Contours…")),
+                        ("save", tl!("Save Contours…")),
+                        ("replace", tl!("Replace Contours…")),
+                        ("reset", tl!("Reset Contours")),
+                    ] {
+                        let enabled = !matches!(action, "save" | "reset") || !self.contours.is_empty();
+                        if ui.add_enabled(enabled, egui::Button::new(label)).clicked() {
+                            ask(action, None);
+                            ui.close();
+                        }
+                    }
+                });
             }
             P::Check => {
                 let mut b = p.get(key).and_then(Value::as_bool).unwrap_or(false);

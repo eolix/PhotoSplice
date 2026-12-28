@@ -275,6 +275,17 @@
 	Disable Smart Filters	சூட்டிகை வடிகட்டல்களை முடக்கு
 	Delete Filter Mask	வடிகட்டல் ஒளிமறையை நீக்கு
 	Disable Filter Mask	வடிகட்டு ஒளிமறையை முடக்கு
+	Filter mask	வடிகட்டு ஒளிமறை
+	Blending Options ({name})	ஒருக்கலப்பு விருப்பங்கள் ({name})
+	Delete Smart Filter	சூட்டிகை வடிகட்டலை நீக்கு
+	Disable Smart Filter	சூட்டிகை வடிகட்டலை முடக்கு
+	Double-click to edit the smart filter's blending options	சூட்டிகை வடிகட்டலின் ஒருக்கலப்பு விருப்பங்களைத் திருத்த இருமுறை கிளிக் செய்யவும்
+	Edit Smart Filter Blending Options…	சூட்டிகை வடிகட்டல் ஒருக்கலப்பு விருப்பங்களைத் திருத்து…
+	Edit Smart Filter…	சூட்டிகை வடிகட்டலைத் திருத்து…
+	Enable Filter Mask	வடிகட்டு ஒளிமறையை இயக்கு
+	Enable Smart Filter	சூட்டிகை வடிகட்டலை இயக்கு
+	Hide the Smart Filters  ({key}-click: all layers)	சூட்டிகை வடிகட்டல்களை மறை ({key}-கிளிக்: அனைத்து அடுக்குகளும்)
+	Show the Smart Filters  ({key}-click: all layers)	சூட்டிகை வடிகட்டல்களைக் காட்டு ({key}-கிளிக்: அனைத்து அடுக்குகளும்)
 	Solid Color…	திட நிறம்…
 	Gradient…	நிற சாய்வு…
 	Pattern…	கோலம்…
@@ -4514,3 +4525,25 @@ shape	Appearance	தோற்றம்
 	The preference could not be saved: {error}	முன்னுரிமையைச் சேமிக்க முடியவில்லை: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	எச்சரிக்கை: எந்தப் பிக்சலும் 50%க்கு மேல் தேர்ந்தெடுக்கப்படவில்லை. தேர்வின் விளிம்புகள் தெரியாது.
 	We created a new layer with your edits to help you make changes without affecting the original content.	அசல் உள்ளடக்கத்தைப் பாதிக்காமல் மாற்றங்களைச் செய்ய உதவ, உங்கள் திருத்தங்களுடன் ஒரு புதிய அடுக்கை உருவாக்கினோம்.
+	Hue Cube	ஹியூ கனசதுரம்
+	Color Wheel	வண்ணச் சக்கரம்
+	RGB Sliders	RGB நழுவிகள்
+	HSB Sliders	HSB நழுவிகள்
+	CMYK Sliders	CMYK நழுவிகள்
+	Lab Sliders	Lab நழுவிகள்
+	Web Color Sliders	இணைய வண்ண நழுவிகள்
+	Contour library	வளைகோட்டு நூலகம்
+	Delete Contour	வளைகோட்டை நீக்கு
+	Load Contours…	வளைகோடுகளை ஏற்று…
+	Save Contours…	வளைகோடுகளைச் சேமி…
+	Replace Contours…	வளைகோடுகளை மாற்று…
+	Reset Contours	வளைகோடுகளை மீட்டமை
+	Contour "{name}" added to the contours	வளைகோடு \"{name}\" வளைகோடுகளுடன் சேர்க்கப்பட்டது
+	Baseline ("Standard")	அடிப்படை (\"தரநிலை\")
+	Baseline Optimized	அடிப்படை உகந்ததாக்கப்பட்டது
+	Format Options	வடிவமைப்பு விருப்பங்கள்
+	Image Options	பட விருப்பங்கள்
+	JPEG Options	JPEG விருப்பங்கள்
+	Scans	ஸ்கேன்கள்
+	Loaded settings from {name}	{name} இலிருந்து அமைப்புகள் ஏற்றப்பட்டன
+	Loaded settings from {name}; not applied: {ignored}	{name} இலிருந்து அமைப்புகள் ஏற்றப்பட்டன; பயன்படுத்தப்படவில்லை: {ignored}

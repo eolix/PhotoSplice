@@ -646,9 +646,42 @@ fn selective_row(r: i32, w: f32, c: vec3<f32>, relative: bool) -> vec3<f32> {
     return select(vec3(0.0), d * w, w > 0.0);
 }
 
-// compose::adjust::selective_color (ranges × CMYK percentages in LUT row 0). Written without
-// loops: FXC (D3D12) aborts compiling loops with dynamic indexing inside `adjust`'s switch.
+// compose::adjust::sc_hdr_encode, one channel: sRGB up to 1, above it the inverse of
+// v = 1 + 15 (bˣ − 1) / (b − 1), b = SC_HDR_BASE; negative values read as 0.
+fn sc_hdr_encode(v0: f32) -> f32 {
+    let v = max(v0, 0.0);
+    if (v <= 1.0) {
+        if (v <= 0.0031308) { return v * 12.92; }
+        return 1.055 * pow(v, 1.0 / 2.4) - 0.055;
+    }
+    let b = 21.108936;
+    return 1.0 + log(1.0 + (v - 1.0) * (b - 1.0) / 15.0) / log(b);
+}
+
+// compose::adjust::sc_hdr_decode, one channel.
+fn sc_hdr_decode(e: f32) -> f32 {
+    if (e <= 1.0) {
+        if (e <= 0.04045) { return e / 12.92; }
+        return pow((e + 0.055) / 1.055, 2.4);
+    }
+    let b = 21.108936;
+    return 1.0 + 15.0 * (pow(b, e - 1.0) - 1.0) / (b - 1.0);
+}
+
+// compose::adjust::selective_color (ranges × CMYK percentages in LUT row 0); in a 32-bit document
+// (F_HDR) on values encoded with headroom and not clipped (compose::adjust::selective_color_hdr).
 fn selective_color(c: vec3<f32>, relative: bool) -> vec3<f32> {
+    if ((op.flags & F_HDR) != 0u) {
+        let e = vec3(sc_hdr_encode(c.r), sc_hdr_encode(c.g), sc_hdr_encode(c.b)) * 0.5;
+        let o = (e - selective_delta(e, relative)) * 2.0;
+        return vec3(sc_hdr_decode(o.r), sc_hdr_decode(o.g), sc_hdr_decode(o.b));
+    }
+    return clamp(c - selective_delta(c, relative), vec3(0.0), vec3(1.0));
+}
+
+// The ink moves of every range (compose::adjust::selective_color_unclamped). Written without
+// loops: FXC (D3D12) aborts compiling loops with dynamic indexing inside `adjust`'s switch.
+fn selective_delta(c: vec3<f32>, relative: bool) -> vec3<f32> {
     let mx = max(max(c.r, c.g), c.b);
     let mn = min(min(c.r, c.g), c.b);
     let md = c.r + c.g + c.b - mx - mn;
@@ -661,7 +694,7 @@ fn selective_color(c: vec3<f32>, relative: bool) -> vec3<f32> {
     delta += selective_row(6, max((mn - 0.5) * 2.0, 0.0), c, relative);
     delta += selective_row(7, clamp(1.0 - abs(mx - 0.5) - abs(mn - 0.5), 0.0, 1.0), c, relative);
     delta += selective_row(8, max((0.5 - mx) * 2.0, 0.0), c, relative);
-    return clamp(c - delta, vec3(0.0), vec3(1.0));
+    return delta;
 }
 
 // Exposure on one channel (p = exposure scale, offset, gamma, transfer gamma). Per channel, not a
@@ -1632,14 +1665,25 @@ fn ra(p: vec2<i32>) -> f32 {
 }
 fn mout(v: f32) -> vec4<f32> { return vec4(v, 0.0, 0.0, 1.0); }
 
-// Map::shifted by whole pixels: p0 = (dx, dy, outside, invert (1 - a before shifting)).
+// One tap of fs_mshift's source: `outside` past the region, else A (1 - A when inverted).
+fn mshift_tap(s: vec2<i32>) -> f32 {
+    if (!inside(s, chunk.size)) { return op.p0.z; }
+    let v = textureLoad(tex_a, s, 0).r;
+    return select(v, 1.0 - v, op.p0.w > 0.5);
+}
+
+// Map::shifted: p0 = (dx, dy, outside, invert (1 - a before shifting)). A fractional shift (an
+// anti-aliased contour's ⅓ px, effects::CONTOUR_AA_SHIFT) blends the four taps as the CPU does.
 @fragment
 fn fs_mshift(in: VOut) -> @location(0) vec4<f32> {
-    let s = local(in.pos) - vec2<i32>(i32(op.p0.x), i32(op.p0.y));
-    if (!inside(s, chunk.size)) { return mout(op.p0.z); }
-    var v = textureLoad(tex_a, s, 0).r;
-    if (op.p0.w > 0.5) { v = 1.0 - v; }
-    return mout(v);
+    let f = floor(op.p0.xy);
+    let w = op.p0.xy - f;
+    let s = local(in.pos) - vec2<i32>(f);
+    let v00 = mshift_tap(s);
+    if (w.x == 0.0 && w.y == 0.0) { return mout(v00); }
+    let top = v00 * (1.0 - w.x) + mshift_tap(s - vec2(1, 0)) * w.x;
+    let bot = mshift_tap(s - vec2(0, 1)) * (1.0 - w.x) + mshift_tap(s - vec2(1, 1)) * w.x;
+    return mout(top * (1.0 - w.y) + bot * w.y);
 }
 
 // effects::dilate: inside (distance < 0) min(A + r, 1), else max(A, clamp(r + 0.5 - dist_outside));

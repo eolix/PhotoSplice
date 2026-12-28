@@ -1,11 +1,16 @@
 //! Photoshop contour preset files (`.shc`), the Layer Style dialog's Contour Editor Load/Save.
 //!
-//! Layout from Adobe's public "Photoshop File Formats Specification" (Additional File Formats ›
-//! Contours): a 4-byte type `8BFS`, a `u16` version (1) and a `u32` count of contours. Each
-//! contour is a `u32` version (1 or 2), a Unicode name, a `u16` point count and the points as two
-//! `u16`s each (vertical first, then horizontal). Version 2 then has one boolean byte per point
-//! ("whether the point is continuous"); both versions end with a 4-byte minimum and maximum
-//! input range. All values are big-endian.
+//! Layout from the public "Photoshop File Formats Specification" (Additional File Formats ›
+//! Contours), corrected against the contour files Reference 2027 ships (`Contours.shc`,
+//! `Default Contours.shc`: 30 and 12 contours, each read exactly to the end): a 4-byte type
+//! `8BFS`, a `u16` version (1) and a `u32` count of contours. Each contour is a `u32` version (1
+//! or 2), a Unicode name, a `u16` the spec leaves out (2 in every contour Reference wrote), a `u16`
+//! point count and the points as two `u16`s each (vertical first, then horizontal). Version 2
+//! then has one byte per point, 1 where the curve passes smoothly through it and 0 at a corner
+//! (Reference's Sawtooth 1: 0 at its three teeth; Rounded Steps: 0 at each step's corner; the
+//! rounded Cone: 1 throughout); both versions end with an 8-byte input range (zeros in
+//! Reference's files). All values are big-endian. Version 1 is
+//! assumed to share the layout (no file of it was at hand).
 //!
 //! The spec leaves two details open, handled defensively:
 //! - The name is read like the spec's other Unicode strings (a `u32` UTF-16 code-unit count that
@@ -95,6 +100,8 @@ pub fn parse(data: &[u8]) -> Result<Vec<ShcContour>> {
             return Err(PsdError::invalid(format!("unknown contour version {v}")));
         }
         let name = read_name(&mut r)?;
+        // The field the spec leaves out (2 in Reference's files).
+        r.u16()?;
         let n = usize::from(r.u16()?);
         r.check_count(n as u64, if v == 2 { 5 } else { 4 })?;
         if n > MAX_POINTS {
@@ -138,6 +145,7 @@ pub fn write(contours: &[ShcContour]) -> Result<Vec<u8>> {
             out.put_u16(u);
         }
         out.put_u16(0);
+        out.put_u16(2);
         out.put_u16(n);
         let level = |v: f32| if v.is_finite() { v.round().clamp(0.0, 255.0) as u16 } else { 0 };
         for p in &c.points {
@@ -148,7 +156,7 @@ pub fn write(contours: &[ShcContour]) -> Result<Vec<u8>> {
             out.put_u8(u8::from(p.continuous));
         }
         out.put_u32(0);
-        out.put_u32(255);
+        out.put_u32(0);
     }
     Ok(out)
 }
@@ -180,6 +188,7 @@ mod tests {
         v1.put_u16(u16::from(b'O'));
         v1.put_u16(u16::from(b'K'));
         v1.put_u16(0);
+        v1.put_u16(2);
         v1.put_u16(2);
         for v in [0u16, 0, 255, 255] {
             v1.put_u16(v);
@@ -239,6 +248,7 @@ mod tests {
             v.put_u16(u16::from(b'c'));
         }
         v.put_u16(0);
+        v.put_u16(2);
         v.put_u16(1);
         v.put_u16(7);
         v.put_u16(9);

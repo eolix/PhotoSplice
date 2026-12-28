@@ -2363,6 +2363,24 @@ fn type_sections(app: &mut PhotospliceApp, ui: &mut egui::Ui, character: bool, p
         if crate::widgets::checkbox(ui, &mut hy, "Hyphenate").changed() {
             apply(app, ui.ctx(), json!({"hyphenate": hy}));
         }
+        // Paragraph direction (Reference's Paragraph panel with its Middle Eastern features):
+        // Auto follows the first strong character.
+        use photosplice_doc::text::TextDirection as D;
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = crate::props_layout::LABEL_GAP;
+            ui.label(egui::RichText::new(tl!("Direction")).color(t.text_dim));
+            let mut cur = para.direction;
+            let opts = [(D::Auto, "Auto"), (D::Ltr, "Left to Right"), (D::Rtl, "Right to Left")];
+            let dd_w = (ui.available_width() - 4.0).clamp(60.0, 160.0);
+            if crate::widgets::dropdown(ui, "props-para-direction", &mut cur, &opts, dd_w) {
+                let key = match cur {
+                    D::Auto => "auto",
+                    D::Ltr => "ltr",
+                    D::Rtl => "rtl",
+                };
+                apply(app, ui.ctx(), json!({"direction": key}));
+            }
+        });
         ui.add_space(ROW_GAP);
     }
 }

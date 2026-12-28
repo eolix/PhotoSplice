@@ -273,6 +273,35 @@ fn move_path_frame(frame: &mut E, delta: Affine) -> Option<()> {
     Some(())
 }
 
+/// Sets a path frame's range and side to `layer`'s when they differ from what the frame read as
+/// (`was`): its start (Reference's X), end (its O) or side moved here. A frame read the same way
+/// is left as it is, an unset range included.
+fn set_path_range(frame: &mut E, layer: &TextLayer, was: Option<&TextPath>) -> Option<()> {
+    let Some(now) = layer.path.as_ref().filter(|_| frame.path(&["0", "2", "0"]).and_then(E::as_i64) == Some(2)) else { return Some(()) };
+    let near = |a: f32, b: f32| (a - b).abs() < 1e-4;
+    let same = was.is_some_and(|w| {
+        near(w.start, now.start)
+            && w.below == now.below
+            && match (w.end, now.end) {
+                (None, None) => true,
+                (Some(a), Some(b)) => near(a, b),
+                _ => false,
+            }
+    });
+    if same {
+        return Some(());
+    }
+    let (_, [from, to]) = psd_text_path(layer)?;
+    let settings = frame.get_mut("0")?.get_mut("2")?;
+    settings.set("6", E::Array(vec![E::Real(from), E::Real(to)]));
+    if now.below {
+        settings.set("11", E::Dict(vec![("2".into(), E::Int(4)), ("22".into(), E::Real(0.025))]));
+    } else if let E::Dict(items) = settings {
+        items.retain(|(k, _)| k != "11");
+    }
+    Some(())
+}
+
 /// The transform change between two `TySh`s: `written`'s transform after `original`'s inverse.
 fn tysh_delta(original: &[u8], written: &[u8]) -> Option<Affine> {
     let (a, b) = (parse_tysh(original)?.transform, parse_tysh(written)?.transform);
@@ -312,7 +341,7 @@ fn refresh_box_frame(txt2: &mut E, index: usize, original: &[u8], written: &[u8]
 /// template fits.
 pub fn append_txt2(txt2: &mut E, pristine: &E, layer: &TextLayer, templates: &[&[u8]], written: &[u8], dpi: f32) -> Option<usize> {
     let index = txt2.path(&["1", "1"]).and_then(E::as_array)?.len();
-    if text_index(written) != Some(i64::try_from(index).ok()?) {
+    if text_index(written) != Some(i64::try_from(index).ok()?) || matches!(layer.shape, TextShape::Path { .. }) {
         return None;
     }
     let boxed = matches!(layer.shape, TextShape::Box { .. });
@@ -507,9 +536,20 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
         .collect();
     let (first, last) = (segments.first()?[0], segments.last()?[3]);
     let closed = (first[0] - last[0]).abs() < 1e-3 && (first[1] - last[1]).abs() < 1e-3;
-    let mut path = TextPath { segments, closed, start: 0.0 };
-    // The first glyph's position, projected onto the path. Positions are offset by the line's
-    // ascent on both axes in the files seen (path-circle.psd); the nearer reading wins.
+    let mut path = TextPath { segments, closed, ..Default::default() };
+    // The frame's range (`/0 /2 /6`, `[from, to]` in Bézier parameter: segment index plus the
+    // parameter within it) starts the text; `-1` when unset (Reference 28, kit 94).
+    let range = reals(frame.path(&["0", "2", "6"]));
+    if let (Some(sampler), Some(&from)) = (crate::path::PathSampler::new(&path), range.first())
+        && from >= 0.0
+        && let Some(s) = sampler.param_length(from as f32)
+    {
+        path.start = s / sampler.length();
+        path.end = range.get(1).and_then(|&to| range_end(&sampler, from as f32, to as f32));
+        return Some(path);
+    }
+    // Otherwise the first glyph's position, projected onto the path. Positions are offset by the
+    // line's ascent on both axes in the files seen (path-circle.psd); the nearer reading wins.
     if let (Some(sampler), Some(glyphs)) = (crate::path::PathSampler::new(&path), view.and_then(|v| find_with(v, "21", 0)).and_then(|g| g.get("21"))) {
         let (xs, ys) = (reals(glyphs.get("1")), reals(glyphs.get("2")));
         let ascent = view.and_then(|v| find_with(v, "14", 0)).and_then(|l| l.get("14")).and_then(E::as_f64).unwrap_or(0.0);
@@ -526,6 +566,110 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
     Some(path)
 }
 
+/// Type on a path as a PSD path frame holds it: the layer's path (its own `TextShape::Path`, or
+/// one read from a file) as cubic segments in text space, and the frame's range (`/0 /2 /6`):
+/// where the text starts and ends, in Bézier parameter (segment index plus the parameter within
+/// it). Reference 28 ends an open path's text at the path's end and a closed path's one turn
+/// after its start (kit 94). An open path's start before its beginning is clamped there. Flipped
+/// type hangs below the path ([`TextPath::below`]). `None` for other type, vertical path type
+/// (its PSD form is unmeasured) and paths without length.
+pub(crate) fn psd_text_path(layer: &TextLayer) -> Option<(TextPath, [f64; 2])> {
+    if layer.orientation == Orientation::Vertical {
+        return None;
+    }
+    let mut path = crate::path::shape_path(&layer.shape).or_else(|| layer.path.clone())?;
+    let sampler = crate::path::PathSampler::new(&path)?;
+    let n = sampler.segment_count();
+    if n != path.segments.len() {
+        return None;
+    }
+    let len = sampler.length();
+    let s = if path.start.is_finite() { path.start * len } else { 0.0 };
+    let s = if path.closed { s.rem_euclid(len) } else { s.clamp(0.0, len) };
+    let from = f64::from(sampler.length_param(s)?);
+    path.start = s / len;
+    // The end (Reference's O) in parameter: past the start, a turn at most on a closed path.
+    let default_to = if path.closed { from + n as f64 } else { n as f64 };
+    let to = match path.end.filter(|e| e.is_finite()) {
+        Some(e) if path.closed => {
+            let span = (e - path.start) * len;
+            if span >= len || span <= 0.0 {
+                default_to
+            } else {
+                let t = f64::from(sampler.length_param(s + span)?);
+                if t <= from { t + n as f64 } else { t }
+            }
+        }
+        Some(e) => f64::from(sampler.length_param((e * len).clamp(s, len))?),
+        None => default_to,
+    };
+    Some((path, [from, to]))
+}
+
+/// The path frame (a `Txt2 /0 /8 /0` entry of kind 2) of path type, as Reference 28 writes it
+/// (kit 94): the segments in document space through the layer's `transform` (four points each),
+/// the document → text matrix and the range ([`psd_text_path`]).
+fn path_frame(layer: &TextLayer, transform: Affine) -> Option<E> {
+    let (path, [from, to]) = psd_text_path(layer)?;
+    let to_text = transform.inverse()?;
+    let points: Vec<E> = path
+        .segments
+        .iter()
+        .flatten()
+        .flat_map(|p| {
+            let q = transform.apply(Point::new(f64::from(p[0]), f64::from(p[1])));
+            [E::Real(q.x), E::Real(q.y)]
+        })
+        .collect();
+    if !points.iter().all(|v| v.as_f64().is_some_and(f64::is_finite)) || !to_text.m.iter().all(|v| v.is_finite()) {
+        return None;
+    }
+    let mut settings = E::Dict(vec![
+        ("0".into(), E::Int(2)),
+        ("2".into(), E::Array(to_text.m.iter().map(|v| E::Real(*v)).collect())),
+        ("6".into(), E::Array(vec![E::Real(from), E::Real(to)])),
+    ]);
+    // Flipped type's frame, as Reference 28 wrote it (kit 94). Reference reads the side from
+    // here, not from `TySh`'s `TxPT` (kit 97: with `/11` the type hangs below whichever `TxPT`
+    // says; without it, `TxBo` alone doesn't).
+    if path.below {
+        settings.set("11", E::Dict(vec![("2".into(), E::Int(4)), ("22".into(), E::Real(0.025))]));
+    }
+    let frame = E::Dict(vec![("1".into(), E::Dict(vec![("0".into(), E::Array(points))])), ("2".into(), settings)]);
+    Some(E::Dict(vec![("0".into(), frame)]))
+}
+
+/// The bounds `[l, t, r, b]` of a `TextShape::Path`'s curve in document space, which Reference
+/// writes as the type's `BoxBounds` (kit 94: the frame's space).
+fn path_box_bounds(layer: &TextLayer) -> Option<[f32; 4]> {
+    if !matches!(layer.shape, TextShape::Path { .. }) {
+        return None;
+    }
+    let (path, _) = psd_text_path(layer)?;
+    let sampler = crate::path::PathSampler::new(&path)?;
+    let mut b = [f32::INFINITY, f32::INFINITY, f32::NEG_INFINITY, f32::NEG_INFINITY];
+    for p in sampler.points() {
+        let q = layer.transform.apply(Point::new(f64::from(p[0]), f64::from(p[1])));
+        let (x, y) = (q.x as f32, q.y as f32);
+        b = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)];
+    }
+    b.iter().all(|v| v.is_finite()).then_some(b)
+}
+
+/// Where a path frame's range ending at Bézier parameter `to` (starting at `from`) ends the text,
+/// as a fraction of the path's length ([`TextPath::end`]); `None` at the path's end (an open
+/// path's last parameter, or one turn of a closed path past `from`, as Reference writes them) or
+/// for a range that doesn't run forward.
+fn range_end(sampler: &crate::path::PathSampler, from: f32, to: f32) -> Option<f32> {
+    let n = sampler.segment_count() as f32;
+    let len = sampler.length();
+    if !to.is_finite() || to <= from || to - from >= n - 1e-4 || (!sampler.is_closed() && to >= n - 1e-4) {
+        return None;
+    }
+    let (a, b) = (sampler.param_length(from)?, sampler.param_length(to)?);
+    Some((a + (b - a).rem_euclid(len)) / len)
+}
+
 /// Updates the document's `Txt2` (parsed) for a type layer edited since it was read as
 /// `original` (its `TySh` then) and now `written`, so Reference keeps what only `Txt2` holds
 /// (text on a path, optical kerning…) instead of rebuilding the layer from `TySh`: the object's
@@ -537,6 +681,10 @@ fn txt2_text_path(txt2: &E, object: &E) -> Option<TextPath> {
 /// matched: not the layer's text as read, a changed attribute `Txt2` keys aren't known for, a
 /// font not in its font list, a paragraph style its runs don't have, several views.
 pub fn patch_txt2(txt2: &mut E, layer: &TextLayer, original: &[u8], written: &[u8], dpi: f32) -> bool {
+    // Path type set here needs a path frame: the block is made again ([`fresh::new_txt2`]).
+    if matches!(layer.shape, TextShape::Path { .. }) {
+        return false;
+    }
     let mut next = txt2.clone();
     // Older Reference's objects (`/DocumentObjects /TextObjects`), which it re-renders from when
     // the block has them: a stale copy there brings the old text or style back on reopen.
@@ -560,11 +708,16 @@ pub fn patch_txt2(txt2: &mut E, layer: &TextLayer, original: &[u8], written: &[u
     if refresh_box_frame(&mut next, index, original, written).is_none() {
         return false;
     }
-    // A moved path-text layer takes its path with it.
-    let frame = next.path(&["1", "1"]).and_then(E::as_array).and_then(|o| o.get(index)).and_then(object_frame);
+    // A moved path-text layer takes its path with it, and its start, end and side as now set.
+    let read_object = next.path(&["1", "1"]).and_then(E::as_array).and_then(|o| o.get(index));
+    let frame = read_object.and_then(object_frame);
+    let was = read_object.and_then(|o| txt2_text_path(&next, o));
     let moved = match (frame, tysh_delta(original, written)) {
         (Some(f), Some(delta)) => match next.get_mut("0").and_then(|v| v.get_mut("8")).and_then(|v| v.get_mut("0")) {
-            Some(E::Array(frames)) => frames.get_mut(f).and_then(|fr| move_path_frame(fr, delta)),
+            Some(E::Array(frames)) => frames.get_mut(f).and_then(|fr| {
+                move_path_frame(fr, delta)?;
+                set_path_range(fr, layer, was.as_ref())
+            }),
             _ => None,
         },
         (None, _) => Some(()),
@@ -1091,6 +1244,10 @@ pub fn apply_txt2(layer: &mut TextLayer, tysh: &[u8], txt2: &E) {
     }
     if let Some(object) = txt2.path(&["1", "1"]).and_then(E::as_array).and_then(|a| a.get(index)) {
         layer.path = txt2_text_path(txt2, object);
+        // Flipped type hangs below its path (`TxPT` `TxBo`, Reference 28 kit 94).
+        if let (Some(p), Some(t)) = (layer.path.as_mut(), parse_tysh(tysh)) {
+            p.below = enum_value(&t.text, "TxPT").as_deref() == Some("TxBo");
+        }
     }
     let Some(style_runs) = model.path(&["6", "0"]).and_then(E::as_array) else {
         return;
@@ -2231,8 +2388,10 @@ pub fn build_engine_data(layer: &TextLayer, template: Option<E>, dpi: f32) -> E 
         dict.set("UseFractionalGlyphWidths", E::Bool(true));
     }
     let (shape_type, box_bounds) = match layer.shape {
-        // PSD path type is not written yet: the layer saves as point text.
-        TextShape::Point | TextShape::Path { .. } => (0, None),
+        // Path type is a box around its curve, in document space, as Reference writes it (kit
+        // 94); the path itself is only in `Txt2`. Path type PSD can't hold saves as point text.
+        TextShape::Path { .. } => path_box_bounds(layer).map_or((0, None), |b| (1, Some(b))),
+        TextShape::Point => (0, None),
         TextShape::Box { x, y, width, height } => (1, Some([x, y, x + width, y + height])),
     };
     let mut photoshop = E::Dict(vec![("ShapeType".into(), E::Int(shape_type))]);
@@ -2361,6 +2520,15 @@ pub fn build_tysh(layer: &TextLayer, dpi: f32, ink: Option<[f32; 4]>) -> Vec<u8>
             },
         ),
     );
+    // Path type says so (`TxPT` type on, `TxPR` its direction; Reference 28 writes them before
+    // `TxMP`, on path type only); other type has neither.
+    text.items.retain(|(k, _)| !k.is("TxPT") && !k.is("TxPR"));
+    if let Some((path, _)) = psd_text_path(layer) {
+        let at = text.items.iter().position(|(k, _)| k.is("TxMP") || k.is("bounds")).unwrap_or(text.items.len());
+        text.items.insert(at, (Id::new("TxPR"), enumv("TxPR", "TxCW")));
+        let side = if path.below { "TxBo" } else { "TxTo" };
+        text.items.insert(at, (Id::new("TxPT"), enumv("TxPT", side)));
+    }
     // Point text without a layout to measure (a move with a missing font) keeps the bounds it
     // had: they are in text space, and Photoshop lays warped type out against them.
     let old_rect = |key: &str| -> Option<[f32; 4]> {

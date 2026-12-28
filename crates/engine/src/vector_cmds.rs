@@ -1183,7 +1183,10 @@ fn path_to_selection(s: &mut Session, p: &Value) -> Result<Value> {
     let aa = p.get("antiAlias").and_then(Value::as_bool).unwrap_or(true);
     let mode = SelectionMode::parse(p.get("mode").and_then(Value::as_str).unwrap_or("replace"));
     let area = s.active().ok_or(EngineError::NoDocument)?.doc.bounds();
-    let mut mask = vector::fill_rasterizer(&path, vector::DEFAULT_TOLERANCE).render(area);
+    // Make Selection rasterizes the path as a vector mask is (chords and Reference's
+    // anti-aliasing samples: temp kit 87, Reference 2027, circles, an ellipse, a 30° square and
+    // an axis rectangle at a quarter pixel: 0–45 pixels off where exact coverage was 16–598).
+    let mut mask = vector::area_rasterizer(&path).render(area);
     if !aa {
         for v in &mut mask {
             *v = if *v >= 0.5 { 1.0 } else { 0.0 };
@@ -1228,7 +1231,8 @@ fn path_fill(s: &mut Session, p: &Value) -> Result<Value> {
     let id = layer_id(s, p)?;
     s.edit("Fill Path", |doc, _| {
         let area = doc.bounds();
-        let r = vector::fill_rasterizer(&path, vector::DEFAULT_TOLERANCE);
+        // As Make Selection does (`path_to_selection`).
+        let r = vector::area_rasterizer(&path);
         // The feather reaches 3σ = 3 × radius (σ = radius, as in Photoshop), plus a pixel.
         let feather_pad = (feather.ceil() as i32).saturating_mul(3).saturating_add(1);
         let area = r.pixel_bounds().map_or(area, |b| b.inflate(feather_pad).intersect(&area));

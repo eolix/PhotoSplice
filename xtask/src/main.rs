@@ -5,6 +5,7 @@
 
 mod corpus;
 mod corpus_pins;
+mod i18n;
 mod ico;
 mod layers;
 mod perf;
@@ -41,6 +42,9 @@ commands:
                   check perf/budgets.toml and perf/baseline.json (non-zero on a broken budget or regression)
   scorecard [--check]
                   regenerate docs/scorecard.md (--check: fail if it is stale)
+  i18n [--missing <code>]
+                  how much of the interface each catalogue translates (tl! strings); --missing lists
+                  what one language (e.g. de) still lacks
   version [set X.Y.Z[-pre]]
                   print the workspace version, or set it (Cargo.toml + Cargo.lock)
   upstream status [--fetch] [--all] | port <sha> | skip <sha> <reason> | pin
@@ -64,6 +68,7 @@ fn main() -> ExitCode {
         Some("scorecard") => scorecard::run(&root(), &rest),
         Some("version") => version::run(&root(), &rest),
         Some("ico") => ico::run(&rest),
+        Some("i18n") => i18n::run(&root(), &rest),
         Some("upstream") => upstream::run(&root(), &rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");

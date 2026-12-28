@@ -275,6 +275,17 @@
 	Disable Smart Filters	ปิดใช้งานตัวกรองอัจฉริยะ
 	Delete Filter Mask	ลบหน้ากากกรอง
 	Disable Filter Mask	ปิดใช้งานหน้ากากกรอง
+	Filter mask	หน้ากากกรอง
+	Blending Options ({name})	ตัวเลือกการผสม ({name})
+	Delete Smart Filter	ลบตัวกรองอัจฉริยะ
+	Disable Smart Filter	ปิดใช้งานตัวกรองอัจฉริยะ
+	Double-click to edit the smart filter's blending options	ดับเบิลคลิกเพื่อแก้ไขตัวเลือกการผสมของตัวกรองอัจฉริยะ
+	Edit Smart Filter Blending Options…	แก้ไขตัวเลือกการผสมของตัวกรองอัจฉริยะ…
+	Edit Smart Filter…	แก้ไขตัวกรองอัจฉริยะ…
+	Enable Filter Mask	เปิดใช้งานหน้ากากกรอง
+	Enable Smart Filter	เปิดใช้งานตัวกรองอัจฉริยะ
+	Hide the Smart Filters  ({key}-click: all layers)	ซ่อนตัวกรองอัจฉริยะ ({key}-click: ทุกเลเยอร์)
+	Show the Smart Filters  ({key}-click: all layers)	แสดงตัวกรองอัจฉริยะ ({key}-click: ทุกเลเยอร์)
 	Solid Color…	สีทึบ…
 	Gradient…	ไล่ระดับ…
 	Pattern…	ลวดลาย…
@@ -4514,3 +4525,25 @@ shape	Appearance	ลักษณะปรากฏ
 	The preference could not be saved: {error}	ไม่สามารถบันทึกค่ากำหนดได้: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	คำเตือน: ไม่มีพิกเซลใดถูกเลือกมากกว่า 50% ขอบของการเลือกจะไม่ปรากฏให้เห็น
 	We created a new layer with your edits to help you make changes without affecting the original content.	เราได้สร้างเลเยอร์ใหม่ที่มีการแก้ไขของคุณ เพื่อช่วยให้คุณทำการเปลี่ยนแปลงได้โดยไม่กระทบเนื้อหาต้นฉบับ
+	Hue Cube	คิวบ์ฮิว (Hue Cube)
+	Color Wheel	วงล้อสี
+	RGB Sliders	แถบเลื่อน RGB
+	HSB Sliders	แถบเลื่อน HSB
+	CMYK Sliders	แถบเลื่อน CMYK
+	Lab Sliders	แถบเลื่อน Lab
+	Web Color Sliders	แถบเลื่อนสีเว็บ
+	Contour library	ไลบรารีเส้นโค้ง
+	Delete Contour	ลบเส้นโค้ง
+	Load Contours…	โหลดเส้นโค้ง…
+	Save Contours…	บันทึกเส้นโค้ง…
+	Replace Contours…	แทนที่เส้นโค้ง…
+	Reset Contours	รีเซ็ตเส้นโค้ง
+	Contour "{name}" added to the contours	เพิ่มเส้นโค้ง \"{name}\" ลงในเส้นโค้งแล้ว
+	Baseline ("Standard")	เบสไลน์ (\"มาตรฐาน\")
+	Baseline Optimized	เบสไลน์ที่ปรับให้เหมาะสม
+	Format Options	ตัวเลือกรูปแบบ
+	Image Options	ตัวเลือกรูปภาพ
+	JPEG Options	ตัวเลือก JPEG
+	Scans	การสแกน
+	Loaded settings from {name}	โหลดการตั้งค่าจาก {name} แล้ว
+	Loaded settings from {name}; not applied: {ignored}	โหลดการตั้งค่าจาก {name} แล้ว; ไม่ได้นำไปใช้: {ignored}

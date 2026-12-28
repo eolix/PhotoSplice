@@ -275,6 +275,17 @@
 	Disable Smart Filters	Деактивиране Смарт Филтри
 	Delete Filter Mask	Изтрий Филтър Маска
 	Disable Filter Mask	Деактивиране Филтърна Маска
+	Filter mask	Филтърна маска
+	Blending Options ({name})	Опции за смесване ({name})
+	Delete Smart Filter	Изтрий смарт филтъра
+	Disable Smart Filter	Деактивиране на смарт филтъра
+	Double-click to edit the smart filter's blending options	Щракнете двукратно, за да редактирате опциите за смесване на смарт филтъра
+	Edit Smart Filter Blending Options…	Редактиране на опциите за смесване на смарт филтъра…
+	Edit Smart Filter…	Редактиране на смарт филтъра…
+	Enable Filter Mask	Активиране на филтърната маска
+	Enable Smart Filter	Активиране на смарт филтъра
+	Hide the Smart Filters  ({key}-click: all layers)	Скриване на смарт филтрите ({key}-щракване: всички слоеве)
+	Show the Smart Filters  ({key}-click: all layers)	Показване на смарт филтрите ({key}-щракване: всички слоеве)
 	Solid Color…	Плътен цвят…
 	Gradient…	Градиент…
 	Pattern…	Шарка…
@@ -4514,3 +4525,25 @@ shape	Appearance	Външен вид
 	The preference could not be saved: {error}	Предпочитанието не можа да бъде запазено: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Предупреждение: Няма пиксели, избрани с повече от 50%. Краищата на избора няма да се виждат.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Създадохме нов слой с вашите редакции, за да можете да правите промени, без да засягате оригиналното съдържание.
+	Hue Cube	Цветови куб
+	Color Wheel	Цветово колело
+	RGB Sliders	RGB плъзгачи
+	HSB Sliders	HSB плъзгачи
+	CMYK Sliders	CMYK плъзгачи
+	Lab Sliders	Lab плъзгачи
+	Web Color Sliders	Плъзгачи за уеб цветове
+	Contour library	Библиотека с контури
+	Delete Contour	Изтриване на контур
+	Load Contours…	Зареждане на контури…
+	Save Contours…	Запазване на контури…
+	Replace Contours…	Замяна на контури…
+	Reset Contours	Нулиране на контурите
+	Contour "{name}" added to the contours	Контурът „{name}“ е добавен към контурите
+	Baseline ("Standard")	Базова линия („Стандартна“)
+	Baseline Optimized	Оптимизирана базова линия
+	Format Options	Опции за формат
+	Image Options	Опции за изображение
+	JPEG Options	Опции за JPEG
+	Scans	Сканирания
+	Loaded settings from {name}	Настройките са заредени от {name}
+	Loaded settings from {name}; not applied: {ignored}	Настройките са заредени от {name}; не са приложени: {ignored}

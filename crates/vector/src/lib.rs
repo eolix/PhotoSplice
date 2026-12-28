@@ -38,7 +38,7 @@ use photosplice_raster::Surface;
 
 pub mod gradient;
 
-pub use flatten::{Polyline, flatten_path, flatten_subpath};
+pub use flatten::{Polyline, REFERENCE_FLATNESS, flatten_path, flatten_path_reference, flatten_subpath};
 pub use raster::Rasterizer;
 pub use stroke::{StrokeStyle, stroke_polygons};
 
@@ -58,14 +58,27 @@ pub fn fill_rasterizer(path: &Path, tol: f64) -> Rasterizer {
     r
 }
 
+/// Compiles the area of `path` as Reference rasterizes a vector mask or a shape's fill: as
+/// [`fill_rasterizer`], its curves flattened by [`flatten_path_reference`] and its coverage point
+/// sampled ([`raster::SAMPLES_X`]).
+pub fn area_rasterizer(path: &Path) -> Rasterizer {
+    let mut r = Rasterizer::new(path.inverted);
+    let polys: Vec<Vec<(f64, f64)>> = flatten_path_reference(path).into_iter().map(|l| l.pts).collect();
+    for c in path.components() {
+        r.push_component(polys.get(c.clone()).unwrap_or_default(), path.effective_op(c.start), path.fill_rule);
+    }
+    r.sort_edges();
+    r.sampled()
+}
+
 /// Compiles the stroke outline of `path` (all subpaths, one non-zero component).
 pub fn stroke_rasterizer(path: &Path, style: &StrokeStyle, tol: f64) -> Rasterizer {
     // Stroke outlines tolerate a coarser flattening than fills (the offset hides chord error).
-    let lines = flatten_path(path, (tol * 4.0).min(style.width.max(0.01) * 0.1).max(1e-3));
+    let lines = flatten_path_reference(path);
     let polys = stroke_polygons(&lines, style, tol);
     let mut r = Rasterizer::new(false);
     r.add_component(&polys, PathOp::Combine, FillRule::NonZero);
-    r
+    r.sampled()
 }
 
 /// Stroke geometry for a shape stroke (dash lengths are multiples of the width in the model).
@@ -81,9 +94,10 @@ pub fn stroke_style(s: &ShapeStroke) -> StrokeStyle {
     }
 }
 
-/// Fill coverage of `path` over `rect` (row-major, `0..=1`).
+/// Fill coverage of `path` over `rect` (row-major, `0..=1`), as Reference rasterizes it
+/// ([`area_rasterizer`]).
 pub fn path_coverage(path: &Path, rect: Rect) -> Vec<f32> {
-    fill_rasterizer(path, DEFAULT_TOLERANCE).render(rect)
+    area_rasterizer(path).render(rect)
 }
 
 enum MaskGeometry {
@@ -103,10 +117,10 @@ impl CompiledVectorMask {
         let geometry = if !m.enabled {
             MaskGeometry::Constant(1.0)
         } else if m.path.is_empty() {
-            // An empty Photoshop vector mask reveals all, unlike an empty fill path.
+            // An empty Reference vector mask reveals all, unlike an empty fill path.
             MaskGeometry::Constant(if m.path.inverted { 0.0 } else { 1.0 })
         } else {
-            MaskGeometry::Path(fill_rasterizer(&m.path, DEFAULT_TOLERANCE))
+            MaskGeometry::Path(area_rasterizer(&m.path))
         };
         Self { geometry, density: (m.enabled && m.density < 1.0).then(|| m.density.clamp(0.0, 1.0)) }
     }
@@ -538,7 +552,7 @@ impl CompiledShape {
             Some(b) if !path.inverted => b,
             _ => cb,
         };
-        let area = fill_rasterizer(path, tol);
+        let area = area_rasterizer(path);
         let mut bounds = None;
         let fill = shape.fill.as_ref().map(|f| {
             // Density and Feather soften the fill only (the path is its vector mask); the stroke
@@ -715,7 +729,8 @@ pub fn fill_path(shape: &ShapeLayer) -> Path {
 /// A shape's path under Align Edges: what it draws (the path, or the outline of a centre or
 /// outside stroke, which reaches past it) snapped to the pixel grid, the path moved with it.
 fn aligned_path(shape: &ShapeLayer, tol: f64) -> Path {
-    let mut extent = align::tight_bounds(&shape.path);
+    let curve = align::tight_bounds(&shape.path);
+    let mut extent = curve;
     let all_closed = shape.path.subpaths.iter().all(|s| s.closed);
     if let Some(s) = shape.stroke.as_ref().filter(|s| s.width > 0.0 && s.opacity > 0.0 && !(all_closed && s.align == StrokeAlign::Inside)) {
         let mut st = stroke_style(s);
@@ -723,14 +738,29 @@ fn aligned_path(shape: &ShapeLayer, tol: f64) -> Path {
             st.width *= 2.0;
         }
         let lines = flatten_path(&shape.path, tol);
+        let mut outline: Option<(f64, f64, f64, f64)> = None;
         for p in stroke_polygons(&lines, &st, tol).iter().flatten() {
             if p.0.is_finite() && p.1.is_finite() {
-                extent = Some(match extent {
+                outline = Some(match outline {
                     Some((x0, y0, x1, y1)) => (x0.min(p.0), y0.min(p.1), x1.max(p.0), y1.max(p.1)),
                     None => (p.0, p.1, p.0, p.1),
                 });
             }
         }
+        // Where the flattened outline only grazes the curve's own extent pushed out by the
+        // stroke's reach, that exact value is the edge: the joins between flattening chords
+        // overshoot it by a hair, which rounded a 1 px centre stroke on an ellipse at x = 40
+        // onto column 39 where Reference draws it on 40 (kit 94 closed path text). Miter tips
+        // and caps stand further off and keep their own extent.
+        let reach = st.width / 2.0;
+        let exact = |o: f64, c: f64| if (o - c).abs() < 1e-2 { c } else { o };
+        if let Some((o, c)) = outline.zip(curve) {
+            outline = Some((exact(o.0, c.0 - reach), exact(o.1, c.1 - reach), exact(o.2, c.2 + reach), exact(o.3, c.3 + reach)));
+        }
+        extent = match (extent, outline) {
+            (Some(a), Some(b)) => Some((a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))),
+            (a, b) => a.or(b),
+        };
     }
     match extent.and_then(align::align_transform) {
         Some(a) => shape.path.transform(&a),

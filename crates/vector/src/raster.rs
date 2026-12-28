@@ -68,7 +68,23 @@ pub struct Rasterizer {
     bounds: Option<(f64, f64, f64, f64)>,
     /// Every component combines and none is inverted: inside = any component inside.
     union_only: bool,
+    /// Coverage by point sampling ([`SAMPLES_X`] × [`SAMPLES_Y`] per pixel), as Reference
+    /// renders vector masks and shapes, instead of exact area.
+    sampled: bool,
 }
+
+/// Columns of Reference's anti-aliasing grid: a pixel is sampled at `(i + ½) / 17` across and
+/// `(j + ½) / 15` down, 255 samples, so its coverage is a whole 8-bit level (Reference 2027,
+/// axis-aligned shape fills, strokes and vector masks with edges at 0.1 … 0.9 of a pixel: every
+/// vertical edge's coverage a multiple of 1/17, every horizontal one of 1/15, the counts those
+/// sample centres give; the ±0.01 "noise" an exactly computed angled edge showed is this grid).
+pub const SAMPLES_X: usize = 17;
+/// Rows of Reference's anti-aliasing grid (see [`SAMPLES_X`]).
+pub const SAMPLES_Y: usize = 15;
+
+/// Most crossings one sample row of [`Rasterizer::render_into`]'s sampled mode evaluates; a
+/// hostile row past it falls back to exact area coverage.
+const MAX_SAMPLE_ROW_EDGES: usize = 1 << 16;
 
 impl Rasterizer {
     /// Empty rasterizer (renders nothing, or everything when `inverted`: the final result is
@@ -145,6 +161,27 @@ impl Rasterizer {
         self.inverted
     }
 
+    /// Renders coverage by point sampling, as Reference does ([`SAMPLES_X`]): for vector masks
+    /// and shapes. The edges' ends are held to 1/4096 px, which settles a sample lying on an
+    /// edge as Reference does for a path stored a hair off it (edges at 20.1 … 20.75 of a
+    /// pixel: all as Reference; at 20.9 one sample row off, as with every grid tried).
+    pub fn sampled(mut self) -> Self {
+        self.sampled = true;
+        let q = |v: f64| (v * 4096.0).round() / 4096.0;
+        for e in &mut self.edges {
+            let (x1, y0, y1) = (e.x_at(e.y1), q(e.y0), q(e.y1));
+            let x0 = q(e.x0);
+            let x1 = q(x1);
+            e.x0 = x0;
+            e.y0 = y0;
+            e.y1 = y1;
+            e.dxdy = if y1 > y0 { (x1 - x0) / (y1 - y0) } else { 0.0 };
+        }
+        self.edges.retain(|e| e.y1 > e.y0);
+        self.edges.sort_by(|a, b| a.y0.total_cmp(&b.y0));
+        self
+    }
+
     /// Whether the combined shape is inside given per-component winding numbers.
     #[inline]
     fn inside(&self, wind: &[i32], union_count: i32) -> bool {
@@ -204,6 +241,130 @@ impl Rasterizer {
 
     /// Renders `rect` into `out` (`rect.width() * rect.height()` values), sequentially.
     pub fn render_into(&self, rect: Rect, out: &mut [f32]) {
+        if self.sampled {
+            self.render_sampled_into(rect, out);
+            return;
+        }
+        self.render_exact_into(rect, out);
+    }
+
+    /// [`Self::render_into`] by point sampling ([`SAMPLES_X`] × [`SAMPLES_Y`] per pixel): each
+    /// sample row's crossings, sorted, give the inside spans (the components folded as
+    /// [`Self::inside`] does), and each span counts the sample columns it holds. A row with more
+    /// crossings than [`MAX_SAMPLE_ROW_EDGES`] is rendered exactly instead.
+    fn render_sampled_into(&self, rect: Rect, out: &mut [f32]) {
+        let w = rect.width() as usize;
+        if w == 0 {
+            return;
+        }
+        let (sx, sy) = (SAMPLES_X as f64, SAMPLES_Y as f64);
+        let total_samples = (w * SAMPLES_X) as i64;
+        let x0 = f64::from(rect.x0);
+        let mut active: Vec<usize> = Vec::new();
+        let mut crossings: Vec<(f64, u32, i32)> = Vec::new();
+        let mut wind = vec![0i32; self.comps.len()];
+        let mut count = vec![0u32; w];
+        let mut full = vec![0i32; w + 1];
+        let top = f64::from(rect.y0);
+        let mut next = self.edges.partition_point(|e| e.y0 < top);
+        active.extend((0..next).filter(|&i| self.edges[i].y1 > top));
+        for (row, y) in (rect.y0..rect.y1).enumerate() {
+            let (ya, yb) = (f64::from(y), f64::from(y) + 1.0);
+            active.retain(|&i| self.edges[i].y1 > ya);
+            while next < self.edges.len() && self.edges[next].y0 < yb {
+                if self.edges[next].y1 > ya {
+                    active.push(next);
+                }
+                next += 1;
+            }
+            let Some(row_out) = out.get_mut(row * w..(row + 1) * w) else { return };
+            if active.len() > MAX_SAMPLE_ROW_EDGES {
+                self.render_exact_into(Rect::new(rect.x0, y, rect.x1, y + 1), row_out);
+                continue;
+            }
+            count.iter_mut().for_each(|c| *c = 0);
+            full.iter_mut().for_each(|c| *c = 0);
+            // Samples [sa, sb) of the row (sample i sits at x0 + (i + ½) / SAMPLES_X).
+            let mut add = |sa: i64, sb: i64| {
+                let (sa, sb) = (sa.clamp(0, total_samples), sb.clamp(0, total_samples));
+                if sb <= sa {
+                    return;
+                }
+                let n = SAMPLES_X as i64;
+                let (pa, pb) = ((sa / n) as usize, (sb / n) as usize);
+                if pa == pb {
+                    count[pa] += (sb - sa) as u32;
+                    return;
+                }
+                count[pa] += (n * (pa as i64 + 1) - sa) as u32;
+                full[pa + 1] += 1;
+                full[pb] -= 1;
+                if pb < w {
+                    count[pb] += (sb - n * pb as i64) as u32;
+                }
+            };
+            // First sample at or right of `x`, and one past the last at or left of it: a span
+            // takes the samples on both its ends (Reference: a fill's edges at 20.5 and 180.5
+            // both take the sample column there).
+            let index = |x: f64| -> i64 {
+                let v = ((x - x0) * sx - 0.5).floor() + 1.0;
+                if v.is_nan() { 0 } else { v.clamp(-1.0, total_samples as f64 + 1.0) as i64 }
+            };
+            let end = |x: f64| -> i64 {
+                let v = ((x - x0) * sx - 0.5).floor() + 1.0;
+                if v.is_nan() { 0 } else { v.clamp(-1.0, total_samples as f64 + 1.0) as i64 }
+            };
+            for j in 0..SAMPLES_Y {
+                let ys = ya + (j as f64 + 0.5) / sy;
+                crossings.clear();
+                for &i in &active {
+                    let e = &self.edges[i];
+                    // A sample on an edge counts below it (Reference: a top edge at 30.1 leaves the
+                    // sample row at 30.1 out, a bottom edge at 170.1 takes it).
+                    if e.y0 < ys && ys <= e.y1 {
+                        crossings.push((e.x_at(ys), e.comp, e.dir));
+                    }
+                }
+                crossings.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
+                wind.iter_mut().for_each(|v| *v = 0);
+                let mut union_count = 0i32;
+                let mut from = i64::MIN;
+                if self.inside(&wind, union_count) {
+                    from = 0;
+                }
+                for &(x, comp, dir) in &crossings {
+                    let was = from != i64::MIN;
+                    let ci = comp as usize;
+                    let before = self.comp_inside(ci, wind[ci]);
+                    wind[ci] += dir;
+                    let after = self.comp_inside(ci, wind[ci]);
+                    if before != after {
+                        union_count += if after { 1 } else { -1 };
+                    }
+                    let now = self.inside(&wind, union_count);
+                    if now && !was {
+                        from = index(x);
+                    } else if !now && was {
+                        add(from, end(x));
+                        from = i64::MIN;
+                    }
+                }
+                if from != i64::MIN {
+                    add(from, total_samples);
+                }
+            }
+            let mut run = 0i32;
+            let tot = (SAMPLES_X * SAMPLES_Y) as f32;
+            for (k, o) in row_out.iter_mut().enumerate() {
+                run += full[k];
+                let c = count[k] as i64 + i64::from(run) * SAMPLES_X as i64;
+                *o = (c as f32 / tot).min(1.0);
+            }
+        }
+    }
+
+    /// [`Self::render_into`] by exact area coverage.
+    fn render_exact_into(&self, rect: Rect, out: &mut [f32]) {
         let w = rect.width() as usize;
         let mut st = RowState::new(self.comps.len(), w);
         // Edges are sorted by y0; `next` is the first edge not yet activated.

@@ -46,6 +46,9 @@ pub enum ChannelTarget {
     LayerMask,
     /// The active layer's vector mask.
     VectorMask,
+    /// The active smart object's smart filter mask (clicking its thumbnail on the Smart Filters
+    /// row); pixel commands edit it as they edit a layer mask (`"target":"filterMask"`).
+    FilterMask,
 }
 
 /// Per-document Channels panel state: the target and the eye toggles. Not part of history.
@@ -63,6 +66,17 @@ pub struct ChannelView {
 }
 
 impl ChannelView {
+    /// The view a document opens in: every colour channel, and its spot channels printed over
+    /// them, as Reference opens them (alpha channels stay hidden). A Multichannel document's
+    /// channels are its inks already (`compose::multichannel`).
+    pub fn opened(doc: &Document) -> Self {
+        if doc.mode == ColorMode::Multichannel {
+            return Self::default();
+        }
+        let spots: Vec<bool> = doc.channels.iter().map(|c| c.spot.is_some()).collect();
+        if spots.iter().any(|&s| s) { Self { alpha_visible: spots, ..Self::default() } } else { Self::default() }
+    }
+
     pub fn color_visible(&self, k: usize) -> bool {
         !self.color_hidden.get(k).copied().unwrap_or(false)
     }
@@ -131,6 +145,11 @@ pub(crate) fn fix_view(st: &mut DocState) {
                 v.target = ChannelTarget::Composite;
             }
             ChannelTarget::VectorMask if st.active_layer.and_then(|id| st.doc.layer(id)).is_none_or(|l| l.vector_mask.is_none()) => {
+                v.target = ChannelTarget::Composite;
+            }
+            ChannelTarget::FilterMask
+                if st.active_layer.and_then(|id| st.doc.layer(id)).is_none_or(|l| !crate::commands::has_target_mask(l, &json!({"target": "filterMask"}))) =>
+            {
                 v.target = ChannelTarget::Composite;
             }
             _ => {}
@@ -324,6 +343,8 @@ pub enum ChanRef {
     LayerMask,
     /// The layer's vector mask, rasterized (⌘-click its thumbnail, #196).
     VectorMask,
+    /// A smart object's filter mask (⌘-click its thumbnail); white until it is first edited.
+    FilterMask,
 }
 
 pub fn parse_ref(v: &Value, doc: &Document) -> Option<ChanRef> {
@@ -346,6 +367,7 @@ pub fn parse_ref(v: &Value, doc: &Document) -> Option<ChanRef> {
                 "transparency" => return Some(ChanRef::Transparency),
                 "mask" | "layermask" => return Some(ChanRef::LayerMask),
                 "vectormask" | "vector mask" => return Some(ChanRef::VectorMask),
+                "filtermask" | "filter mask" => return Some(ChanRef::FilterMask),
                 _ => {}
             }
             if l == composite_name(mode).to_ascii_lowercase() {
@@ -476,6 +498,20 @@ fn ref_planes(doc: &Document, layer: Option<LayerId>, active: Option<LayerId>, r
             // The path's shape, whether or not the mask is enabled (as Photoshop loads it).
             let shape = photosplice_doc::VectorMask { enabled: true, density: 1.0, feather: 0.0, ..m.clone() };
             vec![photosplice_vector::vector_mask_values(&shape, area)]
+        }
+        ChanRef::FilterMask => {
+            let id = layer.or(active).ok_or_else(|| EngineError::Other("filter mask needs a layer".into()))?;
+            let l = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
+            let LayerContent::Smart(sm) = &l.content else {
+                return Err(EngineError::Other(format!("layer \"{}\" is not a smart object", l.name)));
+            };
+            if sm.smart_filters.is_empty() {
+                return Err(EngineError::Other(format!("layer \"{}\" has no smart filters", l.name)));
+            }
+            match &sm.filter_mask {
+                Some(m) => vec![read_plane(&m.surface, area)],
+                None => vec![vec![1.0; area.width() as usize * area.height() as usize]],
+            }
         }
     })
 }
@@ -637,7 +673,9 @@ pub(crate) enum Target {
 pub(crate) fn target_of(p: &Value) -> Target {
     match p.get("target") {
         Some(Value::String(s)) => match s.as_str() {
-            "mask" => Target::Mask,
+            // The smart filter mask is a mask target too; the surface helpers pick it
+            // (`commands::target_mask_mut`).
+            "mask" | "filterMask" => Target::Mask,
             "quickMask" => Target::QuickMask,
             _ => Target::Pixels,
         },
@@ -680,7 +718,10 @@ pub(crate) fn read_target_surface<'a>(doc: &'a Document, layer: Option<LayerId>,
         }
         Target::Mask => {
             let id = layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
-            doc.layer(id).and_then(|l| l.mask.as_ref()).map(|m| &m.surface).ok_or(EngineError::NoLayer(id))
+            let l = doc.layer(id).ok_or(EngineError::NoLayer(id))?;
+            crate::commands::target_mask(l, p)
+                .map(|m| &m.surface)
+                .ok_or_else(|| EngineError::Other("the layer has no such mask (an unedited filter mask reveals everything)".into()))
         }
     }
 }
@@ -714,10 +755,21 @@ fn edits_mask(id: &str) -> bool {
 /// The precondition of `id` when `p` targets the active layer's mask (`"target":"mask"`): the
 /// layer needs a mask. None when another precondition applies.
 pub(crate) fn mask_target_enabled(s: &Session, id: &str, p: &Value) -> Option<std::result::Result<(), String>> {
-    if target_of(p) != Target::Mask || !edits_mask(id) {
+    // A filter mask target decides for every command that follows the target (brushes too):
+    // their own predicates know only layer masks.
+    let filter_mask = crate::commands::is_filter_mask_target(p) && routed(id);
+    if !filter_mask && (target_of(p) != Target::Mask || !edits_mask(id)) {
         return None;
     }
-    Some(crate::active_layer_of(s).and_then(|l| if l.mask.is_some() { Ok(()) } else { Err("the active layer has no layer mask".into()) }))
+    Some(crate::active_layer_of(s).and_then(|l| {
+        if crate::commands::has_target_mask(l, p) {
+            Ok(())
+        } else if crate::commands::is_filter_mask_target(p) {
+            Err("the active layer is not a smart object with smart filters".into())
+        } else {
+            Err("the active layer has no layer mask".into())
+        }
+    }))
 }
 
 /// Whether command `id` edits the targeted channel or mask when its params name no `"target"`
@@ -774,6 +826,7 @@ pub(crate) fn inject_target(s: &Session, id: &str, params: Value) -> Value {
         ChannelTarget::Alpha(i) if i < st.doc.channels.len() => json!({ "channel": i }),
         ChannelTarget::Composite if st.doc.quick_mask.is_some() => json!("quickMask"),
         ChannelTarget::LayerMask => json!("mask"),
+        ChannelTarget::FilterMask => json!("filterMask"),
         // Viewing the active layer's mask (⌥-click): pixel commands edit the mask.
         ChannelTarget::Composite if crate::mask_view_cmds::current(st).is_some() => json!("mask"),
         _ => return params,
@@ -918,6 +971,11 @@ fn has_spot(s: &Session) -> std::result::Result<(), String> {
     has_doc(s)?;
     if s.active().is_some_and(|d| d.doc.channels.iter().any(|c| c.spot.is_some())) { Ok(()) } else { Err("the document has no spot channels".into()) }
 }
+/// Merge Spot Channel: as in Reference, not in Grayscale.
+fn can_merge_spot(s: &Session) -> std::result::Result<(), String> {
+    has_spot(s)?;
+    if s.active().is_some_and(|d| d.doc.mode == ColorMode::Grayscale) { Err("Merge Spot Channel isn't available in Grayscale".into()) } else { Ok(()) }
+}
 fn can_split(s: &Session) -> std::result::Result<(), String> {
     let d = s.active().ok_or("no document open")?;
     if color_count(&d.doc) + d.doc.channels.len() < 2 { Err("only one channel to split".into()) } else { Ok(()) }
@@ -1014,6 +1072,7 @@ fn load_selection(s: &mut Session, p: &Value) -> Result<Value> {
             ChannelTarget::Alpha(i) => json!(i),
             ChannelTarget::LayerMask => json!("mask"),
             ChannelTarget::VectorMask => json!("vectorMask"),
+            ChannelTarget::FilterMask => json!("filterMask"),
         };
     }
     let p = &targeted;
@@ -1351,12 +1410,13 @@ fn target(s: &mut Session, t: ChannelTarget) {
         let v = &mut st.channel_view;
         v.target = t;
         match t {
-            // Like clicking RGB in Photoshop: the alpha overlays go away with their eyes.
+            // Like clicking RGB in Reference: the alpha overlays go away with their eyes, and the
+            // spot inks print over the colour channels again.
             ChannelTarget::Composite => {
                 v.color_hidden.clear();
-                v.alpha_visible.clear();
+                v.alpha_visible = ChannelView::opened(&st.doc).alpha_visible;
             }
-            ChannelTarget::LayerMask | ChannelTarget::VectorMask => v.color_hidden.clear(),
+            ChannelTarget::LayerMask | ChannelTarget::VectorMask | ChannelTarget::FilterMask => v.color_hidden.clear(),
             ChannelTarget::Color(k) => {
                 v.color_hidden = (0..colors).map(|c| c != k).collect();
                 v.alpha_visible.clear();
@@ -1368,7 +1428,7 @@ fn target(s: &mut Session, t: ChannelTarget) {
         }
         fix_view_now(st);
     }
-    s.tools.target_mask(t == ChannelTarget::LayerMask);
+    s.tools.target_mask(matches!(t, ChannelTarget::LayerMask | ChannelTarget::FilterMask));
 }
 
 fn parse_target(s: &Session, p: &Value, cmd: &str) -> Result<ChannelTarget> {
@@ -1391,7 +1451,14 @@ fn parse_target(s: &Session, p: &Value, cmd: &str) -> Result<ChannelTarget> {
             }
             Ok(ChannelTarget::VectorMask)
         }
-        _ => Err(bad(cmd, "`channel` must be \"composite\", \"mask\", \"vectorMask\", a colour channel name or an alpha channel")),
+        Some(ChanRef::FilterMask) => {
+            let active = crate::active_layer_of(s).map_err(|e| bad(cmd, e))?;
+            if !crate::commands::has_target_mask(active, &json!({"target": "filterMask"})) {
+                return Err(bad(cmd, "the active layer is not a smart object with smart filters"));
+            }
+            Ok(ChannelTarget::FilterMask)
+        }
+        _ => Err(bad(cmd, "`channel` must be \"composite\", \"mask\", \"vectorMask\", \"filterMask\", a colour channel name or an alpha channel")),
     }
 }
 
@@ -1542,26 +1609,52 @@ fn merge_spot(s: &mut Session, p: &Value) -> Result<Value> {
             _ => doc.channels.iter().position(|c| c.spot.is_some()).ok_or_else(|| bad(cmd, "no spot channel"))?,
         },
     };
-    let (ink, solidity) = doc.channels[i].spot.ok_or_else(|| bad(cmd, "not a spot channel"))?;
+    let (ink_color, solidity) = doc.channels[i].spot.ok_or_else(|| bad(cmd, "not a spot channel"))?;
+    if doc.mode == ColorMode::Grayscale {
+        return Err(bad(cmd, "Merge Spot Channel isn't available in Grayscale"));
+    }
+    let gamma = crate::spot_ink::dot_gain_gamma(&s.color.settings);
     s.edit("Merge Spot Channel", |doc, active| {
         let area = doc.bounds();
         let fmt = doc.pixel_format();
-        let comp = photosplice_compose::render(doc, area);
         let k = read_plane(&doc.channels[i].surface, area);
-        let ink = ink.to_rgb();
-        // Ink over the image: opaque at 100% solidity, multiplied (transparent ink) at 0%.
-        let data: Vec<f32> = comp
-            .px
-            .iter()
-            .zip(&k)
-            .flat_map(|(c, &v)| {
-                let rgb: [f32; 3] = std::array::from_fn(|j| {
-                    let over = solidity * ink[j] + (1.0 - solidity) * c[j] * ink[j];
-                    c[j] + (over - c[j]) * v.clamp(0.0, 1.0)
-                });
-                from_rgba(&fmt, [rgb[0], rgb[1], rgb[2], 1.0])
-            })
-            .collect();
+        let ink = [crate::spot_ink::Ink { color: ink_color, solidity, values: &k }];
+        let data: Vec<f32> = if doc.mode == ColorMode::Cmyk {
+            // In the document's own inks (measured, `spot_ink`): each ink channel's dot-gained
+            // reflectance, without a trip through screen RGB that would regenerate K.
+            let mut inks: Vec<[f32; 5]> = Vec::new();
+            photosplice_compose::render_ink_bands(doc, area, 0, |b| {
+                inks.extend(b.px);
+                Ok::<(), EngineError>(())
+            })?;
+            for p in &mut inks {
+                p[4] = 1.0;
+            }
+            crate::spot_ink::print_cmyk(doc, gamma, &mut inks, &ink)?;
+            let n = fmt.channels().min(5);
+            inks.iter().flat_map(|p| p[..n].to_vec()).collect()
+        } else {
+            let mut comp = photosplice_compose::render(doc, area);
+            if doc.mode == ColorMode::Rgb {
+                // As Reference previews it (measured, `spot_ink`): dot gain, then linear light.
+                for p in &mut comp.px {
+                    p[3] = 1.0;
+                }
+                crate::spot_ink::print(doc, gamma, &mut comp.px, &ink)?;
+            } else {
+                // Other modes, unmeasured: ink over the image's own values, opaque at 100 %
+                // solidity and multiplied (transparent ink) at 0 %.
+                let ink = ink_color.to_rgb();
+                for (c, &v) in comp.px.iter_mut().zip(&k) {
+                    let rgb: [f32; 3] = std::array::from_fn(|j| {
+                        let over = solidity * ink[j] + (1.0 - solidity) * c[j] * ink[j];
+                        c[j] + (over - c[j]) * v.clamp(0.0, 1.0)
+                    });
+                    *c = [rgb[0], rgb[1], rgb[2], 1.0];
+                }
+            }
+            comp.px.iter().flat_map(|&c| from_rgba(&fmt, [c[0], c[1], c[2], 1.0])).collect()
+        };
         let mut bg = Layer::raster("Background", fmt);
         bg.locks.transparency = true;
         bg.locks.position = true;
@@ -1952,7 +2045,7 @@ pub fn specs() -> Vec<CommandSpec> {
             has_doc,
             options
         ),
-        spec!("channel.mergeSpot", "Merge Spot Channel", [], None, r##"{"channel":index|name?=targeted or first spot}"##, has_spot, merge_spot),
+        spec!("channel.mergeSpot", "Merge Spot Channel", [], None, r##"{"channel":index|name?=targeted or first spot}"##, can_merge_spot, merge_spot),
         spec!("channel.split", "Split Channels", [], None, r##"{"closeOriginal":bool=true}"##, can_split, split),
         spec!(
             "channel.merge",

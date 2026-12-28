@@ -275,6 +275,17 @@
 	Disable Smart Filters	השבת מסננים חכמים
 	Delete Filter Mask	מחק מסיכת פילטר
 	Disable Filter Mask	בטל מסיכת פילטר
+	Filter mask	מסיכת פילטר
+	Blending Options ({name})	אפשרויות מיזוג ({name})
+	Delete Smart Filter	מחק מסנן חכם
+	Disable Smart Filter	השבת מסנן חכם
+	Double-click to edit the smart filter's blending options	לחץ פעמיים כדי לערוך את אפשרויות המיזוג של המסנן החכם
+	Edit Smart Filter Blending Options…	ערוך אפשרויות מיזוג של מסנן חכם…
+	Edit Smart Filter…	ערוך מסנן חכם…
+	Enable Filter Mask	הפעל מסיכת פילטר
+	Enable Smart Filter	הפעל מסנן חכם
+	Hide the Smart Filters  ({key}-click: all layers)	הסתר את המסננים החכמים ({key}-לחץ: כל השכבות)
+	Show the Smart Filters  ({key}-click: all layers)	הצג את המסננים החכמים ({key}-לחץ: כל השכבות)
 	Solid Color…	צבע אחיד…
 	Gradient…	גרדיאנט…
 	Pattern…	דוגמה…
@@ -4514,3 +4525,25 @@ shape	Appearance	מראה
 	The preference could not be saved: {error}	לא ניתן היה לשמור את ההעדפה: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	אזהרה: אין פיקסלים שנבחרו ביותר מ-50%. קצוות הבחירה לא יהיו גלויים.
 	We created a new layer with your edits to help you make changes without affecting the original content.	יצרנו שכבה חדשה עם העריכות שלך כדי לעזור לך לבצע שינויים מבלי לפגוע בתוכן המקורי.
+	Hue Cube	קוביית גוון
+	Color Wheel	גלגל צבעים
+	RGB Sliders	מחווני RGB
+	HSB Sliders	מחווני HSB
+	CMYK Sliders	מחווני CMYK
+	Lab Sliders	מחווני Lab
+	Web Color Sliders	מחווני צבעי Web
+	Contour library	ספריית קונטורים
+	Delete Contour	מחיקת קונטור
+	Load Contours…	טעינת קונטורים…
+	Save Contours…	שמירת קונטורים…
+	Replace Contours…	החלפת קונטורים…
+	Reset Contours	איפוס קונטורים
+	Contour "{name}" added to the contours	הקונטור "{name}" נוסף לקונטורים
+	Baseline ("Standard")	בסיסי ("רגיל")
+	Baseline Optimized	בסיסי ממוטב
+	Format Options	אפשרויות פורמט
+	Image Options	אפשרויות תמונה
+	JPEG Options	אפשרויות JPEG
+	Scans	סריקות
+	Loaded settings from {name}	הגדרות נטענו מתוך {name}
+	Loaded settings from {name}; not applied: {ignored}	הגדרות נטענו מתוך {name}; לא הוחלו: {ignored}

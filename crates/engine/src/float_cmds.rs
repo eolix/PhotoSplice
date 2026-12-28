@@ -175,6 +175,9 @@ fn float(s: &mut Session, p: &Value) -> Result<Value> {
     let background = s.tools.background;
     let st = s.active_mut().ok_or(EngineError::NoDocument)?;
     if floating(st).is_none() {
+        if crate::commands::is_filter_mask_target(p) {
+            return Err(EngineError::Other("selected parts of a filter mask can't be moved; paint or fill the mask instead".into()));
+        }
         let layer = st.active_layer.ok_or_else(|| EngineError::Other("no active layer".into()))?;
         let parts = CutParts::new(&st.doc, layer, copy, background, crate::commands::is_mask_target(p))?;
         st.floating = Some(Floating { layer, offset: (0, 0), revision: st.revision, parts: Arc::new(parts) });

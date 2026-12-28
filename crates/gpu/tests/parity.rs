@@ -790,6 +790,23 @@ fn hdr_hue_saturation_bright_colours() {
     check(&mut g, &d, "colorize saturation 150");
 }
 
+/// 32-bit Selective Color on colours at and above 1 and with a negative channel: encoded with
+/// headroom and unclipped on the GPU as on the CPU (compose::adjust::selective_color_hdr).
+#[test]
+fn hdr_selective_color_bright_colours() {
+    let Some(mut g) = gpu() else { return };
+    let mut d = Document::new("t", Size::new(5, 1), ColorMode::Rgb, SampleType::F32);
+    let mut bg = Layer::raster("bg", d.pixel_format());
+    let px = [1.0, 0.0, 0.0, 1.0, 3.0, 0.5, 0.1, 1.0, 1.0, 1.0, 1.0, 1.0, 0.25, -0.25, 0.6, 1.0, 0.4, 0.45, 0.5, 1.0];
+    bg.surface_mut().unwrap().write_region(Rect::from_xywh(0, 0, 5, 1), &px);
+    d.layers.push(bg);
+    for relative in [true, false] {
+        d.layers.push(Layer::new("sc", LayerContent::Adjustment(Adjustment::SelectiveColor { relative, adjustments: selective() })));
+        check(&mut g, &d, &format!("32-bit selective color, relative {relative}"));
+        d.layers.pop();
+    }
+}
+
 /// The adjustment kit's rules on the GPU as on the CPU, on near-greys and saturated colours:
 /// 8-bit Hue/Saturation taking its Lightness first in whole levels, the saturation held at
 /// black and white and capped at 128 (compose::adjust::hue_saturation_scale), absolute Selective
@@ -1666,6 +1683,32 @@ fn effect_cases() -> Vec<(&'static str, Vec<Effect>)> {
         ("inner shadow size 1", vec![Effect::InnerShadow(shadow(BlendMode::Normal, 1.0, 120.0, 0.0, 1.0, 0.0))]),
         ("outer glow softer", vec![Effect::OuterGlow(glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.2)), GlowTechnique::Softer, 10.0, 0.3, GlowSource::Edge))]),
         ("outer glow contour", vec![Effect::OuterGlow(og_contour)]),
+        // Anti-aliased contours read their input ⅓ px down and right (`effects::CONTOUR_AA_SHIFT`).
+        (
+            "drop shadow anti-aliased contour",
+            vec![Effect::DropShadow(Shadow { contour: contour(), anti_alias: true, ..shadow(BlendMode::Normal, 0.9, 120.0, 4.0, 6.0, 0.2) })],
+        ),
+        (
+            "inner shadow anti-aliased contour",
+            vec![Effect::InnerShadow(Shadow { contour: contour(), anti_alias: true, ..shadow(BlendMode::Multiply, 0.8, 30.0, 3.0, 5.0, 0.0) })],
+        ),
+        (
+            "outer glow precise anti-aliased contour",
+            vec![Effect::OuterGlow(Glow {
+                contour: contour(),
+                anti_alias: true,
+                ..glow(FxPaint::Color(Color::rgb(1.0, 0.9, 0.2)), GlowTechnique::Precise, 7.0, 0.1, GlowSource::Edge)
+            })],
+        ),
+        (
+            "inner glow center anti-aliased contour",
+            vec![Effect::InnerGlow(Glow {
+                contour: contour(),
+                anti_alias: true,
+                ..glow(FxPaint::Color(Color::rgb(0.9, 1.0, 0.8)), GlowTechnique::Softer, 6.0, 0.0, GlowSource::Center)
+            })],
+        ),
+        ("satin anti-aliased contour", vec![Effect::Satin(Satin { anti_alias: true, ..satin_inv.clone() })]),
         // A contour above 0 at its start stays within the glow's reach (`effects::glow_paint_lut`).
         (
             "outer glow flat contour precise",
@@ -1912,6 +1955,20 @@ fn layer_effects_every_kind() {
         }
     }
     assert!(failures.is_empty(), "{} failures:\n{}", failures.len(), failures.join("\n"));
+}
+
+/// Anti-aliased contours of shadows, glows and satins are map stages, not a CPU fallback.
+#[test]
+fn anti_aliased_contours_run_on_the_gpu() {
+    let Some(mut g) = gpu() else { return };
+    for (name, fx) in effect_cases().into_iter().filter(|(n, _)| n.contains("anti-aliased")) {
+        let mut d = fx_doc(96, 80, SampleType::U8);
+        let mut l = blob("fx", d.pixel_format(), 46.0, 40.0, 22.0, [0.9, 0.4, 0.2]);
+        l.effects.items = fx;
+        d.layers.push(l);
+        let stats = fx_check(&mut g, &d, name);
+        assert!(stats.fx_programs > 0, "{name}: composited on the CPU");
+    }
 }
 
 #[test]

@@ -1024,6 +1024,26 @@ pub struct DockTabs {
 pub struct ColorPanelState {
     /// The panel edits the background colour (its chip was clicked), not the foreground.
     pub background: bool,
+    /// What the panel shows (its panel menu): the hue cube or sliders in a colour model.
+    pub view: ColorPanelView,
+}
+
+/// The Color panel's view, as Reference's panel menu offers it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ColorPanelView {
+    /// Saturation/brightness field beside a hue strip.
+    #[default]
+    HueCube,
+    /// Hue around a disc, saturation out from its centre, beside a brightness strip.
+    Wheel,
+    Grayscale,
+    Rgb,
+    Hsb,
+    Cmyk,
+    Lab,
+    /// RGB sliders stepped to the web-safe levels (0, 33, 66, 99, CC, FF).
+    Web,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -1128,6 +1148,9 @@ pub struct UiState {
     /// A live rectangle's corner radius widget being dragged (TOOL-214-12).
     #[serde(skip)]
     pub corner_radius: Option<crate::corner_radius::Drag>,
+    /// Path type's start, end or side being dragged with a path selection tool.
+    #[serde(skip)]
+    pub type_path: Option<crate::type_path_ui::Drag>,
     /// Selected row in the Paths panel ("work" or a saved path name).
     #[serde(default)]
     pub selected_path: Option<String>,
@@ -1312,6 +1335,7 @@ impl Default for UiState {
             stroke_editor: None,
             direct_selection: Default::default(),
             corner_radius: None,
+            type_path: None,
             selected_path: None,
             panels: Panels::default(),
             views: Vec::new(),

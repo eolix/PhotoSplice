@@ -1,8 +1,9 @@
 //! Layers panel: showing or hiding a layer's effects list under its row (the triangle beside
-//! the fx badge, #144). View state ([`crate::DocState::fx_collapsed`]): no history step, and a
-//! clean document stays clean.
+//! the fx badge, #144), and a smart object's Smart Filters with it, as one triangle does in
+//! Reference. View state ([`crate::DocState::fx_collapsed`]): no history step, and a clean
+//! document stays clean.
 
-use photosplice_doc::LayerId;
+use photosplice_doc::{Layer, LayerContent, LayerId};
 use serde_json::{Value, json};
 
 use crate::commands::CommandSpec;
@@ -14,9 +15,14 @@ fn bad(msg: impl Into<String>) -> EngineError {
     EngineError::BadParams { cmd: ID.into(), msg: msg.into() }
 }
 
+/// Whether `l` has rows under it to show or hide: effects or smart filters.
+pub fn has_sub_rows(l: &Layer) -> bool {
+    !l.effects.items.is_empty() || matches!(&l.content, LayerContent::Smart(sm) if !sm.smart_filters.is_empty())
+}
+
 fn has_effects(s: &Session) -> std::result::Result<(), String> {
     let d = s.active().ok_or("no document open")?;
-    if d.doc.walk().iter().any(|(_, _, l)| !l.effects.items.is_empty()) { Ok(()) } else { Err("no layer has effects".into()) }
+    if d.doc.walk().iter().any(|(_, _, l)| has_sub_rows(l)) { Ok(()) } else { Err("no layer has effects or smart filters".into()) }
 }
 
 fn opt_bool(p: &Value, key: &str) -> Result<Option<bool>> {
@@ -26,8 +32,9 @@ fn opt_bool(p: &Value, key: &str) -> Result<Option<bool>> {
     }
 }
 
-/// `{"layer":id?,"expanded":bool?,"all":bool?}`: show or hide a layer's effects list (no
-/// `expanded`: toggle). With `all`, every layer with effects takes the new state (⌥-click).
+/// `{"layer":id?,"expanded":bool?,"all":bool?}`: show or hide a layer's effects and smart
+/// filters (no `expanded`: toggle). With `all`, every layer with either takes the new state
+/// (⌥-click).
 fn set_expanded(s: &mut Session, p: &Value) -> Result<Value> {
     let want = opt_bool(p, "expanded")?;
     let all = opt_bool(p, "all")?.unwrap_or(false);
@@ -37,12 +44,12 @@ fn set_expanded(s: &mut Session, p: &Value) -> Result<Value> {
         None | Some(Value::Null) => Some(st.active_layer.ok_or_else(|| bad("no layer given and no active layer"))?),
         Some(v) => Some(LayerId(v.as_u64().ok_or_else(|| bad("`layer` must be a layer id"))?)),
     };
-    let with_fx: Vec<LayerId> = st.doc.walk().iter().filter(|(_, _, l)| !l.effects.items.is_empty()).map(|(_, _, l)| l.id).collect();
+    let with_fx: Vec<LayerId> = st.doc.walk().iter().filter(|(_, _, l)| has_sub_rows(l)).map(|(_, _, l)| l.id).collect();
     let current = match layer {
         Some(id) => {
             let l = st.doc.layer(id).ok_or(EngineError::NoLayer(id))?;
-            if l.effects.items.is_empty() {
-                return Err(bad(format!("layer {} has no effects", id.0)));
+            if !has_sub_rows(l) {
+                return Err(bad(format!("layer {} has no effects or smart filters", id.0)));
             }
             !st.fx_collapsed.contains(&id)
         }
@@ -65,7 +72,7 @@ pub fn specs() -> Vec<CommandSpec> {
         label: "Expand/Collapse Effects",
         menu: &[],
         shortcut: None,
-        params: r##"{"layer":id?,"expanded":bool?,"all":bool?} (no expanded: toggle; all: every layer with effects; view state, not an undo step)"##,
+        params: r##"{"layer":id?,"expanded":bool?,"all":bool?} (effects and smart filters; no expanded: toggle; all: every layer with either; view state, not an undo step)"##,
         enabled: has_effects,
         run: set_expanded,
         journal: false,
@@ -110,6 +117,19 @@ mod tests {
         s.execute(ID, json!({"layer": b, "expanded": true})).unwrap();
         assert!(!open(&s, a) && open(&s, b));
         assert_eq!(s.active().unwrap().fx_collapsed.len(), 1, "no duplicates");
+    }
+
+    /// A smart object's Smart Filters fold under the same triangle, with or without effects.
+    #[test]
+    fn smart_filters_collapse_with_the_effects() {
+        let (mut s, a, _) = session();
+        let smart = s.execute("layer.smartObjects.convertToSmartObject", json!({})).unwrap()["layer"].as_u64().unwrap();
+        s.execute("filter.blur.gaussianBlur", json!({"radius": 1})).unwrap();
+        assert!(open(&s, smart));
+        assert_eq!(s.execute(ID, json!({"layer": smart})).unwrap()["expanded"], false);
+        assert!(!open(&s, smart) && open(&s, a));
+        s.execute(ID, json!({"all": true, "expanded": false})).unwrap();
+        assert!(!open(&s, smart) && !open(&s, a));
     }
 
     #[test]

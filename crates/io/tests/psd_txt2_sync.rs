@@ -307,6 +307,114 @@ fn a_new_box_layer_among_point_text_gets_a_box_frame() {
     assert!(matches!(b.shape, photosplice_doc::text::TextShape::Box { .. }));
 }
 
+/// A type layer set on a straight path from (0, 100) to (300, 100) in its text space, starting
+/// `start` px along it, the layer moved to (10, 20).
+fn path_layer(text: &str, start: f32, flip: bool) -> Layer {
+    use photosplice_doc::vector::{Knot, PathOp, Subpath};
+    use photosplice_geom::Point;
+    let knot = |x: f64, i: f64, o: f64| Knot { anchor: Point::new(x, 100.0), in_ctrl: Point::new(i, 100.0), out_ctrl: Point::new(o, 100.0), smooth: false };
+    let path = Subpath { closed: false, knots: vec![knot(0.0, 0.0, 100.0), knot(300.0, 200.0, 300.0)], op: PathOp::Combine };
+    let mut l = text_layer(text);
+    if let LayerContent::Text(t) = &mut l.content {
+        t.shape = photosplice_doc::text::TextShape::Path { path, start, flip, end: None };
+        t.transform = photosplice_geom::Affine::translate(10.0, 20.0);
+    }
+    l
+}
+
+fn tysh_of(bytes: &[u8], layer: usize) -> photosplice_text::psd::TySh {
+    let f = photosplice_psd::PsdFile::from_bytes(bytes).unwrap();
+    photosplice_text::psd::parse_tysh(&f.layers()[layer].block(b"TySh").unwrap().data).unwrap()
+}
+
+/// Path type set here saves as Reference 28 writes path type (kit 94): a `Txt2` path frame
+/// holding the curve in document space, the document → text matrix and where the text starts
+/// and ends (Bézier parameter), the `TySh` marked as path type with a box around the curve, and
+/// it opens again on its path, starting where it did.
+#[test]
+fn path_type_saves_as_a_path_frame() {
+    let mut doc = Document::new("t", photosplice_geom::Size::new(400, 200), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
+    doc.layers.push(path_layer("On a path", 75.0, false));
+    let bytes = export(&doc);
+    let txt2 = txt2_of(&bytes).expect("Txt2 made");
+    let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
+    let reals = |path: &[&str]| -> Vec<f64> { frame.path(path).and_then(|p| p.as_array()).unwrap().iter().filter_map(|v| v.as_f64()).collect() };
+    assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2), "a path frame");
+    assert_eq!(reals(&["0", "1", "0"]), [10.0, 120.0, 110.0, 120.0, 210.0, 120.0, 310.0, 120.0], "document space");
+    assert_eq!(reals(&["0", "2", "2"]), [1.0, 0.0, 0.0, 1.0, -10.0, -20.0]);
+    let range = reals(&["0", "2", "6"]);
+    assert!((range[0] - 0.25).abs() < 1e-3 && range[1] == 1.0, "{range:?}");
+    let t = tysh_of(&bytes, 0);
+    let keys: Vec<String> = t.text.items.iter().map(|(k, _)| String::from_utf8_lossy(k.as_bytes()).into_owned()).collect();
+    let at = |k: &str| keys.iter().position(|x| x == k);
+    assert!(at("AntA") < at("TxPT") && at("TxPT") < at("TxPR") && at("TxPR") < at("bounds"), "{keys:?}");
+    let e = photosplice_text::psd::engine_data(&t.text).unwrap();
+    let shape = e.path(&["EngineDict", "Rendered", "Shapes", "Children"]).and_then(|c| c.as_array()).and_then(|c| c.first()).unwrap();
+    assert_eq!(shape.get("ShapeType").and_then(|v| v.as_i64()), Some(1));
+    let b: Vec<f64> = shape.path(&["Cookie", "Photoshop", "BoxBounds"]).and_then(|v| v.as_array()).unwrap().iter().filter_map(|v| v.as_f64()).collect();
+    assert!(b.iter().zip([10.0, 120.0, 310.0, 120.0]).all(|(a, e)| (a - e).abs() < 1e-3), "{b:?}");
+    // Opened again: on the same path in text space, from the same place.
+    let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
+    let LayerContent::Text(b) = &back.layers[0].content else { panic!("text layer") };
+    let p = b.path.as_ref().expect("on its path");
+    assert_eq!(p.segments, vec![[[0.0, 100.0], [100.0, 100.0], [200.0, 100.0], [300.0, 100.0]]]);
+    assert!((p.start - 0.25).abs() < 1e-3, "{}", p.start);
+    assert_eq!(b.text, "On a path");
+}
+
+/// Type hanging below its path (Reference's flipped type) saves as Reference 28 writes it: `TxPT`
+/// `TxBo` and the frame's `/11 << /2 4 /22 .025 >>`, which Reference reads the side from (kit
+/// 97), with its end as the range's; it opens again below its path, ending where it did.
+#[test]
+fn type_below_its_path_saves_flipped() {
+    let mut doc = Document::new("t", photosplice_geom::Size::new(400, 200), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
+    let mut l = text_layer("Below");
+    if let LayerContent::Text(t) = &mut l.content {
+        let segments = vec![[[0.0, 100.0], [100.0, 100.0], [200.0, 100.0], [300.0, 100.0]]];
+        t.path = Some(photosplice_doc::text::TextPath { segments, start: 0.1, below: true, end: Some(0.6), ..Default::default() });
+    }
+    doc.layers.push(l);
+    let bytes = export(&doc);
+    let txt2 = txt2_of(&bytes).expect("Txt2 made");
+    let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
+    assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
+    assert_eq!(frame.path(&["0", "2", "11", "2"]).and_then(|v| v.as_i64()), Some(4));
+    let range: Vec<f64> = frame.path(&["0", "2", "6"]).and_then(|v| v.as_array()).unwrap().iter().filter_map(|v| v.as_f64()).collect();
+    assert!((range[0] - 0.1).abs() < 1e-3 && (range[1] - 0.6).abs() < 1e-3, "the end (Reference's O): {range:?}");
+    let t = tysh_of(&bytes, 0);
+    assert!(matches!(t.text.get("TxPT"), Some(photosplice_psd::descriptor::Value::Enumerated { value, .. }) if value.as_bytes() == b"TxBo"));
+    let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
+    let LayerContent::Text(b) = &back.layers[0].content else { panic!("text layer") };
+    let p = b.path.as_ref().expect("on its path");
+    assert!(p.below && (p.start - 0.1).abs() < 1e-3 && p.end.is_some_and(|e| (e - 0.6).abs() < 1e-3), "{p:?}");
+}
+
+/// A file's point type set on a path makes the file's `Txt2` again with a path frame; flipped
+/// path type saves as Reference's flipped type and opens below its path.
+#[test]
+fn edited_and_flipped_path_type() {
+    let mut doc = imported_with_real_txt2();
+    let LayerContent::Text(t) = &mut doc.layers[0].content else { panic!("text layer") };
+    let LayerContent::Text(on) = path_layer("Hello", 30.0, false).content else { panic!("text layer") };
+    t.shape = on.shape;
+    t.psd_raw = Some(Arc::new(photosplice_text::psd::build_tysh(t, 72.0, None)));
+    let bytes = export(&doc);
+    let txt2 = txt2_of(&bytes).expect("Txt2 made again");
+    let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
+    assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
+    assert!(photosplice_io::import("t.psd", &bytes).unwrap().document.layers.iter().any(|l| matches!(&l.content, LayerContent::Text(t) if t.path.is_some())));
+
+    let mut doc = Document::new("t", photosplice_geom::Size::new(400, 200), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
+    doc.layers.push(path_layer("Flipped", 0.0, true));
+    let bytes = export(&doc);
+    let txt2 = txt2_of(&bytes).expect("Txt2 made");
+    let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
+    assert_eq!(frame.path(&["0", "2", "0"]).and_then(|v| v.as_i64()), Some(2));
+    assert_eq!(frame.path(&["0", "2", "11", "2"]).and_then(|v| v.as_i64()), Some(4), "flipped");
+    let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
+    assert!(matches!(&back.layers[0].content, LayerContent::Text(t) if t.path.as_ref().is_some_and(|p| p.below)));
+}
+
 #[cfg(feature = "corpus")]
 fn oracle(name: &str) -> Document {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../corpus/photoshop/text").join(name);
@@ -786,4 +894,35 @@ fn a_regenerated_variable_font_layer_keeps_its_instance() {
     assert_eq!(b.text, want.text);
     let frac = |t: &TextLayer| t.char_runs().iter().map(|r| r.style.features.iter().any(|f| f.tag == "frac" && f.value > 0)).collect::<Vec<_>>();
     assert_eq!(frac(&b), frac(&want));
+}
+
+/// A file's path type whose start (Reference's X), end (its O) and side are dragged here keeps the
+/// file's `Txt2`, its path frame taking the new range and flip marker, and opens again so.
+#[test]
+fn a_files_path_type_moved_along_its_path_keeps_its_txt2() {
+    let mut doc = Document::new("t", photosplice_geom::Size::new(400, 200), photosplice_color::ColorMode::Rgb, photosplice_color::SampleType::U8);
+    doc.layers.push(path_layer("On a path", 30.0, false));
+    // As read back from a file: the type on the file's path, the file's `Txt2` with a mark of
+    // its own that a rebuilt block would not have.
+    let mut f = photosplice_psd::PsdFile::from_bytes(&export(&doc)).unwrap();
+    let block = f.global_blocks.iter_mut().find(|b| &b.key == b"Txt2").unwrap();
+    let mut txt2 = photosplice_text::psd::parse_txt2(&block.data).unwrap();
+    txt2.set("97", photosplice_text::engine_data::Value::Int(7));
+    block.data = photosplice_text::engine_data::write_txt2(&txt2);
+    block.padding = Some(vec![0; (4 - block.data.len() % 4) % 4]);
+    let mut doc = photosplice_io::import("t.psd", &f.to_bytes().unwrap()).unwrap().document;
+    let LayerContent::Text(t) = &mut doc.layers[0].content else { panic!("text layer") };
+    let p = t.path.as_mut().expect("the file's path");
+    assert!(!p.below && p.end.is_none());
+    (p.start, p.end, p.below) = (0.25, Some(0.75), true);
+    t.psd_raw = Some(Arc::new(photosplice_text::psd::build_tysh(t, 72.0, None)));
+    let bytes = export(&doc);
+    let txt2 = txt2_of(&bytes).expect("Txt2 kept");
+    assert_eq!(txt2.get("97").and_then(|v| v.as_i64()), Some(7), "the file's block, patched");
+    let frame = txt2.path(&["0", "8", "0"]).and_then(|f| f.as_array()).and_then(|f| f.first()).unwrap();
+    assert_eq!(frame.path(&["0", "2", "11", "2"]).and_then(|v| v.as_i64()), Some(4), "flipped");
+    let back = photosplice_io::import("t.psd", &bytes).unwrap().document;
+    let LayerContent::Text(t) = &back.layers[0].content else { panic!("text layer") };
+    let p = t.path.as_ref().unwrap();
+    assert!((p.start - 0.25).abs() < 1e-3 && p.end.is_some_and(|e| (e - 0.75).abs() < 1e-3) && p.below, "{p:?}");
 }

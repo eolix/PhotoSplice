@@ -275,6 +275,17 @@
 	Disable Smart Filters	Desactivar filtros inteligentes
 	Delete Filter Mask	Eliminar máscara de filtro
 	Disable Filter Mask	Desactivar máscara de filtro
+	Filter mask	Máscara de filtro
+	Blending Options ({name})	Opciones de fusión ({name})
+	Delete Smart Filter	Eliminar filtro inteligente
+	Disable Smart Filter	Desactivar filtro inteligente
+	Double-click to edit the smart filter's blending options	Doble clic para editar las opciones de fusión del filtro inteligente
+	Edit Smart Filter Blending Options…	Editar opciones de fusión del filtro inteligente…
+	Edit Smart Filter…	Editar filtro inteligente…
+	Enable Filter Mask	Activar máscara de filtro
+	Enable Smart Filter	Activar filtro inteligente
+	Hide the Smart Filters  ({key}-click: all layers)	Ocultar los filtros inteligentes ({key}-click: todas las capas)
+	Show the Smart Filters  ({key}-click: all layers)	Mostrar los filtros inteligentes ({key}-click: todas las capas)
 	Solid Color…	Color sólido…
 	Gradient…	Degradado…
 	Pattern…	Motivo…
@@ -4521,3 +4532,25 @@ shape	Appearance	Apariencia
 	The preference could not be saved: {error}	No se pudo guardar la preferencia: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Advertencia: Ningún píxel está seleccionado más del 50%. Los bordes de la selección no serán visibles.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Hemos creado una nueva capa con sus ediciones para ayudarle a hacer cambios sin afectar al contenido original.
+	Hue Cube	Cubo de matiz
+	Color Wheel	Rueda de color
+	RGB Sliders	Deslizadores RGB
+	HSB Sliders	Deslizadores HSB
+	CMYK Sliders	Deslizadores CMYK
+	Lab Sliders	Deslizadores Lab
+	Web Color Sliders	Deslizadores de color web
+	Contour library	Biblioteca de contornos
+	Delete Contour	Eliminar contorno
+	Load Contours…	Cargar contornos…
+	Save Contours…	Guardar contornos…
+	Replace Contours…	Reemplazar contornos…
+	Reset Contours	Restablecer contornos
+	Contour "{name}" added to the contours	Contorno \"{name}\" añadido a los contornos
+	Baseline ("Standard")	Línea base (\"Estándar\")
+	Baseline Optimized	Línea base optimizada
+	Format Options	Opciones de formato
+	Image Options	Opciones de imagen
+	JPEG Options	Opciones JPEG
+	Scans	Pasadas
+	Loaded settings from {name}	Configuración cargada desde {name}
+	Loaded settings from {name}; not applied: {ignored}	Configuración cargada desde {name}; no aplicada: {ignored}

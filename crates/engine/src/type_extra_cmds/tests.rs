@@ -321,12 +321,64 @@ fn type_attaches_to_a_path_and_releases_it() {
     let on_path = ink(&s, id);
     assert!(on_path.height() > on_path.width(), "the type runs down the vertical path: {on_path:?}");
     assert!(on_path.height() > flat.height());
+    // The glyph tops point right of the downward path; flipped, as Reference flips type, the
+    // type hangs on its other side reading the same way, the tops on the path.
+    assert!(on_path.x0 >= 145, "{on_path:?}");
+    s.execute("type.attachToPath", json!({"start": 4, "flip": true})).unwrap();
+    let flipped = ink(&s, id);
+    assert!(flipped.x1 <= 152 && flipped.x1 > 140, "{flipped:?}");
+    assert!(flipped.height().abs_diff(on_path.height()) <= 2, "{flipped:?} vs {on_path:?}");
     assert!(!s.is_enabled("type.convertToPointText"));
     s.execute("type.detachFromPath", json!({})).unwrap();
     assert_eq!(text(&s, id).shape, TextShape::Point);
     assert!(ink(&s, id).width() > ink(&s, id).height());
     assert!(s.undo());
     assert!(matches!(text(&s, id).shape, TextShape::Path { .. }));
+}
+
+/// type.setPathRange moves path type's start (Reference's X) and end (its O) and sets its side,
+/// on the layer's own path or one a file set it on, kept on an open path; bad params are errors.
+#[test]
+fn path_type_start_end_and_side_move() {
+    let mut s = session(8);
+    let id = text_layer(&mut s, "Hello path");
+    assert!(!s.is_enabled("type.setPathRange"));
+    assert!(s.execute("type.setPathRange", json!({"start": 3})).is_err(), "not on a path");
+    s.edit("path", |doc, _| {
+        doc.work_path = Some(Path::new(vec![Subpath::polyline(&[(10.0, 100.0), (290.0, 100.0)])]));
+        Ok(())
+    })
+    .unwrap();
+    s.execute("type.attachToPath", json!({})).unwrap();
+    assert!(s.is_enabled("type.setPathRange"));
+    let x0 = ink(&s, id).x0;
+    let r = s.execute("type.setPathRange", json!({"start": 60})).unwrap();
+    assert_eq!((r["start"].as_f64(), r["end"].as_f64(), r["flip"].as_bool()), (Some(60.0), None, Some(false)));
+    assert!((ink(&s, id).x0 - x0 - 60).abs() <= 2, "the type slid 60 px: {:?}", ink(&s, id));
+    // The end crops the text: only the first word fits.
+    s.execute("type.setPathRange", json!({"end": 150})).unwrap();
+    assert!(matches!(text(&s, id).shape, TextShape::Path { end: Some(e), start, .. } if e == 150.0 && start == 60.0));
+    assert!(ink(&s, id).x1 < 160, "{:?}", ink(&s, id));
+    // Kept on the path, the start before the end; null ends at the path's end.
+    let r = s.execute("type.setPathRange", json!({"start": 500, "end": null})).unwrap();
+    assert_eq!(r["start"].as_f64(), Some(280.0));
+    s.execute("type.setPathRange", json!({"start": 10, "flip": true})).unwrap();
+    assert!(matches!(text(&s, id).shape, TextShape::Path { flip: true, end: None, .. }));
+    assert!(ink(&s, id).y0 >= 98, "below the path: {:?}", ink(&s, id));
+    for bad in [json!({"start": "x"}), json!({"end": "far"}), json!({"flip": 1}), json!({"start": f64::MAX})] {
+        assert!(s.execute("type.setPathRange", bad.clone()).is_err(), "{bad}");
+    }
+    // A file's path (`TextLayer::path`) takes fractions of the path's length.
+    s.edit("file path", |doc, _| {
+        let Some(LayerContent::Text(t)) = doc.layer_mut(id).map(|l| &mut l.content) else { panic!() };
+        t.path = photosplice_text::path::shape_path(&t.shape);
+        t.shape = TextShape::Point;
+        Ok(())
+    })
+    .unwrap();
+    s.execute("type.setPathRange", json!({"start": 28, "end": 140, "flip": false})).unwrap();
+    let p = text(&s, id).path.clone().unwrap();
+    assert!((p.start - 0.1).abs() < 1e-4 && p.end.is_some_and(|e| (e - 0.5).abs() < 1e-4) && !p.below, "{p:?}");
 }
 
 #[test]

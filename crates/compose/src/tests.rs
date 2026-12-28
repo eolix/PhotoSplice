@@ -1299,7 +1299,8 @@ fn vector_mask_combines_with_pixel_mask() {
     d.layers.push(l);
     assert!(close4(px(&d, 1, 4), [0.0, 0.0, 0.0, 1.0]));
     assert!(close4(px(&d, 6, 4), [1.0; 4]));
-    assert!(close4(px(&d, 4, 4), [0.5, 0.5, 0.5, 1.0]));
+    // Half of column 4, give or take the sample column on the edge at 4.5 (17 × 15 grid).
+    assert!(px(&d, 4, 4)[..3].iter().all(|v| (v - 0.5).abs() <= 1.0 / 17.0));
     assert!(close4(px(&d, 1, 1), [1.0; 4]));
     // Tiled rendering gives the same result.
     let whole = render_tiled(&d, d.bounds(), 3);

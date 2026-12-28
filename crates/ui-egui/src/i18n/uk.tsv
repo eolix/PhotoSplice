@@ -275,6 +275,17 @@
 	Disable Smart Filters	Вимкнути розумні фільтри
 	Delete Filter Mask	Видалити маску фільтра
 	Disable Filter Mask	Вимкнути маску фільтра
+	Filter mask	Маска фільтра
+	Blending Options ({name})	Параметри накладання ({name})
+	Delete Smart Filter	Видалити розумний фільтр
+	Disable Smart Filter	Вимкнути розумний фільтр
+	Double-click to edit the smart filter's blending options	Двічі клацніть, щоб змінити параметри накладання розумного фільтра
+	Edit Smart Filter Blending Options…	Змінити параметри накладання розумного фільтра…
+	Edit Smart Filter…	Змінити розумний фільтр…
+	Enable Filter Mask	Увімкнути маску фільтра
+	Enable Smart Filter	Увімкнути розумний фільтр
+	Hide the Smart Filters  ({key}-click: all layers)	Приховати розумні фільтри ({key}-клік: усі шари)
+	Show the Smart Filters  ({key}-click: all layers)	Показати розумні фільтри ({key}-клік: усі шари)
 	Solid Color…	Суцільний колір…
 	Gradient…	Градієнт…
 	Pattern…	Візерунок…
@@ -4521,3 +4532,25 @@ shape	Appearance	Зовнішній вигляд
 	The preference could not be saved: {error}	Не вдалося зберегти налаштування: {error}
 	Warning: No pixels are more than 50% selected. The selection edges will not be visible.	Попередження: жоден піксель не виділено більш ніж на 50%. Краї виділення не буде видно.
 	We created a new layer with your edits to help you make changes without affecting the original content.	Ми створили новий шар із вашими змінами, щоб ви могли вносити правки, не зачіпаючи оригінальний вміст.
+	Hue Cube	Куб відтінків
+	Color Wheel	Колірне колесо
+	RGB Sliders	Повзунки RGB
+	HSB Sliders	Повзунки HSB
+	CMYK Sliders	Повзунки CMYK
+	Lab Sliders	Повзунки Lab
+	Web Color Sliders	Повзунки вебкольорів
+	Contour library	Бібліотека контурів
+	Delete Contour	Видалити контур
+	Load Contours…	Завантажити контури…
+	Save Contours…	Зберегти контури…
+	Replace Contours…	Замінити контури…
+	Reset Contours	Скинути контури
+	Contour "{name}" added to the contours	Контур «{name}» додано до контурів
+	Baseline ("Standard")	Базовий («Стандартний»)
+	Baseline Optimized	Базовий оптимізований
+	Format Options	Параметри формату
+	Image Options	Параметри зображення
+	JPEG Options	Параметри JPEG
+	Scans	Скани
+	Loaded settings from {name}	Налаштування завантажено з {name}
+	Loaded settings from {name}; not applied: {ignored}	Налаштування завантажено з {name}; не застосовано: {ignored}

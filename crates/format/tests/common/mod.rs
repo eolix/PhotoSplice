@@ -138,6 +138,8 @@ pub fn rich_doc(mode: ColorMode, depth: SampleType) -> Document {
                 segments: vec![[[0.0, 0.0], [10.0, -5.0], [20.0, -5.0], [30.0, 0.0]]],
                 closed: false,
                 start: 0.25,
+                below: true,
+                end: Some(0.8),
             }),
         }),
     );

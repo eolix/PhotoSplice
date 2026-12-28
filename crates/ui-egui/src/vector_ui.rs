@@ -563,6 +563,10 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, xf: &ViewXfor
         }
         crate::corner_radius::draw(app, painter, &to_scr, accent);
     }
+    // Path type's path, its X and its O, with either path selection tool.
+    if paths {
+        crate::type_path_ui::draw(app, painter, &to_scr, accent);
+    }
     // The Pen: the path it draws on, the end new points join, and what a click would do.
     if matches!(tool, Tool::Pen | Tool::CurvaturePen | Tool::FreeformPen) {
         crate::pen_tool::draw_overlay(app, painter, &to_scr, accent);

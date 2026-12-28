@@ -608,6 +608,10 @@ pub fn show(app: &mut PhotospliceApp, ui: &mut egui::Ui, shown: &[Group], mut bo
                 crate::layer_row_ui::panel_menu(app, ui);
                 ui.separator();
             }
+            if tabs.get(sel) == Some(&"Color") {
+                crate::panels::color_panel_menu(app, ui);
+                ui.separator();
+            }
             if tabs.get(sel) == Some(&"Swatches") {
                 crate::swatches_ui::panel_menu(app, ui);
                 ui.separator();

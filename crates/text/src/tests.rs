@@ -1605,10 +1605,17 @@ fn every_line_composer_evens_the_rag() {
 
 /// `Txt2` with one path frame (`kind` 2: path) for the layer text `text`: a straight line from
 /// (32, 132) to (332, 132) in the document, the text space 32 px left and up, and the first
-/// glyph's position given as Photoshop records it (offset by the ascent, here −10).
+/// glyph's position given as Reference records it (offset by the ascent, here −10).
 fn txt2_with_path(text: &str, kind: i64, glyph: (f32, f32)) -> Vec<u8> {
+    txt2_with_path_range(text, kind, glyph, [-1.0, -1.0])
+}
+
+/// [`txt2_with_path`] with the frame's range (`/0 /2 /6`, Bézier parameter; `-1` unset).
+fn txt2_with_path_range(text: &str, kind: i64, glyph: (f32, f32), [from, to]: [f32; 2]) -> Vec<u8> {
     let mut v = b"/0 << /8 << /0 [ << /0 << /1 << /0 [ 32.0 132.0 132.0 132.0 232.0 132.0 332.0 132.0 ] >> ".to_vec();
-    v.extend_from_slice(format!("/2 << /0 {kind} /2 [ 1.0 0.0 0.0 1.0 -32.0 -32.0 ] >> >> >> ] >> >> /1 << /1 [ << /0 << /0 (").as_bytes());
+    v.extend_from_slice(
+        format!("/2 << /0 {kind} /2 [ 1.0 0.0 0.0 1.0 -32.0 -32.0 ] /6 [ {from:?} {to:?} ] >> >> >> ] >> >> /1 << /1 [ << /0 << /0 (").as_bytes(),
+    );
     v.extend_from_slice(&[0xfe, 0xff]);
     for u in format!("{text}\r").encode_utf16() {
         v.extend_from_slice(&u.to_be_bytes());
@@ -1638,6 +1645,18 @@ fn txt2_carries_type_on_a_path() {
     assert!((p.start - 0.25).abs() < 1e-3, "{}", p.start);
     // Positions without the ascent offset are read as they are.
     assert!((read(&txt2_with_path("Path", 2, (150.0, 100.0))).unwrap().start - 0.5).abs() < 1e-3);
+    // The frame's range starts the text (Reference 28 writes it; the glyph position disagrees
+    // here on purpose), at its arc length: a quarter of the way along this evenly spaced line.
+    assert!((read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 1.0])).unwrap().start - 0.25).abs() < 1e-3);
+    // The range's end (Reference's O) ends the text; at the path's end it is the default.
+    let p = read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 0.75])).unwrap();
+    assert!(p.end.is_some_and(|e| (e - 0.75).abs() < 1e-3), "{p:?}");
+    assert_eq!(read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.25, 1.0])).unwrap().end, None);
+    assert_eq!(read(&txt2_with_path_range("Path", 2, (150.0, 100.0), [0.5, 0.25])).unwrap().end, None, "backwards");
+    // Out of range or unset: the glyph position again.
+    for range in [[1.5, 2.0], [-1.0, -1.0], [1e9, 1.0]] {
+        assert!((read(&txt2_with_path_range("Path", 2, (150.0, 100.0), range)).unwrap().start - 0.5).abs() < 1e-3, "{range:?}");
+    }
     assert_eq!(read(&txt2_with_path("Path", 1, (85.0, 110.0))), None, "a box frame");
     assert_eq!(read(&txt2_with_path("Other", 2, (85.0, 110.0))), None, "stale Txt2");
     for bad in [&b"/0 << /8 << /0 [ << /0 << /1 << /0 [ 1.0 ] >> /2 << /0 2 >> >> >> ] >> >>"[..], b"/0 << /8 (x) >>", b""] {
@@ -2068,7 +2087,7 @@ fn type_on_a_path_follows_the_curve() {
     assert!(flat.width() > flat.height() * 3, "{flat:?}");
 
     let mut down = straight.clone();
-    down.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (0.0, 400.0)]), start: 0.0, flip: false };
+    down.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (0.0, 400.0)]), start: 0.0, flip: false, end: None };
     let r = ink(&mut eng, &down);
     assert!(r.height() > r.width() * 3, "vertical path gives tall ink: {r:?}");
     assert!(r.height() >= flat.width() - 8, "arc length is preserved: {r:?} vs {flat:?}");
@@ -2100,17 +2119,17 @@ fn type_on_a_path_follows_the_curve() {
         ..Default::default()
     };
     let mut curved = straight.clone();
-    curved.shape = TextShape::Path { path: arc.clone(), start: 0.0, flip: false };
+    curved.shape = TextShape::Path { path: arc.clone(), start: 0.0, flip: false, end: None };
     let c = ink(&mut eng, &curved);
     assert!(c.height() > flat.height() * 2, "curved ink is taller: {c:?} vs {flat:?}");
 
     // A path too short for the text hides the glyphs past its end.
     let mut short = straight.clone();
-    short.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (30.0, 0.0)]), start: 0.0, flip: false };
+    short.shape = TextShape::Path { path: Subpath::polyline(&[(0.0, 0.0), (30.0, 0.0)]), start: 0.0, flip: false, end: None };
     assert!(ink(&mut eng, &short).width() < flat.width() / 2);
     // A degenerate path falls back to straight point text instead of failing.
     let mut dot = straight.clone();
-    dot.shape = TextShape::Path { path: Subpath::polyline(&[(5.0, 5.0), (5.0, 5.0)]), start: 0.0, flip: false };
+    dot.shape = TextShape::Path { path: Subpath::polyline(&[(5.0, 5.0), (5.0, 5.0)]), start: 0.0, flip: false, end: None };
     assert_eq!(ink(&mut eng, &dot), flat);
 }
 
