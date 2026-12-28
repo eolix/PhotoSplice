@@ -200,8 +200,10 @@ pub fn tool_icon(t: Tool) -> &'static str {
         Tool::ConvertPoint => "tools-convert",
         Tool::Type => "tools-htype",
         Tool::VerticalType => "tools-vtype",
-        Tool::PathSelection => "tools-pselect",
-        Tool::DirectSelection => "tools-dselect",
+        // As Reference draws them: Path Selection the dark arrow outlined light, Direct
+        // Selection the solid light one (the two glyphs were the wrong way round).
+        Tool::PathSelection => "tools-dselect",
+        Tool::DirectSelection => "tools-pselect",
         Tool::Rectangle => "tools-rect",
         Tool::EllipseShape => "tools-ellipse",
         Tool::Line => "tools-line",
