@@ -777,6 +777,7 @@ mod tests {
                 | "type.info"
                 | "type.attachToPath"
                 | "type.detachFromPath"
+                | "type.setPathRange"
                 | "select.toWorkPath"
                 | "layer.vectorMask.add"
                 | "layer.vectorMask.edit"
