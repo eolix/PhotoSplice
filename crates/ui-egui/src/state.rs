@@ -553,6 +553,9 @@ pub struct ToolOptions {
     /// Pen in Shape mode: Align Edges (`sn2P`) on the shape layers it makes.
     #[serde(default)]
     pub pen_align_edges: bool,
+    /// Path Alignment › Align To: "selection" (the components to each other) or "canvas".
+    #[serde(default = "default_path_align_to")]
+    pub path_align_to: String,
     /// Shape tools: fill with the foreground colour, stroke width (0 = none), rectangle corner
     /// radius, polygon sides, line weight.
     pub shape_fill: bool,
@@ -693,6 +696,10 @@ fn default_move_target() -> String {
     "group".into()
 }
 
+fn default_path_align_to() -> String {
+    "selection".into()
+}
+
 fn default_curve_fit() -> f32 {
     2.0
 }
@@ -791,6 +798,7 @@ impl Default for ToolOptions {
             auto_add_delete: true,
             rubber_band: false,
             pen_align_edges: false,
+            path_align_to: default_path_align_to(),
             shape_fill: true,
             stroke_width: 0.0,
             shape_stroke: Default::default(),
@@ -1055,6 +1063,15 @@ pub enum ColorPanelView {
     Web,
 }
 
+/// Path components selected on a path (`target`: "work", or "layer:{id}" for a shape layer's
+/// path or a vector mask, in document `doc`), by index in `Path::components` order.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PathComponents {
+    pub doc: u64,
+    pub target: String,
+    pub components: Vec<usize>,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct UiState {
     pub tool: Tool,
@@ -1163,6 +1180,9 @@ pub struct UiState {
     /// Selected row in the Paths panel ("work" or a saved path name).
     #[serde(default)]
     pub selected_path: Option<String>,
+    /// The path components Path Selection selected (`None`: the whole path).
+    #[serde(default)]
+    pub path_components: Option<PathComponents>,
     /// Layers panel kind filter ("pixel", "adjustment", "type", "shape", "smart"); empty = all.
     #[serde(default)]
     pub layer_filter: Vec<String>,
@@ -1346,6 +1366,7 @@ impl Default for UiState {
             corner_radius: None,
             type_path: None,
             selected_path: None,
+            path_components: None,
             panels: Panels::default(),
             views: Vec::new(),
             dialogs: Vec::new(),

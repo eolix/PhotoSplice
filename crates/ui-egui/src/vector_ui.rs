@@ -402,34 +402,138 @@ pub fn pick_shape_at(doc: &Document, at: [f64; 2], tol: f64) -> Option<photospli
     None
 }
 
-pub fn path_selection_finish(app: &mut PhotospliceApp, start: [f64; 2], end: [f64; 2]) {
+/// The key of the target path in [`crate::state::PathComponents`]: the work path or a layer's.
+fn component_key(target: &PathTarget) -> String {
+    match target {
+        PathTarget::Shape(id) | PathTarget::VectorMask(id) => format!("layer:{id}"),
+        PathTarget::Work => "work".into(),
+    }
+}
+
+/// The `path.components.*` params naming `target`.
+fn target_params(target: &PathTarget) -> Value {
+    match target {
+        PathTarget::Shape(id) | PathTarget::VectorMask(id) => json!({"name": "layer", "layer": id}),
+        PathTarget::Work => json!({"name": "work"}),
+    }
+}
+
+/// The components of the path Path Selection edits that it selected: `None` when it has made no
+/// selection on this path (the commands then act on every component and all anchors show),
+/// else the selected indices (none after a click on empty canvas).
+fn selected_in(app: &PhotospliceApp, target: &PathTarget, path: &Path) -> Option<Vec<usize>> {
+    let sel = app.ui.path_components.as_ref()?;
+    let doc = app.session.active()?.doc.id.0;
+    (sel.doc == doc && sel.target == component_key(target)).then_some(())?;
+    let n = path.components().len();
+    Some(sel.components.iter().copied().filter(|c| *c < n).collect())
+}
+
+fn set_selected(app: &mut PhotospliceApp, target: &PathTarget, mut components: Vec<usize>) {
+    let Some(doc) = app.session.active().map(|st| st.doc.id.0) else { return };
+    components.sort_unstable();
+    components.dedup();
+    app.ui.path_components = Some(crate::state::PathComponents { doc, target: component_key(target), components });
+}
+
+/// Component `r` of `path` as a path of its own.
+fn component_path(path: &Path, r: &std::ops::Range<usize>) -> Option<Path> {
+    Some(Path { subpaths: path.subpaths.get(r.clone())?.to_vec(), fill_rule: path.fill_rule, inverted: false })
+}
+
+/// The frontmost component of `path` under `at`: on its outline (within `tol`) or inside one of
+/// its closed subpaths.
+fn component_at(path: &Path, at: [f64; 2], tol: f64) -> Option<usize> {
+    let pt = photosplice_geom::Point::new(at[0], at[1]);
+    let comps = path.components();
+    comps.iter().enumerate().rev().find_map(|(i, r)| {
+        let part = component_path(path, r)?;
+        let hit = photosplice_vector::edit::hit(&part, pt, tol, &[]).is_some() || part.subpaths.iter().any(|sp| point_in_subpath(sp, at));
+        hit.then_some(i)
+    })
+}
+
+/// The components of `path` whose bounds meet the rectangle from `a` to `b`.
+fn components_in(path: &Path, a: [f64; 2], b: [f64; 2]) -> Vec<usize> {
+    let (x0, x1, y0, y1) = (a[0].min(b[0]), a[0].max(b[0]), a[1].min(b[1]), a[1].max(b[1]));
+    let comps = path.components();
+    comps
+        .iter()
+        .enumerate()
+        .filter_map(|(i, r)| {
+            let (x, y, w, h) = photosplice_vector::align::tight_bounds(&component_path(path, r)?)?;
+            (x <= x1 && x + w >= x0 && y <= y1 && y + h >= y0).then_some(i)
+        })
+        .collect()
+}
+
+/// The components a Path Selection drag from `start` moves (`Some`) or, starting off every
+/// component, `None` (a marquee): the selected ones when it starts on one of them, else the one
+/// under the pointer (added to them with `shift`).
+fn dragged_components(app: &PhotospliceApp, target: &PathTarget, path: &Path, start: [f64; 2], shift: bool) -> Option<Vec<usize>> {
+    let tol = 6.0 / f64::from(app.point_zoom().max(0.01));
+    let c = component_at(path, start, tol)?;
+    let mut sel = selected_in(app, target, path).unwrap_or_default();
+    if !sel.contains(&c) {
+        if !shift {
+            sel.clear();
+        }
+        sel.push(c);
+    }
+    sel.sort_unstable();
+    Some(sel)
+}
+
+/// Path Selection released: a click selects the component under the pointer (⇧ toggles it, empty
+/// canvas deselects), a drag from a component moves the selected components, and a drag from
+/// empty canvas selects the components its marquee meets, as in Reference. The press already
+/// picked the shape layer under the pointer (`canvas`), and a click picks it again.
+pub fn path_selection_finish(app: &mut PhotospliceApp, start: [f64; 2], end: [f64; 2], shift: bool) {
     let (dx, dy) = (end[0] - start[0], end[1] - start[1]);
     let tol = 6.0 / f64::from(app.point_zoom().max(0.01));
-    if dx.abs() + dy.abs() < 0.5 {
-        let Some(st) = app.session.active() else { return };
-        if let Some(id) = pick_shape_at(&st.doc, start, tol) {
-            let _ = app.run("layer.select", json!({"layer": id.0}));
-        }
-        return;
-    }
-    if target_path(app).is_none() {
+    let click = dx.abs() + dy.abs() < 0.5;
+    if click || target_path(app).is_none() {
         let Some(st) = app.session.active() else { return };
         if let Some(id) = pick_shape_at(&st.doc, start, tol) {
             let _ = app.run("layer.select", json!({"layer": id.0}));
         }
     }
     let Some((target, path)) = target_path(app) else { return };
-    let _ = match target {
-        PathTarget::Shape(id) => app.run("shape.edit", json!({"layer": id, "move": [dx.round(), dy.round()]})),
-        PathTarget::VectorMask(id) => {
-            let moved = path.transform(&Affine::translate(dx.round(), dy.round()));
-            app.run("layer.vectorMask.edit", json!({"layer": id, "path": photosplice_engine::vector_cmds::path_json(&moved)}))
+    let mut sel = selected_in(app, &target, &path).unwrap_or_default();
+    if click {
+        match component_at(&path, start, tol) {
+            Some(c) if shift => {
+                if let Some(at) = sel.iter().position(|s| *s == c) {
+                    sel.remove(at);
+                } else {
+                    sel.push(c);
+                }
+            }
+            Some(c) => sel = vec![c],
+            None if shift => {}
+            None => sel.clear(),
         }
-        PathTarget::Work => {
-            let moved = path.transform(&Affine::translate(dx.round(), dy.round()));
-            app.run("path.set", json!({"name": "work", "path": photosplice_engine::vector_cmds::path_json(&moved)}))
+        set_selected(app, &target, sel);
+        return;
+    }
+    let Some(moved) = dragged_components(app, &target, &path, start, shift) else {
+        let hits = components_in(&path, start, end);
+        if shift {
+            sel.extend(hits);
+        } else {
+            sel = hits;
         }
+        set_selected(app, &target, sel);
+        return;
     };
+    set_selected(app, &target, moved.clone());
+    let mut p = target_params(&target);
+    p["components"] = json!(moved);
+    p["move"] = json!([dx.round(), dy.round()]);
+    if let Err(e) = app.run("path.components.move", p) {
+        app.ui.status = e;
+        app.ui.status_error = true;
+    }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -526,16 +630,56 @@ pub(crate) fn draw_handle(painter: &egui::Painter, anchor: Pos2, handle: Pos2, a
     painter.circle_filled(handle, 3.0, accent);
 }
 
+/// A Path Selection drag in progress: the components it moves, outlined where they'd land, or
+/// its marquee.
+fn draw_path_selection_drag(
+    app: &PhotospliceApp,
+    painter: &egui::Painter,
+    to_scr: &dyn Fn([f64; 2]) -> Pos2,
+    accent: Color32,
+    target: &PathTarget,
+    path: &Path,
+) {
+    let Some(d) = app.drag.as_ref().filter(|d| d.tool == Tool::PathSelection) else { return };
+    let Some(&[x, y, _]) = d.points.last() else { return };
+    match dragged_components(app, target, path, d.start, d.modifiers.shift) {
+        Some(moved) => {
+            let a = Affine::translate((x - d.start[0]).round(), (y - d.start[1]).round());
+            let comps = path.components();
+            for r in moved.iter().filter_map(|c| comps.get(*c)) {
+                if let Some(part) = component_path(path, r) {
+                    draw_outline(painter, &part.transform(&a), to_scr, accent);
+                }
+            }
+        }
+        None => {
+            let r = Rect::from_two_pos(to_scr(d.start), to_scr([x, y]));
+            painter.rect_stroke(r, 0.0, Stroke::new(1.0, accent), egui::StrokeKind::Middle);
+        }
+    }
+}
+
 /// Work path / active shape path outlines, anchors, and the pen path in progress.
 pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, xf: &ViewXform, doc: &Document) {
     let tool = app.ui.tool;
     let accent = Tokens::get(painter.ctx()).accent;
     let to_scr = |q: [f64; 2]| xf.to_screen(q[0] as f32, q[1] as f32);
-    let draw_path = |p: &Path, anchors: bool| {
+    // Path Selection shows the anchors of the components it selected (filled), or all of them
+    // (hollow) before it selected any on the path it edits.
+    let target = (tool == Tool::PathSelection).then(|| target_path(app)).flatten();
+    let selection = target.as_ref().and_then(|(t, p)| Some((component_key(t), selected_in(app, t, p)?)));
+    let draw_path = |p: &Path, key: &str, anchors: bool| {
         draw_outline(painter, p, &to_scr, accent);
-        if anchors {
-            for k in p.subpaths.iter().flat_map(|s| &s.knots) {
-                draw_anchor(painter, to_scr([k.anchor.x, k.anchor.y]), false, accent);
+        if !anchors {
+            return;
+        }
+        let picked = selection.as_ref().filter(|(k, _)| k == key).map(|(_, sel)| sel);
+        for (i, r) in p.components().iter().enumerate() {
+            if picked.is_some_and(|sel| !sel.contains(&i)) {
+                continue;
+            }
+            for k in p.subpaths.get(r.clone()).into_iter().flatten().flat_map(|s| &s.knots) {
+                draw_anchor(painter, to_scr([k.anchor.x, k.anchor.y]), picked.is_some(), accent);
             }
         }
     };
@@ -549,17 +693,20 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, xf: &ViewXfor
         // Paths remain visible as outlines with any tool. Path Selection adds anchor squares; Direct
         // Selection has its own overlay above.
         if let Some(wp) = doc.work_path.as_ref().filter(|_| work_path_shown(app)) {
-            draw_path(wp, tool == Tool::PathSelection);
+            draw_path(wp, "work", tool == Tool::PathSelection);
         }
         let st = app.session.active();
         if let Some(l) = st.and_then(|s| s.active_layer.and_then(|id| s.doc.layer(id)))
             && let LayerContent::Shape(sh) = &l.content
         {
-            draw_path(&sh.path, tool == Tool::PathSelection);
+            draw_path(&sh.path, &format!("layer:{}", l.id.0), tool == Tool::PathSelection);
         }
         // A targeted vector mask shows its path with any tool (#196).
-        if let Some((_, p)) = targeted_vector_mask(app) {
-            draw_path(&p, tool == Tool::PathSelection);
+        if let Some((id, p)) = targeted_vector_mask(app) {
+            draw_path(&p, &format!("layer:{id}"), tool == Tool::PathSelection);
+        }
+        if let Some((t, p)) = &target {
+            draw_path_selection_drag(app, painter, &to_scr, accent, t, p);
         }
         crate::corner_radius::draw(app, painter, &to_scr, accent);
     }
@@ -588,7 +735,13 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool) -> b
     let o = &mut app.ui.tool_options;
     let target = selected_shape(&app.session);
     if tool == Tool::PathSelection && target.is_none() {
-        lbl(ui, if app.ui.vector_mask_target { "Drag to move the targeted vector mask" } else { tl!("Drag to move the active shape's path or the Work Path") });
+        if let Some((t, _)) = target_path(app) {
+            path_component_menus(app, ui, false, Some(target_params(&t)));
+            crate::widgets::vline(ui, 22.0);
+        }
+        let hint =
+            if app.ui.vector_mask_target { tl!("Drag to move the targeted vector mask") } else { tl!("Drag to move the active shape's path or the Work Path") };
+        ui.label(egui::RichText::new(hint).color(t.text_dim).size(12.0));
         return true;
     }
     if tool == Tool::DirectSelection && target.is_none() {
@@ -745,6 +898,12 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool) -> b
         crate::widgets::vline(ui, 22.0);
         pen_path_options(app, ui, tool, target.as_ref());
     }
+    if tool == Tool::PathSelection
+        && let Some((t, _)) = target_path(app)
+    {
+        crate::widgets::vline(ui, 22.0);
+        path_component_menus(app, ui, false, Some(target_params(&t)));
+    }
     true
 }
 
@@ -821,7 +980,8 @@ fn make_shape(app: &mut PhotospliceApp, name: &str) -> Result<(), String> {
 /// shape layer Shape mode edits.
 fn pen_path_options(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool, shape: Option<&SelectedShape>) {
     let shape_mode = app.ui.tool_options.vector_mode == "shape";
-    pen_op_menu(app, ui, shape_mode, shape);
+    let merge_target = if shape_mode { shape.map(|s| json!({"layer": s.layer.0})) } else { active_path_name(app).map(|n| json!({"name": n})) };
+    path_component_menus(app, ui, shape_mode, merge_target);
     pen_gear(app, ui, tool);
     let o = &mut app.ui.tool_options;
     if tool == Tool::Pen {
@@ -866,23 +1026,76 @@ const PEN_OPS: [(&str, &str, &str); 5] = [
     ("exclude", "pathop-exclude", "Exclude Overlapping Shapes"),
 ];
 
-/// The path operations button: the current operation's icon, opening the operations and Merge
-/// Shape Components (of the active path in Path mode, of the selected shape layer in Shape mode).
-fn pen_op_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, shape_mode: bool, shape: Option<&SelectedShape>) {
-    let cur = app.ui.tool_options.pen_op.clone();
+/// The path operations, Path Alignment and Path Arrangement buttons of the Pen and Path Selection
+/// options bars. `list_new`: Shape mode's New Layer; `merge_target`: what Merge Shape Components
+/// merges.
+fn path_component_menus(app: &mut PhotospliceApp, ui: &mut egui::Ui, list_new: bool, merge_target: Option<Value>) {
+    let target = target_path(app);
+    let sel = target.as_ref().map(|(t, p)| (target_params(t), p.components().len(), selected_in(app, t, p)));
+    pen_op_menu(
+        app,
+        ui,
+        list_new,
+        merge_target,
+        sel.as_ref().and_then(|(params, _, s)| Some((params, s.as_ref().filter(|s| !s.is_empty())?))),
+        target.as_ref().map(|(_, p)| p),
+    );
+    path_align_menu(app, ui, sel.as_ref().map(|(params, n, s)| (params, s.clone().unwrap_or_else(|| (0..*n).collect()))));
+    path_arrange_menu(app, ui, sel.as_ref().and_then(|(params, n, s)| Some((params, *n, s.clone().filter(|s| !s.is_empty())?))));
+}
+
+/// Runs a `path.components.*` command on `components` of the target path; returns its result.
+fn run_components(app: &mut PhotospliceApp, id: &str, params: &Value, components: &[usize], extra: Value) -> Option<Value> {
+    let mut p = params.clone();
+    p["components"] = json!(components);
+    if let (Some(p), Value::Object(extra)) = (p.as_object_mut(), extra) {
+        p.extend(extra);
+    }
+    crate::pen_tool::end(app);
+    match app.run(id, p) {
+        Ok(v) => Some(v),
+        Err(e) => {
+            app.ui.status = e;
+            app.ui.status_error = true;
+            None
+        }
+    }
+}
+
+/// The path operations button: the current operation's icon (the first selected component's,
+/// else the one new subpaths take), opening the operations, which also set the selected
+/// components' (`selected`: the target path's params and selection), and Merge Shape Components.
+fn pen_op_menu(
+    app: &mut PhotospliceApp,
+    ui: &mut egui::Ui,
+    list_new: bool,
+    merge_target: Option<Value>,
+    selected: Option<(&Value, &Vec<usize>)>,
+    path: Option<&Path>,
+) {
+    let first_op = selected.zip(path).and_then(|((_, sel), p)| {
+        let r = p.components().get(*sel.first()?)?.clone();
+        Some(match p.effective_op(r.start) {
+            photosplice_doc::vector::PathOp::Subtract => "subtract",
+            photosplice_doc::vector::PathOp::Intersect => "intersect",
+            photosplice_doc::vector::PathOp::Exclude => "exclude",
+            _ => "combine",
+        })
+    });
+    let cur = first_op.map_or_else(|| app.ui.tool_options.pen_op.clone(), str::to_string);
     let icon = PEN_OPS.iter().find(|(id, ..)| *id == cur).map_or("pathop-combine", |(_, icon, _)| *icon);
     let r = crate::icons::button(ui, icon, 24.0, false, tl!("Path operations"));
-    let merge_target = if shape_mode { shape.map(|s| json!({"layer": s.layer.0})) } else { active_path_name(app).map(|n| json!({"name": n})) };
     let mut merge = false;
+    let mut picked = None;
     egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
         crate::widgets::style_spectrum_popup_menu(ui);
         ui.set_min_width(230.0);
         for (id, icon, label) in PEN_OPS {
-            if id == "new" && !shape_mode {
+            if id == "new" && !list_new {
                 continue;
             }
             if op_row(ui, icon, tl!(label), cur == id, true).clicked() {
-                app.ui.tool_options.pen_op = id.to_string();
+                picked = Some(id);
                 ui.close();
             }
         }
@@ -892,12 +1105,110 @@ fn pen_op_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, shape_mode: bool, sh
             ui.close();
         }
     });
+    if let Some(id) = picked {
+        app.ui.tool_options.pen_op = id.to_string();
+        if id != "new"
+            && let Some((params, sel)) = selected
+        {
+            run_components(app, "path.components.setOp", params, sel, json!({"op": id}));
+        }
+    }
     if merge && let Some(p) = merge_target {
         crate::pen_tool::end(app);
         if let Err(e) = app.run("layer.combineShapes.mergeShapeComponents", p) {
             app.ui.status = e;
             app.ui.status_error = true;
         }
+    }
+}
+
+/// Path Alignment's rows: icon, label, `path.components.align`'s `align`, and whether it
+/// distributes (three components, or two against the canvas) rather than aligns (two, or one).
+const PATH_ALIGN: [(&str, &str, &str, bool); 8] = [
+    ("align-h0", "Left Edges", "left", false),
+    ("align-h1", "Horizontal Centers", "hcenter", false),
+    ("align-h2", "Right Edges", "right", false),
+    ("align-v0", "Top Edges", "top", false),
+    ("align-v1", "Vertical Centers", "vcenter", false),
+    ("align-v2", "Bottom Edges", "bottom", false),
+    ("align-hG", "Distribute Widths", "widths", true),
+    ("align-vG", "Distribute Heights", "heights", true),
+];
+
+/// The Path Alignment button: aligns or distributes the selected components (`selected`: the
+/// target path's params and the components acted on) to each other or the canvas (Align To).
+fn path_align_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, selected: Option<(&Value, Vec<usize>)>) {
+    let r = crate::icons::button(ui, "align-h0", 24.0, false, tl!("Path alignment"));
+    let canvas = app.ui.tool_options.path_align_to == "canvas";
+    let k = selected.as_ref().map_or(0, |(_, s)| s.len());
+    let mut picked = None;
+    egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+        crate::widgets::style_spectrum_popup_menu(ui);
+        ui.set_min_width(210.0);
+        for (i, (icon, label, align, distribute)) in PATH_ALIGN.into_iter().enumerate() {
+            if i == 6 {
+                ui.separator();
+            }
+            let need = match (distribute, canvas) {
+                (false, true) => 1,
+                (false, false) | (true, true) => 2,
+                (true, false) => 3,
+            };
+            if op_row(ui, icon, tl!(label), false, k >= need).clicked() {
+                picked = Some(align);
+                ui.close();
+            }
+        }
+        ui.separator();
+        for (to, label) in [("selection", tl!("Align To Selection")), ("canvas", tl!("Align To Canvas"))] {
+            let on = app.ui.tool_options.path_align_to == to;
+            if op_row(ui, if to == "canvas" { "align-v1" } else { "align-h1" }, label, on, true).clicked() {
+                app.ui.tool_options.path_align_to = to.to_string();
+            }
+        }
+    });
+    if let (Some(align), Some((params, sel))) = (picked, selected) {
+        let to = app.ui.tool_options.path_align_to.clone();
+        run_components(app, "path.components.align", params, &sel, json!({"align": align, "to": to}));
+    }
+}
+
+/// Path Arrangement's rows: icon, label, `path.components.arrange`'s `order`.
+const PATH_ARRANGE: [(&str, &str, &str); 4] = [
+    ("pathop-front", "Bring Shape To Front", "front"),
+    ("pathop-forward", "Bring Shape Forward", "forward"),
+    ("pathop-backward", "Send Shape Backward", "backward"),
+    ("pathop-back", "Send Shape To Back", "back"),
+];
+
+/// The Path Arrangement button: restacks the selected components (`selected`: the target
+/// path's params, its component count and the selection), which stay selected.
+fn path_arrange_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, selected: Option<(&Value, usize, Vec<usize>)>) {
+    let r = crate::icons::button(ui, "pathop-arrange", 24.0, false, tl!("Path arrangement"));
+    // Already at the front (back): the selection is the last (first) components.
+    let at_front = selected.as_ref().is_none_or(|(_, n, s)| s.iter().rev().enumerate().all(|(i, c)| *c + i + 1 == *n));
+    let at_back = selected.as_ref().is_none_or(|(_, _, s)| s.iter().enumerate().all(|(i, c)| *c == i));
+    let mut picked = None;
+    egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+        crate::widgets::style_spectrum_popup_menu(ui);
+        ui.set_min_width(210.0);
+        for (icon, label, order) in PATH_ARRANGE {
+            let enabled = if matches!(order, "front" | "forward") { !at_front } else { !at_back };
+            if op_row(ui, icon, tl!(label), false, enabled).clicked() {
+                picked = Some(order);
+                ui.close();
+            }
+        }
+    });
+    let (Some(order), Some((params, _, sel))) = (picked, selected) else { return };
+    let Some(v) = run_components(app, "path.components.arrange", params, &sel, json!({"order": order})) else { return };
+    let now: Vec<usize> = v
+        .get("components")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter_map(|c| c.as_u64().and_then(|c| usize::try_from(c).ok())).collect())
+        .unwrap_or_default();
+    if let Some((target, _)) = target_path(app) {
+        set_selected(app, &target, now);
     }
 }
 
@@ -2193,6 +2504,71 @@ mod tests {
         let st = h.state().session.active().unwrap();
         let LayerContent::Shape(sh) = &st.doc.layer(st.active_layer.unwrap()).unwrap().content else { panic!("not a shape layer") };
         assert!(sh.align_edges && h.state().ui.tool_options.pen_align_edges);
+    }
+
+    /// Path Selection selects components (click, ⇧-click, marquee), drags them, and the options
+    /// bar aligns, restacks and sets the operation of the selected ones.
+    #[test]
+    fn path_selection_selects_moves_aligns_and_arranges_components() {
+        use egui_kittest::kittest::Queryable;
+        let mut app = app();
+        let square = |x: f64, y: f64| json!({"closed": true, "op": "combine", "knots": [[x, y], [x + 20.0, y], [x + 20.0, y + 20.0], [x, y + 20.0]]});
+        app.run("path.pen", json!({"path": {"subpaths": [square(10.0, 10.0), square(50.0, 30.0), square(90.0, 50.0)]}, "action": "new"})).unwrap();
+        app.ui.tool = Tool::PathSelection;
+        let sel = |app: &PhotospliceApp| app.ui.path_components.as_ref().map(|s| s.components.clone());
+        let first = |app: &PhotospliceApp, sp: usize| {
+            let k = app.session.active().unwrap().doc.work_path.as_ref().unwrap().subpaths[sp].knots[0].anchor;
+            (k.x, k.y)
+        };
+        assert_eq!(sel(&app), None, "nothing selected yet");
+        path_selection_finish(&mut app, [60.0, 40.0], [60.0, 40.0], false);
+        assert_eq!(sel(&app), Some(vec![1]), "click selects the component under the pointer");
+        path_selection_finish(&mut app, [100.0, 60.0], [100.0, 60.0], true);
+        assert_eq!(sel(&app), Some(vec![1, 2]), "shift-click adds");
+        path_selection_finish(&mut app, [60.0, 40.0], [60.0, 40.0], true);
+        assert_eq!(sel(&app), Some(vec![2]), "shift-click removes");
+        path_selection_finish(&mut app, [150.0, 5.0], [150.0, 5.0], false);
+        assert_eq!(sel(&app), Some(vec![]), "a click on empty canvas deselects");
+        path_selection_finish(&mut app, [0.0, 0.0], [35.0, 35.0], false);
+        assert_eq!(sel(&app), Some(vec![0]), "the marquee selects what it meets");
+        path_selection_finish(&mut app, [20.0, 20.0], [25.0, 22.0], false);
+        assert_eq!((first(&app, 0), first(&app, 1)), ((15.0, 12.0), (50.0, 30.0)), "the drag moves only the selected component");
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(1400.0, 400.0)).build_ui_state(
+            |ui, app: &mut PhotospliceApp| {
+                let fonts = ui.ctx().fonts(|f| ["medium", "semibold"].iter().all(|n| f.families().contains(&egui::FontFamily::Name((*n).into()))));
+                if fonts {
+                    ui.horizontal(|ui| options_bar(app, ui, Tool::PathSelection));
+                }
+            },
+            app,
+        );
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::Anthracite);
+        h.run_steps(4);
+        // Top Edges: the three to the topmost.
+        path_selection_finish(h.state_mut(), [60.0, 40.0], [60.0, 40.0], true);
+        path_selection_finish(h.state_mut(), [100.0, 60.0], [100.0, 60.0], true);
+        assert_eq!(sel(h.state()), Some(vec![0, 1, 2]));
+        h.get_by_label("Path alignment").click();
+        h.run_steps(2);
+        h.get_by_label("Top Edges").click();
+        h.run_steps(2);
+        assert_eq!([0, 1, 2].map(|i| first(h.state(), i).1), [12.0; 3]);
+        // Bring Shape To Front: the first component goes last and stays selected.
+        path_selection_finish(h.state_mut(), [25.0, 20.0], [25.0, 20.0], false);
+        assert_eq!(sel(h.state()), Some(vec![0]));
+        h.get_by_label("Path arrangement").click();
+        h.run_steps(2);
+        h.get_by_label("Bring Shape To Front").click();
+        h.run_steps(2);
+        assert_eq!((first(h.state(), 2), sel(h.state())), ((15.0, 12.0), Some(vec![2])));
+        // Subtract Front Shape: on the selected component only.
+        h.get_by_label("Path operations").click();
+        h.run_steps(2);
+        h.get_by_label("Subtract Front Shape").click();
+        h.run_steps(2);
+        let ops: Vec<_> = h.state().session.active().unwrap().doc.work_path.as_ref().unwrap().subpaths.iter().map(|s| s.op).collect();
+        use photosplice_doc::vector::PathOp;
+        assert_eq!(ops[1..], [PathOp::Combine, PathOp::Subtract]);
     }
 }
 

@@ -1012,7 +1012,7 @@ fn clipping_path_clear(s: &mut Session, _p: &Value) -> Result<Value> {
 
 /// The path `path.transform` edits: `layer`'s shape path or vector mask, else the work path or a
 /// saved path.
-fn transform_target(s: &Session, name: &str, layer: Option<LayerId>) -> Result<Path> {
+pub(crate) fn transform_target(s: &Session, name: &str, layer: Option<LayerId>) -> Result<Path> {
     let Some(id) = layer else { return resolve_path(s, Some(name)) };
     let d = s.active().ok_or(EngineError::NoDocument)?;
     let l = d.doc.layer(id).ok_or(EngineError::NoLayer(id))?;

@@ -245,11 +245,11 @@ fn clicking_shape_with_path_selection_selects_its_layer() {
 
     // Clicking inside the rectangle with Path Selection selects the rect layer.
     h.state_mut().ui.tool = Tool::PathSelection;
-    crate::vector_ui::path_selection_finish(h.state_mut(), [50.0, 50.0], [50.0, 50.0]);
+    crate::vector_ui::path_selection_finish(h.state_mut(), [50.0, 50.0], [50.0, 50.0], false);
     assert_eq!(h.state().session.active().unwrap().active_layer.unwrap().0, rect_layer);
 
     // Clicking outside does not change active layer.
-    crate::vector_ui::path_selection_finish(h.state_mut(), [150.0, 90.0], [150.0, 90.0]);
+    crate::vector_ui::path_selection_finish(h.state_mut(), [150.0, 90.0], [150.0, 90.0], false);
     assert_eq!(h.state().session.active().unwrap().active_layer.unwrap().0, rect_layer);
 }
 
