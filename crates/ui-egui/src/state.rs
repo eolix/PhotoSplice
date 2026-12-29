@@ -546,6 +546,13 @@ pub struct ToolOptions {
     /// Pen: Auto Add/Delete (click a segment to add a point, a point to delete it).
     #[serde(default = "crate::state::yes")]
     pub auto_add_delete: bool,
+    /// Pen › gear › Rubber Band: preview the next segment from the last point to the pointer
+    /// (off by default, as in Reference).
+    #[serde(default)]
+    pub rubber_band: bool,
+    /// Pen in Shape mode: Align Edges (`sn2P`) on the shape layers it makes.
+    #[serde(default)]
+    pub pen_align_edges: bool,
     /// Shape tools: fill with the foreground colour, stroke width (0 = none), rectangle corner
     /// radius, polygon sides, line weight.
     pub shape_fill: bool,
@@ -782,6 +789,8 @@ impl Default for ToolOptions {
             vector_mode: "path".into(),
             pen_op: default_pen_op(),
             auto_add_delete: true,
+            rubber_band: false,
+            pen_align_edges: false,
             shape_fill: true,
             stroke_width: 0.0,
             shape_stroke: Default::default(),

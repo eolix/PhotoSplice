@@ -617,34 +617,26 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool) -> b
         }
         _ => {}
     }
-    if matches!(tool, Tool::Pen | Tool::CurvaturePen | Tool::FreeformPen) {
+    let pen = matches!(tool, Tool::Pen | Tool::CurvaturePen | Tool::FreeformPen);
+    if pen {
         let opts = [("path".to_string(), tl!("Path")), ("shape".to_string(), tl!("Shape"))];
         crate::widgets::dropdown(ui, "pen-mode", &mut o.vector_mode, &opts, 80.0);
         crate::widgets::vline(ui, 22.0);
-        // Path operations: how a new subpath combines with the path (Shape mode: New Layer first).
-        let mut ops = vec![("combine".to_string(), tl!("Combine Shapes")), ("subtract".to_string(), tl!("Subtract Front Shape")), ("intersect".to_string(), tl!("Intersect Shape Areas")), ("exclude".to_string(), tl!("Exclude Overlapping Shapes"))];
-        if o.vector_mode == "shape" {
-            ops.insert(0, ("new".to_string(), tl!("New Layer")));
-        } else if o.pen_op == "new" {
-            o.pen_op = "combine".into();
-        }
-        crate::widgets::dropdown(ui, "pen-op", &mut o.pen_op, &ops, 170.0);
-        if tool == Tool::Pen {
+        if o.vector_mode != "shape" {
+            // Path mode: Make Selection…, Mask or Shape from the path, then the path options.
+            if o.pen_op == "new" {
+                o.pen_op = "combine".into();
+            }
+            pen_make_buttons(app, ui);
             crate::widgets::vline(ui, 22.0);
-            crate::widgets::checkbox(ui, &mut o.auto_add_delete, tl!("Auto Add/Delete"));
+            pen_path_options(app, ui, tool, None);
+            return true;
         }
+    } else {
+        let mut mode = "shape".to_string();
+        crate::widgets::dropdown(ui, "shape-mode", &mut mode, &[("shape".to_string(), tl!("Shape"))], 80.0);
         crate::widgets::vline(ui, 22.0);
-        let hint = match tool {
-            Tool::CurvaturePen => tl!("Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish"),
-            Tool::FreeformPen => tl!("Drag to draw a path · {key} finish"),
-            _ => tl!("Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish"),
-        };
-        lbl(ui, &crate::i18n::fmt(hint, &[("key", &crate::shortcuts::pretty("Enter")), ("alt", &crate::shortcuts::pretty("Alt"))]));
-        return true;
     }
-    let mut mode = "shape".to_string();
-    crate::widgets::dropdown(ui, "shape-mode", &mut mode, &[("shape".to_string(), tl!("Shape"))], 80.0);
-    crate::widgets::vline(ui, 22.0);
     // Fill and Stroke edit the selected shape layer too (#3347), and still set the next shape's.
     let (fg, bg) = (app.session.tools.foreground, app.session.tools.background);
     let (mut has_fill, fill, stroke) = match &target {
@@ -749,7 +741,213 @@ pub fn options_bar(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool) -> b
             app.ui.status_error = true;
         }
     }
+    if pen {
+        crate::widgets::vline(ui, 22.0);
+        pen_path_options(app, ui, tool, target.as_ref());
+    }
     true
+}
+
+/// The Pen options bar's Make: Selection… / Mask / Shape (Path mode), acting on the path selected
+/// in the Paths panel, else the work path. Each keeps the path, as Reference's do.
+fn pen_make_buttons(app: &mut PhotospliceApp, ui: &mut egui::Ui) {
+    let t = Tokens::get(ui.ctx());
+    ui.label(egui::RichText::new(tl!("Make:")).color(t.text_dim).size(12.0));
+    let path = active_path_name(app);
+    // A vector mask goes on a layer that has none yet and isn't the Background or a shape layer.
+    let maskable = app.session.active().and_then(|st| {
+        let id = st.active_layer?;
+        let l = st.doc.layer(id)?;
+        Some(!st.doc.is_background(id) && l.vector_mask.is_none() && !matches!(l.content, LayerContent::Shape(_)))
+    });
+    let mut chosen = None;
+    ui.add_enabled_ui(path.is_some(), |ui| {
+        if crate::widgets::compact_button(ui, tl!("Selection…"), 22.0).on_hover_text(tl!("Make a selection from the path")).clicked() {
+            chosen = Some("selection");
+        }
+        ui.add_enabled_ui(maskable == Some(true), |ui| {
+            if crate::widgets::compact_button(ui, tl!("Mask"), 22.0).on_hover_text(tl!("Add a vector mask from the path")).clicked() {
+                chosen = Some("mask");
+            }
+        });
+        if crate::widgets::compact_button(ui, tl!("Shape"), 22.0).on_hover_text(tl!("Make a shape layer from the path")).clicked() {
+            chosen = Some("shape");
+        }
+    });
+    let (Some(what), Some(name)) = (chosen, path) else { return };
+    crate::pen_tool::end(app);
+    let r = match what {
+        "selection" => {
+            crate::canvas_tool_menu::make_selection_dialog(app, &name);
+            Ok(())
+        }
+        "mask" => app.run("layer.vectorMask.currentPath", json!({"name": name})).map(|_| ()),
+        _ => make_shape(app, &name),
+    };
+    if let Err(e) = r {
+        app.ui.status = e;
+        app.ui.status_error = true;
+    }
+}
+
+/// Make: Shape: a new shape layer from the path `name`, painted as the shape tools would.
+fn make_shape(app: &mut PhotospliceApp, name: &str) -> Result<(), String> {
+    let st = app.session.active().ok_or("No document is open")?;
+    let path = match name {
+        "work" => st.doc.work_path.clone(),
+        "layer" => st.active_layer.and_then(|id| st.doc.layer(id)).and_then(|l| match &l.content {
+            LayerContent::Shape(sh) => Some(sh.path.clone()),
+            _ => l.vector_mask.as_ref().map(|m| m.path.clone()),
+        }),
+        _ => st.doc.paths.iter().find(|p| p.name == name).map(|p| p.path.clone()),
+    };
+    let path = path.ok_or_else(|| format!("No path named \"{name}\""))?;
+    let o = &app.ui.tool_options;
+    let (fg, bg) = (app.session.tools.foreground, app.session.tools.background);
+    let fill = if o.shape_fill { json!(fg) } else { Value::Null };
+    let stroke = if o.stroke_width > 0.0 {
+        let mut sp = o.shape_stroke.params();
+        sp["width"] = json!(o.stroke_width);
+        sp["color"] = json!(bg);
+        sp
+    } else {
+        Value::Null
+    };
+    let p = json!({"kind": "path", "path": photosplice_engine::vector_cmds::path_json(&path), "fill": fill, "stroke": stroke, "alignEdges": o.pen_align_edges});
+    app.run("shape.create", p).map(|_| ())
+}
+
+/// The Pen tools' path operations menu, gear menu, Auto Add/Delete and Align Edges. `shape`: the
+/// shape layer Shape mode edits.
+fn pen_path_options(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool, shape: Option<&SelectedShape>) {
+    let shape_mode = app.ui.tool_options.vector_mode == "shape";
+    pen_op_menu(app, ui, shape_mode, shape);
+    pen_gear(app, ui, tool);
+    let o = &mut app.ui.tool_options;
+    if tool == Tool::Pen {
+        crate::widgets::vline(ui, 22.0);
+        crate::widgets::checkbox(ui, &mut o.auto_add_delete, tl!("Auto Add/Delete"));
+    }
+    // Align Edges: Shape mode only (greyed in Path mode, as in Reference); edits the selected
+    // shape layer too.
+    crate::widgets::vline(ui, 22.0);
+    let mut align = match shape {
+        Some(s) if shape_mode => s.align_edges,
+        _ => shape_mode && o.pen_align_edges,
+    };
+    let changed = ui.add_enabled_ui(shape_mode, |ui| crate::widgets::checkbox(ui, &mut align, tl!("Align Edges")).changed()).inner;
+    if changed {
+        o.pen_align_edges = align;
+        if let Some(s) = shape
+            && let Err(e) = app.run("shape.edit", json!({"layer": s.layer.0, "alignEdges": align}))
+        {
+            app.ui.status = e;
+            app.ui.status_error = true;
+        }
+    }
+    crate::widgets::vline(ui, 22.0);
+    let hint = match tool {
+        Tool::CurvaturePen => tl!("Click: smooth point · {alt}-click: corner · Drag a point to move it · Click first point: close · {key} finish"),
+        Tool::FreeformPen => tl!("Drag to draw a path · {key} finish"),
+        _ => tl!("Click: corner · Drag: smooth ({alt}: cusp) · Click first point: close · {key} finish"),
+    };
+    let t = Tokens::get(ui.ctx());
+    let hint = crate::i18n::fmt(hint, &[("key", &crate::shortcuts::pretty("Enter")), ("alt", &crate::shortcuts::pretty("Alt"))]);
+    ui.label(egui::RichText::new(hint).color(t.text_dim).size(12.0));
+}
+
+/// The path operations a new subpath takes (Shape mode: New Layer first), as Reference's icon
+/// menu lists them.
+const PEN_OPS: [(&str, &str, &str); 5] = [
+    ("new", "pathop-new", "New Layer"),
+    ("combine", "pathop-combine", "Combine Shapes"),
+    ("subtract", "pathop-subtract", "Subtract Front Shape"),
+    ("intersect", "pathop-intersect", "Intersect Shape Areas"),
+    ("exclude", "pathop-exclude", "Exclude Overlapping Shapes"),
+];
+
+/// The path operations button: the current operation's icon, opening the operations and Merge
+/// Shape Components (of the active path in Path mode, of the selected shape layer in Shape mode).
+fn pen_op_menu(app: &mut PhotospliceApp, ui: &mut egui::Ui, shape_mode: bool, shape: Option<&SelectedShape>) {
+    let cur = app.ui.tool_options.pen_op.clone();
+    let icon = PEN_OPS.iter().find(|(id, ..)| *id == cur).map_or("pathop-combine", |(_, icon, _)| *icon);
+    let r = crate::icons::button(ui, icon, 24.0, false, tl!("Path operations"));
+    let merge_target = if shape_mode { shape.map(|s| json!({"layer": s.layer.0})) } else { active_path_name(app).map(|n| json!({"name": n})) };
+    let mut merge = false;
+    egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+        crate::widgets::style_spectrum_popup_menu(ui);
+        ui.set_min_width(230.0);
+        for (id, icon, label) in PEN_OPS {
+            if id == "new" && !shape_mode {
+                continue;
+            }
+            if op_row(ui, icon, tl!(label), cur == id, true).clicked() {
+                app.ui.tool_options.pen_op = id.to_string();
+                ui.close();
+            }
+        }
+        ui.separator();
+        if op_row(ui, "pathop-merge", tl!("Merge Shape Components"), false, merge_target.is_some()).clicked() {
+            merge = true;
+            ui.close();
+        }
+    });
+    if merge && let Some(p) = merge_target {
+        crate::pen_tool::end(app);
+        if let Err(e) = app.run("layer.combineShapes.mergeShapeComponents", p) {
+            app.ui.status = e;
+            app.ui.status_error = true;
+        }
+    }
+}
+
+/// One row of an icon menu: the icon, the label, and the accent treatment when `on`.
+fn op_row(ui: &mut egui::Ui, icon: &str, label: &str, on: bool, enabled: bool) -> egui::Response {
+    let t = Tokens::get(ui.ctx());
+    let h = 24.0;
+    let w = ui.available_width().max(200.0);
+    let sense = if enabled { egui::Sense::click() } else { egui::Sense::hover() };
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, h), sense);
+    let hovered = enabled && resp.hovered();
+    if hovered {
+        ui.painter().rect_filled(rect, t.radius_sm, t.hover);
+    }
+    let ink = if !enabled {
+        t.text_dim.gamma_multiply(0.6)
+    } else if on {
+        t.accent_text
+    } else {
+        t.text
+    };
+    let icon_rect = egui::Rect::from_min_size(rect.min + egui::vec2(6.0, 2.0), egui::vec2(20.0, 20.0));
+    crate::icons::paint(ui, icon_rect, icon, 16.0, ink);
+    ui.painter().text(egui::pos2(icon_rect.max.x + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(12.5), ink);
+    if on {
+        ui.painter().text(egui::pos2(rect.max.x - 8.0, rect.center().y), egui::Align2::RIGHT_CENTER, "✓", egui::FontId::proportional(12.5), ink);
+    }
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
+    resp
+}
+
+/// The Pen tools' gear menu: Rubber Band (Pen), Curve Fit (Freeform Pen).
+fn pen_gear(app: &mut PhotospliceApp, ui: &mut egui::Ui, tool: Tool) {
+    if !matches!(tool, Tool::Pen | Tool::FreeformPen) {
+        return;
+    }
+    let r = crate::icons::button(ui, "settings", 24.0, false, tl!("Set additional pen and path options"));
+    let o = &mut app.ui.tool_options;
+    egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+        crate::widgets::style_spectrum_popup_menu(ui);
+        ui.set_min_width(180.0);
+        if tool == Tool::Pen {
+            crate::widgets::checkbox(ui, &mut o.rubber_band, tl!("Rubber Band"));
+        } else {
+            ui.horizontal(|ui| {
+                ui.label(tl!("Curve Fit:"));
+                crate::widgets::value_field(ui, &mut o.curve_fit, 0.5..=10.0, "px", 58.0);
+            });
+        }
+    });
 }
 
 /// The shape layer the options bar edits.
@@ -759,13 +957,16 @@ struct SelectedShape {
     fill: Option<photosplice_doc::Fill>,
     stroke: Option<photosplice_doc::ShapeStroke>,
     live: Option<photosplice_doc::LiveShape>,
+    align_edges: bool,
 }
 
 fn selected_shape(session: &photosplice_engine::Session) -> Option<SelectedShape> {
     let st = session.active()?;
     let layer = st.active_layer?;
     match &st.doc.layer(layer)?.content {
-        LayerContent::Shape(sh) => Some(SelectedShape { doc: st.doc.id, layer, fill: sh.fill.clone(), stroke: sh.stroke.clone(), live: sh.live.clone() }),
+        LayerContent::Shape(sh) => {
+            Some(SelectedShape { doc: st.doc.id, layer, fill: sh.fill.clone(), stroke: sh.stroke.clone(), live: sh.live.clone(), align_edges: sh.align_edges })
+        }
         _ => None,
     }
 }
@@ -1903,6 +2104,95 @@ mod tests {
         h.state_mut().run("layer.new.layer", json!({})).unwrap();
         h.run_steps(2);
         assert!(h.query_all(egui_kittest::kittest::by().label("Fill:").include_labels()).next().is_none());
+    }
+
+    /// The Pen options bar: Make: Selection… / Mask / Shape from the work path (which stays), the
+    /// path operations menu with Merge Shape Components, the gear's Rubber Band and Align Edges.
+    #[test]
+    fn pen_options_bar_makes_masks_shapes_and_merges_components() {
+        use egui_kittest::kittest::Queryable;
+        let mut app = app();
+        let square = |x: f64| json!({"closed": true, "knots": [[x, 10.0], [x + 60.0, 10.0], [x + 60.0, 70.0], [x, 70.0]]});
+        let mut second = square(40.0);
+        second["op"] = json!("exclude");
+        app.run("path.pen", json!({"path": {"subpaths": [square(10.0), second]}, "action": "new"})).unwrap();
+        // Tall enough that a button's tooltip opens below the bar, not over its neighbours.
+        let mut h = egui_kittest::Harness::builder().with_size(vec2(1400.0, 400.0)).build_ui_state(
+            |ui, app: &mut PhotospliceApp| {
+                let fonts = ui.ctx().fonts(|f| ["medium", "semibold"].iter().all(|n| f.families().contains(&egui::FontFamily::Name((*n).into()))));
+                if fonts {
+                    ui.horizontal(|ui| options_bar(app, ui, Tool::Pen));
+                }
+            },
+            app,
+        );
+        PhotospliceApp::setup_context(&h.ctx, crate::theme::ThemeKind::Anthracite);
+        h.run_steps(4);
+        let layers = |h: &egui_kittest::Harness<'_, PhotospliceApp>| h.state().session.active().unwrap().doc.layers.len();
+        let work = |h: &egui_kittest::Harness<'_, PhotospliceApp>| h.state().session.active().unwrap().doc.work_path.clone();
+        // Shape: a shape layer from the work path, which stays.
+        let before = layers(&h);
+        h.get_by_label("Shape").click();
+        h.run_steps(2);
+        assert_eq!(layers(&h), before + 1);
+        let st = h.state().session.active().unwrap();
+        let LayerContent::Shape(sh) = &st.doc.layer(st.active_layer.unwrap()).unwrap().content else { panic!("not a shape layer") };
+        assert_eq!(Some(&sh.path), st.doc.work_path.as_ref());
+        // Mask: greyed on a shape layer, live on a plain layer.
+        h.get_by_label("Mask").click();
+        h.run_steps(2);
+        assert_eq!(layers(&h), before + 1);
+        h.state_mut().run("layer.new.layer", json!({})).unwrap();
+        h.run_steps(2);
+        h.get_by_label("Mask").click();
+        h.run_steps(2);
+        let st = h.state().session.active().unwrap();
+        assert!(st.doc.layer(st.active_layer.unwrap()).unwrap().vector_mask.is_some(), "Mask added a vector mask");
+        assert!(work(&h).is_some(), "the work path stays");
+        // Selection…: the Make Selection dialog for the work path.
+        h.get_by_label("Selection…").click();
+        h.run_steps(2);
+        let dialog = h.state().ui.dialogs.last().map(|d| d.id).expect("the Make Selection dialog");
+        crate::dialogs::confirm(h.state_mut(), dialog).unwrap();
+        assert!(h.state().session.active().unwrap().doc.selection.is_some());
+        // Path operations: Exclude, then Merge Shape Components bakes the work path.
+        h.get_by_label("Path operations").click();
+        h.run_steps(2);
+        h.get_by_label("Exclude Overlapping Shapes").click();
+        h.run_steps(2);
+        assert_eq!(h.state().ui.tool_options.pen_op, "exclude");
+        let ops = |h: &egui_kittest::Harness<'_, PhotospliceApp>| work(h).unwrap().subpaths.iter().map(|s| s.op).collect::<Vec<_>>();
+        assert!(ops(&h).contains(&photosplice_doc::vector::PathOp::Exclude));
+        h.get_by_label("Path operations").click();
+        h.run_steps(2);
+        // Merge acts on the Paths panel's selection (the new mask's path after Mask): pick the
+        // Work Path row.
+        h.state_mut().ui.selected_path = Some("work".into());
+        h.run_steps(2);
+        let before = work(&h).unwrap();
+        h.get_by_label("Merge Shape Components").click();
+        h.run_steps(2);
+        assert_eq!(h.state().session.journal.last().map(|(id, _)| id.as_str()), Some("layer.combineShapes.mergeShapeComponents"));
+        assert_ne!(work(&h).unwrap(), before, "the work path's components were merged");
+        // Gear: Rubber Band (off by default).
+        assert!(!h.state().ui.tool_options.rubber_band);
+        h.get_by_label("Set additional pen and path options").click();
+        h.run_steps(2);
+        h.get_by_label("Rubber Band").click();
+        h.run_steps(2);
+        assert!(h.state().ui.tool_options.rubber_band);
+        // Align Edges: greyed in Path mode; in Shape mode it edits the selected shape layer.
+        h.get_by_label("Align Edges").click();
+        h.run_steps(2);
+        assert!(!h.state().ui.tool_options.pen_align_edges);
+        h.state_mut().ui.tool_options.vector_mode = "shape".into();
+        h.state_mut().run("shape.create", json!({"kind": "rect", "rect": [0, 0, 20, 20]})).unwrap();
+        h.run_steps(2);
+        h.get_by_label("Align Edges").click();
+        h.run_steps(2);
+        let st = h.state().session.active().unwrap();
+        let LayerContent::Shape(sh) = &st.doc.layer(st.active_layer.unwrap()).unwrap().content else { panic!("not a shape layer") };
+        assert!(sh.align_edges && h.state().ui.tool_options.pen_align_edges);
     }
 }
 

@@ -503,9 +503,11 @@ pub fn up(app: &mut PhotospliceApp) {
     let Some(d) = app.ui.pen.drag.take() else { return };
     let mut path = d.shaped.clone().unwrap_or_else(|| d.path.clone());
     if d.shaping == Shaping::Freehand {
-        // The trail, fitted within Photoshop's default Curve Fit (2 px), as a new subpath.
+        // The trail, fitted within the gear menu's Curve Fit (Reference's default 2 px), as a new subpath.
         let pts: Vec<(f64, f64)> = d.trail.iter().map(|p| (p[0], p[1])).collect();
-        let Some(mut sp) = photosplice_vector::trace::fit_open(&pts, 2.0) else { return };
+        let fit = f64::from(app.ui.tool_options.curve_fit);
+        let fit = if fit.is_finite() { fit.clamp(0.5, 10.0) } else { 2.0 };
+        let Some(mut sp) = photosplice_vector::trace::fit_open(&pts, fit) else { return };
         if !path.subpaths.is_empty() {
             sp.op = op(app);
         }
@@ -532,8 +534,17 @@ pub fn up(app: &mut PhotospliceApp) {
     let r = if d.new_shape {
         let o = &app.ui.tool_options;
         let fill = if o.shape_fill { json!(hex(app.session.tools.foreground)) } else { Value::Null };
-        let stroke = if o.stroke_width > 0.0 { json!({"width": o.stroke_width, "color": hex(app.session.tools.background)}) } else { Value::Null };
-        app.run("shape.create", json!({"kind": "path", "path": pj, "fill": fill, "stroke": stroke})).map(|_| {
+        let stroke = if o.stroke_width > 0.0 {
+            // The options bar's stroke style (dashes, alignment, caps…) with its width and colour.
+            let mut sp = o.shape_stroke.params();
+            sp["width"] = json!(o.stroke_width);
+            sp["color"] = json!(hex(app.session.tools.background));
+            sp
+        } else {
+            Value::Null
+        };
+        let align = o.pen_align_edges;
+        app.run("shape.create", json!({"kind": "path", "path": pj, "fill": fill, "stroke": stroke, "alignEdges": align})).map(|_| {
             let id = app.session.active().and_then(|st| st.active_layer).map(|id| id.0);
             id.map(|id| Active { target: PathRef::Layer(id), subpath: 0, at_start: false })
         })
@@ -590,12 +601,19 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, to_scr: &dyn 
                 crate::vector_ui::draw_anchor(painter, c, hot, accent);
             }
         }
-        // Rubber band from the end new points join to the pointer.
-        if pen.drag.is_none()
+        // Rubber band: the segment the next click makes, from the end new points join to the
+        // pointer. The Pen shows it only with the gear menu's Rubber Band on (Reference's default
+        // is off); the Curvature Pen always does.
+        let rubber_band = app.ui.tool != crate::state::Tool::Pen || app.ui.tool_options.rubber_band;
+        if rubber_band
+            && pen.drag.is_none()
             && let (Some(e), Some(h)) = (end, app.hover_doc)
             && let Some(kn) = path.subpaths.get(e[0]).and_then(|s| s.knots.get(e[1]))
         {
-            painter.add(egui::Shape::dashed_line(&[to_scr([kn.anchor.x, kn.anchor.y]), to_scr(h)], egui::Stroke::new(1.0, accent), 4.0, 3.0));
+            // From the end's outgoing handle (its incoming one when drawing on from the start).
+            let ctrl = if pen.active.is_some_and(|a| a.at_start) { kn.in_ctrl } else { kn.out_ctrl };
+            let pts = [to_scr([kn.anchor.x, kn.anchor.y]), to_scr([ctrl.x, ctrl.y]), to_scr(h), to_scr(h)];
+            painter.add(egui::epaint::CubicBezierShape::from_points_stroke(pts, false, egui::Color32::TRANSPARENT, egui::Stroke::new(1.0, accent)));
         }
     }
     // Beside the pointer: * new path, + add, − delete, o close, / continue.

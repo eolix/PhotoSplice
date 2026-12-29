@@ -263,6 +263,55 @@ fn shape_add_to_with_path_ops() {
 }
 
 #[test]
+fn merge_shape_components_bakes_the_work_path_and_saved_paths() {
+    let mut s = session(100, 100, 8);
+    let xor_path = || {
+        json!({"subpaths": [
+            {"closed": true, "knots": [[0, 0], [60, 0], [60, 60], [0, 60]]},
+            {"closed": true, "op": "exclude", "knots": [[30, 30], [90, 30], [90, 90], [30, 90]]}
+        ]})
+    };
+    s.execute("path.pen", json!({"path": xor_path(), "action": "new"})).unwrap();
+    let r = s.execute("layer.combineShapes.mergeShapeComponents", json!({"name": "work"})).unwrap();
+    let work = s.active().unwrap().doc.work_path.clone().unwrap();
+    assert!(work.subpaths.len() >= 2, "{r}");
+    // The xor's area survives as plain outlines.
+    assert_eq!(s.active().unwrap().history.entries().last().map(|e| e.to_string()).as_deref(), Some("Merge Shape Components"));
+    let id = s.execute("shape.create", json!({"kind": "path", "path": path_json(&work)})).unwrap()["layer"].as_u64().unwrap();
+    assert!((alpha_sum(&shape(&s, id)) - 5400.0).abs() < 20.0, "{}", alpha_sum(&shape(&s, id)));
+    // A saved path by name; bad names are errors.
+    s.execute("path.rename", json!({"name": "work", "to": "Saved"})).unwrap();
+    assert!(s.execute("layer.combineShapes.mergeShapeComponents", json!({"name": "Saved"})).is_ok());
+    // "layer": the active layer's vector mask.
+    let layer = s.execute("layer.new.layer", json!({})).unwrap()["layer"].as_u64().unwrap();
+    assert!(s.execute("layer.combineShapes.mergeShapeComponents", json!({"name": "layer", "layer": layer})).is_err(), "no vector mask yet");
+    s.execute("path.pen", json!({"path": xor_path(), "action": "new"})).unwrap();
+    s.execute("layer.vectorMask.currentPath", json!({"layer": layer})).unwrap();
+    let mask = |s: &Session| doc(s).layer(LayerId(layer)).unwrap().vector_mask.clone().unwrap().path;
+    let before = mask(&s);
+    s.execute("layer.combineShapes.mergeShapeComponents", json!({"name": "layer", "layer": layer})).unwrap();
+    // Traced outlines: the squares' corners come back as many points.
+    assert!(mask(&s).subpaths[0].knots.len() > before.subpaths[0].knots.len(), "{:?}", mask(&s));
+    for p in [json!({"name": "nope"}), json!({"name": 3})] {
+        assert!(s.execute("layer.combineShapes.mergeShapeComponents", p.clone()).is_err(), "{p}");
+    }
+}
+
+#[test]
+fn align_edges_is_set_on_create_and_edit() {
+    let mut s = session(100, 100, 8);
+    let r = s.execute("shape.create", json!({"kind": "rect", "rect": [0.5, 0.5, 20, 20], "alignEdges": true})).unwrap();
+    assert_eq!(r["alignEdges"], true);
+    let id = r["layer"].as_u64().unwrap();
+    assert!(shape(&s, id).align_edges);
+    let r = s.execute("shape.edit", json!({"layer": id, "alignEdges": false})).unwrap();
+    assert_eq!(r["alignEdges"], false);
+    assert!(!shape(&s, id).align_edges);
+    let plain = s.execute("shape.create", json!({"kind": "rect", "rect": [0, 0, 5, 5]})).unwrap();
+    assert_eq!(plain["alignEdges"], false);
+}
+
+#[test]
 fn shape_rasterize_keeps_pixels() {
     let mut s = session(64, 64, 16);
     let id = s.execute("shape.create", json!({"kind": "ellipse", "rect": [4, 4, 40, 30]})).unwrap()["layer"].as_u64().unwrap();

@@ -764,6 +764,11 @@ pub(crate) fn stroke_path_dialog(app: &mut PhotospliceApp, name: &str) {
     pen_dialog(app, "path.stroke", "Stroke Path…", name);
 }
 
+/// The Make Selection dialog for the path `name` (the Pen options bar's Make: Selection…).
+pub(crate) fn make_selection_dialog(app: &mut PhotospliceApp, name: &str) {
+    pen_dialog(app, "path.toSelection", "Make Selection…", name);
+}
+
 fn pen_dialog(app: &mut PhotospliceApp, command: &str, label: &str, name: &str) {
     let spec = match command {
         "edit.defineCustomShape" => r##"{"name":text}"##,

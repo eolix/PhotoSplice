@@ -181,6 +181,13 @@ issue = 214
 note = "Ctrl/Cmd = Direct Selection and Alt = Convert Point on existing paths (direct_select.rs, #790); Backspace/Delete retracts the last point while drawing (#1466); Alt during a drag breaks the handle pair, Alt-drag turns the last anchor's outgoing handle alone, and dragging on the first anchor closes with that anchor's handles (vector_ui.rs, #3306); Shift-click puts the next anchor on the nearest 45 deg ray from the previous one and Shift-drag turns the handles to 45 deg steps, live (vector_ui.rs pen_shift_click_puts_the_next_anchor_on_a_45_degree_ray, pen_shift_drag_turns_handles_to_45_degrees_live, #3751)"
 
 [[item]]
+id = "TOOL-214-24"
+target = "Pen options bar: Make Selection/Mask/Shape, path operations with Merge Shape Components, path alignment and arrangement, gear options, Auto Add/Delete, Align Edges"
+status = "partial"
+issue = 214
+note = "vector_ui.rs pen_make_buttons / pen_path_options: Make: Selection… (Make Selection dialog), Mask (layer.vectorMask.currentPath; greyed on the Background, shape layers and layers with a mask) and Shape (shape.create from the path) on the Paths panel's path, else the work path, which stays (Reference kit 101); the path operations icon menu (New Layer in Shape mode, Combine, Subtract, Intersect, Exclude, Merge Shape Components on the work, saved or vector mask path or the shape layer: layer.combineShapes.mergeShapeComponents name); gear: Rubber Band (Pen, off by default, previews the next segment as a curve) and Curve Fit (Freeform Pen, used by its fit); Auto Add/Delete; Align Edges (greyed in Path mode; shape.create/edit alignEdges, PSD sn2P). Shape mode shows the shape tools' Fill and Stroke. pen_options_bar_makes_masks_shapes_and_merges_components. Missing: path component selection, path alignment and arrangement menus, path Thickness and Color, Freeform Magnetic"
+
+[[item]]
 id = "TOOL-214-11"
 target = "Stroke Path dialog: pick any brush-based tool, Simulate Pressure"
 status = "done"

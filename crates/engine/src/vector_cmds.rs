@@ -661,6 +661,7 @@ fn shape_info(s: &Session, id: LayerId) -> Result<Value> {
         "live": sh.live.as_ref().map(live_json),
         "kind": sh.live.as_ref().map_or("path", live_kind),
         "bounds": bounds,
+        "alignEdges": sh.align_edges,
     }))
 }
 
@@ -756,7 +757,8 @@ fn shape_create(s: &mut Session, p: &Value) -> Result<Value> {
         return shape_info(s, id);
     }
     let name = p.get("name").and_then(Value::as_str).map(str::to_string);
-    let mut sh = ShapeLayer { path, fill, stroke, live, ..Default::default() };
+    let align_edges = p.get("alignEdges").and_then(Value::as_bool).unwrap_or(false);
+    let mut sh = ShapeLayer { path, fill, stroke, live, align_edges, ..Default::default() };
     let id = s.edit("New Shape Layer", |doc, active| {
         for (_, p) in &pats {
             crate::pattern_cmds::ensure_in_doc(doc, p);
@@ -816,6 +818,9 @@ fn shape_edit(s: &mut Session, p: &Value) -> Result<Value> {
                 None => sh.path.subpaths.iter_mut().skip(1).for_each(|sp| sp.op = op),
             }
             sh.live = None;
+        }
+        if let Some(on) = p.get("alignEdges").and_then(Value::as_bool) {
+            sh.align_edges = on;
         }
         if let Some(r) = p.get("fillRule").and_then(Value::as_str) {
             sh.path.fill_rule = if r.eq_ignore_ascii_case("evenodd") { FillRule::EvenOdd } else { FillRule::NonZero };
@@ -1651,7 +1656,36 @@ fn toggle_vector_mask(s: &mut Session, p: &Value, key: &str) -> Result<Value> {
 /// Traces the exact coverage of the shape's path back into plain outlines.
 fn merge_components(s: &mut Session, p: &Value) -> Result<Value> {
     let tol = f64p(p, "tolerance").unwrap_or(0.1).clamp(0.05, 10.0);
-    if let Some(ids) = combine_targets(s, p, &["layer"])? {
+    // The Pen's path operations menu in Path mode: the work path, a saved path, or (`"layer"`)
+    // the layer's vector mask; a shape layer's own path takes the shape route below.
+    if let Some(name) = p.get("name") {
+        let name = name.as_str().ok_or_else(|| bad("layer.combineShapes.mergeShapeComponents", "`name` must be a path name"))?.to_string();
+        let mask_of = if name == "layer" {
+            let id = layer_id(s, p)?;
+            let d = s.active().ok_or(EngineError::NoDocument)?;
+            let l = d.doc.layer(id).ok_or(EngineError::NoLayer(id))?;
+            if matches!(l.content, LayerContent::Shape(_)) {
+                with_shape(s, id, "Merge Shape Components", |sh, _| bake_components(sh, tol))?;
+                return shape_info(s, id);
+            }
+            Some((id, l.vector_mask.as_ref().map(|m| m.path.clone()).ok_or_else(|| EngineError::Other("layer has no vector mask".into()))?))
+        } else {
+            None
+        };
+        let source = match &mask_of {
+            Some((_, path)) => path.clone(),
+            None => resolve_doc_path(s, &name)?,
+        };
+        let merged = bake_path(&source, tol)?;
+        let n = merged.subpaths.len();
+        let layer = mask_of.map(|(id, _)| id);
+        s.edit("Merge Shape Components", |doc, _| {
+            *path_mut(doc, &name, layer)? = merged;
+            Ok(())
+        })?;
+        return Ok(json!({ "name": name, "subpaths": n }));
+    }
+    if let Some(ids) = combine_targets(s, p, &["layer", "name"])? {
         return merge_shape_layers(s, &ids, None, "Merge Shape Components", Some(tol));
     }
     let id = layer_id(s, p)?;
@@ -1661,13 +1695,23 @@ fn merge_components(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// Bakes `sh`'s path operations into plain combined outlines, traced from the exact coverage.
 fn bake_components(sh: &mut ShapeLayer, tol: f64) -> Result<()> {
+    sh.path = bake_path(&sh.path, tol)?;
+    sh.live = None;
+    sh.psd_raw = None;
+    Ok(())
+}
+
+/// `path` with its path operations baked into plain combined outlines, traced from the exact
+/// coverage (open subpaths enclose what a fill would).
+fn bake_path(path: &Path, tol: f64) -> Result<Path> {
     // Trace at 4× resolution so the fitted outline follows the anti-aliased edge closely.
     const K: f64 = 4.0;
-    let up = sh.path.transform(&Affine::scale(K));
+    let up = path.transform(&Affine::scale(K));
     let r = vector::fill_rasterizer(&up, vector::DEFAULT_TOLERANCE);
     let Some(b) = r.pixel_bounds() else {
-        sh.path.subpaths.clear();
-        return Ok(());
+        let mut empty = path.clone();
+        empty.subpaths.clear();
+        return Ok(empty);
     };
     let b = b.inflate(2);
     if u64::from(b.width()) * u64::from(b.height()) > 400_000_000 {
@@ -1675,10 +1719,15 @@ fn bake_components(sh: &mut ShapeLayer, tol: f64) -> Result<()> {
     }
     let cov = r.render(b);
     let traced = vector::trace::trace_mask(&cov, b, 0.0, tol * K);
-    sh.path = traced.transform(&Affine::scale(1.0 / K));
-    sh.live = None;
-    sh.psd_raw = None;
-    Ok(())
+    Ok(traced.transform(&Affine::scale(1.0 / K)))
+}
+
+/// The work path (`"work"`) or a saved path by name, never a layer's own path.
+fn resolve_doc_path(s: &Session, name: &str) -> Result<Path> {
+    if is_work(Some(name)) {
+        return s.active().ok_or(EngineError::NoDocument)?.doc.work_path.clone().ok_or_else(|| EngineError::Other("no work path".into()));
+    }
+    resolve_path(s, Some(name))
 }
 
 /// The shape layers Layer › Combine Shapes merges into one: with none of the `narrow` params
@@ -1808,7 +1857,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "New Shape Layer",
             ["Layer", "New"],
             leak(format!(
-                r##"{{"kind":"rect|roundedRect|ellipse|polygon|star|line|path"="rect","rect":[x,y,w,h] (rect/roundedRect/ellipse/polygon/star),"radii":[tl,tr,br,bl]|r (roundedRect=10),"sides":3..100=5,"starRatio":0..1 (star=0.5),"from":[x,y],"to":[x,y],"weight":px=1 (line),"path":{{…}} (kind path),{fill}=foreground,{stroke}=none,"name":str?,"addTo":layerId? + "op":"combine|subtract|intersect|exclude" (append to an existing shape layer)}} → shape.info. {PATH_FORM}"##
+                r##"{{"kind":"rect|roundedRect|ellipse|polygon|star|line|path"="rect","rect":[x,y,w,h] (rect/roundedRect/ellipse/polygon/star),"radii":[tl,tr,br,bl]|r (roundedRect=10),"sides":3..100=5,"starRatio":0..1 (star=0.5),"from":[x,y],"to":[x,y],"weight":px=1 (line),"path":{{…}} (kind path),{fill}=foreground,{stroke}=none,"alignEdges":bool=false,"name":str?,"addTo":layerId? + "op":"combine|subtract|intersect|exclude" (append to an existing shape layer)}} → shape.info. {PATH_FORM}"##
             )),
             has_doc,
             shape_create
@@ -1818,7 +1867,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Edit Shape",
             [],
             leak(format!(
-                r##"{{"layer":id?,"path":{{…}}? (replaces; drops live shape),"kind":str?,"rect":[x,y,w,h]?,"radii":[tl,tr,br,bl]|r?,"sides":n?,"starRatio":r?,"from":[x,y]?,"to":[x,y]?,"weight":px? (live-shape params regenerate the path),"move":[dx,dy]?,"transform":[a,b,c,d,e,f]?,"op":"combine|…"? + "subpath":index? (default all but the first),"fillRule":"nonzero|evenodd"?,{fill}?,{stroke}? (merged into the current stroke),"name":str?}} → shape.info"##
+                r##"{{"layer":id?,"path":{{…}}? (replaces; drops live shape),"kind":str?,"rect":[x,y,w,h]?,"radii":[tl,tr,br,bl]|r?,"sides":n?,"starRatio":r?,"from":[x,y]?,"to":[x,y]?,"weight":px? (live-shape params regenerate the path),"move":[dx,dy]?,"transform":[a,b,c,d,e,f]?,"op":"combine|…"? + "subpath":index? (default all but the first),"fillRule":"nonzero|evenodd"?,"alignEdges":bool?,{fill}?,{stroke}? (merged into the current stroke),"name":str?}} → shape.info"##
             )),
             has_layer,
             shape_edit
@@ -2017,7 +2066,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "layer.combineShapes.mergeShapeComponents",
             "Merge Shape Components",
             [],
-            r##"{"layer":id?,"tolerance":px=0.1} (bakes the path operations into plain combined outlines, traced from the exact coverage; no layer and several shape layers selected: merges them into the top-most first)"##,
+            r##"{"layer":id?,"name":"work"|saved path|"layer" (the layer's vector mask)? (merges that path's components),"tolerance":px=0.1} (bakes the path operations into plain combined outlines, traced from the exact coverage; no layer and several shape layers selected: merges them into the top-most first)"##,
             has_layer,
             merge_components
         ),
