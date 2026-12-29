@@ -68,6 +68,7 @@ pub mod raw;
 pub mod slices_map;
 pub mod smart_map;
 pub mod svg;
+pub mod svg_export;
 mod text_import;
 pub mod text_styles_map;
 pub mod tiff_layers;
@@ -501,6 +502,9 @@ fn export_stages(doc: &Document, name_or_ext: &str, opts: &ExportOptions, ctl: &
         file.header.validate()?;
         let bytes = file.to_bytes()?;
         return Ok(ExportResult { bytes, warnings });
+    }
+    if ext == "svg" {
+        return svg_export::export(doc);
     }
     if ext == "pdf" {
         return pdf::export::export_secured(doc, !opts.pdf_discard_editing, &opts.pdf, opts.pdf_security.as_ref());

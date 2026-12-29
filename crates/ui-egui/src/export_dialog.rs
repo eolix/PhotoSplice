@@ -13,8 +13,8 @@ use crate::state::DialogKind;
 use crate::theme::Tokens;
 use crate::{ExportSettings, PhotospliceApp};
 
-const FORMATS: [(&str, &str); 7] =
-    [("png", "PNG"), ("jpg", "JPG"), ("webp", "WebP"), ("webpLossless", "WebP (lossless)"), ("tif", "TIFF"), ("tga", "TGA"), ("ico", "ICO")];
+const FORMATS: [(&str, &str); 8] =
+    [("png", "PNG"), ("jpg", "JPG"), ("webp", "WebP"), ("webpLossless", "WebP (lossless)"), ("tif", "TIFF"), ("tga", "TGA"), ("ico", "ICO"), ("svg", "SVG")];
 
 /// The file extension a format choice writes.
 fn file_ext(fmt: &str) -> &str {
@@ -229,9 +229,29 @@ fn batch_paths(path: &str, docs: &[Document]) -> Vec<String> {
 /// The document a dialog exports: the whole image, or one layer (`__layer`).
 fn source_document_from(doc: Arc<Document>, f: &Map<String, Value>) -> Result<Arc<Document>, String> {
     match f.get("__layer").and_then(Value::as_u64) {
-        Some(id) => photosplice_engine::layer_menu_cmds::layer_document(&doc, photosplice_doc::LayerId(id)).map(Arc::new).map_err(|e| e.to_string()),
+        Some(id) => layer_source(&doc, photosplice_doc::LayerId(id), &s_fmt(f)).map(Arc::new),
         None => Ok(doc),
     }
+}
+
+/// One layer as a document of its own, trimmed to what it draws: its pixels for the raster
+/// formats; for SVG the layer itself (its paths and type stay vectors), on a canvas trimmed
+/// around it as Image › Trim does.
+fn layer_source(doc: &Document, id: photosplice_doc::LayerId, fmt: &str) -> Result<Document, String> {
+    if fmt != "svg" {
+        return photosplice_engine::layer_menu_cmds::layer_document(doc, id).map_err(|e| e.to_string());
+    }
+    let mut alone = doc.layer(id).ok_or("no such layer")?.clone();
+    alone.visible = true;
+    alone.blend = if alone.is_group() { photosplice_color::BlendMode::PassThrough } else { photosplice_color::BlendMode::Normal };
+    alone.clipped = false;
+    let mut tmp = doc.clone();
+    tmp.layers = vec![alone];
+    tmp.selection = None;
+    let mut session = photosplice_engine::Session::new();
+    session.add_document(tmp, None);
+    session.execute("image.trim", json!({"basedOn": "transparent"})).map_err(|e| e.to_string())?;
+    session.active().map(|d| (*d.doc).clone()).ok_or_else(|| "export failed".into())
 }
 
 fn source_document(app: &PhotospliceApp, f: &Map<String, Value>) -> Result<Arc<Document>, String> {
@@ -263,7 +283,8 @@ fn export_document(doc: &Document, f: &Map<String, Value>, max_side: Option<u32>
             .map_err(|e| e.to_string())?;
     }
     let fmt = s_fmt(f);
-    if !f.get("transparency").and_then(Value::as_bool).unwrap_or(true) || fmt == "jpg" {
+    // SVG keeps its layers (and is always transparent, as Reference's Export As writes it).
+    if fmt != "svg" && (!f.get("transparency").and_then(Value::as_bool).unwrap_or(true) || fmt == "jpg") {
         session.execute("layer.flattenImage", json!({})).map_err(|e| e.to_string())?;
     }
     session.active().map(|d| (*d.doc).clone()).ok_or_else(|| "export failed".into())
@@ -422,6 +443,10 @@ fn scaled_estimate(bytes: usize, doc: &Document, proxy: &Document, f: &Map<Strin
 fn estimate(app: &PhotospliceApp, doc: &Document, proxy: &Document, f: &Map<String, Value>) -> Option<u64> {
     let export = app.services.export.as_ref()?;
     let (bytes, _) = export(proxy, &format!("estimate.{}", file_ext(&s_fmt(f))), &settings(f)).ok()?;
+    // An SVG without embedded images is the same size at any scale.
+    if s_fmt(f) == "svg" && !bytes.windows(6).any(|w| w == b"<image") {
+        return Some(bytes.len() as u64);
+    }
     Some(scaled_estimate(bytes.len(), doc, proxy, f))
 }
 
@@ -731,6 +756,25 @@ fn preset_fields(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String
     }
 }
 
+/// Color Profile and Embed Color Profile. No Metadata choice: PhotoSplice writes the document's
+/// metadata, as Save As does.
+fn profile_fields(ui: &mut egui::Ui, f: &mut Map<String, Value>, t: &Tokens) {
+    ui.horizontal(|ui| {
+        ui.label(egui::RichText::new(tl!("Color Profile")).color(t.text_dim));
+        let mut profile = s(f, "profile");
+        if profile != "srgb" {
+            profile = "document".into();
+        }
+        let opts: Vec<(String, &str)> = vec![("document".into(), tl!("Document Profile")), ("srgb".into(), tl!("Convert to sRGB"))];
+        if crate::widgets::dropdown(ui, "export-profile", &mut profile, &opts, 130.0) {
+            f.insert("profile".into(), json!(profile));
+        }
+    });
+    let mut embed = f.get("embedProfile").and_then(Value::as_bool).unwrap_or(true);
+    crate::widgets::checkbox(ui, &mut embed, tl!("Embed Color Profile"));
+    f.insert("embedProfile".into(), json!(embed));
+}
+
 pub fn body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String, Value>) {
     let t = Tokens::get(ui.ctx());
     let Some(doc) = app.session.active().map(|s| s.doc.clone()) else { return };
@@ -764,26 +808,15 @@ pub fn body(app: &mut PhotospliceApp, ui: &mut egui::Ui, f: &mut Map<String, Val
                     }
                 });
             }
-            if fmt != "jpg" {
+            if fmt != "jpg" && fmt != "svg" {
                 let mut tr = f.get("transparency").and_then(Value::as_bool).unwrap_or(true);
                 crate::widgets::checkbox(ui, &mut tr, tl!("Transparency"));
                 f.insert("transparency".into(), json!(tr));
             }
-            // No Metadata choice: PhotoSplice writes the document's metadata, as Save As does.
-            ui.horizontal(|ui| {
-                ui.label(egui::RichText::new(tl!("Color Profile")).color(t.text_dim));
-                let mut profile = s(f, "profile");
-                if profile != "srgb" {
-                    profile = "document".into();
-                }
-                let opts: Vec<(String, &str)> = vec![("document".into(), tl!("Document Profile")), ("srgb".into(), tl!("Convert to sRGB"))];
-                if crate::widgets::dropdown(ui, "export-profile", &mut profile, &opts, 130.0) {
-                    f.insert("profile".into(), json!(profile));
-                }
-            });
-            let mut embed = f.get("embedProfile").and_then(Value::as_bool).unwrap_or(true);
-            crate::widgets::checkbox(ui, &mut embed, tl!("Embed Color Profile"));
-            f.insert("embedProfile".into(), json!(embed));
+            // SVG colours are sRGB: no profile choice.
+            if fmt != "svg" {
+                profile_fields(ui, f, &t);
+            }
             ui.add_space(8.0);
             ui.label(egui::RichText::new(tl!("Image Size")).font(crate::theme::semibold(12.0)).color(t.text));
             let (bw, bh) = (n(f, "__w", f64::from(doc.size.width)), n(f, "__h", f64::from(doc.size.height)));
@@ -886,8 +919,8 @@ pub fn confirm(app: &mut PhotospliceApp, f: &Map<String, Value>) -> Result<Value
 /// when asked, so changing the selection or document meanwhile can't change what is exported.
 fn confirm_layers(app: &mut PhotospliceApp, f: &Map<String, Value>, ids: &[photosplice_doc::LayerId]) -> Result<Value, String> {
     let st = app.session.active().ok_or("no document")?;
-    let docs: Vec<Document> =
-        ids.iter().map(|id| photosplice_engine::layer_menu_cmds::layer_document(&st.doc, *id).map_err(|e| e.to_string())).collect::<Result<_, _>>()?;
+    let fmt = s_fmt(f);
+    let docs: Vec<Document> = ids.iter().map(|id| layer_source(&st.doc, *id, &fmt)).collect::<Result<_, _>>()?;
     if docs.is_empty() {
         return Err("no selected layers".into());
     }

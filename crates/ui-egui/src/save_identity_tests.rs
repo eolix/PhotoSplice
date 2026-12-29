@@ -105,6 +105,33 @@ fn save_copy_and_export_keep_the_editable_document_identity() {
     assert!(app.ui.status.starts_with("Exported export.png"), "{}", app.ui.status);
 }
 
+/// Export As › SVG on selected layers: one file per layer, each keeping its shape as a path.
+#[test]
+fn export_as_svg_writes_each_selected_layer_as_vector_paths() {
+    let mut app = app();
+    let a = app.run("shape.create", json!({"kind": "rect", "rect": [0, 0, 2, 2], "fill": "#ff0000", "name": "Red"})).unwrap()["layer"].as_u64().unwrap();
+    let b = app.run("shape.create", json!({"kind": "ellipse", "rect": [1, 1, 3, 3], "fill": "#0000ff", "name": "Blue"})).unwrap()["layer"].as_u64().unwrap();
+    let files = Rc::new(RefCell::new(Vec::new()));
+    let written = files.clone();
+    app.services.write = Some(Box::new(move |path, data| {
+        written.borrow_mut().push((path.to_string(), String::from_utf8_lossy(data).into_owned()));
+        Ok(())
+    }));
+    let (dialog, _) = crate::file_dialog::fake(vec![Some(crate::file_dialog::FileDialogAnswer::SaveTo("shapes.svg".into()))]);
+    app.services.file_dialog = Some(dialog);
+    let f = json!({"format": "svg", "scale": 100, "transparency": false, "__layers": [a, b]});
+    crate::export_dialog::confirm(&mut app, f.as_object().unwrap()).unwrap();
+    app.poll_file_dialog(&egui::Context::default(), None);
+    let files = files.borrow();
+    assert_eq!(files.len(), 2, "{files:?}");
+    for ((path, svg), (name, color)) in files.iter().zip([("Red", "#ff0000"), ("Blue", "#0000ff")]) {
+        assert!(path.ends_with(".svg"), "{path}");
+        assert!(svg.starts_with("<svg ") && svg.contains(&format!("<path id=\"{name}\"")) && svg.contains(color), "{svg}");
+        // SVG stays layered and transparent: Transparency off doesn't flatten it.
+        assert!(!svg.contains("<image"), "{svg}");
+    }
+}
+
 #[test]
 fn web_download_and_automation_saves_use_the_same_identity_completion() {
     let mut app = app();
