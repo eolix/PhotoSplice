@@ -190,7 +190,7 @@ const fn code(c: &[u8; 4]) -> i32 {
     i32::from_be_bytes(*c)
 }
 
-const KNOWN: [Known; 55] = [
+const KNOWN: [Known; 59] = [
     Known { class: "GsnB", filter_id: code(b"GsnB"), name: "Gaussian Blur...", command: "filter.blur.gaussianBlur" },
     Known { class: "boxblur", filter_id: 840, name: "Box Blur...", command: "filter.blur.boxBlur" },
     Known { class: "MtnB", filter_id: code(b"MtnB"), name: "Motion Blur...", command: "filter.blur.motionBlur" },
@@ -259,6 +259,10 @@ const KNOWN: [Known; 55] = [
     Known { class: "LnsF", filter_id: code(b"LnsF"), name: "Lens Flare...", command: "filter.render.lensFlare" },
     Known { class: "denoise", filter_id: 784, name: "Reduce Noise...", command: "filter.noise.reduceNoise" },
     Known { class: "shapeBlur", filter_id: 880, name: "Shape Blur...", command: "filter.blur.shapeBlur" },
+    Known { class: "Avrg", filter_id: code(b"Avrg"), name: "Average", command: "filter.blur.average" },
+    Known { class: "Clds", filter_id: code(b"Clds"), name: "Clouds", command: "filter.render.clouds" },
+    Known { class: "DfrC", filter_id: code(b"DfrC"), name: "Difference Clouds", command: "filter.render.differenceClouds" },
+    Known { class: "Fbrs", filter_id: code(b"Fbrs"), name: "Fibers...", command: "filter.render.fibers" },
 ];
 
 // ---------- settings tables and readers of the mapped filters ----------
@@ -529,7 +533,21 @@ fn whole(v: f64, (lo, hi): (i32, i32), what: &str) -> Result<Value, String> {
 }
 
 /// [`KNOWN`] filters that have no settings.
-const PLAIN: [&str; 12] = ["Invr", "Shrp", "ShrM", "ShrE", "Blr ", "BlrM", "Dspc", "FndE", "Fct ", "Frgm", "Slrz", "NTSC"];
+const PLAIN: [&str; 13] = ["Invr", "Shrp", "ShrM", "ShrE", "Blr ", "BlrM", "Dspc", "FndE", "Fct ", "Frgm", "Slrz", "NTSC", "Avrg"];
+/// Fibers' `Vrnc` and `Strg` longs, the dialog's (and the engine's) ranges.
+const FIBERS_RANGE: (i32, i32) = (1, 64);
+
+/// The entry's colours (`FrgC`, `BckC`) as `foreground` / `background` params, for the filters
+/// that draw with them (Clouds, Difference Clouds, Fibers). `None` when one that is there can't
+/// be read.
+fn entry_colours(item: &Descriptor, mut out: J) -> Option<J> {
+    for (psd, ours) in [("FrgC", "foreground"), ("BckC", "background")] {
+        if item.get(psd).is_some() {
+            out.as_object_mut()?.insert(ours.into(), get_desc(item, psd).and_then(rgbc_colour)?);
+        }
+    }
+    Some(out)
+}
 
 /// Hue/Saturation's colour ranges in `LclR` order (1 = reds … 6 = magentas), as the
 /// `image.adjustments.hueSaturation` parameters name them.
@@ -685,7 +703,17 @@ fn known_params(class: &str, f: Option<&Descriptor>, item: &Descriptor) -> Optio
     let params = match (class, f) {
         ("adaptCorrect", None) => json!({}),
         (c, _) if PLAIN.contains(&c) => json!({}),
+        // Clouds store no settings, not even a seed (kits 95, 100): only the colours they draw in.
+        ("Clds" | "DfrC", None) => entry_colours(item, json!({}))?,
         (_, None) => return None,
+        ("Fbrs", Some(f)) => entry_colours(
+            item,
+            json!({
+                "variance": int_in(f, "Vrnc", FIBERS_RANGE.0, FIBERS_RANGE.1)?,
+                "strength": int_in(f, "Strg", FIBERS_RANGE.0, FIBERS_RANGE.1)?,
+                "seed": int(f, "RndS")?.cast_unsigned(),
+            }),
+        )?,
         ("GsnB" | "boxblur" | "Mdn " | "HghP" | "Mxm " | "Mnm ", Some(f)) => json!({"radius": px(f, "Rds ")?}),
         ("MtnB", Some(f)) => json!({"angle": int(f, "Angl")?, "distance": px(f, "Dstn")?}),
         ("UnsM", Some(f)) => json!({"amount": px(f, "Amnt")?, "radius": px(f, "Rds ")?, "threshold": int(f, "Thsh")?}),
@@ -910,7 +938,9 @@ pub fn filter_from_item(item: &Descriptor) -> SmartFilter {
         Some(perspective_warp::CLASS) => perspective_warp::import_params(item).map(|p| (perspective_warp::COMMAND, p)),
         Some(puppet::CLASS) => puppet::import_params(item).map(|p| (puppet::COMMAND, p)),
         Some(gallery::CLASS) => fltr.and_then(|f| gallery_import(item, f)),
-        c => c.and_then(|c| known_params(c, fltr, item)),
+        // A gallery effect run from its own menu item keeps its settings in a `Fltr` of its own
+        // class (Spatter: `Spt `, kits 95, 100).
+        c => c.and_then(|c| known_params(c, fltr, item)).or_else(|| fltr.and_then(|f| gallery::import_standalone(item, f))),
     };
     let (command, params) = match known {
         Some((c, p)) => (c.to_string(), p),
@@ -1039,6 +1069,18 @@ fn fltr_for(k: &Known, p: &J) -> Result<Option<Descriptor>, String> {
                 .with("FlRs", pi(p, "seed", 0.0))
         }
         "Msc " => d.with("ClSz", unit(b"#Pxl", pf(p, "cellSize", 10.0))),
+        // Fibers keeps its seed, as Reference does (kit 100: `RndS`).
+        "Fbrs" => d
+            .with("Vrnc", long_in(p, "variance", 16.0, FIBERS_RANGE.0, FIBERS_RANGE.1))
+            .with("Strg", long_in(p, "strength", 4.0, FIBERS_RANGE.0, FIBERS_RANGE.1))
+            .with("RndS", Value::Integer(p.get("seed").and_then(J::as_u64).and_then(|v| u32::try_from(v).ok()).unwrap_or(0).cast_signed())),
+        // Clouds store no settings and no seed; the colours go on the entry.
+        "Clds" | "DfrC" => {
+            if p.as_object().is_some_and(|o| o.keys().any(|k| !is_meta(k) && !matches!(k.as_str(), "foreground" | "background" | "seed"))) {
+                return Err(format!("{} has no settings in PSD", k.name));
+            }
+            return Ok(None);
+        }
         "Embs" => d.with("Angl", pi(p, "angle", 135.0)).with("Hght", pi(p, "height", 3.0)).with("Amnt", pi(p, "amount", 100.0)),
         // Reference's Mezzotint has no seed (it is random on every render), so `seed` is not saved.
         // No type or an unknown one is Fine Dots, as the engine reads it.
@@ -1224,11 +1266,12 @@ pub fn item_for_filter(f: &SmartFilter) -> Result<Descriptor, String> {
     }
     let k = known_by_command(&f.command).ok_or("this filter has no PSD equivalent")?;
     let fltr = fltr_for(k, &f.params)?;
-    // Tiles fills with the entry's colours and Pointillize with its background; the others write
-    // the defaults.
+    // Tiles, the clouds and Fibers draw with the entry's colours and Pointillize with its
+    // background; the others write the defaults.
     let (foreground, background) = match k.class {
         "Tls " => (colour_rgbc(f.params.get("foreground"), 0.0)?, colour_rgbc(f.params.get("background"), 255.0)?),
         "Pntl" => (rgbc(0.0), colour_rgbc(f.params.get("background"), 255.0)?),
+        "Clds" | "DfrC" | "Fbrs" => (colour_rgbc(f.params.get("foreground"), 0.0)?, colour_rgbc(f.params.get("background"), 255.0)?),
         _ => (rgbc(0.0), rgbc(255.0)),
     };
     let mut d = Descriptor::new("filterFX")
@@ -3798,5 +3841,50 @@ mod tests {
             let bare = Descriptor::new("filterFX").with("filterID", Value::Integer(code(id)));
             assert_eq!(filter_from_item(&bare).command, UNSUPPORTED_FILTER);
         }
+    }
+
+    /// Average, Clouds, Difference Clouds, Fibers and Spatter in the shapes Reference 28 saves
+    /// them (kit 100): Average and the clouds with no `Fltr` (the clouds draw in the entry's
+    /// colours and keep no seed), Fibers with its seed, Spatter run from its own menu item in a
+    /// `Spt ` filter. Each opens as ours and saves back as it came, the clouds' colours and
+    /// Fibers' seed included.
+    #[test]
+    fn average_clouds_fibers_and_spatter_open_and_save_as_reference_writes_them() {
+        let colour = |r: f64, g: f64, b: f64| Value::Descriptor(Descriptor::new("RGBC").with("Rd  ", Value::Double(r)).with("Grn ", Value::Double(g)).with("Bl  ", Value::Double(b)));
+        let bare = |name: &str, id: &[u8; 4]| {
+            Descriptor::new("filterFX")
+                .with("Nm  ", Value::Text(UnicodeString::new_nul(name)))
+                .with("blendOptions", blend_options(&sf("", J::Null)))
+                .with("enab", Value::Boolean(true))
+                .with("hasoptions", Value::Boolean(false))
+                .with("FrgC", colour(20.0, 120.0, 200.0))
+                .with("BckC", colour(250.0, 240.0, 10.0))
+                .with("filterID", Value::Integer(code(id)))
+        };
+        assert_eq!((code(b"Avrg"), code(b"Clds"), code(b"DfrC"), code(b"Fbrs"), code(b"Spt ")), (1_098_281_575, 1_131_177_075, 1_147_564_611, 1_180_856_947, 1_399_878_688));
+        let avg = filter_from_item(&bare("Average", b"Avrg"));
+        assert_eq!((avg.command.as_str(), &avg.params), ("filter.blur.average", &json!({})));
+        let (fg, bg) = (json!([20.0 / 255.0, 120.0 / 255.0, 200.0 / 255.0, 1.0]), json!([250.0 / 255.0, 240.0 / 255.0, 10.0 / 255.0, 1.0]));
+        for (name, id, command) in [("Clouds", b"Clds", "filter.render.clouds"), ("Difference Clouds", b"DfrC", "filter.render.differenceClouds")] {
+            let f = filter_from_item(&bare(name, id));
+            assert_eq!((f.command.as_str(), &f.params), (command, &json!({"foreground": fg, "background": bg})));
+            let out = item_for_filter(&f).unwrap();
+            assert!(out.get("Fltr").is_none() && get_desc(&out, "FrgC").and_then(|d| px(d, "Grn ")) == Some(120.0), "{out:?}");
+            // Our seed has no PSD place; it is not written.
+            assert!(item_for_filter(&sf(command, json!({"seed": 7}))).is_ok());
+            assert!(item_for_filter(&sf(command, json!({"scale": 2}))).is_err());
+        }
+        let fibers = stylize_item(b"Fbrs", Descriptor::new("Fbrs").with("Vrnc", Value::Integer(12)).with("Strg", Value::Integer(6)).with("RndS", Value::Integer(12345)));
+        let f = filter_from_item(&fibers);
+        assert_eq!(f.command, "filter.render.fibers");
+        assert_eq!((f.params["variance"].as_i64(), f.params["strength"].as_i64(), f.params["seed"].as_u64()), (Some(12), Some(6), Some(12345)));
+        assert_eq!(get_desc(&item_for_filter(&f).unwrap(), "Fltr").map(Descriptor::to_bytes), get_desc(&fibers, "Fltr").map(Descriptor::to_bytes));
+        // Out of the dialog's range, Fibers stays verbatim.
+        let wild = stylize_item(b"Fbrs", Descriptor::new("Fbrs").with("Vrnc", Value::Integer(900)).with("Strg", Value::Integer(6)).with("RndS", Value::Integer(1)));
+        assert_eq!(filter_from_item(&wild).command, UNSUPPORTED_FILTER);
+        let spatter = filter_from_item(&stylize_item(b"Spt ", Descriptor::new("Spt ").with("SprR", Value::Integer(15)).with("Smth", Value::Integer(8))));
+        assert_eq!(spatter.command, "filter.filterGallery");
+        assert_eq!(spatter.params["effects"][0], json!({"filter": "spatter", "params": {"sprayRadius": 15.0, "smoothness": 8.0}}));
+        assert!(item_for_filter(&spatter).is_ok());
     }
 }

@@ -17,7 +17,7 @@ id = "FILE-215-2"
 target = "Smart Filters survive PSD save and re-open (filterFX descriptor read and written)"
 status = "partial"
 issue = 215
-note = "smart_map.rs: 55 filters (blurs incl. Surface/Smart/Radial/Shape, Distort incl. Wave/ZigZag, Smart Sharpen, Dust & Scratches, Reduce Noise, Lens Flare, De-Interlace, NTSC Colors, Stylize/Pixelate, adjustments), Displace with its embedded map, Perspective Warp, Filter Gallery and a verified Camera Raw subset mapped both ways, others kept verbatim, mask in FEid; io tests/smart_corpus.rs. PhotoSplice-only filters (Liquify, Shear…) and unmapped Camera Raw settings are left out of filterFX with a warning"
+note = "smart_map.rs: 59 filters (blurs incl. Surface/Smart/Radial/Shape and Average, Distort incl. Wave/ZigZag, Smart Sharpen, Dust & Scratches, Reduce Noise, Lens Flare, Clouds, Difference Clouds and Fibers in the entry's colours (Fibers with its seed), De-Interlace, NTSC Colors, Stylize/Pixelate, adjustments; Average re-renders as Reference's exactly, kit 100), gallery effects saved from their own menu item (Spatter's `Spt `), Displace with its embedded map, Perspective Warp, Filter Gallery and a verified Camera Raw subset mapped both ways, others kept verbatim, mask in FEid; io tests/smart_corpus.rs. PhotoSplice-only filters (Liquify, Shear…) and unmapped Camera Raw settings are left out of filterFX with a warning"
 
 [[item]]
 id = "FILE-215-3"

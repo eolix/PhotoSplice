@@ -256,23 +256,26 @@ fn equalize(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// Filter › Blur › Average: the selection (or layer) filled with its mean colour.
 fn average(s: &mut Session, p: &Value) -> Result<Value> {
-    map_pixels(s, "Average", p, |_, px, cover| {
-        let (mut sum, mut wsum, mut asum, mut n) = ([0f64; 3], 0f64, 0f64, 0f64);
-        for (p, &k) in px.iter().zip(cover) {
-            let w = (p[3] * k) as f64;
-            for c in 0..3 {
-                sum[c] += p[c] as f64 * w;
-            }
-            wsum += w;
-            asum += (p[3] * k) as f64;
-            n += k as f64;
+    map_pixels(s, "Average", p, |_, px, cover| average_px(px, cover))
+}
+
+/// Average's pixels: every one the mean colour (weighted by alpha and `cover`), the mean alpha.
+fn average_px(px: &mut [[f32; 4]], cover: &[f32]) {
+    let (mut sum, mut wsum, mut asum, mut n) = ([0f64; 3], 0f64, 0f64, 0f64);
+    for (p, &k) in px.iter().zip(cover) {
+        let w = (p[3] * k) as f64;
+        for c in 0..3 {
+            sum[c] += p[c] as f64 * w;
         }
-        if wsum <= 0.0 {
-            return;
-        }
-        let avg = [(sum[0] / wsum) as f32, (sum[1] / wsum) as f32, (sum[2] / wsum) as f32, (asum / n.max(1e-9)) as f32];
-        px.fill(avg);
-    })
+        wsum += w;
+        asum += (p[3] * k) as f64;
+        n += k as f64;
+    }
+    if wsum <= 0.0 {
+        return;
+    }
+    let avg = [(sum[0] / wsum) as f32, (sum[1] / wsum) as f32, (sum[2] / wsum) as f32, (asum / n.max(1e-9)) as f32];
+    px.fill(avg);
 }
 
 fn hash(x: i32, y: i32, seed: u32) -> f32 {
@@ -303,27 +306,76 @@ pub(crate) fn clouds_value(x: f32, y: f32, base: f32, seed: u32) -> f32 {
     ((sum / norm - 0.5) * 2.2 + 0.5).clamp(0.0, 1.0)
 }
 
-/// Filter › Render › Clouds / Difference Clouds, between the foreground and background colours.
+/// Filter › Render › Clouds / Difference Clouds, between the foreground and background colours
+/// (the `foreground` / `background` params, else the current ones).
 fn clouds(s: &mut Session, p: &Value, difference: bool) -> Result<Value> {
-    let (fg, bg) = (s.tools.foreground, s.tools.background);
+    let (fg, bg) = (color_param(p, "foreground", s.tools.foreground), color_param(p, "background", s.tools.background));
     let seed = p.get("seed").and_then(Value::as_u64).unwrap_or(0) as u32;
     let size = s.active().map_or(256.0, |d| d.doc.size.width.max(d.doc.size.height) as f32);
-    let base = (size / 4.0).clamp(16.0, 512.0);
-    map_pixels(s, if difference { "Difference Clouds" } else { "Clouds" }, p, |area, px, _| {
-        let w = area.width() as usize;
-        for (i, p) in px.iter_mut().enumerate() {
-            let (x, y) = ((area.x0 + (i % w) as i32) as f32, (area.y0 + (i / w) as i32) as f32);
-            let t = clouds_value(x, y, base, seed);
-            let c: [f32; 3] = std::array::from_fn(|k| fg[k] + (bg[k] - fg[k]) * t);
-            if difference {
-                for k in 0..3 {
-                    p[k] = (p[k] - c[k]).abs();
-                }
-            } else {
-                *p = [c[0], c[1], c[2], 1.0];
+    map_pixels(s, if difference { "Difference Clouds" } else { "Clouds" }, p, |area, px, _| clouds_px(area, px, clouds_base(size), seed, fg, bg, difference))
+}
+
+/// The clouds' largest feature size for a canvas whose longer side is `size` px.
+fn clouds_base(size: f32) -> f32 {
+    (size / 4.0).clamp(16.0, 512.0)
+}
+
+/// Clouds' pixels over `area`: the noise between `fg` and `bg`, opaque; Difference Clouds takes
+/// each pixel's difference from it instead.
+fn clouds_px(area: Rect, px: &mut [[f32; 4]], base: f32, seed: u32, fg: [f32; 4], bg: [f32; 4], difference: bool) {
+    let w = area.width().max(1) as usize;
+    for (i, p) in px.iter_mut().enumerate() {
+        let (x, y) = ((area.x0 + (i % w) as i32) as f32, (area.y0 + (i / w) as i32) as f32);
+        let t = clouds_value(x, y, base, seed);
+        let c: [f32; 3] = std::array::from_fn(|k| fg[k] + (bg[k] - fg[k]) * t);
+        if difference {
+            for k in 0..3 {
+                p[k] = (p[k] - c[k]).abs();
             }
+        } else {
+            *p = [c[0], c[1], c[2], 1.0];
         }
-    })
+    }
+}
+
+/// Average, Clouds and Difference Clouds as smart filters (from PSD): run on a smart object's
+/// placed pixels over `canvas`, Clouds between the colours the filter carries (`foreground` /
+/// `background`, black and white when absent). `None` for other ids.
+pub(crate) fn apply_to_surface(id: &str, p: &Value, surf: &photosplice_raster::Surface, canvas: Rect) -> Option<photosplice_raster::Surface> {
+    let clouds = match id {
+        "filter.blur.average" => None,
+        "filter.render.clouds" => Some(false),
+        "filter.render.differenceClouds" => Some(true),
+        _ => return None,
+    };
+    let mut out = surf.clone();
+    if canvas.is_empty() {
+        return Some(out);
+    }
+    let fmt = out.format();
+    let n = fmt.channels();
+    let mut raw = out.read_region(canvas);
+    let mut px: Vec<[f32; 4]> = raw.chunks_exact(n).map(|q| to_rgba(&fmt, q)).collect();
+    match clouds {
+        None => {
+            let cover = vec![1.0; px.len()];
+            average_px(&mut px, &cover);
+        }
+        Some(difference) => {
+            let (fg, bg) = (color_param(p, "foreground", [0.0, 0.0, 0.0, 1.0]), color_param(p, "background", [1.0; 4]));
+            let seed = p.get("seed").and_then(Value::as_u64).and_then(|v| u32::try_from(v).ok()).unwrap_or(0);
+            let size = canvas.width().max(canvas.height()) as f32;
+            clouds_px(canvas, &mut px, clouds_base(size), seed, fg, bg, difference);
+        }
+    }
+    let mut enc = [0.0f32; 8];
+    for (q, v) in raw.chunks_exact_mut(n).zip(&px) {
+        from_rgba_into(&fmt, *v, &mut enc);
+        q.copy_from_slice(enc.get(..n)?);
+    }
+    out.write_region(canvas, &raw);
+    out.prune();
+    Some(out)
 }
 
 // ---------- transform presets ----------
@@ -1059,8 +1111,8 @@ pub fn specs() -> Vec<CommandSpec> {
             show_only
         ),
         spec!("filter.blur.average", "Average", &["Filter", "Blur"], None, "{}", has_pixels, average),
-        spec!("filter.render.clouds", "Clouds", &["Filter", "Render"], None, r##"{"seed":u32=0}"##, has_pixels, |s, p| clouds(s, p, false)),
-        spec!("filter.render.differenceClouds", "Difference Clouds", &["Filter", "Render"], None, r##"{"seed":u32=0}"##, has_pixels, |s, p| clouds(s, p, true)),
+        spec!("filter.render.clouds", "Clouds", &["Filter", "Render"], None, r##"{"seed":u32=0,"foreground":colour?,"background":colour? (default the current colours)}"##, has_pixels, |s, p| clouds(s, p, false)),
+        spec!("filter.render.differenceClouds", "Difference Clouds", &["Filter", "Render"], None, r##"{"seed":u32=0,"foreground":colour?,"background":colour? (default the current colours)}"##, has_pixels, |s, p| clouds(s, p, true)),
     ]
 }
 
@@ -1498,6 +1550,34 @@ mod tests {
             let (dark, light) = (pixel(&s, 1, 1)[0], pixel(&s, 1, 20)[0]);
             assert!(dark < 0.05 && light > 0.95, "{depth}: {dark} {light}");
         }
+    }
+
+    #[test]
+    fn average_and_clouds_render_as_smart_filters() {
+        // Reference's Average on a smart object is the rounded mean (kit 100: 128, 91, 128).
+        let fmt = photosplice_color::PixelFormat::RGBA8;
+        let mut src = photosplice_raster::Surface::new(fmt);
+        src.fill_rect(Rect::new(0, 0, 48, 64), &[200.0 / 255.0, 60.0 / 255.0, 30.0 / 255.0, 1.0]);
+        src.fill_rect(Rect::new(48, 0, 96, 64), &[30.0 / 255.0, 90.0 / 255.0, 200.0 / 255.0, 1.0]);
+        src.fill_rect(Rect::new(36, 20, 60, 44), &[250.0 / 255.0, 250.0 / 255.0, 250.0 / 255.0, 1.0]);
+        let canvas = Rect::new(0, 0, 96, 64);
+        let run = |id: &str, p: Value| crate::filters::apply_filter_to_surface(id, &p, &src, canvas, None, canvas).unwrap().unwrap();
+        let avg = run("filter.blur.average", json!({}));
+        for (x, y) in [(0, 0), (50, 30), (95, 63)] {
+            let px: Vec<i32> = avg.pixel(x, y).iter().map(|v| (v * 255.0).round() as i32).collect();
+            assert_eq!(px, [128, 91, 128, 255]);
+        }
+        // Clouds in the filter's own colours, whatever the current ones are.
+        let (fg, bg) = ([20.0, 120.0, 200.0], [250.0, 240.0, 10.0]);
+        let clouds = run("filter.render.clouds", json!({"foreground": fg.map(|v: f64| v / 255.0), "background": bg.map(|v: f64| v / 255.0)}));
+        for (x, y) in [(0, 0), (40, 30), (95, 63)] {
+            let px = clouds.pixel(x, y);
+            for c in 0..3 {
+                let v = f64::from(px[c]) * 255.0;
+                assert!(v >= fg[c].min(bg[c]) - 1.0 && v <= fg[c].max(bg[c]) + 1.0, "{c}: {v}");
+            }
+        }
+        assert!(crate::filters::apply_filter_to_surface("filter.render.differenceClouds", &json!({"foreground": "nope"}), &src, canvas, None, canvas).unwrap().is_some());
     }
 
     #[test]

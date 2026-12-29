@@ -294,6 +294,16 @@ fn rgbc_from(p: Option<&J>, default: f64) -> Value {
 }
 
 /// `filter.filterGallery` and its params for a one-effect `GEfc` (`None` when it isn't one).
+/// A gallery effect run from its own menu item, as Reference saves it: its settings in a `Fltr`
+/// of the effect's own class (Spatter's `Spt `, kits 95 and 100) instead of a `GEfc`. `None`
+/// for other classes.
+pub(super) fn import_standalone(item: &Descriptor, fltr: &Descriptor) -> Option<(&'static str, J)> {
+    let effect = by_id(fltr.class_id.as_bytes())?;
+    let mut inline = fltr.clone();
+    inline.items.push((Id::new("GEfk"), Value::Enumerated { type_id: Id::new("GEft"), value: Id::new(effect.id) }));
+    import(item, &inline)
+}
+
 pub(super) fn import(item: &Descriptor, fltr: &Descriptor) -> Option<(&'static str, J)> {
     let effect = by_id(enum_of(fltr, "GEfk")?)?;
     let mut params = Map::new();

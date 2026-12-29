@@ -196,6 +196,10 @@ pub fn apply_filter_to_surface(
     if let Some(out) = crate::lens_cmds::apply_to_surface(id, params, surf, canvas) {
         return Ok(Some(out));
     }
+    // Average, Clouds and Difference Clouds smart filters (from PSD; extra_cmds).
+    if let Some(out) = crate::extra_cmds::apply_to_surface(id, params, surf, bounds) {
+        return Ok(Some(out));
+    }
     // Image › Adjustments recorded as smart filters (Levels, Curves, Shadows/Highlights… from PSD).
     if let Some(kind) = id.strip_prefix("image.adjustments.") {
         return Ok(crate::adjust_cmds::adjust_as_filter(kind, params, surf));
