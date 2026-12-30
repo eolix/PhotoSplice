@@ -147,7 +147,11 @@ fn new_target(app: &PhotospliceApp) -> (PathRef, Option<Path>, bool) {
     if let Some((id, p)) = crate::vector_ui::targeted_vector_mask(app) {
         return (PathRef::Layer(id), Some(p), false);
     }
-    (PathRef::Work, path_of(app, PathRef::Work), false)
+    // A work path not selected in the Paths panel (as one a file opens with) is replaced by the
+    // next path drawn, as in Reference; drawing used to add to it, so a hidden leftover work path
+    // popped up with the first click and went into Make: Shape with the new one.
+    let base = if crate::vector_ui::work_path_shown(app) { path_of(app, PathRef::Work) } else { None };
+    (PathRef::Work, base, false)
 }
 
 /// The subpath being drawn, if it still is one (an undo can take it away).
@@ -690,6 +694,27 @@ mod tests {
         up(&mut app);
         let k = work(&app).subpaths[1].knots[1].anchor;
         assert!((k.x - k.y - 230.0).abs() < 1e-6, "on the 45° line: {k:?}");
+    }
+
+    /// A work path the Paths panel doesn't select (one a file opened with) is replaced by the next
+    /// path drawn, as in Reference, not added to; selected, it's added to.
+    #[test]
+    fn drawing_replaces_an_unselected_work_path() {
+        let mut app = app();
+        let old = json!({"subpaths": [{"closed": true, "knots": [[200, 100], [201, 101], [150, 190], [149, 189]]}]});
+        app.session.execute("path.set", json!({"name": "work", "path": old})).unwrap();
+        app.ui.selected_path = None;
+        click(&mut app, 20.0, 20.0);
+        click(&mut app, 60.0, 20.0);
+        assert_eq!(work(&app).subpaths.len(), 1, "the hidden work path was replaced");
+        assert_eq!(work(&app).subpaths[0].knots[0].anchor, Point::new(20.0, 20.0));
+        assert_eq!(labels(&app).last().map(String::as_str), Some("Add Anchor Point"));
+        assert!(labels(&app).iter().any(|l| l == "New Work Path"));
+        // Selected in the Paths panel, the next subpath goes into it.
+        end(&mut app);
+        assert_eq!(app.ui.selected_path.as_deref(), Some("work"));
+        click(&mut app, 20.0, 100.0);
+        assert_eq!(work(&app).subpaths.len(), 2);
     }
 
     #[test]
