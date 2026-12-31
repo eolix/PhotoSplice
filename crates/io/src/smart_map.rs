@@ -190,7 +190,7 @@ const fn code(c: &[u8; 4]) -> i32 {
     i32::from_be_bytes(*c)
 }
 
-const KNOWN: [Known; 59] = [
+const KNOWN: [Known; 60] = [
     Known { class: "GsnB", filter_id: code(b"GsnB"), name: "Gaussian Blur...", command: "filter.blur.gaussianBlur" },
     Known { class: "boxblur", filter_id: 840, name: "Box Blur...", command: "filter.blur.boxBlur" },
     Known { class: "MtnB", filter_id: code(b"MtnB"), name: "Motion Blur...", command: "filter.blur.motionBlur" },
@@ -263,6 +263,7 @@ const KNOWN: [Known; 59] = [
     Known { class: "Clds", filter_id: code(b"Clds"), name: "Clouds", command: "filter.render.clouds" },
     Known { class: "DfrC", filter_id: code(b"DfrC"), name: "Difference Clouds", command: "filter.render.differenceClouds" },
     Known { class: "Fbrs", filter_id: code(b"Fbrs"), name: "Fibers...", command: "filter.render.fibers" },
+    Known { class: "HsbP", filter_id: code(b"HsbP"), name: "HSB/HSL", command: "filter.other.hsbHsl" },
 ];
 
 // ---------- settings tables and readers of the mapped filters ----------
@@ -281,6 +282,8 @@ const POLAR_MODE: [(&str, &str); 2] = [("RctP", "rectangularToPolar"), ("PlrR", 
 const ZIGZAG_STYLE: [(&str, &str); 3] = [("PndR", "pondRipples"), ("OtFr", "outFromCenter"), ("ArnC", "aroundCenter")];
 const WAVE_TYPE: [(&str, &str); 3] = [("WvSn", "sine"), ("WvTr", "triangle"), ("WvSq", "square")];
 const UNDEFINED_AREAS: [(&str, &str); 2] = [("WrpA", "wrap"), ("RptE", "repeat")];
+/// HSB/HSL's `Inpt` (Input Mode) and `Otpt` (Row Order), both `ClrS` (kit 102).
+const HSB_MODELS: [(&str, &str); 3] = [("RGBC", "rgb"), ("HSBl", "hsb"), ("HSLC", "hsl")];
 /// Diffuse's `Md  ` (`DfsM`); `anisotropic` is a long id.
 const DIFFUSE_MODES: [(&str, &str); 4] = [("Nrml", "normal"), ("DrkO", "darkenOnly"), ("LghO", "lightenOnly"), ("anisotropic", "anisotropic")];
 /// Trace Contour's `Edg ` (`CntE`).
@@ -740,6 +743,7 @@ fn known_params(class: &str, f: Option<&Descriptor>, item: &Descriptor) -> Optio
         ("Rple", Some(f)) => json!({"amount": int(f, "Amnt")?, "size": enum_in(f, "RplS", None, &RIPPLE_SIZE)?}),
         ("Sphr", Some(f)) => json!({"amount": int(f, "Amnt")?, "mode": enum_in(f, "SphM", None, &SPHERIZE_MODE)?}),
         ("Plr ", Some(f)) => json!({"mode": enum_in(f, "Cnvr", None, &POLAR_MODE)?}),
+        ("HsbP", Some(f)) => json!({"inputMode": enum_in(f, "Inpt", Some("ClrS"), &HSB_MODELS)?, "rowOrder": enum_in(f, "Otpt", Some("ClrS"), &HSB_MODELS)?}),
         ("ZgZg", Some(f)) => json!({"amount": int(f, "Amnt")?, "ridges": int(f, "NmbR")?, "style": enum_in(f, "ZZTy", None, &ZIGZAG_STYLE)?}),
         ("Wave", Some(f)) => {
             // Our Wave has no Scale: a scaled wave stays verbatim rather than lose it.
@@ -1120,6 +1124,10 @@ fn fltr_for(k: &Known, p: &J) -> Result<Option<Descriptor>, String> {
         "Rple" => d.with("Amnt", pi(p, "amount", 100.0)).with("RplS", enum_out(p, "size", "medium", "RplS", &RIPPLE_SIZE)?),
         "Sphr" => d.with("Amnt", pi(p, "amount", 100.0)).with("SphM", enum_out(p, "mode", "normal", "SphM", &SPHERIZE_MODE)?),
         "Plr " => d.with("Cnvr", enum_out(p, "mode", "rectangularToPolar", "Cnvr", &POLAR_MODE)?),
+        "HsbP" => {
+            let input = enum_out(p, "inputMode", "rgb", "ClrS", &HSB_MODELS)?;
+            d.with("Inpt", input).with("Otpt", enum_out(p, "rowOrder", "hsb", "ClrS", &HSB_MODELS)?)
+        }
         "ZgZg" => d
             .with("Amnt", pi(p, "amount", 10.0))
             .with("NmbR", pi(p, "ridges", 5.0))
@@ -1914,6 +1922,7 @@ mod tests {
             sf("filter.other.custom", json!({"kernel": SHARPEN, "scale": 1, "offset": 0})),
             sf("filter.distort.pinch", json!({"amount": -28})),
             sf("filter.distort.polarCoordinates", json!({"mode": "rectangularToPolar"})),
+            sf("filter.other.hsbHsl", json!({"inputMode": "hsl", "rowOrder": "rgb"})),
             sf("filter.distort.ripple", json!({"amount": 250, "size": "small"})),
             sf("filter.distort.spherize", json!({"amount": 60, "mode": "verticalOnly"})),
             sf("filter.distort.twirl", json!({"angle": -355})),
@@ -2054,6 +2063,29 @@ mod tests {
         // The same keys, values and order (Reference also names the descriptor; we leave it unnamed).
         let Some(Value::Descriptor(ours)) = item_for_filter(&f).unwrap().get("Fltr").cloned() else { panic!("no Fltr") };
         assert_eq!((&ours.class_id, &ours.items), (&unscaled.class_id, &unscaled.items));
+    }
+
+    /// HSB/HSL (Other) as Reference 2027 saves it on a smart object (kit 102): `HsbP` with Input
+    /// Mode and Row Order as `ClrS` enums, opened as ours and written back byte for byte.
+    #[test]
+    fn hsb_hsl_reads_and_writes_like_reference() {
+        const HEAD: &str = "00000008004800530042002f00480053004c000000000000487362500000000200000000496e7074656e756d00000000436c7253";
+        const MID: &str = "000000004f747074656e756d00000000436c7253";
+        let model = |m: &str| match m {
+            "rgb" => "0000000052474243",
+            "hsb" => "000000004853426c",
+            _ => "0000000048534c43",
+        };
+        for (input, output) in [("rgb", "hsb"), ("rgb", "hsl"), ("hsb", "rgb"), ("hsl", "rgb")] {
+            let ps = Descriptor::from_bytes(&from_hex(&format!("{HEAD}{}{MID}{}", model(input), model(output))).unwrap()).unwrap();
+            let f = filter_from_item(&reference_item(ps.clone()));
+            assert_eq!((f.command.as_str(), &f.params), ("filter.other.hsbHsl", &json!({"inputMode": input, "rowOrder": output})));
+            let Some(Value::Descriptor(ours)) = item_for_filter(&f).unwrap().get("Fltr").cloned() else { panic!("no Fltr") };
+            assert_eq!((&ours.class_id, &ours.items), (&ps.class_id, &ps.items), "{input} → {output}");
+        }
+        // An unknown colour space keeps the entry as Reference wrote it.
+        let odd = Descriptor::from_bytes(&from_hex(&format!("{HEAD}{}{MID}{}", "00000000434d594b", model("rgb"))).unwrap()).unwrap();
+        assert_eq!(filter_from_item(&reference_item(odd)).command, UNSUPPORTED_FILTER);
     }
 
     /// Invert on a smart object: Reference stores no `Fltr`, but `hasoptions` and its filter id.

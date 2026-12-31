@@ -86,6 +86,18 @@ pub(crate) fn hsl_to_rgb(c: [f32; 3]) -> [f32; 3] {
     from_hcm(c[0], chroma, c[2] - chroma / 2.0)
 }
 
+/// Hue as a channel value, as Reference's HSB/HSL stores it: a full turn is 256 levels, not 255
+/// (pure blue encodes as 171, not 170; kit 102), so a hue past 255.5 levels wraps to 0.
+fn hue_out(h: f32) -> f32 {
+    let v = h * 256.0 / 255.0;
+    if v * 255.0 >= 255.5 { 0.0 } else { v.clamp(0.0, 1.0) }
+}
+
+/// A hue channel read back: level 255 is 255/256 of a turn (red with a little blue), not red.
+fn hue_in(v: f32) -> f32 {
+    v * 255.0 / 256.0
+}
+
 /// HSB/HSL: reinterprets the three colour channels — encodes RGB as
 /// H, S, B/L in the R, G, B channels, or decodes such channels back to RGB.
 pub(crate) fn hsb_hsl(src: &Image, out: Rect, ctx: &Ctx, input: HsbModel, output: HsbModel) -> Vec<f32> {
@@ -100,14 +112,15 @@ pub(crate) fn hsb_hsl(src: &Image, out: Rect, ctx: &Ctx, input: HsbModel, output
         let c = [c4[0].clamp(0.0, 1.0), c4[1].clamp(0.0, 1.0), c4[2].clamp(0.0, 1.0)];
         let rgb = match input {
             HsbModel::Rgb => c,
-            HsbModel::Hsb => hsb_to_rgb(c),
-            HsbModel::Hsl => hsl_to_rgb(c),
+            HsbModel::Hsb => hsb_to_rgb([hue_in(c[0]), c[1], c[2]]),
+            HsbModel::Hsl => hsl_to_rgb([hue_in(c[0]), c[1], c[2]]),
         };
         let o = match output {
             HsbModel::Rgb => rgb,
             HsbModel::Hsb => rgb_to_hsb(rgb),
             HsbModel::Hsl => rgb_to_hsl(rgb),
         };
+        let o = if output == HsbModel::Rgb { o } else { [hue_out(o[0]), o[1], o[2]] };
         if native {
             px[..3].copy_from_slice(&o);
         } else {
@@ -133,5 +146,35 @@ mod tests {
         assert_eq!(rgb_to_hsb([1.0, 0.0, 0.0]), [0.0, 1.0, 1.0]);
         let l = rgb_to_hsl([0.0, 0.0, 1.0]);
         assert!((l[0] - 2.0 / 3.0).abs() < 1e-6 && (l[2] - 0.5).abs() < 1e-6);
+    }
+
+    /// Reference's HSB/HSL on 8-bit patches (kit 102, Reference 2027): hue takes 256 levels a
+    /// turn. Within one level of its output on these patches (its integer arithmetic leaves up to 3
+    /// levels on a few others).
+    #[test]
+    fn hsb_hsl_matches_reference_levels() {
+        let q = |v: f32| (v * 255.0).round() as i32;
+        let near = |got: [f32; 3], want: [i32; 3], what: &str| {
+            assert!(got.iter().zip(want).all(|(g, w)| (q(*g) - w).abs() <= 1), "{what}: {:?} vs {want:?}", got.map(q));
+        };
+        let px = |c: [i32; 3]| c.map(|v| v as f32 / 255.0);
+        // RGB → HSB: blue's hue is 171 of 256.
+        near([hue_out(rgb_to_hsb(px([0, 0, 255]))[0]), 1.0, 1.0], [171, 255, 255], "blue");
+        let steel = rgb_to_hsb(px([30, 120, 200]));
+        near([hue_out(steel[0]), steel[1], steel[2]], [148, 217, 200], "steel blue");
+        // HSB → RGB: hue 255 is not quite red, and 128 is cyan's.
+        let dec = |c: [i32; 3]| {
+            let c = px(c);
+            hsb_to_rgb([hue_in(c[0]), c[1], c[2]])
+        };
+        near(dec([255, 255, 255]), [255, 0, 7], "hue 255");
+        near(dec([128, 128, 128]), [64, 128, 128], "hue 128");
+        let dec_l = |c: [i32; 3]| {
+            let c = px(c);
+            hsl_to_rgb([hue_in(c[0]), c[1], c[2]])
+        };
+        near(dec_l([128, 128, 128]), [64, 192, 192], "HSL hue 128");
+        // Hue just under a full turn wraps to 0.
+        assert_eq!(hue_out(0.9995), 0.0);
     }
 }
