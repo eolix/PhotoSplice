@@ -29,20 +29,23 @@ use crate::canvas::ToolEvent;
 use crate::state::Tool;
 
 /// A path Direct Selection edits.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum PathRef {
     Work,
     /// A layer's shape path, or its vector mask.
     Layer(u64),
+    /// A saved path, by name, while the Paths panel selects it.
+    Saved(String),
 }
 
 impl PathRef {
     /// The engine's target params for this path.
-    pub(crate) fn params(self) -> Value {
+    pub(crate) fn params(&self) -> Value {
         match self {
             PathRef::Work => json!({"name": "work"}),
             PathRef::Layer(id) => json!({"name": "layer", "layer": id}),
+            PathRef::Saved(name) => json!({"name": name}),
         }
     }
 }
@@ -178,7 +181,7 @@ pub(crate) fn anchor_deletion(app: &PhotospliceApp) -> Option<(PathRef, Path)> {
     if app.ui.tool != Tool::DirectSelection || ds.anchors.is_empty() {
         return None;
     }
-    let (target, path) = candidates(app).into_iter().find(|(r, _)| Some(*r) == ds.target)?;
+    let (target, path) = candidates(app).into_iter().find(|(r, _)| ds.target.as_ref() == Some(r))?;
     let left = without_anchors(&path, &ds.anchors);
     (left != path).then_some((target, left))
 }
@@ -211,11 +214,11 @@ pub fn shows(app: &PhotospliceApp, mods: Modifiers) -> bool {
 }
 
 /// The paths Direct Selection edits, front first: the targeted vector mask or the active shape
-/// layer's path, then the work path while it's shown (selected in the Paths panel).
+/// layer's path, then the work path or saved path the Paths panel selects.
 pub(crate) fn candidates(app: &PhotospliceApp) -> Vec<(PathRef, Path)> {
     let layer = crate::vector_ui::targeted_vector_mask(app).or_else(|| crate::vector_ui::active_shape_path(app));
-    let work = crate::vector_ui::shown_work_path(app);
-    layer.map(|(id, p)| (PathRef::Layer(id), p)).into_iter().chain(work.map(|p| (PathRef::Work, p))).collect()
+    let doc_path = crate::vector_ui::shown_doc_path(app);
+    layer.map(|(id, p)| (PathRef::Layer(id), p)).into_iter().chain(doc_path).collect()
 }
 
 /// The active paths, front first (the same as [`candidates`]).
@@ -297,12 +300,12 @@ fn press(app: &mut PhotospliceApp, p: [f64; 2], mods: Modifiers, convert: bool) 
     let tol = 6.0 / f64::from(app.point_zoom().max(0.01));
     let ds = &app.ui.direct_selection;
     let found = candidates(app).into_iter().find_map(|(r, path)| {
-        let handles = if ds.target == Some(r) { shown_handles(ds, &path) } else { Vec::new() };
+        let handles = if ds.target.as_ref() == Some(&r) { shown_handles(ds, &path) } else { Vec::new() };
         edit::hit(&path, Point::new(p[0], p[1]), tol, &handles).map(|h| (r, path, h))
     });
     // Pen + ⌥ on the point just placed: its outgoing handle alone.
     let pull = found.as_ref().filter(|_| convert && !own_tool).and_then(|(r, path, hit)| {
-        let (end, h) = crate::pen_tool::drawing_end(app, *r, path)?;
+        let (end, h) = crate::pen_tool::drawing_end(app, r.clone(), path)?;
         let kn = path.subpaths.get(end[0]).and_then(|s| s.knots.get(end[1]))?;
         matches!(hit, Hit::Anchor(k) if *k == end).then_some(Edit::Pull(end, h, kn.anchor))
     });
@@ -314,8 +317,8 @@ fn press(app: &mut PhotospliceApp, p: [f64; 2], mods: Modifiers, convert: bool) 
         ds.drag = Some(Drag::Marquee { start: p, end: p, add: mods.shift });
         return true;
     };
-    if ds.target != Some(target) {
-        *ds = DirectSelection { target: Some(target), ..Default::default() };
+    if ds.target.as_ref() != Some(&target) {
+        *ds = DirectSelection { target: Some(target.clone()), ..Default::default() };
     }
     let edit = if let Some(pull) = pull {
         pull
@@ -396,7 +399,7 @@ fn marquee(app: &mut PhotospliceApp, start: [f64; 2], end: [f64; 2], add: bool) 
     let hits = candidates(app).into_iter().map(|(r, path)| (r, edit::anchors_in(&path, rect))).find(|(_, a)| !a.is_empty());
     let ds = &mut app.ui.direct_selection;
     match hits {
-        Some((r, anchors)) if add && ds.target == Some(r) => {
+        Some((r, anchors)) if add && ds.target.as_ref() == Some(&r) => {
             for a in anchors {
                 if !ds.anchors.contains(&a) {
                     ds.anchors.push(a);
@@ -418,7 +421,7 @@ fn marquee(app: &mut PhotospliceApp, start: [f64; 2], end: [f64; 2], add: bool) 
 /// in progress. Returns true when a key was used.
 pub fn arrow_keys(app: &mut PhotospliceApp, ctx: &egui::Context) -> bool {
     let ds = &app.ui.direct_selection;
-    let Some(target) = ds.target.filter(|_| app.ui.tool == Tool::DirectSelection && !ds.anchors.is_empty() && ds.drag.is_none()) else {
+    let Some(target) = ds.target.clone().filter(|_| app.ui.tool == Tool::DirectSelection && !ds.anchors.is_empty() && ds.drag.is_none()) else {
         return false;
     };
     let anchors = ds.anchors.clone();

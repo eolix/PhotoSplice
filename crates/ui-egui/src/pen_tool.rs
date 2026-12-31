@@ -27,7 +27,7 @@ use crate::PhotospliceApp;
 use crate::direct_select::PathRef;
 
 /// The subpath being drawn.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Active {
     pub target: PathRef,
     pub subpath: usize,
@@ -109,12 +109,13 @@ fn hex(c: [f32; 4]) -> String {
 }
 
 /// The path `r` names in the active document.
-fn path_of(app: &PhotospliceApp, r: PathRef) -> Option<Path> {
+fn path_of(app: &PhotospliceApp, r: &PathRef) -> Option<Path> {
     let st = app.session.active()?;
     match r {
         PathRef::Work => st.doc.work_path.clone(),
+        PathRef::Saved(name) => st.doc.paths.iter().find(|p| p.name == *name).map(|p| p.path.clone()),
         PathRef::Layer(id) => {
-            let l = st.doc.layer(photosplice_doc::LayerId(id))?;
+            let l = st.doc.layer(photosplice_doc::LayerId(*id))?;
             match &l.content {
                 LayerContent::Shape(sh) => Some(sh.path.clone()),
                 _ => l.vector_mask.as_ref().map(|m| m.path.clone()),
@@ -150,14 +151,18 @@ fn new_target(app: &PhotospliceApp) -> (PathRef, Option<Path>, bool) {
     // A work path not selected in the Paths panel (as one a file opens with) is replaced by the
     // next path drawn, as in Reference; drawing used to add to it, so a hidden leftover work path
     // popped up with the first click and went into Make: Shape with the new one.
-    let base = if crate::vector_ui::work_path_shown(app) { path_of(app, PathRef::Work) } else { None };
+    if let Some((name, p)) = crate::vector_ui::shown_saved_path(app).filter(|_| !crate::vector_ui::work_path_shown(app)) {
+        // A saved path selected in the Paths panel takes the new subpaths, as in Reference.
+        return (PathRef::Saved(name), Some(p), false);
+    }
+    let base = if crate::vector_ui::work_path_shown(app) { path_of(app, &PathRef::Work) } else { None };
     (PathRef::Work, base, false)
 }
 
 /// The subpath being drawn, if it still is one (an undo can take it away).
 fn active(app: &PhotospliceApp) -> Option<(Active, Path)> {
-    let a = app.ui.pen.active?;
-    let p = path_of(app, a.target)?;
+    let a = app.ui.pen.active.clone()?;
+    let p = path_of(app, &a.target)?;
     p.subpaths.get(a.subpath).filter(|sp| !sp.closed && !sp.knots.is_empty())?;
     Some((a, p))
 }
@@ -178,7 +183,7 @@ fn ends(a: &Active, p: &Path) -> Option<([usize; 2], [usize; 2])> {
 /// segment leaves it by (its out handle; its in handle when drawing from the start). Pen + ⌥ on
 /// it pulls or removes that handle alone, as in the reference.
 pub(crate) fn drawing_end(app: &PhotospliceApp, target: PathRef, path: &Path) -> Option<([usize; 2], edit::Handle)> {
-    let a = app.ui.pen.active.filter(|a| a.target == target)?;
+    let a = app.ui.pen.active.clone().filter(|a| a.target == target)?;
     let (end, _) = ends(&a, path)?;
     Some((end, if a.at_start { edit::Handle::In } else { edit::Handle::Out }))
 }
@@ -280,7 +285,7 @@ fn resmooth(path: &mut Path, [s, k]: [usize; 2]) {
 pub fn anchor_down(app: &mut PhotospliceApp, x: f64, y: f64, add: bool) {
     let tol = tolerance(app);
     let at = Point::new(x, y);
-    let active = app.ui.pen.active;
+    let active = app.ui.pen.active.clone();
     for (target, base) in crate::direct_select::candidates(app) {
         let mut path = base.clone();
         let (knot, shaping, action) = match (add, edit::hit(&base, at, tol, &[])) {
@@ -339,14 +344,14 @@ pub fn down(app: &mut PhotospliceApp, x: f64, y: f64, mods: Modifiers) {
     let (what, hit) = intent(app, [x, y]);
     let current = active(app);
     let (target, base, new_shape) = match &current {
-        Some((a, p)) => (a.target, Some(p.clone()), false),
+        Some((a, p)) => (a.target.clone(), Some(p.clone()), false),
         None => new_target(app),
     };
     let base = base.unwrap_or_else(|| Path::new(Vec::new()));
     let mut path = base.clone();
     let start = [x, y];
     let drag = |knot, shaping, action, next, path: Path| PenDrag {
-        target,
+        target: target.clone(),
         new_shape,
         base: base.clone(),
         path,
@@ -370,7 +375,7 @@ pub fn down(app: &mut PhotospliceApp, x: f64, y: f64, mods: Modifiers) {
         }
         (Intent::Continue, Some(Hit::Anchor(k))) => {
             let reverse = k[1] == 0 && path.subpaths.get(k[0]).is_some_and(|s| s.knots.len() > 1);
-            let next = Some(Active { target, subpath: k[0], at_start: reverse });
+            let next = Some(Active { target: target.clone(), subpath: k[0], at_start: reverse });
             Some(drag(k, Shaping::Continue { reverse }, None, next, path))
         }
         (Intent::Delete, Some(Hit::Anchor(k))) => {
@@ -399,7 +404,7 @@ pub fn down(app: &mut PhotospliceApp, x: f64, y: f64, mods: Modifiers) {
             let mut start = start;
             // ⇧: the new point on a 45° line from the one it joins.
             if mods.shift
-                && let Some((join, _)) = a.and_then(|a| ends(&a, &path))
+                && let Some((join, _)) = a.as_ref().and_then(|a| ends(a, &path))
                 && let Some(j) = path.subpaths.get(join[0]).and_then(|s| s.knots.get(join[1]))
             {
                 start = constrain(j.anchor, start);
@@ -422,7 +427,7 @@ pub fn down(app: &mut PhotospliceApp, x: f64, y: f64, mods: Modifiers) {
                 None => {
                     path.subpaths.push(Subpath { closed: false, knots: vec![k], op: if path.subpaths.is_empty() { PathOp::Combine } else { op(app) } });
                     let s = path.subpaths.len() - 1;
-                    ([s, 0], Active { target, subpath: s, at_start: false }, false)
+                    ([s, 0], Active { target: target.clone(), subpath: s, at_start: false }, false)
                 }
             };
             let action = if base.subpaths.is_empty() { "new" } else { "add" };
@@ -553,10 +558,7 @@ pub fn up(app: &mut PhotospliceApp) {
             id.map(|id| Active { target: PathRef::Layer(id), subpath: 0, at_start: false })
         })
     } else {
-        let mut p = match d.target {
-            PathRef::Work => json!({"name": "work"}),
-            PathRef::Layer(id) => json!({"name": "layer", "layer": id}),
-        };
+        let mut p = d.target.params();
         p["path"] = pj;
         p["action"] = json!(action);
         app.run("path.pen", p).map(|_| d.next)
@@ -580,7 +582,7 @@ pub fn end(app: &mut PhotospliceApp) {
 pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, to_scr: &dyn Fn([f64; 2]) -> Pos2, accent: Color32) {
     let pen = &app.ui.pen;
     let shown = match &pen.drag {
-        Some(d) => Some((d.target, d.shaped.clone().unwrap_or_else(|| d.path.clone()), Some(d.knot))),
+        Some(d) => Some((d.target.clone(), d.shaped.clone().unwrap_or_else(|| d.path.clone()), Some(d.knot))),
         None => active(app).map(|(a, p)| (a.target, p, None)),
     };
     if let Some(d) = pen.drag.as_ref().filter(|d| d.shaping == Shaping::Freehand) {
@@ -590,7 +592,7 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, to_scr: &dyn 
     }
     if let Some((_, path, knot)) = &shown {
         crate::vector_ui::draw_outline(painter, path, to_scr, accent);
-        let end = pen.active.and_then(|a| ends(&a, path)).map(|e| e.0);
+        let end = pen.active.as_ref().and_then(|a| ends(a, path)).map(|e| e.0);
         for (s, sp) in path.subpaths.iter().enumerate() {
             for (k, kn) in sp.knots.iter().enumerate() {
                 let c = to_scr([kn.anchor.x, kn.anchor.y]);
@@ -615,7 +617,7 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, to_scr: &dyn 
             && let Some(kn) = path.subpaths.get(e[0]).and_then(|s| s.knots.get(e[1]))
         {
             // From the end's outgoing handle (its incoming one when drawing on from the start).
-            let ctrl = if pen.active.is_some_and(|a| a.at_start) { kn.in_ctrl } else { kn.out_ctrl };
+            let ctrl = if pen.active.as_ref().is_some_and(|a| a.at_start) { kn.in_ctrl } else { kn.out_ctrl };
             let pts = [to_scr([kn.anchor.x, kn.anchor.y]), to_scr([ctrl.x, ctrl.y]), to_scr(h), to_scr(h)];
             painter.add(egui::epaint::CubicBezierShape::from_points_stroke(pts, false, egui::Color32::TRANSPARENT, egui::Stroke::new(1.0, accent)));
         }
@@ -717,6 +719,29 @@ mod tests {
         assert_eq!(work(&app).subpaths.len(), 2);
     }
 
+    /// A saved path selected in the Paths panel is the one the Pen adds to, as in Reference, and
+    /// Path Selection edits it too; they used to see only the work path.
+    #[test]
+    fn the_pen_and_path_selection_edit_the_selected_saved_path() {
+        let mut app = app();
+        let square = json!({"subpaths": [{"closed": true, "knots": [[200, 100], [260, 100], [260, 160], [200, 160]]}]});
+        app.run("path.set", json!({"name": "Outline", "path": square})).unwrap();
+        app.ui.selected_path = Some("Outline".into());
+        let saved = |app: &PhotospliceApp| app.session.active().unwrap().doc.paths.iter().find(|p| p.name == "Outline").unwrap().path.clone();
+        assert!(crate::direct_select::candidates(&app).iter().any(|(r, _)| *r == PathRef::Saved("Outline".into())));
+        click(&mut app, 20.0, 20.0);
+        click(&mut app, 60.0, 20.0);
+        assert_eq!(saved(&app).subpaths.len(), 2, "the new subpath went into the saved path");
+        assert_eq!(saved(&app).subpaths[1].knots.len(), 2);
+        assert!(app.session.active().unwrap().doc.work_path.is_none(), "no work path was made");
+        assert_eq!(app.ui.selected_path.as_deref(), Some("Outline"));
+        end(&mut app);
+        app.ui.tool = crate::state::Tool::PathSelection;
+        crate::vector_ui::path_selection_finish(&mut app, [230.0, 130.0], [240.0, 135.0], false);
+        assert_eq!(saved(&app).subpaths[0].knots[0].anchor, Point::new(210.0, 105.0), "Path Selection dragged its component");
+        assert_eq!(saved(&app).subpaths[1].knots[0].anchor, Point::new(20.0, 20.0));
+    }
+
     #[test]
     fn auto_add_delete_and_drawing_on_from_an_end_point() {
         let mut app = app();
@@ -732,7 +757,7 @@ mod tests {
         assert!(labels(&app).ends_with(&["Add Anchor Point".into(), "Delete Anchor Point".into()]));
         // Clicking an end point goes on drawing from it.
         click(&mut app, 220.0, 100.0);
-        assert!(app.ui.pen.active.is_some_and(|a| a.subpath == 0 && !a.at_start));
+        assert!(app.ui.pen.active.as_ref().is_some_and(|a| a.subpath == 0 && !a.at_start));
         click(&mut app, 220.0, 180.0);
         assert_eq!(work(&app).subpaths[0].knots.len(), 3);
         // From the first point, new points go before it.

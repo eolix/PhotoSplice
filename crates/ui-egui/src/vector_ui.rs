@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 
 use crate::PhotospliceApp;
 use crate::canvas::ViewXform;
+use crate::direct_select::PathRef;
 use crate::state::{Tool, ToolOptions};
 use crate::theme::Tokens;
 
@@ -230,8 +231,12 @@ pub fn with_active_path(app: &PhotospliceApp, id: &str, params: Value) -> Value 
 /// finished first and loads; otherwise [`active_path_name`]. `params` may set feather, mode…
 pub fn path_to_selection(app: &mut PhotospliceApp, params: Value) -> Result<Value, String> {
     // The path being drawn with the Pen is the one that loads.
-    if let Some(a) = app.ui.pen.active {
-        app.ui.selected_path = Some(if matches!(a.target, crate::direct_select::PathRef::Work) { "work" } else { "layer" }.into());
+    if let Some(a) = app.ui.pen.active.clone() {
+        app.ui.selected_path = Some(match a.target {
+            crate::direct_select::PathRef::Work => "work".into(),
+            crate::direct_select::PathRef::Layer(_) => "layer".into(),
+            crate::direct_select::PathRef::Saved(name) => name,
+        });
         crate::pen_tool::end(app);
     }
     let name = active_path_name(app)
@@ -250,6 +255,8 @@ enum PathTarget {
     /// The active layer's vector mask, when its Layers thumbnail is targeted (#196).
     VectorMask(u64),
     Work,
+    /// The saved path the Paths panel selects.
+    Saved(String),
 }
 
 /// The targeted vector mask of the active layer, if the Layers panel targets it.
@@ -293,7 +300,10 @@ fn target_path(app: &PhotospliceApp) -> Option<(PathTarget, Path)> {
     if let Some((id, p)) = active_shape_path(app) {
         return Some((PathTarget::Shape(id), p));
     }
-    shown_work_path(app).map(|p| (PathTarget::Work, p))
+    shown_doc_path(app).map(|(r, p)| match r {
+        PathRef::Saved(name) => (PathTarget::Saved(name), p),
+        _ => (PathTarget::Work, p),
+    })
 }
 
 /// Is the work path on the canvas, for the path tools to show and edit? Only while it's selected
@@ -303,12 +313,31 @@ fn target_path(app: &PhotospliceApp) -> Option<(PathTarget, Path)> {
 /// work path showed as a ghost outline no panel row seemed to own, and Delete on its anchors hit
 /// the selected shape layer, the path the tools edit first.
 pub(crate) fn work_path_shown(app: &PhotospliceApp) -> bool {
-    app.ui.selected_path.as_deref() == Some("work") || app.ui.pen.active.is_some_and(|a| a.target == crate::direct_select::PathRef::Work)
+    app.ui.selected_path.as_deref() == Some("work") || app.ui.pen.active.as_ref().is_some_and(|a| a.target == crate::direct_select::PathRef::Work)
 }
 
 /// The work path, while [`work_path_shown`].
 pub(crate) fn shown_work_path(app: &PhotospliceApp) -> Option<Path> {
     work_path_shown(app).then(|| app.session.active().and_then(|st| st.doc.work_path.clone())).flatten()
+}
+
+/// The saved path on the canvas, for the path tools to show and edit, as in Reference: the one
+/// selected in the Paths panel, or the one the Pen is drawing on. They showed only the work
+/// path, so a selected saved path stayed invisible and the Pen drew into the work path instead.
+pub(crate) fn shown_saved_path(app: &PhotospliceApp) -> Option<(String, Path)> {
+    let st = app.session.active()?;
+    let drawing = app.ui.pen.active.as_ref().and_then(|a| match &a.target {
+        PathRef::Saved(name) => Some(name.as_str()),
+        _ => None,
+    });
+    let name = drawing.or_else(|| app.ui.selected_path.as_deref().filter(|s| !matches!(*s, "work" | "layer")))?;
+    st.doc.paths.iter().find(|p| p.name == name).map(|p| (p.name.clone(), p.path.clone()))
+}
+
+/// The document path (not a layer's) the path tools show and edit: the shown work path
+/// ([`work_path_shown`]), else the shown saved path ([`shown_saved_path`]).
+pub(crate) fn shown_doc_path(app: &PhotospliceApp) -> Option<(PathRef, Path)> {
+    shown_work_path(app).map(|p| (PathRef::Work, p)).or_else(|| shown_saved_path(app).map(|(n, p)| (PathRef::Saved(n), p)))
 }
 
 /// Edit › Free Transform Path (⌘T with Path Selection or Direct Selection): the path the
@@ -322,6 +351,7 @@ pub(crate) fn free_transform_path(app: &PhotospliceApp) -> Option<(Value, Path)>
     let params = match target {
         PathTarget::Shape(id) | PathTarget::VectorMask(id) => json!({"name": "layer", "layer": id}),
         PathTarget::Work => json!({"name": "work"}),
+        PathTarget::Saved(name) => json!({"name": name}),
     };
     Some((params, path))
 }
@@ -407,6 +437,7 @@ fn component_key(target: &PathTarget) -> String {
     match target {
         PathTarget::Shape(id) | PathTarget::VectorMask(id) => format!("layer:{id}"),
         PathTarget::Work => "work".into(),
+        PathTarget::Saved(name) => format!("path:{name}"),
     }
 }
 
@@ -415,6 +446,7 @@ fn target_params(target: &PathTarget) -> Value {
     match target {
         PathTarget::Shape(id) | PathTarget::VectorMask(id) => json!({"name": "layer", "layer": id}),
         PathTarget::Work => json!({"name": "work"}),
+        PathTarget::Saved(name) => json!({"name": name}),
     }
 }
 
@@ -694,6 +726,8 @@ pub fn draw_overlay(app: &PhotospliceApp, painter: &egui::Painter, xf: &ViewXfor
         // Selection has its own overlay above.
         if let Some(wp) = doc.work_path.as_ref().filter(|_| work_path_shown(app)) {
             draw_path(wp, "work", tool == Tool::PathSelection);
+        } else if let Some((name, p)) = shown_saved_path(app) {
+            draw_path(&p, &format!("path:{name}"), tool == Tool::PathSelection);
         }
         let st = app.session.active();
         if let Some(l) = st.and_then(|s| s.active_layer.and_then(|id| s.doc.layer(id)))
